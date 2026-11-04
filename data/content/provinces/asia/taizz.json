@@ -9,111 +9,52 @@
       "id": "bayda",
       "name": "Bayda",
       "terrain": "plateau",
-      "capital": "bayda-seat",
-      "towns": [
-        {
-          "id": "bayda-seat",
-          "name": "Bayda",
-          "lonLat": [
-            45.51,
-            14.29
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        45.51,
+        14.29
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "dhale",
       "name": "Al Dhale",
       "terrain": "plateau",
-      "capital": "dhale-seat",
-      "towns": [
-        {
-          "id": "dhale-seat",
-          "name": "Al Dhale",
-          "lonLat": [
-            44.87,
-            13.92
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        44.87,
+        13.92
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "ibb",
       "name": "Ibb",
       "terrain": "mountains",
-      "capital": "ibb",
-      "towns": [
+      "seat": [
+        44.18,
+        13.97
+      ],
+      "pop": 32000,
+      "slots": 7,
+      "resources": [
         {
-          "id": "ibb",
-          "name": "Ibb",
-          "lonLat": [
-            44.18,
-            13.97
-          ],
-          "pop": 16600,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "coffee",
-              "richness": 2
-            }
-          ],
-          "note": "Green hills of rainfall and coffee terraces"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "jibla",
-          "name": "Jibla",
-          "lonLat": [
-            44.15,
-            13.92
-          ],
-          "pop": 8800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Capital of the Sulayhid queen Arwa"
+          "id": "coffee",
+          "richness": 2
         },
         {
-          "id": "yarim",
-          "name": "Yarim",
-          "lonLat": [
-            44.38,
-            14.3
-          ],
-          "pop": 6600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -133,53 +74,30 @@
       "id": "taizz",
       "name": "Ta'izz",
       "terrain": "mountains",
-      "capital": "taizz",
-      "towns": [
+      "seat": [
+        44.02,
+        13.58
+      ],
+      "pop": 22100,
+      "slots": 6,
+      "port": [
+        43.25,
+        13.32
+      ],
+      "resources": [
         {
-          "id": "taizz",
-          "name": "Ta'izz",
-          "lonLat": [
-            44.02,
-            13.58
-          ],
-          "pop": 16600,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "coffee",
-              "richness": 3
-            }
-          ],
-          "note": "Mountain-side city, soon a royal seat"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "mocha",
-          "name": "Mocha",
-          "lonLat": [
-            43.25,
-            13.32
-          ],
-          "pop": 5500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "coffee",
-              "richness": 3
-            }
-          ],
-          "note": "Port of the coffee, soon a global trade"
+          "id": "coffee",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

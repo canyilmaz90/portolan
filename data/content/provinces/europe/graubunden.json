@@ -9,175 +9,80 @@
       "id": "chur",
       "name": "Chur",
       "terrain": "mountains",
-      "capital": "chur",
-      "towns": [
+      "seat": [
+        9.53,
+        46.85
+      ],
+      "pop": 37600,
+      "slots": 5,
+      "resources": [
         {
-          "id": "chur",
-          "name": "Chur",
-          "lonLat": [
-            9.53,
-            46.85
-          ],
-          "pop": 33800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Bishopric of Rhaetia"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "davos",
-          "name": "Davos",
-          "lonLat": [
-            9.83,
-            46.8
-          ],
-          "pop": 3800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "High valley, settled by Walser"
+          "id": "wine",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "engadin",
       "name": "Engadin",
       "terrain": "mountains",
-      "capital": "scuol",
-      "towns": [
+      "seat": [
+        10.3,
+        46.8
+      ],
+      "pop": 18800,
+      "slots": 4,
+      "resources": [
         {
-          "id": "scuol",
-          "name": "Scuol",
-          "lonLat": [
-            10.3,
-            46.8
-          ],
-          "pop": 11300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Lower Engadine"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "st-moritz",
-          "name": "St. Moritz",
-          "lonLat": [
-            9.84,
-            46.5
-          ],
-          "pop": 7500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Engadine spring"
+          "id": "timber",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "mesolcina",
       "name": "Mesolcina",
       "terrain": "mountains",
-      "capital": "mesolcina-seat",
-      "towns": [
-        {
-          "id": "mesolcina-seat",
-          "name": "Mesolcina",
-          "lonLat": [
-            9.17,
-            46.36
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        9.17,
+        46.36
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "surselva",
       "name": "Surselva",
       "terrain": "mountains",
-      "capital": "disentis",
-      "towns": [
+      "seat": [
+        8.85,
+        46.7
+      ],
+      "pop": 20700,
+      "slots": 4,
+      "resources": [
         {
-          "id": "disentis",
-          "name": "Disentis",
-          "lonLat": [
-            8.85,
-            46.7
-          ],
-          "pop": 11300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Benedictine abbey on the Lukmanier route"
+          "id": "livestock",
+          "richness": 4
         },
         {
-          "id": "splugen",
-          "name": "Splügen",
-          "lonLat": [
-            9.33,
-            46.55
-          ],
-          "pop": 9400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Pass road to Chiavenna"
+          "id": "timber",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

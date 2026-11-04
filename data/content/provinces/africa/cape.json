@@ -3,110 +3,30 @@
   "id": "cape",
   "name": "The Cape",
   "holder": null,
-  "capital": "kimberley",
+  "capital": "karoo",
   "counties": [
     {
       "id": "kalahari",
       "name": "Kalahari",
       "terrain": "desert",
-      "capital": "upington",
-      "towns": [
+      "seat": [
+        21.26,
+        -28.45
+      ],
+      "pop": 39300,
+      "slots": 6,
+      "resources": [
         {
-          "id": "kuruman",
-          "name": "Kuruman",
-          "lonLat": [
-            23.36,
-            -27.435
-          ],
-          "pop": 10600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 3
-            }
-          ],
-          "note": "Spring oasis and iron ore of the Tswana"
+          "id": "iron",
+          "richness": 4
         },
         {
-          "id": "upington",
-          "name": "Upington",
-          "lonLat": [
-            21.26,
-            -28.45
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Khoe along the Orange"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "postmasburg",
-          "name": "Postmasburg",
-          "lonLat": [
-            23.025,
-            -28.315
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Specularite pits mined for millennia"
-        },
-        {
-          "id": "kakamas",
-          "name": "Kakamas",
-          "lonLat": [
-            20.61,
-            -28.77
-          ],
-          "pop": 6400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Orange river oasis"
-        },
-        {
-          "id": "kgalagadi-sa",
-          "name": "Askham",
-          "lonLat": [
-            20.8,
-            -26.93
-          ],
-          "pop": 5300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Kalahari dunes"
+          "id": "fish",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -126,241 +46,61 @@
       "id": "karoo",
       "name": "Karoo",
       "terrain": "steppe",
-      "capital": "kimberley",
-      "towns": [
-        {
-          "id": "kimberley",
-          "name": "Kimberley",
-          "lonLat": [
-            24.76,
-            -28.74
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "gems",
-              "richness": 3
-            }
-          ],
-          "note": "Khoe and Tswana pastures, diamonds below"
-        },
-        {
-          "id": "beaufort-west",
-          "name": "Beaufort West",
-          "lonLat": [
-            23,
-            -31.8
-          ],
-          "pop": 6400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 1
-            }
-          ],
-          "note": "Khoe-Khoe herds of the Great Karoo"
-        },
-        {
-          "id": "colesberg",
-          "name": "Colesberg",
-          "lonLat": [
-            25.1,
-            -30.72
-          ],
-          "pop": 6400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 1
-            }
-          ],
-          "note": "Orange river border"
-        },
-        {
-          "id": "de-aar",
-          "name": "De Aar",
-          "lonLat": [
-            24.01,
-            -30.65
-          ],
-          "pop": 6400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 1
-            }
-          ],
-          "note": "Open Karoo flats"
-        },
-        {
-          "id": "middelburg-karoo",
-          "name": "Middelburg",
-          "lonLat": [
-            24.86,
-            -31.345
-          ],
-          "pop": 6400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Hills of the northern Karoo"
-        },
-        {
-          "id": "victoria-west",
-          "name": "Victoria West",
-          "lonLat": [
-            23.12,
-            -31.4
-          ],
-          "pop": 6400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Karoo dolerite"
-        }
+      "seat": [
+        24.76,
+        -28.74
       ],
-      "landmarks": []
+      "pop": 40500,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "gems",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "namaqualand",
       "name": "Namaqualand",
       "terrain": "desert",
-      "capital": "springbok",
-      "towns": [
+      "seat": [
+        17.88,
+        -29.66
+      ],
+      "pop": 28800,
+      "slots": 6,
+      "port": [
+        16.87,
+        -29.25
+      ],
+      "resources": [
         {
-          "id": "springbok",
-          "name": "Springbok",
-          "lonLat": [
-            17.88,
-            -29.66
-          ],
-          "pop": 7400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "copper",
-              "richness": 2
-            }
-          ],
-          "note": "Nama herders, copper ores"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "okiep",
-          "name": "O'Okiep",
-          "lonLat": [
-            17.8,
-            -29.6
-          ],
-          "pop": 6400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Copper mines worked by the Nama"
+          "id": "copper",
+          "richness": 3
         },
         {
-          "id": "calvinia",
-          "name": "Calvinia",
-          "lonLat": [
-            19.77,
-            -31.47
-          ],
-          "pop": 6400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 1
-            }
-          ],
-          "note": "Hantam Karoo"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "port-nolloth",
-          "name": "Port Nolloth",
-          "lonLat": [
-            16.87,
-            -29.25
-          ],
-          "pop": 4300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "gems",
-              "richness": 1
-            }
-          ],
-          "note": "Desert coast of cold sea"
+          "id": "gems",
+          "richness": 2
         },
         {
-          "id": "alexander-bay",
-          "name": "Alexander Bay",
-          "lonLat": [
-            16.485,
-            -28.605
-          ],
-          "pop": 4300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "gems",
-              "richness": 2
-            }
-          ],
-          "note": "Orange river mouth"
+          "id": "wool",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -380,136 +120,36 @@
       "id": "western-cape",
       "name": "Western Cape",
       "terrain": "hills",
-      "capital": "cape-town",
-      "towns": [
+      "seat": [
+        18.42,
+        -33.93
+      ],
+      "pop": 40400,
+      "slots": 7,
+      "port": [
+        18.42,
+        -33.93
+      ],
+      "resources": [
         {
-          "id": "cape-town",
-          "name": "Cape Town",
-          "lonLat": [
-            18.42,
-            -33.93
-          ],
-          "pop": 8500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Khoekhoe pastures and shellfish beds"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "mossel-bay",
-          "name": "Mossel Bay",
-          "lonLat": [
-            22.14,
-            -34.18
-          ],
-          "pop": 7400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Pinnacle Point caves, shellfish eaters"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "stellenbosch",
-          "name": "Stellenbosch",
-          "lonLat": [
-            18.86,
-            -33.93
-          ],
-          "pop": 6400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Fertile western valley"
+          "id": "fruit",
+          "richness": 2
         },
         {
-          "id": "paarl",
-          "name": "Paarl",
-          "lonLat": [
-            18.97,
-            -33.73
-          ],
-          "pop": 6400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Berg river valley"
+          "id": "salt",
+          "richness": 2
         },
         {
-          "id": "oudtshoorn",
-          "name": "Oudtshoorn",
-          "lonLat": [
-            22.2,
-            -33.59
-          ],
-          "pop": 6400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 1
-            }
-          ],
-          "note": "Little Karoo grazing"
-        },
-        {
-          "id": "saldanha",
-          "name": "Saldanha",
-          "lonLat": [
-            17.94,
-            -33.01
-          ],
-          "pop": 5300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Bay with strandloper shell middens"
+          "id": "wool",
+          "richness": 1
         }
       ],
       "landmarks": [

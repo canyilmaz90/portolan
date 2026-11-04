@@ -9,72 +9,46 @@
       "id": "darmstadt",
       "name": "Darmstadt",
       "terrain": "hills",
-      "capital": "darmstadt",
-      "towns": [
-        {
-          "id": "darmstadt",
-          "name": "Darmstadt",
-          "lonLat": [
-            8.65,
-            49.87
-          ],
-          "pop": 21400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        8.65,
+        49.87
       ],
-      "landmarks": []
+      "pop": 21400,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "katzenelnbogen",
       "name": "Katzenelnbogen",
       "terrain": "plains",
-      "capital": "katzenelnbogen-seat",
-      "towns": [
-        {
-          "id": "katzenelnbogen-seat",
-          "name": "Katzenelnbogen",
-          "lonLat": [
-            7.8,
-            50.24
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        7.8,
+        50.24
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "odenwald",
       "name": "Odenwald",
       "terrain": "plains",
-      "capital": "odenwald-seat",
-      "towns": [
-        {
-          "id": "odenwald-seat",
-          "name": "Odenwald",
-          "lonLat": [
-            8.97,
-            49.71
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        8.97,
+        49.71
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

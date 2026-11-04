@@ -3,139 +3,42 @@
   "id": "botswana",
   "name": "Botswana",
   "holder": null,
-  "capital": "serowe",
+  "capital": "central-botswana",
   "counties": [
     {
       "id": "central-botswana",
       "name": "Central Botswana",
       "terrain": "steppe",
-      "capital": "serowe",
-      "towns": [
+      "seat": [
+        26.71,
+        -22.39
+      ],
+      "pop": 91300,
+      "slots": 8,
+      "resources": [
         {
-          "id": "serowe",
-          "name": "Serowe",
-          "lonLat": [
-            26.71,
-            -22.39
-          ],
-          "pop": 19100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Plateau of the Bakgatla"
+          "id": "salt",
+          "richness": 4
         },
         {
-          "id": "francistown",
-          "name": "Francistown",
-          "lonLat": [
-            27.52,
-            -21.17
-          ],
-          "pop": 19100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Gold reefs of Tati, tapped by the Kalanga"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "palapye",
-          "name": "Palapye",
-          "lonLat": [
-            27.13,
-            -22.55
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Ironsmith country, Zimbabwe Culture sites"
+          "id": "gold",
+          "richness": 3
         },
         {
-          "id": "tonota",
-          "name": "Tonota",
-          "lonLat": [
-            27.45,
-            -21.45
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Kalanga-ruled plateau"
+          "id": "gems",
+          "richness": 3
         },
         {
-          "id": "letlhakane",
-          "name": "Letlhakane",
-          "lonLat": [
-            25.6,
-            -21.42
-          ],
-          "pop": 10600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "gems",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Diamond pipes in dry plains"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "makgadikgadi",
-          "name": "Makgadikgadi",
-          "lonLat": [
-            25.8,
-            -20.75
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Vast salt pans, ancient lake"
+          "id": "iron",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -155,112 +58,28 @@
       "id": "gaborone",
       "name": "Gaborone",
       "terrain": "steppe",
-      "capital": "gaborone",
-      "towns": [
+      "seat": [
+        25.91,
+        -24.65
+      ],
+      "pop": 74400,
+      "slots": 7,
+      "resources": [
         {
-          "id": "molepolole",
-          "name": "Molepolole",
-          "lonLat": [
-            25.5,
-            -24.41
-          ],
-          "pop": 19100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Kwena capital"
+          "id": "gems",
+          "richness": 4
         },
         {
-          "id": "gaborone",
-          "name": "Gaborone",
-          "lonLat": [
-            25.91,
-            -24.65
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Tswana hills and cattle"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "kanye",
-          "name": "Kanye",
-          "lonLat": [
-            25.34,
-            -24.97
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Ngwaketse land"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "lobatse",
-          "name": "Lobatse",
-          "lonLat": [
-            25.68,
-            -25.22
-          ],
-          "pop": 12800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 1
-            }
-          ],
-          "note": "Southeast ridge"
-        },
-        {
-          "id": "jwaneng",
-          "name": "Jwaneng",
-          "lonLat": [
-            24.73,
-            -24.6
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "gems",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Diamond pipes on dry plain"
+          "id": "iron",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -280,209 +99,51 @@
       "id": "ghanzi",
       "name": "Ghanzi",
       "terrain": "desert",
-      "capital": "ghanzi",
-      "towns": [
-        {
-          "id": "ghanzi",
-          "name": "Ghanzi",
-          "lonLat": [
-            21.7,
-            -21.7
-          ],
-          "pop": 10600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "ivory",
-              "richness": 1
-            }
-          ],
-          "note": "San foragers of the Kalahari"
-        },
-        {
-          "id": "kuke",
-          "name": "Kuke",
-          "lonLat": [
-            22,
-            -21.3
-          ],
-          "pop": 6400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Dry plain people"
-        },
-        {
-          "id": "xade",
-          "name": "Xade",
-          "lonLat": [
-            22.4,
-            -21.5
-          ],
-          "pop": 6400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "ivory",
-              "richness": 2
-            }
-          ],
-          "note": "Central Kalahari"
-        },
-        {
-          "id": "charles-hill",
-          "name": "Charles Hill",
-          "lonLat": [
-            21.3,
-            -21.9
-          ],
-          "pop": 6400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Western plains"
-        },
-        {
-          "id": "tsau",
-          "name": "Tsau",
-          "lonLat": [
-            22.3,
-            -21.6
-          ],
-          "pop": 5300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 1
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Fossil pan"
-        }
+      "seat": [
+        21.7,
+        -21.7
       ],
-      "landmarks": []
+      "pop": 35100,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "ivory",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "kgalagadi",
       "name": "Kgalagadi",
       "terrain": "desert",
-      "capital": "tsabong",
-      "towns": [
-        {
-          "id": "kang-botswana",
-          "name": "Kang",
-          "lonLat": [
-            22.73,
-            -23.67
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Pan country"
-        },
-        {
-          "id": "tsabong",
-          "name": "Tsabong",
-          "lonLat": [
-            22.4,
-            -26.03
-          ],
-          "pop": 6400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Kalahari south-west"
-        },
-        {
-          "id": "werda",
-          "name": "Werda",
-          "lonLat": [
-            23.275,
-            -25.265
-          ],
-          "pop": 6400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Dry riverbeds"
-        },
-        {
-          "id": "hukuntsi",
-          "name": "Hukuntsi",
-          "lonLat": [
-            21.78,
-            -24
-          ],
-          "pop": 6400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 1
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "San and Bakgalagadi"
-        },
-        {
-          "id": "mabuasehube",
-          "name": "Mabuasehube",
-          "lonLat": [
-            22,
-            -24.97
-          ],
-          "pop": 5300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "ivory",
-              "richness": 1
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Pans of the Kalahari"
-        }
+      "seat": [
+        22.4,
+        -26.03
       ],
-      "landmarks": []
+      "pop": 33000,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 1
+        },
+        {
+          "id": "ivory",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

@@ -3,96 +3,30 @@
   "id": "mauritanian-adrar",
   "name": "Adrar and Tagant",
   "holder": null,
-  "capital": "timbuktu",
+  "capital": "taoudenni",
   "counties": [
     {
       "id": "adrar-mauritania",
       "name": "Adrar",
       "terrain": "desert",
-      "capital": "atar",
-      "towns": [
+      "seat": [
+        -13.05,
+        20.52
+      ],
+      "pop": 25300,
+      "slots": 6,
+      "resources": [
         {
-          "id": "atar",
-          "name": "Atar",
-          "lonLat": [
-            -13.05,
-            20.52
-          ],
-          "pop": 9300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Palm oasis under the Adrar plateau"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "azougui",
-          "name": "Azougui",
-          "lonLat": [
-            -13.18,
-            20.46
-          ],
-          "pop": 9300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Sanhaja stronghold, soon the Almoravids' first capital"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "chinguetti",
-          "name": "Chinguetti",
-          "lonLat": [
-            -12.36,
-            20.46
-          ],
-          "pop": 3600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Caravan oasis among dunes"
-        },
-        {
-          "id": "ouadane",
-          "name": "Ouadane",
-          "lonLat": [
-            -11.62,
-            20.93
-          ],
-          "pop": 3100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "salt",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -112,120 +46,45 @@
       "id": "oualata",
       "name": "Oualata",
       "terrain": "steppe",
-      "capital": "oualata",
-      "towns": [
-        {
-          "id": "oualata",
-          "name": "Oualata",
-          "lonLat": [
-            -7.03,
-            17.3
-          ],
-          "pop": 7200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Walata, trans-Saharan terminus later"
-        }
+      "seat": [
+        -7.03,
+        17.3
       ],
-      "landmarks": []
+      "pop": 7200,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "tagant",
       "name": "Tagant",
       "terrain": "plateau",
-      "capital": "moudjeria",
-      "towns": [
+      "seat": [
+        -12.2,
+        17.88
+      ],
+      "pop": 23200,
+      "slots": 5,
+      "resources": [
         {
-          "id": "tichit",
-          "name": "Tichit",
-          "lonLat": [
-            -9.52,
-            18.45
-          ],
-          "pop": 7700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Dhar Tichitt, stone villages of the Bafour"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "moudjeria",
-          "name": "Moudjéria",
-          "lonLat": [
-            -12.2,
-            17.88
-          ],
-          "pop": 6200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Plateau oasis"
+          "id": "salt",
+          "richness": 3
         },
         {
-          "id": "tidjikja",
-          "name": "Tidjikja",
-          "lonLat": [
-            -11.43,
-            18.56
-          ],
-          "pop": 6200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Tagant oasis, founded later"
-        },
-        {
-          "id": "rachid",
-          "name": "Rachid",
-          "lonLat": [
-            -11.4,
-            18.8
-          ],
-          "pop": 3100,
-          "slots": 1,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ]
+          "id": "fruit",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -245,197 +104,55 @@
       "id": "taoudenni",
       "name": "Taoudenni",
       "terrain": "desert",
-      "capital": "timbuktu",
-      "towns": [
-        {
-          "id": "taghaza",
-          "name": "Teghaza",
-          "lonLat": [
-            -5.9,
-            23.6
-          ],
-          "pop": 8800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 5
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Salt slabs cut from the desert floor and carried by camel"
-        },
-        {
-          "id": "araouane",
-          "name": "Araouane",
-          "lonLat": [
-            -3.53,
-            18.9
-          ],
-          "pop": 5200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Caravan wells north of Timbuktu"
-        },
-        {
-          "id": "timbuktu",
-          "name": "Timbuktu",
-          "lonLat": [
-            -3.01,
-            16.77
-          ],
-          "pop": 5200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "A seasonal Tuareg camp at the edge of the Niger"
-        },
-        {
-          "id": "kabara",
-          "name": "Kabara",
-          "lonLat": [
-            -2.95,
-            16.7
-          ],
-          "pop": 5200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "River port of Timbuktu"
-        },
-        {
-          "id": "taoudenni",
-          "name": "Taoudenni",
-          "lonLat": [
-            -3.98,
-            22.68
-          ],
-          "pop": 5200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 5
-            }
-          ],
-          "note": "Salt mines worked later"
-        }
+      "seat": [
+        -3.01,
+        16.77
       ],
-      "landmarks": []
+      "pop": 29600,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "salt",
+          "richness": 5
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "tiris-zemmour",
       "name": "Tiris Zemmour",
       "terrain": "desert",
-      "capital": "zouerate",
-      "towns": [
-        {
-          "id": "zouerate",
-          "name": "Zouérate",
-          "lonLat": [
-            -12.47,
-            22.73
-          ],
-          "pop": 3100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 5
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Rich iron hills, of no use for centuries"
-        },
-        {
-          "id": "fderik",
-          "name": "F'Dérik",
-          "lonLat": [
-            -12.72,
-            22.68
-          ],
-          "pop": 2100,
-          "slots": 1,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "bir-moghrein",
-          "name": "Bir Moghrein",
-          "lonLat": [
-            -11.59,
-            25.24
-          ],
-          "pop": 2100,
-          "slots": 1,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "ain-ben-tili",
-          "name": "Aïn Ben Tili",
-          "lonLat": [
-            -9.5,
-            25.97
-          ],
-          "pop": 2100,
-          "slots": 1,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -12.47,
+        22.73
       ],
-      "landmarks": []
+      "pop": 9400,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "iron",
+          "richness": 5
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

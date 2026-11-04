@@ -3,309 +3,117 @@
   "id": "skaneland",
   "name": "Skåneland",
   "holder": "denmark",
-  "capital": "lund",
+  "capital": "scania",
   "counties": [
     {
       "id": "blekinge",
       "name": "Blekinge",
       "terrain": "plains",
-      "capital": "ronneby",
-      "towns": [
-        {
-          "id": "ronneby",
-          "name": "Ronneby",
-          "lonLat": [
-            15.28,
-            56.21
-          ],
-          "pop": 11900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Ronnebyån and Blekinge coast"
-        }
+      "seat": [
+        15.28,
+        56.21
       ],
-      "landmarks": []
+      "pop": 11900,
+      "slots": 3,
+      "port": [
+        15.28,
+        56.21
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "halland",
       "name": "Halland",
       "terrain": "hills",
-      "capital": "halmstad",
-      "towns": [
-        {
-          "id": "halmstad",
-          "name": "Halmstad",
-          "lonLat": [
-            12.86,
-            56.67
-          ],
-          "pop": 10500,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Nissan river estuary"
-        },
-        {
-          "id": "laholm",
-          "name": "Laholm",
-          "lonLat": [
-            13.04,
-            56.51
-          ],
-          "pop": 10500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Lagan valley"
-        },
-        {
-          "id": "kungsbacka",
-          "name": "Kungsbacka",
-          "lonLat": [
-            12.07,
-            57.49
-          ],
-          "pop": 9000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Northern Halland"
-        },
-        {
-          "id": "varberg",
-          "name": "Varberg",
-          "lonLat": [
-            12.25,
-            57.11
-          ],
-          "pop": 7400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Coast between Denmark and Norway"
-        },
-        {
-          "id": "falkenberg",
-          "name": "Falkenberg",
-          "lonLat": [
-            12.49,
-            56.91
-          ],
-          "pop": 7400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Ätran's salmon river"
-        }
+      "seat": [
+        12.86,
+        56.67
       ],
-      "landmarks": []
+      "pop": 44800,
+      "slots": 8,
+      "port": [
+        12.86,
+        56.67
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "kristianstad",
       "name": "Kristianstad",
       "terrain": "plains",
-      "capital": "kristianstad",
-      "towns": [
-        {
-          "id": "kristianstad",
-          "name": "Kristianstad",
-          "lonLat": [
-            14.16,
-            56.03
-          ],
-          "pop": 13400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Åhus and Helge å plain"
-        }
+      "seat": [
+        14.16,
+        56.03
       ],
-      "landmarks": []
+      "pop": 13400,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "scania",
       "name": "Scania",
       "terrain": "plains",
-      "capital": "lund",
-      "towns": [
+      "seat": [
+        13.19,
+        55.7
+      ],
+      "pop": 50900,
+      "slots": 9,
+      "port": [
+        13.82,
+        55.43
+      ],
+      "resources": [
         {
-          "id": "lund",
-          "name": "Lund",
-          "lonLat": [
-            13.19,
-            55.7
-          ],
-          "pop": 15000,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Founded about 990, a Danish royal mint and later archbishopric"
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "ystad",
-          "name": "Ystad",
-          "lonLat": [
-            13.82,
-            55.43
-          ],
-          "pop": 11900,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Southern Scania's rich farms"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "trelleborg",
-          "name": "Trelleborg",
-          "lonLat": [
-            13.165,
-            55.37
-          ],
-          "pop": 10500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Harald Bluetooth's ring fortress"
-        },
-        {
-          "id": "helsingborg",
-          "name": "Helsingborg",
-          "lonLat": [
-            12.7,
-            56.05
-          ],
-          "pop": 9000,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Narrowest crossing of the Øresund"
-        },
-        {
-          "id": "malmo",
-          "name": "Malmö",
-          "lonLat": [
-            13,
-            55.6
-          ],
-          "pop": 4500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Sound fishing coast ahead of the city"
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [

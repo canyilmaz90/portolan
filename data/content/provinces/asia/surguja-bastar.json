@@ -3,253 +3,111 @@
   "id": "surguja-bastar",
   "name": "Surguja and Bastar",
   "holder": null,
-  "capital": "jagdalpur",
+  "capital": "bastar",
   "counties": [
     {
       "id": "bastar",
       "name": "Bastar",
       "terrain": "jungle",
-      "capital": "jagdalpur",
-      "towns": [
-        {
-          "id": "jagdalpur",
-          "name": "Jagdalpur",
-          "lonLat": [
-            82.03,
-            19.08
-          ],
-          "pop": 88000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Nagavamshi lands in dense sal forest"
-        },
-        {
-          "id": "barsur",
-          "name": "Barsur",
-          "lonLat": [
-            81.37,
-            19.15
-          ],
-          "pop": 88000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Chhindaka Naga capital on the Indravati"
-        },
-        {
-          "id": "bailadila",
-          "name": "Bailadila",
-          "lonLat": [
-            81.24,
-            18.67
-          ],
-          "pop": 26400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 5
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Hills rich in iron ore"
-        },
-        {
-          "id": "bijapur-bastar",
-          "name": "Bijapur",
-          "lonLat": [
-            80.82,
-            18.84
-          ],
-          "pop": 26400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "tin",
-              "richness": 2
-            }
-          ],
-          "note": "Southern jungle clans"
-        }
+      "seat": [
+        82.03,
+        19.08
       ],
-      "landmarks": []
+      "pop": 228800,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "iron",
+          "richness": 5
+        },
+        {
+          "id": "timber",
+          "richness": 4
+        },
+        {
+          "id": "rice",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        },
+        {
+          "id": "tin",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "kanker",
       "name": "Kanker",
       "terrain": "jungle",
-      "capital": "kondagaon",
-      "towns": [
-        {
-          "id": "kondagaon",
-          "name": "Kondagaon",
-          "lonLat": [
-            81.66,
-            19.59
-          ],
-          "pop": 52800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 1
-            }
-          ],
-          "note": "Dandakaranya forest villages"
-        }
+      "seat": [
+        81.66,
+        19.59
       ],
-      "landmarks": []
+      "pop": 52800,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "raigarh",
       "name": "Raigarh",
       "terrain": "plains",
-      "capital": "raigarh",
-      "towns": [
+      "seat": [
+        83.325,
+        21.835
+      ],
+      "pop": 176000,
+      "slots": 4,
+      "resources": [
         {
-          "id": "raigarh",
-          "name": "Raigarh",
-          "lonLat": [
-            83.325,
-            21.835
-          ],
-          "pop": 105600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Eastern Chhattisgarh farms"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "jashpur",
-          "name": "Jashpur",
-          "lonLat": [
-            84.14,
-            22.89
-          ],
-          "pop": 70400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Chota Nagpur fringe forests"
+          "id": "timber",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "surguja",
       "name": "Surguja",
       "terrain": "plateau",
-      "capital": "ambikapur",
-      "towns": [
-        {
-          "id": "ambikapur",
-          "name": "Ambikapur",
-          "lonLat": [
-            83.2,
-            23.12
-          ],
-          "pop": 88000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Plateau forest hub"
-        },
-        {
-          "id": "surajpur",
-          "name": "Surajpur",
-          "lonLat": [
-            82.87,
-            23.22
-          ],
-          "pop": 70400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Hasdeo forest edge"
-        },
-        {
-          "id": "mainpat",
-          "name": "Mainpat",
-          "lonLat": [
-            83.31,
-            22.82
-          ],
-          "pop": 26400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "bauxite",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Plateau rich in bauxite"
-        }
+      "seat": [
+        83.2,
+        23.12
       ],
-      "landmarks": []
+      "pop": 184800,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "bauxite",
+          "richness": 4
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "coal",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

@@ -3,181 +3,50 @@
   "id": "mixteca",
   "name": "Mixteca",
   "holder": null,
-  "capital": "tlaxiaco",
+  "capital": "mixteca-alta",
   "counties": [
     {
       "id": "mixteca-alta",
       "name": "Mixteca Alta",
       "terrain": "mountains",
-      "capital": "tlaxiaco",
-      "towns": [
+      "seat": [
+        -97.68,
+        17.27
+      ],
+      "pop": 470300,
+      "slots": 11,
+      "resources": [
         {
-          "id": "tlaxiaco",
-          "name": "Tlaxiaco",
-          "lonLat": [
-            -97.68,
-            17.27
-          ],
-          "pop": 80300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Mixteca Alta, highland kingdom"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "nochixtlan",
-          "name": "Nochixtlán",
-          "lonLat": [
-            -97.23,
-            17.46
-          ],
-          "pop": 80300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "dyes",
-              "richness": 2
-            }
-          ],
-          "note": "Ñuu Dzaui valley, cochineal"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "coixtlahuaca",
-          "name": "Coixtlahuaca",
-          "lonLat": [
-            -97.29,
-            17.72
-          ],
-          "pop": 68800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Rich Mixtec-Chocho lordship"
+          "id": "cotton",
+          "richness": 3
         },
         {
-          "id": "teposcolula",
-          "name": "Teposcolula",
-          "lonLat": [
-            -97.47,
-            17.52
-          ],
-          "pop": 68800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Yucundaa, the Mixtec hill fortress"
+          "id": "cocoa",
+          "richness": 3
         },
         {
-          "id": "tamazulapan",
-          "name": "Tamazulapan",
-          "lonLat": [
-            -97.57,
-            17.69
-          ],
-          "pop": 45900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "High valley towns"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "putla",
-          "name": "Putla",
-          "lonLat": [
-            -97.93,
-            17
-          ],
-          "pop": 45900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "coffee",
-              "richness": 2
-            }
-          ],
-          "note": "Western sierra"
+          "id": "dyes",
+          "richness": 2
         },
         {
-          "id": "tuxtepec",
-          "name": "Tuxtepec",
-          "lonLat": [
-            -96.12,
-            18.09
-          ],
-          "pop": 45900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "cocoa",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 3
-            }
-          ],
-          "note": "Papaloapan lowlands"
+          "id": "salt",
+          "richness": 2
         },
         {
-          "id": "matias-romero",
-          "name": "Matías Romero",
-          "lonLat": [
-            -95.04,
-            16.88
-          ],
-          "pop": 34400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Interior forest and pass"
+          "id": "coffee",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -197,133 +66,72 @@
       "id": "mixteca-baja",
       "name": "Mixteca Baja",
       "terrain": "mountains",
-      "capital": "huajuapan",
-      "towns": [
-        {
-          "id": "huajuapan",
-          "name": "Huajuapan de León",
-          "lonLat": [
-            -97.78,
-            17.8
-          ],
-          "pop": 68800,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Mixteca Baja, dry hills"
-        }
+      "seat": [
+        -97.78,
+        17.8
       ],
-      "landmarks": []
+      "pop": 68800,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "maize",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "montana-de-guerrero",
       "name": "La Montaña de Guerrero",
       "terrain": "mountains",
-      "capital": "ometepec",
-      "towns": [
-        {
-          "id": "ometepec",
-          "name": "Ometepec",
-          "lonLat": [
-            -98.41,
-            16.69
-          ],
-          "pop": 45900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "cotton",
-              "richness": 3
-            },
-            {
-              "id": "cocoa",
-              "richness": 2
-            }
-          ],
-          "note": "Costa Chica Amuzgo towns"
-        },
-        {
-          "id": "chilapa",
-          "name": "Chilapa",
-          "lonLat": [
-            -99.18,
-            17.6
-          ],
-          "pop": 45900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Nahua town in the sierra"
-        },
-        {
-          "id": "malinaltepec",
-          "name": "Malinaltepec",
-          "lonLat": [
-            -98.67,
-            17.25
-          ],
-          "pop": 34400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Tlapanec highland"
-        }
+      "seat": [
+        -98.41,
+        16.69
       ],
-      "landmarks": []
+      "pop": 126200,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "cotton",
+          "richness": 3
+        },
+        {
+          "id": "maize",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "cocoa",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "tehuacan",
       "name": "Tehuacán",
       "terrain": "plateau",
-      "capital": "tehuacan",
-      "towns": [
-        {
-          "id": "tehuacan",
-          "name": "Tehuacán",
-          "lonLat": [
-            -97.39,
-            18.46
-          ],
-          "pop": 82600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Salt and springs in an arid valley"
-        }
+      "seat": [
+        -97.39,
+        18.46
       ],
-      "landmarks": []
+      "pop": 82600,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "maize",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

@@ -9,103 +9,55 @@
       "id": "bhatner",
       "name": "Bhatner",
       "terrain": "desert",
-      "capital": "bhatner",
-      "towns": [
+      "seat": [
+        74.32,
+        29.58
+      ],
+      "pop": 220000,
+      "slots": 5,
+      "resources": [
         {
-          "id": "bhatner",
-          "name": "Hanumangarh",
-          "lonLat": [
-            74.32,
-            29.58
-          ],
-          "pop": 132000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Bhatner fort on the Ghaggar, Bhati stronghold"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "sri-ganganagar",
-          "name": "Sri Ganganagar",
-          "lonLat": [
-            73.88,
-            29.91
-          ],
-          "pop": 88000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Ghaggar plain on the Punjab edge"
+          "id": "grain",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "hisar",
       "name": "Hisar",
       "terrain": "plains",
-      "capital": "hansi",
-      "towns": [
-        {
-          "id": "hansi",
-          "name": "Hansi",
-          "lonLat": [
-            75.96,
-            29.1
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Asigarh, Tomara frontier fort"
-        }
+      "seat": [
+        75.96,
+        29.1
       ],
-      "landmarks": []
+      "pop": 220000,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "horses",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "jind",
       "name": "Jind",
       "terrain": "plains",
-      "capital": "jind-seat",
-      "towns": [
-        {
-          "id": "jind-seat",
-          "name": "Jind",
-          "lonLat": [
-            76.24,
-            29.64
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        76.24,
+        29.64
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

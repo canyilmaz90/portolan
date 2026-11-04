@@ -3,138 +3,52 @@
   "id": "mpumbu",
   "name": "Mpumbu",
   "holder": null,
-  "capital": "kenge",
+  "capital": "kwango",
   "counties": [
     {
       "id": "kinshasa",
       "name": "Kinshasa",
       "terrain": "plains",
-      "capital": "kinshasa-seat",
-      "towns": [
-        {
-          "id": "kinshasa-seat",
-          "name": "Kinshasa",
-          "lonLat": [
-            15.64,
-            -4.79
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        15.64,
+        -4.79
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "kwango",
       "name": "Kwango",
       "terrain": "plateau",
-      "capital": "kenge",
-      "towns": [
-        {
-          "id": "kenge",
-          "name": "Kenge",
-          "lonLat": [
-            16.97,
-            -4.85
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Yaka savanna"
-        },
-        {
-          "id": "kasongo-lunda",
-          "name": "Kasongo-Lunda",
-          "lonLat": [
-            16.82,
-            -6.47
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "popokabaka",
-          "name": "Popokabaka",
-          "lonLat": [
-            16.6,
-            -5.7
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "feshi",
-          "name": "Feshi",
-          "lonLat": [
-            18.17,
-            -6.12
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "kahemba",
-          "name": "Kahemba",
-          "lonLat": [
-            19,
-            -7.28
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "copper",
-              "richness": 1
-            }
-          ]
-        }
+      "seat": [
+        16.97,
+        -4.85
       ],
-      "landmarks": []
+      "pop": 114900,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 1
+        },
+        {
+          "id": "copper",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

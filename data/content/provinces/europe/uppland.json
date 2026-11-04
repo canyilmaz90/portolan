@@ -3,107 +3,42 @@
   "id": "uppland",
   "name": "Uppland",
   "holder": "sweden",
-  "capital": "sigtuna",
+  "capital": "stockholm",
   "counties": [
     {
       "id": "stockholm",
       "name": "Stockholm",
       "terrain": "plains",
-      "capital": "sigtuna",
-      "towns": [
+      "seat": [
+        17.72,
+        59.62
+      ],
+      "pop": 20200,
+      "slots": 7,
+      "port": [
+        18.7,
+        59.76
+      ],
+      "resources": [
         {
-          "id": "sigtuna",
-          "name": "Sigtuna",
-          "lonLat": [
-            17.72,
-            59.62
-          ],
-          "pop": 7400,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "silver",
-              "richness": 2
-            }
-          ],
-          "note": "Newly founded mint-town on Mälaren (about 980)"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "norrtalje",
-          "name": "Norrtälje",
-          "lonLat": [
-            18.7,
-            59.76
-          ],
-          "pop": 6400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Roslagen shore, the Rus' sea route"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "birka",
-          "name": "Birka",
-          "lonLat": [
-            17.54,
-            59.34
-          ],
-          "pop": 3200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "silver",
-              "richness": 2
-            },
-            {
-              "id": "furs",
-              "richness": 1
-            }
-          ],
-          "note": "Viking Age trading town, then fading"
+          "id": "silver",
+          "richness": 2
         },
         {
-          "id": "stockholm",
-          "name": "Stockholm",
-          "lonLat": [
-            18.07,
-            59.33
-          ],
-          "pop": 3200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 1
-            }
-          ],
-          "note": "Strait between the Baltic and Mälaren, ahead of the city"
+          "id": "furs",
+          "richness": 1
+        },
+        {
+          "id": "iron",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -123,75 +58,32 @@
       "id": "uppsala",
       "name": "Uppsala",
       "terrain": "plains",
-      "capital": "uppsala",
-      "towns": [
+      "seat": [
+        17.64,
+        59.86
+      ],
+      "pop": 26300,
+      "slots": 7,
+      "port": [
+        18.365,
+        60.26
+      ],
+      "resources": [
         {
-          "id": "uppsala",
-          "name": "Uppsala",
-          "lonLat": [
-            17.64,
-            59.86
-          ],
-          "pop": 14700,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Gamla Uppsala's great temple and the Svear kings' seat"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "enkoping",
-          "name": "Enköping",
-          "lonLat": [
-            17.08,
-            59.64
-          ],
-          "pop": 7400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Fertile Mälaren plain"
+          "id": "iron",
+          "richness": 3
         },
         {
-          "id": "osthammar",
-          "name": "Östhammar",
-          "lonLat": [
-            18.365,
-            60.26
-          ],
-          "pop": 4200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 3
-            }
-          ],
-          "note": "Roslagen coast and Dannemora iron"
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
       ],
       "landmarks": [

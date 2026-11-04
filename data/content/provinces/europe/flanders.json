@@ -3,182 +3,94 @@
   "id": "flanders",
   "name": "French Flanders",
   "holder": "hre",
-  "capital": "cambrai",
+  "capital": "hainaut-french",
   "counties": [
     {
       "id": "dunkirk",
       "name": "Dunkirk",
       "terrain": "plains",
-      "capital": "bergues",
-      "towns": [
+      "seat": [
+        2.43,
+        50.97
+      ],
+      "pop": 35300,
+      "slots": 5,
+      "port": [
+        2.38,
+        51.04
+      ],
+      "resources": [
         {
-          "id": "bergues",
-          "name": "Bergues",
-          "lonLat": [
-            2.43,
-            50.97
-          ],
-          "pop": 23000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 3
-            }
-          ],
-          "note": "Flemish hills"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "dunkirk",
-          "name": "Dunkirk",
-          "lonLat": [
-            2.38,
-            51.04
-          ],
-          "pop": 12300,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Dunes church"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "hainaut-french",
       "name": "Valenciennes",
       "terrain": "plains",
-      "capital": "cambrai",
-      "towns": [
-        {
-          "id": "cambrai",
-          "name": "Cambrai",
-          "lonLat": [
-            3.24,
-            50.18
-          ],
-          "pop": 61300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "flax",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Bishopric on the Scheldt"
-        },
-        {
-          "id": "maubeuge",
-          "name": "Maubeuge",
-          "lonLat": [
-            3.97,
-            50.28
-          ],
-          "pop": 23000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Abbey of Saint Aldegund"
-        },
-        {
-          "id": "saint-amand-les-eaux",
-          "name": "Saint-Amand-les-Eaux",
-          "lonLat": [
-            3.43,
-            50.45
-          ],
-          "pop": 23000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Abbey forests"
-        }
+      "seat": [
+        3.24,
+        50.18
       ],
-      "landmarks": []
+      "pop": 107300,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "flax",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "lille",
       "name": "Lille",
       "terrain": "plains",
-      "capital": "lille",
-      "towns": [
+      "seat": [
+        3.06,
+        50.63
+      ],
+      "pop": 76600,
+      "slots": 6,
+      "resources": [
         {
-          "id": "lille",
-          "name": "Lille",
-          "lonLat": [
-            3.06,
-            50.63
-          ],
-          "pop": 38300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "flax",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Isla, island in the marsh"
+          "id": "flax",
+          "richness": 4
         },
         {
-          "id": "douai",
-          "name": "Douai",
-          "lonLat": [
-            3.08,
-            50.37
-          ],
-          "pop": 38300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 3
-            }
-          ],
-          "note": "Scarpe castle"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "coal",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

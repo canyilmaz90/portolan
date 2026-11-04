@@ -3,127 +3,55 @@
   "id": "valley-of-mexico",
   "name": "Valley of Mexico",
   "holder": "aztecs",
-  "capital": "culhuacan",
+  "capital": "tenochtitlan",
   "counties": [
     {
       "id": "tenochtitlan",
       "name": "Tenochtitlan",
       "terrain": "plateau",
-      "capital": "culhuacan",
-      "towns": [
+      "seat": [
+        -99.11,
+        19.33
+      ],
+      "pop": 123900,
+      "slots": 6,
+      "resources": [
         {
-          "id": "culhuacan",
-          "name": "Culhuacán",
-          "lonLat": [
-            -99.11,
-            19.33
-          ],
-          "pop": 72300,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "Toltec heir on the southern lake shore"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "xochimilco",
-          "name": "Xochimilco",
-          "lonLat": [
-            -99.1,
-            19.26
-          ],
-          "pop": 51600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Floating gardens"
+          "id": "maize",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "texcoco",
       "name": "Texcoco",
       "terrain": "plateau",
-      "capital": "texcoco",
-      "towns": [
+      "seat": [
+        -98.88,
+        19.51
+      ],
+      "pop": 206500,
+      "slots": 7,
+      "resources": [
         {
-          "id": "texcoco",
-          "name": "Texcoco",
-          "lonLat": [
-            -98.88,
-            19.51
-          ],
-          "pop": 82600,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Lake-shore towns on the east shore"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "chalco",
-          "name": "Chalco",
-          "lonLat": [
-            -98.9,
-            19.26
-          ],
-          "pop": 72300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Chinampa farms on the southern lake"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "teotihuacan",
-          "name": "Teotihuacán",
-          "lonLat": [
-            -98.84,
-            19.69
-          ],
-          "pop": 51600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "City of the gods, long past its peak"
+          "id": "stone",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -153,82 +81,43 @@
       "id": "tlacopan",
       "name": "Tlacopan",
       "terrain": "plateau",
-      "capital": "cuautitlan",
-      "towns": [
+      "seat": [
+        -99.18,
+        19.67
+      ],
+      "pop": 113600,
+      "slots": 6,
+      "resources": [
         {
-          "id": "cuautitlan",
-          "name": "Cuautitlán",
-          "lonLat": [
-            -99.18,
-            19.67
-          ],
-          "pop": 62000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Northern lakes and fields"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "azcapotzalco",
-          "name": "Azcapotzalco",
-          "lonLat": [
-            -99.19,
-            19.49
-          ],
-          "pop": 51600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Tepanec town on the lake's west shore"
+          "id": "fish",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "toluca",
       "name": "Toluca",
       "terrain": "plateau",
-      "capital": "toluca",
-      "towns": [
-        {
-          "id": "toluca",
-          "name": "Toluca",
-          "lonLat": [
-            -99.65,
-            19.29
-          ],
-          "pop": 82600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Matlatzinca towns in the high valley"
-        }
+      "seat": [
+        -99.65,
+        19.29
       ],
-      "landmarks": []
+      "pop": 82600,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "maize",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

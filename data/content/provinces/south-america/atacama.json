@@ -3,200 +3,100 @@
   "id": "atacama",
   "name": "Atacama",
   "holder": "inca",
-  "capital": "iquique",
+  "capital": "tarapaca",
   "counties": [
     {
       "id": "antofagasta",
       "name": "Antofagasta",
       "terrain": "desert",
-      "capital": "antofagasta",
-      "towns": [
+      "seat": [
+        -70.4,
+        -23.65
+      ],
+      "pop": 5600,
+      "slots": 4,
+      "port": [
+        -70.4,
+        -23.65
+      ],
+      "resources": [
         {
-          "id": "antofagasta",
-          "name": "Antofagasta",
-          "lonLat": [
-            -70.4,
-            -23.65
-          ],
-          "pop": 3200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "copper",
-              "richness": 2
-            }
-          ],
-          "note": "Changos fishers on a barren coast"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "mejillones",
-          "name": "Mejillones",
-          "lonLat": [
-            -70.45,
-            -23.1
-          ],
-          "pop": 2400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
+          "id": "copper",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "copiapo",
       "name": "Copiapó",
       "terrain": "desert",
-      "capital": "copiapo",
-      "towns": [
-        {
-          "id": "copiapo",
-          "name": "Copiapó",
-          "lonLat": [
-            -70.33,
-            -27.37
-          ],
-          "pop": 6300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 3
-            },
-            {
-              "id": "silver",
-              "richness": 2
-            }
-          ],
-          "note": "Oasis in the Copiapó valley"
-        },
-        {
-          "id": "caldera-chile",
-          "name": "Caldera",
-          "lonLat": [
-            -70.83,
-            -27.07
-          ],
-          "pop": 3200,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "copper",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "chanaral",
-          "name": "Chañaral",
-          "lonLat": [
-            -70.6,
-            -26.35
-          ],
-          "pop": 2400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "copper",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -70.33,
+        -27.37
       ],
-      "landmarks": []
+      "pop": 11900,
+      "slots": 5,
+      "port": [
+        -70.83,
+        -27.07
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "copper",
+          "richness": 3
+        },
+        {
+          "id": "silver",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "el-loa",
       "name": "El Loa",
       "terrain": "desert",
-      "capital": "san-pedro-de-atacama",
-      "towns": [
+      "seat": [
+        -68.2,
+        -22.91
+      ],
+      "pop": 16600,
+      "slots": 6,
+      "port": [
+        -70.2,
+        -22.09
+      ],
+      "resources": [
         {
-          "id": "san-pedro-de-atacama",
-          "name": "San Pedro de Atacama",
-          "lonLat": [
-            -68.2,
-            -22.91
-          ],
-          "pop": 9500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Oasis on the llama-caravan road"
+          "id": "copper",
+          "richness": 5
         },
         {
-          "id": "calama",
-          "name": "Calama",
-          "lonLat": [
-            -68.93,
-            -22.46
-          ],
-          "pop": 4700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 5
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Chuquicamata's copper under the desert"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "tocopilla",
-          "name": "Tocopilla",
-          "lonLat": [
-            -70.2,
-            -22.09
-          ],
-          "pop": 2400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "saltpeter",
-              "richness": 2
-            }
-          ]
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "maize",
+          "richness": 2
+        },
+        {
+          "id": "saltpeter",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -226,161 +126,73 @@
       "id": "huasco",
       "name": "Huasco",
       "terrain": "desert",
-      "capital": "vallenar",
-      "towns": [
+      "seat": [
+        -70.76,
+        -28.58
+      ],
+      "pop": 6400,
+      "slots": 4,
+      "port": [
+        -71.22,
+        -28.46
+      ],
+      "resources": [
         {
-          "id": "vallenar",
-          "name": "Vallenar",
-          "lonLat": [
-            -70.76,
-            -28.58
-          ],
-          "pop": 4000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "copper",
-              "richness": 3
-            }
-          ],
-          "note": "Huasco valley"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "huasco",
-          "name": "Huasco",
-          "lonLat": [
-            -71.22,
-            -28.46
-          ],
-          "pop": 2400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "olive-oil",
-              "richness": 1
-            }
-          ]
+          "id": "copper",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "olive-oil",
+          "richness": 1
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "tarapaca",
       "name": "Tarapacá",
       "terrain": "desert",
-      "capital": "iquique",
-      "towns": [
+      "seat": [
+        -70.14,
+        -20.21
+      ],
+      "pop": 16700,
+      "slots": 7,
+      "port": [
+        -70.14,
+        -20.21
+      ],
+      "resources": [
         {
-          "id": "pica",
-          "name": "Pica",
-          "lonLat": [
-            -69.33,
-            -20.49
-          ],
-          "pop": 4700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Oasis of the desert"
+          "id": "saltpeter",
+          "richness": 5
         },
         {
-          "id": "camina",
-          "name": "Camiña",
-          "lonLat": [
-            -69.42,
-            -19.31
-          ],
-          "pop": 3200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "huara",
-          "name": "Huara",
-          "lonLat": [
-            -69.77,
-            -19.99
-          ],
-          "pop": 3200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "saltpeter",
-              "richness": 3
-            }
-          ]
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "iquique",
-          "name": "Iquique",
-          "lonLat": [
-            -70.14,
-            -20.21
-          ],
-          "pop": 3200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "saltpeter",
-              "richness": 4
-            }
-          ],
-          "note": "Fishers' coast over the great nitrate pampa"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "pozo-almonte",
-          "name": "Pozo Almonte",
-          "lonLat": [
-            -69.79,
-            -20.26
-          ],
-          "pop": 2400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "saltpeter",
-              "richness": 5
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
         }
       ],
       "landmarks": [

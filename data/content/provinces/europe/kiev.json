@@ -3,248 +3,140 @@
   "id": "kiev",
   "name": "Kiev",
   "holder": "lithuania",
-  "capital": "kiev",
+  "capital": "kyiv",
   "counties": [
     {
       "id": "bila-tserkva",
       "name": "Bila Tserkva",
       "terrain": "plains",
-      "capital": "belgorod-kievsky",
-      "towns": [
-        {
-          "id": "belgorod-kievsky",
-          "name": "Bilhorod",
-          "lonLat": [
-            30.2,
-            50.18
-          ],
-          "pop": 35900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Belgorod Kievsky, Vladimir's fortress town"
-        }
+      "seat": [
+        30.2,
+        50.18
       ],
-      "landmarks": []
+      "pop": 35900,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "kyiv",
       "name": "Kyiv",
       "terrain": "plains",
-      "capital": "kiev",
-      "towns": [
+      "seat": [
+        30.52,
+        50.45
+      ],
+      "pop": 143700,
+      "slots": 7,
+      "resources": [
         {
-          "id": "kiev",
-          "name": "Kiev",
-          "lonLat": [
-            30.52,
-            50.45
-          ],
-          "pop": 107800,
-          "slots": 9,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Kiev, the Mother of Rus cities, under Vladimir the Great"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "vyshhorod",
-          "name": "Vyshhorod",
-          "lonLat": [
-            30.47,
-            50.59
-          ],
-          "pop": 35900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Princes' stronghold above the Dnieper"
+          "id": "furs",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "novohrad-volynskyi",
       "name": "Novohrad-Volynskyi",
       "terrain": "plains",
-      "capital": "novohrad-volynskyi-seat",
-      "towns": [
-        {
-          "id": "novohrad-volynskyi-seat",
-          "name": "Novohrad-Volynskyi",
-          "lonLat": [
-            27.69,
-            50.78
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        27.69,
+        50.78
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "ovruch",
       "name": "Ovruch",
       "terrain": "forest",
-      "capital": "korosten",
-      "towns": [
+      "seat": [
+        28.65,
+        50.95
+      ],
+      "pop": 57400,
+      "slots": 6,
+      "resources": [
         {
-          "id": "korosten",
-          "name": "Korosten",
-          "lonLat": [
-            28.65,
-            50.95
-          ],
-          "pop": 28700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Iskorosten, Drevlian capital, with granite"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "ovruch",
-          "name": "Ovruch",
-          "lonLat": [
-            28.8,
-            51.32
-          ],
-          "pop": 28700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Vruchiy, with iron and pink quartzite"
+          "id": "furs",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "pereiaslav",
       "name": "Pereiaslav",
       "terrain": "plains",
-      "capital": "pereyaslav",
-      "towns": [
-        {
-          "id": "pereyaslav",
-          "name": "Pereiaslav",
-          "lonLat": [
-            31.45,
-            50.07
-          ],
-          "pop": 47900,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Pereyaslavl, Rus's steppe frontier"
-        }
+      "seat": [
+        31.45,
+        50.07
       ],
-      "landmarks": []
+      "pop": 47900,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "zhytomyr",
       "name": "Zhytomyr",
       "terrain": "forest",
-      "capital": "zhytomyr",
-      "towns": [
+      "seat": [
+        28.66,
+        50.25
+      ],
+      "pop": 36000,
+      "slots": 5,
+      "resources": [
         {
-          "id": "zhytomyr",
-          "name": "Zhytomyr",
-          "lonLat": [
-            28.66,
-            50.25
-          ],
-          "pop": 24000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Drevlian forest country"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "berdychiv",
-          "name": "Berdychiv",
-          "lonLat": [
-            28.65,
-            49.9
-          ],
-          "pop": 12000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

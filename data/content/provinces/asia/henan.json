@@ -9,49 +9,24 @@
       "id": "anyang",
       "name": "Anyang",
       "terrain": "plains",
-      "capital": "anyang",
-      "towns": [
+      "seat": [
+        114.35,
+        36.1
+      ],
+      "pop": 435200,
+      "slots": 6,
+      "resources": [
         {
-          "id": "anyang",
-          "name": "Anyang",
-          "lonLat": [
-            114.35,
-            36.1
-          ],
-          "pop": 261100,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Xiang prefecture, Shang dynasty's Yin ruins"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "puyang",
-          "name": "Puyang",
-          "lonLat": [
-            115.03,
-            35.76
-          ],
-          "pop": 174100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Yellow River channel city"
+          "id": "cotton",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -71,70 +46,24 @@
       "id": "kaifeng",
       "name": "Kaifeng",
       "terrain": "plains",
-      "capital": "kaifeng",
-      "towns": [
+      "seat": [
+        114.35,
+        34.8
+      ],
+      "pop": 4743800,
+      "slots": 9,
+      "resources": [
         {
-          "id": "kaifeng",
-          "name": "Kaifeng",
-          "lonLat": [
-            114.35,
-            34.8
-          ],
-          "pop": 4352100,
-          "slots": 12,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 3
-            }
-          ],
-          "note": "Bianjing, the Northern Song capital, perhaps the world's largest city"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "zhongmou",
-          "name": "Zhongmou",
-          "lonLat": [
-            114.02,
-            34.72
-          ],
-          "pop": 217600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Along the Canal east of Zhengzhou"
+          "id": "silk",
+          "richness": 3
         },
         {
-          "id": "chenliu",
-          "name": "Chenliu",
-          "lonLat": [
-            114.85,
-            34.78
-          ],
-          "pop": 174100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            }
-          ],
-          "note": "Grand Canal granary town"
+          "id": "fruit",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -154,111 +83,32 @@
       "id": "luoyang",
       "name": "Luoyang",
       "terrain": "hills",
-      "capital": "luoyang",
-      "towns": [
+      "seat": [
+        112.45,
+        34.62
+      ],
+      "pop": 1370900,
+      "slots": 10,
+      "resources": [
         {
-          "id": "luoyang",
-          "name": "Luoyang",
-          "lonLat": [
-            112.45,
-            34.62
-          ],
-          "pop": 652800,
-          "slots": 8,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "The Western Capital of the Song, ancient imperial seat"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "dengfeng",
-          "name": "Dengfeng",
-          "lonLat": [
-            113.09,
-            34.45
-          ],
-          "pop": 217600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 2
-            },
-            {
-              "id": "coal",
-              "richness": 2
-            }
-          ],
-          "note": "Songshan and Shaolin"
+          "id": "iron",
+          "richness": 3
         },
         {
-          "id": "gongyi",
-          "name": "Gongyi",
-          "lonLat": [
-            112.98,
-            34.75
-          ],
-          "pop": 217600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 2
-            }
-          ],
-          "note": "Imperial Song tombs"
+          "id": "stone",
+          "richness": 2
         },
         {
-          "id": "yanshi",
-          "name": "Yanshi",
-          "lonLat": [
-            112.79,
-            34.73
-          ],
-          "pop": 174100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            }
-          ],
-          "note": "Where the Luo meets the plain"
+          "id": "coal",
+          "richness": 2
         },
         {
-          "id": "yiyang-henan",
-          "name": "Yiyang",
-          "lonLat": [
-            112.15,
-            34.52
-          ],
-          "pop": 108800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ]
+          "id": "silk",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -298,537 +148,246 @@
       "id": "nanyang",
       "name": "Nanyang",
       "terrain": "plains",
-      "capital": "nanyang",
-      "towns": [
-        {
-          "id": "nanyang",
-          "name": "Nanyang",
-          "lonLat": [
-            112.53,
-            33
-          ],
-          "pop": 391700,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 3
-            }
-          ],
-          "note": "Deng prefecture, ancient ironworking centre"
-        },
-        {
-          "id": "dengzhou",
-          "name": "Dengzhou",
-          "lonLat": [
-            112.09,
-            32.69
-          ],
-          "pop": 195800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            }
-          ],
-          "note": "Xiangyang road"
-        },
-        {
-          "id": "zhenping",
-          "name": "Zhenping",
-          "lonLat": [
-            112.24,
-            33.04
-          ],
-          "pop": 108800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "xichuan",
-          "name": "Xichuan",
-          "lonLat": [
-            111.49,
-            33.14
-          ],
-          "pop": 108800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Danjiang valley"
-        }
+      "seat": [
+        112.53,
+        33
       ],
-      "landmarks": []
+      "pop": 805100,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 3
+        },
+        {
+          "id": "silk",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "sanmenxia",
       "name": "Sanmenxia",
       "terrain": "hills",
-      "capital": "shaanzhou",
-      "towns": [
-        {
-          "id": "shaanzhou",
-          "name": "Sanmenxia",
-          "lonLat": [
-            111.2,
-            34.77
-          ],
-          "pop": 152300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Shan, gateway to the Tong Pass road"
-        }
+      "seat": [
+        111.2,
+        34.77
       ],
-      "landmarks": []
+      "pop": 152300,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "gold",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "shangqiu",
       "name": "Shangqiu",
       "terrain": "plains",
-      "capital": "shangqiu",
-      "towns": [
-        {
-          "id": "shangqiu",
-          "name": "Shangqiu",
-          "lonLat": [
-            115.65,
-            34.41
-          ],
-          "pop": 391700,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            }
-          ],
-          "note": "Song prefecture, Yingtian Fu, the Southern Capital of the Song"
-        },
-        {
-          "id": "yongcheng",
-          "name": "Yongcheng",
-          "lonLat": [
-            116.45,
-            33.93
-          ],
-          "pop": 174100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "luyi",
-          "name": "Luyi",
-          "lonLat": [
-            115.49,
-            33.86
-          ],
-          "pop": 152300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            }
-          ],
-          "note": "Birthplace legend of Laozi"
-        }
+      "seat": [
+        115.65,
+        34.41
       ],
-      "landmarks": []
+      "pop": 718100,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "silk",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "xinxiang",
       "name": "Xinxiang",
       "terrain": "plains",
-      "capital": "xinxiang",
-      "towns": [
-        {
-          "id": "xinxiang",
-          "name": "Xinxiang",
-          "lonLat": [
-            113.88,
-            35.3
-          ],
-          "pop": 217600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            }
-          ],
-          "note": "Wei prefecture"
-        },
-        {
-          "id": "jiaozuo",
-          "name": "Jiaozuo",
-          "lonLat": [
-            113.24,
-            35.24
-          ],
-          "pop": 174100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Huaizhou, with coal for later"
-        },
-        {
-          "id": "huixian",
-          "name": "Huixian",
-          "lonLat": [
-            113.8,
-            35.46
-          ],
-          "pop": 130600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 3
-            }
-          ],
-          "note": "Taihang foothills"
-        }
+      "seat": [
+        113.88,
+        35.3
       ],
-      "landmarks": []
+      "pop": 522300,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "coal",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 3
+        },
+        {
+          "id": "flax",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "xinyang",
       "name": "Xinyang",
       "terrain": "hills",
-      "capital": "xinyang",
-      "towns": [
-        {
-          "id": "xinyang",
-          "name": "Xinyang",
-          "lonLat": [
-            114.07,
-            32.13
-          ],
-          "pop": 195800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "tea",
-              "richness": 2
-            }
-          ],
-          "note": "Xin prefecture at the Huai-Qinling divide"
-        },
-        {
-          "id": "gushi",
-          "name": "Gushi",
-          "lonLat": [
-            115.65,
-            32.17
-          ],
-          "pop": 174100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "shangcheng",
-          "name": "Shangcheng",
-          "lonLat": [
-            115.41,
-            31.8
-          ],
-          "pop": 130600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "tea",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Dabie mountain tea"
-        }
+      "seat": [
+        114.07,
+        32.13
       ],
-      "landmarks": []
+      "pop": 500500,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "tea",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "xuchang",
       "name": "Xuchang",
       "terrain": "plains",
-      "capital": "xuchang",
-      "towns": [
+      "seat": [
+        113.85,
+        34.03
+      ],
+      "pop": 565800,
+      "slots": 6,
+      "resources": [
         {
-          "id": "xuchang",
-          "name": "Xuchang",
-          "lonLat": [
-            113.85,
-            34.03
-          ],
-          "pop": 348200,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Xu prefecture, ancient Wei capital"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "yanling",
-          "name": "Yanling",
-          "lonLat": [
-            114.18,
-            34.1
-          ],
-          "pop": 217600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            }
-          ]
+          "id": "cotton",
+          "richness": 2
+        },
+        {
+          "id": "flax",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "zhengzhou",
       "name": "Zhengzhou",
       "terrain": "plains",
-      "capital": "zhengzhou",
-      "towns": [
-        {
-          "id": "zhengzhou",
-          "name": "Zhengzhou",
-          "lonLat": [
-            113.65,
-            34.75
-          ],
-          "pop": 261100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Zheng prefecture on the Yellow River plain"
-        }
+      "seat": [
+        113.65,
+        34.75
       ],
-      "landmarks": []
+      "pop": 261100,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "zhoukou",
       "name": "Zhoukou",
       "terrain": "plains",
-      "capital": "zhoukou",
-      "towns": [
+      "seat": [
+        114.65,
+        33.62
+      ],
+      "pop": 413400,
+      "slots": 5,
+      "resources": [
         {
-          "id": "zhoukou",
-          "name": "Zhoukou",
-          "lonLat": [
-            114.65,
-            33.62
-          ],
-          "pop": 261100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Chen prefecture on the Ying"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "xiangcheng",
-          "name": "Xiangcheng",
-          "lonLat": [
-            114.88,
-            33.85
-          ],
-          "pop": 152300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            }
-          ]
+          "id": "cotton",
+          "richness": 2
+        },
+        {
+          "id": "flax",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "zhumadian",
       "name": "Zhumadian",
       "terrain": "hills",
-      "capital": "zhumadian",
-      "towns": [
-        {
-          "id": "zhumadian",
-          "name": "Zhumadian",
-          "lonLat": [
-            114.02,
-            32.98
-          ],
-          "pop": 261100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Cai prefecture lands"
-        },
-        {
-          "id": "xincai",
-          "name": "Xincai",
-          "lonLat": [
-            114.98,
-            32.74
-          ],
-          "pop": 174100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "biyang",
-          "name": "Biyang",
-          "lonLat": [
-            113.26,
-            32.74
-          ],
-          "pop": 130600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        114.02,
+        32.98
       ],
-      "landmarks": []
+      "pop": 565800,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "rice",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

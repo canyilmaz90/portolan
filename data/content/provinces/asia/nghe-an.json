@@ -3,33 +3,26 @@
   "id": "nghe-an",
   "name": "Nghệ An",
   "holder": "dai-viet",
-  "capital": "vinh",
+  "capital": "nghe-an",
   "counties": [
     {
       "id": "ha-tinh",
       "name": "Hà Tĩnh",
       "terrain": "plains",
-      "capital": "ha-tinh",
-      "towns": [
+      "seat": [
+        105.9,
+        18.34
+      ],
+      "pop": 60900,
+      "slots": 3,
+      "resources": [
         {
-          "id": "ha-tinh",
-          "name": "Hà Tĩnh",
-          "lonLat": [
-            105.9,
-            18.34
-          ],
-          "pop": 60900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -49,73 +42,30 @@
       "id": "nghe-an",
       "name": "Nghệ An",
       "terrain": "plains",
-      "capital": "vinh",
-      "towns": [
-        {
-          "id": "vinh",
-          "name": "Vinh",
-          "lonLat": [
-            105.68,
-            18.67
-          ],
-          "pop": 52200,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Hoan Châu port on the Cả"
-        },
-        {
-          "id": "dien-chau",
-          "name": "Diễn Châu",
-          "lonLat": [
-            105.58,
-            19.03
-          ],
-          "pop": 52200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "do-luong",
-          "name": "Đô Lương",
-          "lonLat": [
-            105.3,
-            18.9
-          ],
-          "pop": 43500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        105.68,
+        18.67
       ],
-      "landmarks": []
+      "pop": 147900,
+      "slots": 6,
+      "port": [
+        105.68,
+        18.67
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

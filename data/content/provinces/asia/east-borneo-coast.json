@@ -3,98 +3,46 @@
   "id": "east-borneo-coast",
   "name": "Kutai and Paser",
   "holder": "brunei",
-  "capital": "tenggarong",
+  "capital": "kutai",
   "counties": [
     {
       "id": "kutai",
       "name": "Kutai",
       "terrain": "jungle",
-      "capital": "tenggarong",
-      "towns": [
+      "seat": [
+        116.99,
+        -0.42
+      ],
+      "pop": 44200,
+      "slots": 7,
+      "port": [
+        117.495,
+        0.13
+      ],
+      "resources": [
         {
-          "id": "tenggarong",
-          "name": "Tenggarong",
-          "lonLat": [
-            116.99,
-            -0.42
-          ],
-          "pop": 13600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Kutai Kartanegara"
+          "id": "coal",
+          "richness": 4
         },
         {
-          "id": "muara-kaman",
-          "name": "Muara Kaman",
-          "lonLat": [
-            116.73,
-            -0.21
-          ],
-          "pop": 13600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Kutai Martapura"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "samarinda",
-          "name": "Samarinda",
-          "lonLat": [
-            117.15,
-            -0.5
-          ],
-          "pop": 10200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Mahakam"
+          "id": "gold",
+          "richness": 3
         },
         {
-          "id": "bontang",
-          "name": "Bontang",
-          "lonLat": [
-            117.495,
-            0.13
-          ],
-          "pop": 6800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "petroleum",
-              "richness": 3
-            }
-          ],
-          "note": "Coast"
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "petroleum",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -114,32 +62,26 @@
       "id": "paser",
       "name": "Paser",
       "terrain": "jungle",
-      "capital": "balikpapan",
-      "towns": [
-        {
-          "id": "balikpapan",
-          "name": "Balikpapan",
-          "lonLat": [
-            116.83,
-            -1.265
-          ],
-          "pop": 8500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "petroleum",
-              "richness": 5
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Bay"
-        }
+      "seat": [
+        116.83,
+        -1.265
       ],
-      "landmarks": []
+      "pop": 8500,
+      "slots": 3,
+      "port": [
+        116.83,
+        -1.265
+      ],
+      "resources": [
+        {
+          "id": "petroleum",
+          "richness": 5
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

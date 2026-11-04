@@ -9,142 +9,40 @@
       "id": "lindi",
       "name": "Lindi and Mtwara",
       "terrain": "plains",
-      "capital": "lindi",
-      "towns": [
+      "seat": [
+        39.71,
+        -9.99
+      ],
+      "pop": 148900,
+      "slots": 9,
+      "port": [
+        39.49,
+        -8.955
+      ],
+      "resources": [
         {
-          "id": "kilwa-kisiwani",
-          "name": "Kilwa Kisiwani",
-          "lonLat": [
-            39.49,
-            -8.955
-          ],
-          "pop": 42500,
-          "slots": 6,
-          "port": true,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "ivory",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Kilwa on its island, gateway of the Zimbabwe gold trade"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "masasi",
-          "name": "Masasi",
-          "lonLat": [
-            38.8,
-            -10.72
-          ],
-          "pop": 29800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Makonde and Yao plateau farms"
+          "id": "gold",
+          "richness": 3
         },
         {
-          "id": "kilwa-kivinje",
-          "name": "Kilwa Kivinje",
-          "lonLat": [
-            39.435,
-            -8.755
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Mainland shore harbor"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "lindi",
-          "name": "Lindi",
-          "lonLat": [
-            39.71,
-            -9.99
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Lindi bay trading post"
+          "id": "timber",
+          "richness": 2
         },
         {
-          "id": "mtwara",
-          "name": "Mtwara",
-          "lonLat": [
-            40.18,
-            -10.27
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Natural harbor with Makonde hinterland"
+          "id": "ivory",
+          "richness": 2
         },
         {
-          "id": "songo-mnara",
-          "name": "Songo Mnara",
-          "lonLat": [
-            39.55,
-            -9.1
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Island town of stone houses"
+          "id": "salt",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -164,138 +62,44 @@
       "id": "pwani",
       "name": "Pwani",
       "terrain": "plains",
-      "capital": "dar",
-      "towns": [
+      "seat": [
+        39.28,
+        -6.82
+      ],
+      "pop": 136100,
+      "slots": 9,
+      "port": [
+        38.9,
+        -6.44
+      ],
+      "resources": [
         {
-          "id": "bagamoyo",
-          "name": "Bagamoyo",
-          "lonLat": [
-            38.9,
-            -6.44
-          ],
-          "pop": 29800,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "ivory",
-              "richness": 2
-            }
-          ],
-          "note": "Mbwamaji harbor, later the caravan terminus"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "kilwa-kisiwani-pwani",
-          "name": "Mafia Island Kua",
-          "lonLat": [
-            39.67,
-            -7.9
-          ],
-          "pop": 29800,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Kua on Juani, a trading town"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "rufiji-delta",
-          "name": "Rufiji Delta",
-          "lonLat": [
-            39.3,
-            -7.85
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Mangrove delta, timber for dhows"
+          "id": "fruit",
+          "richness": 2
         },
         {
-          "id": "kaole",
-          "name": "Kaole",
-          "lonLat": [
-            38.91,
-            -6.43
-          ],
-          "pop": 19100,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Old coast town with a coral mosque"
+          "id": "ivory",
+          "richness": 2
         },
         {
-          "id": "kisarawe",
-          "name": "Kisarawe",
-          "lonLat": [
-            39.05,
-            -6.92
-          ],
-          "pop": 19100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Zaramo hinterland farms"
+          "id": "salt",
+          "richness": 2
         },
         {
-          "id": "dar",
-          "name": "Dar es Salaam",
-          "lonLat": [
-            39.28,
-            -6.82
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Mzizima, a fishing village"
+          "id": "rice",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
         }
       ],
       "landmarks": [

@@ -9,120 +9,47 @@
       "id": "novi-sad",
       "name": "Novi Sad",
       "terrain": "plains",
-      "capital": "novi-sad",
-      "towns": [
-        {
-          "id": "novi-sad",
-          "name": "Novi Sad",
-          "lonLat": [
-            19.84,
-            45.25
-          ],
-          "pop": 14600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Danube bluff opposite Petrovaradin"
-        },
-        {
-          "id": "backa-palanka",
-          "name": "Bačka Palanka",
-          "lonLat": [
-            19.39,
-            45.25
-          ],
-          "pop": 14600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "becej",
-          "name": "Bečej",
-          "lonLat": [
-            20.04,
-            45.62
-          ],
-          "pop": 14600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        19.84,
+        45.25
       ],
-      "landmarks": []
+      "pop": 43800,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "subotica",
       "name": "Subotica",
       "terrain": "plains",
-      "capital": "subotica",
-      "towns": [
+      "seat": [
+        19.67,
+        46.1
+      ],
+      "pop": 29200,
+      "slots": 5,
+      "resources": [
         {
-          "id": "subotica",
-          "name": "Subotica",
-          "lonLat": [
-            19.67,
-            46.1
-          ],
-          "pop": 14600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "sombor",
-          "name": "Sombor",
-          "lonLat": [
-            19.11,
-            45.77
-          ],
-          "pop": 14600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

@@ -3,122 +3,38 @@
   "id": "badakhshan",
   "name": "Badakhshan",
   "holder": "timurids",
-  "capital": "fayzabad",
+  "capital": "faizabad",
   "counties": [
     {
       "id": "faizabad",
       "name": "Faizabad",
       "terrain": "mountains",
-      "capital": "fayzabad",
-      "towns": [
+      "seat": [
+        70.57,
+        37.12
+      ],
+      "pop": 40400,
+      "slots": 8,
+      "resources": [
         {
-          "id": "fayzabad",
-          "name": "Fayzabad",
-          "lonLat": [
-            70.57,
-            37.12
-          ],
-          "pop": 17800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "gems",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Capital in the Kokcha valley"
+          "id": "gems",
+          "richness": 5
         },
         {
-          "id": "jurm",
-          "name": "Jurm",
-          "lonLat": [
-            70.82,
-            36.85
-          ],
-          "pop": 7000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gems",
-              "richness": 4
-            },
-            {
-              "id": "silver",
-              "richness": 2
-            }
-          ],
-          "note": "Lapis lazuli and ruby country"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "sar-e-sang",
-          "name": "Sar-e-Sang",
-          "lonLat": [
-            70.65,
-            36.17
-          ],
-          "pop": 5200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gems",
-              "richness": 5
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Lapis lazuli mines since antiquity"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "baharak",
-          "name": "Baharak",
-          "lonLat": [
-            70.55,
-            36.97
-          ],
-          "pop": 5200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Kokcha valley"
+          "id": "silver",
+          "richness": 2
         },
         {
-          "id": "keshm",
-          "name": "Keshm",
-          "lonLat": [
-            70.72,
-            36.55
-          ],
-          "pop": 5200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "gems",
-              "richness": 2
-            }
-          ],
-          "note": "Upper Kokcha"
+          "id": "stone",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -138,119 +54,38 @@
       "id": "khorog",
       "name": "Khorog",
       "terrain": "mountains",
-      "capital": "khorog",
-      "towns": [
-        {
-          "id": "khorog",
-          "name": "Khorog",
-          "lonLat": [
-            71.55,
-            37.49
-          ],
-          "pop": 7000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "gems",
-              "richness": 2
-            }
-          ],
-          "note": "Gorno-Badakhshan, on the Panj and Gunt"
-        },
-        {
-          "id": "vanj",
-          "name": "Vanj",
-          "lonLat": [
-            71.45,
-            38.35
-          ],
-          "pop": 5200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Upper Panj valleys"
-        },
-        {
-          "id": "ishkoshim",
-          "name": "Ishkoshim",
-          "lonLat": [
-            71.59,
-            36.725
-          ],
-          "pop": 4500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "gems",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Wakhan gateway, Oxus crossing"
-        },
-        {
-          "id": "rushon",
-          "name": "Rushon",
-          "lonLat": [
-            71.595,
-            37.88
-          ],
-          "pop": 4500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "gems",
-              "richness": 3
-            }
-          ],
-          "note": "Pamir valley of famed spinel"
-        }
+      "seat": [
+        71.55,
+        37.49
       ],
-      "landmarks": []
+      "pop": 21200,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "gems",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "wakhan",
       "name": "Wakhan",
       "terrain": "mountains",
-      "capital": "wakhan-seat",
-      "towns": [
-        {
-          "id": "wakhan-seat",
-          "name": "Wakhan",
-          "lonLat": [
-            73.29,
-            37.14
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        73.29,
+        37.14
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

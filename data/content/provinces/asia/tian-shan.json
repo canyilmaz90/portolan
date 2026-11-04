@@ -9,49 +9,24 @@
       "id": "at-bashy",
       "name": "At-Bashy",
       "terrain": "mountains",
-      "capital": "at-bashi",
-      "towns": [
+      "seat": [
+        75.8,
+        41.17
+      ],
+      "pop": 7600,
+      "slots": 4,
+      "resources": [
         {
-          "id": "at-bashi",
-          "name": "At-Bashi",
-          "lonLat": [
-            75.8,
-            41.17
-          ],
-          "pop": 3800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "horses",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Pasture valley and trade road"
+          "id": "horses",
+          "richness": 3
         },
         {
-          "id": "tash-rabat",
-          "name": "Tash Rabat",
-          "lonLat": [
-            75.28,
-            40.82
-          ],
-          "pop": 3800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Silk Road pass caravanserai"
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -71,70 +46,28 @@
       "id": "issyk-kul",
       "name": "Issyk-Kul",
       "terrain": "mountains",
-      "capital": "kemin",
-      "towns": [
+      "seat": [
+        75.7,
+        42.78
+      ],
+      "pop": 16100,
+      "slots": 6,
+      "resources": [
         {
-          "id": "kemin",
-          "name": "Kemin",
-          "lonLat": [
-            75.7,
-            42.78
-          ],
-          "pop": 5600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Upper Chu valley"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "cholpon-ata",
-          "name": "Cholpon-Ata",
-          "lonLat": [
-            77.07,
-            42.65
-          ],
-          "pop": 5600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Northern shore petroglyphs"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "balykchy",
-          "name": "Balykchy",
-          "lonLat": [
-            76.2,
-            42.46
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Western end of the lake"
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -154,142 +87,53 @@
       "id": "karakol",
       "name": "Karakol",
       "terrain": "mountains",
-      "capital": "karakol",
-      "towns": [
-        {
-          "id": "karakol",
-          "name": "Karakol",
-          "lonLat": [
-            78.4,
-            42.5
-          ],
-          "pop": 7700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Eastern lake basin"
-        },
-        {
-          "id": "tamga",
-          "name": "Tamga",
-          "lonLat": [
-            77.57,
-            42.15
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "South shore grazing"
-        },
-        {
-          "id": "barskoon",
-          "name": "Barskoon",
-          "lonLat": [
-            77.7,
-            42.15
-          ],
-          "pop": 3800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Mountain stream and gold"
-        }
+      "seat": [
+        78.4,
+        42.5
       ],
-      "landmarks": []
+      "pop": 16400,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "gold",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "murghab",
       "name": "Murghab",
       "terrain": "plateau",
-      "capital": "murghab",
-      "towns": [
+      "seat": [
+        73.97,
+        38.17
+      ],
+      "pop": 8000,
+      "slots": 5,
+      "resources": [
         {
-          "id": "murghab",
-          "name": "Murghab",
-          "lonLat": [
-            73.97,
-            38.17
-          ],
-          "pop": 3500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 3
-            }
-          ],
-          "note": "High Pamir plateau, caravans for Kashgar"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "karakul",
-          "name": "Karakul",
-          "lonLat": [
-            73.55,
-            39
-          ],
-          "pop": 2800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 1
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "High lake on the road to China"
+          "id": "horses",
+          "richness": 3
         },
         {
-          "id": "bulunkul",
-          "name": "Bulunkul",
-          "lonLat": [
-            72.785,
-            37.725
-          ],
-          "pop": 1700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "gems",
-              "richness": 1
-            }
-          ],
-          "note": "Lake high in the Pamirs"
+          "id": "fish",
+          "richness": 1
+        },
+        {
+          "id": "gems",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -309,52 +153,26 @@
       "id": "naryn",
       "name": "Naryn",
       "terrain": "mountains",
-      "capital": "naryn",
-      "towns": [
+      "seat": [
+        76,
+        41.43
+      ],
+      "pop": 10500,
+      "slots": 5,
+      "resources": [
         {
-          "id": "naryn",
-          "name": "Naryn",
-          "lonLat": [
-            76,
-            41.43
-          ],
-          "pop": 5600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "horses",
-              "richness": 3
-            }
-          ],
-          "note": "High pasture of the Tien Shan"
+          "id": "livestock",
+          "richness": 4
         },
         {
-          "id": "kochkor",
-          "name": "Kochkor",
-          "lonLat": [
-            75.75,
-            42.22
-          ],
-          "pop": 4900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Jailoo transhumance valley"
+          "id": "horses",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

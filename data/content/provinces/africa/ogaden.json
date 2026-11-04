@@ -9,115 +9,26 @@
       "id": "gode",
       "name": "Gode",
       "terrain": "desert",
-      "capital": "gode",
-      "towns": [
-        {
-          "id": "degehabur",
-          "name": "Degehabur",
-          "lonLat": [
-            43.57,
-            8.22
-          ],
-          "pop": 31900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "gode",
-          "name": "Gode",
-          "lonLat": [
-            43.55,
-            5.95
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "On the Shebelle"
-        },
-        {
-          "id": "kelafo",
-          "name": "Kelafo",
-          "lonLat": [
-            44.34,
-            5.6
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "kebri-dahar",
-          "name": "Kebri Dahar",
-          "lonLat": [
-            44.28,
-            6.74
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "mustahil",
-          "name": "Mustahil",
-          "lonLat": [
-            44.76,
-            5.25
-          ],
-          "pop": 17000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "imi",
-          "name": "Imi",
-          "lonLat": [
-            42.17,
-            6.46
-          ],
-          "pop": 17000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        43.55,
+        5.95
       ],
-      "landmarks": []
+      "pop": 129800,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 1
+        },
+        {
+          "id": "grain",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

@@ -3,170 +3,67 @@
   "id": "chimu",
   "name": "Chimor",
   "holder": "inca",
-  "capital": "chiclayo",
+  "capital": "lambayeque",
   "counties": [
     {
       "id": "huamachuco",
       "name": "Huamachuco",
       "terrain": "desert",
-      "capital": "huamachuco",
-      "towns": [
-        {
-          "id": "huamachuco",
-          "name": "Huamachuco",
-          "lonLat": [
-            -78.05,
-            -7.82
-          ],
-          "pop": 23700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 1
-            }
-          ],
-          "note": "Highland Wari-Huamachuco fortress country"
-        }
+      "seat": [
+        -78.05,
+        -7.82
       ],
-      "landmarks": []
+      "pop": 23700,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "gold",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "lambayeque",
       "name": "Lambayeque",
       "terrain": "desert",
-      "capital": "chiclayo",
-      "towns": [
+      "seat": [
+        -79.84,
+        -6.77
+      ],
+      "pop": 197600,
+      "slots": 10,
+      "port": [
+        -79.93,
+        -6.84
+      ],
+      "resources": [
         {
-          "id": "tucume",
-          "name": "Túcume",
-          "lonLat": [
-            -79.84,
-            -6.51
-          ],
-          "pop": 47500,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "copper",
-              "richness": 2
-            }
-          ],
-          "note": "Sicán capital with its great pyramids"
+          "id": "gold",
+          "richness": 5
         },
         {
-          "id": "chiclayo",
-          "name": "Chiclayo",
-          "lonLat": [
-            -79.84,
-            -6.77
-          ],
-          "pop": 39500,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 3
-            }
-          ],
-          "note": "Lambayeque valley, home of the Sicán"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "batan-grande",
-          "name": "Batán Grande",
-          "lonLat": [
-            -79.6,
-            -6.4
-          ],
-          "pop": 39500,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 5
-            },
-            {
-              "id": "copper",
-              "richness": 3
-            }
-          ],
-          "note": "Sicán gold and arsenical-bronze works"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "lambayeque-peru",
-          "name": "Lambayeque",
-          "lonLat": [
-            -79.91,
-            -6.7
-          ],
-          "pop": 31600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Irrigated fields of the Sicán"
+          "id": "cotton",
+          "richness": 3
         },
         {
-          "id": "ferrenafe",
-          "name": "Ferreñafe",
-          "lonLat": [
-            -79.79,
-            -6.64
-          ],
-          "pop": 23700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 3
-            }
-          ],
-          "note": "Lambayeque valley"
+          "id": "copper",
+          "richness": 3
         },
         {
-          "id": "pimentel",
-          "name": "Pimentel",
-          "lonLat": [
-            -79.93,
-            -6.84
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Reed-boat fishing coast"
+          "id": "salt",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -186,252 +83,77 @@
       "id": "piura",
       "name": "Piura",
       "terrain": "desert",
-      "capital": "piura-peru",
-      "towns": [
-        {
-          "id": "piura-peru",
-          "name": "Piura",
-          "lonLat": [
-            -80.63,
-            -5.19
-          ],
-          "pop": 31600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "cotton",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Tallán lands in the Piura valley"
-        },
-        {
-          "id": "huancabamba",
-          "name": "Huancabamba",
-          "lonLat": [
-            -79.45,
-            -5.24
-          ],
-          "pop": 31600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Highland lakes, sacred healing site"
-        },
-        {
-          "id": "sullana",
-          "name": "Sullana",
-          "lonLat": [
-            -80.68,
-            -4.9
-          ],
-          "pop": 23700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 3
-            }
-          ],
-          "note": "Chira valley"
-        },
-        {
-          "id": "paita-peru",
-          "name": "Paita",
-          "lonLat": [
-            -81.1,
-            -5.09
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "pearls",
-              "richness": 2
-            }
-          ],
-          "note": "Tallán fishers"
-        },
-        {
-          "id": "sechura-peru",
-          "name": "Sechura",
-          "lonLat": [
-            -80.82,
-            -5.56
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Sechura desert shore"
-        },
-        {
-          "id": "talara-peru",
-          "name": "Talara",
-          "lonLat": [
-            -81.27,
-            -4.58
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "petroleum",
-              "richness": 5
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Tar seeps on the Brea coast"
-        }
+      "seat": [
+        -80.63,
+        -5.19
       ],
-      "landmarks": []
+      "pop": 131200,
+      "slots": 9,
+      "port": [
+        -81.1,
+        -5.09
+      ],
+      "resources": [
+        {
+          "id": "petroleum",
+          "richness": 5
+        },
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "cotton",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "gold",
+          "richness": 2
+        },
+        {
+          "id": "pearls",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "trujillo-peru",
       "name": "Trujillo",
       "terrain": "desert",
-      "capital": "chan-chan",
-      "towns": [
+      "seat": [
+        -79.07,
+        -8.11
+      ],
+      "pop": 134400,
+      "slots": 9,
+      "port": [
+        -79.12,
+        -8.08
+      ],
+      "resources": [
         {
-          "id": "chan-chan",
-          "name": "Chan Chan",
-          "lonLat": [
-            -79.07,
-            -8.11
-          ],
-          "pop": 47500,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Adobe capital of the rising Chimú, near Moche's old centers"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "chicama",
-          "name": "Chicama",
-          "lonLat": [
-            -79.15,
-            -7.85
-          ],
-          "pop": 31600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 3
-            }
-          ],
-          "note": "Irrigated valley"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "trujillo-peru",
-          "name": "Trujillo",
-          "lonLat": [
-            -79.03,
-            -8.11
-          ],
-          "pop": 23700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Moche valley fields beside Chan Chan"
+          "id": "cotton",
+          "richness": 3
         },
         {
-          "id": "huanchaco",
-          "name": "Huanchaco",
-          "lonLat": [
-            -79.12,
-            -8.08
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Reed-boat fishermen"
-        },
-        {
-          "id": "pacasmayo",
-          "name": "Pacasmayo",
-          "lonLat": [
-            -79.575,
-            -7.4
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Jequetepeque coast"
+          "id": "salt",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -451,53 +173,30 @@
       "id": "tumbes",
       "name": "Tumbes",
       "terrain": "desert",
-      "capital": "tumbes-peru",
-      "towns": [
+      "seat": [
+        -80.45,
+        -3.57
+      ],
+      "pop": 28500,
+      "slots": 5,
+      "port": [
+        -80.67,
+        -3.68
+      ],
+      "resources": [
         {
-          "id": "tumbes-peru",
-          "name": "Tumbes",
-          "lonLat": [
-            -80.45,
-            -3.57
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Tumpis mangroves and rivers"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "zorritos-peru",
-          "name": "Zorritos",
-          "lonLat": [
-            -80.67,
-            -3.68
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "petroleum",
-              "richness": 2
-            }
-          ],
-          "note": "Pacific shore with oil seeps"
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "petroleum",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

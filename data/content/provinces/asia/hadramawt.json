@@ -9,143 +9,53 @@
       "id": "mukalla",
       "name": "Mukalla",
       "terrain": "desert",
-      "capital": "mukalla",
-      "towns": [
+      "seat": [
+        49.13,
+        14.54
+      ],
+      "pop": 16500,
+      "slots": 6,
+      "port": [
+        49.61,
+        14.76
+      ],
+      "resources": [
         {
-          "id": "shihr",
-          "name": "Ash Shihr",
-          "lonLat": [
-            49.61,
-            14.76
-          ],
-          "pop": 11000,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "incense",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Frankincense and fish port of Hadramawt"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "mukalla",
-          "name": "Mukalla",
-          "lonLat": [
-            49.13,
-            14.54
-          ],
-          "pop": 5500,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "incense",
-              "richness": 1
-            }
-          ],
-          "note": "Fishing port of Hadramawt"
+          "id": "incense",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "seiyun",
       "name": "Seiyun",
       "terrain": "desert",
-      "capital": "seiyun",
-      "towns": [
+      "seat": [
+        48.79,
+        15.94
+      ],
+      "pop": 32000,
+      "slots": 7,
+      "resources": [
         {
-          "id": "seiyun",
-          "name": "Seiyun",
-          "lonLat": [
-            48.79,
-            15.94
-          ],
-          "pop": 13300,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Hadramawt's inland capital of mud-brick towers"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "shibam",
-          "name": "Shibam",
-          "lonLat": [
-            48.63,
-            15.93
-          ],
-          "pop": 8800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Mud-brick skyscraper city of the wadi"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "tarim",
-          "name": "Tarim",
-          "lonLat": [
-            49,
-            16.05
-          ],
-          "pop": 7700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "incense",
-              "richness": 1
-            }
-          ],
-          "note": "City of scholars and mud-brick mosques"
+          "id": "incense",
+          "richness": 1
         },
         {
-          "id": "tarim-sayun",
-          "name": "Sah",
-          "lonLat": [
-            48.9,
-            15.98
-          ],
-          "pop": 2200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ]
+          "id": "livestock",
+          "richness": 1
         }
       ],
       "landmarks": [

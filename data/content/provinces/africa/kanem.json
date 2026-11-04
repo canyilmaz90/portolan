@@ -3,123 +3,53 @@
   "id": "kanem",
   "name": "Kanem",
   "holder": "bulala",
-  "capital": "mao",
+  "capital": "kanem",
   "counties": [
     {
       "id": "barh-el-gazel",
       "name": "Barh el Gazel",
       "terrain": "desert",
-      "capital": "moussoro",
-      "towns": [
+      "seat": [
+        16.49,
+        13.64
+      ],
+      "pop": 30900,
+      "slots": 4,
+      "resources": [
         {
-          "id": "moussoro",
-          "name": "Moussoro",
-          "lonLat": [
-            16.49,
-            13.64
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Wells and herds of the Bahr el Ghazal"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "salal",
-          "name": "Salal",
-          "lonLat": [
-            17.08,
-            14.3
-          ],
-          "pop": 10300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "salt",
+          "richness": 1
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "kanem",
       "name": "Kanem",
       "terrain": "desert",
-      "capital": "mao",
-      "towns": [
-        {
-          "id": "mao",
-          "name": "Mao",
-          "lonLat": [
-            15.31,
-            14.12
-          ],
-          "pop": 46400,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Njimi, seat of the mais of Kanem, over the Sahara trade"
-        },
-        {
-          "id": "nokou",
-          "name": "Nokou",
-          "lonLat": [
-            14.79,
-            14.58
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "mondo",
-          "name": "Mondo",
-          "lonLat": [
-            15.45,
-            14.6
-          ],
-          "pop": 15500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        15.31,
+        14.12
       ],
-      "landmarks": []
+      "pop": 82500,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "horses",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

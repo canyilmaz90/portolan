@@ -9,533 +9,162 @@
       "id": "gjilan",
       "name": "Gjilan",
       "terrain": "plains",
-      "capital": "gjilan",
-      "towns": [
-        {
-          "id": "gjilan",
-          "name": "Gjilan",
-          "lonLat": [
-            21.47,
-            42.46
-          ],
-          "pop": 9100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "silver",
-              "richness": 3
-            }
-          ],
-          "note": "Gnjilane"
-        },
-        {
-          "id": "kamenica",
-          "name": "Kamenica",
-          "lonLat": [
-            21.58,
-            42.58
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Binačka Morava"
-        },
-        {
-          "id": "viti",
-          "name": "Viti",
-          "lonLat": [
-            21.36,
-            42.32
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 1
-            }
-          ],
-          "note": "Southern plain"
-        },
-        {
-          "id": "presevo",
-          "name": "Preševo",
-          "lonLat": [
-            21.6,
-            42.375
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Morava corridor"
-        }
+      "seat": [
+        21.47,
+        42.46
       ],
-      "landmarks": []
+      "pop": 23800,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "silver",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "metohija",
       "name": "Metohija",
       "terrain": "plains",
-      "capital": "peja",
-      "towns": [
-        {
-          "id": "peja",
-          "name": "Peja",
-          "lonLat": [
-            20.29,
-            42.66
-          ],
-          "pop": 9100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Peć, seat of a future patriarchate"
-        },
-        {
-          "id": "gjakova",
-          "name": "Gjakova",
-          "lonLat": [
-            20.43,
-            42.38
-          ],
-          "pop": 9100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Đakovica"
-        },
-        {
-          "id": "klina",
-          "name": "Klina",
-          "lonLat": [
-            20.57,
-            42.62
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Beli Drim"
-        },
-        {
-          "id": "istog",
-          "name": "Istog",
-          "lonLat": [
-            20.49,
-            42.78
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Source of the Istok"
-        },
-        {
-          "id": "decan",
-          "name": "Deçan",
-          "lonLat": [
-            20.29,
-            42.54
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Valley of the Bistrica"
-        }
+      "seat": [
+        20.29,
+        42.66
       ],
-      "landmarks": []
+      "pop": 32900,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "mitrovica",
       "name": "Mitrovica",
       "terrain": "mountains",
-      "capital": "mitrovica",
-      "towns": [
-        {
-          "id": "mitrovica",
-          "name": "Mitrovica",
-          "lonLat": [
-            20.87,
-            42.89
-          ],
-          "pop": 9100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "silver",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Ibar crossing, with Trepča lead and silver mines"
-        },
-        {
-          "id": "vushtrri",
-          "name": "Vushtrri",
-          "lonLat": [
-            20.97,
-            42.82
-          ],
-          "pop": 9100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Vučitrn"
-        },
-        {
-          "id": "zvecan",
-          "name": "Zvečan",
-          "lonLat": [
-            20.84,
-            42.91
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Early fortress above the Ibar"
-        },
-        {
-          "id": "podujevo",
-          "name": "Podujevo",
-          "lonLat": [
-            21.065,
-            42.935
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Northern Kosovo plain"
-        },
-        {
-          "id": "leposavic",
-          "name": "Leposavić",
-          "lonLat": [
-            20.8,
-            43.1
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Upper Ibar"
-        }
+      "seat": [
+        20.87,
+        42.89
       ],
-      "landmarks": []
+      "pop": 35300,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "silver",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "pristina",
       "name": "Pristina",
       "terrain": "plains",
-      "capital": "pristina",
-      "towns": [
-        {
-          "id": "pristina",
-          "name": "Pristina",
-          "lonLat": [
-            21.17,
-            42.66
-          ],
-          "pop": 12200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Priština, on the Kosovo plain"
-        },
-        {
-          "id": "lipjan",
-          "name": "Lipjan",
-          "lonLat": [
-            21.12,
-            42.52
-          ],
-          "pop": 9100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 1
-            }
-          ],
-          "note": "Ulpiana"
-        },
-        {
-          "id": "gracanica-kosovo",
-          "name": "Gračanica",
-          "lonLat": [
-            21.19,
-            42.6
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Kosovo field villages"
-        },
-        {
-          "id": "ferizaj",
-          "name": "Ferizaj",
-          "lonLat": [
-            21.055,
-            42.385
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Southern Kosovo plain"
-        },
-        {
-          "id": "janjevo",
-          "name": "Janjevo",
-          "lonLat": [
-            21.27,
-            42.52
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "silver",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Saxon-miner country"
-        }
+      "seat": [
+        21.17,
+        42.66
       ],
-      "landmarks": []
+      "pop": 38400,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "silver",
+          "richness": 2
+        },
+        {
+          "id": "wine",
+          "richness": 1
+        },
+        {
+          "id": "timber",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "prizren",
       "name": "Prizren",
       "terrain": "mountains",
-      "capital": "prizren",
-      "towns": [
-        {
-          "id": "prizren",
-          "name": "Prizren",
-          "lonLat": [
-            20.74,
-            42.21
-          ],
-          "pop": 21300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 3
-            }
-          ],
-          "note": "Prizren, Byzantine and Bulgarian stronghold on the Bistrica"
-        },
-        {
-          "id": "suhareke",
-          "name": "Suharekë",
-          "lonLat": [
-            20.83,
-            42.36
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Vineyards of the Bela Crkva"
-        },
-        {
-          "id": "dragash",
-          "name": "Dragash",
-          "lonLat": [
-            20.65,
-            42.06
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Šar mountain pastures"
-        },
-        {
-          "id": "rahovec",
-          "name": "Rahovec",
-          "lonLat": [
-            20.715,
-            42.375
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Orahovac vines"
-        }
+      "seat": [
+        20.74,
+        42.21
       ],
-      "landmarks": []
+      "pop": 37200,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

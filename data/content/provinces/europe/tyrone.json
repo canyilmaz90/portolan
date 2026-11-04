@@ -3,126 +3,38 @@
   "id": "tyrone",
   "name": "Tír Eoghain",
   "holder": "tir-eoghain",
-  "capital": "omagh",
+  "capital": "tyrone",
   "counties": [
     {
       "id": "armagh",
       "name": "Armagh",
       "terrain": "plains",
-      "capital": "armagh",
-      "towns": [
+      "seat": [
+        -6.65,
+        54.35
+      ],
+      "pop": 38200,
+      "slots": 8,
+      "resources": [
         {
-          "id": "armagh",
-          "name": "Armagh",
-          "lonLat": [
-            -6.65,
-            54.35
-          ],
-          "pop": 11400,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Ard Mhacha, St Patrick's primatial see"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "newry",
-          "name": "Newry",
-          "lonLat": [
-            -6.35,
-            54.18
-          ],
-          "pop": 7700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Pass between the Mourne and Gullion"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "portadown",
-          "name": "Portadown",
-          "lonLat": [
-            -6.44,
-            54.43
-          ],
-          "pop": 7700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Bann river crossing"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "lurgan",
-          "name": "Lurgan",
-          "lonLat": [
-            -6.33,
-            54.47
-          ],
-          "pop": 6400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "flax",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Lough Neagh's south shore"
+          "id": "flax",
+          "richness": 3
         },
         {
-          "id": "keady",
-          "name": "Keady",
-          "lonLat": [
-            -6.7,
-            54.25
-          ],
-          "pop": 5000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Drumlin farms"
+          "id": "fish",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -142,228 +54,59 @@
       "id": "londonderry",
       "name": "Londonderry",
       "terrain": "hills",
-      "capital": "derry",
-      "towns": [
-        {
-          "id": "derry",
-          "name": "Derry",
-          "lonLat": [
-            -7.32,
-            54.99
-          ],
-          "pop": 7700,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Doire, Columba's monastic oak grove"
-        },
-        {
-          "id": "coleraine",
-          "name": "Coleraine",
-          "lonLat": [
-            -6.67,
-            55.13
-          ],
-          "pop": 6400,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Bann salmon fishery"
-        },
-        {
-          "id": "limavady",
-          "name": "Limavady",
-          "lonLat": [
-            -6.95,
-            55.05
-          ],
-          "pop": 6400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Roe valley, O'Cahan's seat"
-        },
-        {
-          "id": "magherafelt",
-          "name": "Magherafelt",
-          "lonLat": [
-            -6.61,
-            54.75
-          ],
-          "pop": 6400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "flax",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Moyola valley"
-        },
-        {
-          "id": "portstewart",
-          "name": "Portstewart",
-          "lonLat": [
-            -6.72,
-            55.185
-          ],
-          "pop": 3900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            }
-          ],
-          "note": "Strand coast"
-        }
+      "seat": [
+        -7.32,
+        54.99
       ],
-      "landmarks": []
+      "pop": 30800,
+      "slots": 8,
+      "port": [
+        -7.32,
+        54.99
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "flax",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "tyrone",
       "name": "Tyrone",
       "terrain": "hills",
-      "capital": "omagh",
-      "towns": [
-        {
-          "id": "dungannon",
-          "name": "Dungannon",
-          "lonLat": [
-            -6.77,
-            54.5
-          ],
-          "pop": 7700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Dún Geanainn, seat of the O'Neills"
-        },
-        {
-          "id": "omagh",
-          "name": "Omagh",
-          "lonLat": [
-            -7.3,
-            54.6
-          ],
-          "pop": 6400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Strule"
-        },
-        {
-          "id": "cookstown",
-          "name": "Cookstown",
-          "lonLat": [
-            -6.75,
-            54.65
-          ],
-          "pop": 6400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            }
-          ],
-          "note": "Lough Neagh west"
-        },
-        {
-          "id": "clogher",
-          "name": "Clogher",
-          "lonLat": [
-            -7.18,
-            54.41
-          ],
-          "pop": 6400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Oldest see in Ulster, an Airgíalla seat"
-        },
-        {
-          "id": "strabane",
-          "name": "Strabane",
-          "lonLat": [
-            -7.46,
-            54.83
-          ],
-          "pop": 5000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "flax",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Foyle tributary"
-        }
+      "seat": [
+        -7.3,
+        54.6
       ],
-      "landmarks": []
+      "pop": 31900,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "flax",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

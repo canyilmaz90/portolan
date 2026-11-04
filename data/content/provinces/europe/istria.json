@@ -9,103 +9,55 @@
       "id": "porec",
       "name": "Poreč",
       "terrain": "hills",
-      "capital": "porec",
-      "towns": [
+      "seat": [
+        13.6,
+        45.23
+      ],
+      "pop": 14600,
+      "slots": 4,
+      "port": [
+        13.6,
+        45.23
+      ],
+      "resources": [
         {
-          "id": "porec",
-          "name": "Poreč",
-          "lonLat": [
-            13.6,
-            45.23
-          ],
-          "pop": 7300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ]
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "rovinj",
-          "name": "Rovinj",
-          "lonLat": [
-            13.64,
-            45.08
-          ],
-          "pop": 7300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ]
+          "id": "olive-oil",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "pula",
       "name": "Pula",
       "terrain": "hills",
-      "capital": "pula",
-      "towns": [
+      "seat": [
+        13.85,
+        44.87
+      ],
+      "pop": 16400,
+      "slots": 4,
+      "port": [
+        13.85,
+        44.87
+      ],
+      "resources": [
         {
-          "id": "pula",
-          "name": "Pula",
-          "lonLat": [
-            13.85,
-            44.87
-          ],
-          "pop": 10900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 3
-            }
-          ],
-          "note": "Roman harbor with an arena"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "labin",
-          "name": "Labin",
-          "lonLat": [
-            14.12,
-            45.09
-          ],
-          "pop": 5500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ]
+          "id": "stone",
+          "richness": 3
+        },
+        {
+          "id": "coal",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

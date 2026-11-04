@@ -3,111 +3,77 @@
   "id": "settsu",
   "name": "Settsu",
   "holder": "hosokawa",
-  "capital": "kobe",
+  "capital": "settsu",
   "counties": [
     {
       "id": "awaji",
       "name": "Awaji",
       "terrain": "hills",
-      "capital": "awaji",
-      "towns": [
-        {
-          "id": "awaji",
-          "name": "Awaji",
-          "lonLat": [
-            134.865,
-            34.5
-          ],
-          "pop": 87000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Imperial island fisheries"
-        }
+      "seat": [
+        134.865,
+        34.5
       ],
-      "landmarks": []
+      "pop": 87000,
+      "slots": 3,
+      "port": [
+        134.865,
+        34.5
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "settsu",
       "name": "Settsu",
       "terrain": "hills",
-      "capital": "kobe",
-      "towns": [
+      "seat": [
+        135.19,
+        34.69
+      ],
+      "pop": 139200,
+      "slots": 4,
+      "port": [
+        135.19,
+        34.69
+      ],
+      "resources": [
         {
-          "id": "kobe",
-          "name": "Kobe",
-          "lonLat": [
-            135.19,
-            34.69
-          ],
-          "pop": 87000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Ōwada-no-tomari port, rebuilt by Taira no Kiyomori later"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "sasayama",
-          "name": "Sasayama",
-          "lonLat": [
-            135.22,
-            35.07
-          ],
-          "pop": 52200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Tamba basin"
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "tanba",
       "name": "Tanba",
       "terrain": "plains",
-      "capital": "tanba-seat",
-      "towns": [
-        {
-          "id": "tanba-seat",
-          "name": "Tanba",
-          "lonLat": [
-            135.44,
-            35.3
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        135.44,
+        35.3
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

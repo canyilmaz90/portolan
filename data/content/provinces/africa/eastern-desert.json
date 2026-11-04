@@ -9,80 +9,24 @@
       "id": "hurghada",
       "name": "Hurghada",
       "terrain": "desert",
-      "capital": "hurghada",
-      "towns": [
+      "seat": [
+        33.81,
+        27.26
+      ],
+      "pop": 9400,
+      "slots": 4,
+      "port": [
+        33.94,
+        26.73
+      ],
+      "resources": [
         {
-          "id": "safaga",
-          "name": "Safaga",
-          "lonLat": [
-            33.94,
-            26.73
-          ],
-          "pop": 2600,
-          "slots": 1,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "zafarana",
-          "name": "Zafarana",
-          "lonLat": [
-            32.65,
-            29.12
-          ],
-          "pop": 2600,
-          "slots": 1,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "hurghada",
-          "name": "Hurghada",
-          "lonLat": [
-            33.81,
-            27.26
-          ],
-          "pop": 2100,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "ras-gharib",
-          "name": "Ras Gharib",
-          "lonLat": [
-            33.08,
-            28.36
-          ],
-          "pop": 2100,
-          "slots": 1,
-          "port": true,
-          "resources": [
-            {
-              "id": "petroleum",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Oil seeps by the gulf, of no use for centuries"
+          "id": "petroleum",
+          "richness": 3
         }
       ],
       "landmarks": [

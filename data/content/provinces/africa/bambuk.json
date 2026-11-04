@@ -9,455 +9,150 @@
       "id": "brakna",
       "name": "Brakna",
       "terrain": "plains",
-      "capital": "aleg",
-      "towns": [
-        {
-          "id": "boghe",
-          "name": "Boghé",
-          "lonLat": [
-            -14.27,
-            16.59
-          ],
-          "pop": 30900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Fields on the river's flood plain"
-        },
-        {
-          "id": "aleg",
-          "name": "Aleg",
-          "lonLat": [
-            -13.91,
-            17.05
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Pastures north of the Senegal"
-        },
-        {
-          "id": "bababe",
-          "name": "Bababé",
-          "lonLat": [
-            -13.44,
-            16.52
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -13.91,
+        17.05
       ],
-      "landmarks": []
+      "pop": 77300,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "gorgol",
       "name": "Gorgol",
       "terrain": "plains",
-      "capital": "kaedi",
-      "towns": [
-        {
-          "id": "kaedi",
-          "name": "Kaédi",
-          "lonLat": [
-            -13.515,
-            16.15
-          ],
-          "pop": 36100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Riverside farmland of the Tekrur heartland"
-        },
-        {
-          "id": "maghama",
-          "name": "Maghama",
-          "lonLat": [
-            -12.86,
-            15.49
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "mbout",
-          "name": "M'Bout",
-          "lonLat": [
-            -12.59,
-            16.02
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -13.515,
+        16.15
       ],
-      "landmarks": []
+      "pop": 82500,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "guidimaka",
       "name": "Guidimaka",
       "terrain": "plains",
-      "capital": "guidimaka-seat",
-      "towns": [
-        {
-          "id": "guidimaka-seat",
-          "name": "Guidimaka",
-          "lonLat": [
-            -12.24,
-            15.27
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        -12.24,
+        15.27
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "kayes",
       "name": "Kayes",
       "terrain": "hills",
-      "capital": "kayes",
-      "towns": [
-        {
-          "id": "kayes",
-          "name": "Kayes",
-          "lonLat": [
-            -11.44,
-            14.45
-          ],
-          "pop": 17500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Senegal river town"
-        },
-        {
-          "id": "nioro",
-          "name": "Nioro du Sahel",
-          "lonLat": [
-            -9.35,
-            15.23
-          ],
-          "pop": 17500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "keniba",
-          "name": "Kéniéba",
-          "lonLat": [
-            -11.23,
-            12.85
-          ],
-          "pop": 17500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 5
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Bambuk goldfields, the secret source of Ghana's gold"
-        },
-        {
-          "id": "kita",
-          "name": "Kita",
-          "lonLat": [
-            -9.49,
-            13.03
-          ],
-          "pop": 13900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "diema",
-          "name": "Diéma",
-          "lonLat": [
-            -9.2,
-            14.5
-          ],
-          "pop": 13900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "bafoulabe",
-          "name": "Bafoulabé",
-          "lonLat": [
-            -10.83,
-            13.81
-          ],
-          "pop": 10300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Confluence of the Bafing and Bakoy"
-        }
+      "seat": [
+        -11.44,
+        14.45
       ],
-      "landmarks": []
+      "pop": 90600,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "gold",
+          "richness": 5
+        },
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "kedougou",
       "name": "Kédougou",
       "terrain": "hills",
-      "capital": "kedougou",
-      "towns": [
-        {
-          "id": "kedougou",
-          "name": "Kédougou",
-          "lonLat": [
-            -12.18,
-            12.56
-          ],
-          "pop": 15500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Bambuk and Falémé gold country"
-        },
-        {
-          "id": "saraya",
-          "name": "Saraya",
-          "lonLat": [
-            -11.78,
-            12.83
-          ],
-          "pop": 15500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 4
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "salemata",
-          "name": "Salémata",
-          "lonLat": [
-            -12.82,
-            12.63
-          ],
-          "pop": 8300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -12.18,
+        12.56
       ],
-      "landmarks": []
+      "pop": 39300,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "gold",
+          "richness": 4
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "tambacounda",
       "name": "Tambacounda",
       "terrain": "plains",
-      "capital": "tambacounda",
-      "towns": [
-        {
-          "id": "bakel",
-          "name": "Bakel",
-          "lonLat": [
-            -12.46,
-            14.9
-          ],
-          "pop": 36100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Gajaaga, the Soninke gold-trade gateway"
-        },
-        {
-          "id": "tambacounda",
-          "name": "Tambacounda",
-          "lonLat": [
-            -13.67,
-            13.77
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "koumpentoum",
-          "name": "Koumpentoum",
-          "lonLat": [
-            -14.56,
-            13.98
-          ],
-          "pop": 15500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "goudiry",
-          "name": "Goudiry",
-          "lonLat": [
-            -12.72,
-            14.18
-          ],
-          "pop": 15500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -13.67,
+        13.77
       ],
-      "landmarks": []
+      "pop": 87700,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 3
+        },
+        {
+          "id": "gold",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

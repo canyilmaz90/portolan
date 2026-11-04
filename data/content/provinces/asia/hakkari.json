@@ -3,54 +3,30 @@
   "id": "hakkari",
   "name": "Hakkari",
   "holder": "aq-qoyunlu",
-  "capital": "hakkari",
+  "capital": "colemerik",
   "counties": [
     {
       "id": "colemerik",
       "name": "Çölemerik",
       "terrain": "mountains",
-      "capital": "hakkari",
-      "towns": [
+      "seat": [
+        43.74,
+        37.57
+      ],
+      "pop": 17400,
+      "slots": 4,
+      "resources": [
         {
-          "id": "hakkari",
-          "name": "Hakkari",
-          "lonLat": [
-            43.74,
-            37.57
-          ],
-          "pop": 11700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Heartland of the Assyrian Church of the East"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "cukurca",
-          "name": "Çukurca",
-          "lonLat": [
-            43.62,
-            37.24
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ]
+          "id": "wool",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 1
         }
       ]
     },
@@ -58,48 +34,24 @@
       "id": "gevar",
       "name": "Gevar",
       "terrain": "mountains",
-      "capital": "yuksekova",
-      "towns": [
+      "seat": [
+        44.28,
+        37.57
+      ],
+      "pop": 17400,
+      "slots": 4,
+      "resources": [
         {
-          "id": "yuksekova",
-          "name": "Yüksekova",
-          "lonLat": [
-            44.28,
-            37.57
-          ],
-          "pop": 9800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Gawar, a high basin of herds"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "semdinli",
-          "name": "Şemdinli",
-          "lonLat": [
-            44.57,
-            37.3
-          ],
-          "pop": 7600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "horses",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
       ]
     }

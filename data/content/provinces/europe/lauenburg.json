@@ -9,150 +9,71 @@
       "id": "hamburg",
       "name": "Hamburg",
       "terrain": "plains",
-      "capital": "hamburg",
-      "towns": [
-        {
-          "id": "hamburg",
-          "name": "Hamburg",
-          "lonLat": [
-            9.99,
-            53.55
-          ],
-          "pop": 28600,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Hammaburg, archbishopric of the north"
-        },
-        {
-          "id": "bergedorf",
-          "name": "Bergedorf",
-          "lonLat": [
-            10.21,
-            53.49
-          ],
-          "pop": 12400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Billwerder"
-        },
-        {
-          "id": "harburg",
-          "name": "Harburg",
-          "lonLat": [
-            9.97,
-            53.46
-          ],
-          "pop": 12400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "South of the Elbe"
-        },
-        {
-          "id": "blankenese",
-          "name": "Blankenese",
-          "lonLat": [
-            9.81,
-            53.56
-          ],
-          "pop": 12400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Elbe bluff"
-        }
+      "seat": [
+        9.99,
+        53.55
       ],
-      "landmarks": []
+      "pop": 65800,
+      "slots": 8,
+      "port": [
+        9.81,
+        53.56
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "lauenburg",
       "name": "Lauenburg",
       "terrain": "plains",
-      "capital": "lauenburg-seat",
-      "towns": [
-        {
-          "id": "lauenburg-seat",
-          "name": "Lauenburg",
-          "lonLat": [
-            10.71,
-            53.62
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        10.71,
+        53.62
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "lubeck",
       "name": "Lübeck",
       "terrain": "plains",
-      "capital": "lubeck",
-      "towns": [
-        {
-          "id": "lubeck",
-          "name": "Lübeck",
-          "lonLat": [
-            10.69,
-            53.87
-          ],
-          "pop": 32700,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Liubice, Slavic Obotrite trading town"
-        }
+      "seat": [
+        10.69,
+        53.87
       ],
-      "landmarks": []
+      "pop": 32700,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

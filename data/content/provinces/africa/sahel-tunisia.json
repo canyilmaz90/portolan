@@ -3,55 +3,30 @@
   "id": "sahel-tunisia",
   "name": "Sahel and Kairouan",
   "holder": "hafsids",
-  "capital": "sousse-tunisia",
+  "capital": "sousse",
   "counties": [
     {
       "id": "kairouan",
       "name": "Kairouan",
       "terrain": "plains",
-      "capital": "kairouan",
-      "towns": [
+      "seat": [
+        10.1,
+        35.68
+      ],
+      "pop": 178500,
+      "slots": 7,
+      "resources": [
         {
-          "id": "kairouan",
-          "name": "Kairouan",
-          "lonLat": [
-            10.1,
-            35.68
-          ],
-          "pop": 142900,
-          "slots": 8,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Founded 670, the holy city and Ifriqiya's capital"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "raqqada",
-          "name": "Raqqada",
-          "lonLat": [
-            10.05,
-            35.59
-          ],
-          "pop": 35600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Aghlabid palace-town beside Kairouan"
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "wool",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -71,222 +46,61 @@
       "id": "sfax",
       "name": "Sfax",
       "terrain": "plains",
-      "capital": "sfax-tunisia",
-      "towns": [
-        {
-          "id": "sfax-tunisia",
-          "name": "Sfax",
-          "lonLat": [
-            10.76,
-            34.74
-          ],
-          "pop": 62400,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Founded in the 9th century, an olive port"
-        },
-        {
-          "id": "jebeniana",
-          "name": "Jebeniana",
-          "lonLat": [
-            10.9,
-            35.03
-          ],
-          "pop": 21700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 4
-            }
-          ],
-          "note": "Olive groves of the Sfax plain"
-        },
-        {
-          "id": "mahres",
-          "name": "Mahrès",
-          "lonLat": [
-            10.5,
-            34.52
-          ],
-          "pop": 18100,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "kerkennah",
-          "name": "Kerkennah",
-          "lonLat": [
-            11.18,
-            34.7
-          ],
-          "pop": 14400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            }
-          ],
-          "note": "Islands of fishermen"
-        },
-        {
-          "id": "skhira",
-          "name": "Skhira",
-          "lonLat": [
-            10.07,
-            34.3
-          ],
-          "pop": 14400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        10.76,
+        34.74
       ],
-      "landmarks": []
+      "pop": 131000,
+      "slots": 8,
+      "port": [
+        10.76,
+        34.74
+      ],
+      "resources": [
+        {
+          "id": "olive-oil",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "sousse",
       "name": "Sousse",
       "terrain": "plains",
-      "capital": "sousse-tunisia",
-      "towns": [
+      "seat": [
+        10.635,
+        35.83
+      ],
+      "pop": 231600,
+      "slots": 9,
+      "port": [
+        10.635,
+        35.83
+      ],
+      "resources": [
         {
-          "id": "sousse-tunisia",
-          "name": "Sousse",
-          "lonLat": [
-            10.635,
-            35.83
-          ],
-          "pop": 71200,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Susa, ribat and port of the olive coast"
+          "id": "olive-oil",
+          "richness": 4
         },
         {
-          "id": "mahdia-tunisia",
-          "name": "Mahdia",
-          "lonLat": [
-            11.06,
-            35.5
-          ],
-          "pop": 71200,
-          "slots": 6,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 3
-            }
-          ],
-          "note": "Fatimid capital founded 921, a sea fortress"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "monastir",
-          "name": "Monastir",
-          "lonLat": [
-            10.825,
-            35.775
-          ],
-          "pop": 35600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Its ribat watching the sea"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "el-jem",
-          "name": "El Jem",
-          "lonLat": [
-            10.71,
-            35.3
-          ],
-          "pop": 26800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Thysdrus, around its amphitheatre"
-        },
-        {
-          "id": "moknine",
-          "name": "Moknine",
-          "lonLat": [
-            10.9,
-            35.63
-          ],
-          "pop": 26800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            }
-          ]
+          "id": "flax",
+          "richness": 2
         }
       ],
       "landmarks": [

@@ -3,181 +3,50 @@
   "id": "mojos-and-chiquitos",
   "name": "Mojos and Chiquitos",
   "holder": null,
-  "capital": "trinidad-bolivia",
+  "capital": "beni",
   "counties": [
     {
       "id": "apolobamba",
       "name": "Apolobamba",
       "terrain": "mountains",
-      "capital": "apolobamba-seat",
-      "towns": [
-        {
-          "id": "apolobamba-seat",
-          "name": "Apolobamba",
-          "lonLat": [
-            -67.97,
-            -12.91
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        -67.97,
+        -12.91
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "beni",
       "name": "Beni",
       "terrain": "plains",
-      "capital": "trinidad-bolivia",
-      "towns": [
+      "seat": [
+        -64.9,
+        -14.83
+      ],
+      "pop": 218200,
+      "slots": 10,
+      "resources": [
         {
-          "id": "casarabe",
-          "name": "Casarabe",
-          "lonLat": [
-            -64.27,
-            -14.28
-          ],
-          "pop": 79100,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Casarabe culture's earthen cities and canals"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "trinidad-bolivia",
-          "name": "Trinidad",
-          "lonLat": [
-            -64.9,
-            -14.83
-          ],
-          "pop": 31600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "Mojos earthworks and fish-trap country"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "san-ignacio-de-moxos",
-          "name": "San Ignacio de Moxos",
-          "lonLat": [
-            -65.6,
-            -14.95
-          ],
-          "pop": 31600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Mojos causeways and lakes"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "santa-ana-del-yacuma",
-          "name": "Santa Ana del Yacuma",
-          "lonLat": [
-            -66.35,
-            -13.75
-          ],
-          "pop": 23700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Raised-field plains"
+          "id": "rubber",
+          "richness": 2
         },
         {
-          "id": "magdalena-bolivia",
-          "name": "Magdalena",
-          "lonLat": [
-            -64.12,
-            -13.33
-          ],
-          "pop": 23700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "Itonama lands"
-        },
-        {
-          "id": "rurrenabaque",
-          "name": "Rurrenabaque",
-          "lonLat": [
-            -67.53,
-            -14.44
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Foothills of the Andes"
-        },
-        {
-          "id": "riberalta-bolivia",
-          "name": "Riberalta",
-          "lonLat": [
-            -66.1,
-            -10.99
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rubber",
-              "richness": 2
-            }
-          ],
-          "note": "Northern Beni forest"
+          "id": "livestock",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -197,47 +66,28 @@
       "id": "chapare",
       "name": "Chapare",
       "terrain": "hills",
-      "capital": "totora",
-      "towns": [
+      "seat": [
+        -65.19,
+        -17.69
+      ],
+      "pop": 14200,
+      "slots": 4,
+      "resources": [
         {
-          "id": "totora",
-          "name": "Totora",
-          "lonLat": [
-            -65.19,
-            -17.69
-          ],
-          "pop": 9500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "villa-tunari",
-          "name": "Villa Tunari",
-          "lonLat": [
-            -65.42,
-            -16.97
-          ],
-          "pop": 4700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ]
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -257,453 +107,106 @@
       "id": "pando",
       "name": "Pando",
       "terrain": "jungle",
-      "capital": "cobija-bolivia",
-      "towns": [
-        {
-          "id": "cobija-bolivia",
-          "name": "Cobija",
-          "lonLat": [
-            -68.775,
-            -11.03
-          ],
-          "pop": 9500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rubber",
-              "richness": 3
-            }
-          ],
-          "note": "Acre river forest"
-        },
-        {
-          "id": "porvenir-bolivia",
-          "name": "Porvenir",
-          "lonLat": [
-            -68.74,
-            -11.29
-          ],
-          "pop": 6300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Tahuamanu forest"
-        },
-        {
-          "id": "puerto-rico-bolivia",
-          "name": "Puerto Rico",
-          "lonLat": [
-            -67.55,
-            -11.1
-          ],
-          "pop": 4700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rubber",
-              "richness": 3
-            }
-          ],
-          "note": "Orthon river forest"
-        },
-        {
-          "id": "filadelfia-bolivia",
-          "name": "Filadelfia",
-          "lonLat": [
-            -68.83,
-            -11.37
-          ],
-          "pop": 4700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rubber",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Tahuamanu forest"
-        }
+      "seat": [
+        -68.775,
+        -11.03
       ],
-      "landmarks": []
+      "pop": 25200,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "rubber",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "rondonia",
       "name": "Rondônia",
       "terrain": "jungle",
-      "capital": "porto-velho",
-      "towns": [
-        {
-          "id": "ji-parana",
-          "name": "Ji-Paraná",
-          "lonLat": [
-            -61.95,
-            -10.88
-          ],
-          "pop": 19000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Tupi-Mondé forests"
-        },
-        {
-          "id": "porto-velho",
-          "name": "Porto Velho",
-          "lonLat": [
-            -63.9,
-            -8.76
-          ],
-          "pop": 15800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "rubber",
-              "richness": 2
-            }
-          ],
-          "note": "Madeira river peoples"
-        },
-        {
-          "id": "guajara-mirim",
-          "name": "Guajará-Mirim",
-          "lonLat": [
-            -65.34,
-            -10.79
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rubber",
-              "richness": 2
-            }
-          ],
-          "note": "Mamoré river forests"
-        },
-        {
-          "id": "vilhena",
-          "name": "Vilhena",
-          "lonLat": [
-            -60.15,
-            -12.74
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Savanna and forest at the plateau edge"
-        },
-        {
-          "id": "costa-marques",
-          "name": "Costa Marques",
-          "lonLat": [
-            -64.23,
-            -12.44
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Guaporé river villages"
-        },
-        {
-          "id": "ariquemes",
-          "name": "Ariquemes",
-          "lonLat": [
-            -63.04,
-            -9.91
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "tin",
-              "richness": 5
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Jamari river valley with rich cassiterite"
-        }
+      "seat": [
+        -63.9,
+        -8.76
       ],
-      "landmarks": []
+      "pop": 94900,
+      "slots": 9,
+      "resources": [
+        {
+          "id": "tin",
+          "richness": 5
+        },
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "maize",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "rubber",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "santa-cruz-bolivia",
       "name": "Santa Cruz",
       "terrain": "plains",
-      "capital": "san-ignacio-de-velasco",
-      "towns": [
+      "seat": [
+        -60.96,
+        -16.37
+      ],
+      "pop": 213400,
+      "slots": 12,
+      "resources": [
         {
-          "id": "samaipata-bolivia",
-          "name": "Samaipata",
-          "lonLat": [
-            -63.87,
-            -18.18
-          ],
-          "pop": 31600,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 4
-            }
-          ],
-          "note": "Pre-Inca carved rock El Fuerte, a Chané-Andean ceremonial center"
+          "id": "petroleum",
+          "richness": 5
         },
         {
-          "id": "san-ignacio-de-velasco",
-          "name": "San Ignacio de Velasco",
-          "lonLat": [
-            -60.96,
-            -16.37
-          ],
-          "pop": 23700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Chiquitano dry forest"
+          "id": "iron",
+          "richness": 5
         },
         {
-          "id": "santa-cruz-de-la-sierra",
-          "name": "Santa Cruz de la Sierra",
-          "lonLat": [
-            -63.18,
-            -17.78
-          ],
-          "pop": 23700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Chané and Guaraní plains"
+          "id": "stone",
+          "richness": 4
         },
         {
-          "id": "vallegrande-bolivia",
-          "name": "Vallegrande",
-          "lonLat": [
-            -64.1,
-            -18.49
-          ],
-          "pop": 23700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 1
-            }
-          ],
-          "note": "Andean foothill valleys"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "concepcion-bolivia",
-          "name": "Concepción",
-          "lonLat": [
-            -62.07,
-            -16.14
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Chiquitano forest"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "san-jose-de-chiquitos",
-          "name": "San José de Chiquitos",
-          "lonLat": [
-            -60.74,
-            -17.84
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Chiquitano lands under the sierra"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "camiri-bolivia",
-          "name": "Camiri",
-          "lonLat": [
-            -63.52,
-            -20.05
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "petroleum",
-              "richness": 5
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Guaraní scrub with oil and gas"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "montero-bolivia",
-          "name": "Montero",
-          "lonLat": [
-            -63.25,
-            -17.34
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Piraí river plain"
-        },
-        {
-          "id": "charagua-bolivia",
-          "name": "Charagua",
-          "lonLat": [
-            -63.2,
-            -19.8
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Guaraní Chaco edge"
-        },
-        {
-          "id": "robore",
-          "name": "Roboré",
-          "lonLat": [
-            -59.76,
-            -18.33
-          ],
-          "pop": 31700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 5
-            }
-          ],
-          "note": "Sierra of rock-shelters"
+          "id": "wool",
+          "richness": 1
         }
       ],
       "landmarks": [

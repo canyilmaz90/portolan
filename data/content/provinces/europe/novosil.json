@@ -9,151 +9,84 @@
       "id": "belev",
       "name": "Belev",
       "terrain": "plains",
-      "capital": "belev-seat",
-      "towns": [
-        {
-          "id": "belev-seat",
-          "name": "Belev",
-          "lonLat": [
-            36.49,
-            53.85
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        36.49,
+        53.85
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "kozelsk",
       "name": "Kozelsk",
       "terrain": "forest",
-      "capital": "kozelsk",
-      "towns": [
+      "seat": [
+        35.78,
+        54.03
+      ],
+      "pop": 33600,
+      "slots": 4,
+      "resources": [
         {
-          "id": "kozelsk",
-          "name": "Kozelsk",
-          "lonLat": [
-            35.78,
-            54.03
-          ],
-          "pop": 19200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Kozelsk, later famed for its defiance"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "lyudinovo",
-          "name": "Lyudinovo",
-          "lonLat": [
-            34.43,
-            53.87
-          ],
-          "pop": 14400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "novosil",
       "name": "Novosil",
       "terrain": "plains",
-      "capital": "novosil",
-      "towns": [
+      "seat": [
+        37.05,
+        52.97
+      ],
+      "pop": 33600,
+      "slots": 4,
+      "resources": [
         {
-          "id": "mtsensk",
-          "name": "Mtsensk",
-          "lonLat": [
-            36.58,
-            53.28
-          ],
-          "pop": 19200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "novosil",
-          "name": "Novosil",
-          "lonLat": [
-            37.05,
-            52.97
-          ],
-          "pop": 14400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "orel",
       "name": "Orel",
       "terrain": "plains",
-      "capital": "orel",
-      "towns": [
-        {
-          "id": "orel",
-          "name": "Orel",
-          "lonLat": [
-            36.07,
-            52.97
-          ],
-          "pop": 19200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Founded later on the Oka and Orlik"
-        }
+      "seat": [
+        36.07,
+        52.97
       ],
-      "landmarks": []
+      "pop": 19200,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

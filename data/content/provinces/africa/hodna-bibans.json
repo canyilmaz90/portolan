@@ -3,64 +3,47 @@
   "id": "hodna-bibans",
   "name": "Bibans and Hodna",
   "holder": "tlemcen",
-  "capital": "kalaa-beni-hammad",
+  "capital": "msila",
   "counties": [
     {
       "id": "bordj-bou-arreridj",
       "name": "Bordj Bou Arréridj",
       "terrain": "mountains",
-      "capital": "bordj-bou-arreridj",
-      "towns": [
-        {
-          "id": "bordj-bou-arreridj",
-          "name": "Bordj Bou Arréridj",
-          "lonLat": [
-            4.76,
-            36.07
-          ],
-          "pop": 22200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Plateau markets"
-        }
+      "seat": [
+        4.76,
+        36.07
       ],
-      "landmarks": []
+      "pop": 22200,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "bouira",
       "name": "Bouira",
       "terrain": "mountains",
-      "capital": "bouira",
-      "towns": [
+      "seat": [
+        3.9,
+        36.38
+      ],
+      "pop": 30900,
+      "slots": 3,
+      "resources": [
         {
-          "id": "bouira",
-          "name": "Bouira",
-          "lonLat": [
-            3.9,
-            36.38
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Plain between the Djurdjura and Bibans"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -80,101 +63,49 @@
       "id": "kabylie",
       "name": "Kabylie",
       "terrain": "mountains",
-      "capital": "tizi-ouzou",
-      "towns": [
+      "seat": [
+        4.05,
+        36.71
+      ],
+      "pop": 49000,
+      "slots": 5,
+      "port": [
+        4.04,
+        36.895
+      ],
+      "resources": [
         {
-          "id": "tizi-ouzou",
-          "name": "Tizi Ouzou",
-          "lonLat": [
-            4.05,
-            36.71
-          ],
-          "pop": 36600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Berber villages of the Djurdjura foothills"
+          "id": "olive-oil",
+          "richness": 3
         },
         {
-          "id": "dellys",
-          "name": "Dellys",
-          "lonLat": [
-            4.04,
-            36.895
-          ],
-          "pop": 12400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Old Roman Rusuccuru on the coast"
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "msila",
       "name": "M'Sila",
       "terrain": "plateau",
-      "capital": "kalaa-beni-hammad",
-      "towns": [
+      "seat": [
+        4.5,
+        35.82
+      ],
+      "pop": 88200,
+      "slots": 5,
+      "resources": [
         {
-          "id": "kalaa-beni-hammad",
-          "name": "Qal'a of Beni Hammad",
-          "lonLat": [
-            4.5,
-            35.82
-          ],
-          "pop": 55200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Hammadid capital founded 1007"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "m-sila",
-          "name": "M'Sila",
-          "lonLat": [
-            4.54,
-            35.7
-          ],
-          "pop": 33000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Hammadid town on the high steppe"
+          "id": "grain",
+          "richness": 2
         }
       ],
       "landmarks": [

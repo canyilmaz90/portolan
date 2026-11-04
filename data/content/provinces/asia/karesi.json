@@ -9,44 +9,24 @@
       "id": "balikesir",
       "name": "Balıkesir",
       "terrain": "hills",
-      "capital": "balikesir",
-      "towns": [
+      "seat": [
+        27.88,
+        39.65
+      ],
+      "pop": 37900,
+      "slots": 5,
+      "resources": [
         {
-          "id": "balikesir",
-          "name": "Balıkesir",
-          "lonLat": [
-            27.88,
-            39.65
-          ],
-          "pop": 31600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "balya",
-          "name": "Balya",
-          "lonLat": [
-            27.58,
-            39.75
-          ],
-          "pop": 6300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "silver",
-              "richness": 2
-            }
-          ],
-          "note": "Old lead and silver mines"
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "silver",
+          "richness": 2
         }
       ]
     },
@@ -54,28 +34,20 @@
       "id": "bergama",
       "name": "Bergama",
       "terrain": "hills",
-      "capital": "bergama",
-      "towns": [
+      "seat": [
+        27.18,
+        39.12
+      ],
+      "pop": 22100,
+      "slots": 3,
+      "resources": [
         {
-          "id": "bergama",
-          "name": "Bergama",
-          "lonLat": [
-            27.18,
-            39.12
-          ],
-          "pop": 22100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Pergamon, below its acropolis"
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "olive-oil",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -95,27 +67,20 @@
       "id": "bigadic",
       "name": "Bigadiç",
       "terrain": "plains",
-      "capital": "bigadic",
-      "towns": [
+      "seat": [
+        28.13,
+        39.39
+      ],
+      "pop": 6000,
+      "slots": 3,
+      "resources": [
         {
-          "id": "bigadic",
-          "name": "Bigadiç",
-          "lonLat": [
-            28.13,
-            39.39
-          ],
-          "pop": 6000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ]
     },
@@ -123,29 +88,24 @@
       "id": "edremit",
       "name": "Edremit",
       "terrain": "hills",
-      "capital": "edremit",
-      "towns": [
+      "seat": [
+        27.02,
+        39.6
+      ],
+      "pop": 18900,
+      "slots": 3,
+      "port": [
+        27.02,
+        39.6
+      ],
+      "resources": [
         {
-          "id": "edremit",
-          "name": "Edremit",
-          "lonLat": [
-            27.02,
-            39.6
-          ],
-          "pop": 18900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Adramyttium, on its olive-lined gulf"
+          "id": "olive-oil",
+          "richness": 4
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
       ]
     },
@@ -153,72 +113,36 @@
       "id": "manyas",
       "name": "Manyas",
       "terrain": "hills",
-      "capital": "bandirma",
-      "towns": [
+      "seat": [
+        27.97,
+        40.35
+      ],
+      "pop": 31500,
+      "slots": 6,
+      "port": [
+        27.97,
+        40.35
+      ],
+      "resources": [
         {
-          "id": "bandirma",
-          "name": "Bandırma",
-          "lonLat": [
-            27.97,
-            40.35
-          ],
-          "pop": 12600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
+          "id": "marble",
+          "richness": 4
         },
         {
-          "id": "erdek",
-          "name": "Erdek",
-          "lonLat": [
-            27.79,
-            40.4
-          ],
-          "pop": 12600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "By the ruins of Cyzicus"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "marmara-island",
-          "name": "Marmara Island",
-          "lonLat": [
-            27.56,
-            40.62
-          ],
-          "pop": 6300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "marble",
-              "richness": 4
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Proconnesus, the marble island"
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "olive-oil",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 2
         }
       ],
       "landmarks": [

@@ -9,29 +9,24 @@
       "id": "antalya",
       "name": "Antalya",
       "terrain": "mountains",
-      "capital": "antalya",
-      "towns": [
+      "seat": [
+        30.7,
+        36.89
+      ],
+      "pop": 30300,
+      "slots": 4,
+      "port": [
+        30.7,
+        36.89
+      ],
+      "resources": [
         {
-          "id": "antalya",
-          "name": "Antalya",
-          "lonLat": [
-            30.7,
-            36.89
-          ],
-          "pop": 30300,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Attaleia, capital of the Byzantine theme of the Cibyrrhaeots"
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -61,28 +56,20 @@
       "id": "elmali",
       "name": "Elmalı",
       "terrain": "mountains",
-      "capital": "elmali",
-      "towns": [
+      "seat": [
+        29.92,
+        36.74
+      ],
+      "pop": 12000,
+      "slots": 3,
+      "resources": [
         {
-          "id": "elmali",
-          "name": "Elmalı",
-          "lonLat": [
-            29.92,
-            36.74
-          ],
-          "pop": 12000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Mountain plain of apples"
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
         }
       ]
     },
@@ -90,51 +77,28 @@
       "id": "finike",
       "name": "Finike",
       "terrain": "mountains",
-      "capital": "finike",
-      "towns": [
+      "seat": [
+        30.15,
+        36.3
+      ],
+      "pop": 14200,
+      "slots": 4,
+      "port": [
+        30.15,
+        36.3
+      ],
+      "resources": [
         {
-          "id": "finike",
-          "name": "Finike",
-          "lonLat": [
-            30.15,
-            36.3
-          ],
-          "pop": 8200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Phoenix of Lycia"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "kas-teke",
-          "name": "Kaş",
-          "lonLat": [
-            29.64,
-            36.2
-          ],
-          "pop": 6000,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Antiphellos, a Lycian cove"
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -154,28 +118,20 @@
       "id": "istanos",
       "name": "İstanos",
       "terrain": "hills",
-      "capital": "golhisar",
-      "towns": [
+      "seat": [
+        29.51,
+        37.14
+      ],
+      "pop": 8200,
+      "slots": 3,
+      "resources": [
         {
-          "id": "golhisar",
-          "name": "Gölhisar",
-          "lonLat": [
-            29.51,
-            37.14
-          ],
-          "pop": 8200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Near Kibyra"
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
       ]
     }

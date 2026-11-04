@@ -3,78 +3,38 @@
   "id": "canpech",
   "name": "Canpech",
   "holder": "canpech",
-  "capital": "campeche-mexico",
+  "capital": "canpech",
   "counties": [
     {
       "id": "canpech",
       "name": "Canpech",
       "terrain": "jungle",
-      "capital": "campeche-mexico",
-      "towns": [
+      "seat": [
+        -90.53,
+        19.85
+      ],
+      "pop": 96300,
+      "slots": 7,
+      "port": [
+        -90.53,
+        19.85
+      ],
+      "resources": [
         {
-          "id": "campeche-mexico",
-          "name": "Campeche",
-          "lonLat": [
-            -90.53,
-            19.85
-          ],
-          "pop": 34400,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Chakán Putum, Maya trading port"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "edzna",
-          "name": "Edzná",
-          "lonLat": [
-            -90.23,
-            19.6
-          ],
-          "pop": 34400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "City of canals and the five-storey temple"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "champoton",
-          "name": "Champotón",
-          "lonLat": [
-            -90.72,
-            19.35
-          ],
-          "pop": 27500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Maya Chakán port"
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 2
         }
       ],
       "landmarks": [

@@ -9,173 +9,88 @@
       "id": "klaipeda",
       "name": "Klaipėda",
       "terrain": "plains",
-      "capital": "palanga",
-      "towns": [
-        {
-          "id": "palanga",
-          "name": "Palanga",
-          "lonLat": [
-            21.07,
-            55.92
-          ],
-          "pop": 21100,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "amber",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Palanga, Baltic amber coast"
-        }
+      "seat": [
+        21.07,
+        55.92
       ],
-      "landmarks": []
+      "pop": 21100,
+      "slots": 3,
+      "port": [
+        21.07,
+        55.92
+      ],
+      "resources": [
+        {
+          "id": "amber",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "siauliai",
       "name": "Šiauliai",
       "terrain": "forest",
-      "capital": "siauliai",
-      "towns": [
+      "seat": [
+        23.3,
+        55.93
+      ],
+      "pop": 42200,
+      "slots": 5,
+      "resources": [
         {
-          "id": "siauliai",
-          "name": "Šiauliai",
-          "lonLat": [
-            23.3,
-            55.93
-          ],
-          "pop": 21100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 3
-            }
-          ],
-          "note": "Siaulai, Saule"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "raseiniai",
-          "name": "Raseiniai",
-          "lonLat": [
-            23.015,
-            55.515
-          ],
-          "pop": 21100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
+          "id": "flax",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "taurage",
       "name": "Tauragė",
       "terrain": "plains",
-      "capital": "taurage-seat",
-      "towns": [
-        {
-          "id": "taurage-seat",
-          "name": "Tauragė",
-          "lonLat": [
-            22.35,
-            55.41
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        22.35,
+        55.41
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "telsiai",
       "name": "Telšiai",
       "terrain": "forest",
-      "capital": "telsiai",
-      "towns": [
-        {
-          "id": "telsiai",
-          "name": "Telšiai",
-          "lonLat": [
-            22.25,
-            55.98
-          ],
-          "pop": 21100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Žemaitija"
-        },
-        {
-          "id": "plunge",
-          "name": "Plungė",
-          "lonLat": [
-            21.84,
-            55.91
-          ],
-          "pop": 18000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "varniai",
-          "name": "Varniai",
-          "lonLat": [
-            22.37,
-            55.74
-          ],
-          "pop": 18000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        22.25,
+        55.98
       ],
-      "landmarks": []
+      "pop": 57100,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

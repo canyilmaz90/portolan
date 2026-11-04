@@ -9,92 +9,36 @@
       "id": "balasore",
       "name": "Balasore",
       "terrain": "plains",
-      "capital": "balasore",
-      "towns": [
+      "seat": [
+        86.93,
+        21.49
+      ],
+      "pop": 554400,
+      "slots": 7,
+      "port": [
+        87.02,
+        21.45
+      ],
+      "resources": [
         {
-          "id": "balasore",
-          "name": "Balasore",
-          "lonLat": [
-            86.93,
-            21.49
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Harbor on the Subarnarekha delta"
+          "id": "rice",
+          "richness": 4
         },
         {
-          "id": "bhadrak",
-          "name": "Bhadrak",
-          "lonLat": [
-            86.5,
-            21.06
-          ],
-          "pop": 176000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Baitarani plains"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "baripada",
-          "name": "Baripada",
-          "lonLat": [
-            86.72,
-            21.93
-          ],
-          "pop": 105600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Bhanja kingdom of Khiching"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "chandipur",
-          "name": "Chandipur",
-          "lonLat": [
-            87.02,
-            21.45
-          ],
-          "pop": 52800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Sea beach villages"
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -114,195 +58,86 @@
       "id": "cuttack",
       "name": "Cuttack",
       "terrain": "plains",
-      "capital": "cuttack",
-      "towns": [
-        {
-          "id": "cuttack",
-          "name": "Cuttack",
-          "lonLat": [
-            85.88,
-            20.46
-          ],
-          "pop": 264000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Kataka, founded about 989 AD on the Mahanadi"
-        },
-        {
-          "id": "jajpur",
-          "name": "Jajpur",
-          "lonLat": [
-            86.33,
-            20.85
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "stone",
-              "richness": 1
-            }
-          ],
-          "note": "Viraja Kshetra, Kesari capital"
-        },
-        {
-          "id": "paradip",
-          "name": "Paradip",
-          "lonLat": [
-            86.61,
-            20.32
-          ],
-          "pop": 52800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Mahanadi mouth harbor"
-        }
+      "seat": [
+        85.88,
+        20.46
       ],
-      "landmarks": []
+      "pop": 536800,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "dhenkanal",
       "name": "Dhenkanal",
       "terrain": "plateau",
-      "capital": "keonjhar",
-      "towns": [
+      "seat": [
+        85.58,
+        21.63
+      ],
+      "pop": 158400,
+      "slots": 5,
+      "resources": [
         {
-          "id": "keonjhar",
-          "name": "Kendujhar",
-          "lonLat": [
-            85.58,
-            21.63
-          ],
-          "pop": 88000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Hills of the iron belt"
+          "id": "coal",
+          "richness": 5
         },
         {
-          "id": "talcher",
-          "name": "Talcher",
-          "lonLat": [
-            85.23,
-            20.95
-          ],
-          "pop": 70400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 5
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Forest over the Talcher coalfield"
+          "id": "iron",
+          "richness": 4
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "puri",
       "name": "Puri",
       "terrain": "plains",
-      "capital": "bhubaneswar",
-      "towns": [
+      "seat": [
+        85.83,
+        20.27
+      ],
+      "pop": 862400,
+      "slots": 8,
+      "port": [
+        85.83,
+        19.81
+      ],
+      "resources": [
         {
-          "id": "bhubaneswar",
-          "name": "Bhubaneswar",
-          "lonLat": [
-            85.83,
-            20.27
-          ],
-          "pop": 440000,
-          "slots": 7,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Ekamra Kshetra, city of a thousand temples under the Somavamsi"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "puri",
-          "name": "Puri",
-          "lonLat": [
-            85.83,
-            19.81
-          ],
-          "pop": 352000,
-          "slots": 6,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Jagannath Kshetra, a great pilgrimage on the Bay"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "konark",
-          "name": "Konark",
-          "lonLat": [
-            86.09,
-            19.89
-          ],
-          "pop": 70400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Chandrabhaga seashore and sun worship"
+          "id": "stone",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
         }
       ],
       "landmarks": [

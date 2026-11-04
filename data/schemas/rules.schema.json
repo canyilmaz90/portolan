@@ -21,18 +21,23 @@
       "minimum": 0
     },
     "foodPerSlot": {
-      "description": "Food a town eats each month, per building slot (its size).",
+      "description": "Food a county eats each month, per building slot (its size).",
       "type": "integer",
       "format": "uint32",
       "minimum": 0
     },
     "garrisonPerWall": {
-      "description": "A walled town's garrison at full strength: men for each level of its walls, plus basis points of its people.",
+      "description": "A walled county's garrison at full strength: men for each level of its walls, plus basis points of its people.",
       "type": "integer",
       "format": "uint32",
       "minimum": 0
     },
     "garrisonPopBp": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "growthBp": {
+      "description": "How a county's people change each month, in basis points: growth at peace and fed, plus more for each\nbuilding; losses under siege, under occupation and in hunger.",
       "type": "integer",
       "format": "int64"
     },
@@ -66,7 +71,7 @@
       "format": "int64"
     },
     "popPerSlot": {
-      "description": "A town gains a building slot for each this many people it grows beyond its size in 1483, up to `maxNewSlots`.",
+      "description": "A county gains a building slot for each this many people it grows beyond its size in 1483, up to `maxNewSlots`.",
       "type": "integer",
       "format": "uint32",
       "minimum": 0
@@ -93,7 +98,7 @@
       "format": "int64"
     },
     "startingBuildings": {
-      "description": "Whether towns start with what such a place had built, or with nothing.",
+      "description": "Whether counties start with what such a place had built, or with nothing.",
       "type": "boolean",
       "default": false
     },
@@ -113,7 +118,7 @@
       "format": "int64"
     },
     "stockMonths": {
-      "description": "Months of its towns' food a nation keeps in stock; needs beyond that sell at a quarter of their value.",
+      "description": "Months of its counties' food a nation keeps in stock; needs beyond that sell at a quarter of their value.",
       "type": "integer",
       "format": "int64"
     },
@@ -125,11 +130,6 @@
     },
     "taxPer1000Pop": {
       "description": "Monthly tax per 1000 people.",
-      "type": "integer",
-      "format": "int64"
-    },
-    "townGrowthBp": {
-      "description": "How a town's people change each month, in basis points: growth at peace and fed, plus more for each building;\nlosses under siege, under occupation and in hunger.",
       "type": "integer",
       "format": "int64"
     },
@@ -145,7 +145,7 @@
       "minimum": 0
     },
     "wallSiegePct": {
-      "description": "Percent each level of a county seat's walls adds to the days of its siege.",
+      "description": "Percent each level of a county's walls adds to the days of its siege.",
       "type": "integer",
       "format": "uint32",
       "minimum": 0
@@ -166,7 +166,7 @@
     "straitDays",
     "siegeDays",
     "truceYears",
-    "townGrowthBp",
+    "growthBp",
     "buildingGrowthBp",
     "siegeLossBp",
     "occupationLossBp",

@@ -9,98 +9,34 @@
       "id": "rhodes",
       "name": "Rhodes",
       "terrain": "hills",
-      "capital": "rhodes",
-      "towns": [
-        {
-          "id": "rhodes",
-          "name": "Rhodes",
-          "lonLat": [
-            28.23,
-            36.44
-          ],
-          "pop": 36500,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Rodos, harbor of the Byzantine island"
-        },
-        {
-          "id": "kos",
-          "name": "Kos",
-          "lonLat": [
-            27.29,
-            36.89
-          ],
-          "pop": 10900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Hippocrates' island"
-        },
-        {
-          "id": "karpathos",
-          "name": "Karpathos",
-          "lonLat": [
-            27.14,
-            35.51
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Dodecanese island"
-        },
-        {
-          "id": "patmos",
-          "name": "Patmos",
-          "lonLat": [
-            26.55,
-            37.31
-          ],
-          "pop": 3000,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 1
-            }
-          ],
-          "note": "Island of the Apocalypse"
-        }
+      "seat": [
+        28.23,
+        36.44
       ],
-      "landmarks": []
+      "pop": 55300,
+      "slots": 7,
+      "port": [
+        28.23,
+        36.44
+      ],
+      "resources": [
+        {
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "olive-oil",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

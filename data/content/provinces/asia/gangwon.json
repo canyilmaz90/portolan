@@ -9,155 +9,78 @@
       "id": "cheorwon",
       "name": "Cheorwon",
       "terrain": "mountains",
-      "capital": "wonsan",
-      "towns": [
-        {
-          "id": "wonsan",
-          "name": "Wonsan",
-          "lonLat": [
-            127.45,
-            39.15
-          ],
-          "pop": 152300,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Deogwon, a harbor"
-        }
+      "seat": [
+        127.45,
+        39.15
       ],
-      "landmarks": []
+      "pop": 152300,
+      "slots": 3,
+      "port": [
+        127.45,
+        39.15
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "chuncheon",
       "name": "Chuncheon",
       "terrain": "mountains",
-      "capital": "chuncheon",
-      "towns": [
-        {
-          "id": "chuncheon",
-          "name": "Chuncheon",
-          "lonLat": [
-            127.73,
-            37.87
-          ],
-          "pop": 130600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Basin among the mountains"
-        }
+      "seat": [
+        127.73,
+        37.87
       ],
-      "landmarks": []
+      "pop": 130600,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "gangneung",
       "name": "Gangneung",
       "terrain": "mountains",
-      "capital": "gangneung",
-      "towns": [
+      "seat": [
+        128.9,
+        37.75
+      ],
+      "pop": 391700,
+      "slots": 6,
+      "port": [
+        128.9,
+        37.75
+      ],
+      "resources": [
         {
-          "id": "gangneung",
-          "name": "Gangneung",
-          "lonLat": [
-            128.9,
-            37.75
-          ],
-          "pop": 174100,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Myeongju on the East Sea"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "samcheok",
-          "name": "Samcheok",
-          "lonLat": [
-            129.17,
-            37.45
-          ],
-          "pop": 87000,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 3
-            }
-          ],
-          "note": "Coal under the east coast"
+          "id": "coal",
+          "richness": 3
         },
         {
-          "id": "uljin",
-          "name": "Uljin",
-          "lonLat": [
-            129.4,
-            36.99
-          ],
-          "pop": 65300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "sokcho",
-          "name": "Sokcho",
-          "lonLat": [
-            128.59,
-            38.2
-          ],
-          "pop": 65300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Seorak's coast"
+          "id": "rice",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -177,30 +100,22 @@
       "id": "wonju",
       "name": "Wonju",
       "terrain": "mountains",
-      "capital": "wonju",
-      "towns": [
-        {
-          "id": "wonju",
-          "name": "Wonju",
-          "lonLat": [
-            127.95,
-            37.34
-          ],
-          "pop": 174100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        127.95,
+        37.34
       ],
-      "landmarks": []
+      "pop": 174100,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

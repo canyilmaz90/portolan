@@ -9,145 +9,51 @@
       "id": "cholula-huejotzingo",
       "name": "Cholula and Huejotzingo",
       "terrain": "plateau",
-      "capital": "tecamachalco",
-      "towns": [
-        {
-          "id": "tecamachalco",
-          "name": "Tecamachalco",
-          "lonLat": [
-            -97.73,
-            18.88
-          ],
-          "pop": 62000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Popoloca towns on the dry plain"
-        }
+      "seat": [
+        -97.73,
+        18.88
       ],
-      "landmarks": []
+      "pop": 62000,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "maize",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "tlaxcala",
       "name": "Tlaxcala",
       "terrain": "hills",
-      "capital": "tlaxcala",
-      "towns": [
-        {
-          "id": "tlaxcala",
-          "name": "Tlaxcala",
-          "lonLat": [
-            -98.24,
-            19.32
-          ],
-          "pop": 51600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Highland towns, later a proud independent republic"
-        },
-        {
-          "id": "calpulalpan",
-          "name": "Calpulalpan",
-          "lonLat": [
-            -98.57,
-            19.59
-          ],
-          "pop": 41300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Dry plateau toward Teotihuacan"
-        },
-        {
-          "id": "huamantla",
-          "name": "Huamantla",
-          "lonLat": [
-            -97.92,
-            19.31
-          ],
-          "pop": 41300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Eastern plain towns"
-        },
-        {
-          "id": "cacaxtla",
-          "name": "Cacaxtla",
-          "lonLat": [
-            -98.3,
-            19.25
-          ],
-          "pop": 31000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "dyes",
-              "richness": 2
-            }
-          ],
-          "note": "Hill palace with vivid murals"
-        },
-        {
-          "id": "apizaco",
-          "name": "Apizaco",
-          "lonLat": [
-            -98.14,
-            19.41
-          ],
-          "pop": 31000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Northern plateau fields"
-        }
+      "seat": [
+        -98.24,
+        19.32
       ],
-      "landmarks": []
+      "pop": 196200,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "maize",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "dyes",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

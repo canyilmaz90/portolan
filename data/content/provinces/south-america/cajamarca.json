@@ -3,97 +3,38 @@
   "id": "cajamarca",
   "name": "Cajamarca",
   "holder": "inca",
-  "capital": "cajamarca-peru",
+  "capital": "cajamarca",
   "counties": [
     {
       "id": "amazonas-peru",
       "name": "Amazonas",
       "terrain": "mountains",
-      "capital": "chachapoyas",
-      "towns": [
+      "seat": [
+        -77.87,
+        -6.23
+      ],
+      "pop": 115500,
+      "slots": 8,
+      "resources": [
         {
-          "id": "chachapoyas",
-          "name": "Chachapoyas",
-          "lonLat": [
-            -77.87,
-            -6.23
-          ],
-          "pop": 47500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "The Chachapoya \"cloud people\" country"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "kuelap",
-          "name": "Kuélap",
-          "lonLat": [
-            -77.92,
-            -6.42
-          ],
-          "pop": 31600,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Great Chachapoya hilltop fortress"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "leymebamba",
-          "name": "Leymebamba",
-          "lonLat": [
-            -77.8,
-            -6.7
-          ],
-          "pop": 23700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Chachapoya cliff-tomb country"
+          "id": "stone",
+          "richness": 3
         },
         {
-          "id": "bagua",
-          "name": "Bagua",
-          "lonLat": [
-            -78.53,
-            -5.64
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 1
-            }
-          ],
-          "note": "Utcubamba valley"
+          "id": "livestock",
+          "richness": 1
+        },
+        {
+          "id": "rice",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -113,91 +54,32 @@
       "id": "cajamarca",
       "name": "Cajamarca",
       "terrain": "mountains",
-      "capital": "cajamarca-peru",
-      "towns": [
+      "seat": [
+        -78.51,
+        -7.16
+      ],
+      "pop": 134400,
+      "slots": 7,
+      "resources": [
         {
-          "id": "cajamarca-peru",
-          "name": "Cajamarca",
-          "lonLat": [
-            -78.51,
-            -7.16
-          ],
-          "pop": 63300,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Cajamarca culture, with hot springs and fields"
+          "id": "silver",
+          "richness": 4
         },
         {
-          "id": "cajabamba",
-          "name": "Cajabamba",
-          "lonLat": [
-            -78.05,
-            -7.62
-          ],
-          "pop": 31600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "Highland valley"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "celendin-peru",
-          "name": "Celendín",
-          "lonLat": [
-            -78.15,
-            -6.87
-          ],
-          "pop": 23700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Marañón uplands"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "hualgayoc",
-          "name": "Hualgayoc",
-          "lonLat": [
-            -78.6,
-            -6.75
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "silver",
-              "richness": 4
-            },
-            {
-              "id": "copper",
-              "richness": 2
-            }
-          ],
-          "note": "Silver and copper hills"
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "copper",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -217,52 +99,30 @@
       "id": "jaen-peru",
       "name": "Jaén",
       "terrain": "mountains",
-      "capital": "chota-peru",
-      "towns": [
+      "seat": [
+        -78.65,
+        -6.56
+      ],
+      "pop": 55300,
+      "slots": 5,
+      "resources": [
         {
-          "id": "chota-peru",
-          "name": "Chota",
-          "lonLat": [
-            -78.65,
-            -6.56
-          ],
-          "pop": 31600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Northern highlands"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "jaen-peru",
-          "name": "Jaén",
-          "lonLat": [
-            -78.81,
-            -5.71
-          ],
-          "pop": 23700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 1
-            }
-          ],
-          "note": "Jaén lowlands toward the Marañón"
+          "id": "maize",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "gold",
+          "richness": 1
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

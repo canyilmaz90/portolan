@@ -9,155 +9,88 @@
       "id": "kashin",
       "name": "Kashin",
       "terrain": "plains",
-      "capital": "kimry",
-      "towns": [
+      "seat": [
+        37.35,
+        56.87
+      ],
+      "pop": 28800,
+      "slots": 5,
+      "resources": [
         {
-          "id": "kimry",
-          "name": "Kimry",
-          "lonLat": [
-            37.35,
-            56.87
-          ],
-          "pop": 14400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Volga town"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "kashin",
-          "name": "Kashin",
-          "lonLat": [
-            37.6,
-            57.36
-          ],
-          "pop": 14400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 3
-            }
-          ]
+          "id": "flax",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "klin",
       "name": "Klin",
       "terrain": "plains",
-      "capital": "klin-seat",
-      "towns": [
-        {
-          "id": "klin-seat",
-          "name": "Klin",
-          "lonLat": [
-            36.56,
-            56.29
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        36.56,
+        56.29
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "rzhev",
       "name": "Rzhev",
       "terrain": "plains",
-      "capital": "staritsa",
-      "towns": [
+      "seat": [
+        35.07,
+        56.595
+      ],
+      "pop": 26400,
+      "slots": 5,
+      "resources": [
         {
-          "id": "staritsa",
-          "name": "Staritsa",
-          "lonLat": [
-            35.07,
-            56.595
-          ],
-          "pop": 14400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "zubtsov",
-          "name": "Zubtsov",
-          "lonLat": [
-            34.58,
-            56.18
-          ],
-          "pop": 12000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "flax",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "tver",
       "name": "Tver",
       "terrain": "plains",
-      "capital": "tver",
-      "towns": [
-        {
-          "id": "tver",
-          "name": "Tver",
-          "lonLat": [
-            35.9,
-            56.86
-          ],
-          "pop": 28700,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            }
-          ],
-          "note": "Tver, Volga-Tvertsa; Rus trade"
-        }
+      "seat": [
+        35.9,
+        56.86
       ],
-      "landmarks": []
+      "pop": 28700,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "flax",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

@@ -3,127 +3,59 @@
   "id": "nupe",
   "name": "Nupe",
   "holder": "nupe",
-  "capital": "bida",
+  "capital": "nupe-bida",
   "counties": [
     {
       "id": "kontagora",
       "name": "Kontagora",
       "terrain": "plains",
-      "capital": "kontagora",
-      "towns": [
-        {
-          "id": "kontagora",
-          "name": "Kontagora",
-          "lonLat": [
-            5.47,
-            10.4
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        5.47,
+        10.4
       ],
-      "landmarks": []
+      "pop": 25800,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "nupe-bida",
       "name": "Nupe",
       "terrain": "plains",
-      "capital": "bida",
-      "towns": [
+      "seat": [
+        6.01,
+        9.08
+      ],
+      "pop": 134000,
+      "slots": 7,
+      "resources": [
         {
-          "id": "bida",
-          "name": "Bida",
-          "lonLat": [
-            6.01,
-            9.08
-          ],
-          "pop": 46400,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Nupe heartland on the Niger floodplain"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "minna",
-          "name": "Minna",
-          "lonLat": [
-            6.56,
-            9.61
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "mokwa",
-          "name": "Mokwa",
-          "lonLat": [
-            5.05,
-            9.3
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "lapai",
-          "name": "Lapai",
-          "lonLat": [
-            6.57,
-            9.04
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ]
+          "id": "cotton",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 2
         }
       ],
       "landmarks": [

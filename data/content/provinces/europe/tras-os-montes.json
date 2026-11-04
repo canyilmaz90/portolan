@@ -9,246 +9,75 @@
       "id": "braganca",
       "name": "Bragança",
       "terrain": "mountains",
-      "capital": "braganca",
-      "towns": [
-        {
-          "id": "braganca",
-          "name": "Bragança",
-          "lonLat": [
-            -6.76,
-            41.81
-          ],
-          "pop": 10800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Brigantia of the Zoelae"
-        },
-        {
-          "id": "mirandela",
-          "name": "Mirandela",
-          "lonLat": [
-            -7.18,
-            41.49
-          ],
-          "pop": 10800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Tua valley"
-        },
-        {
-          "id": "miranda",
-          "name": "Miranda do Douro",
-          "lonLat": [
-            -6.27,
-            41.505
-          ],
-          "pop": 7000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Douro gorge frontier"
-        },
-        {
-          "id": "macedo",
-          "name": "Macedo de Cavaleiros",
-          "lonLat": [
-            -6.96,
-            41.54
-          ],
-          "pop": 7000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Northeast plateau"
-        },
-        {
-          "id": "moncorvo",
-          "name": "Torre de Moncorvo",
-          "lonLat": [
-            -7.05,
-            41.17
-          ],
-          "pop": 7000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 1
-            }
-          ],
-          "note": "Iron mountain"
-        },
-        {
-          "id": "vinhais",
-          "name": "Vinhais",
-          "lonLat": [
-            -7,
-            41.83
-          ],
-          "pop": 7000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Tras-os-Montes"
-        }
+      "seat": [
+        -6.76,
+        41.81
       ],
-      "landmarks": []
+      "pop": 49600,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "olive-oil",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "wool",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "wine",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "vila-real",
       "name": "Vila Real",
       "terrain": "mountains",
-      "capital": "vila-real",
-      "towns": [
-        {
-          "id": "chaves",
-          "name": "Chaves",
-          "lonLat": [
-            -7.47,
-            41.74
-          ],
-          "pop": 14600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Aquae Flaviae, with its hot springs and Roman bridge"
-        },
-        {
-          "id": "peso-da-regua",
-          "name": "Peso da Régua",
-          "lonLat": [
-            -7.785,
-            41.165
-          ],
-          "pop": 10800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 4
-            },
-            {
-              "id": "fruit",
-              "richness": 1
-            }
-          ],
-          "note": "Douro river town"
-        },
-        {
-          "id": "vila-real",
-          "name": "Vila Real",
-          "lonLat": [
-            -7.74,
-            41.3
-          ],
-          "pop": 8900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Upper Douro and Corgo"
-        },
-        {
-          "id": "alijo",
-          "name": "Alijó",
-          "lonLat": [
-            -7.47,
-            41.28
-          ],
-          "pop": 7000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            }
-          ],
-          "note": "Terraced Douro vineyards"
-        },
-        {
-          "id": "montalegre",
-          "name": "Montalegre",
-          "lonLat": [
-            -7.79,
-            41.82
-          ],
-          "pop": 7000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Barroso"
-        }
+      "seat": [
+        -7.74,
+        41.3
       ],
-      "landmarks": []
+      "pop": 48300,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "wine",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

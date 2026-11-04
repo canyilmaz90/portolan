@@ -9,129 +9,36 @@
       "id": "oviedo",
       "name": "Oviedo",
       "terrain": "mountains",
-      "capital": "oviedo",
-      "towns": [
+      "seat": [
+        -5.84,
+        43.36
+      ],
+      "pop": 134700,
+      "slots": 8,
+      "port": [
+        -5.66,
+        43.54
+      ],
+      "resources": [
         {
-          "id": "oviedo",
-          "name": "Oviedo",
-          "lonLat": [
-            -5.84,
-            43.36
-          ],
-          "pop": 48900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Asturian royal capital until 910"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "gijon",
-          "name": "Gijón",
-          "lonLat": [
-            -5.66,
-            43.54
-          ],
-          "pop": 18400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Gigia, fishing and cloth"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "aviles",
-          "name": "Avilés",
-          "lonLat": [
-            -5.92,
-            43.55
-          ],
-          "pop": 18400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 1
-            }
-          ],
-          "note": "Ria port"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "cangas-de-onis",
-          "name": "Cangas de Onís",
-          "lonLat": [
-            -5.13,
-            43.35
-          ],
-          "pop": 18400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "First capital of the kingdom"
+          "id": "timber",
+          "richness": 2
         },
         {
-          "id": "llanes",
-          "name": "Llanes",
-          "lonLat": [
-            -4.75,
-            43.42
-          ],
-          "pop": 15300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Fishing coast"
-        },
-        {
-          "id": "villaviciosa",
-          "name": "Villaviciosa",
-          "lonLat": [
-            -5.43,
-            43.48
-          ],
-          "pop": 15300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Apple country"
+          "id": "iron",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -161,31 +68,22 @@
       "id": "tineo",
       "name": "Tineo",
       "terrain": "mountains",
-      "capital": "tineo",
-      "towns": [
-        {
-          "id": "tineo",
-          "name": "Tineo",
-          "lonLat": [
-            -6.42,
-            43.34
-          ],
-          "pop": 15300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "gold",
-              "richness": 1
-            }
-          ],
-          "note": "West Asturian uplands"
-        }
+      "seat": [
+        -6.42,
+        43.34
       ],
-      "landmarks": []
+      "pop": 15300,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "gold",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

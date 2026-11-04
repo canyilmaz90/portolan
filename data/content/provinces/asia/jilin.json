@@ -9,226 +9,53 @@
       "id": "changchun",
       "name": "Changchun",
       "terrain": "plains",
-      "capital": "changchun",
-      "towns": [
-        {
-          "id": "nongan",
-          "name": "Nong'an",
-          "lonLat": [
-            125.18,
-            44.43
-          ],
-          "pop": 217600,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "horses",
-              "richness": 3
-            }
-          ],
-          "note": "Huanglongfu, Liao's northeastern military stronghold"
-        },
-        {
-          "id": "dehui",
-          "name": "Dehui",
-          "lonLat": [
-            125.7,
-            44.53
-          ],
-          "pop": 65300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Songhua tributary plains"
-        },
-        {
-          "id": "gongzhuling",
-          "name": "Gongzhuling",
-          "lonLat": [
-            124.82,
-            43.5
-          ],
-          "pop": 65300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Black soil plain"
-        },
-        {
-          "id": "changchun",
-          "name": "Changchun",
-          "lonLat": [
-            125.32,
-            43.9
-          ],
-          "pop": 52200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Jurchen and Bohai remnant farms"
-        },
-        {
-          "id": "shuangyang",
-          "name": "Shuangyang",
-          "lonLat": [
-            125.66,
-            43.52
-          ],
-          "pop": 43500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Foothill farms"
-        },
-        {
-          "id": "jiutai",
-          "name": "Jiutai",
-          "lonLat": [
-            125.84,
-            44.15
-          ],
-          "pop": 43500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Songhua bank"
-        }
+      "seat": [
+        125.32,
+        43.9
       ],
-      "landmarks": []
+      "pop": 487400,
+      "slots": 10,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "horses",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "jilin-city",
       "name": "Jilin",
       "terrain": "hills",
-      "capital": "jilin",
-      "towns": [
+      "seat": [
+        126.55,
+        43.84
+      ],
+      "pop": 234900,
+      "slots": 7,
+      "resources": [
         {
-          "id": "jilin",
-          "name": "Jilin",
-          "lonLat": [
-            126.55,
-            43.84
-          ],
-          "pop": 87000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Old Buyeo country on the Songhua"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "shulan",
-          "name": "Shulan",
-          "lonLat": [
-            126.95,
-            44.4
-          ],
-          "pop": 52200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Forested uplands"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "jiaohe",
-          "name": "Jiaohe",
-          "lonLat": [
-            127.35,
-            43.72
-          ],
-          "pop": 52200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Mountain valley"
-        },
-        {
-          "id": "huadian",
-          "name": "Huadian",
-          "lonLat": [
-            126.75,
-            42.97
-          ],
-          "pop": 43500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Forest and hills"
+          "id": "gold",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -248,268 +75,61 @@
       "id": "siping",
       "name": "Siping",
       "terrain": "plains",
-      "capital": "siping",
-      "towns": [
-        {
-          "id": "siping",
-          "name": "Siping",
-          "lonLat": [
-            124.35,
-            43.17
-          ],
-          "pop": 65300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Plains of the Liao river headwaters"
-        },
-        {
-          "id": "meihekou",
-          "name": "Meihekou",
-          "lonLat": [
-            125.8,
-            42.445
-          ],
-          "pop": 52200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Hui river plain"
-        },
-        {
-          "id": "panshi",
-          "name": "Panshi",
-          "lonLat": [
-            126.2,
-            43.1
-          ],
-          "pop": 43500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Hilly settlement"
-        },
-        {
-          "id": "liaoyuan",
-          "name": "Liaoyuan",
-          "lonLat": [
-            125.15,
-            42.9
-          ],
-          "pop": 43500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Eastern uplands"
-        },
-        {
-          "id": "shuangliao",
-          "name": "Shuangliao",
-          "lonLat": [
-            123.5,
-            43.52
-          ],
-          "pop": 43500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Khitan borderland"
-        },
-        {
-          "id": "yitong",
-          "name": "Yitong",
-          "lonLat": [
-            125.3,
-            43.35
-          ],
-          "pop": 43500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Yitong river"
-        }
+      "seat": [
+        124.35,
+        43.17
       ],
-      "landmarks": []
+      "pop": 291500,
+      "slots": 9,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "songyuan",
       "name": "Songyuan",
       "terrain": "plains",
-      "capital": "songyuan",
-      "towns": [
+      "seat": [
+        124.82,
+        45.14
+      ],
+      "pop": 356800,
+      "slots": 9,
+      "resources": [
         {
-          "id": "qianan",
-          "name": "Qian'an",
-          "lonLat": [
-            124.02,
-            45
-          ],
-          "pop": 108800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Changchun Prefecture, where Liao emperors fished each spring"
+          "id": "petroleum",
+          "richness": 5
         },
         {
-          "id": "fuyu-songyuan",
-          "name": "Fuyu",
-          "lonLat": [
-            126,
-            45
-          ],
-          "pop": 65300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Songhua bank, old Buyeo land"
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "songyuan",
-          "name": "Songyuan",
-          "lonLat": [
-            124.82,
-            45.14
-          ],
-          "pop": 52200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "petroleum",
-              "richness": 5
-            }
-          ],
-          "note": "Jurchen farms above hidden oil"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "baicheng-jilin",
-          "name": "Baicheng",
-          "lonLat": [
-            122.84,
-            45.62
-          ],
-          "pop": 52200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "horses",
-              "richness": 3
-            }
-          ],
-          "note": "Western Khitan frontier"
+          "id": "livestock",
+          "richness": 4
         },
         {
-          "id": "daan",
-          "name": "Da'an",
-          "lonLat": [
-            124.29,
-            45.5
-          ],
-          "pop": 43500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Songhua-Nen confluence"
-        },
-        {
-          "id": "taonan",
-          "name": "Taonan",
-          "lonLat": [
-            122.79,
-            45.33
-          ],
-          "pop": 34800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Taoer river"
+          "id": "horses",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -529,91 +149,28 @@
       "id": "tonghua",
       "name": "Tonghua",
       "terrain": "mountains",
-      "capital": "tonghua",
-      "towns": [
+      "seat": [
+        125.94,
+        41.73
+      ],
+      "pop": 235000,
+      "slots": 7,
+      "resources": [
         {
-          "id": "jian",
-          "name": "Ji'an",
-          "lonLat": [
-            126.19,
-            41.13
-          ],
-          "pop": 108800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Gungnae, ancient capital of Goguryeo, now ruins on the Yalu"
+          "id": "timber",
+          "richness": 5
         },
         {
-          "id": "tonghua",
-          "name": "Tonghua",
-          "lonLat": [
-            125.94,
-            41.73
-          ],
-          "pop": 65300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Forested valleys of the Hun river"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "baishan",
-          "name": "Baishan",
-          "lonLat": [
-            126.43,
-            41.93
-          ],
-          "pop": 34800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 5
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Changbai foothills"
+          "id": "iron",
+          "richness": 2
         },
         {
-          "id": "linjiang",
-          "name": "Linjiang",
-          "lonLat": [
-            126.9,
-            41.8
-          ],
-          "pop": 26100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Yalu border forest"
+          "id": "furs",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -633,112 +190,32 @@
       "id": "yanbian",
       "name": "Yanbian",
       "terrain": "mountains",
-      "capital": "yanji",
-      "towns": [
+      "seat": [
+        129.51,
+        42.89
+      ],
+      "pop": 221900,
+      "slots": 8,
+      "resources": [
         {
-          "id": "hunchun",
-          "name": "Hunchun",
-          "lonLat": [
-            130.37,
-            42.87
-          ],
-          "pop": 65300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Bohai's Dongjing Longyuanfu, near the Sea of Japan"
+          "id": "timber",
+          "richness": 5
         },
         {
-          "id": "dunhua",
-          "name": "Dunhua",
-          "lonLat": [
-            128.2,
-            43.37
-          ],
-          "pop": 52200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Bohai's early capital region"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "yanji",
-          "name": "Yanji",
-          "lonLat": [
-            129.51,
-            42.89
-          ],
-          "pop": 43500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Tumen river valley, Bohai and Jurchen"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "tumen",
-          "name": "Tumen",
-          "lonLat": [
-            129.83,
-            42.97
-          ],
-          "pop": 34800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Tumen river"
+          "id": "furs",
+          "richness": 3
         },
         {
-          "id": "antu",
-          "name": "Antu",
-          "lonLat": [
-            128.9,
-            42.55
-          ],
-          "pop": 26100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 5
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            }
-          ],
-          "note": "Changbai foothills"
+          "id": "iron",
+          "richness": 2
         }
       ],
       "landmarks": [

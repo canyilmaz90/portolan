@@ -3,84 +3,47 @@
   "id": "tigray",
   "name": "Tigray",
   "holder": "ethiopia",
-  "capital": "axum",
+  "capital": "shire",
   "counties": [
     {
       "id": "enderta",
       "name": "Enderta",
       "terrain": "plateau",
-      "capital": "mekelle",
-      "towns": [
-        {
-          "id": "mekelle",
-          "name": "Mekelle",
-          "lonLat": [
-            39.47,
-            13.5
-          ],
-          "pop": 22700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Highland farms and the Afar salt road"
-        }
+      "seat": [
+        39.47,
+        13.5
       ],
-      "landmarks": []
+      "pop": 22700,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "shire",
       "name": "Shire",
       "terrain": "plateau",
-      "capital": "axum",
-      "towns": [
+      "seat": [
+        38.72,
+        14.12
+      ],
+      "pop": 90200,
+      "slots": 6,
+      "resources": [
         {
-          "id": "axum",
-          "name": "Axum",
-          "lonLat": [
-            38.72,
-            14.12
-          ],
-          "pop": 56200,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "The former Aksumite capital, where Ethiopia's kings are still crowned"
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "adwa",
-          "name": "Adwa",
-          "lonLat": [
-            38.89,
-            14.17
-          ],
-          "pop": 34000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         }
       ],
       "landmarks": [

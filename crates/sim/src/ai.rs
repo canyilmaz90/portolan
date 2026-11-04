@@ -4,9 +4,9 @@
 //!
 //! Each nation thinks every `THINK_EVERY` days, nations staggered across the days:
 //! - **Money and men:** it keeps as many regiments as most of its tax pays for (more in war, and more again from
-//!   savings) and its manpower allows, trains them in its biggest towns in its template's mix (building the stables
-//!   and foundry its units need at its capital), and disbands when in debt.
-//! - **Building:** with money to spare, it starts the building that pays for itself soonest in its towns.
+//!   savings) and its manpower allows, trains them in its most populous counties in its template's mix (building the
+//!   stables and foundry its units need at its capital), and disbands when in debt.
+//! - **Building:** with money to spare, it starts the building that pays for itself soonest in its counties.
 //! - **War:** a nation at peace may declare war for a claim on a neighboring realm it far outmatches, counting the
 //!   target's allies and the realms angry enough at it to join (claims.rs); some nations are bolder than others. Now
 //!   and then it fabricates a claim on a weaker neighbor's richest county. A leader makes peace when the score lets it
@@ -20,11 +20,11 @@ use crate::command::{Command, validate};
 use crate::content::Content;
 use crate::economy;
 use crate::fx;
-use crate::ids::{BuildingId, CountyId, NationId, TownId};
+use crate::ids::{BuildingId, CountyId, NationId};
 use crate::military::{self, Blocker, FULL_MORALE, Reach};
 use crate::rng::Rng;
 use crate::state::{State, pair};
-use crate::{claims, towns, war};
+use crate::{claims, counties, war};
 
 /// Days between a nation's turns to think.
 pub const THINK_EVERY: u32 = 5;
@@ -105,8 +105,8 @@ fn regiment_goal(content: &Content, state: &State, view: &View, nation: NationId
     fx::of_pct(income, pct) / upkeep + savings
 }
 
-/// How many towns train at once for the AI.
-const TRAINING_TOWNS: usize = 3;
+/// How many counties train at once for the AI.
+const TRAINING_COUNTIES: usize = 3;
 
 fn money(content: &Content, state: &State, view: &View, nation: NationId) -> Vec<Command> {
     let rules = &content.rules;
@@ -128,13 +128,11 @@ fn money(content: &Content, state: &State, view: &View, nation: NationId) -> Vec
             have[t] += k as i64;
         }
     }
-    let mut towns: Vec<TownId> = Vec::new();
+    let mut free: Vec<CountyId> = Vec::new();
     for county in state.holdings_of(nation) {
-        for &town in &content.counties[county.index()].towns {
-            match state.towns[town.index()].training {
-                Some(t) => have[t.unit.index()] += t.count as i64,
-                None => towns.push(town),
-            }
+        match state.counties[county.index()].training {
+            Some(t) => have[t.unit.index()] += t.count as i64,
+            None => free.push(county),
         }
     }
     let goal = regiment_goal(content, state, view, nation);
@@ -143,25 +141,25 @@ fn money(content: &Content, state: &State, view: &View, nation: NationId) -> Vec
     if short <= 0 {
         return Vec::new();
     }
-    // The biggest free towns train, each the unit furthest below the template's share that it can.
-    towns.sort_by_key(|t| (std::cmp::Reverse(state.towns[t.index()].pop), *t));
+    // The most populous free counties train, each the unit furthest below the template's share that it can.
+    free.sort_by_key(|c| (std::cmp::Reverse(state.counties[c.index()].pop), *c));
     let template = &content.nations[nation.index()].template;
     let want = military::by_template(template, goal.max(0) as u32);
     let (mut money, mut men) = (n.treasury, n.manpower);
     let mut stock = n.stock.clone();
     let mut out = Vec::new();
-    for town in towns.into_iter().take(TRAINING_TOWNS * 4) {
-        if out.len() >= TRAINING_TOWNS || short <= 0 {
+    for county in free.into_iter().take(TRAINING_COUNTIES * 4) {
+        if out.len() >= TRAINING_COUNTIES || short <= 0 {
             break;
         }
-        let built = &state.towns[town.index()].buildings;
+        let built = &state.counties[county.index()].buildings;
         let unit = (0..content.units.len())
             .filter(|&u| want[u] as i64 > have[u])
             .filter(|&u| content.units[u].building.is_none_or(|b| built.contains(&b)))
             .max_by_key(|&u| (want[u] as i64 - have[u], std::cmp::Reverse(u)));
         let Some(u) = unit else { continue };
         let kind = &content.units[u];
-        let mut count = (want[u] as i64 - have[u]).min(short).min(towns::training_limit(state, town) as i64);
+        let mut count = (want[u] as i64 - have[u]).min(short).min(counties::training_limit(state, county) as i64);
         count = count.min(money / kind.cost.max(1)).min(men / rules.regiment_men as i64);
         for &(r, amount) in &kind.materials {
             count = count.min(stock[r.index()] / amount.max(1) as i64);
@@ -176,12 +174,12 @@ fn money(content: &Content, state: &State, view: &View, nation: NationId) -> Vec
         }
         have[u] += count;
         short -= count;
-        out.push(Command::Train { town, unit: crate::ids::UnitId::new(u), count: count as u32 });
+        out.push(Command::Train { county, unit: crate::ids::UnitId::new(u), count: count as u32 });
     }
     out
 }
 
-/// The building that pays for itself soonest in the nation's towns, if it can spare the money: at peace, keeping a
+/// The building that pays for itself soonest in the nation's counties, if it can spare the money: at peace, keeping a
 /// year of its regiments' upkeep; at war, only from twice the cost.
 fn construction(content: &Content, state: &State, view: &View, nation: NationId) -> Option<Command> {
     // Once a month: its first turn of the month.
@@ -195,74 +193,67 @@ fn construction(content: &Content, state: &State, view: &View, nation: NationId)
         return None;
     }
     let stock = &state.nations[nation.index()].stock;
-    // A building its template's units need and none of its towns has: at its capital first.
-    let capital = towns::seat(content, content.nations[nation.index()].capital);
-    if state.counties[content.nations[nation.index()].capital.index()].holder == Some(nation) {
+    // A building its template's units need and none of its counties has: at its capital first.
+    let capital = content.nations[nation.index()].capital;
+    if state.counties[capital.index()].holder == Some(nation) {
         let template = &content.nations[nation.index()].template;
         let needed = content.units.iter().zip(template).filter(|(_, s)| **s > 0).filter_map(|(u, _)| u.building);
         for b in needed {
             let anywhere = state.holdings_of(nation).any(|c| {
-                content.counties[c.index()].towns.iter().any(|t| {
-                    let t = &state.towns[t.index()];
-                    t.buildings.contains(&b) || t.construction.is_some_and(|x| x.building == b)
-                })
+                let c = &state.counties[c.index()];
+                c.buildings.contains(&b) || c.construction.is_some_and(|x| x.building == b)
             });
             if !anywhere && content.buildings[b.index()].cost <= spare {
-                return Some(Command::Build { town: capital, building: b });
+                return Some(Command::Build { county: capital, building: b });
             }
         }
     }
     // The people of each of its provinces, for the buildings that raise their tax.
     let mut province_pop = vec![0i64; state.provinces.len()];
     for county in state.holdings_of(nation) {
-        province_pop[state.counties[county.index()].province.index()] += towns::county_pop(content, state, county);
+        province_pop[state.counties[county.index()].province.index()] += state.counties[county.index()].pop as i64;
     }
-    let mut best: Option<(i64, TownId, BuildingId)> = None;
+    let mut best: Option<(i64, CountyId, BuildingId)> = None;
     for county in state.holdings_of(nation) {
-        if state.counties[county.index()].occupier.is_some() {
+        let c = &state.counties[county.index()];
+        if c.occupier.is_some() || c.construction.is_some() {
             continue;
         }
-        for &town in &content.counties[county.index()].towns {
-            let t = &state.towns[town.index()];
-            if t.construction.is_some() {
+        let full = counties::slots_used(content, state, county) >= counties::slots(content, state, county);
+        for &id in &content.buildable[county.index()] {
+            let b = &content.buildings[id.index()];
+            // The cheap checks first; walls and buildings that earn nothing here are left to players.
+            if b.cost > spare || b.fort > 0 || full || c.buildings.contains(&id) {
                 continue;
             }
-            let full = towns::slots_used(content, state, town) >= towns::slots(content, state, town);
-            for &id in &content.buildable[town.index()] {
-                let b = &content.buildings[id.index()];
-                // The cheap checks first; walls and buildings that earn nothing here are left to players.
-                if b.cost > spare || b.fort > 0 || full || t.buildings.contains(&id) {
-                    continue;
-                }
-                if b.materials.iter().any(|&(r, n)| stock[r.index()] < n as i64)
-                    || !towns::fits(content, state, town, id)
-                {
-                    continue;
-                }
-                let worth = monthly_worth(content, state, &province_pop, town, b) - b.upkeep;
-                if worth <= 0 {
-                    continue;
-                }
-                let months = b.cost / worth;
-                if months <= PAYBACK_MONTHS && best.is_none_or(|(m, _, _)| months < m) {
-                    best = Some((months, town, id));
-                }
+            if b.materials.iter().any(|&(r, n)| stock[r.index()] < n as i64)
+                || !counties::fits(content, state, county, id)
+            {
+                continue;
+            }
+            let worth = monthly_worth(content, state, &province_pop, county, b) - b.upkeep;
+            if worth <= 0 {
+                continue;
+            }
+            let months = b.cost / worth;
+            if months <= PAYBACK_MONTHS && best.is_none_or(|(m, _, _)| months < m) {
+                best = Some((months, county, id));
             }
         }
     }
-    best.map(|(_, town, building)| Command::Build { town, building })
+    best.map(|(_, county, building)| Command::Build { county, building })
 }
 
-/// What a building would bring its town each month, in money: its own earnings, what it makes (needs at a quarter of
-/// their value, as they sell when spare), and the tax it raises in its county's or province's towns.
+/// What a building would bring its county each month, in money: its own earnings, what it makes (needs at a quarter
+/// of their value, as they sell when spare), and the tax it raises in its county or its province.
 fn monthly_worth(
     content: &Content,
     state: &State,
     province_pop: &[i64],
-    town: TownId,
+    county: CountyId,
     b: &crate::content::Building,
 ) -> i64 {
-    let t = &content.towns[town.index()];
+    let c = &content.counties[county.index()];
     let value = |r: crate::ids::ResourceId, amount: i64| {
         let resource = &content.resources[r.index()];
         if resource.kind == crate::content::ResourceKind::Need {
@@ -271,13 +262,13 @@ fn monthly_worth(
             amount * resource.value
         }
     };
-    let mut worth = fx::mul_div(b.income, state.towns[town.index()].pop as i64, 10_000);
+    let pop = state.counties[county.index()].pop as i64;
+    let mut worth = fx::mul_div(b.income, pop, 10_000);
     if let Some((r, per)) = b.produces {
-        let richness = t.resources.iter().find(|&&(x, _)| x == r).map_or(0, |&(_, n)| n);
-        worth += value(r, (per * richness) as i64);
+        worth += value(r, (per * c.richness(r)) as i64);
     }
     if let Some(boost) = &b.boosts {
-        for (r, amount) in economy::output(content, state, town) {
+        for (r, amount) in economy::output(content, state, county) {
             if boost.resources.contains(&r) {
                 worth += value(r, fx::of_pct(amount, boost.pct as i64));
             }
@@ -285,8 +276,8 @@ fn monthly_worth(
     }
     if b.tax_pct > 0 {
         let pop = match b.scope {
-            crate::content::BuildingScope::Province => province_pop[state.counties[t.county.index()].province.index()],
-            _ => towns::county_pop(content, state, t.county),
+            crate::content::BuildingScope::Province => province_pop[state.counties[county.index()].province.index()],
+            crate::content::BuildingScope::County => pop,
         };
         worth += fx::of_pct(economy::tax_of_pop(content, pop), b.tax_pct as i64);
     }

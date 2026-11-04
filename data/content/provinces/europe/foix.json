@@ -3,88 +3,53 @@
   "id": "foix",
   "name": "Foix",
   "holder": "navarre",
-  "capital": "pamiers",
+  "capital": "foix",
   "counties": [
     {
       "id": "couserans",
       "name": "Couserans",
       "terrain": "plains",
-      "capital": "saint-lizier",
-      "towns": [
-        {
-          "id": "saint-lizier",
-          "name": "Saint-Lizier",
-          "lonLat": [
-            1.14,
-            43
-          ],
-          "pop": 14200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Couserans bishopric"
-        }
+      "seat": [
+        1.14,
+        43
       ],
-      "landmarks": []
+      "pop": 14200,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "foix",
       "name": "Foix",
       "terrain": "plains",
-      "capital": "pamiers",
-      "towns": [
+      "seat": [
+        1.61,
+        43.12
+      ],
+      "pop": 43800,
+      "slots": 5,
+      "resources": [
         {
-          "id": "pamiers",
-          "name": "Pamiers",
-          "lonLat": [
-            1.61,
-            43.12
-          ],
-          "pop": 24100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Ariège valley"
+          "id": "iron",
+          "richness": 4
         },
         {
-          "id": "foix",
-          "name": "Foix",
-          "lonLat": [
-            1.61,
-            42.96
-          ],
-          "pop": 19700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Pyrenean fortress"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

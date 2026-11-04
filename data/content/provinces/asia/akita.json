@@ -9,186 +9,105 @@
       "id": "akita",
       "name": "Akita",
       "terrain": "hills",
-      "capital": "akita",
-      "towns": [
-        {
-          "id": "akita",
-          "name": "Akita",
-          "lonLat": [
-            140.1,
-            39.72
-          ],
-          "pop": 108800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Dewa's northern fort, Akita castle"
-        }
+      "seat": [
+        140.1,
+        39.72
       ],
-      "landmarks": []
+      "pop": 108800,
+      "slots": 3,
+      "port": [
+        140.1,
+        39.72
+      ],
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "odate",
       "name": "Ōdate",
       "terrain": "hills",
-      "capital": "noshiro",
-      "towns": [
-        {
-          "id": "noshiro",
-          "name": "Noshiro",
-          "lonLat": [
-            140.03,
-            40.2
-          ],
-          "pop": 52200,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Cedar forests of Akita"
-        }
+      "seat": [
+        140.03,
+        40.2
       ],
-      "landmarks": []
+      "pop": 52200,
+      "slots": 3,
+      "port": [
+        140.03,
+        40.2
+      ],
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "tsugaru",
       "name": "Tsugaru",
       "terrain": "hills",
-      "capital": "aomori",
-      "towns": [
-        {
-          "id": "hirosaki",
-          "name": "Hirosaki",
-          "lonLat": [
-            140.46,
-            40.6
-          ],
-          "pop": 52200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Tsugaru plain"
-        },
-        {
-          "id": "aomori",
-          "name": "Aomori",
-          "lonLat": [
-            140.74,
-            40.82
-          ],
-          "pop": 43500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Tsugaru's bay"
-        },
-        {
-          "id": "tosa-minato",
-          "name": "Tosaminato",
-          "lonLat": [
-            140.38,
-            41
-          ],
-          "pop": 34800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "A northern trading port of the Anto clan"
-        }
+      "seat": [
+        140.74,
+        40.82
       ],
-      "landmarks": []
+      "pop": 130500,
+      "slots": 5,
+      "port": [
+        140.74,
+        40.82
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "yokote",
       "name": "Yokote",
       "terrain": "hills",
-      "capital": "yokote",
-      "towns": [
+      "seat": [
+        140.57,
+        39.31
+      ],
+      "pop": 152300,
+      "slots": 4,
+      "resources": [
         {
-          "id": "yokote",
-          "name": "Yokote",
-          "lonLat": [
-            140.57,
-            39.31
-          ],
-          "pop": 87000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ]
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "daisen",
-          "name": "Daisen",
-          "lonLat": [
-            140.48,
-            39.45
-          ],
-          "pop": 65300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "silver",
-              "richness": 2
-            }
-          ]
+          "id": "gold",
+          "richness": 2
+        },
+        {
+          "id": "silver",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

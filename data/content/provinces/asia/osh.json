@@ -9,268 +9,94 @@
       "id": "batken",
       "name": "Batken",
       "terrain": "mountains",
-      "capital": "batken",
-      "towns": [
-        {
-          "id": "isfara",
-          "name": "Isfara",
-          "lonLat": [
-            70.655,
-            40.095
-          ],
-          "pop": 21000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Isfara valley orchards"
-        },
-        {
-          "id": "batken",
-          "name": "Batken",
-          "lonLat": [
-            70.82,
-            40.06
-          ],
-          "pop": 12600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 2
-            }
-          ],
-          "note": "Alay foothill herders"
-        },
-        {
-          "id": "kyzyl-kiya",
-          "name": "Kyzyl-Kiya",
-          "lonLat": [
-            72.13,
-            40.26
-          ],
-          "pop": 12600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Coal-rich hills"
-        },
-        {
-          "id": "sulukta",
-          "name": "Sulukta",
-          "lonLat": [
-            69.57,
-            39.93
-          ],
-          "pop": 8400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Alay slopes mining"
-        }
+      "seat": [
+        70.82,
+        40.06
       ],
-      "landmarks": []
+      "pop": 54600,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "coal",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "jalal-abad",
       "name": "Jalal-Abad",
       "terrain": "mountains",
-      "capital": "jalal-abad",
-      "towns": [
+      "seat": [
+        72.98,
+        40.93
+      ],
+      "pop": 25200,
+      "slots": 5,
+      "resources": [
         {
-          "id": "jalal-abad",
-          "name": "Jalal-Abad",
-          "lonLat": [
-            72.98,
-            40.93
-          ],
-          "pop": 16800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Yassy valley fields"
+          "id": "fruit",
+          "richness": 4
         },
         {
-          "id": "arslanbob",
-          "name": "Arslanbob",
-          "lonLat": [
-            72.95,
-            41.33
-          ],
-          "pop": 8400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Largest walnut forest in the world"
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "osh",
       "name": "Osh",
       "terrain": "mountains",
-      "capital": "osh",
-      "towns": [
+      "seat": [
+        72.8,
+        40.53
+      ],
+      "pop": 128100,
+      "slots": 8,
+      "resources": [
         {
-          "id": "osh",
-          "name": "Osh",
-          "lonLat": [
-            72.8,
-            40.53
-          ],
-          "pop": 44100,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            }
-          ],
-          "note": "Ancient city under Sulaiman Mountain, one of Central Asia's oldest"
+          "id": "livestock",
+          "richness": 4
         },
         {
-          "id": "uzgen",
-          "name": "Uzgen",
-          "lonLat": [
-            73.3,
-            40.77
-          ],
-          "pop": 42000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Qarakhanid capital in Fergana"
+          "id": "horses",
+          "richness": 4
         },
         {
-          "id": "kara-suu",
-          "name": "Kara-Suu",
-          "lonLat": [
-            72.89,
-            40.695
-          ],
-          "pop": 21000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "cotton",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "River meadows"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "nookat",
-          "name": "Nookat",
-          "lonLat": [
-            72.5,
-            40.27
-          ],
-          "pop": 16800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Pasture and orchard"
+          "id": "cotton",
+          "richness": 3
         },
         {
-          "id": "sary-tash",
-          "name": "Sary-Tash",
-          "lonLat": [
-            73.85,
-            39.73
-          ],
-          "pop": 4200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "horses",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 4
-            }
-          ],
-          "note": "Alay highlands, on the road to Kashgar"
+          "id": "silk",
+          "richness": 2
+        },
+        {
+          "id": "rice",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -300,52 +126,26 @@
       "id": "toktogul",
       "name": "Toktogul",
       "terrain": "mountains",
-      "capital": "kara-kul",
-      "towns": [
+      "seat": [
+        72.1,
+        41.62
+      ],
+      "pop": 12600,
+      "slots": 5,
+      "resources": [
         {
-          "id": "kara-kul",
-          "name": "Kara-Kul",
-          "lonLat": [
-            72.1,
-            41.62
-          ],
-          "pop": 6300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 2
-            }
-          ],
-          "note": "Naryn valley"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "toktogul",
-          "name": "Toktogul",
-          "lonLat": [
-            72.63,
-            41.87
-          ],
-          "pop": 6300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Walnut forests"
+          "id": "coal",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

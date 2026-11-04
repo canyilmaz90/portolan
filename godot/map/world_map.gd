@@ -317,12 +317,14 @@ func apply_changes(changes: Dictionary) -> void:
 	_upload_counties()
 
 
-## Lights a nation with its subjects and a province, and the province under the pointer (0 for none).
-func set_highlight(nation: int, province: int, hovered: int) -> void:
+## Lights a nation with its subjects, a province and its county picked, and the province under the pointer (0 for
+## none).
+func set_highlight(nation: int, province: int, hovered: int, county := 0) -> void:
 	for kind in ["ground", "lines"]:
 		var material: ShaderMaterial = _materials[kind]
 		material.set_shader_parameter("selected_nation", nation)
 		material.set_shader_parameter("selected_province", province)
+		material.set_shader_parameter("selected_county", county)
 		material.set_shader_parameter("hovered_province", hovered)
 
 

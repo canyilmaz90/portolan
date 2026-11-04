@@ -3,76 +3,34 @@
   "id": "lower-nubia",
   "name": "Lower Nubia and Dongola",
   "holder": null,
-  "capital": "old-dongola",
+  "capital": "merowe",
   "counties": [
     {
       "id": "dongola",
       "name": "Dongola",
       "terrain": "desert",
-      "capital": "new-dongola",
-      "towns": [
+      "seat": [
+        30.48,
+        19.18
+      ],
+      "pop": 36700,
+      "slots": 6,
+      "resources": [
         {
-          "id": "new-dongola",
-          "name": "New Dongola",
-          "lonLat": [
-            30.48,
-            19.18
-          ],
-          "pop": 15500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Fertile Nile bank"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "kerma",
-          "name": "Kerma",
-          "lonLat": [
-            30.41,
-            19.6
-          ],
-          "pop": 15500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Beside the mounds of an older Kushite capital"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "tombos",
-          "name": "Tombos",
-          "lonLat": [
-            30.45,
-            19.8
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Granite quarries at the Third Cataract"
+          "id": "stone",
+          "richness": 3
+        },
+        {
+          "id": "gold",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -92,114 +50,32 @@
       "id": "merowe",
       "name": "Merowe",
       "terrain": "desert",
-      "capital": "old-dongola",
-      "towns": [
+      "seat": [
+        30.75,
+        18.2
+      ],
+      "pop": 118600,
+      "slots": 8,
+      "resources": [
         {
-          "id": "old-dongola",
-          "name": "Old Dongola",
-          "lonLat": [
-            30.75,
-            18.2
-          ],
-          "pop": 76300,
-          "slots": 8,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Capital of Makuria, a great Christian Nubian kingdom"
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "merowe",
-          "name": "Merowe",
-          "lonLat": [
-            31.82,
-            18.48
-          ],
-          "pop": 15500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Nile bend town"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "napata",
-          "name": "Napata",
-          "lonLat": [
-            31.83,
-            18.53
-          ],
-          "pop": 11300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Beneath sacred Jebel Barkal"
+          "id": "gold",
+          "richness": 2
         },
         {
-          "id": "kareima",
-          "name": "Kareima",
-          "lonLat": [
-            31.85,
-            18.55
-          ],
-          "pop": 9800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "stone",
+          "richness": 2
         },
         {
-          "id": "nuri",
-          "name": "Nuri",
-          "lonLat": [
-            31.9,
-            18.55
-          ],
-          "pop": 5700,
-          "slots": 1,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "fruit",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -229,66 +105,20 @@
       "id": "wadi-halfa",
       "name": "Wadi Halfa",
       "terrain": "desert",
-      "capital": "faras",
-      "towns": [
+      "seat": [
+        31.475,
+        22.2
+      ],
+      "pop": 28400,
+      "slots": 5,
+      "resources": [
         {
-          "id": "faras",
-          "name": "Faras",
-          "lonLat": [
-            31.475,
-            22.2
-          ],
-          "pop": 19100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Cathedral city of Nobadia"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "wadi-halfa",
-          "name": "Wadi Halfa",
-          "lonLat": [
-            31.36,
-            21.8
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Second Cataract"
-        },
-        {
-          "id": "sai",
-          "name": "Sai",
-          "lonLat": [
-            30.3,
-            20.7
-          ],
-          "pop": 3600,
-          "slots": 1,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Nile island fortress"
+          "id": "livestock",
+          "richness": 3
         }
       ],
       "landmarks": [

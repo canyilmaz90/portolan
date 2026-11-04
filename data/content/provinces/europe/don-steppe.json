@@ -9,151 +9,52 @@
       "id": "gorodovikovsk",
       "name": "Gorodovikovsk",
       "terrain": "plains",
-      "capital": "gorodovikovsk-seat",
-      "towns": [
-        {
-          "id": "gorodovikovsk-seat",
-          "name": "Gorodovikovsk",
-          "lonLat": [
-            42.46,
-            46.27
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        42.46,
+        46.27
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "serafimovich",
       "name": "Serafimovich",
       "terrain": "plains",
-      "capital": "serafimovich-seat",
-      "towns": [
-        {
-          "id": "serafimovich-seat",
-          "name": "Serafimovich",
-          "lonLat": [
-            42.8,
-            49.41
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        42.8,
+        49.41
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "tsimlyansk",
       "name": "Tsimlyansk",
       "terrain": "steppe",
-      "capital": "tsimlyansk",
-      "towns": [
+      "seat": [
+        42.11,
+        47.65
+      ],
+      "pop": 23600,
+      "slots": 7,
+      "resources": [
         {
-          "id": "sarkel",
-          "name": "Sarkel",
-          "lonLat": [
-            42.1,
-            47.69
-          ],
-          "pop": 7300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Khazar fortress of white brick"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "tsimlyansk",
-          "name": "Tsimlyansk",
-          "lonLat": [
-            42.11,
-            47.65
-          ],
-          "pop": 5500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ]
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "salsk",
-          "name": "Salsk",
-          "lonLat": [
-            41.54,
-            46.48
-          ],
-          "pop": 3600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 3
-            }
-          ],
-          "note": "Manych steppe"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "proletarsk",
-          "name": "Proletarsk",
-          "lonLat": [
-            41.7,
-            46.7
-          ],
-          "pop": 3600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "volgodonsk",
-          "name": "Volgodonsk",
-          "lonLat": [
-            42.15,
-            47.51
-          ],
-          "pop": 3600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
+          "id": "horses",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -173,99 +74,47 @@
       "id": "upper-don",
       "name": "Upper Don",
       "terrain": "steppe",
-      "capital": "kashary",
-      "towns": [
-        {
-          "id": "kashary",
-          "name": "Kashary",
-          "lonLat": [
-            41,
-            49
-          ],
-          "pop": 3600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "veshenskaya",
-          "name": "Veshenskaya",
-          "lonLat": [
-            41.7,
-            49.63
-          ],
-          "pop": 3600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "tarasovsky",
-          "name": "Tarasovsky",
-          "lonLat": [
-            41.9,
-            48.7
-          ],
-          "pop": 3600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        41,
+        49
       ],
-      "landmarks": []
+      "pop": 10800,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "horses",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "uryupinsk",
       "name": "Uryupinsk",
       "terrain": "steppe",
-      "capital": "mikhaylovka",
-      "towns": [
-        {
-          "id": "mikhaylovka",
-          "name": "Mikhaylovka",
-          "lonLat": [
-            43.65,
-            50.07
-          ],
-          "pop": 7300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        43.65,
+        50.07
       ],
-      "landmarks": []
+      "pop": 7300,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

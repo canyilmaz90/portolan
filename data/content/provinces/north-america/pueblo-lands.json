@@ -3,239 +3,50 @@
   "id": "pueblo-lands",
   "name": "Pueblo Lands",
   "holder": null,
-  "capital": "chaco-canyon",
+  "capital": "rio-grande",
   "counties": [
     {
       "id": "colorado",
       "name": "Colorado",
       "terrain": "plateau",
-      "capital": "mesa-verde",
-      "towns": [
+      "seat": [
+        -108.46,
+        37.18
+      ],
+      "pop": 105500,
+      "slots": 11,
+      "resources": [
         {
-          "id": "cortez-colorado",
-          "name": "Cortez",
-          "lonLat": [
-            -108.59,
-            37.35
-          ],
-          "pop": 22900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Montezuma Valley farms and the Sand Canyon pueblos"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "mesa-verde",
-          "name": "Mesa Verde",
-          "lonLat": [
-            -108.46,
-            37.18
-          ],
-          "pop": 18400,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Ancestral Puebloan mesa-top villages, cliff dwellings still to come"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "durango-colorado",
-          "name": "Durango",
-          "lonLat": [
-            -107.88,
-            37.27
-          ],
-          "pop": 16100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Animas River valley"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "denver-colorado",
-          "name": "Denver",
-          "lonLat": [
-            -104.99,
-            39.74
-          ],
-          "pop": 6900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Plains hunters at the South Platte confluence"
+          "id": "coal",
+          "richness": 3
         },
         {
-          "id": "pueblo-colorado",
-          "name": "Pueblo",
-          "lonLat": [
-            -104.61,
-            38.25
-          ],
-          "pop": 10300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 1
-            },
-            {
-              "id": "coal",
-              "richness": 3
-            }
-          ],
-          "note": "Arkansas River crossing for Plains peoples"
+          "id": "stone",
+          "richness": 2
         },
         {
-          "id": "grand-junction",
-          "name": "Grand Junction",
-          "lonLat": [
-            -108.55,
-            39.06
-          ],
-          "pop": 6900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 1
-            }
-          ],
-          "note": "Fremont people in the Grand Valley"
+          "id": "gold",
+          "richness": 2
         },
         {
-          "id": "colorado-springs",
-          "name": "Colorado Springs",
-          "lonLat": [
-            -104.82,
-            38.83
-          ],
-          "pop": 5700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Springs and red rocks at Pikes Peak"
+          "id": "grain",
+          "richness": 1
         },
         {
-          "id": "montrose-colorado",
-          "name": "Montrose",
-          "lonLat": [
-            -107.88,
-            38.48
-          ],
-          "pop": 9100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Uncompahgre Valley"
-        },
-        {
-          "id": "fort-collins",
-          "name": "Fort Collins",
-          "lonLat": [
-            -105.08,
-            40.59
-          ],
-          "pop": 4600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 1
-            }
-          ],
-          "note": "Foothills campgrounds along the Cache la Poudre"
-        },
-        {
-          "id": "greeley-colorado",
-          "name": "Greeley",
-          "lonLat": [
-            -104.69,
-            40.42
-          ],
-          "pop": 4600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Bison-hunting grounds on the high plains"
+          "id": "fruit",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -265,154 +76,36 @@
       "id": "colorado-plateau",
       "name": "Colorado Plateau",
       "terrain": "desert",
-      "capital": "flagstaff-arizona",
-      "towns": [
+      "seat": [
+        -111.65,
+        35.2
+      ],
+      "pop": 63200,
+      "slots": 8,
+      "resources": [
         {
-          "id": "flagstaff-arizona",
-          "name": "Flagstaff",
-          "lonLat": [
-            -111.65,
-            35.2
-          ],
-          "pop": 13800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Sinagua villages under the San Francisco Peaks"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "wupatki",
-          "name": "Wupatki",
-          "lonLat": [
-            -111.37,
-            35.52
-          ],
-          "pop": 13800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Pueblos built after Sunset Crater erupted c. 1085"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "oraibi",
-          "name": "Oraibi",
-          "lonLat": [
-            -110.63,
-            35.89
-          ],
-          "pop": 11500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 1
-            }
-          ],
-          "note": "Hopi mesas, old Orayvi, among the oldest towns"
+          "id": "stone",
+          "richness": 2
         },
         {
-          "id": "winslow-arizona",
-          "name": "Winslow",
-          "lonLat": [
-            -110.97,
-            35.02
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Little Colorado River farms"
+          "id": "copper",
+          "richness": 2
         },
         {
-          "id": "tuba-city",
-          "name": "Tuba City",
-          "lonLat": [
-            -111.24,
-            36.13
-          ],
-          "pop": 6900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 1
-            }
-          ],
-          "note": "Moenkopi wash fields"
+          "id": "fish",
+          "richness": 2
         },
         {
-          "id": "kingman-arizona",
-          "name": "Kingman",
-          "lonLat": [
-            -114.05,
-            35.19
-          ],
-          "pop": 4600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 1
-            },
-            {
-              "id": "copper",
-              "richness": 2
-            }
-          ],
-          "note": "Cerbat Mountains, Pai hunters"
-        },
-        {
-          "id": "lake-havasu-city",
-          "name": "Lake Havasu City",
-          "lonLat": [
-            -114.24,
-            34.4
-          ],
-          "pop": 3400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "maize",
-              "richness": 1
-            }
-          ],
-          "note": "Mohave bands on the Colorado"
+          "id": "livestock",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -442,154 +135,40 @@
       "id": "mimbres",
       "name": "Mimbres",
       "terrain": "mountains",
-      "capital": "las-cruces-new-mexico",
-      "towns": [
+      "seat": [
+        -106.78,
+        32.31
+      ],
+      "pop": 66700,
+      "slots": 9,
+      "resources": [
         {
-          "id": "las-cruces-new-mexico",
-          "name": "Las Cruces",
-          "lonLat": [
-            -106.78,
-            32.31
-          ],
-          "pop": 13800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Jornada Mogollon fields on the Rio Grande"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "mimbres",
-          "name": "Mimbres",
-          "lonLat": [
-            -107.97,
-            32.91
-          ],
-          "pop": 13800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Mimbres Valley, makers of black-on-white painted bowls"
+          "id": "copper",
+          "richness": 3
         },
         {
-          "id": "silver-city-new-mexico",
-          "name": "Silver City",
-          "lonLat": [
-            -108.28,
-            32.77
-          ],
-          "pop": 11500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Mogollon villages in the mountains; copper in the hills"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "deming-new-mexico",
-          "name": "Deming",
-          "lonLat": [
-            -107.76,
-            32.27
-          ],
-          "pop": 6900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 1
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Desert playas and springs"
+          "id": "stone",
+          "richness": 2
         },
         {
-          "id": "truth-or-consequences",
-          "name": "Truth or Consequences",
-          "lonLat": [
-            -107.25,
-            33.13
-          ],
-          "pop": 6900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Hot springs on the Rio Grande"
+          "id": "salt",
+          "richness": 2
         },
         {
-          "id": "alamogordo-new-mexico",
-          "name": "Alamogordo",
-          "lonLat": [
-            -105.96,
-            32.9
-          ],
-          "pop": 6900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Tularosa Basin, salt and gypsum dunes"
+          "id": "fish",
+          "richness": 1
         },
         {
-          "id": "roswell-new-mexico",
-          "name": "Roswell",
-          "lonLat": [
-            -104.52,
-            33.39
-          ],
-          "pop": 6900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Pecos River pithouse villages"
+          "id": "grain",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -609,229 +188,40 @@
       "id": "rio-grande",
       "name": "Rio Grande",
       "terrain": "plateau",
-      "capital": "chaco-canyon",
-      "towns": [
+      "seat": [
+        -107.96,
+        36.06
+      ],
+      "pop": 173400,
+      "slots": 12,
+      "resources": [
         {
-          "id": "chaco-canyon",
-          "name": "Chaco Canyon",
-          "lonLat": [
-            -107.96,
-            36.06
-          ],
-          "pop": 34400,
-          "slots": 9,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Pueblo Bonito and the great houses at the height of Chaco"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "albuquerque-new-mexico",
-          "name": "Albuquerque",
-          "lonLat": [
-            -106.65,
-            35.08
-          ],
-          "pop": 22900,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Tiwa pueblos of the Rio Grande bosque"
+          "id": "stone",
+          "richness": 3
         },
         {
-          "id": "aztec-new-mexico",
-          "name": "Aztec",
-          "lonLat": [
-            -108,
-            36.82
-          ],
-          "pop": 13800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Outlier great houses on the Animas"
+          "id": "coal",
+          "richness": 3
         },
         {
-          "id": "santa-fe-new-mexico",
-          "name": "Santa Fe",
-          "lonLat": [
-            -105.94,
-            35.69
-          ],
-          "pop": 40200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 1
-            },
-            {
-              "id": "furs",
-              "richness": 1
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Tewa pueblos along the Santa Fe River"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "farmington-new-mexico",
-          "name": "Farmington",
-          "lonLat": [
-            -108.22,
-            36.73
-          ],
-          "pop": 11500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Ancestral Puebloan farms where three rivers meet"
+          "id": "gems",
+          "richness": 2
         },
         {
-          "id": "zuni-pueblo",
-          "name": "Zuni",
-          "lonLat": [
-            -108.85,
-            35.07
-          ],
-          "pop": 11500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "gems",
-              "richness": 2
-            }
-          ],
-          "note": "Zuni farm villages, turquoise and shell traders"
+          "id": "timber",
+          "richness": 1
         },
         {
-          "id": "socorro-new-mexico",
-          "name": "Socorro",
-          "lonLat": [
-            -106.9,
-            34.06
-          ],
-          "pop": 11500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 1
-            }
-          ],
-          "note": "Piro pueblos of the middle Rio Grande"
-        },
-        {
-          "id": "crownpoint",
-          "name": "Crownpoint",
-          "lonLat": [
-            -108.15,
-            35.68
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Great house outliers south of the canyon"
-        },
-        {
-          "id": "gallup-new-mexico",
-          "name": "Gallup",
-          "lonLat": [
-            -108.74,
-            35.53
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "coal",
-              "richness": 3
-            }
-          ],
-          "note": "Ancestral Zuni country; coal beds below"
-        },
-        {
-          "id": "acoma-pueblo",
-          "name": "Acoma",
-          "lonLat": [
-            -107.58,
-            34.97
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 1
-            }
-          ],
-          "note": "Sky City on its mesa"
+          "id": "furs",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -881,158 +271,32 @@
       "id": "sonoran-desert",
       "name": "Sonoran Desert",
       "terrain": "desert",
-      "capital": "phoenix-arizona",
-      "towns": [
+      "seat": [
+        -112.07,
+        33.45
+      ],
+      "pop": 89500,
+      "slots": 10,
+      "resources": [
         {
-          "id": "phoenix-arizona",
-          "name": "Phoenix",
-          "lonLat": [
-            -112.07,
-            33.45
-          ],
-          "pop": 27500,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Hohokam canal towns on the Salt River"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "casa-grande",
-          "name": "Casa Grande",
-          "lonLat": [
-            -111.76,
-            32.88
-          ],
-          "pop": 18400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Hohokam canals and ball courts, near Snaketown"
+          "id": "copper",
+          "richness": 3
         },
         {
-          "id": "tucson-arizona",
-          "name": "Tucson",
-          "lonLat": [
-            -110.97,
-            32.22
-          ],
-          "pop": 16100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 1
-            }
-          ],
-          "note": "Santa Cruz river villages of the Hohokam"
+          "id": "cotton",
+          "richness": 2
         },
         {
-          "id": "prescott-arizona",
-          "name": "Prescott",
-          "lonLat": [
-            -112.47,
-            34.54
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "copper",
-              "richness": 2
-            }
-          ],
-          "note": "Upland Yavapai and Hakataya country"
+          "id": "fish",
+          "richness": 2
         },
         {
-          "id": "quartzsite",
-          "name": "Quartzsite",
-          "lonLat": [
-            -114.22,
-            33.66
-          ],
-          "pop": 6900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Mohave and Quechan farmers on the Colorado floods"
-        },
-        {
-          "id": "globe-arizona",
-          "name": "Globe",
-          "lonLat": [
-            -110.78,
-            33.4
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 1
-            }
-          ],
-          "note": "Salado people near copper hills"
-        },
-        {
-          "id": "safford-arizona",
-          "name": "Safford",
-          "lonLat": [
-            -109.71,
-            32.83
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Gila valley farms"
+          "id": "livestock",
+          "richness": 1
         }
       ],
       "landmarks": [

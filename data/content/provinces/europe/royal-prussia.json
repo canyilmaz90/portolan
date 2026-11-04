@@ -9,294 +9,141 @@
       "id": "chojnice",
       "name": "Chojnice",
       "terrain": "plains",
-      "capital": "chojnice-seat",
-      "towns": [
-        {
-          "id": "chojnice-seat",
-          "name": "Chojnice",
-          "lonLat": [
-            17.33,
-            53.68
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        17.33,
+        53.68
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "elblag",
       "name": "Elbląg",
       "terrain": "plains",
-      "capital": "elblag",
-      "towns": [
+      "seat": [
+        19.4,
+        54.16
+      ],
+      "pop": 50300,
+      "slots": 5,
+      "resources": [
         {
-          "id": "elblag",
-          "name": "Elbląg",
-          "lonLat": [
-            19.4,
-            54.16
-          ],
-          "pop": 35900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "amber",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Truso, the Baltic emporium of Wulfstan's voyage"
+          "id": "amber",
+          "richness": 3
         },
         {
-          "id": "malbork",
-          "name": "Malbork",
-          "lonLat": [
-            19.21,
-            54.07
-          ],
-          "pop": 14400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Marienburg's fertile Vistula delta"
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "gdansk",
       "name": "Gdańsk",
       "terrain": "plains",
-      "capital": "gdansk",
-      "towns": [
-        {
-          "id": "gdansk",
-          "name": "Gdańsk",
-          "lonLat": [
-            18.65,
-            54.35
-          ],
-          "pop": 24000,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "amber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Gyddanyzc, a young Pomeranian trading port"
-        },
-        {
-          "id": "lebork",
-          "name": "Lębork",
-          "lonLat": [
-            17.75,
-            54.54
-          ],
-          "pop": 14400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "puck",
-          "name": "Puck",
-          "lonLat": [
-            18.4,
-            54.72
-          ],
-          "pop": 12000,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "kartuzy",
-          "name": "Kartuzy",
-          "lonLat": [
-            18.2,
-            54.33
-          ],
-          "pop": 9600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ]
-        }
+      "seat": [
+        18.65,
+        54.35
       ],
-      "landmarks": []
+      "pop": 60000,
+      "slots": 7,
+      "port": [
+        18.65,
+        54.35
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "amber",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "malbork",
       "name": "Malbork",
       "terrain": "plains",
-      "capital": "pelplin",
-      "towns": [
-        {
-          "id": "pelplin",
-          "name": "Tczew",
-          "lonLat": [
-            18.78,
-            54.09
-          ],
-          "pop": 19200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Subkowy-Tczew on the Vistula"
-        }
+      "seat": [
+        18.78,
+        54.09
       ],
-      "landmarks": []
+      "pop": 19200,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "starogard",
       "name": "Starogard",
       "terrain": "plains",
-      "capital": "starogard-seat",
-      "towns": [
-        {
-          "id": "starogard-seat",
-          "name": "Starogard",
-          "lonLat": [
-            18.37,
-            53.92
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        18.37,
+        53.92
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "warmia",
       "name": "Warmia",
       "terrain": "forest",
-      "capital": "olsztyn",
-      "towns": [
-        {
-          "id": "olsztyn",
-          "name": "Olsztyn",
-          "lonLat": [
-            20.48,
-            53.78
-          ],
-          "pop": 16800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Lands of the Warmians"
-        },
-        {
-          "id": "braniewo",
-          "name": "Braniewo",
-          "lonLat": [
-            19.82,
-            54.38
-          ],
-          "pop": 12000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "amber",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "lidzbark",
-          "name": "Lidzbark Warmiński",
-          "lonLat": [
-            20.58,
-            54.13
-          ],
-          "pop": 12000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        20.48,
+        53.78
       ],
-      "landmarks": []
+      "pop": 40800,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "furs",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "amber",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

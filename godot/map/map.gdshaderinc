@@ -17,9 +17,11 @@ uniform sampler2D holder_colors : source_color, filter_nearest;
 uniform sampler2D holder_ties : filter_nearest;
 uniform vec3 stateless_color : source_color = vec3(0.9, 0.86, 0.76);
 
-// What the player has picked and points at (0 for nothing): a nation (lit with its subjects), a province.
+// What the player has picked and points at (0 for nothing): a nation (lit with its subjects), a province and the
+// county picked in it.
 uniform int selected_nation = 0;
 uniform int selected_province = 0;
+uniform int selected_county = 0;
 uniform int hovered_province = 0;
 
 int pair(vec2 bytes) {

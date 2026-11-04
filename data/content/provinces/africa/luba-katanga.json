@@ -3,430 +3,124 @@
   "id": "luba-katanga",
   "name": "Luba Katanga",
   "holder": null,
-  "capital": "mbuji-mayi",
+  "capital": "kasai-oriental",
   "counties": [
     {
       "id": "copperbelt",
       "name": "Copperbelt",
       "terrain": "plateau",
-      "capital": "kitwe",
-      "towns": [
-        {
-          "id": "kitwe",
-          "name": "Kitwe",
-          "lonLat": [
-            28.21,
-            -12.8
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Copper under the miombo, worked since early times"
-        },
-        {
-          "id": "ndola",
-          "name": "Ndola",
-          "lonLat": [
-            28.64,
-            -12.96
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Lamba villages near copper outcrops"
-        },
-        {
-          "id": "chingola",
-          "name": "Chingola",
-          "lonLat": [
-            27.85,
-            -12.55
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 4
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Rich ore on the Congo-Zambezi divide"
-        },
-        {
-          "id": "luanshya",
-          "name": "Luanshya",
-          "lonLat": [
-            28.4,
-            -13.13
-          ],
-          "pop": 17000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Smelting villages"
-        },
-        {
-          "id": "mufulira",
-          "name": "Mufulira",
-          "lonLat": [
-            28.24,
-            -12.55
-          ],
-          "pop": 17000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 4
-            },
-            {
-              "id": "coal",
-              "richness": 1
-            }
-          ],
-          "note": "Copper hills; later great mines"
-        }
+      "seat": [
+        28.21,
+        -12.8
       ],
-      "landmarks": []
+      "pop": 97800,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "copper",
+          "richness": 4
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        },
+        {
+          "id": "coal",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "haut-katanga",
       "name": "Haut-Katanga",
       "terrain": "plateau",
-      "capital": "lubumbashi",
-      "towns": [
-        {
-          "id": "lubumbashi",
-          "name": "Lubumbashi",
-          "lonLat": [
-            27.48,
-            -11.66
-          ],
-          "pop": 19100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 4
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Sanga and Lamba copper lands"
-        },
-        {
-          "id": "likasi",
-          "name": "Likasi",
-          "lonLat": [
-            26.73,
-            -10.98
-          ],
-          "pop": 19100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 4
-            },
-            {
-              "id": "gold",
-              "richness": 1
-            }
-          ],
-          "note": "Ore-rich hills, croisettes of copper cast here"
-        },
-        {
-          "id": "kasenga",
-          "name": "Kasenga",
-          "lonLat": [
-            28.6,
-            -10.37
-          ],
-          "pop": 19100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Luapula riverside fisher villages"
-        },
-        {
-          "id": "kipushi",
-          "name": "Kipushi",
-          "lonLat": [
-            27.23,
-            -11.76
-          ],
-          "pop": 14900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 3
-            },
-            {
-              "id": "tin",
-              "richness": 1
-            }
-          ],
-          "note": "Smelters at the Zambian border"
-        },
-        {
-          "id": "sakania",
-          "name": "Sakania",
-          "lonLat": [
-            28.56,
-            -12.74
-          ],
-          "pop": 12800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Southern Katanga woodland"
-        }
+      "seat": [
+        27.48,
+        -11.66
       ],
-      "landmarks": []
+      "pop": 85000,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "copper",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "gold",
+          "richness": 1
+        },
+        {
+          "id": "tin",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "haut-lomami",
       "name": "Haut-Lomami",
       "terrain": "plateau",
-      "capital": "kamina",
-      "towns": [
+      "seat": [
+        25,
+        -8.74
+      ],
+      "pop": 191300,
+      "slots": 10,
+      "resources": [
         {
-          "id": "kabongo",
-          "name": "Kabongo",
-          "lonLat": [
-            25.58,
-            -7.33
-          ],
-          "pop": 34000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Luba royal heartland"
+          "id": "copper",
+          "richness": 4
         },
         {
-          "id": "kamina",
-          "name": "Kamina",
-          "lonLat": [
-            25,
-            -8.74
-          ],
-          "pop": 29800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Luba country of chiefs and spirit mediums"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "kasaji",
-          "name": "Kasaji",
-          "lonLat": [
-            23.6,
-            -10.6
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "ivory",
-              "richness": 2
-            }
-          ],
-          "note": "Lunda forest-savannah"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "kaniama",
-          "name": "Kaniama",
-          "lonLat": [
-            24.18,
-            -7.53
-          ],
-          "pop": 19100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Luba farm villages"
+          "id": "iron",
+          "richness": 2
         },
         {
-          "id": "mukanga",
-          "name": "Mukanga",
-          "lonLat": [
-            26.4,
-            -8.8
-          ],
-          "pop": 19100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 2
-            },
-            {
-              "id": "copper",
-              "richness": 2
-            }
-          ],
-          "note": "Sanga country ironsmiths"
+          "id": "ivory",
+          "richness": 2
         },
         {
-          "id": "kolwezi",
-          "name": "Kolwezi",
-          "lonLat": [
-            25.47,
-            -10.71
-          ],
-          "pop": 19100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 4
-            },
-            {
-              "id": "gems",
-              "richness": 1
-            }
-          ],
-          "note": "Copper-cobalt hills near Kolwezi"
+          "id": "timber",
+          "richness": 2
         },
         {
-          "id": "kapanga",
-          "name": "Lubudi",
-          "lonLat": [
-            25.9,
-            -9.9
-          ],
-          "pop": 19100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Lunda borderland"
+          "id": "fish",
+          "richness": 2
         },
         {
-          "id": "mutshatsha",
-          "name": "Mutshatsha",
-          "lonLat": [
-            24.43,
-            -10.65
-          ],
-          "pop": 17000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Ironsmiths and copper workers"
-        },
-        {
-          "id": "dilolo",
-          "name": "Dilolo",
-          "lonLat": [
-            22.35,
-            -10.69
-          ],
-          "pop": 12800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Swamp lake at the Kasai divide"
+          "id": "gems",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -456,292 +150,71 @@
       "id": "kasai-oriental",
       "name": "Kasaï-Oriental",
       "terrain": "forest",
-      "capital": "mbuji-mayi",
-      "towns": [
-        {
-          "id": "mbuji-mayi",
-          "name": "Mbuji-Mayi",
-          "lonLat": [
-            23.6,
-            -6.15
-          ],
-          "pop": 53200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "gems",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Songye and Luba farmers; diamonds in the gravel"
-        },
-        {
-          "id": "kabinda",
-          "name": "Kabinda",
-          "lonLat": [
-            24.48,
-            -6.13
-          ],
-          "pop": 38300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Luba Lomami homeland"
-        },
-        {
-          "id": "lodja",
-          "name": "Lodja",
-          "lonLat": [
-            23.43,
-            -3.49
-          ],
-          "pop": 38300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Tetela forest villages"
-        },
-        {
-          "id": "mwene-ditu",
-          "name": "Mwene-Ditu",
-          "lonLat": [
-            23.45,
-            -7
-          ],
-          "pop": 34000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Savannah farmland"
-        },
-        {
-          "id": "lusambo",
-          "name": "Lusambo",
-          "lonLat": [
-            23.45,
-            -4.97
-          ],
-          "pop": 34000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Sankuru river towns"
-        },
-        {
-          "id": "gandajika",
-          "name": "Gandajika",
-          "lonLat": [
-            23.95,
-            -6.75
-          ],
-          "pop": 27700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Plateau cassava fields"
-        }
+      "seat": [
+        23.6,
+        -6.15
       ],
-      "landmarks": []
+      "pop": 225500,
+      "slots": 9,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "gems",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "tanganyika-drc",
       "name": "Tanganyika",
       "terrain": "plateau",
-      "capital": "kalemie",
-      "towns": [
-        {
-          "id": "kongolo",
-          "name": "Kongolo",
-          "lonLat": [
-            27,
-            -5.39
-          ],
-          "pop": 38300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Luba crossing of the Lualaba"
-        },
-        {
-          "id": "kalemie",
-          "name": "Kalemie",
-          "lonLat": [
-            29.19,
-            -5.93
-          ],
-          "pop": 29800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Tabwa lakeshore, port to the east"
-        },
-        {
-          "id": "manono",
-          "name": "Manono",
-          "lonLat": [
-            27.41,
-            -7.29
-          ],
-          "pop": 29800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 2
-            },
-            {
-              "id": "tin",
-              "richness": 2
-            }
-          ],
-          "note": "Hills of tin, long unused"
-        },
-        {
-          "id": "moba",
-          "name": "Moba",
-          "lonLat": [
-            29.5,
-            -7.05
-          ],
-          "pop": 29800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Tabwa lakeshore on Tanganyika"
-        },
-        {
-          "id": "malemba-nkulu",
-          "name": "Malemba-Nkulu",
-          "lonLat": [
-            26.82,
-            -8.03
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Lualaba riverside near Lake Upemba"
-        },
-        {
-          "id": "nyunzu",
-          "name": "Nyunzu",
-          "lonLat": [
-            28.02,
-            -5.95
-          ],
-          "pop": 21300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Savannah villages"
-        },
-        {
-          "id": "kabalo",
-          "name": "Kabalo",
-          "lonLat": [
-            26.92,
-            -6.05
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "River landing on the Lualaba"
-        }
+      "seat": [
+        29.19,
+        -5.93
       ],
-      "landmarks": []
+      "pop": 195800,
+      "slots": 9,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "tin",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

@@ -9,149 +9,69 @@
       "id": "ragusa",
       "name": "Ragusa",
       "terrain": "plateau",
-      "capital": "ragusa",
-      "towns": [
-        {
-          "id": "ragusa",
-          "name": "Ragusa",
-          "lonLat": [
-            14.73,
-            36.93
-          ],
-          "pop": 31000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Raghusa"
-        },
-        {
-          "id": "modica",
-          "name": "Modica",
-          "lonLat": [
-            14.76,
-            36.86
-          ],
-          "pop": 31000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Mudiqa"
-        },
-        {
-          "id": "pozzallo",
-          "name": "Pozzallo",
-          "lonLat": [
-            14.85,
-            36.73
-          ],
-          "pop": 15500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Southern coast"
-        }
+      "seat": [
+        14.73,
+        36.93
       ],
-      "landmarks": []
+      "pop": 77500,
+      "slots": 5,
+      "port": [
+        14.85,
+        36.73
+      ],
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "syracuse",
       "name": "Syracuse",
       "terrain": "plateau",
-      "capital": "syracuse",
-      "towns": [
+      "seat": [
+        15.29,
+        37.07
+      ],
+      "pop": 103700,
+      "slots": 6,
+      "port": [
+        15.29,
+        37.07
+      ],
+      "resources": [
         {
-          "id": "noto",
-          "name": "Noto",
-          "lonLat": [
-            15.07,
-            36.89
-          ],
-          "pop": 51100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Nutu"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "syracuse",
-          "name": "Syracuse",
-          "lonLat": [
-            15.29,
-            37.07
-          ],
-          "pop": 37100,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Siracusa, once the greatest Greek city of the West"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "pachino",
-          "name": "Pachino",
-          "lonLat": [
-            15.09,
-            36.72
-          ],
-          "pop": 15500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 1
-            }
-          ],
-          "note": "Tunny fisheries"
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "olive-oil",
+          "richness": 2
+        },
+        {
+          "id": "wine",
+          "richness": 1
         }
       ],
       "landmarks": [

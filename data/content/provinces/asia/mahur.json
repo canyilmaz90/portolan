@@ -9,31 +9,22 @@
       "id": "nanded",
       "name": "Nanded",
       "terrain": "plateau",
-      "capital": "nanded",
-      "towns": [
-        {
-          "id": "nanded",
-          "name": "Nanded",
-          "lonLat": [
-            77.31,
-            19.15
-          ],
-          "pop": 220000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "On the Godavari"
-        }
+      "seat": [
+        77.31,
+        19.15
       ],
-      "landmarks": []
+      "pop": 220000,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "cotton",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

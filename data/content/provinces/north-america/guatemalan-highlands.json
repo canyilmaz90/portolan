@@ -3,76 +3,34 @@
   "id": "guatemalan-highlands",
   "name": "Guatemalan Highlands",
   "holder": null,
-  "capital": "guatemala-city",
+  "capital": "guatemala-valley",
   "counties": [
     {
       "id": "cuchumatanes",
       "name": "Cuchumatanes",
       "terrain": "mountains",
-      "capital": "huehuetenango",
-      "towns": [
+      "seat": [
+        -91.47,
+        15.32
+      ],
+      "pop": 137700,
+      "slots": 7,
+      "resources": [
         {
-          "id": "huehuetenango",
-          "name": "Huehuetenango",
-          "lonLat": [
-            -91.47,
-            15.32
-          ],
-          "pop": 57400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "silver",
-              "richness": 2
-            }
-          ],
-          "note": "Mam uplands"
+          "id": "salt",
+          "richness": 4
         },
         {
-          "id": "zaculeu",
-          "name": "Zaculeu",
-          "lonLat": [
-            -91.48,
-            15.33
-          ],
-          "pop": 45900,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "Mam capital fortified on a river"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "san-mateo-ixtatan",
-          "name": "San Mateo Ixtatán",
-          "lonLat": [
-            -91.48,
-            15.83
-          ],
-          "pop": 34400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 4
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Salt wells of the Cuchumatanes"
+          "id": "stone",
+          "richness": 3
+        },
+        {
+          "id": "silver",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -92,135 +50,40 @@
       "id": "eastern-guatemala",
       "name": "Eastern Guatemala",
       "terrain": "hills",
-      "capital": "zacapa",
-      "towns": [
+      "seat": [
+        -89.53,
+        14.97
+      ],
+      "pop": 213500,
+      "slots": 9,
+      "port": [
+        -88.6,
+        15.73
+      ],
+      "resources": [
         {
-          "id": "chiquimula",
-          "name": "Chiquimula",
-          "lonLat": [
-            -89.54,
-            14.8
-          ],
-          "pop": 57400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "cocoa",
-              "richness": 2
-            }
-          ],
-          "note": "Ch'orti' Maya lands"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "zacapa",
-          "name": "Zacapa",
-          "lonLat": [
-            -89.53,
-            14.97
-          ],
-          "pop": 45900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Motagua dry valley"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "esquipulas",
-          "name": "Esquipulas",
-          "lonLat": [
-            -89.35,
-            14.56
-          ],
-          "pop": 45900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Ch'orti' highlands"
+          "id": "cocoa",
+          "richness": 3
         },
         {
-          "id": "quirigua",
-          "name": "Quiriguá",
-          "lonLat": [
-            -89.04,
-            15.27
-          ],
-          "pop": 34400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "cocoa",
-              "richness": 3
-            },
-            {
-              "id": "gems",
-              "richness": 2
-            }
-          ],
-          "note": "Lowland Maya kingdom on the Motagua"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "puerto-barrios",
-          "name": "Puerto Barrios",
-          "lonLat": [
-            -88.6,
-            15.73
-          ],
-          "pop": 18400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "cocoa",
-              "richness": 2
-            }
-          ],
-          "note": "Amatique Bay, Maya trade harbor"
+          "id": "gems",
+          "richness": 2
         },
         {
-          "id": "livingston-guatemala",
-          "name": "Livingston",
-          "lonLat": [
-            -88.755,
-            15.83
-          ],
-          "pop": 11500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Mouth of the Río Dulce"
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -240,185 +103,73 @@
       "id": "escuintla",
       "name": "Escuintla",
       "terrain": "plains",
-      "capital": "escuintla",
-      "towns": [
-        {
-          "id": "escuintla",
-          "name": "Escuintla",
-          "lonLat": [
-            -90.79,
-            14.3
-          ],
-          "pop": 91800,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "cocoa",
-              "richness": 4
-            },
-            {
-              "id": "cotton",
-              "richness": 3
-            }
-          ],
-          "note": "Pipil cacao lands"
-        },
-        {
-          "id": "santa-lucia-cotzumalguapa",
-          "name": "Santa Lucía Cotzumalguapa",
-          "lonLat": [
-            -91.02,
-            14.33
-          ],
-          "pop": 91800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "cocoa",
-              "richness": 4
-            },
-            {
-              "id": "rubber",
-              "richness": 2
-            }
-          ],
-          "note": "Pipil and Maya cacao and ballcourt art"
-        },
-        {
-          "id": "tiquisate",
-          "name": "Tiquisate",
-          "lonLat": [
-            -91.36,
-            14.28
-          ],
-          "pop": 34400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "cocoa",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 3
-            }
-          ],
-          "note": "Coastal plain"
-        },
-        {
-          "id": "puerto-san-jose",
-          "name": "Puerto San José",
-          "lonLat": [
-            -90.82,
-            13.93
-          ],
-          "pop": 18400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Salt and fish on the coast"
-        }
+      "seat": [
+        -90.79,
+        14.3
       ],
-      "landmarks": []
+      "pop": 236400,
+      "slots": 8,
+      "port": [
+        -90.82,
+        13.93
+      ],
+      "resources": [
+        {
+          "id": "cocoa",
+          "richness": 4
+        },
+        {
+          "id": "cotton",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "rubber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "guatemala-valley",
       "name": "Guatemala Valley",
       "terrain": "plateau",
-      "capital": "guatemala-city",
-      "towns": [
+      "seat": [
+        -90.51,
+        14.63
+      ],
+      "pop": 241000,
+      "slots": 8,
+      "resources": [
         {
-          "id": "guatemala-city",
-          "name": "Guatemala City",
-          "lonLat": [
-            -90.51,
-            14.63
-          ],
-          "pop": 80300,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "gems",
-              "richness": 2
-            }
-          ],
-          "note": "Kaminaljuyú, an old highland capital"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "mixco",
-          "name": "Mixco",
-          "lonLat": [
-            -90.61,
-            14.63
-          ],
-          "pop": 57400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Pokomam fortress Mixco Viejo's people"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "amatitlan",
-          "name": "Amatitlán",
-          "lonLat": [
-            -90.62,
-            14.48
-          ],
-          "pop": 57400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Volcanic lakeside"
+          "id": "gems",
+          "richness": 2
         },
         {
-          "id": "jalapa-guatemala",
-          "name": "Jalapa",
-          "lonLat": [
-            -89.99,
-            14.63
-          ],
-          "pop": 45900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Xinca highlands"
+          "id": "stone",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -438,100 +189,45 @@
       "id": "jutiapa",
       "name": "Jutiapa",
       "terrain": "hills",
-      "capital": "jutiapa",
-      "towns": [
-        {
-          "id": "jutiapa",
-          "name": "Jutiapa",
-          "lonLat": [
-            -89.9,
-            14.29
-          ],
-          "pop": 45900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Xinca lands"
-        }
+      "seat": [
+        -89.9,
+        14.29
       ],
-      "landmarks": []
+      "pop": 45900,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "maize",
+          "richness": 3
+        },
+        {
+          "id": "cotton",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "verapaces",
       "name": "Verapaces",
       "terrain": "mountains",
-      "capital": "coban",
-      "towns": [
+      "seat": [
+        -90.38,
+        15.47
+      ],
+      "pop": 126100,
+      "slots": 6,
+      "resources": [
         {
-          "id": "coban",
-          "name": "Cobán",
-          "lonLat": [
-            -90.38,
-            15.47
-          ],
-          "pop": 80300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "cocoa",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Q'eqchi' and Poqomchi' highlands, rainforest to the north"
+          "id": "cocoa",
+          "richness": 3
         },
         {
-          "id": "chisec",
-          "name": "Chisec",
-          "lonLat": [
-            -90.28,
-            15.82
-          ],
-          "pop": 22900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "cocoa",
-              "richness": 2
-            }
-          ],
-          "note": "Q'eqchi' rainforest"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "lanquin",
-          "name": "Lanquín",
-          "lonLat": [
-            -89.98,
-            15.57
-          ],
-          "pop": 22900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Cave and river villages"
+          "id": "stone",
+          "richness": 2
         }
       ],
       "landmarks": [

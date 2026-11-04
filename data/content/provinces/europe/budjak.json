@@ -3,63 +3,45 @@
   "id": "budjak",
   "name": "Budjak",
   "holder": "moldavia",
-  "capital": "bilhorod-dnistrovskyi",
+  "capital": "akkerman",
   "counties": [
     {
       "id": "akkerman",
       "name": "Akkerman",
       "terrain": "steppe",
-      "capital": "bilhorod-dnistrovskyi",
-      "towns": [
-        {
-          "id": "bilhorod-dnistrovskyi",
-          "name": "Bilhorod-Dnistrovskyi",
-          "lonLat": [
-            30.31,
-            46.19
-          ],
-          "pop": 9700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Tyras, Asprokastron, at the Dniester's liman"
-        }
+      "seat": [
+        30.31,
+        46.19
       ],
-      "landmarks": []
+      "pop": 9700,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "kilia",
       "name": "Kilia",
       "terrain": "steppe",
-      "capital": "vylkove",
-      "towns": [
-        {
-          "id": "vylkove",
-          "name": "Vylkove",
-          "lonLat": [
-            29.6,
-            45.4
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            }
-          ],
-          "note": "Danube delta"
-        }
+      "seat": [
+        29.6,
+        45.4
       ],
-      "landmarks": []
+      "pop": 4900,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        }
+      ]
     }
   ]
 }

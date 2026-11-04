@@ -9,125 +9,59 @@
       "id": "kuznetsk",
       "name": "Kuznetsk",
       "terrain": "steppe",
-      "capital": "syzran",
-      "towns": [
-        {
-          "id": "syzran",
-          "name": "Syzran",
-          "lonLat": [
-            48.45,
-            53.16
-          ],
-          "pop": 14400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        48.45,
+        53.16
       ],
-      "landmarks": []
+      "pop": 14400,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "saransk",
       "name": "Saransk",
       "terrain": "forest",
-      "capital": "saransk",
-      "towns": [
-        {
-          "id": "saransk",
-          "name": "Saransk",
-          "lonLat": [
-            45.18,
-            54.18
-          ],
-          "pop": 24000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Erzya and Moksha forest lands"
-        },
-        {
-          "id": "ruzayevka",
-          "name": "Ruzayevka",
-          "lonLat": [
-            44.85,
-            54.06
-          ],
-          "pop": 14400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "ardatov",
-          "name": "Ardatov",
-          "lonLat": [
-            46.23,
-            54.85
-          ],
-          "pop": 14400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        45.18,
+        54.18
       ],
-      "landmarks": []
+      "pop": 52800,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "furs",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "temnikov",
       "name": "Temnikov",
       "terrain": "plains",
-      "capital": "temnikov-seat",
-      "towns": [
-        {
-          "id": "temnikov-seat",
-          "name": "Temnikov",
-          "lonLat": [
-            43.93,
-            54.11
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        43.93,
+        54.11
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

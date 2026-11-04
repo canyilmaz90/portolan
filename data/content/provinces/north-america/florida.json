@@ -3,180 +3,46 @@
   "id": "florida",
   "name": "Florida",
   "holder": null,
-  "capital": "jacksonville-florida",
+  "capital": "central-florida",
   "counties": [
     {
       "id": "central-florida",
       "name": "Central Florida",
       "terrain": "marsh",
-      "capital": "jacksonville-florida",
-      "towns": [
+      "seat": [
+        -81.66,
+        30.33
+      ],
+      "pop": 96600,
+      "slots": 10,
+      "port": [
+        -82.46,
+        27.95
+      ],
+      "resources": [
         {
-          "id": "jacksonville-florida",
-          "name": "Jacksonville",
-          "lonLat": [
-            -81.66,
-            30.33
-          ],
-          "pop": 18400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Timucua chiefdom of the St. Johns"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "gainesville-florida",
-          "name": "Gainesville",
-          "lonLat": [
-            -82.32,
-            29.65
-          ],
-          "pop": 13800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Potano chiefdom of the Alachua prairies"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "ocala-florida",
-          "name": "Ocala",
-          "lonLat": [
-            -82.14,
-            29.19
-          ],
-          "pop": 13800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Spring-fed lands of the Ocale"
+          "id": "stone",
+          "richness": 2
         },
         {
-          "id": "tampa-florida",
-          "name": "Tampa",
-          "lonLat": [
-            -82.46,
-            27.95
-          ],
-          "pop": 13800,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Tocobaga shell mound towns on Tampa Bay"
+          "id": "fruit",
+          "richness": 2
         },
         {
-          "id": "st-augustine-florida",
-          "name": "St. Augustine",
-          "lonLat": [
-            -81.31,
-            29.9
-          ],
-          "pop": 11500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Seloy, a Timucua town on the coast"
+          "id": "salt",
+          "richness": 1
         },
         {
-          "id": "orlando-florida",
-          "name": "Orlando",
-          "lonLat": [
-            -81.38,
-            28.54
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Lake country of the Mayaca"
-        },
-        {
-          "id": "cocoa-florida",
-          "name": "Cocoa",
-          "lonLat": [
-            -80.74,
-            28.36
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Ais people of the Indian River"
-        },
-        {
-          "id": "okeechobee-florida",
-          "name": "Okeechobee",
-          "lonLat": [
-            -80.83,
-            27.24
-          ],
-          "pop": 6900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Mayaimi people on the big lake"
+          "id": "livestock",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -196,132 +62,36 @@
       "id": "florida-panhandle",
       "name": "Florida Panhandle",
       "terrain": "forest",
-      "capital": "tallahassee-florida",
-      "towns": [
+      "seat": [
+        -84.28,
+        30.44
+      ],
+      "pop": 65400,
+      "slots": 9,
+      "port": [
+        -87.22,
+        30.42
+      ],
+      "resources": [
         {
-          "id": "tallahassee-florida",
-          "name": "Tallahassee",
-          "lonLat": [
-            -84.28,
-            30.44
-          ],
-          "pop": 27500,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Apalachee towns and the Lake Jackson Mounds"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "pensacola-florida",
-          "name": "Pensacola",
-          "lonLat": [
-            -87.22,
-            30.42
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Pensacola culture on the bay"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "marianna-florida",
-          "name": "Marianna",
-          "lonLat": [
-            -85.23,
-            30.76
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Chipola caverns, farm towns"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "panama-city-florida",
-          "name": "Panama City",
-          "lonLat": [
-            -85.66,
-            30.16
-          ],
-          "pop": 6900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Shell middens of St. Andrew Bay"
+          "id": "stone",
+          "richness": 2
         },
         {
-          "id": "apalachicola-florida",
-          "name": "Apalachicola",
-          "lonLat": [
-            -84.985,
-            29.735
-          ],
-          "pop": 6900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Oyster bars at the river mouth"
-        },
-        {
-          "id": "crestview-florida",
-          "name": "Crestview",
-          "lonLat": [
-            -86.57,
-            30.76
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 1
-            }
-          ],
-          "note": "Yellow River pinewoods"
+          "id": "salt",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -341,91 +111,32 @@
       "id": "south-florida",
       "name": "South Florida",
       "terrain": "marsh",
-      "capital": "miami-florida",
-      "towns": [
+      "seat": [
+        -80.2,
+        25.77
+      ],
+      "pop": 48300,
+      "slots": 8,
+      "port": [
+        -81.81,
+        26.43
+      ],
+      "resources": [
         {
-          "id": "mound-key",
-          "name": "Mound Key",
-          "lonLat": [
-            -81.81,
-            26.43
-          ],
-          "pop": 18400,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "pearls",
-              "richness": 1
-            }
-          ],
-          "note": "Calusa capital on shell mounds"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "miami-florida",
-          "name": "Miami",
-          "lonLat": [
-            -80.2,
-            25.77
-          ],
-          "pop": 11500,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Tequesta villages at the river mouth"
+          "id": "timber",
+          "richness": 1
         },
         {
-          "id": "naples-florida",
-          "name": "Naples",
-          "lonLat": [
-            -81.79,
-            26.14
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Calusa coast of Ten Thousand Islands"
+          "id": "pearls",
+          "richness": 1
         },
         {
-          "id": "west-palm-beach-florida",
-          "name": "West Palm Beach",
-          "lonLat": [
-            -80.05,
-            26.72
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 1
-            }
-          ],
-          "note": "Jaega and Jeaga fisher folk"
+          "id": "fruit",
+          "richness": 1
         }
       ],
       "landmarks": [

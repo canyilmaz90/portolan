@@ -9,184 +9,88 @@
       "id": "amboim",
       "name": "Amboim",
       "terrain": "plateau",
-      "capital": "sumbe",
-      "towns": [
-        {
-          "id": "sumbe",
-          "name": "Sumbe",
-          "lonLat": [
-            13.84,
-            -11.21
-          ],
-          "pop": 14900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Quicama coast villages"
-        }
+      "seat": [
+        13.84,
+        -11.21
       ],
-      "landmarks": []
+      "pop": 14900,
+      "slots": 3,
+      "port": [
+        13.84,
+        -11.21
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "benguela",
       "name": "Benguela",
       "terrain": "plateau",
-      "capital": "benguela",
-      "towns": [
-        {
-          "id": "balombo",
-          "name": "Balombo",
-          "lonLat": [
-            14.77,
-            -12.35
-          ],
-          "pop": 29800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Ovimbundu uplands"
-        },
-        {
-          "id": "benguela",
-          "name": "Benguela",
-          "lonLat": [
-            13.41,
-            -12.58
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Coastal strip, Ovimbundu trade starts to come"
-        },
-        {
-          "id": "cuanza-mouth",
-          "name": "Dombe Grande",
-          "lonLat": [
-            13.12,
-            -12.92
-          ],
-          "pop": 17000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Dry coast salt lands"
-        },
-        {
-          "id": "lobito",
-          "name": "Lobito",
-          "lonLat": [
-            13.55,
-            -12.35
-          ],
-          "pop": 12800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Sheltered harbor on a sand spit"
-        }
+      "seat": [
+        13.41,
+        -12.58
       ],
-      "landmarks": []
+      "pop": 80900,
+      "slots": 7,
+      "port": [
+        13.41,
+        -12.58
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "luanda",
       "name": "Luanda",
       "terrain": "hills",
-      "capital": "luanda",
-      "towns": [
+      "seat": [
+        13.23,
+        -8.84
+      ],
+      "pop": 42500,
+      "slots": 5,
+      "port": [
+        13.23,
+        -8.84
+      ],
+      "resources": [
         {
-          "id": "luanda",
-          "name": "Luanda",
-          "lonLat": [
-            13.23,
-            -8.84
-          ],
-          "pop": 25500,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            },
-            {
-              "id": "pearls",
-              "richness": 1
-            }
-          ],
-          "note": "Island of Luanda, source of nzimbu shells for Kongo money"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "cacuaco",
-          "name": "Cacuaco",
-          "lonLat": [
-            13.37,
-            -8.78
-          ],
-          "pop": 17000,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Salt flat villages"
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "pearls",
+          "richness": 1
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

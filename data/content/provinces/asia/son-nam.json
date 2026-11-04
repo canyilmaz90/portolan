@@ -3,83 +3,51 @@
   "id": "son-nam",
   "name": "Sơn Nam",
   "holder": "dai-viet",
-  "capital": "hoa-lu",
+  "capital": "ninh-binh",
   "counties": [
     {
       "id": "nam-dinh",
       "name": "Nam Định",
       "terrain": "plains",
-      "capital": "nam-dinh",
-      "towns": [
-        {
-          "id": "nam-dinh",
-          "name": "Nam Định",
-          "lonLat": [
-            106.17,
-            20.42
-          ],
-          "pop": 95600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ]
-        }
+      "seat": [
+        106.17,
+        20.42
       ],
-      "landmarks": []
+      "pop": 95600,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "ninh-binh",
       "name": "Ninh Bình",
       "terrain": "plains",
-      "capital": "hoa-lu",
-      "towns": [
+      "seat": [
+        105.9,
+        20.28
+      ],
+      "pop": 121700,
+      "slots": 6,
+      "resources": [
         {
-          "id": "hoa-lu",
-          "name": "Hoa Lư",
-          "lonLat": [
-            105.9,
-            20.28
-          ],
-          "pop": 69500,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Capital of the Đinh and Early Lê"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "phu-ly",
-          "name": "Phủ Lý",
-          "lonLat": [
-            105.91,
-            20.54
-          ],
-          "pop": 52200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
+          "id": "stone",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -99,30 +67,22 @@
       "id": "thai-binh",
       "name": "Thái Bình",
       "terrain": "plains",
-      "capital": "thai-binh",
-      "towns": [
-        {
-          "id": "thai-binh",
-          "name": "Thái Bình",
-          "lonLat": [
-            106.34,
-            20.45
-          ],
-          "pop": 86900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        106.34,
+        20.45
       ],
-      "landmarks": []
+      "pop": 86900,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 4
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

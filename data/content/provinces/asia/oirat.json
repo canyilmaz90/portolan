@@ -9,125 +9,32 @@
       "id": "bayan-olgii",
       "name": "Bayan-Ölgii",
       "terrain": "mountains",
-      "capital": "bayan-olgii-seat",
-      "towns": [
-        {
-          "id": "bayan-olgii-seat",
-          "name": "Bayan-Ölgii",
-          "lonLat": [
-            89.73,
-            48.84
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        89.73,
+        48.84
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "khovd",
       "name": "Khovd",
       "terrain": "steppe",
-      "capital": "khovd",
-      "towns": [
+      "seat": [
+        91.64,
+        48
+      ],
+      "pop": 23100,
+      "slots": 7,
+      "resources": [
         {
-          "id": "khovd",
-          "name": "Khovd",
-          "lonLat": [
-            91.64,
-            48
-          ],
-          "pop": 8100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 3
-            }
-          ],
-          "note": "Kirghiz and Naiman steppe on the Khovd river"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "buyant",
-          "name": "Buyant",
-          "lonLat": [
-            91.9,
-            48.1
-          ],
-          "pop": 5000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "River oasis"
-        },
-        {
-          "id": "bulgan",
-          "name": "Bulgan",
-          "lonLat": [
-            91.5,
-            46.1
-          ],
-          "pop": 4000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Altai foothills"
-        },
-        {
-          "id": "monkhkhairkhan",
-          "name": "Mönkhkhairkhan",
-          "lonLat": [
-            91.9,
-            47.2
-          ],
-          "pop": 3000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Altai slopes"
-        },
-        {
-          "id": "chandmani",
-          "name": "Chandmani",
-          "lonLat": [
-            92.7,
-            45.3
-          ],
-          "pop": 3000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Gobi steppe"
+          "id": "horses",
+          "richness": 3
         }
       ],
       "landmarks": [

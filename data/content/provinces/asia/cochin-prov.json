@@ -3,77 +3,34 @@
   "id": "cochin-prov",
   "name": "Cochin",
   "holder": "vijayanagara",
-  "capital": "kochi-malabar",
+  "capital": "cochin",
   "counties": [
     {
       "id": "cochin",
       "name": "Cochin",
       "terrain": "plains",
-      "capital": "kochi-malabar",
-      "towns": [
+      "seat": [
+        76.28,
+        9.98
+      ],
+      "pop": 924000,
+      "slots": 7,
+      "port": [
+        76.205,
+        10.23
+      ],
+      "resources": [
         {
-          "id": "kodungallur",
-          "name": "Kodungallur",
-          "lonLat": [
-            76.205,
-            10.23
-          ],
-          "pop": 528000,
-          "slots": 6,
-          "port": true,
-          "resources": [
-            {
-              "id": "spices",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Mahodayapuram, capital of the Cheras, near ancient Muziris"
+          "id": "spices",
+          "richness": 4
         },
         {
-          "id": "thrissur",
-          "name": "Thrissur",
-          "lonLat": [
-            76.21,
-            10.53
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "spices",
-              "richness": 2
-            }
-          ]
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "kochi-malabar",
-          "name": "Kochi",
-          "lonLat": [
-            76.28,
-            9.98
-          ],
-          "pop": 176000,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "spices",
-              "richness": 3
-            }
-          ],
-          "note": "A fishing inlet formed by the 1341 flood"
+          "id": "rice",
+          "richness": 3
         }
       ],
       "landmarks": [

@@ -3,79 +3,30 @@
   "id": "marquesas-islands",
   "name": "Marquesas Islands",
   "holder": null,
-  "capital": "taiohae",
+  "capital": "nuku-hiva",
   "counties": [
     {
       "id": "hiva-oa",
       "name": "Hiva Oa",
       "terrain": "jungle",
-      "capital": "atuona",
-      "towns": [
+      "seat": [
+        -139.03,
+        -9.8
+      ],
+      "pop": 6500,
+      "slots": 6,
+      "port": [
+        -139.03,
+        -9.8
+      ],
+      "resources": [
         {
-          "id": "atuona",
-          "name": "Atuona",
-          "lonLat": [
-            -139.03,
-            -9.8
-          ],
-          "pop": 3000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "port": true,
-          "note": "Valley chiefdom of the southern Marquesas"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "puamau",
-          "name": "Puamau",
-          "lonLat": [
-            -138.91,
-            -9.75
-          ],
-          "pop": 2000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "port": true,
-          "note": "Valley with great stone tiki"
-        },
-        {
-          "id": "vaitahu",
-          "name": "Vaitahu",
-          "lonLat": [
-            -139.1,
-            -9.93
-          ],
-          "pop": 1500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "port": true,
-          "note": "Tahuata's main valley"
+          "id": "fruit",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -95,76 +46,26 @@
       "id": "nuku-hiva",
       "name": "Nuku Hiva",
       "terrain": "jungle",
-      "capital": "taiohae",
-      "towns": [
-        {
-          "id": "taiohae",
-          "name": "Taiohae",
-          "lonLat": [
-            -140.1,
-            -8.91
-          ],
-          "pop": 3000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "port": true,
-          "note": "Bay of the Teii people"
-        },
-        {
-          "id": "hatiheu",
-          "name": "Hatiheu",
-          "lonLat": [
-            -140.05,
-            -8.82
-          ],
-          "pop": 2000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "port": true,
-          "note": "Valley with ancient paepae platforms"
-        },
-        {
-          "id": "hakahau",
-          "name": "Hakahau",
-          "lonLat": [
-            -140.07,
-            -9.35
-          ],
-          "pop": 2000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "port": true,
-          "note": "On Ua Pou, under basalt spires"
-        }
+      "seat": [
+        -140.1,
+        -8.91
       ],
-      "landmarks": []
+      "pop": 7000,
+      "slots": 6,
+      "port": [
+        -140.1,
+        -8.91
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

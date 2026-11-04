@@ -3,118 +3,50 @@
   "id": "yenisei",
   "name": "Yenisei",
   "holder": "northern-yuan",
-  "capital": "abakan",
+  "capital": "khakassia",
   "counties": [
     {
       "id": "khakassia",
       "name": "Khakassia",
       "terrain": "steppe",
-      "capital": "abakan",
-      "towns": [
+      "seat": [
+        91.385,
+        53.7
+      ],
+      "pop": 68600,
+      "slots": 8,
+      "resources": [
         {
-          "id": "abakan",
-          "name": "Abakan",
-          "lonLat": [
-            91.385,
-            53.7
-          ],
-          "pop": 24200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Kyrgyz heartland on the Minusinsk steppe"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "askiz",
-          "name": "Askiz",
-          "lonLat": [
-            90.5,
-            53.15
-          ],
-          "pop": 16100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Kyrgyz herders on the Abakan river"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "shira",
-          "name": "Shira",
-          "lonLat": [
-            89.95,
-            54.5
-          ],
-          "pop": 12100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Salt lakes of the northern steppe"
+          "id": "salt",
+          "richness": 3
         },
         {
-          "id": "sayanogorsk",
-          "name": "Sayanogorsk",
-          "lonLat": [
-            91.4,
-            53.1
-          ],
-          "pop": 10100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "gold",
-              "richness": 1
-            }
-          ],
-          "note": "Foothills of the Sayans"
+          "id": "horses",
+          "richness": 2
         },
         {
-          "id": "sorsk",
-          "name": "Sorsk",
-          "lonLat": [
-            90.25,
-            54
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 1
-            }
-          ],
-          "note": "Old Kyrgyz smelting hills"
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "copper",
+          "richness": 2
+        },
+        {
+          "id": "gold",
+          "richness": 1
+        },
+        {
+          "id": "iron",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -134,272 +66,73 @@
       "id": "krasnoyarsk",
       "name": "Krasnoyarsk",
       "terrain": "forest",
-      "capital": "krasnoyarsk",
-      "towns": [
-        {
-          "id": "krasnoyarsk",
-          "name": "Krasnoyarsk",
-          "lonLat": [
-            92.87,
-            56.01
-          ],
-          "pop": 12100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Yenisei crossing, Kacha Turks' country"
-        },
-        {
-          "id": "kansk",
-          "name": "Kansk",
-          "lonLat": [
-            95.72,
-            56.2
-          ],
-          "pop": 10100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Forest-steppe along the Kan river"
-        },
-        {
-          "id": "achinsk",
-          "name": "Achinsk",
-          "lonLat": [
-            90.5,
-            56.27
-          ],
-          "pop": 10100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Chulym valley steppe"
-        },
-        {
-          "id": "divnogorsk",
-          "name": "Divnogorsk",
-          "lonLat": [
-            92.38,
-            55.96
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Yenisei gorge"
-        },
-        {
-          "id": "uzhur",
-          "name": "Uzhur",
-          "lonLat": [
-            89.83,
-            55.31
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Western steppe edge"
-        },
-        {
-          "id": "zheleznogorsk",
-          "name": "Zheleznogorsk",
-          "lonLat": [
-            93.54,
-            56.25
-          ],
-          "pop": 4000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 1
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Forest east of the Yenisei"
-        }
+      "seat": [
+        92.87,
+        56.01
       ],
-      "landmarks": []
+      "pop": 48500,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "furs",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "tuva",
       "name": "Tuva",
       "terrain": "mountains",
-      "capital": "kyzyl",
-      "towns": [
+      "seat": [
+        94.45,
+        51.71
+      ],
+      "pop": 54600,
+      "slots": 8,
+      "resources": [
         {
-          "id": "kyzyl",
-          "name": "Kyzyl",
-          "lonLat": [
-            94.45,
-            51.71
-          ],
-          "pop": 14100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Where the Great and Little Yenisei meet"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "chadan",
-          "name": "Chadan",
-          "lonLat": [
-            91.58,
-            51.29
-          ],
-          "pop": 10100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "copper",
-              "richness": 1
-            }
-          ],
-          "note": "Herders of the western valleys"
+          "id": "horses",
+          "richness": 3
         },
         {
-          "id": "toora-khem",
-          "name": "Toora-Khem",
-          "lonLat": [
-            96.1,
-            52.47
-          ],
-          "pop": 8100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 2
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Taiga hunters in the eastern Sayans"
+          "id": "furs",
+          "richness": 2
         },
         {
-          "id": "erzin",
-          "name": "Erzin",
-          "lonLat": [
-            95.2,
-            50.25
-          ],
-          "pop": 8100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "horses",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Steppe on the Mongolian border"
+          "id": "gold",
+          "richness": 2
         },
         {
-          "id": "samagaltay",
-          "name": "Samagaltay",
-          "lonLat": [
-            95,
-            50.6
-          ],
-          "pop": 8100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Tuvan herders of the Tes-Khem"
+          "id": "stone",
+          "richness": 2
         },
         {
-          "id": "ak-dovurak",
-          "name": "Ak-Dovurak",
-          "lonLat": [
-            90.6,
-            51.18
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 2
-            },
-            {
-              "id": "copper",
-              "richness": 1
-            }
-          ],
-          "note": "Uvs basin foothills"
+          "id": "copper",
+          "richness": 1
         }
       ],
       "landmarks": [

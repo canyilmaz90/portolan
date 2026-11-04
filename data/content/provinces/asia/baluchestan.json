@@ -3,75 +3,30 @@
   "id": "baluchestan",
   "name": "Baluchistan",
   "holder": "timurids",
-  "capital": "zabol",
+  "capital": "sistan-zabol",
   "counties": [
     {
       "id": "baluchestan",
       "name": "Iranshahr",
       "terrain": "desert",
-      "capital": "iranshahr",
-      "towns": [
+      "seat": [
+        60.68,
+        27.2
+      ],
+      "pop": 27300,
+      "slots": 6,
+      "resources": [
         {
-          "id": "khash",
-          "name": "Khash",
-          "lonLat": [
-            61.2,
-            28.22
-          ],
-          "pop": 10500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Khash, a fort town at Taftan's foot"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "iranshahr",
-          "name": "Iranshahr",
-          "lonLat": [
-            60.68,
-            27.2
-          ],
-          "pop": 8400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Bampur, the Baluch capital"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "saravan",
-          "name": "Saravan",
-          "lonLat": [
-            62.33,
-            27.37
-          ],
-          "pop": 8400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -101,131 +56,32 @@
       "id": "makran",
       "name": "Makran",
       "terrain": "desert",
-      "capital": "chabahar",
-      "towns": [
+      "seat": [
+        60.64,
+        25.29
+      ],
+      "pop": 25200,
+      "slots": 7,
+      "port": [
+        60.64,
+        25.29
+      ],
+      "resources": [
         {
-          "id": "nikshahr",
-          "name": "Nikshahr",
-          "lonLat": [
-            60.215,
-            26.37
-          ],
-          "pop": 7000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "chabahar",
-          "name": "Chabahar",
-          "lonLat": [
-            60.64,
-            25.29
-          ],
-          "pop": 5600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Tiz, the old harbor of the Makran coast"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "konarak",
-          "name": "Konarak",
-          "lonLat": [
-            60.37,
-            25.36
-          ],
-          "pop": 3500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Fishing village on the Gulf of Oman"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "rask",
-          "name": "Rask",
-          "lonLat": [
-            61.4,
-            26.23
-          ],
-          "pop": 3500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "pishin",
-          "name": "Pishin",
-          "lonLat": [
-            61.77,
-            26.05
-          ],
-          "pop": 2800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "dashtiari",
-          "name": "Dashtiari",
-          "lonLat": [
-            61.2,
-            25.55
-          ],
-          "pop": 2800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ]
+          "id": "salt",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -245,112 +101,32 @@
       "id": "sistan-zabol",
       "name": "Zabol",
       "terrain": "marsh",
-      "capital": "zabol",
-      "towns": [
+      "seat": [
+        61.5,
+        31.03
+      ],
+      "pop": 63000,
+      "slots": 7,
+      "resources": [
         {
-          "id": "zabol",
-          "name": "Zabol",
-          "lonLat": [
-            61.5,
-            31.03
-          ],
-          "pop": 24500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "flax",
-              "richness": 1
-            }
-          ],
-          "note": "Sistan's modern seat, beside the Hamun marshes"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "zahak",
-          "name": "Zahak",
-          "lonLat": [
-            61.68,
-            30.9
-          ],
-          "pop": 14000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "hirmand",
-          "name": "Hirmand",
-          "lonLat": [
-            61.2,
-            31.2
-          ],
-          "pop": 10500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
+          "id": "fish",
+          "richness": 2
         },
         {
-          "id": "kuh-e-khajeh",
-          "name": "Kuh-e Khajeh",
-          "lonLat": [
-            61.25,
-            30.93
-          ],
-          "pop": 7000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ]
+          "id": "flax",
+          "richness": 2
         },
         {
-          "id": "qal-eh-ye-tappeh",
-          "name": "Qalʼeh-ye Tappeh",
-          "lonLat": [
-            61.6,
-            31.1
-          ],
-          "pop": 7000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            }
-          ]
+          "id": "stone",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -390,51 +166,22 @@
       "id": "zahedan",
       "name": "Zahedan",
       "terrain": "marsh",
-      "capital": "zahedan",
-      "towns": [
+      "seat": [
+        60.86,
+        29.5
+      ],
+      "pop": 7000,
+      "slots": 4,
+      "resources": [
         {
-          "id": "mirjaveh",
-          "name": "Mirjaveh",
-          "lonLat": [
-            61.45,
-            29
-          ],
-          "pop": 4200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "zahedan",
-          "name": "Zahedan",
-          "lonLat": [
-            60.86,
-            29.5
-          ],
-          "pop": 2800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Duzdab, a roadside fort of the eastern deserts"
+          "id": "salt",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

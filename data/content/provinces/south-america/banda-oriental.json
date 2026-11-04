@@ -3,533 +3,144 @@
   "id": "banda-oriental",
   "name": "Banda Oriental",
   "holder": null,
-  "capital": "montevideo",
+  "capital": "colonia",
   "counties": [
     {
       "id": "cerro-largo",
       "name": "Cerro Largo",
       "terrain": "plains",
-      "capital": "melo",
-      "towns": [
-        {
-          "id": "melo",
-          "name": "Melo",
-          "lonLat": [
-            -54.18,
-            -32.37
-          ],
-          "pop": 4000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Charrúa hunters on the Lagoa Mirim"
-        },
-        {
-          "id": "rio-branco-uruguay",
-          "name": "Río Branco",
-          "lonLat": [
-            -53.38,
-            -32.575
-          ],
-          "pop": 3200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "treinta-y-tres",
-          "name": "Treinta y Tres",
-          "lonLat": [
-            -54.38,
-            -33.23
-          ],
-          "pop": 3200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -54.18,
+        -32.37
       ],
-      "landmarks": []
+      "pop": 10400,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "colonia",
       "name": "Colonia",
       "terrain": "plains",
-      "capital": "montevideo",
-      "towns": [
-        {
-          "id": "montevideo",
-          "name": "Montevideo",
-          "lonLat": [
-            -56.19,
-            -34.9
-          ],
-          "pop": 4700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Charrúa and Chaná bay shore"
-        },
-        {
-          "id": "colonia-del-sacramento",
-          "name": "Colonia del Sacramento",
-          "lonLat": [
-            -57.84,
-            -34.47
-          ],
-          "pop": 4000,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Charrúa shore of the Río de la Plata"
-        },
-        {
-          "id": "canelones",
-          "name": "Canelones",
-          "lonLat": [
-            -56.28,
-            -34.52
-          ],
-          "pop": 4000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "carmelo",
-          "name": "Carmelo",
-          "lonLat": [
-            -58.28,
-            -33.99
-          ],
-          "pop": 3200,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "rosario-uruguay",
-          "name": "Rosario",
-          "lonLat": [
-            -57.35,
-            -34.31
-          ],
-          "pop": 3200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "nueva-palmira",
-          "name": "Nueva Palmira",
-          "lonLat": [
-            -58.41,
-            -33.88
-          ],
-          "pop": 2400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "atlantida-uruguay",
-          "name": "Atlántida",
-          "lonLat": [
-            -55.76,
-            -34.77
-          ],
-          "pop": 2400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        -56.19,
+        -34.9
       ],
-      "landmarks": []
+      "pop": 23900,
+      "slots": 8,
+      "port": [
+        -56.19,
+        -34.9
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "durazno",
       "name": "Durazno",
       "terrain": "plains",
-      "capital": "durazno",
-      "towns": [
-        {
-          "id": "durazno",
-          "name": "Durazno",
-          "lonLat": [
-            -56.52,
-            -33.38
-          ],
-          "pop": 4000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "tacuarembo",
-          "name": "Tacuarembó",
-          "lonLat": [
-            -55.98,
-            -31.71
-          ],
-          "pop": 4000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "rivera-uruguay",
-          "name": "Rivera",
-          "lonLat": [
-            -55.55,
-            -30.9
-          ],
-          "pop": 4000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "trinidad-uruguay",
-          "name": "Trinidad",
-          "lonLat": [
-            -56.9,
-            -33.52
-          ],
-          "pop": 3200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "florida-uruguay",
-          "name": "Florida",
-          "lonLat": [
-            -56.21,
-            -34.1
-          ],
-          "pop": 3200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "paso-de-los-toros",
-          "name": "Paso de los Toros",
-          "lonLat": [
-            -56.52,
-            -32.81
-          ],
-          "pop": 3200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ]
-        }
+      "seat": [
+        -56.52,
+        -33.38
       ],
-      "landmarks": []
+      "pop": 21600,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 1
+        },
+        {
+          "id": "grain",
+          "richness": 1
+        },
+        {
+          "id": "stone",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "maldonado",
       "name": "Maldonado",
       "terrain": "hills",
-      "capital": "maldonado",
-      "towns": [
-        {
-          "id": "maldonado",
-          "name": "Maldonado",
-          "lonLat": [
-            -54.96,
-            -34.91
-          ],
-          "pop": 4000,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "rocha",
-          "name": "Rocha",
-          "lonLat": [
-            -54.34,
-            -34.48
-          ],
-          "pop": 4000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Mounds (cerritos) builders of the wetlands"
-        },
-        {
-          "id": "minas-uruguay",
-          "name": "Minas",
-          "lonLat": [
-            -55.24,
-            -34.37
-          ],
-          "pop": 3200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "la-paloma",
-          "name": "La Paloma",
-          "lonLat": [
-            -54.15,
-            -34.66
-          ],
-          "pop": 2400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            }
-          ]
-        }
+      "seat": [
+        -54.96,
+        -34.91
       ],
-      "landmarks": []
+      "pop": 13600,
+      "slots": 6,
+      "port": [
+        -54.96,
+        -34.91
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "stone",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "salto",
       "name": "Salto",
       "terrain": "plains",
-      "capital": "salto-uruguay",
-      "towns": [
-        {
-          "id": "salto-uruguay",
-          "name": "Salto",
-          "lonLat": [
-            -57.96,
-            -31.38
-          ],
-          "pop": 4700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Charrúa along the Uruguay river"
-        },
-        {
-          "id": "paysandu",
-          "name": "Paysandú",
-          "lonLat": [
-            -58.08,
-            -32.32
-          ],
-          "pop": 4700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "bella-union",
-          "name": "Bella Unión",
-          "lonLat": [
-            -57.59,
-            -30.26
-          ],
-          "pop": 4000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "artigas",
-          "name": "Artigas",
-          "lonLat": [
-            -56.47,
-            -30.4
-          ],
-          "pop": 3200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "gems",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Agate and amethyst in basalt"
-        }
+      "seat": [
+        -57.96,
+        -31.38
       ],
-      "landmarks": []
+      "pop": 16600,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "gems",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

@@ -9,256 +9,82 @@
       "id": "daxinganling",
       "name": "Daxing'anling",
       "terrain": "forest",
-      "capital": "tahe",
-      "towns": [
-        {
-          "id": "tahe",
-          "name": "Tahe",
-          "lonLat": [
-            124.72,
-            52.34
-          ],
-          "pop": 8700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 5
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            }
-          ],
-          "note": "Upper Amur taiga"
-        },
-        {
-          "id": "xinlin",
-          "name": "Xinlin",
-          "lonLat": [
-            124.4,
-            51.67
-          ],
-          "pop": 6500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 5
-            },
-            {
-              "id": "furs",
-              "richness": 4
-            }
-          ],
-          "note": "Shiwei and Evenk hunters of the Greater Khingan"
-        },
-        {
-          "id": "mohe",
-          "name": "Mohe",
-          "lonLat": [
-            122.52,
-            52.97
-          ],
-          "pop": 6500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 4
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "The northernmost hunting land, on the Amur"
-        },
-        {
-          "id": "huzhong",
-          "name": "Huzhong",
-          "lonLat": [
-            123.6,
-            51.73
-          ],
-          "pop": 6500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 5
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            }
-          ],
-          "note": "Evenk reindeer forest"
-        }
+      "seat": [
+        124.72,
+        52.34
       ],
-      "landmarks": []
+      "pop": 28200,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 5
+        },
+        {
+          "id": "furs",
+          "richness": 4
+        },
+        {
+          "id": "gold",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "harbin",
       "name": "Harbin",
       "terrain": "plains",
-      "capital": "harbin",
-      "towns": [
-        {
-          "id": "acheng",
-          "name": "Acheng",
-          "lonLat": [
-            126.95,
-            45.53
-          ],
-          "pop": 65300,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "horses",
-              "richness": 3
-            }
-          ],
-          "note": "Ashihe, home of the Wanyan Jurchen who later founded the Jin"
-        },
-        {
-          "id": "shuangcheng",
-          "name": "Shuangcheng",
-          "lonLat": [
-            126.3,
-            45.35
-          ],
-          "pop": 34800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Songhua farmland"
-        },
-        {
-          "id": "harbin",
-          "name": "Harbin",
-          "lonLat": [
-            126.65,
-            45.76
-          ],
-          "pop": 26100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Jurchen fields on the Songhua"
-        },
-        {
-          "id": "hulan",
-          "name": "Hulan",
-          "lonLat": [
-            126.6,
-            46
-          ],
-          "pop": 26100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Hulan river plain"
-        }
+      "seat": [
+        126.65,
+        45.76
       ],
-      "landmarks": []
+      "pop": 152300,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "horses",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "heihe",
       "name": "Heihe",
       "terrain": "plains",
-      "capital": "heihe",
-      "towns": [
+      "seat": [
+        127.5,
+        50.245
+      ],
+      "pop": 52300,
+      "slots": 6,
+      "resources": [
         {
-          "id": "nenjiang",
-          "name": "Nenjiang",
-          "lonLat": [
-            125.22,
-            49.18
-          ],
-          "pop": 21800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 3
-            }
-          ],
-          "note": "Shiwei herders and farmers on the Nen"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "heihe",
-          "name": "Heihe",
-          "lonLat": [
-            127.5,
-            50.245
-          ],
-          "pop": 17400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            }
-          ],
-          "note": "Daurian villages on the Amur"
+          "id": "furs",
+          "richness": 3
         },
         {
-          "id": "sunwu",
-          "name": "Sunwu",
-          "lonLat": [
-            127.3,
-            49.43
-          ],
-          "pop": 13100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Foothill farms"
+          "id": "horses",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -278,133 +104,28 @@
       "id": "jiamusi",
       "name": "Jiamusi",
       "terrain": "plains",
-      "capital": "jiamusi",
-      "towns": [
+      "seat": [
+        130.36,
+        46.8
+      ],
+      "pop": 100200,
+      "slots": 7,
+      "resources": [
         {
-          "id": "jiamusi",
-          "name": "Jiamusi",
-          "lonLat": [
-            130.36,
-            46.8
-          ],
-          "pop": 26100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 4
-            }
-          ],
-          "note": "Jurchen fishers where the Songhua nears the Amur"
+          "id": "fish",
+          "richness": 5
         },
         {
-          "id": "shuangyashan",
-          "name": "Shuangyashan",
-          "lonLat": [
-            131.15,
-            46.64
-          ],
-          "pop": 17400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Sanjiang plain farms"
+          "id": "coal",
+          "richness": 5
         },
         {
-          "id": "hulin",
-          "name": "Hulin",
-          "lonLat": [
-            132.97,
-            45.77
-          ],
-          "pop": 17400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Ussuri river lands near Lake Khanka"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "hegang",
-          "name": "Hegang",
-          "lonLat": [
-            130.3,
-            47.35
-          ],
-          "pop": 13100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Songhua bank, coal seams"
-        },
-        {
-          "id": "fuyuan",
-          "name": "Fuyuan",
-          "lonLat": [
-            134.305,
-            48.37
-          ],
-          "pop": 13100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 5
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Amur-Ussuri confluence, home of Hezhe fishers"
-        },
-        {
-          "id": "qitaihe",
-          "name": "Qitaihe",
-          "lonLat": [
-            131,
-            45.77
-          ],
-          "pop": 13100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 5
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Hilly country of rich coal"
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -424,133 +145,36 @@
       "id": "mudanjiang",
       "name": "Mudanjiang",
       "terrain": "hills",
-      "capital": "mudanjiang",
-      "towns": [
+      "seat": [
+        129.63,
+        44.55
+      ],
+      "pop": 156800,
+      "slots": 8,
+      "resources": [
         {
-          "id": "ningan",
-          "name": "Ning'an",
-          "lonLat": [
-            129.47,
-            44.35
-          ],
-          "pop": 65300,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Near Shangjing Longquanfu, the Bohai kingdom's capital until 926"
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "wuchang",
-          "name": "Wuchang",
-          "lonLat": [
-            127.15,
-            44.92
-          ],
-          "pop": 26100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Foothill farms toward Changbai"
+          "id": "coal",
+          "richness": 4
         },
         {
-          "id": "mudanjiang",
-          "name": "Mudanjiang",
-          "lonLat": [
-            129.63,
-            44.55
-          ],
-          "pop": 26100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Mudan river valley, Jurchen and Bohai remains"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "suifenhe",
-          "name": "Suifenhe",
-          "lonLat": [
-            131.15,
-            44.4
-          ],
-          "pop": 13100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Pass to Primorye"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "dongning",
-          "name": "Dongning",
-          "lonLat": [
-            131.12,
-            44.07
-          ],
-          "pop": 13100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Bohai frontier"
+          "id": "furs",
+          "richness": 2
         },
         {
-          "id": "muling",
-          "name": "Muling",
-          "lonLat": [
-            130.5,
-            44.9
-          ],
-          "pop": 13100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Muling river forest and coal"
+          "id": "iron",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -580,91 +204,28 @@
       "id": "qiqihar",
       "name": "Qiqihar",
       "terrain": "plains",
-      "capital": "qiqihar",
-      "towns": [
+      "seat": [
+        123.97,
+        47.35
+      ],
+      "pop": 104500,
+      "slots": 7,
+      "resources": [
         {
-          "id": "fuyu",
-          "name": "Fuyu",
-          "lonLat": [
-            124.8,
-            47.8
-          ],
-          "pop": 34800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Old Buyeo country on the Nen"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "qiqihar",
-          "name": "Qiqihar",
-          "lonLat": [
-            123.97,
-            47.35
-          ],
-          "pop": 30500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 3
-            }
-          ],
-          "note": "Nen river plain, Khitan and Shiwei borderland"
+          "id": "horses",
+          "richness": 3
         },
         {
-          "id": "tailai",
-          "name": "Tailai",
-          "lonLat": [
-            123.42,
-            46.4
-          ],
-          "pop": 21800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Nen plain"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "nehe",
-          "name": "Nehe",
-          "lonLat": [
-            124.85,
-            48.48
-          ],
-          "pop": 17400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Nen river farm and pasture"
+          "id": "livestock",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -684,136 +245,38 @@
       "id": "yichun-heilongjiang",
       "name": "Yichun",
       "terrain": "forest",
-      "capital": "yichun",
-      "towns": [
-        {
-          "id": "beian",
-          "name": "Bei'an",
-          "lonLat": [
-            126.48,
-            48.27
-          ],
-          "pop": 17400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Lesser Khingan foothills"
-        },
-        {
-          "id": "xunke",
-          "name": "Xunke",
-          "lonLat": [
-            128.47,
-            49.58
-          ],
-          "pop": 13100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            }
-          ],
-          "note": "Little Khingan forests"
-        },
-        {
-          "id": "yichun",
-          "name": "Yichun",
-          "lonLat": [
-            128.9,
-            47.73
-          ],
-          "pop": 13100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 5
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            }
-          ],
-          "note": "Lesser Khingan forests, Jurchen hunters"
-        },
-        {
-          "id": "tieli",
-          "name": "Tieli",
-          "lonLat": [
-            128,
-            46.98
-          ],
-          "pop": 13100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Songhua tributary forests"
-        },
-        {
-          "id": "jiayin",
-          "name": "Jiayin",
-          "lonLat": [
-            130.4,
-            48.895
-          ],
-          "pop": 10900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 3
-            }
-          ],
-          "note": "Amur bank, gold-bearing hills"
-        },
-        {
-          "id": "wuying",
-          "name": "Wuying",
-          "lonLat": [
-            129.25,
-            48.1
-          ],
-          "pop": 8700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 5
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            }
-          ],
-          "note": "Deep taiga"
-        }
+      "seat": [
+        128.9,
+        47.73
       ],
-      "landmarks": []
+      "pop": 76300,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 5
+        },
+        {
+          "id": "furs",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "gold",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

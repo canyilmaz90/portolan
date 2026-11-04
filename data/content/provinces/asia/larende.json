@@ -3,54 +3,26 @@
   "id": "larende",
   "name": "Larende",
   "holder": "ottomans",
-  "capital": "karaman",
+  "capital": "larende",
   "counties": [
     {
       "id": "larende",
       "name": "Larende",
       "terrain": "steppe",
-      "capital": "karaman",
-      "towns": [
+      "seat": [
+        33.23,
+        37.18
+      ],
+      "pop": 28400,
+      "slots": 4,
+      "resources": [
         {
-          "id": "karaman",
-          "name": "Karaman",
-          "lonLat": [
-            33.23,
-            37.18
-          ],
-          "pop": 20200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Laranda, a Cilician border town"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "ayranci",
-          "name": "Ayrancı",
-          "lonLat": [
-            33.55,
-            37.38
-          ],
-          "pop": 8200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -70,27 +42,20 @@
       "id": "hadim",
       "name": "Dağ-ili",
       "terrain": "mountains",
-      "capital": "hadim",
-      "towns": [
+      "seat": [
+        32.46,
+        36.99
+      ],
+      "pop": 3000,
+      "slots": 3,
+      "resources": [
         {
-          "id": "hadim",
-          "name": "Hadim",
-          "lonLat": [
-            32.46,
-            36.99
-          ],
-          "pop": 3000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
       ]
     },
@@ -98,28 +63,20 @@
       "id": "ermenek",
       "name": "Ermenek",
       "terrain": "steppe",
-      "capital": "ermenek",
-      "towns": [
+      "seat": [
+        32.89,
+        36.64
+      ],
+      "pop": 8200,
+      "slots": 3,
+      "resources": [
         {
-          "id": "ermenek",
-          "name": "Ermenek",
-          "lonLat": [
-            32.89,
-            36.64
-          ],
-          "pop": 8200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 1
-            }
-          ],
-          "note": "Mountain gorges full of pine"
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "coal",
+          "richness": 1
         }
       ]
     }

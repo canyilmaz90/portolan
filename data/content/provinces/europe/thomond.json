@@ -3,112 +3,38 @@
   "id": "thomond",
   "name": "Thomond",
   "holder": "thomond",
-  "capital": "ennis",
+  "capital": "clare",
   "counties": [
     {
       "id": "clare",
       "name": "Clare",
       "terrain": "hills",
-      "capital": "ennis",
-      "towns": [
+      "seat": [
+        -8.98,
+        52.84
+      ],
+      "pop": 28800,
+      "slots": 7,
+      "port": [
+        -9.48,
+        52.64
+      ],
+      "resources": [
         {
-          "id": "killaloe",
-          "name": "Killaloe",
-          "lonLat": [
-            -8.45,
-            52.8
-          ],
-          "pop": 11800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Cenn Coradh, seat of Brian Boru, High King of Ireland"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "ennis",
-          "name": "Ennis",
-          "lonLat": [
-            -8.98,
-            52.84
-          ],
-          "pop": 5600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Dál gCais heartland"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "corofin",
-          "name": "Corofin",
-          "lonLat": [
-            -9.06,
-            52.94
-          ],
-          "pop": 4700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Limestone upland pastures"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "kilrush",
-          "name": "Kilrush",
-          "lonLat": [
-            -9.48,
-            52.64
-          ],
-          "pop": 3900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Shannon estuary landing"
-        },
-        {
-          "id": "lahinch",
-          "name": "Lahinch",
-          "lonLat": [
-            -9.34,
-            52.93
-          ],
-          "pop": 2800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Atlantic bay"
+          "id": "stone",
+          "richness": 2
         }
       ],
       "landmarks": [

@@ -9,72 +9,32 @@
       "id": "chennai",
       "name": "Chennai",
       "terrain": "plains",
-      "capital": "chennai",
-      "towns": [
+      "seat": [
+        80.27,
+        13.03
+      ],
+      "pop": 924000,
+      "slots": 7,
+      "port": [
+        80.27,
+        13.03
+      ],
+      "resources": [
         {
-          "id": "kanchipuram",
-          "name": "Kanchipuram",
-          "lonLat": [
-            79.7,
-            12.83
-          ],
-          "pop": 528000,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "silk",
-              "richness": 4
-            },
-            {
-              "id": "cotton",
-              "richness": 3
-            }
-          ],
-          "note": "Pallava capital of temples and silk"
+          "id": "silk",
+          "richness": 4
         },
         {
-          "id": "chennai",
-          "name": "Chennai",
-          "lonLat": [
-            80.27,
-            13.03
-          ],
-          "pop": 264000,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Mylapore, old port of Tondaimandalam"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "mahabalipuram",
-          "name": "Mahabalipuram",
-          "lonLat": [
-            80.19,
-            12.62
-          ],
-          "pop": 132000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 3
-            }
-          ],
-          "note": "Mamallapuram, shore temples and rathas"
+          "id": "cotton",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -94,62 +54,47 @@
       "id": "cuddalore",
       "name": "Cuddalore",
       "terrain": "plains",
-      "capital": "puducherry",
-      "towns": [
-        {
-          "id": "puducherry",
-          "name": "Puducherry",
-          "lonLat": [
-            79.815,
-            11.94
-          ],
-          "pop": 132000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Poduke, Roman trade harbour"
-        }
+      "seat": [
+        79.815,
+        11.94
       ],
-      "landmarks": []
+      "pop": 132000,
+      "slots": 3,
+      "port": [
+        79.815,
+        11.94
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "cotton",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "vellore",
       "name": "Vellore",
       "terrain": "plains",
-      "capital": "tiruvannamalai",
-      "towns": [
-        {
-          "id": "tiruvannamalai",
-          "name": "Tiruvannamalai",
-          "lonLat": [
-            79.07,
-            12.23
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Shaiva fire-hill"
-        }
+      "seat": [
+        79.07,
+        12.23
       ],
-      "landmarks": []
+      "pop": 220000,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

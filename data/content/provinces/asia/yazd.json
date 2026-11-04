@@ -9,162 +9,99 @@
       "id": "abarkuh",
       "name": "Abarkuh",
       "terrain": "desert",
-      "capital": "abarkuh",
-      "towns": [
+      "seat": [
+        53.43,
+        31.21
+      ],
+      "pop": 18900,
+      "slots": 4,
+      "resources": [
         {
-          "id": "abarkuh",
-          "name": "Abarkuh",
-          "lonLat": [
-            53.43,
-            31.21
-          ],
-          "pop": 10500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Abarqu, an old oasis"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "taft",
-          "name": "Taft",
-          "lonLat": [
-            54.21,
-            31.75
-          ],
-          "pop": 8400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "ardakan",
       "name": "Ardakan",
       "terrain": "desert",
-      "capital": "meybod",
-      "towns": [
-        {
-          "id": "meybod",
-          "name": "Meybod",
-          "lonLat": [
-            54.02,
-            32.25
-          ],
-          "pop": 17500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Meybod, a walled town with a Sasanian citadel"
-        }
+      "seat": [
+        54.02,
+        32.25
       ],
-      "landmarks": []
+      "pop": 17500,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "wool",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "bafq",
       "name": "Bafq",
       "terrain": "desert",
-      "capital": "bafq",
-      "towns": [
-        {
-          "id": "bafq",
-          "name": "Bafq",
-          "lonLat": [
-            55.4,
-            31.61
-          ],
-          "pop": 8400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "copper",
-              "richness": 2
-            }
-          ],
-          "note": "Bāfq, whose mines supplied the plateau"
-        }
+      "seat": [
+        55.4,
+        31.61
       ],
-      "landmarks": []
+      "pop": 8400,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "iron",
+          "richness": 3
+        },
+        {
+          "id": "copper",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "yazd",
       "name": "Yazd",
       "terrain": "desert",
-      "capital": "yazd",
-      "towns": [
+      "seat": [
+        54.37,
+        31.9
+      ],
+      "pop": 42000,
+      "slots": 5,
+      "resources": [
         {
-          "id": "yazd",
-          "name": "Yazd",
-          "lonLat": [
-            54.37,
-            31.9
-          ],
-          "pop": 31500,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Yazd, a city of qanats, windtowers and Zoroastrians"
+          "id": "wool",
+          "richness": 3
         },
         {
-          "id": "ardakan",
-          "name": "Ardakan",
-          "lonLat": [
-            54.07,
-            32.32
-          ],
-          "pop": 10500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "silk",
+          "richness": 2
+        },
+        {
+          "id": "cotton",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
         }
       ],
       "landmarks": [

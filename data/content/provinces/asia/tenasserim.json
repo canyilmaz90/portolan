@@ -9,186 +9,71 @@
       "id": "dawei",
       "name": "Dawei",
       "terrain": "jungle",
-      "capital": "dawei",
-      "towns": [
-        {
-          "id": "dawei",
-          "name": "Dawei",
-          "lonLat": [
-            98.2,
-            14.08
-          ],
-          "pop": 34800,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "tin",
-              "richness": 2
-            }
-          ],
-          "note": "Tavoy, Andaman-side crossing to Siam"
-        },
-        {
-          "id": "launglon",
-          "name": "Launglon",
-          "lonLat": [
-            98.065,
-            14
-          ],
-          "pop": 20900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "rubber",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "yebyu",
-          "name": "Yebyu",
-          "lonLat": [
-            98.23,
-            14.25
-          ],
-          "pop": 13900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "tin",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "thayetchaung",
-          "name": "Thayetchaung",
-          "lonLat": [
-            98.195,
-            13.995
-          ],
-          "pop": 13900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "tin",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        98.2,
+        14.08
       ],
-      "landmarks": []
+      "pop": 83500,
+      "slots": 7,
+      "port": [
+        98.2,
+        14.08
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "tin",
+          "richness": 2
+        },
+        {
+          "id": "rice",
+          "richness": 2
+        },
+        {
+          "id": "rubber",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "myeik",
       "name": "Myeik",
       "terrain": "jungle",
-      "capital": "myeik",
-      "towns": [
-        {
-          "id": "myeik",
-          "name": "Myeik",
-          "lonLat": [
-            98.61,
-            12.44
-          ],
-          "pop": 34800,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "pearls",
-              "richness": 3
-            }
-          ],
-          "note": "Mergui, port of the archipelago"
-        },
-        {
-          "id": "kawthaung",
-          "name": "Kawthaung",
-          "lonLat": [
-            98.545,
-            9.99
-          ],
-          "pop": 13900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "tin",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "palaw",
-          "name": "Palaw",
-          "lonLat": [
-            98.65,
-            12.97
-          ],
-          "pop": 13900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "tin",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "bokpyin",
-          "name": "Bokpyin",
-          "lonLat": [
-            98.76,
-            11.26
-          ],
-          "pop": 10400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "tin",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        98.61,
+        12.44
       ],
-      "landmarks": []
+      "pop": 73000,
+      "slots": 6,
+      "port": [
+        98.61,
+        12.44
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "pearls",
+          "richness": 3
+        },
+        {
+          "id": "tin",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

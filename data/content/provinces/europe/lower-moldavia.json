@@ -9,315 +9,121 @@
       "id": "bacau",
       "name": "Bacău",
       "terrain": "hills",
-      "capital": "bacau",
-      "towns": [
-        {
-          "id": "bacau",
-          "name": "Bacău",
-          "lonLat": [
-            26.91,
-            46.57
-          ],
-          "pop": 12200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "targu-ocna",
-          "name": "Târgu Ocna",
-          "lonLat": [
-            26.62,
-            46.28
-          ],
-          "pop": 9100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 5
-            }
-          ]
-        },
-        {
-          "id": "moinesti",
-          "name": "Moinești",
-          "lonLat": [
-            26.48,
-            46.47
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "petroleum",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "onesti",
-          "name": "Onești",
-          "lonLat": [
-            26.77,
-            46.25
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        26.91,
+        46.57
       ],
-      "landmarks": []
+      "pop": 33500,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "salt",
+          "richness": 5
+        },
+        {
+          "id": "petroleum",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "galati",
       "name": "Galați",
       "terrain": "plains",
-      "capital": "galati",
-      "towns": [
-        {
-          "id": "galati",
-          "name": "Galați",
-          "lonLat": [
-            28.04,
-            45.43
-          ],
-          "pop": 9100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Danube-Siret confluence"
-        },
-        {
-          "id": "tecuci",
-          "name": "Tecuci",
-          "lonLat": [
-            27.42,
-            45.85
-          ],
-          "pop": 9100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "tulucesti",
-          "name": "Tulucești",
-          "lonLat": [
-            28,
-            45.9
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        28.04,
+        45.43
       ],
-      "landmarks": []
+      "pop": 24300,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "vaslui",
       "name": "Vaslui",
       "terrain": "plains",
-      "capital": "vaslui",
-      "towns": [
-        {
-          "id": "barlad",
-          "name": "Bârlad",
-          "lonLat": [
-            27.67,
-            46.23
-          ],
-          "pop": 12200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "vaslui",
-          "name": "Vaslui",
-          "lonLat": [
-            27.73,
-            46.64
-          ],
-          "pop": 9100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "husi",
-          "name": "Huși",
-          "lonLat": [
-            28.06,
-            46.67
-          ],
-          "pop": 9100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        27.73,
+        46.64
       ],
-      "landmarks": []
+      "pop": 30400,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "wine",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "vrancea",
       "name": "Vrancea",
       "terrain": "hills",
-      "capital": "focsani",
-      "towns": [
-        {
-          "id": "focsani",
-          "name": "Focșani",
-          "lonLat": [
-            27.18,
-            45.7
-          ],
-          "pop": 9100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Frontier of Moldavia and Wallachia"
-        },
-        {
-          "id": "panciu",
-          "name": "Panciu",
-          "lonLat": [
-            27.09,
-            45.9
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 4
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "adjud",
-          "name": "Adjud",
-          "lonLat": [
-            27.17,
-            46.1
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "vidra",
-          "name": "Vidra",
-          "lonLat": [
-            27.07,
-            45.93
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        27.18,
+        45.7
       ],
-      "landmarks": []
+      "pop": 26200,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "wine",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

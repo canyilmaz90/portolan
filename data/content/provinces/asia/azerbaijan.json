@@ -9,212 +9,124 @@
       "id": "ahar",
       "name": "Ahar",
       "terrain": "plateau",
-      "capital": "ahar",
-      "towns": [
+      "seat": [
+        47.07,
+        38.48
+      ],
+      "pop": 62900,
+      "slots": 5,
+      "resources": [
         {
-          "id": "ahar",
-          "name": "Ahar",
-          "lonLat": [
-            47.07,
-            38.48
-          ],
-          "pop": 33100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "sarab",
-          "name": "Sarab",
-          "lonLat": [
-            47.54,
-            37.94
-          ],
-          "pop": 29800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Sarab, carpet country"
+          "id": "wool",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "maragheh",
       "name": "Maragheh",
       "terrain": "plateau",
-      "capital": "maragheh",
-      "towns": [
+      "seat": [
+        46.24,
+        37.39
+      ],
+      "pop": 106000,
+      "slots": 6,
+      "resources": [
         {
-          "id": "maragheh",
-          "name": "Maragheh",
-          "lonLat": [
-            46.24,
-            37.39
-          ],
-          "pop": 82800,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Capital of Azerbaijan under the Rawwadids"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "ajabshir",
-          "name": "Ajab Shir",
-          "lonLat": [
-            45.89,
-            37.48
-          ],
-          "pop": 23200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Lake Urmia shore"
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "marand",
       "name": "Marand",
       "terrain": "plateau",
-      "capital": "marand",
-      "towns": [
+      "seat": [
+        45.77,
+        38.43
+      ],
+      "pop": 56400,
+      "slots": 5,
+      "resources": [
         {
-          "id": "marand",
-          "name": "Marand",
-          "lonLat": [
-            45.77,
-            38.43
-          ],
-          "pop": 39800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ]
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "jolfa-iran",
-          "name": "Jolfa",
-          "lonLat": [
-            45.63,
-            38.94
-          ],
-          "pop": 16600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Aras crossing"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "copper",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "miyaneh",
       "name": "Miyaneh",
       "terrain": "plateau",
-      "capital": "miyaneh",
-      "towns": [
-        {
-          "id": "miyaneh",
-          "name": "Miyaneh",
-          "lonLat": [
-            47.69,
-            37.42
-          ],
-          "pop": 29800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        47.69,
+        37.42
       ],
-      "landmarks": []
+      "pop": 29800,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "tabriz",
       "name": "Tabriz",
       "terrain": "plateau",
-      "capital": "tabriz",
-      "towns": [
+      "seat": [
+        46.29,
+        38.08
+      ],
+      "pop": 165600,
+      "slots": 6,
+      "resources": [
         {
-          "id": "tabriz",
-          "name": "Tabriz",
-          "lonLat": [
-            46.29,
-            38.08
-          ],
-          "pop": 165600,
-          "slots": 8,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Tabriz, capital of the Rawwadid emirs and a great trading city"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 3
         }
       ],
       "landmarks": [

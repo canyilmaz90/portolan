@@ -9,75 +9,32 @@
       "id": "latakia",
       "name": "Latakia",
       "terrain": "forest",
-      "capital": "latakia",
-      "towns": [
+      "seat": [
+        35.78,
+        35.52
+      ],
+      "pop": 123700,
+      "slots": 6,
+      "port": [
+        35.78,
+        35.52
+      ],
+      "resources": [
         {
-          "id": "latakia",
-          "name": "Latakia",
-          "lonLat": [
-            35.78,
-            35.52
-          ],
-          "pop": 77300,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Laodicea ad Mare, a Byzantine port"
+          "id": "olive-oil",
+          "richness": 3
         },
         {
-          "id": "jableh",
-          "name": "Jableh",
-          "lonLat": [
-            35.93,
-            35.36
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 3
-            }
-          ],
-          "note": "Gabala, a coastal town"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "qardaha",
-          "name": "Qardaha",
-          "lonLat": [
-            36,
-            35.43
-          ],
-          "pop": 15500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -97,167 +54,73 @@
       "id": "tartus",
       "name": "Tartus",
       "terrain": "forest",
-      "capital": "tartus",
-      "towns": [
-        {
-          "id": "tartus",
-          "name": "Tartus",
-          "lonLat": [
-            35.89,
-            34.89
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Antartus, harbour for Arwad"
-        },
-        {
-          "id": "baniyas",
-          "name": "Baniyas",
-          "lonLat": [
-            35.95,
-            35.18
-          ],
-          "pop": 23200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "safita",
-          "name": "Safita",
-          "lonLat": [
-            36.12,
-            34.82
-          ],
-          "pop": 23200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        35.89,
+        34.89
       ],
-      "landmarks": []
+      "pop": 77300,
+      "slots": 6,
+      "port": [
+        35.89,
+        34.89
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "olive-oil",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "tripoli-lebanon",
       "name": "Tripoli",
       "terrain": "mountains",
-      "capital": "tripoli",
-      "towns": [
+      "seat": [
+        35.84,
+        34.44
+      ],
+      "pop": 112600,
+      "slots": 7,
+      "port": [
+        35.84,
+        34.44
+      ],
+      "resources": [
         {
-          "id": "tripoli",
-          "name": "Tripoli",
-          "lonLat": [
-            35.84,
-            34.44
-          ],
-          "pop": 77300,
-          "slots": 7,
-          "port": true,
-          "resources": [
-            {
-              "id": "silk",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Tarabulus, a Fatimid port famed for paper and sugar"
+          "id": "timber",
+          "richness": 4
         },
         {
-          "id": "batroun",
-          "name": "Batroun",
-          "lonLat": [
-            35.66,
-            34.26
-          ],
-          "pop": 13300,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "olive-oil",
-              "richness": 3
-            }
-          ]
+          "id": "olive-oil",
+          "richness": 3
         },
         {
-          "id": "bsharri",
-          "name": "Bsharri",
-          "lonLat": [
-            36.01,
-            34.25
-          ],
-          "pop": 11000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Maronite valley under the cedars"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "zgharta",
-          "name": "Zgharta",
-          "lonLat": [
-            35.89,
-            34.4
-          ],
-          "pop": 11000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ]
+          "id": "silk",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [

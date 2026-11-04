@@ -9,234 +9,65 @@
       "id": "chusovoy",
       "name": "Chusovoy",
       "terrain": "hills",
-      "capital": "chusovoy",
-      "towns": [
-        {
-          "id": "chusovoy",
-          "name": "Chusovoy",
-          "lonLat": [
-            57.82,
-            58.3
-          ],
-          "pop": 10100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Chusovaya valley with its first iron"
-        },
-        {
-          "id": "lysva",
-          "name": "Lysva",
-          "lonLat": [
-            57.8,
-            58.1
-          ],
-          "pop": 8100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Forest hamlets on the Lysva river"
-        },
-        {
-          "id": "gornozavodsk",
-          "name": "Gornozavodsk",
-          "lonLat": [
-            58.35,
-            58.38
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Ural slope ore workings"
-        },
-        {
-          "id": "kizel",
-          "name": "Kizel",
-          "lonLat": [
-            57.695,
-            58.995
-          ],
-          "pop": 5000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Coal basin, unknown yet"
-        }
+      "seat": [
+        57.82,
+        58.3
       ],
-      "landmarks": []
+      "pop": 29300,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "coal",
+          "richness": 4
+        },
+        {
+          "id": "iron",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "perm",
       "name": "Perm",
       "terrain": "forest",
-      "capital": "perm",
-      "towns": [
+      "seat": [
+        56.25,
+        58.01
+      ],
+      "pop": 68700,
+      "slots": 8,
+      "resources": [
         {
-          "id": "perm",
-          "name": "Perm",
-          "lonLat": [
-            56.25,
-            58.01
-          ],
-          "pop": 18200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Finno-Ugric settlement on the Kama"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "kungur",
-          "name": "Kungur",
-          "lonLat": [
-            56.95,
-            57.43
-          ],
-          "pop": 12100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "River crossing below the ice caves"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "kudymkar",
-          "name": "Kudymkar",
-          "lonLat": [
-            54.66,
-            58.985
-          ],
-          "pop": 12100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Komi-Permyak homeland"
+          "id": "furs",
+          "richness": 3
         },
         {
-          "id": "osa",
-          "name": "Osa",
-          "lonLat": [
-            55.45,
-            57.28
-          ],
-          "pop": 10100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Kama bank settlement"
+          "id": "salt",
+          "richness": 2
         },
         {
-          "id": "okhansk",
-          "name": "Okhansk",
-          "lonLat": [
-            55.38,
-            57.72
-          ],
-          "pop": 8100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Southern forests"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "dobryanka",
-          "name": "Dobryanka",
-          "lonLat": [
-            56.42,
-            58.47
-          ],
-          "pop": 8100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 1
-            }
-          ],
-          "note": "Kama forests"
+          "id": "iron",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -256,115 +87,26 @@
       "id": "solikamsk",
       "name": "Solikamsk",
       "terrain": "forest",
-      "capital": "solikamsk",
-      "towns": [
-        {
-          "id": "solikamsk",
-          "name": "Solikamsk",
-          "lonLat": [
-            56.77,
-            59.63
-          ],
-          "pop": 16100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 5
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Salt springs of the Kama"
-        },
-        {
-          "id": "cherdyn",
-          "name": "Cherdyn",
-          "lonLat": [
-            56.5,
-            60.4
-          ],
-          "pop": 16100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Great Perm, the Biarmians' trading land"
-        },
-        {
-          "id": "berezniki",
-          "name": "Berezniki",
-          "lonLat": [
-            56.82,
-            59.41
-          ],
-          "pop": 6100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Salt and potash deposits, unknown yet"
-        },
-        {
-          "id": "krasnovishersk",
-          "name": "Krasnovishersk",
-          "lonLat": [
-            57.08,
-            60.4
-          ],
-          "pop": 5000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Vishera taiga"
-        },
-        {
-          "id": "gayny",
-          "name": "Gayny",
-          "lonLat": [
-            54.32,
-            60.3
-          ],
-          "pop": 5000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Komi-Permyak forests"
-        }
+      "seat": [
+        56.77,
+        59.63
       ],
-      "landmarks": []
+      "pop": 48300,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "salt",
+          "richness": 5
+        },
+        {
+          "id": "furs",
+          "richness": 4
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

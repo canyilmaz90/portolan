@@ -3,333 +3,98 @@
   "id": "malardalen",
   "name": "Mälardalen",
   "holder": "sweden",
-  "capital": "nykoping",
+  "capital": "sodermanland",
   "counties": [
     {
       "id": "narke",
       "name": "Närke",
       "terrain": "hills",
-      "capital": "orebro",
-      "towns": [
-        {
-          "id": "orebro",
-          "name": "Örebro",
-          "lonLat": [
-            15.21,
-            59.27
-          ],
-          "pop": 10500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Svartån's crossing"
-        },
-        {
-          "id": "lindesberg",
-          "name": "Lindesberg",
-          "lonLat": [
-            15.23,
-            59.59
-          ],
-          "pop": 7400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Bergslagen mines"
-        },
-        {
-          "id": "nora",
-          "name": "Nora",
-          "lonLat": [
-            15.04,
-            59.52
-          ],
-          "pop": 6400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Bergslagen iron and forge"
-        }
+      "seat": [
+        15.21,
+        59.27
       ],
-      "landmarks": []
+      "pop": 24300,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "sodermanland",
       "name": "Södermanland",
       "terrain": "plains",
-      "capital": "nykoping",
-      "towns": [
-        {
-          "id": "eskilstuna",
-          "name": "Eskilstuna",
-          "lonLat": [
-            16.51,
-            59.37
-          ],
-          "pop": 8300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 3
-            }
-          ],
-          "note": "Eskilstunaån, where St Eskil taught"
-        },
-        {
-          "id": "strangnas",
-          "name": "Strängnäs",
-          "lonLat": [
-            17.03,
-            59.38
-          ],
-          "pop": 8300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Mälaren island and seat of a bishopric after 1000"
-        },
-        {
-          "id": "katrineholm",
-          "name": "Katrineholm",
-          "lonLat": [
-            16.2,
-            58.99
-          ],
-          "pop": 8300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Inland plains of Södermanland"
-        },
-        {
-          "id": "nykoping",
-          "name": "Nyköping",
-          "lonLat": [
-            17.01,
-            58.75
-          ],
-          "pop": 7400,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 1
-            }
-          ],
-          "note": "Baltic port of Södermanland"
-        },
-        {
-          "id": "flen",
-          "name": "Flen",
-          "lonLat": [
-            16.59,
-            59.06
-          ],
-          "pop": 6400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 1
-            }
-          ],
-          "note": "Lake-rich uplands"
-        },
-        {
-          "id": "trosa",
-          "name": "Trosa",
-          "lonLat": [
-            17.55,
-            58.905
-          ],
-          "pop": 5300,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Coast of Södermanland on the Baltic"
-        }
+      "seat": [
+        17.01,
+        58.75
       ],
-      "landmarks": []
+      "pop": 44000,
+      "slots": 9,
+      "port": [
+        17.01,
+        58.75
+      ],
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "vastmanland",
       "name": "Västmanland",
       "terrain": "hills",
-      "capital": "vasteras",
-      "towns": [
-        {
-          "id": "vasteras",
-          "name": "Västerås",
-          "lonLat": [
-            16.54,
-            59.61
-          ],
-          "pop": 10500,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            },
-            {
-              "id": "silver",
-              "richness": 1
-            }
-          ],
-          "note": "Västmanland's Mälaren town, Aros"
-        },
-        {
-          "id": "arboga",
-          "name": "Arboga",
-          "lonLat": [
-            15.84,
-            59.4
-          ],
-          "pop": 8300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Arbogaån's farms"
-        },
-        {
-          "id": "koping",
-          "name": "Köping",
-          "lonLat": [
-            16,
-            59.51
-          ],
-          "pop": 8300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Mälaren port"
-        },
-        {
-          "id": "sala",
-          "name": "Sala",
-          "lonLat": [
-            16.6,
-            59.92
-          ],
-          "pop": 4200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "silver",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Mountain silver"
-        }
+      "seat": [
+        16.54,
+        59.61
       ],
-      "landmarks": []
+      "pop": 31300,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        },
+        {
+          "id": "silver",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

@@ -9,212 +9,83 @@
       "id": "el-oro",
       "name": "El Oro",
       "terrain": "hills",
-      "capital": "zaruma",
-      "towns": [
-        {
-          "id": "zaruma",
-          "name": "Zaruma",
-          "lonLat": [
-            -79.61,
-            -3.69
-          ],
-          "pop": 31600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 5
-            },
-            {
-              "id": "silver",
-              "richness": 1
-            }
-          ],
-          "note": "Famed gold hills of the Palta"
-        },
-        {
-          "id": "machala-ecuador",
-          "name": "Machala",
-          "lonLat": [
-            -79.96,
-            -3.26
-          ],
-          "pop": 23700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Jambelí coast"
-        },
-        {
-          "id": "macara-ecuador",
-          "name": "Macará",
-          "lonLat": [
-            -79.94,
-            -4.38
-          ],
-          "pop": 23700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Dry southern valley"
-        },
-        {
-          "id": "puerto-bolivar-ecuador",
-          "name": "Puerto Bolívar",
-          "lonLat": [
-            -79.99,
-            -3.26
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Estuary mangroves of El Oro"
-        }
+      "seat": [
+        -79.61,
+        -3.69
       ],
-      "landmarks": []
+      "pop": 94800,
+      "slots": 7,
+      "port": [
+        -79.99,
+        -3.26
+      ],
+      "resources": [
+        {
+          "id": "gold",
+          "richness": 5
+        },
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "maize",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "silver",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "guayaquil",
       "name": "Guayaquil",
       "terrain": "plains",
-      "capital": "guayaquil",
-      "towns": [
-        {
-          "id": "santa-elena-ecuador",
-          "name": "Santa Elena",
-          "lonLat": [
-            -80.86,
-            -2.23
-          ],
-          "pop": 39500,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "pearls",
-              "richness": 2
-            }
-          ],
-          "note": "Huancavilca coast, from the Valdivia culture"
-        },
-        {
-          "id": "guayaquil",
-          "name": "Guayaquil",
-          "lonLat": [
-            -79.9,
-            -2.195
-          ],
-          "pop": 31600,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Huancavilca and Manteño lands on the Guayas estuary"
-        },
-        {
-          "id": "daule-ecuador",
-          "name": "Daule",
-          "lonLat": [
-            -79.98,
-            -1.86
-          ],
-          "pop": 31600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cocoa",
-              "richness": 2
-            }
-          ],
-          "note": "Guayas river basin raised fields"
-        },
-        {
-          "id": "salinas-ecuador",
-          "name": "Salinas",
-          "lonLat": [
-            -80.98,
-            -2.21
-          ],
-          "pop": 23700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Salt flats of the Santa Elena peninsula"
-        },
-        {
-          "id": "puna-ecuador",
-          "name": "Puná",
-          "lonLat": [
-            -80.1,
-            -2.77
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "pearls",
-              "richness": 3
-            }
-          ],
-          "note": "Puná island, home of balsa-raft traders"
-        }
+      "seat": [
+        -79.9,
+        -2.195
       ],
-      "landmarks": []
+      "pop": 142200,
+      "slots": 8,
+      "port": [
+        -80.86,
+        -2.23
+      ],
+      "resources": [
+        {
+          "id": "salt",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "pearls",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "cocoa",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

@@ -3,118 +3,42 @@
   "id": "empty-quarter",
   "name": "Empty Quarter",
   "holder": null,
-  "capital": "hofuf",
+  "capital": "empty-quarter",
   "counties": [
     {
       "id": "empty-quarter",
       "name": "Empty Quarter",
       "terrain": "desert",
-      "capital": "hofuf",
-      "towns": [
+      "seat": [
+        49.59,
+        25.38
+      ],
+      "pop": 61800,
+      "slots": 8,
+      "port": [
+        50.215,
+        25.65
+      ],
+      "resources": [
         {
-          "id": "hofuf",
-          "name": "Hofuf",
-          "lonLat": [
-            49.59,
-            25.38
-          ],
-          "pop": 27600,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Hajar, the oasis capital of the Qarmatians"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "mubarraz",
-          "name": "Al Mubarraz",
-          "lonLat": [
-            49.65,
-            25.43
-          ],
-          "pop": 22100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Date palms watered by springs"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "uqair",
-          "name": "Uqair",
-          "lonLat": [
-            50.215,
-            25.65
-          ],
-          "pop": 5500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Old port of Hasa on the Gulf"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "jawatha",
-          "name": "Jawatha",
-          "lonLat": [
-            49.9,
-            25.45
-          ],
-          "pop": 5500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Mosque of the Abd al-Qays"
+          "id": "fish",
+          "richness": 2
         },
         {
-          "id": "salwa",
-          "name": "Salwa",
-          "lonLat": [
-            50.03,
-            24.7
-          ],
-          "pop": 1100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
+          "id": "salt",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -144,43 +68,25 @@
       "id": "hadramawt-desert",
       "name": "Hadramawt Desert",
       "terrain": "hills",
-      "capital": "hadramawt-desert-seat",
-      "towns": [
-        {
-          "id": "hadramawt-desert-seat",
-          "name": "Hadramawt Desert",
-          "lonLat": [
-            49.63,
-            17.55
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        49.63,
+        17.55
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "mahra-desert",
       "name": "Mahra Desert",
       "terrain": "hills",
-      "capital": "mahra-desert-seat",
-      "towns": [
-        {
-          "id": "mahra-desert-seat",
-          "name": "Mahra Desert",
-          "lonLat": [
-            52,
-            17.37
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        52,
+        17.37
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

@@ -9,171 +9,96 @@
       "id": "ansbach",
       "name": "Ansbach",
       "terrain": "hills",
-      "capital": "ansbach",
-      "towns": [
+      "seat": [
+        10.57,
+        49.3
+      ],
+      "pop": 74700,
+      "slots": 4,
+      "resources": [
         {
-          "id": "ansbach",
-          "name": "Ansbach",
-          "lonLat": [
-            10.57,
-            49.3
-          ],
-          "pop": 48800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "rothenburg",
-          "name": "Rothenburg",
-          "lonLat": [
-            10.18,
-            49.38
-          ],
-          "pop": 25900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "erlangen",
       "name": "Erlangen",
       "terrain": "plains",
-      "capital": "erlangen-seat",
-      "towns": [
-        {
-          "id": "erlangen-seat",
-          "name": "Erlangen",
-          "lonLat": [
-            10.9,
-            49.6
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        10.9,
+        49.6
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "gunzenhausen",
       "name": "Gunzenhausen",
       "terrain": "hills",
-      "capital": "wei-enburg",
-      "towns": [
+      "seat": [
+        10.905,
+        49.08
+      ],
+      "pop": 58600,
+      "slots": 4,
+      "resources": [
         {
-          "id": "wei-enburg",
-          "name": "Weißenburg",
-          "lonLat": [
-            10.905,
-            49.08
-          ],
-          "pop": 32700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "gunzenhausen",
-          "name": "Gunzenhausen",
-          "lonLat": [
-            10.76,
-            49.11
-          ],
-          "pop": 25900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Altmühl valley"
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "neustadt-aisch",
       "name": "Neustadt an der Aisch",
       "terrain": "plains",
-      "capital": "neustadt-aisch-seat",
-      "towns": [
-        {
-          "id": "neustadt-aisch-seat",
-          "name": "Neustadt an der Aisch",
-          "lonLat": [
-            10.54,
-            49.56
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        10.54,
+        49.56
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "nuremberg",
       "name": "Nuremberg",
       "terrain": "hills",
-      "capital": "nuremberg",
-      "towns": [
-        {
-          "id": "nuremberg",
-          "name": "Nuremberg",
-          "lonLat": [
-            11.08,
-            49.45
-          ],
-          "pop": 32700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        11.08,
+        49.45
       ],
-      "landmarks": []
+      "pop": 32700,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "iron",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

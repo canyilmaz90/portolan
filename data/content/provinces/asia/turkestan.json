@@ -3,106 +3,51 @@
   "id": "turkestan",
   "name": "Turkestan",
   "holder": "timurids",
-  "capital": "shymkent",
+  "capital": "sayram",
   "counties": [
     {
       "id": "aral",
       "name": "Aral",
       "terrain": "desert",
-      "capital": "aral",
-      "towns": [
-        {
-          "id": "aral",
-          "name": "Aral",
-          "lonLat": [
-            61.67,
-            46.8
-          ],
-          "pop": 11200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Aral Sea shore, then deeper than later"
-        },
-        {
-          "id": "aral-south",
-          "name": "Aral South",
-          "lonLat": [
-            62.5,
-            46.2
-          ],
-          "pop": 9400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Sea shore and steppe pasture"
-        },
-        {
-          "id": "kazaly",
-          "name": "Kazaly",
-          "lonLat": [
-            62.1,
-            45.77
-          ],
-          "pop": 7700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Syr Darya lower reach"
-        }
+      "seat": [
+        61.67,
+        46.8
       ],
-      "landmarks": []
+      "pop": 28300,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "karmakchi",
       "name": "Karmakchi",
       "terrain": "desert",
-      "capital": "baikonur",
-      "towns": [
+      "seat": [
+        63.48,
+        45.54
+      ],
+      "pop": 7700,
+      "slots": 3,
+      "resources": [
         {
-          "id": "baikonur",
-          "name": "Baikonur",
-          "lonLat": [
-            63.48,
-            45.54
-          ],
-          "pop": 7700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Syr Darya delta cultivation"
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -122,230 +67,122 @@
       "id": "otrar",
       "name": "Otrar",
       "terrain": "steppe",
-      "capital": "otrar",
-      "towns": [
-        {
-          "id": "otrar",
-          "name": "Otrar",
-          "lonLat": [
-            68.3,
-            42.85
-          ],
-          "pop": 26600,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            },
-            {
-              "id": "silk",
-              "richness": 1
-            }
-          ],
-          "note": "Farab, scholars and Silk Road gateway"
-        }
+      "seat": [
+        68.3,
+        42.85
       ],
-      "landmarks": []
+      "pop": 26600,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "cotton",
+          "richness": 2
+        },
+        {
+          "id": "silk",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "sayram",
       "name": "Sayram",
       "terrain": "steppe",
-      "capital": "shymkent",
-      "towns": [
+      "seat": [
+        69.6,
+        42.32
+      ],
+      "pop": 53200,
+      "slots": 6,
+      "resources": [
         {
-          "id": "shymkent",
-          "name": "Shymkent",
-          "lonLat": [
-            69.6,
-            42.32
-          ],
-          "pop": 26600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "cotton",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            }
-          ],
-          "note": "Oasis town below the Karatau"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "sayram",
-          "name": "Sayram",
-          "lonLat": [
-            69.77,
-            42.3
-          ],
-          "pop": 26600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            }
-          ],
-          "note": "Isfijab, fortified town on the Silk Road"
+          "id": "cotton",
+          "richness": 2
+        },
+        {
+          "id": "silk",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "shieli",
       "name": "Shieli",
       "terrain": "desert",
-      "capital": "sygnak",
-      "towns": [
+      "seat": [
+        67.57,
+        45.09
+      ],
+      "pop": 24400,
+      "slots": 4,
+      "resources": [
         {
-          "id": "sygnak",
-          "name": "Sygnak",
-          "lonLat": [
-            67.57,
-            45.09
-          ],
-          "pop": 15000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Sighnaq, Kipchak and Oghuz frontier town"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "zhanakorgan",
-          "name": "Zhanakorgan",
-          "lonLat": [
-            67.17,
-            43.95
-          ],
-          "pop": 9400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Irrigation channels in the lower Syr Darya"
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "rice",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "turkistan",
       "name": "Turkistan",
       "terrain": "steppe",
-      "capital": "turkistan",
-      "towns": [
+      "seat": [
+        68.25,
+        43.3
+      ],
+      "pop": 49000,
+      "slots": 6,
+      "resources": [
         {
-          "id": "turkistan",
-          "name": "Turkistan",
-          "lonLat": [
-            68.25,
-            43.3
-          ],
-          "pop": 30100,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 1
-            }
-          ],
-          "note": "Yassy, a Seljuk-era trading town, later the shrine of Yasawi"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "sauran",
-          "name": "Sauran",
-          "lonLat": [
-            68.5,
-            43.55
-          ],
-          "pop": 18900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Sauran, a walled caravan town"
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "silk",
+          "richness": 1
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "zhualy",
       "name": "Zhualy",
       "terrain": "steppe",
-      "capital": "karatau",
-      "towns": [
-        {
-          "id": "karatau",
-          "name": "Karatau",
-          "lonLat": [
-            70.47,
-            43.18
-          ],
-          "pop": 7700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "silver",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Karatau mining town"
-        }
+      "seat": [
+        70.47,
+        43.18
       ],
-      "landmarks": []
+      "pop": 7700,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "silver",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

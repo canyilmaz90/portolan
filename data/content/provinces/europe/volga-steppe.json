@@ -9,493 +9,179 @@
       "id": "akhtuba",
       "name": "Akhtuba",
       "terrain": "marsh",
-      "capital": "akhtubinsk",
-      "towns": [
-        {
-          "id": "akhtubinsk",
-          "name": "Akhtubinsk",
-          "lonLat": [
-            46.19,
-            48.28
-          ],
-          "pop": 9600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "kharabali",
-          "name": "Kharabali",
-          "lonLat": [
-            47.25,
-            47.41
-          ],
-          "pop": 9600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "baskunchak",
-          "name": "Lake Baskunchak",
-          "lonLat": [
-            46.88,
-            48.14
-          ],
-          "pop": 4800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 5
-            }
-          ],
-          "note": "Salt lake of the steppe"
-        }
+      "seat": [
+        46.19,
+        48.28
       ],
-      "landmarks": []
+      "pop": 24000,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "salt",
+          "richness": 5
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "balakovo",
       "name": "Balakovo",
       "terrain": "steppe",
-      "capital": "balakovo",
-      "towns": [
-        {
-          "id": "balakovo",
-          "name": "Balakovo",
-          "lonLat": [
-            47.78,
-            52.03
-          ],
-          "pop": 14400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "marks",
-          "name": "Marks",
-          "lonLat": [
-            46.89,
-            51.735
-          ],
-          "pop": 12000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "pugachev",
-          "name": "Pugachev",
-          "lonLat": [
-            48.82,
-            52.02
-          ],
-          "pop": 9600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        47.78,
+        52.03
       ],
-      "landmarks": []
+      "pop": 36000,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "kamyshin",
       "name": "Kamyshin",
       "terrain": "steppe",
-      "capital": "kamyshin-astrakhan",
-      "towns": [
+      "seat": [
+        45.4,
+        50.09
+      ],
+      "pop": 24000,
+      "slots": 4,
+      "resources": [
         {
-          "id": "kamyshin-astrakhan",
-          "name": "Kamyshin",
-          "lonLat": [
-            45.4,
-            50.09
-          ],
-          "pop": 12000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "frolovo",
-          "name": "Frolovo",
-          "lonLat": [
-            43.66,
-            49.77
-          ],
-          "pop": 12000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "krasnoarmeysk",
       "name": "Krasnoarmeysk",
       "terrain": "steppe",
-      "capital": "kamyshin",
-      "towns": [
-        {
-          "id": "kamyshin",
-          "name": "Kamyshin",
-          "lonLat": [
-            46.075,
-            50.53
-          ],
-          "pop": 14400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "pallasovka",
-          "name": "Pallasovka",
-          "lonLat": [
-            46.555,
-            50.63
-          ],
-          "pop": 9600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Salt steppe"
-        },
-        {
-          "id": "zhirnovsk",
-          "name": "Zhirnovsk",
-          "lonLat": [
-            45.8,
-            51
-          ],
-          "pop": 9600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ]
-        }
+      "seat": [
+        46.075,
+        50.53
       ],
-      "landmarks": []
+      "pop": 33600,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "otradny",
       "name": "Otradny",
       "terrain": "plains",
-      "capital": "otradny-seat",
-      "towns": [
-        {
-          "id": "otradny-seat",
-          "name": "Otradny",
-          "lonLat": [
-            51.5,
-            53.97
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        51.5,
+        53.97
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "pallasovka",
       "name": "Pallasovka",
       "terrain": "plains",
-      "capital": "pallasovka-seat",
-      "towns": [
-        {
-          "id": "pallasovka-seat",
-          "name": "Pallasovka",
-          "lonLat": [
-            45.6,
-            49.23
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        45.6,
+        49.23
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "samara",
       "name": "Samara",
       "terrain": "steppe",
-      "capital": "samara",
-      "towns": [
-        {
-          "id": "samara",
-          "name": "Samara",
-          "lonLat": [
-            50.1,
-            53.2
-          ],
-          "pop": 24000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Samara Bend, rich in horses and the Bulgar trade"
-        },
-        {
-          "id": "tolyatti",
-          "name": "Tolyatti",
-          "lonLat": [
-            49.4,
-            53.52
-          ],
-          "pop": 14400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "bolshaya-glushitsa",
-          "name": "Bolshaya Glushitsa",
-          "lonLat": [
-            50.5,
-            52.4
-          ],
-          "pop": 9600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        50.1,
+        53.2
       ],
-      "landmarks": []
+      "pop": 48000,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "horses",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "saratov",
       "name": "Saratov",
       "terrain": "steppe",
-      "capital": "saratov",
-      "towns": [
-        {
-          "id": "saratov",
-          "name": "Saratov",
-          "lonLat": [
-            46.03,
-            51.53
-          ],
-          "pop": 24000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Steppe on the Volga, held by nomads"
-        },
-        {
-          "id": "atkarsk",
-          "name": "Atkarsk",
-          "lonLat": [
-            44.99,
-            51.87
-          ],
-          "pop": 14400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "balashov",
-          "name": "Balashov",
-          "lonLat": [
-            43.17,
-            51.55
-          ],
-          "pop": 14400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "engels",
-          "name": "Engels",
-          "lonLat": [
-            46.12,
-            51.5
-          ],
-          "pop": 12000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "frolovo-lower-volga",
-          "name": "Mikhaylovka",
-          "lonLat": [
-            46.3,
-            51.2
-          ],
-          "pop": 12000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        46.03,
+        51.53
       ],
-      "landmarks": []
+      "pop": 76800,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

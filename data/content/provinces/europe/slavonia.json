@@ -9,268 +9,126 @@
       "id": "krizevci",
       "name": "Križevci",
       "terrain": "hills",
-      "capital": "koprivnica",
-      "towns": [
-        {
-          "id": "koprivnica",
-          "name": "Koprivnica",
-          "lonLat": [
-            16.83,
-            46.16
-          ],
-          "pop": 14600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        16.83,
+        46.16
       ],
-      "landmarks": []
+      "pop": 14600,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "osijek",
       "name": "Osijek",
       "terrain": "plains",
-      "capital": "osijek",
-      "towns": [
+      "seat": [
+        18.69,
+        45.55
+      ],
+      "pop": 29100,
+      "slots": 4,
+      "resources": [
         {
-          "id": "osijek",
-          "name": "Osijek",
-          "lonLat": [
-            18.69,
-            45.55
-          ],
-          "pop": 18200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Mursa on the Drava"
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "dakovo",
-          "name": "Đakovo",
-          "lonLat": [
-            18.41,
-            45.31
-          ],
-          "pop": 10900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ]
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "horses",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "pozega",
       "name": "Požega",
       "terrain": "plains",
-      "capital": "pozega",
-      "towns": [
-        {
-          "id": "pozega",
-          "name": "Požega",
-          "lonLat": [
-            17.69,
-            45.34
-          ],
-          "pop": 14600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "slavonski-brod",
-          "name": "Slavonski Brod",
-          "lonLat": [
-            18.02,
-            45.16
-          ],
-          "pop": 14600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "daruvar",
-          "name": "Daruvar",
-          "lonLat": [
-            17.19,
-            45.525
-          ],
-          "pop": 10900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "nova-gradiska",
-          "name": "Nova Gradiška",
-          "lonLat": [
-            17.38,
-            45.25
-          ],
-          "pop": 7300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        17.69,
+        45.34
       ],
-      "landmarks": []
+      "pop": 47400,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "virovitica",
       "name": "Virovitica",
       "terrain": "plains",
-      "capital": "virovitica",
-      "towns": [
-        {
-          "id": "virovitica",
-          "name": "Virovitica",
-          "lonLat": [
-            17.38,
-            45.83
-          ],
-          "pop": 10900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        17.38,
+        45.83
       ],
-      "landmarks": []
+      "pop": 10900,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "vukovar",
       "name": "Vukovar",
       "terrain": "plains",
-      "capital": "vukovar",
-      "towns": [
-        {
-          "id": "vukovar",
-          "name": "Vukovar",
-          "lonLat": [
-            19,
-            45.35
-          ],
-          "pop": 14600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "vinkovci",
-          "name": "Vinkovci",
-          "lonLat": [
-            18.8,
-            45.29
-          ],
-          "pop": 14600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "wine",
-              "richness": 1
-            }
-          ],
-          "note": "Cibalae"
-        },
-        {
-          "id": "ilok",
-          "name": "Ilok",
-          "lonLat": [
-            19.37,
-            45.22
-          ],
-          "pop": 7300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        19,
+        45.35
       ],
-      "landmarks": []
+      "pop": 36500,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "wine",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

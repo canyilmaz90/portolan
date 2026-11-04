@@ -3,81 +3,36 @@
   "id": "banyumas",
   "name": "Banyumas",
   "holder": null,
-  "capital": "pekalongan",
+  "capital": "banyumas",
   "counties": [
     {
       "id": "banyumas",
       "name": "Banyumas",
       "terrain": "plains",
-      "capital": "pekalongan",
-      "towns": [
-        {
-          "id": "pekalongan",
-          "name": "Pekalongan",
-          "lonLat": [
-            109.68,
-            -6.89
-          ],
-          "pop": 118800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "port": true,
-          "note": "North coast port"
-        },
-        {
-          "id": "purwokerto",
-          "name": "Purwokerto",
-          "lonLat": [
-            109.23,
-            -7.42
-          ],
-          "pop": 101800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Slopes of Mount Slamet"
-        },
-        {
-          "id": "cilacap",
-          "name": "Cilacap",
-          "lonLat": [
-            109.015,
-            -7.73
-          ],
-          "pop": 84900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "port": true,
-          "note": "South coast harbor"
-        }
+      "seat": [
+        109.68,
+        -6.89
       ],
-      "landmarks": []
+      "pop": 305500,
+      "slots": 7,
+      "port": [
+        109.68,
+        -6.89
+      ],
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

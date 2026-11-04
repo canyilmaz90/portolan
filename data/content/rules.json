@@ -14,7 +14,7 @@
   "straitDays": 3,
   "siegeDays": 30,
   "truceYears": 5,
-  "townGrowthBp": 1,
+  "growthBp": 1,
   "buildingGrowthBp": 1,
   "siegeLossBp": 100,
   "occupationLossBp": 30,

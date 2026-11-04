@@ -3,139 +3,34 @@
   "id": "appalachia",
   "name": "Appalachia",
   "holder": null,
-  "capital": "nashville-tennessee",
+  "capital": "middle-tennessee",
   "counties": [
     {
       "id": "east-tennessee",
       "name": "East Tennessee",
       "terrain": "hills",
-      "capital": "knoxville-tennessee",
-      "towns": [
+      "seat": [
+        -83.92,
+        35.96
+      ],
+      "pop": 34300,
+      "slots": 8,
+      "resources": [
         {
-          "id": "knoxville-tennessee",
-          "name": "Knoxville",
-          "lonLat": [
-            -83.92,
-            35.96
-          ],
-          "pop": 8000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Mississippian towns of the Tennessee Valley"
+          "id": "maize",
+          "richness": 4
         },
         {
-          "id": "chattanooga-tennessee",
-          "name": "Chattanooga",
-          "lonLat": [
-            -85.2,
-            35.05
-          ],
-          "pop": 6900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Tennessee River bend"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "dandridge-tennessee",
-          "name": "Dandridge",
-          "lonLat": [
-            -83.42,
-            36.02
-          ],
-          "pop": 5700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "French Broad"
+          "id": "timber",
+          "richness": 2
         },
         {
-          "id": "cleveland-tennessee",
-          "name": "Cleveland",
-          "lonLat": [
-            -84.88,
-            35.16
-          ],
-          "pop": 5700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Hiwassee valley"
-        },
-        {
-          "id": "johnson-city",
-          "name": "Johnson City",
-          "lonLat": [
-            -82.35,
-            36.31
-          ],
-          "pop": 4600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Watauga Valley"
-        },
-        {
-          "id": "greeneville-tennessee",
-          "name": "Greeneville",
-          "lonLat": [
-            -82.83,
-            36.16
-          ],
-          "pop": 3400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Nolichucky valley"
+          "id": "furs",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -165,241 +60,44 @@
       "id": "kentucky",
       "name": "Kentucky",
       "terrain": "plains",
-      "capital": "paducah-kentucky",
-      "towns": [
+      "seat": [
+        -88.6,
+        37.08
+      ],
+      "pop": 73400,
+      "slots": 11,
+      "resources": [
         {
-          "id": "paducah-kentucky",
-          "name": "Paducah",
-          "lonLat": [
-            -88.6,
-            37.08
-          ],
-          "pop": 9200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Mississippians at the Ohio-Tennessee confluence"
+          "id": "maize",
+          "richness": 4
         },
         {
-          "id": "owensboro-kentucky",
-          "name": "Owensboro",
-          "lonLat": [
-            -87.11,
-            37.77
-          ],
-          "pop": 6900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Ohio River Mississippian"
+          "id": "coal",
+          "richness": 4
         },
         {
-          "id": "lexington-kentucky",
-          "name": "Lexington",
-          "lonLat": [
-            -84.5,
-            38.04
-          ],
-          "pop": 10900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "horses",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Fort Ancient and Shawnee hunting grounds"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "louisville-kentucky",
-          "name": "Louisville",
-          "lonLat": [
-            -85.76,
-            38.25
-          ],
-          "pop": 5700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "Falls of the Ohio, Fort Ancient"
+          "id": "horses",
+          "richness": 3
         },
         {
-          "id": "maysville-kentucky",
-          "name": "Maysville",
-          "lonLat": [
-            -83.74,
-            38.64
-          ],
-          "pop": 8000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Ohio River Fort Ancient"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "ashland-kentucky",
-          "name": "Ashland",
-          "lonLat": [
-            -82.64,
-            38.48
-          ],
-          "pop": 12100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Ohio River Fort Ancient"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "hopkinsville-kentucky",
-          "name": "Hopkinsville",
-          "lonLat": [
-            -87.49,
-            36.87
-          ],
-          "pop": 5700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Little River"
+          "id": "furs",
+          "richness": 2
         },
         {
-          "id": "henderson-kentucky",
-          "name": "Henderson",
-          "lonLat": [
-            -87.59,
-            37.84
-          ],
-          "pop": 5700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Ohio river"
-        },
-        {
-          "id": "frankfort-kentucky",
-          "name": "Frankfort",
-          "lonLat": [
-            -84.87,
-            38.2
-          ],
-          "pop": 4600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Kentucky River"
-        },
-        {
-          "id": "murray-kentucky",
-          "name": "Murray",
-          "lonLat": [
-            -88.31,
-            36.61
-          ],
-          "pop": 4600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Between the rivers"
+          "id": "salt",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -439,221 +137,40 @@
       "id": "middle-tennessee",
       "name": "Middle Tennessee",
       "terrain": "hills",
-      "capital": "nashville-tennessee",
-      "towns": [
+      "seat": [
+        -86.78,
+        36.16
+      ],
+      "pop": 75700,
+      "slots": 11,
+      "resources": [
         {
-          "id": "nashville-tennessee",
-          "name": "Nashville",
-          "lonLat": [
-            -86.78,
-            36.16
-          ],
-          "pop": 11500,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Mississippian towns on the Cumberland"
+          "id": "maize",
+          "richness": 4
         },
         {
-          "id": "memphis-tennessee",
-          "name": "Memphis",
-          "lonLat": [
-            -90.05,
-            35.15
-          ],
-          "pop": 9200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 4
-            }
-          ],
-          "note": "Chickasaw bluffs on the Mississippi"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "murfreesboro-tennessee",
-          "name": "Murfreesboro",
-          "lonLat": [
-            -86.39,
-            35.85
-          ],
-          "pop": 6900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Stones River Mississippian"
+          "id": "salt",
+          "richness": 3
         },
         {
-          "id": "clarksville-tennessee",
-          "name": "Clarksville",
-          "lonLat": [
-            -87.36,
-            36.53
-          ],
-          "pop": 6900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Red River mouth"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "franklin-tennessee",
-          "name": "Franklin",
-          "lonLat": [
-            -86.87,
-            35.93
-          ],
-          "pop": 6900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Harpeth River Mississippians"
+          "id": "stone",
+          "richness": 2
         },
         {
-          "id": "columbia-tennessee",
-          "name": "Columbia",
-          "lonLat": [
-            -87.04,
-            35.62
-          ],
-          "pop": 5700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Duck River"
+          "id": "furs",
+          "richness": 2
         },
         {
-          "id": "jackson-tennessee",
-          "name": "Jackson",
-          "lonLat": [
-            -88.81,
-            35.61
-          ],
-          "pop": 13700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Forked Deer"
-        },
-        {
-          "id": "dyersburg-tennessee",
-          "name": "Dyersburg",
-          "lonLat": [
-            -89.39,
-            36.03
-          ],
-          "pop": 5700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Mississippi bottomlands"
-        },
-        {
-          "id": "cookeville-tennessee",
-          "name": "Cookeville",
-          "lonLat": [
-            -85.5,
-            36.16
-          ],
-          "pop": 4600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Upper Cumberland"
-        },
-        {
-          "id": "paris-tennessee",
-          "name": "Paris",
-          "lonLat": [
-            -88.33,
-            36.3
-          ],
-          "pop": 4600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Tennessee River"
+          "id": "grain",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -683,154 +200,36 @@
       "id": "west-virginia",
       "name": "West Virginia",
       "terrain": "mountains",
-      "capital": "charleston-west-virginia",
-      "towns": [
+      "seat": [
+        -81.63,
+        38.35
+      ],
+      "pop": 32600,
+      "slots": 9,
+      "resources": [
         {
-          "id": "charleston-west-virginia",
-          "name": "Charleston",
-          "lonLat": [
-            -81.63,
-            38.35
-          ],
-          "pop": 5700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Kanawha salt licks, Fort Ancient"
+          "id": "coal",
+          "richness": 4
         },
         {
-          "id": "huntington-west-virginia",
-          "name": "Huntington",
-          "lonLat": [
-            -82.45,
-            38.42
-          ],
-          "pop": 5700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Ohio River Fort Ancient"
+          "id": "salt",
+          "richness": 3
         },
         {
-          "id": "wheeling-west-virginia",
-          "name": "Wheeling",
-          "lonLat": [
-            -80.72,
-            40.07
-          ],
-          "pop": 5700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Ohio River"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "parkersburg-west-virginia",
-          "name": "Parkersburg",
-          "lonLat": [
-            -81.56,
-            39.27
-          ],
-          "pop": 5700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Ohio-Little Kanawha"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "morgantown-west-virginia",
-          "name": "Morgantown",
-          "lonLat": [
-            -79.96,
-            39.63
-          ],
-          "pop": 4600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Monongahela villages"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "harpers-ferry",
-          "name": "Harpers Ferry",
-          "lonLat": [
-            -77.735,
-            39.33
-          ],
-          "pop": 3400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Potomac gap"
-        },
-        {
-          "id": "beckley-west-virginia",
-          "name": "Beckley",
-          "lonLat": [
-            -81.19,
-            37.78
-          ],
-          "pop": 1800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "New River highlands"
+          "id": "furs",
+          "richness": 2
         }
       ],
       "landmarks": [

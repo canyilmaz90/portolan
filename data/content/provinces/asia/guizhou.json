@@ -9,112 +9,36 @@
       "id": "anshun",
       "name": "Anshun",
       "terrain": "plateau",
-      "capital": "anshun",
-      "towns": [
+      "seat": [
+        105.95,
+        26.25
+      ],
+      "pop": 165500,
+      "slots": 7,
+      "resources": [
         {
-          "id": "anshun",
-          "name": "Anshun",
-          "lonLat": [
-            105.95,
-            26.25
-          ],
-          "pop": 50400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Plateau fields of the Buyi"
+          "id": "coal",
+          "richness": 5
         },
         {
-          "id": "zhijin",
-          "name": "Zhijin",
-          "lonLat": [
-            105.77,
-            26.6
-          ],
-          "pop": 30300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Karst caves and coal"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "guanling",
-          "name": "Guanling",
-          "lonLat": [
-            105.62,
-            25.96
-          ],
-          "pop": 30300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Waterfalls and Buyi farms"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "liupanshui",
-          "name": "Liupanshui",
-          "lonLat": [
-            104.83,
-            26.59
-          ],
-          "pop": 30300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 5
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Coal-rich Liuzhi hills"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "wangmo",
-          "name": "Wangmo",
-          "lonLat": [
-            106.09,
-            25.17
-          ],
-          "pop": 24200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "sugar",
-              "richness": 2
-            }
-          ],
-          "note": "Warm Beipan gorge"
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "sugar",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -134,91 +58,32 @@
       "id": "bijie",
       "name": "Bijie",
       "terrain": "plateau",
-      "capital": "bijie",
-      "towns": [
+      "seat": [
+        105.29,
+        27.3
+      ],
+      "pop": 171400,
+      "slots": 7,
+      "resources": [
         {
-          "id": "bijie",
-          "name": "Bijie",
-          "lonLat": [
-            105.29,
-            27.3
-          ],
-          "pop": 50400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Plateau of Yi chiefs"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "weining",
-          "name": "Weining",
-          "lonLat": [
-            104.28,
-            26.86
-          ],
-          "pop": 50400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "horses",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Caohai uplands, famed for ponies"
+          "id": "horses",
+          "richness": 3
         },
         {
-          "id": "dafang",
-          "name": "Dafang",
-          "lonLat": [
-            105.61,
-            27.14
-          ],
-          "pop": 40300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Lacquer trees and Yi fields"
+          "id": "iron",
+          "richness": 3
         },
         {
-          "id": "hezhang",
-          "name": "Hezhang",
-          "lonLat": [
-            104.72,
-            27.13
-          ],
-          "pop": 30300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 3
-            }
-          ],
-          "note": "Iron and silver ores of the high plateau"
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -238,256 +103,82 @@
       "id": "guiyang",
       "name": "Guiyang",
       "terrain": "plateau",
-      "capital": "guiyang",
-      "towns": [
-        {
-          "id": "guiyang",
-          "name": "Guiyang",
-          "lonLat": [
-            106.71,
-            26.58
-          ],
-          "pop": 40300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Tribal Luo Dian lands, a tiny garrison town"
-        },
-        {
-          "id": "duyun",
-          "name": "Duyun",
-          "lonLat": [
-            107.52,
-            26.26
-          ],
-          "pop": 40300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "tea",
-              "richness": 2
-            }
-          ],
-          "note": "Southern karst basins"
-        },
-        {
-          "id": "qingzhen",
-          "name": "Qingzhen",
-          "lonLat": [
-            106.46,
-            26.55
-          ],
-          "pop": 30300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "coal",
-              "richness": 3
-            }
-          ],
-          "note": "Fields above the Maotiao River"
-        },
-        {
-          "id": "kaiyang",
-          "name": "Kaiyang",
-          "lonLat": [
-            106.97,
-            27.07
-          ],
-          "pop": 30300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Uplands north of the capital"
-        }
+      "seat": [
+        106.71,
+        26.58
       ],
-      "landmarks": []
+      "pop": 141200,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "coal",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "tea",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "kaili",
       "name": "Kaili",
       "terrain": "mountains",
-      "capital": "kaili",
-      "towns": [
-        {
-          "id": "kaili",
-          "name": "Kaili",
-          "lonLat": [
-            107.98,
-            26.57
-          ],
-          "pop": 40300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Miao heartland on the Qingshui"
-        },
-        {
-          "id": "zhenyuan-guizhou",
-          "name": "Zhenyuan",
-          "lonLat": [
-            108.43,
-            27.05
-          ],
-          "pop": 40300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Wuyang River's trading post"
-        },
-        {
-          "id": "rongjiang",
-          "name": "Rongjiang",
-          "lonLat": [
-            108.52,
-            25.93
-          ],
-          "pop": 30300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Dong and Miao villages"
-        },
-        {
-          "id": "sansui",
-          "name": "Sansui",
-          "lonLat": [
-            108.68,
-            26.97
-          ],
-          "pop": 30300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "tea",
-              "richness": 2
-            }
-          ],
-          "note": "Sacred mountains of the Miao"
-        },
-        {
-          "id": "congjiang",
-          "name": "Congjiang",
-          "lonLat": [
-            108.91,
-            25.75
-          ],
-          "pop": 24200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Dong land of drum towers"
-        },
-        {
-          "id": "libo",
-          "name": "Libo",
-          "lonLat": [
-            107.89,
-            25.41
-          ],
-          "pop": 20200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Maolan forests and karst"
-        }
+      "seat": [
+        107.98,
+        26.57
       ],
-      "landmarks": []
+      "pop": 185600,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 4
+        },
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "tea",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "tongren",
       "name": "Tongren",
       "terrain": "mountains",
-      "capital": "tongren",
-      "towns": [
+      "seat": [
+        109.19,
+        27.72
+      ],
+      "pop": 60500,
+      "slots": 3,
+      "resources": [
         {
-          "id": "tongren",
-          "name": "Tongren",
-          "lonLat": [
-            109.19,
-            27.72
-          ],
-          "pop": 60500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Wu River frontier, mercury trading"
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -507,229 +198,63 @@
       "id": "xingyi",
       "name": "Xingyi",
       "terrain": "plateau",
-      "capital": "xingyi",
-      "towns": [
-        {
-          "id": "xingyi",
-          "name": "Xingyi",
-          "lonLat": [
-            104.9,
-            25.09
-          ],
-          "pop": 40300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Southwest Guizhou's Buyi valleys"
-        },
-        {
-          "id": "xingren",
-          "name": "Xingren",
-          "lonLat": [
-            105.19,
-            25.43
-          ],
-          "pop": 30300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Rice and coal on the plateau edge"
-        },
-        {
-          "id": "anlong",
-          "name": "Anlong",
-          "lonLat": [
-            105.47,
-            25.1
-          ],
-          "pop": 30300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Hills south of the Beipan"
-        },
-        {
-          "id": "panzhou",
-          "name": "Panzhou",
-          "lonLat": [
-            104.47,
-            25.71
-          ],
-          "pop": 30300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 5
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Coal below high pastures"
-        }
+      "seat": [
+        104.9,
+        25.09
       ],
-      "landmarks": []
+      "pop": 131200,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "coal",
+          "richness": 5
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "zunyi",
       "name": "Zunyi",
       "terrain": "hills",
-      "capital": "zunyi",
-      "towns": [
-        {
-          "id": "zunyi",
-          "name": "Zunyi",
-          "lonLat": [
-            106.93,
-            27.73
-          ],
-          "pop": 70600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "tea",
-              "richness": 2
-            }
-          ],
-          "note": "Bozhou, ruled by the Yang clan of the southwest"
-        },
-        {
-          "id": "renhuai",
-          "name": "Renhuai",
-          "lonLat": [
-            106.4,
-            27.79
-          ],
-          "pop": 40300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Chishui valley liquor town"
-        },
-        {
-          "id": "tongzi",
-          "name": "Tongzi",
-          "lonLat": [
-            106.83,
-            28.13
-          ],
-          "pop": 40300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Daloushan highland valleys"
-        },
-        {
-          "id": "meitan",
-          "name": "Meitan",
-          "lonLat": [
-            107.49,
-            27.77
-          ],
-          "pop": 40300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "tea",
-              "richness": 4
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Famed hill tea"
-        },
-        {
-          "id": "chishui",
-          "name": "Chishui",
-          "lonLat": [
-            105.83,
-            28.59
-          ],
-          "pop": 40300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Red river and bamboo forest"
-        },
-        {
-          "id": "wuchuan-guizhou",
-          "name": "Wuchuan",
-          "lonLat": [
-            107.73,
-            28.46
-          ],
-          "pop": 30300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "bauxite",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Mountain villages with aluminium ore underfoot"
-        }
+      "seat": [
+        106.93,
+        27.73
       ],
-      "landmarks": []
+      "pop": 262100,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "tea",
+          "richness": 4
+        },
+        {
+          "id": "bauxite",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

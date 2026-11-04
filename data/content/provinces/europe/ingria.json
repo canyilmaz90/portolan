@@ -9,84 +9,57 @@
       "id": "kingisepp",
       "name": "Kingisepp",
       "terrain": "forest",
-      "capital": "kingisepp",
-      "towns": [
+      "seat": [
+        28.62,
+        59.37
+      ],
+      "pop": 14600,
+      "slots": 4,
+      "port": [
+        28.3,
+        59.675
+      ],
+      "resources": [
         {
-          "id": "kingisepp",
-          "name": "Kingisepp",
-          "lonLat": [
-            28.62,
-            59.37
-          ],
-          "pop": 9100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Yam, on the Luga near the Narva"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "ust-luga",
-          "name": "Ust-Luga",
-          "lonLat": [
-            28.3,
-            59.675
-          ],
-          "pop": 5500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Luga's mouth on the gulf"
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "korela",
       "name": "Korela",
       "terrain": "hills",
-      "capital": "korela",
-      "towns": [
+      "seat": [
+        30.13,
+        61.04
+      ],
+      "pop": 21600,
+      "slots": 4,
+      "resources": [
         {
-          "id": "korela",
-          "name": "Korela",
-          "lonLat": [
-            30.13,
-            61.04
-          ],
-          "pop": 21600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Käkisalmi, the Karelian centre on the Vuoksi, Priozersk today"
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "furs",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -106,359 +79,123 @@
       "id": "lodeynoye-pole",
       "name": "Lodeynoye Pole",
       "terrain": "forest",
-      "capital": "lodeynoye-pole",
-      "towns": [
-        {
-          "id": "lodeynoye-pole",
-          "name": "Lodeynoye Pole",
-          "lonLat": [
-            33.55,
-            60.73
-          ],
-          "pop": 10800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Svir's shipyards, later"
-        },
-        {
-          "id": "podporozhye",
-          "name": "Podporozhye",
-          "lonLat": [
-            35,
-            60.9
-          ],
-          "pop": 5500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "svirstroy",
-          "name": "Svirstroy",
-          "lonLat": [
-            33.27,
-            60.78
-          ],
-          "pop": 3600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Svir River"
-        }
+      "seat": [
+        33.55,
+        60.73
       ],
-      "landmarks": []
+      "pop": 19900,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "furs",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "luga",
       "name": "Luga",
       "terrain": "forest",
-      "capital": "luga",
-      "towns": [
-        {
-          "id": "luga",
-          "name": "Luga",
-          "lonLat": [
-            29.85,
-            58.74
-          ],
-          "pop": 9100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "On the Luga river forests"
-        }
+      "seat": [
+        29.85,
+        58.74
       ],
-      "landmarks": []
+      "pop": 9100,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "saint-petersburg",
       "name": "Saint Petersburg",
       "terrain": "marsh",
-      "capital": "saint-petersburg",
-      "towns": [
-        {
-          "id": "novaya-ladoga",
-          "name": "Novaya Ladoga",
-          "lonLat": [
-            32.3,
-            60.21
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Lake Ladoga's south shore"
-        },
-        {
-          "id": "saint-petersburg",
-          "name": "Saint Petersburg",
-          "lonLat": [
-            30.32,
-            59.94
-          ],
-          "pop": 10800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Founded 1703; a marsh of Izhorian and Finnish hamlets on the Neva"
-        },
-        {
-          "id": "gatchina",
-          "name": "Gatchina",
-          "lonLat": [
-            30.13,
-            59.57
-          ],
-          "pop": 10800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Votic and Izhorian farms"
-        },
-        {
-          "id": "koporye",
-          "name": "Koporye",
-          "lonLat": [
-            29.22,
-            59.72
-          ],
-          "pop": 9100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Votic district, Novgorod's western fortress later"
-        },
-        {
-          "id": "shlisselburg",
-          "name": "Shlisselburg",
-          "lonLat": [
-            31.03,
-            59.95
-          ],
-          "pop": 7200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Oreshek at the Neva's source"
-        },
-        {
-          "id": "tsarskoye-selo",
-          "name": "Tsarskoye Selo",
-          "lonLat": [
-            30.4,
-            59.72
-          ],
-          "pop": 2900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Saari mansion district, Finnish farmers"
-        },
-        {
-          "id": "sestroretsk",
-          "name": "Sestroretsk",
-          "lonLat": [
-            29.97,
-            60.1
-          ],
-          "pop": 2200,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Sestra river on the gulf's shore"
-        },
-        {
-          "id": "kronstadt",
-          "name": "Kronstadt",
-          "lonLat": [
-            29.745,
-            59.945
-          ],
-          "pop": 1200,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 1
-            }
-          ],
-          "note": "Kotlin Island, Finnish fishers"
-        }
+      "seat": [
+        30.32,
+        59.94
       ],
-      "landmarks": []
+      "pop": 56900,
+      "slots": 9,
+      "port": [
+        30.32,
+        59.94
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "tikhvin",
       "name": "Tikhvin",
       "terrain": "forest",
-      "capital": "tikhvin",
-      "towns": [
+      "seat": [
+        33.5,
+        59.64
+      ],
+      "pop": 50300,
+      "slots": 7,
+      "resources": [
         {
-          "id": "staraya-ladoga",
-          "name": "Staraya Ladoga",
-          "lonLat": [
-            32.29,
-            59.99
-          ],
-          "pop": 28700,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Aldeigjuborg, the first Rus capital, Viking-era trading town"
+          "id": "bauxite",
+          "richness": 4
         },
         {
-          "id": "tikhvin",
-          "name": "Tikhvin",
-          "lonLat": [
-            33.5,
-            59.64
-          ],
-          "pop": 14400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Novgorod's forest outpost on the Tikhvinka"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "boksitogorsk",
-          "name": "Boksitogorsk",
-          "lonLat": [
-            33.85,
-            59.47
-          ],
-          "pop": 7200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "bauxite",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Where bauxite lies under the forest"
+          "id": "furs",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "flax",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 2
         }
       ],
       "landmarks": [

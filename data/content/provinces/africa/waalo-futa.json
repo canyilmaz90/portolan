@@ -3,169 +3,65 @@
   "id": "waalo-futa",
   "name": "Waalo and Futa Toro",
   "holder": "jolof",
-  "capital": "podor",
+  "capital": "saint-louis",
   "counties": [
     {
       "id": "matam",
       "name": "Futa Toro",
       "terrain": "plains",
-      "capital": "matam",
-      "towns": [
-        {
-          "id": "matam",
-          "name": "Matam",
-          "lonLat": [
-            -13.26,
-            15.66
-          ],
-          "pop": 36100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Fulani and Soninke on the river"
-        },
-        {
-          "id": "kanel",
-          "name": "Kanel",
-          "lonLat": [
-            -13.18,
-            15.49
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "ranerou",
-          "name": "Ranérou",
-          "lonLat": [
-            -13.96,
-            15.3
-          ],
-          "pop": 15500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        -13.26,
+        15.66
       ],
-      "landmarks": []
+      "pop": 82500,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "saint-louis",
       "name": "Waalo",
       "terrain": "plains",
-      "capital": "podor",
-      "towns": [
-        {
-          "id": "podor",
-          "name": "Podor",
-          "lonLat": [
-            -14.96,
-            16.65
-          ],
-          "pop": 46400,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Tekrur, the river kingdom of the first Muslim Black rulers"
-        },
-        {
-          "id": "dagana",
-          "name": "Dagana",
-          "lonLat": [
-            -15.5,
-            16.52
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "saint-louis",
-          "name": "Saint-Louis",
-          "lonLat": [
-            -16.49,
-            16.03
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Fishing camps at the river mouth"
-        },
-        {
-          "id": "richard-toll",
-          "name": "Richard Toll",
-          "lonLat": [
-            -15.7,
-            16.46
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -14.96,
+        16.65
       ],
-      "landmarks": []
+      "pop": 118500,
+      "slots": 7,
+      "port": [
+        -16.49,
+        16.03
+      ],
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "rice",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

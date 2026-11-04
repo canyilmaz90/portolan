@@ -3,433 +3,132 @@
   "id": "tairona-coast",
   "name": "Caribbean Colombia",
   "holder": null,
-  "capital": "cartagena-colombia",
+  "capital": "bolivar-colombia",
   "counties": [
     {
       "id": "bolivar-colombia",
       "name": "Bolívar",
       "terrain": "plains",
-      "capital": "cartagena-colombia",
-      "towns": [
-        {
-          "id": "mompox-colombia",
-          "name": "Mompox",
-          "lonLat": [
-            -74.43,
-            9.24
-          ],
-          "pop": 39500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Island town in the Magdalena, with goldwork and canoes"
-        },
-        {
-          "id": "sincelejo-colombia",
-          "name": "Sincelejo",
-          "lonLat": [
-            -75.4,
-            9.3
-          ],
-          "pop": 39500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Zenú sabana lands"
-        },
-        {
-          "id": "cartagena-colombia",
-          "name": "Cartagena",
-          "lonLat": [
-            -75.51,
-            10.4
-          ],
-          "pop": 31600,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Calamarí, a Caribbean bay of fishers and salt makers"
-        },
-        {
-          "id": "magangue",
-          "name": "Magangué",
-          "lonLat": [
-            -74.76,
-            9.24
-          ],
-          "pop": 31600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "River port of the lower Magdalena"
-        },
-        {
-          "id": "barranquilla",
-          "name": "Barranquilla",
-          "lonLat": [
-            -74.78,
-            10.96
-          ],
-          "pop": 23700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Mokaná villages near the mouth of the Magdalena"
-        },
-        {
-          "id": "tolu",
-          "name": "Tolú",
-          "lonLat": [
-            -75.58,
-            9.52
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Gulf of Morrosquillo, a coast of fishers and salt"
-        },
-        {
-          "id": "simiti",
-          "name": "Simití",
-          "lonLat": [
-            -73.95,
-            7.96
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "gems",
-              "richness": 2
-            }
-          ],
-          "note": "Gold and emerald hills of the Serranía de San Lucas"
-        }
+      "seat": [
+        -75.51,
+        10.4
       ],
-      "landmarks": []
+      "pop": 197500,
+      "slots": 10,
+      "port": [
+        -75.51,
+        10.4
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "gold",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "gems",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "cesar",
       "name": "Cesar",
       "terrain": "plains",
-      "capital": "valledupar-colombia",
-      "towns": [
-        {
-          "id": "valledupar-colombia",
-          "name": "Valledupar",
-          "lonLat": [
-            -73.25,
-            10.47
-          ],
-          "pop": 31600,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Valley of the Upar, between two mountain ranges"
-        },
-        {
-          "id": "chimichagua",
-          "name": "Chimichagua",
-          "lonLat": [
-            -73.82,
-            9.26
-          ],
-          "pop": 23700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Lake and marsh villages around the Zapatosa wetland"
-        },
-        {
-          "id": "codazzi",
-          "name": "Agustín Codazzi",
-          "lonLat": [
-            -73.23,
-            10.03
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Plains of the Cesar valley"
-        },
-        {
-          "id": "pueblo-bello",
-          "name": "Pueblo Bello",
-          "lonLat": [
-            -73.58,
-            10.42
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "coffee",
-              "richness": 2
-            }
-          ],
-          "note": "Arhuaco farms on the Sierra Nevada's southern slope"
-        },
-        {
-          "id": "curumani",
-          "name": "Curumaní",
-          "lonLat": [
-            -73.54,
-            9.2
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Chimila lands on the river plain"
-        },
-        {
-          "id": "aguachica",
-          "name": "Aguachica",
-          "lonLat": [
-            -73.61,
-            8.31
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Forested plains by the Magdalena"
-        }
+      "seat": [
+        -73.25,
+        10.47
       ],
-      "landmarks": []
+      "pop": 118500,
+      "slots": 9,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "maize",
+          "richness": 3
+        },
+        {
+          "id": "cotton",
+          "richness": 2
+        },
+        {
+          "id": "coffee",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "cordoba-colombia",
       "name": "Córdoba",
       "terrain": "plains",
-      "capital": "monteria-colombia",
-      "towns": [
+      "seat": [
+        -75.88,
+        8.75
+      ],
+      "pop": 166000,
+      "slots": 9,
+      "port": [
+        -76.13,
+        9.24
+      ],
+      "resources": [
         {
-          "id": "san-andres-de-sotavento",
-          "name": "San Andrés de Sotavento",
-          "lonLat": [
-            -75.5,
-            9.15
-          ],
-          "pop": 47500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "cotton",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Heart of Zenú country, with cotton and goldwork"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "lorica-colombia",
-          "name": "Lorica",
-          "lonLat": [
-            -75.81,
-            9.24
-          ],
-          "pop": 39500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Lower Sinú wetland, raised fields and canals"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "monteria-colombia",
-          "name": "Montería",
-          "lonLat": [
-            -75.88,
-            8.75
-          ],
-          "pop": 31600,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Zenú, on the Sinú river with its ditches and mounds"
+          "id": "cotton",
+          "richness": 3
         },
         {
-          "id": "tierralta",
-          "name": "Tierralta",
-          "lonLat": [
-            -76.06,
-            8.17
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Upper Sinú forests with Zenú gold"
+          "id": "gold",
+          "richness": 3
         },
         {
-          "id": "montelibano",
-          "name": "Montelíbano",
-          "lonLat": [
-            -75.42,
-            7.97
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Upper San Jorge, with its gold and nickel ore"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "monitos",
-          "name": "Moñitos",
-          "lonLat": [
-            -76.13,
-            9.24
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Coast of the Gulf of Morrosquillo"
+          "id": "iron",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -449,274 +148,77 @@
       "id": "la-guajira",
       "name": "La Guajira",
       "terrain": "desert",
-      "capital": "riohacha-colombia",
-      "towns": [
-        {
-          "id": "riohacha-colombia",
-          "name": "Riohacha",
-          "lonLat": [
-            -72.91,
-            11.54
-          ],
-          "pop": 15800,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "pearls",
-              "richness": 2
-            }
-          ],
-          "note": "Wayuu and Guajiro pearl fishers on the coast"
-        },
-        {
-          "id": "fonseca-colombia",
-          "name": "Fonseca",
-          "lonLat": [
-            -72.85,
-            10.88
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Green valley under the Perijá and Sierra Nevada"
-        },
-        {
-          "id": "manaure-colombia",
-          "name": "Manaure",
-          "lonLat": [
-            -72.45,
-            11.78
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 5
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Salt pans worked since long before the Spanish"
-        },
-        {
-          "id": "uribia",
-          "name": "Uribia",
-          "lonLat": [
-            -72.27,
-            11.71
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Wayuu herders of the dry peninsula"
-        },
-        {
-          "id": "cabo-de-la-vela",
-          "name": "Cabo de la Vela",
-          "lonLat": [
-            -72.165,
-            12.22
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "pearls",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "A cape of pearl banks and fishing camps"
-        },
-        {
-          "id": "maicao",
-          "name": "Maicao",
-          "lonLat": [
-            -72.24,
-            11.38
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Dry savanna pasture for goats and cattle"
-        }
+      "seat": [
+        -72.91,
+        11.54
       ],
-      "landmarks": []
+      "pop": 72800,
+      "slots": 9,
+      "port": [
+        -72.91,
+        11.54
+      ],
+      "resources": [
+        {
+          "id": "salt",
+          "richness": 5
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "pearls",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "magdalena",
       "name": "Magdalena",
       "terrain": "hills",
-      "capital": "santa-marta-colombia",
-      "towns": [
+      "seat": [
+        -74.2,
+        11.24
+      ],
+      "pop": 146900,
+      "slots": 10,
+      "port": [
+        -74.25,
+        11.01
+      ],
+      "resources": [
         {
-          "id": "fundacion-colombia",
-          "name": "Fundación",
-          "lonLat": [
-            -74.19,
-            10.52
-          ],
-          "pop": 39500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Farmland between the Sierra and the Magdalena"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "cienaga-colombia",
-          "name": "Ciénaga",
-          "lonLat": [
-            -74.25,
-            11.01
-          ],
-          "pop": 31600,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Fishing villages on the Ciénaga Grande lagoon"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "santa-marta-colombia",
-          "name": "Santa Marta",
-          "lonLat": [
-            -74.2,
-            11.24
-          ],
-          "pop": 23700,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Santa Marta's bay, a Tairona trading shore"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "el-banco",
-          "name": "El Banco",
-          "lonLat": [
-            -73.98,
-            9
-          ],
-          "pop": 23700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "River villages of the lower Magdalena"
+          "id": "salt",
+          "richness": 2
         },
         {
-          "id": "pueblito",
-          "name": "Pueblito",
-          "lonLat": [
-            -74.03,
-            11.33
-          ],
-          "pop": 14200,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Chairama, a Tairona stone-terraced town above the sea"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "ciudad-perdida",
-          "name": "Ciudad Perdida",
-          "lonLat": [
-            -73.93,
-            11.04
-          ],
-          "pop": 14200,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Teyuna, the great Tairona city on its mountain terraces"
+          "id": "gold",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -736,157 +238,42 @@
       "id": "zulia",
       "name": "Zulia",
       "terrain": "plains",
-      "capital": "maracaibo",
-      "towns": [
-        {
-          "id": "maracaibo",
-          "name": "Maracaibo",
-          "lonLat": [
-            -71.64,
-            10.65
-          ],
-          "pop": 31600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "petroleum",
-              "richness": 3
-            }
-          ],
-          "note": "Lake shore of Añu and Wayuu fishers over great oil fields"
-        },
-        {
-          "id": "machiques",
-          "name": "Machiques",
-          "lonLat": [
-            -72.57,
-            10.06
-          ],
-          "pop": 23700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Barí and Yukpa lands under the Perijá"
-        },
-        {
-          "id": "cabimas",
-          "name": "Cabimas",
-          "lonLat": [
-            -71.45,
-            10.4
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "petroleum",
-              "richness": 5
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "East shore, where tar seeps out of the ground"
-        },
-        {
-          "id": "sinamaica",
-          "name": "Sinamaica",
-          "lonLat": [
-            -71.85,
-            11
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Añu stilt villages on the lagoon"
-        },
-        {
-          "id": "paraguaipoa",
-          "name": "Paraguaipoa",
-          "lonLat": [
-            -71.95,
-            11.35
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Wayuu rancherías on the Guajira edge"
-        },
-        {
-          "id": "mene-grande",
-          "name": "Mene Grande",
-          "lonLat": [
-            -70.93,
-            9.82
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "petroleum",
-              "richness": 5
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Natural oil seeps used for medicine and caulking"
-        },
-        {
-          "id": "guasare",
-          "name": "Guasare",
-          "lonLat": [
-            -72.2,
-            10.8
-          ],
-          "pop": 9500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 5
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Wayuu country over great coal beds"
-        }
+      "seat": [
+        -71.64,
+        10.65
       ],
-      "landmarks": []
+      "pop": 128000,
+      "slots": 9,
+      "resources": [
+        {
+          "id": "petroleum",
+          "richness": 5
+        },
+        {
+          "id": "coal",
+          "richness": 5
+        },
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

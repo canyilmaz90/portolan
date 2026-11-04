@@ -9,114 +9,28 @@
       "id": "manila",
       "name": "Manila",
       "terrain": "plains",
-      "capital": "manila",
-      "towns": [
+      "seat": [
+        120.97,
+        14.6
+      ],
+      "pop": 207100,
+      "slots": 9,
+      "port": [
+        120.97,
+        14.6
+      ],
+      "resources": [
         {
-          "id": "manila",
-          "name": "Manila",
-          "lonLat": [
-            120.97,
-            14.6
-          ],
-          "pop": 76400,
-          "slots": 6,
-          "port": true,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Maynila, a Tagalog trading town on the Pasig, soon to be a Muslim polity"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "tondo",
-          "name": "Tondo",
-          "lonLat": [
-            120.97,
-            14.63
-          ],
-          "pop": 50900,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Seat of the Tondo rajahs, who traded with Song China"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "malolos-bulacan",
-          "name": "Malolos",
-          "lonLat": [
-            120.81,
-            14.84
-          ],
-          "pop": 33900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Marsh and ricefields on the north shore of the bay"
-        },
-        {
-          "id": "pasig",
-          "name": "Pasig",
-          "lonLat": [
-            121.08,
-            14.57
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Settlements along the river between bay and lake"
-        },
-        {
-          "id": "san-mateo-rizal",
-          "name": "San Mateo",
-          "lonLat": [
-            121.12,
-            14.7
-          ],
-          "pop": 20400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Rizal's foothills, rice and timber"
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [

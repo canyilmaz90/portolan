@@ -9,103 +9,59 @@
       "id": "aargau",
       "name": "Aargau",
       "terrain": "hills",
-      "capital": "aarau",
-      "towns": [
-        {
-          "id": "aarau",
-          "name": "Aarau",
-          "lonLat": [
-            8.05,
-            47.39
-          ],
-          "pop": 20700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 1
-            }
-          ],
-          "note": "Aare valley"
-        }
+      "seat": [
+        8.05,
+        47.39
       ],
-      "landmarks": []
+      "pop": 20700,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "baden-switzerland",
       "name": "Baden",
       "terrain": "plains",
-      "capital": "baden-switzerland-seat",
-      "towns": [
-        {
-          "id": "baden-switzerland-seat",
-          "name": "Baden",
-          "lonLat": [
-            8.3,
-            47.38
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        8.3,
+        47.38
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "solothurn",
       "name": "Solothurn",
       "terrain": "hills",
-      "capital": "solothurn",
-      "towns": [
+      "seat": [
+        7.54,
+        47.21
+      ],
+      "pop": 50700,
+      "slots": 5,
+      "resources": [
         {
-          "id": "solothurn",
-          "name": "Solothurn",
-          "lonLat": [
-            7.54,
-            47.21
-          ],
-          "pop": 33800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 3
-            }
-          ],
-          "note": "Roman Salodurum at the Aare"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "olten",
-          "name": "Olten",
-          "lonLat": [
-            7.91,
-            47.35
-          ],
-          "pop": 16900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Aare crossing"
+          "id": "stone",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

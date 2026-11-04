@@ -9,61 +9,47 @@
       "id": "pazin",
       "name": "Pazin",
       "terrain": "hills",
-      "capital": "pazin",
-      "towns": [
-        {
-          "id": "pazin",
-          "name": "Pazin",
-          "lonLat": [
-            13.93,
-            45.24
-          ],
-          "pop": 7300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        13.93,
+        45.24
       ],
-      "landmarks": []
+      "pop": 7300,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "rijeka",
       "name": "Rijeka",
       "terrain": "mountains",
-      "capital": "rijeka",
-      "towns": [
-        {
-          "id": "rijeka",
-          "name": "Rijeka",
-          "lonLat": [
-            14.44,
-            45.33
-          ],
-          "pop": 10900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Tarsatica, Kvarner port"
-        }
+      "seat": [
+        14.44,
+        45.33
       ],
-      "landmarks": []
+      "pop": 10900,
+      "slots": 3,
+      "port": [
+        14.44,
+        45.33
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

@@ -3,58 +3,28 @@
   "id": "hsenwi",
   "name": "Hsenwi",
   "holder": "hsenwi",
-  "capital": "lashio",
+  "capital": "hsenwi",
   "counties": [
     {
       "id": "hsenwi",
       "name": "Hsenwi",
       "terrain": "plateau",
-      "capital": "lashio",
-      "towns": [
+      "seat": [
+        97.75,
+        22.93
+      ],
+      "pop": 17400,
+      "slots": 4,
+      "resources": [
         {
-          "id": "lashio",
-          "name": "Lashio",
-          "lonLat": [
-            97.75,
-            22.93
-          ],
-          "pop": 10400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Trade corridor to Yunnan"
+          "id": "rice",
+          "richness": 2
         },
         {
-          "id": "muse",
-          "name": "Muse",
-          "lonLat": [
-            97.91,
-            23.98
-          ],
-          "pop": 7000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Border valley of the Ruili route"
+          "id": "livestock",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

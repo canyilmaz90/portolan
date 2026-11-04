@@ -9,103 +9,55 @@
       "id": "kozhikode",
       "name": "Kozhikode",
       "terrain": "hills",
-      "capital": "kozhikode",
-      "towns": [
-        {
-          "id": "kozhikode",
-          "name": "Kozhikode",
-          "lonLat": [
-            75.78,
-            11.26
-          ],
-          "pop": 352000,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "spices",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Calicut, Eralnad Zamorin's town"
-        },
-        {
-          "id": "tirur",
-          "name": "Tirur",
-          "lonLat": [
-            75.92,
-            10.91
-          ],
-          "pop": 176000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "kalpetta",
-          "name": "Kalpetta",
-          "lonLat": [
-            76.08,
-            11.61
-          ],
-          "pop": 88000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "spices",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Wayanad hills"
-        }
+      "seat": [
+        75.78,
+        11.26
       ],
-      "landmarks": []
+      "pop": 616000,
+      "slots": 7,
+      "port": [
+        75.78,
+        11.26
+      ],
+      "resources": [
+        {
+          "id": "spices",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "palakkad",
       "name": "Palakkad",
       "terrain": "plains",
-      "capital": "palakkad",
-      "towns": [
-        {
-          "id": "palakkad",
-          "name": "Palakkad",
-          "lonLat": [
-            76.65,
-            10.78
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "The gap to Tamil country"
-        }
+      "seat": [
+        76.65,
+        10.78
       ],
-      "landmarks": []
+      "pop": 220000,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 4
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

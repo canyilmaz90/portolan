@@ -9,32 +9,26 @@
       "id": "chios",
       "name": "Chios",
       "terrain": "hills",
-      "capital": "chios",
-      "towns": [
-        {
-          "id": "chios",
-          "name": "Chios",
-          "lonLat": [
-            26.14,
-            38.37
-          ],
-          "pop": 21300,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "dyes",
-              "richness": 1
-            }
-          ],
-          "note": "Island of mastic and Nea Moni"
-        }
+      "seat": [
+        26.14,
+        38.37
       ],
-      "landmarks": []
+      "pop": 21300,
+      "slots": 4,
+      "port": [
+        26.14,
+        38.37
+      ],
+      "resources": [
+        {
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "dyes",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

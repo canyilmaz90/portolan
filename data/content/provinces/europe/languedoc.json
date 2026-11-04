@@ -9,594 +9,265 @@
       "id": "ales",
       "name": "Alès",
       "terrain": "mountains",
-      "capital": "ales",
-      "towns": [
-        {
-          "id": "ales",
-          "name": "Alès",
-          "lonLat": [
-            4.08,
-            44.12
-          ],
-          "pop": 29600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 3
-            }
-          ],
-          "note": "Cévennes coal and mulberry valleys"
-        }
+      "seat": [
+        4.08,
+        44.12
       ],
-      "landmarks": []
+      "pop": 29600,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "coal",
+          "richness": 3
+        },
+        {
+          "id": "silk",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "beziers",
       "name": "Béziers",
       "terrain": "plains",
-      "capital": "beziers",
-      "towns": [
-        {
-          "id": "beziers",
-          "name": "Béziers",
-          "lonLat": [
-            3.21,
-            43.34
-          ],
-          "pop": 87600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Viscounty on the Orb"
-        },
-        {
-          "id": "agde",
-          "name": "Agde",
-          "lonLat": [
-            3.47,
-            43.31
-          ],
-          "pop": 39400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Greek-founded port"
-        },
-        {
-          "id": "lodeve",
-          "name": "Lodève",
-          "lonLat": [
-            3.32,
-            43.73
-          ],
-          "pop": 29600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Bishop's wool market"
-        }
+      "seat": [
+        3.21,
+        43.34
       ],
-      "landmarks": []
+      "pop": 156600,
+      "slots": 6,
+      "port": [
+        3.47,
+        43.31
+      ],
+      "resources": [
+        {
+          "id": "wool",
+          "richness": 4
+        },
+        {
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "carcassonne",
       "name": "Carcassonne",
       "terrain": "hills",
-      "capital": "carcassonne",
-      "towns": [
-        {
-          "id": "carcassonne",
-          "name": "Carcassonne",
-          "lonLat": [
-            2.35,
-            43.21
-          ],
-          "pop": 58000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Trencavel viscounty's fortress"
-        },
-        {
-          "id": "castelnaudary",
-          "name": "Castelnaudary",
-          "lonLat": [
-            1.95,
-            43.32
-          ],
-          "pop": 33900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Lauragais granary"
-        },
-        {
-          "id": "limoux",
-          "name": "Limoux",
-          "lonLat": [
-            2.22,
-            43.05
-          ],
-          "pop": 24100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Aude valley"
-        }
+      "seat": [
+        2.35,
+        43.21
       ],
-      "landmarks": []
+      "pop": 116000,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "gevaudan",
       "name": "Gévaudan",
       "terrain": "mountains",
-      "capital": "mende",
-      "towns": [
-        {
-          "id": "mende",
-          "name": "Mende",
-          "lonLat": [
-            3.5,
-            44.52
-          ],
-          "pop": 19700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Gévaudan bishopric"
-        }
+      "seat": [
+        3.5,
+        44.52
       ],
-      "landmarks": []
+      "pop": 19700,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 4
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "montpellier",
       "name": "Montpellier",
       "terrain": "plains",
-      "capital": "montpellier",
-      "towns": [
-        {
-          "id": "montpellier",
-          "name": "Montpellier",
-          "lonLat": [
-            3.88,
-            43.61
-          ],
-          "pop": 58000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Guilhem lords' trading town founded about 985"
-        },
-        {
-          "id": "maguelone",
-          "name": "Maguelone",
-          "lonLat": [
-            3.88,
-            43.51
-          ],
-          "pop": 14200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Island cathedral, harbor of Montpellier"
-        },
-        {
-          "id": "saint-guilhem-le-desert",
-          "name": "Saint-Guilhem-le-Désert",
-          "lonLat": [
-            3.55,
-            43.74
-          ],
-          "pop": 14200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Abbey of William of Gellone"
-        },
-        {
-          "id": "sete",
-          "name": "Sète",
-          "lonLat": [
-            3.7,
-            43.4
-          ],
-          "pop": 9900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Mont Saint-Clair lagoon shore"
-        }
+      "seat": [
+        3.88,
+        43.61
       ],
-      "landmarks": []
+      "pop": 96300,
+      "slots": 7,
+      "port": [
+        3.88,
+        43.51
+      ],
+      "resources": [
+        {
+          "id": "salt",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "olive-oil",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "narbonne",
       "name": "Narbonne",
       "terrain": "hills",
-      "capital": "narbonne",
-      "towns": [
-        {
-          "id": "narbonne",
-          "name": "Narbonne",
-          "lonLat": [
-            3,
-            43.18
-          ],
-          "pop": 117200,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Roman capital of Narbonensis"
-        },
-        {
-          "id": "lagrasse",
-          "name": "Lagrasse",
-          "lonLat": [
-            2.62,
-            43.1
-          ],
-          "pop": 14200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Benedictine abbey"
-        },
-        {
-          "id": "leucate",
-          "name": "Leucate",
-          "lonLat": [
-            3.03,
-            42.91
-          ],
-          "pop": 7700,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Lagoon port"
-        }
+      "seat": [
+        3,
+        43.18
       ],
-      "landmarks": []
+      "pop": 139100,
+      "slots": 6,
+      "port": [
+        3.03,
+        42.91
+      ],
+      "resources": [
+        {
+          "id": "salt",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "nimes",
       "name": "Nîmes",
       "terrain": "mountains",
-      "capital": "nimes",
-      "towns": [
-        {
-          "id": "nimes",
-          "name": "Nîmes",
-          "lonLat": [
-            4.36,
-            43.84
-          ],
-          "pop": 87600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Roman Nemausus"
-        },
-        {
-          "id": "uzes",
-          "name": "Uzès",
-          "lonLat": [
-            4.42,
-            44.01
-          ],
-          "pop": 29600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Duchy of the Rhône garrigues"
-        },
-        {
-          "id": "saint-gilles",
-          "name": "Saint-Gilles",
-          "lonLat": [
-            4.43,
-            43.68
-          ],
-          "pop": 29600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Abbey, pilgrim and Mediterranean port"
-        },
-        {
-          "id": "beaucaire",
-          "name": "Beaucaire",
-          "lonLat": [
-            4.64,
-            43.81
-          ],
-          "pop": 29600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Rhône fortress and later great fair"
-        },
-        {
-          "id": "aigues-mortes",
-          "name": "Aigues-Mortes",
-          "lonLat": [
-            4.19,
-            43.57
-          ],
-          "pop": 9900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 5
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Marshland, salt works, before St Louis"
-        }
+      "seat": [
+        4.36,
+        43.84
       ],
-      "landmarks": []
+      "pop": 186300,
+      "slots": 8,
+      "port": [
+        4.19,
+        43.57
+      ],
+      "resources": [
+        {
+          "id": "salt",
+          "richness": 5
+        },
+        {
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "olive-oil",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "vivarais",
       "name": "Vivarais",
       "terrain": "hills",
-      "capital": "annonay",
-      "towns": [
-        {
-          "id": "annonay",
-          "name": "Annonay",
-          "lonLat": [
-            4.67,
-            45.24
-          ],
-          "pop": 18600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "flax",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Paper-making plateau"
-        },
-        {
-          "id": "tournon",
-          "name": "Tournon",
-          "lonLat": [
-            4.83,
-            45.07
-          ],
-          "pop": 18600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Hermitage vineyards"
-        },
-        {
-          "id": "privas",
-          "name": "Privas",
-          "lonLat": [
-            4.6,
-            44.74
-          ],
-          "pop": 15300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Ardèche highlands"
-        },
-        {
-          "id": "aubenas",
-          "name": "Aubenas",
-          "lonLat": [
-            4.39,
-            44.62
-          ],
-          "pop": 15300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 3
-            }
-          ],
-          "note": "Chestnut and silk valleys"
-        }
+      "seat": [
+        4.67,
+        45.24
       ],
-      "landmarks": []
+      "pop": 67800,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "wine",
+          "richness": 4
+        },
+        {
+          "id": "flax",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "silk",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

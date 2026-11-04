@@ -3,200 +3,67 @@
   "id": "equatoria",
   "name": "Equatoria",
   "holder": null,
-  "capital": "yambio",
+  "capital": "western-equatoria",
   "counties": [
     {
       "id": "central-equatoria",
       "name": "Central Equatoria",
       "terrain": "plains",
-      "capital": "juba",
-      "towns": [
-        {
-          "id": "juba",
-          "name": "Juba",
-          "lonLat": [
-            31.58,
-            4.85
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Bari cattle-keepers on the Nile"
-        },
-        {
-          "id": "yei",
-          "name": "Yei",
-          "lonLat": [
-            30.68,
-            4.09
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "terekeka",
-          "name": "Terekeka",
-          "lonLat": [
-            31.76,
-            5.44
-          ],
-          "pop": 12800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "kajo-keji",
-          "name": "Kajo-Keji",
-          "lonLat": [
-            31.66,
-            3.88
-          ],
-          "pop": 12800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        31.58,
+        4.85
       ],
-      "landmarks": []
+      "pop": 59600,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "eastern-equatoria",
       "name": "Eastern Equatoria",
       "terrain": "hills",
-      "capital": "torit",
-      "towns": [
+      "seat": [
+        32.57,
+        4.41
+      ],
+      "pop": 57400,
+      "slots": 8,
+      "resources": [
         {
-          "id": "torit",
-          "name": "Torit",
-          "lonLat": [
-            32.57,
-            4.41
-          ],
-          "pop": 12800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Lotuko hill villages"
+          "id": "livestock",
+          "richness": 4
         },
         {
-          "id": "kapoeta",
-          "name": "Kapoeta",
-          "lonLat": [
-            33.58,
-            4.77
-          ],
-          "pop": 12800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            }
-          ]
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "nimule",
-          "name": "Nimule",
-          "lonLat": [
-            32.05,
-            3.6
-          ],
-          "pop": 10600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "fish",
+          "richness": 2
         },
         {
-          "id": "magwi",
-          "name": "Magwi",
-          "lonLat": [
-            32.3,
-            3.99
-          ],
-          "pop": 10600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 2
         },
         {
-          "id": "ikotos",
-          "name": "Ikotos",
-          "lonLat": [
-            32.7,
-            4.08
-          ],
-          "pop": 10600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ]
+          "id": "iron",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -216,111 +83,34 @@
       "id": "western-equatoria",
       "name": "Western Equatoria",
       "terrain": "jungle",
-      "capital": "yambio",
-      "towns": [
-        {
-          "id": "yambio",
-          "name": "Yambio",
-          "lonLat": [
-            28.42,
-            4.57
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Peoples of the Ubangi-Uele watershed"
-        },
-        {
-          "id": "maridi",
-          "name": "Maridi",
-          "lonLat": [
-            29.47,
-            4.92
-          ],
-          "pop": 12800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "tambura",
-          "name": "Tambura",
-          "lonLat": [
-            27.47,
-            5.6
-          ],
-          "pop": 10600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "ivory",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "ezo",
-          "name": "Ezo",
-          "lonLat": [
-            28.47,
-            5.02
-          ],
-          "pop": 10600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "mundri",
-          "name": "Mundri",
-          "lonLat": [
-            30.31,
-            5.33
-          ],
-          "pop": 10600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ]
-        }
+      "seat": [
+        28.42,
+        4.57
       ],
-      "landmarks": []
+      "pop": 61600,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "ivory",
+          "richness": 3
+        },
+        {
+          "id": "gold",
+          "richness": 1
+        },
+        {
+          "id": "livestock",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

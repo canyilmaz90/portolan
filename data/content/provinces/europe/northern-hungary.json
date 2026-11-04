@@ -3,131 +3,74 @@
   "id": "northern-hungary",
   "name": "Northern Hungary",
   "holder": "hungary",
-  "capital": "eger",
+  "capital": "heves",
   "counties": [
     {
       "id": "borsod",
       "name": "Borsod",
       "terrain": "hills",
-      "capital": "miskolc",
-      "towns": [
+      "seat": [
+        20.78,
+        48.1
+      ],
+      "pop": 42500,
+      "slots": 5,
+      "resources": [
         {
-          "id": "miskolc",
-          "name": "Miskolc",
-          "lonLat": [
-            20.78,
-            48.1
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "wine",
+          "richness": 4
         },
         {
-          "id": "tokaj",
-          "name": "Tokaj",
-          "lonLat": [
-            21.41,
-            48.12
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 4
-            }
-          ]
+          "id": "iron",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "heves",
       "name": "Heves",
       "terrain": "hills",
-      "capital": "eger",
-      "towns": [
+      "seat": [
+        20.38,
+        47.9
+      ],
+      "pop": 59500,
+      "slots": 5,
+      "resources": [
         {
-          "id": "eger",
-          "name": "Eger",
-          "lonLat": [
-            20.38,
-            47.9
-          ],
-          "pop": 42500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Bishopric founded by Stephen"
+          "id": "wine",
+          "richness": 3
         },
         {
-          "id": "gyongyos",
-          "name": "Gyöngyös",
-          "lonLat": [
-            19.93,
-            47.78
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "nograd",
       "name": "Nógrád",
       "terrain": "hills",
-      "capital": "salgotarjan",
-      "towns": [
-        {
-          "id": "salgotarjan",
-          "name": "Salgótarján",
-          "lonLat": [
-            19.8,
-            48.1
-          ],
-          "pop": 12800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        19.8,
+        48.1
       ],
-      "landmarks": []
+      "pop": 12800,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "coal",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

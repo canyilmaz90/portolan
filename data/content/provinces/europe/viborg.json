@@ -9,74 +9,30 @@
       "id": "vyborg",
       "name": "Vyborg",
       "terrain": "hills",
-      "capital": "vyborg",
-      "towns": [
-        {
-          "id": "vyborg",
-          "name": "Vyborg",
-          "lonLat": [
-            28.75,
-            60.71
-          ],
-          "pop": 10800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Karelian trading ground at the Gulf of Finland; Swedish castle 1293"
-        },
-        {
-          "id": "svetogorsk",
-          "name": "Svetogorsk",
-          "lonLat": [
-            28.85,
-            61.11
-          ],
-          "pop": 5500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "primorsk",
-          "name": "Primorsk",
-          "lonLat": [
-            28.635,
-            60.375
-          ],
-          "pop": 4300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Björkö Sound shore"
-        }
+      "seat": [
+        28.75,
+        60.71
       ],
-      "landmarks": []
+      "pop": 20600,
+      "slots": 5,
+      "port": [
+        28.75,
+        60.71
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

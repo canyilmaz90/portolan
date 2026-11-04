@@ -9,70 +9,28 @@
       "id": "plovdiv",
       "name": "Plovdiv",
       "terrain": "plains",
-      "capital": "plovdiv",
-      "towns": [
+      "seat": [
+        24.75,
+        42.15
+      ],
+      "pop": 77800,
+      "slots": 7,
+      "resources": [
         {
-          "id": "plovdiv",
-          "name": "Plovdiv",
-          "lonLat": [
-            24.75,
-            42.15
-          ],
-          "pop": 60800,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Philippopolis, Thrace's Byzantine and Bulgarian city on the Maritsa"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "asenovgrad",
-          "name": "Asenovgrad",
-          "lonLat": [
-            24.88,
-            41.99
-          ],
-          "pop": 9100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Stenimachos fortress"
+          "id": "wine",
+          "richness": 3
         },
         {
-          "id": "karlovo",
-          "name": "Karlovo",
-          "lonLat": [
-            24.81,
-            42.64
-          ],
-          "pop": 7900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Rose valley"
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ]
     },
@@ -80,29 +38,24 @@
       "id": "evros",
       "name": "Evros",
       "terrain": "hills",
-      "capital": "alexandroupoli",
-      "towns": [
+      "seat": [
+        25.88,
+        40.85
+      ],
+      "pop": 9100,
+      "slots": 3,
+      "port": [
+        25.88,
+        40.85
+      ],
+      "resources": [
         {
-          "id": "alexandroupoli",
-          "name": "Alexandroupoli",
-          "lonLat": [
-            25.88,
-            40.85
-          ],
-          "pop": 9100,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Dedeagach coast"
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
         }
       ]
     },
@@ -110,91 +63,32 @@
       "id": "haskovo",
       "name": "Haskovo",
       "terrain": "mountains",
-      "capital": "haskovo",
-      "towns": [
+      "seat": [
+        25.56,
+        41.93
+      ],
+      "pop": 29200,
+      "slots": 6,
+      "resources": [
         {
-          "id": "haskovo",
-          "name": "Haskovo",
-          "lonLat": [
-            25.56,
-            41.93
-          ],
-          "pop": 9100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Upper Thracian plain"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "svilengrad",
-          "name": "Svilengrad",
-          "lonLat": [
-            26.2,
-            41.77
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Maritsa crossing on the road to Constantinople"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "kardzhali",
-          "name": "Kardzhali",
-          "lonLat": [
-            25.37,
-            41.65
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "tobacco",
-              "richness": 1
-            }
-          ],
-          "note": "Arda gorges"
+          "id": "wine",
+          "richness": 2
         },
         {
-          "id": "harmanli",
-          "name": "Harmanli",
-          "lonLat": [
-            25.9,
-            41.93
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Maritsa road"
+          "id": "fish",
+          "richness": 1
+        },
+        {
+          "id": "tobacco",
+          "richness": 1
         }
       ]
     },
@@ -202,50 +96,28 @@
       "id": "kavala",
       "name": "Kavala",
       "terrain": "hills",
-      "capital": "kavala",
-      "towns": [
+      "seat": [
+        24.41,
+        40.945
+      ],
+      "pop": 29100,
+      "slots": 5,
+      "port": [
+        24.41,
+        40.945
+      ],
+      "resources": [
         {
-          "id": "kavala",
-          "name": "Kavala",
-          "lonLat": [
-            24.41,
-            40.945
-          ],
-          "pop": 18200,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Christoupolis, a Byzantine harbor with Via Egnatia"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "drama",
-          "name": "Drama",
-          "lonLat": [
-            24.15,
-            41.15
-          ],
-          "pop": 10900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Drama, plain of the Phillipi road"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -265,93 +137,36 @@
       "id": "komotini",
       "name": "Komotini",
       "terrain": "hills",
-      "capital": "komotini",
-      "towns": [
+      "seat": [
+        25.41,
+        41.12
+      ],
+      "pop": 35300,
+      "slots": 7,
+      "port": [
+        24.71,
+        40.78
+      ],
+      "resources": [
         {
-          "id": "komotini",
-          "name": "Komotini",
-          "lonLat": [
-            25.41,
-            41.12
-          ],
-          "pop": 12200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Koumoutzina, Thracian plain"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "xanthi",
-          "name": "Xanthi",
-          "lonLat": [
-            24.89,
-            41.14
-          ],
-          "pop": 9100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Xanthea, Nestos plains"
+          "id": "marble",
+          "richness": 3
         },
         {
-          "id": "thasos",
-          "name": "Thasos",
-          "lonLat": [
-            24.71,
-            40.78
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "marble",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Island of marble and gold"
+          "id": "wine",
+          "richness": 3
         },
         {
-          "id": "maroneia",
-          "name": "Maroneia",
-          "lonLat": [
-            25.53,
-            40.875
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Maroneia's vines"
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
       ]
     },
@@ -359,70 +174,36 @@
       "id": "pazardzhik",
       "name": "Pazardzhik",
       "terrain": "plains",
-      "capital": "pazardzhik",
-      "towns": [
+      "seat": [
+        24.33,
+        42.19
+      ],
+      "pop": 20100,
+      "slots": 5,
+      "resources": [
         {
-          "id": "pazardzhik",
-          "name": "Pazardzhik",
-          "lonLat": [
-            24.33,
-            42.19
-          ],
-          "pop": 9100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Maritsa meadows"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "panagyurishte",
-          "name": "Panagyurishte",
-          "lonLat": [
-            24.19,
-            42.5
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 2
-            },
-            {
-              "id": "gold",
-              "richness": 1
-            }
-          ],
-          "note": "Srednogorie ore"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "peshtera",
-          "name": "Peshtera",
-          "lonLat": [
-            24.3,
-            42.03
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Rhodope foothills"
+          "id": "rice",
+          "richness": 2
+        },
+        {
+          "id": "copper",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "gold",
+          "richness": 1
         }
       ]
     },
@@ -430,49 +211,28 @@
       "id": "smolyan",
       "name": "Smolyan",
       "terrain": "mountains",
-      "capital": "smolyan",
-      "towns": [
+      "seat": [
+        24.71,
+        41.58
+      ],
+      "pop": 9800,
+      "slots": 4,
+      "resources": [
         {
-          "id": "smolyan",
-          "name": "Smolyan",
-          "lonLat": [
-            24.71,
-            41.58
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "High Rhodope"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "madan",
-          "name": "Madan",
-          "lonLat": [
-            24.95,
-            41.5
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "silver",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Lead and silver mines"
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "silver",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 2
         }
       ]
     }

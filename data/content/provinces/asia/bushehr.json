@@ -3,139 +3,88 @@
   "id": "bushehr",
   "name": "Bushehr",
   "holder": "aq-qoyunlu",
-  "capital": "siraf",
+  "capital": "kangan",
   "counties": [
     {
       "id": "bushehr",
       "name": "Bushehr",
       "terrain": "plains",
-      "capital": "bushehr",
-      "towns": [
-        {
-          "id": "bushehr",
-          "name": "Bushehr",
-          "lonLat": [
-            50.84,
-            28.97
-          ],
-          "pop": 11000,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "pearls",
-              "richness": 2
-            }
-          ],
-          "note": "Gulf fishing town on a peninsula"
-        }
+      "seat": [
+        50.84,
+        28.97
       ],
-      "landmarks": []
+      "pop": 11000,
+      "slots": 4,
+      "port": [
+        50.84,
+        28.97
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "pearls",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "genaveh",
       "name": "Genaveh",
       "terrain": "plains",
-      "capital": "borazjan",
-      "towns": [
+      "seat": [
+        51.2,
+        29.27
+      ],
+      "pop": 22100,
+      "slots": 5,
+      "port": [
+        50.52,
+        29.58
+      ],
+      "resources": [
         {
-          "id": "borazjan",
-          "name": "Borazjan",
-          "lonLat": [
-            51.2,
-            29.27
-          ],
-          "pop": 13300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "genaveh",
-          "name": "Genaveh",
-          "lonLat": [
-            50.52,
-            29.58
-          ],
-          "pop": 8800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Date palms on the Persian coast"
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "kangan",
       "name": "Kangan",
       "terrain": "plains",
-      "capital": "siraf",
-      "towns": [
+      "seat": [
+        52.34,
+        27.67
+      ],
+      "pop": 53000,
+      "slots": 6,
+      "port": [
+        52.34,
+        27.67
+      ],
+      "resources": [
         {
-          "id": "siraf",
-          "name": "Siraf",
-          "lonLat": [
-            52.34,
-            27.67
-          ],
-          "pop": 44200,
-          "slots": 7,
-          "port": true,
-          "resources": [
-            {
-              "id": "pearls",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Taheri, the great Gulf entrepôt, rival to Basra, and still flourishing"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "kangan",
-          "name": "Kangan",
-          "lonLat": [
-            52.06,
-            27.84
-          ],
-          "pop": 8800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Coastal village"
+          "id": "pearls",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
         }
       ],
       "landmarks": [

@@ -9,163 +9,57 @@
       "id": "kungrad",
       "name": "Kungrad",
       "terrain": "desert",
-      "capital": "moynaq",
-      "towns": [
-        {
-          "id": "moynaq",
-          "name": "Moynaq",
-          "lonLat": [
-            59.02,
-            43.77
-          ],
-          "pop": 8700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 5
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Aral Sea port town, island fishing village"
-        },
-        {
-          "id": "chimbay",
-          "name": "Chimbay",
-          "lonLat": [
-            59.3,
-            43.5
-          ],
-          "pop": 8700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Delta pasture"
-        },
-        {
-          "id": "takhtakupyr",
-          "name": "Takhtakupyr",
-          "lonLat": [
-            59.5,
-            43.7
-          ],
-          "pop": 5200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Amu Darya delta reeds"
-        }
+      "seat": [
+        59.02,
+        43.77
       ],
-      "landmarks": []
+      "pop": 22600,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 5
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "nukus",
       "name": "Nukus",
       "terrain": "desert",
-      "capital": "nukus",
-      "towns": [
+      "seat": [
+        59.6,
+        42.45
+      ],
+      "pop": 34500,
+      "slots": 7,
+      "resources": [
         {
-          "id": "nukus",
-          "name": "Nukus",
-          "lonLat": [
-            59.6,
-            42.45
-          ],
-          "pop": 11900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "cotton",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Lower Amu Darya fields, a ford on the Khwarazm road"
+          "id": "cotton",
+          "richness": 3
         },
         {
-          "id": "beruniy",
-          "name": "Beruniy",
-          "lonLat": [
-            60.75,
-            41.7
-          ],
-          "pop": 8700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Kath/Biruni, ancient Khwarazmshah residence"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "khojeli",
-          "name": "Khojeli",
-          "lonLat": [
-            59.45,
-            42.4
-          ],
-          "pop": 8700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Canal-fed land"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "mangit",
-          "name": "Mangit",
-          "lonLat": [
-            60,
-            42.12
-          ],
-          "pop": 5200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Old towns on the Amu"
+          "id": "rice",
+          "richness": 2
+        },
+        {
+          "id": "wool",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -185,94 +79,30 @@
       "id": "ustyurt",
       "name": "Ustyurt",
       "terrain": "desert",
-      "capital": "kungrad",
-      "towns": [
-        {
-          "id": "kungrad",
-          "name": "Kungrad",
-          "lonLat": [
-            58.85,
-            43.07
-          ],
-          "pop": 10500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Southern Aral shore"
-        },
-        {
-          "id": "qonirat",
-          "name": "Qonirat",
-          "lonLat": [
-            56.12,
-            44.45
-          ],
-          "pop": 3500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Plateau camps"
-        },
-        {
-          "id": "zhaslyk",
-          "name": "Zhaslyk",
-          "lonLat": [
-            57.2,
-            43.45
-          ],
-          "pop": 2400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 1
-            }
-          ],
-          "note": "Ustyurt cliffs"
-        },
-        {
-          "id": "barsa-kelmes",
-          "name": "Barsa-Kelmes",
-          "lonLat": [
-            57.5,
-            44.3
-          ],
-          "pop": 2400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Sea of Aral shore"
-        }
+      "seat": [
+        58.85,
+        43.07
       ],
-      "landmarks": []
+      "pop": 18800,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 1
+        },
+        {
+          "id": "horses",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

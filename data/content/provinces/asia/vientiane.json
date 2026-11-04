@@ -9,107 +9,62 @@
       "id": "loei",
       "name": "Loei",
       "terrain": "plateau",
-      "capital": "loei",
-      "towns": [
-        {
-          "id": "loei",
-          "name": "Loei",
-          "lonLat": [
-            101.73,
-            17.49
-          ],
-          "pop": 26100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "gems",
-              "richness": 1
-            }
-          ]
-        }
+      "seat": [
+        101.73,
+        17.49
       ],
-      "landmarks": []
+      "pop": 26100,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "gems",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "nong-khai",
       "name": "Nong Khai",
       "terrain": "plateau",
-      "capital": "nong-khai",
-      "towns": [
-        {
-          "id": "nong-khai",
-          "name": "Nong Khai",
-          "lonLat": [
-            102.74,
-            17.88
-          ],
-          "pop": 26100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Mekong ferry town"
-        }
+      "seat": [
+        102.74,
+        17.88
       ],
-      "landmarks": []
+      "pop": 26100,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "udon-thani",
       "name": "Udon Thani",
       "terrain": "plateau",
-      "capital": "udon-thani",
-      "towns": [
+      "seat": [
+        102.79,
+        17.41
+      ],
+      "pop": 60900,
+      "slots": 5,
+      "resources": [
         {
-          "id": "udon-thani",
-          "name": "Udon Thani",
-          "lonLat": [
-            102.79,
-            17.41
-          ],
-          "pop": 34800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "copper",
-              "richness": 2
-            }
-          ]
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "ban-chiang",
-          "name": "Ban Chiang",
-          "lonLat": [
-            103.24,
-            17.56
-          ],
-          "pop": 26100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "copper",
-              "richness": 3
-            }
-          ],
-          "note": "Bronze Age mounds"
+          "id": "copper",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -129,51 +84,26 @@
       "id": "vientiane",
       "name": "Vientiane",
       "terrain": "plains",
-      "capital": "vientiane",
-      "towns": [
+      "seat": [
+        102.6,
+        17.97
+      ],
+      "pop": 78300,
+      "slots": 5,
+      "resources": [
         {
-          "id": "vientiane",
-          "name": "Vientiane",
-          "lonLat": [
-            102.6,
-            17.97
-          ],
-          "pop": 60900,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Chanthabuli on the Mekong"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "sangkhom",
-          "name": "Sangkhom",
-          "lonLat": [
-            102.4,
-            18.12
-          ],
-          "pop": 17400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

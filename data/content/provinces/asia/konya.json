@@ -9,28 +9,20 @@
       "id": "konya",
       "name": "Konya",
       "terrain": "steppe",
-      "capital": "konya",
-      "towns": [
+      "seat": [
+        32.48,
+        37.87
+      ],
+      "pop": 40400,
+      "slots": 4,
+      "resources": [
         {
-          "id": "konya",
-          "name": "Konya",
-          "lonLat": [
-            32.48,
-            37.87
-          ],
-          "pop": 40400,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Ikonion, an Anatolian city of the frontier plateau"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
         }
       ]
     },
@@ -38,28 +30,20 @@
       "id": "eregli-karaman",
       "name": "Ereğli",
       "terrain": "steppe",
-      "capital": "konya-eregli",
-      "towns": [
+      "seat": [
+        34.05,
+        37.51
+      ],
+      "pop": 15200,
+      "slots": 3,
+      "resources": [
         {
-          "id": "konya-eregli",
-          "name": "Ereğli",
-          "lonLat": [
-            34.05,
-            37.51
-          ],
-          "pop": 15200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Herakleia, arena of the Arab-Byzantine wars"
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
         }
       ]
     },
@@ -67,49 +51,20 @@
       "id": "cumra",
       "name": "Çumra",
       "terrain": "steppe",
-      "capital": "cumra",
-      "towns": [
+      "seat": [
+        32.78,
+        37.57
+      ],
+      "pop": 22100,
+      "slots": 4,
+      "resources": [
         {
-          "id": "cumra",
-          "name": "Çumra",
-          "lonLat": [
-            32.78,
-            37.57
-          ],
-          "pop": 12000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Plain of wheat"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "karapinar",
-          "name": "Karapınar",
-          "lonLat": [
-            33.55,
-            37.71
-          ],
-          "pop": 10100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Volcanic steppe"
+          "id": "livestock",
+          "richness": 3
         }
       ],
       "landmarks": [

@@ -3,363 +3,83 @@
   "id": "bahia",
   "name": "Bahia",
   "holder": null,
-  "capital": "salvador-brazil",
+  "capital": "salvador",
   "counties": [
     {
       "id": "barreiras",
       "name": "Barreiras",
       "terrain": "steppe",
-      "capital": "barreiras",
-      "towns": [
-        {
-          "id": "caetite",
-          "name": "Caetité",
-          "lonLat": [
-            -42.5,
-            -14.07
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "uranium",
-              "richness": 5
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Highland plateau with great uranium deposits"
-        },
-        {
-          "id": "bom-jesus-da-lapa",
-          "name": "Bom Jesus da Lapa",
-          "lonLat": [
-            -43.42,
-            -13.25
-          ],
-          "pop": 9500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "São Francisco river and its limestone caves"
-        },
-        {
-          "id": "barra-bahia",
-          "name": "Barra",
-          "lonLat": [
-            -43.14,
-            -11.09
-          ],
-          "pop": 9500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "São Francisco and Grande rivers meeting"
-        },
-        {
-          "id": "barreiras",
-          "name": "Barreiras",
-          "lonLat": [
-            -44.99,
-            -12.15
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Cerrado of the Gê"
-        },
-        {
-          "id": "ibotirama",
-          "name": "Ibotirama",
-          "lonLat": [
-            -43.2,
-            -12.19
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "São Francisco bend"
-        },
-        {
-          "id": "santa-maria-da-vitoria",
-          "name": "Santa Maria da Vitória",
-          "lonLat": [
-            -44.2,
-            -13.39
-          ],
-          "pop": 6300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Corrente river"
-        },
-        {
-          "id": "correntina",
-          "name": "Correntina",
-          "lonLat": [
-            -44.64,
-            -13.34
-          ],
-          "pop": 6300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Cerrado plateau"
-        }
+      "seat": [
+        -44.99,
+        -12.15
       ],
-      "landmarks": []
+      "pop": 60100,
+      "slots": 9,
+      "resources": [
+        {
+          "id": "uranium",
+          "richness": 5
+        },
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "porto-seguro",
       "name": "Porto Seguro",
       "terrain": "jungle",
-      "capital": "porto-seguro",
-      "towns": [
+      "seat": [
+        -39.06,
+        -16.45
+      ],
+      "pop": 142400,
+      "slots": 11,
+      "port": [
+        -39.06,
+        -16.45
+      ],
+      "resources": [
         {
-          "id": "porto-seguro",
-          "name": "Porto Seguro",
-          "lonLat": [
-            -39.06,
-            -16.45
-          ],
-          "pop": 31600,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "dyes",
-              "richness": 3
-            }
-          ],
-          "note": "Pataxó and Tupiniquim shore of the Atlantic Forest"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "caravelas",
-          "name": "Caravelas",
-          "lonLat": [
-            -39.27,
-            -17.73
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Coral reef shore at Abrolhos"
+          "id": "dyes",
+          "richness": 3
         },
         {
-          "id": "belmonte-brazil",
-          "name": "Belmonte",
-          "lonLat": [
-            -38.88,
-            -15.86
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Jequitinhonha mouth"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "canavieiras",
-          "name": "Canavieiras",
-          "lonLat": [
-            -38.96,
-            -15.67
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Pataxó coast"
+          "id": "stone",
+          "richness": 3
         },
         {
-          "id": "prado-brazil",
-          "name": "Prado",
-          "lonLat": [
-            -39.22,
-            -17.34
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "dyes",
-              "richness": 2
-            }
-          ],
-          "note": "Red cliff shore"
+          "id": "fruit",
+          "richness": 2
         },
         {
-          "id": "teixeira-de-freitas",
-          "name": "Teixeira de Freitas",
-          "lonLat": [
-            -39.74,
-            -17.54
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Atlantic Forest hills"
-        },
-        {
-          "id": "vitoria-da-conquista",
-          "name": "Vitória da Conquista",
-          "lonLat": [
-            -40.84,
-            -14.86
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Mongoyó and Pataxó plateau"
-        },
-        {
-          "id": "brumado",
-          "name": "Brumado",
-          "lonLat": [
-            -41.67,
-            -14.2
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Chapada hills with magnesite"
-        },
-        {
-          "id": "itapetinga",
-          "name": "Itapetinga",
-          "lonLat": [
-            -40.25,
-            -15.25
-          ],
-          "pop": 9500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Atlantic Forest edge"
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -379,227 +99,44 @@
       "id": "salvador",
       "name": "Salvador",
       "terrain": "hills",
-      "capital": "salvador-brazil",
-      "towns": [
+      "seat": [
+        -38.5,
+        -12.97
+      ],
+      "pop": 197700,
+      "slots": 11,
+      "port": [
+        -38.5,
+        -12.97
+      ],
+      "resources": [
         {
-          "id": "salvador-brazil",
-          "name": "Salvador",
-          "lonLat": [
-            -38.5,
-            -12.97
-          ],
-          "pop": 39500,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "dyes",
-              "richness": 3
-            }
-          ],
-          "note": "Tupinambá bay of All Saints, rich in brazilwood"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "cachoeira-brazil",
-          "name": "Cachoeira",
-          "lonLat": [
-            -38.96,
-            -12.6
-          ],
-          "pop": 19000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Paraguaçu river lowlands"
+          "id": "dyes",
+          "richness": 3
         },
         {
-          "id": "santo-amaro-brazil",
-          "name": "Santo Amaro",
-          "lonLat": [
-            -38.71,
-            -12.55
-          ],
-          "pop": 19000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Recôncavo coast"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "valenca-brazil",
-          "name": "Valença",
-          "lonLat": [
-            -39.07,
-            -13.37
-          ],
-          "pop": 19000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Coast of mangroves"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "camacari",
-          "name": "Camaçari",
-          "lonLat": [
-            -38.32,
-            -12.7
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "dyes",
-              "richness": 2
-            }
-          ],
-          "note": "Northern coast of sandy shore"
+          "id": "gold",
+          "richness": 3
         },
         {
-          "id": "feira-de-santana",
-          "name": "Feira de Santana",
-          "lonLat": [
-            -38.97,
-            -12.27
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Agreste gateway"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "jequie",
-          "name": "Jequié",
-          "lonLat": [
-            -40.08,
-            -13.86
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Contas river valley"
-        },
-        {
-          "id": "juazeiro-bahia-brazil",
-          "name": "Juazeiro",
-          "lonLat": [
-            -40.5,
-            -9.41
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Tuxá and Pankararu on the São Francisco"
-        },
-        {
-          "id": "rio-de-contas",
-          "name": "Rio de Contas",
-          "lonLat": [
-            -41.81,
-            -13.58
-          ],
-          "pop": 9500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "gems",
-              "richness": 2
-            }
-          ],
-          "note": "Chapada Diamantina's southern ridge"
-        },
-        {
-          "id": "senhor-do-bonfim",
-          "name": "Senhor do Bonfim",
-          "lonLat": [
-            -40.19,
-            -10.46
-          ],
-          "pop": 31600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "gems",
-              "richness": 1
-            },
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Sertão uplands"
+          "id": "gems",
+          "richness": 2
         }
       ],
       "landmarks": [

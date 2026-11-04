@@ -3,176 +3,38 @@
   "id": "yellowstone",
   "name": "Yellowstone",
   "holder": null,
-  "capital": "lewiston-idaho-panhandle",
+  "capital": "idaho",
   "counties": [
     {
       "id": "eastern-montana",
       "name": "Eastern Montana",
       "terrain": "plains",
-      "capital": "billings-montana",
-      "towns": [
+      "seat": [
+        -108.5,
+        45.78
+      ],
+      "pop": 17300,
+      "slots": 8,
+      "resources": [
         {
-          "id": "billings-montana",
-          "name": "Billings",
-          "lonLat": [
-            -108.5,
-            45.78
-          ],
-          "pop": 3400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Crow and Shoshone bison grounds on the Yellowstone"
+          "id": "livestock",
+          "richness": 4
         },
         {
-          "id": "miles-city-montana",
-          "name": "Miles City",
-          "lonLat": [
-            -105.84,
-            46.41
-          ],
-          "pop": 2300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 1
-            }
-          ]
+          "id": "stone",
+          "richness": 2
         },
         {
-          "id": "havre-montana",
-          "name": "Havre",
-          "lonLat": [
-            -109.68,
-            48.55
-          ],
-          "pop": 2300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Wahkpa Chu'gn buffalo jump"
+          "id": "fish",
+          "richness": 2
         },
         {
-          "id": "hardin-montana",
-          "name": "Hardin",
-          "lonLat": [
-            -107.6,
-            45.73
-          ],
-          "pop": 2300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 1
-            }
-          ],
-          "note": "Bighorn Basin"
+          "id": "grain",
+          "richness": 1
         },
         {
-          "id": "glendive-montana",
-          "name": "Glendive",
-          "lonLat": [
-            -104.71,
-            47.1
-          ],
-          "pop": 1800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "lewistown-montana",
-          "name": "Lewistown",
-          "lonLat": [
-            -109.43,
-            47.06
-          ],
-          "pop": 1800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "glasgow-montana",
-          "name": "Glasgow",
-          "lonLat": [
-            -106.63,
-            48.2
-          ],
-          "pop": 1800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "sidney-montana",
-          "name": "Sidney",
-          "lonLat": [
-            -104.16,
-            47.72
-          ],
-          "pop": 1600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ]
+          "id": "horses",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -192,232 +54,44 @@
       "id": "idaho",
       "name": "Idaho",
       "terrain": "mountains",
-      "capital": "lewiston-idaho-panhandle",
-      "towns": [
+      "seat": [
+        -117.02,
+        46.42
+      ],
+      "pop": 52100,
+      "slots": 10,
+      "resources": [
         {
-          "id": "lewiston-idaho-panhandle",
-          "name": "Lewiston",
-          "lonLat": [
-            -117.02,
-            46.42
-          ],
-          "pop": 8000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 5
-            },
-            {
-              "id": "fruit",
-              "richness": 1
-            }
-          ],
-          "note": "Nimiipuu villages at the Snake and Clearwater confluence"
+          "id": "fish",
+          "richness": 5
         },
         {
-          "id": "coeur-d-alene",
-          "name": "Coeur d'Alene",
-          "lonLat": [
-            -116.78,
-            47.68
-          ],
-          "pop": 10300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "silver",
-              "richness": 5
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Schitsu'umsh, lake and river people"
+          "id": "silver",
+          "richness": 5
         },
         {
-          "id": "boise-idaho",
-          "name": "Boise",
-          "lonLat": [
-            -116.2,
-            43.62
-          ],
-          "pop": 6400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "silver",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 1
-            }
-          ],
-          "note": "Shoshone-Bannock and Northern Paiute on the Boise River"
+          "id": "furs",
+          "richness": 3
         },
         {
-          "id": "pocatello-idaho",
-          "name": "Pocatello",
-          "lonLat": [
-            -112.45,
-            42.87
-          ],
-          "pop": 4600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Fort Hall, the Shoshone-Bannock winter grounds"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "twin-falls-idaho",
-          "name": "Twin Falls",
-          "lonLat": [
-            -114.46,
-            42.56
-          ],
-          "pop": 6900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Shoshone Falls on the Snake"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "idaho-falls-idaho",
-          "name": "Idaho Falls",
-          "lonLat": [
-            -112.04,
-            43.49
-          ],
-          "pop": 3400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Snake River hunting"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "grangeville-idaho",
-          "name": "Grangeville",
-          "lonLat": [
-            -116.12,
-            45.93
-          ],
-          "pop": 3400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Camas prairie of the Nez Perce"
+          "id": "fruit",
+          "richness": 1
         },
         {
-          "id": "orofino-idaho",
-          "name": "Orofino",
-          "lonLat": [
-            -116.25,
-            46.48
-          ],
-          "pop": 3400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Clearwater Valley"
-        },
-        {
-          "id": "moscow-idaho",
-          "name": "Moscow",
-          "lonLat": [
-            -117,
-            46.73
-          ],
-          "pop": 3400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Palouse prairie"
-        },
-        {
-          "id": "rexburg-idaho",
-          "name": "Rexburg",
-          "lonLat": [
-            -111.78,
-            43.83
-          ],
-          "pop": 2300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ]
+          "id": "stone",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -437,153 +111,44 @@
       "id": "western-montana",
       "name": "Western Montana",
       "terrain": "mountains",
-      "capital": "missoula-montana",
-      "towns": [
+      "seat": [
+        -114,
+        46.87
+      ],
+      "pop": 22200,
+      "slots": 8,
+      "resources": [
         {
-          "id": "missoula-montana",
-          "name": "Missoula",
-          "lonLat": [
-            -114,
-            46.87
-          ],
-          "pop": 5700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Salish and Kootenai at the junction of five valleys, Hellgate"
+          "id": "copper",
+          "richness": 5
         },
         {
-          "id": "kalispell-montana",
-          "name": "Kalispell",
-          "lonLat": [
-            -114.31,
-            48.2
-          ],
-          "pop": 4600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            }
-          ],
-          "note": "Kootenai and Pend d'Oreille on Flathead Lake"
+          "id": "livestock",
+          "richness": 4
         },
         {
-          "id": "great-falls-montana",
-          "name": "Great Falls",
-          "lonLat": [
-            -111.3,
-            47.5
-          ],
-          "pop": 3400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Missouri River falls, Blackfoot bison country"
+          "id": "gold",
+          "richness": 4
         },
         {
-          "id": "bozeman-montana",
-          "name": "Bozeman",
-          "lonLat": [
-            -111.04,
-            45.68
-          ],
-          "pop": 2800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Gallatin valley, Crow and Shoshone passage"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "hamilton-montana",
-          "name": "Hamilton",
-          "lonLat": [
-            -114.16,
-            46.25
-          ],
-          "pop": 2800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Bitterroot Salish"
+          "id": "furs",
+          "richness": 3
         },
         {
-          "id": "helena-montana",
-          "name": "Helena",
-          "lonLat": [
-            -112.04,
-            46.59
-          ],
-          "pop": 1800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Gold in Last Chance Gulch"
+          "id": "silver",
+          "richness": 3
         },
         {
-          "id": "butte-montana",
-          "name": "Butte",
-          "lonLat": [
-            -112.54,
-            46
-          ],
-          "pop": 1100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 5
-            },
-            {
-              "id": "silver",
-              "richness": 3
-            }
-          ]
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -603,229 +168,40 @@
       "id": "wyoming",
       "name": "Wyoming",
       "terrain": "plains",
-      "capital": "casper-wyoming",
-      "towns": [
+      "seat": [
+        -106.31,
+        42.87
+      ],
+      "pop": 19500,
+      "slots": 10,
+      "resources": [
         {
-          "id": "casper-wyoming",
-          "name": "Casper",
-          "lonLat": [
-            -106.31,
-            42.87
-          ],
-          "pop": 3400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "petroleum",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Bison country on the North Platte"
+          "id": "coal",
+          "richness": 5
         },
         {
-          "id": "cheyenne-wyoming",
-          "name": "Cheyenne",
-          "lonLat": [
-            -104.82,
-            41.14
-          ],
-          "pop": 2300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 1
-            }
-          ],
-          "note": "Plains bison hunters"
+          "id": "livestock",
+          "richness": 4
         },
         {
-          "id": "laramie-wyoming",
-          "name": "Laramie",
-          "lonLat": [
-            -105.59,
-            41.31
-          ],
-          "pop": 1800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Laramie Plains"
+          "id": "stone",
+          "richness": 4
         },
         {
-          "id": "sheridan-wyoming",
-          "name": "Sheridan",
-          "lonLat": [
-            -106.96,
-            44.8
-          ],
-          "pop": 1800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Crow and Shoshone land on the Bighorn's flank"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "mammoth-hot-springs",
-          "name": "Mammoth Hot Springs",
-          "lonLat": [
-            -110.7,
-            44.98
-          ],
-          "pop": 2100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 4
-            }
-          ],
-          "note": "Sheepeaters, the Tukudika, with obsidian from nearby cliffs"
+          "id": "furs",
+          "richness": 3
         },
         {
-          "id": "gillette-wyoming",
-          "name": "Gillette",
-          "lonLat": [
-            -105.5,
-            44.29
-          ],
-          "pop": 1400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 5
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "The great Powder River coal seams"
+          "id": "petroleum",
+          "richness": 2
         },
         {
-          "id": "lander-wyoming",
-          "name": "Lander",
-          "lonLat": [
-            -108.73,
-            42.83
-          ],
-          "pop": 2500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            },
-            {
-              "id": "coal",
-              "richness": 3
-            }
-          ],
-          "note": "Shoshone buffalo hunters in the Wind River valley"
-        },
-        {
-          "id": "jackson-wyoming",
-          "name": "Jackson",
-          "lonLat": [
-            -110.76,
-            43.48
-          ],
-          "pop": 1100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            }
-          ],
-          "note": "Shoshone, Crow and Blackfoot summer elk-hunting grounds"
-        },
-        {
-          "id": "cody-wyoming",
-          "name": "Cody",
-          "lonLat": [
-            -109.06,
-            44.53
-          ],
-          "pop": 1100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Bighorn country"
-        },
-        {
-          "id": "pinedale-wyoming",
-          "name": "Pinedale",
-          "lonLat": [
-            -109.86,
-            42.87
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            }
-          ],
-          "note": "Rendezvous valley of the upper Green River"
+          "id": "horses",
+          "richness": 1
         }
       ],
       "landmarks": [

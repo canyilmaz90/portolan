@@ -8,6 +8,7 @@
 //! - `session`: the driver of a running game: orders, days, saves and replays.
 //! - `economy`, `military`, `war`: the systems of step 5's core loop: tax and manpower; armies, battles and sieges;
 //!   war, peace and alliances.
+//! - `counties`: what each county builds, trains and holds, and its people's growth.
 //! - `ai`: orders for the nations no one plays, from the same state a player sees.
 
 pub mod ai;
@@ -15,6 +16,7 @@ pub mod calendar;
 pub mod claims;
 pub mod command;
 pub mod content;
+pub mod counties;
 pub mod economy;
 pub mod event;
 pub mod fx;
@@ -26,7 +28,6 @@ pub mod save;
 pub mod session;
 pub mod state;
 pub mod step;
-pub mod towns;
 pub mod war;
 
 #[cfg(test)]

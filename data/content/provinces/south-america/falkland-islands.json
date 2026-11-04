@@ -3,61 +3,49 @@
   "id": "falkland-islands",
   "name": "Falkland Islands",
   "holder": null,
-  "capital": "stanley-falklands",
+  "capital": "east-falkland",
   "counties": [
     {
       "id": "east-falkland",
       "name": "East Falkland",
       "terrain": "tundra",
-      "capital": "stanley-falklands",
-      "towns": [
-        {
-          "id": "stanley-falklands",
-          "name": "Stanley",
-          "lonLat": [
-            -57.85,
-            -51.695
-          ],
-          "pop": 100,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Uninhabited: seals, penguins and geese"
-        }
+      "seat": [
+        -57.85,
+        -51.695
       ],
-      "landmarks": []
+      "pop": 100,
+      "slots": 3,
+      "port": [
+        -57.85,
+        -51.695
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "west-falkland",
       "name": "West Falkland",
       "terrain": "tundra",
-      "capital": "port-howard",
-      "towns": [
-        {
-          "id": "port-howard",
-          "name": "Port Howard",
-          "lonLat": [
-            -59.52,
-            -51.6
-          ],
-          "pop": 100,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Uninhabited"
-        }
+      "seat": [
+        -59.52,
+        -51.6
       ],
-      "landmarks": []
+      "pop": 100,
+      "slots": 3,
+      "port": [
+        -59.52,
+        -51.6
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

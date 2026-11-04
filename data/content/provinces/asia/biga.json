@@ -9,27 +9,20 @@
       "id": "biga",
       "name": "Biga",
       "terrain": "hills",
-      "capital": "biga",
-      "towns": [
+      "seat": [
+        27.23,
+        40.23
+      ],
+      "pop": 9500,
+      "slots": 3,
+      "resources": [
         {
-          "id": "biga",
-          "name": "Biga",
-          "lonLat": [
-            27.23,
-            40.23
-          ],
-          "pop": 9500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
       ]
     },
@@ -37,27 +30,20 @@
       "id": "ezine",
       "name": "Ezine",
       "terrain": "hills",
-      "capital": "ezine",
-      "towns": [
+      "seat": [
+        26.33,
+        39.79
+      ],
+      "pop": 9500,
+      "slots": 3,
+      "resources": [
         {
-          "id": "ezine",
-          "name": "Ezine",
-          "lonLat": [
-            26.33,
-            39.79
-          ],
-          "pop": 9500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ]
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 1
         }
       ]
     },
@@ -65,51 +51,28 @@
       "id": "kale-sultaniye",
       "name": "Kale-i Sultaniye",
       "terrain": "hills",
-      "capital": "canakkale",
-      "towns": [
+      "seat": [
+        26.41,
+        40.15
+      ],
+      "pop": 25300,
+      "slots": 4,
+      "port": [
+        26.41,
+        40.15
+      ],
+      "resources": [
         {
-          "id": "canakkale",
-          "name": "Çanakkale",
-          "lonLat": [
-            26.41,
-            40.15
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "On the Dardanelles, by ancient Abydos"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "lapseki",
-          "name": "Lapseki",
-          "lonLat": [
-            26.69,
-            40.34
-          ],
-          "pop": 9500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Lampsacus"
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "wine",
+          "richness": 2
         }
       ],
       "landmarks": [

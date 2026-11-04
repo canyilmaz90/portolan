@@ -3,120 +3,86 @@
   "id": "boso",
   "name": "Bōsō",
   "holder": "koga-kubo",
-  "capital": "chiba",
+  "capital": "shimosa",
   "counties": [
     {
       "id": "awa-boso",
       "name": "Awa",
       "terrain": "plains",
-      "capital": "tateyama",
-      "towns": [
-        {
-          "id": "tateyama",
-          "name": "Tateyama",
-          "lonLat": [
-            139.87,
-            35
-          ],
-          "pop": 87000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "pearls",
-              "richness": 2
-            }
-          ],
-          "note": "Awa tip of Boso"
-        }
+      "seat": [
+        139.87,
+        35
       ],
-      "landmarks": []
+      "pop": 87000,
+      "slots": 3,
+      "port": [
+        139.87,
+        35
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "pearls",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "kazusa",
       "name": "Kazusa",
       "terrain": "plains",
-      "capital": "kisarazu",
-      "towns": [
-        {
-          "id": "kisarazu",
-          "name": "Kisarazu",
-          "lonLat": [
-            139.92,
-            35.38
-          ],
-          "pop": 108800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Kazusa's bay coast"
-        }
+      "seat": [
+        139.92,
+        35.38
       ],
-      "landmarks": []
+      "pop": 108800,
+      "slots": 3,
+      "port": [
+        139.92,
+        35.38
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "shimosa",
       "name": "Shimōsa",
       "terrain": "plains",
-      "capital": "chiba",
-      "towns": [
+      "seat": [
+        140.12,
+        35.6
+      ],
+      "pop": 239400,
+      "slots": 5,
+      "port": [
+        140.12,
+        35.6
+      ],
+      "resources": [
         {
-          "id": "chiba",
-          "name": "Chiba",
-          "lonLat": [
-            140.12,
-            35.6
-          ],
-          "pop": 130600,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Shimosa's bayside plain"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "narita",
-          "name": "Narita",
-          "lonLat": [
-            140.32,
-            35.78
-          ],
-          "pop": 108800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ]
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "horses",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

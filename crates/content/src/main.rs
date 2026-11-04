@@ -60,11 +60,11 @@ fn check(paths: &[String]) -> Result<(), Vec<String>> {
 
 fn summary(c: &Content) -> String {
     format!(
-        "{} nations, {} provinces, {} counties, {} towns, {} landmarks, {} resources, {} buildings",
+        "{} nations, {} provinces, {} counties ({} with a harbor), {} landmarks, {} resources, {} buildings",
         c.nations.len(),
         c.provinces.len(),
         c.counties.len(),
-        c.towns.len(),
+        c.counties.iter().filter(|x| x.port.is_some()).count(),
         c.landmarks.len(),
         c.resources.len(),
         c.buildings.len()

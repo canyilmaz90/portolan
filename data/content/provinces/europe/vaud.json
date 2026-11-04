@@ -9,70 +9,44 @@
       "id": "aigle",
       "name": "Aigle",
       "terrain": "mountains",
-      "capital": "aigle-seat",
-      "towns": [
-        {
-          "id": "aigle-seat",
-          "name": "Aigle",
-          "lonLat": [
-            7.04,
-            46.33
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        7.04,
+        46.33
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "geneva",
       "name": "Geneva",
       "terrain": "plains",
-      "capital": "geneva-seat",
-      "towns": [
-        {
-          "id": "geneva-seat",
-          "name": "Geneva",
-          "lonLat": [
-            6.18,
-            46.26
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        6.18,
+        46.26
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "lausanne",
       "name": "Lausanne",
       "terrain": "hills",
-      "capital": "lausanne",
-      "towns": [
+      "seat": [
+        6.63,
+        46.52
+      ],
+      "pop": 47000,
+      "slots": 4,
+      "resources": [
         {
-          "id": "lausanne",
-          "name": "Lausanne",
-          "lonLat": [
-            6.63,
-            46.52
-          ],
-          "pop": 47000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Bishop's town above Lake Geneva"
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -92,124 +66,47 @@
       "id": "morges",
       "name": "Morges",
       "terrain": "hills",
-      "capital": "nyon",
-      "towns": [
+      "seat": [
+        6.24,
+        46.38
+      ],
+      "pop": 50700,
+      "slots": 5,
+      "resources": [
         {
-          "id": "nyon",
-          "name": "Nyon",
-          "lonLat": [
-            6.24,
-            46.38
-          ],
-          "pop": 28200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Roman Noviodunum on the lake"
+          "id": "wine",
+          "richness": 3
         },
         {
-          "id": "morges",
-          "name": "Morges",
-          "lonLat": [
-            6.5,
-            46.51
-          ],
-          "pop": 22500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Lake harbor"
+          "id": "fish",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "yverdon",
       "name": "Yverdon",
       "terrain": "hills",
-      "capital": "yverdon",
-      "towns": [
-        {
-          "id": "yverdon",
-          "name": "Yverdon",
-          "lonLat": [
-            6.64,
-            46.78
-          ],
-          "pop": 33800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Roman Eburodunum at Lake Neuchâtel"
-        },
-        {
-          "id": "payerne",
-          "name": "Payerne",
-          "lonLat": [
-            6.94,
-            46.82
-          ],
-          "pop": 28200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Cluniac priory"
-        },
-        {
-          "id": "moudon",
-          "name": "Moudon",
-          "lonLat": [
-            6.8,
-            46.67
-          ],
-          "pop": 22500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Broye valley"
-        }
+      "seat": [
+        6.64,
+        46.78
       ],
-      "landmarks": []
+      "pop": 84500,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

@@ -1,4 +1,4 @@
-// Subregions: the parts of a region. Never owned on their own, each has its own land, resources and towns (game
+// Subregions: the parts of a region. Owned one by one, each has its own land, people and resources (game
 // content). A subregion is a group of its region's admin-1 units (the region-map CSVs' subregion columns), or, where
 // a unit is too big to be one or a border of 1483 runs through it, a share of it: a unit marked "split" is cut between
 // named seed points (data/map/subregion-splits.json), each taking the part nearest it. Where the unit has districts
@@ -42,7 +42,7 @@ const SLIVER_KM2 = 50;
  * where it goes is a matter of who held it, not of drawing.
  */
 const MAX_STRAY_KM2 = 1000;
-/** A piece this near one of its subregion's seats (km) has it: content places its towns to the map's finest lines. */
+/** A piece this near one of its subregion's seats (km) has it: content places its seats to the map's finest lines. */
 const SEAT_KM = 3;
 
 export interface SubregionSeed {
@@ -299,7 +299,7 @@ export interface CutSubregions {
 }
 
 /**
- * `known` are seats besides the seeds' points: the content's towns, whose land a stray rule must not move; `realms`
+ * `known` are seats besides the seeds' points: the content's places, whose land a stray rule must not move; `realms`
  * the regions' holders in the content.
  */
 export async function cutSubregions(

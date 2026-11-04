@@ -3,391 +3,95 @@
   "id": "sertao",
   "name": "Sertão",
   "holder": null,
-  "capital": "recife-brazil",
+  "capital": "pernambuco",
   "counties": [
     {
       "id": "ceara",
       "name": "Ceará",
       "terrain": "plains",
-      "capital": "fortaleza-brazil",
-      "towns": [
-        {
-          "id": "fortaleza-brazil",
-          "name": "Fortaleza",
-          "lonLat": [
-            -38.52,
-            -3.73
-          ],
-          "pop": 23700,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Potiguar and Tremembé coast"
-        },
-        {
-          "id": "crato-brazil",
-          "name": "Crato",
-          "lonLat": [
-            -39.41,
-            -7.23
-          ],
-          "pop": 23700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Cariri wet slope"
-        },
-        {
-          "id": "sobral-brazil",
-          "name": "Sobral",
-          "lonLat": [
-            -40.35,
-            -3.69
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "cotton",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Acaraú valley"
-        },
-        {
-          "id": "aracati",
-          "name": "Aracati",
-          "lonLat": [
-            -37.77,
-            -4.56
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Jaguaribe river mouth"
-        },
-        {
-          "id": "camocim",
-          "name": "Camocim",
-          "lonLat": [
-            -40.84,
-            -2.9
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Coast of dunes"
-        },
-        {
-          "id": "iguatu",
-          "name": "Iguatu",
-          "lonLat": [
-            -39.29,
-            -6.36
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Jaguaribe sertão"
-        },
-        {
-          "id": "quixada",
-          "name": "Quixadá",
-          "lonLat": [
-            -39.01,
-            -4.97
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 3
-            }
-          ],
-          "note": "Granite sertão"
-        }
+      "seat": [
+        -38.52,
+        -3.73
       ],
-      "landmarks": []
+      "pop": 117100,
+      "slots": 9,
+      "port": [
+        -38.52,
+        -3.73
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "maize",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "cotton",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "maranhao",
       "name": "Maranhão",
       "terrain": "plains",
-      "capital": "sao-luis",
-      "towns": [
+      "seat": [
+        -44.3,
+        -2.53
+      ],
+      "pop": 193100,
+      "slots": 11,
+      "port": [
+        -44.3,
+        -2.53
+      ],
+      "resources": [
         {
-          "id": "sao-luis",
-          "name": "São Luís",
-          "lonLat": [
-            -44.3,
-            -2.53
-          ],
-          "pop": 31600,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "dyes",
-              "richness": 2
-            }
-          ],
-          "note": "Tupinambá island of Upaon-Açu"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "alcantara-brazil",
-          "name": "Alcântara",
-          "lonLat": [
-            -44.41,
-            -2.4
-          ],
-          "pop": 19000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Cumã bay shore"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "caxias-brazil",
-          "name": "Caxias",
-          "lonLat": [
-            -43.36,
-            -4.86
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "cotton",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Itapecuru valley"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "pinheiro",
-          "name": "Pinheiro",
-          "lonLat": [
-            -45.08,
-            -2.52
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Pericumã river wetlands"
+          "id": "dyes",
+          "richness": 2
         },
         {
-          "id": "barra-do-corda",
-          "name": "Barra do Corda",
-          "lonLat": [
-            -45.25,
-            -5.5
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Gê villages"
+          "id": "salt",
+          "richness": 2
         },
         {
-          "id": "imperatriz",
-          "name": "Imperatriz",
-          "lonLat": [
-            -47.48,
-            -5.52
-          ],
-          "pop": 34800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Tocantins river lands"
+          "id": "cotton",
+          "richness": 2
         },
         {
-          "id": "codo",
-          "name": "Codó",
-          "lonLat": [
-            -43.89,
-            -4.46
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Itapecuru river plain"
-        },
-        {
-          "id": "bacabal",
-          "name": "Bacabal",
-          "lonLat": [
-            -44.78,
-            -4.22
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Mearim river palm forests"
-        },
-        {
-          "id": "barreirinhas",
-          "name": "Barreirinhas",
-          "lonLat": [
-            -42.82,
-            -2.76
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Gateway to the Lençóis dunes"
-        },
-        {
-          "id": "grajau",
-          "name": "Grajaú",
-          "lonLat": [
-            -46.14,
-            -5.82
-          ],
-          "pop": 22200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Timbira cerrado"
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -407,229 +111,52 @@
       "id": "paraiba",
       "name": "Paraíba",
       "terrain": "hills",
-      "capital": "joao-pessoa",
-      "towns": [
+      "seat": [
+        -34.86,
+        -7.12
+      ],
+      "pop": 194600,
+      "slots": 11,
+      "port": [
+        -35.21,
+        -5.79
+      ],
+      "resources": [
         {
-          "id": "joao-pessoa",
-          "name": "João Pessoa",
-          "lonLat": [
-            -34.86,
-            -7.12
-          ],
-          "pop": 23700,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "dyes",
-              "richness": 3
-            }
-          ],
-          "note": "Potiguara and Tabajara coast"
+          "id": "salt",
+          "richness": 5
         },
         {
-          "id": "campina-grande",
-          "name": "Campina Grande",
-          "lonLat": [
-            -35.88,
-            -7.23
-          ],
-          "pop": 23700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Borborema plateau"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "natal-brazil",
-          "name": "Natal",
-          "lonLat": [
-            -35.21,
-            -5.79
-          ],
-          "pop": 36400,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "dyes",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Potiguar shore on the Potengi"
+          "id": "dyes",
+          "richness": 3
         },
         {
-          "id": "cabedelo",
-          "name": "Cabedelo",
-          "lonLat": [
-            -34.835,
-            -6.98
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Paraíba river mouth"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "patos-sertao",
-          "name": "Patos",
-          "lonLat": [
-            -37.28,
-            -7.02
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Sertão of the Cariri"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "areia-paraiba-brazil",
-          "name": "Areia",
-          "lonLat": [
-            -35.71,
-            -6.96
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Brejo of the Borborema"
+          "id": "cotton",
+          "richness": 2
         },
         {
-          "id": "mossoro",
-          "name": "Mossoró",
-          "lonLat": [
-            -37.34,
-            -5.19
-          ],
-          "pop": 15800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Sertão salt works"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "sousa-brazil",
-          "name": "Sousa",
-          "lonLat": [
-            -38.23,
-            -6.76
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Sertão river plain"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "macau",
-          "name": "Macau",
-          "lonLat": [
-            -36.63,
-            -5.11
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 5
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Salt flats on the coast"
-        },
-        {
-          "id": "caico",
-          "name": "Caicó",
-          "lonLat": [
-            -37.1,
-            -6.46
-          ],
-          "pop": 22200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            },
-            {
-              "id": "gold",
-              "richness": 1
-            }
-          ],
-          "note": "Seridó sertão"
+          "id": "gold",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -649,385 +176,89 @@
       "id": "pernambuco",
       "name": "Pernambuco",
       "terrain": "hills",
-      "capital": "recife-brazil",
-      "towns": [
-        {
-          "id": "recife-brazil",
-          "name": "Recife",
-          "lonLat": [
-            -34.88,
-            -8.06
-          ],
-          "pop": 47400,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "dyes",
-              "richness": 3
-            }
-          ],
-          "note": "Tupi and Caeté shore, rich in brazilwood"
-        },
-        {
-          "id": "caruaru-brazil",
-          "name": "Caruaru",
-          "lonLat": [
-            -35.97,
-            -8.28
-          ],
-          "pop": 31600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Agreste hills"
-        },
-        {
-          "id": "maceio-brazil",
-          "name": "Maceió",
-          "lonLat": [
-            -35.74,
-            -9.67
-          ],
-          "pop": 31600,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "dyes",
-              "richness": 3
-            }
-          ],
-          "note": "Caeté and Tupinambá shore with coral lagoons"
-        },
-        {
-          "id": "aracaju-brazil",
-          "name": "Aracaju",
-          "lonLat": [
-            -37.07,
-            -10.91
-          ],
-          "pop": 31600,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "dyes",
-              "richness": 3
-            }
-          ],
-          "note": "Tupinambá coast at the Sergipe estuary"
-        },
-        {
-          "id": "olinda-brazil",
-          "name": "Olinda",
-          "lonLat": [
-            -34.85,
-            -8.01
-          ],
-          "pop": 23700,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "dyes",
-              "richness": 3
-            }
-          ],
-          "note": "Caeté coastal villages"
-        },
-        {
-          "id": "petrolina",
-          "name": "Petrolina",
-          "lonLat": [
-            -40.5,
-            -9.39
-          ],
-          "pop": 23700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "São Francisco river settlements"
-        },
-        {
-          "id": "garanhuns",
-          "name": "Garanhuns",
-          "lonLat": [
-            -36.49,
-            -8.89
-          ],
-          "pop": 39500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Highland of the Cariri"
-        },
-        {
-          "id": "estancia-brazil",
-          "name": "Estância",
-          "lonLat": [
-            -37.44,
-            -11.27
-          ],
-          "pop": 23700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Southern coastal plain"
-        },
-        {
-          "id": "penedo-brazil",
-          "name": "Penedo",
-          "lonLat": [
-            -36.33,
-            -10.29
-          ],
-          "pop": 19000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "São Francisco river mouth"
-        },
-        {
-          "id": "serra-talhada",
-          "name": "Serra Talhada",
-          "lonLat": [
-            -38.3,
-            -7.99
-          ],
-          "pop": 25300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Dry hills of the Pajeú"
-        }
+      "seat": [
+        -34.88,
+        -8.06
       ],
-      "landmarks": []
+      "pop": 297100,
+      "slots": 12,
+      "port": [
+        -34.88,
+        -8.06
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "dyes",
+          "richness": 3
+        },
+        {
+          "id": "maize",
+          "richness": 3
+        },
+        {
+          "id": "cotton",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "piaui",
       "name": "Piauí",
       "terrain": "steppe",
-      "capital": "teresina",
-      "towns": [
+      "seat": [
+        -42.8,
+        -5.09
+      ],
+      "pop": 98200,
+      "slots": 9,
+      "resources": [
         {
-          "id": "teresina",
-          "name": "Teresina",
-          "lonLat": [
-            -42.8,
-            -5.09
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Parnaíba river lands"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "parnaiba",
-          "name": "Parnaíba",
-          "lonLat": [
-            -41.78,
-            -2.9
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Delta shore of the Tremembé"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "sao-raimundo-nonato",
-          "name": "São Raimundo Nonato",
-          "lonLat": [
-            -42.7,
-            -9.01
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 1
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Painters of Serra da Capivara"
+          "id": "salt",
+          "richness": 2
         },
         {
-          "id": "oeiras-brazil",
-          "name": "Oeiras",
-          "lonLat": [
-            -42.13,
-            -7.02
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Piauí sertão"
+          "id": "stone",
+          "richness": 2
         },
         {
-          "id": "picos",
-          "name": "Picos",
-          "lonLat": [
-            -41.47,
-            -7.08
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "cotton",
-              "richness": 1
-            }
-          ],
-          "note": "Southern sertão"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "floriano",
-          "name": "Floriano",
-          "lonLat": [
-            -43.02,
-            -6.77
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Parnaíba river"
+          "id": "timber",
+          "richness": 2
         },
         {
-          "id": "piripiri",
-          "name": "Piripiri",
-          "lonLat": [
-            -41.77,
-            -4.27
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Northern plateau"
+          "id": "cotton",
+          "richness": 1
         }
       ],
       "landmarks": [

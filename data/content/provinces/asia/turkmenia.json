@@ -9,126 +9,63 @@
       "id": "balkanabat",
       "name": "Balkanabat",
       "terrain": "desert",
-      "capital": "balkanabat",
-      "towns": [
+      "seat": [
+        54.37,
+        39.52
+      ],
+      "pop": 9400,
+      "slots": 4,
+      "resources": [
         {
-          "id": "balkanabat",
-          "name": "Balkanabat",
-          "lonLat": [
-            54.37,
-            39.52
-          ],
-          "pop": 5200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "petroleum",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Oil seeps under the Balkan hills"
+          "id": "petroleum",
+          "richness": 3
         },
         {
-          "id": "serdar",
-          "name": "Serdar",
-          "lonLat": [
-            55,
-            39.3
-          ],
-          "pop": 4200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Atrek river lands"
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "horses",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "etrek",
       "name": "Etrek",
       "terrain": "hills",
-      "capital": "etrek-seat",
-      "towns": [
-        {
-          "id": "etrek-seat",
-          "name": "Etrek",
-          "lonLat": [
-            54.56,
-            38.27
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        54.56,
+        38.27
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "turkmenbashi",
       "name": "Turkmenbashi",
       "terrain": "desert",
-      "capital": "turkmenbashi",
-      "towns": [
+      "seat": [
+        52.97,
+        40.02
+      ],
+      "pop": 9400,
+      "slots": 4,
+      "port": [
+        52.97,
+        40.02
+      ],
+      "resources": [
         {
-          "id": "turkmenbashi",
-          "name": "Turkmenbashi",
-          "lonLat": [
-            52.97,
-            40.02
-          ],
-          "pop": 5200,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Krasnovodsk bay Caspian shore"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "hazar",
-          "name": "Hazar",
-          "lonLat": [
-            53,
-            39.8
-          ],
-          "pop": 4200,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Caspian shore"
+          "id": "salt",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

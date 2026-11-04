@@ -3,118 +3,48 @@
   "id": "agni",
   "name": "Agni Lands",
   "holder": null,
-  "capital": "abengourou",
+  "capital": "comoe-ivory-coast",
   "counties": [
     {
       "id": "comoe-ivory-coast",
       "name": "Comoé",
       "terrain": "forest",
-      "capital": "abengourou",
-      "towns": [
-        {
-          "id": "abengourou",
-          "name": "Abengourou",
-          "lonLat": [
-            -3.49,
-            6.73
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Agni forest kingdoms"
-        },
-        {
-          "id": "aboisso",
-          "name": "Aboisso",
-          "lonLat": [
-            -3.21,
-            5.47
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "bonoua",
-          "name": "Bonoua",
-          "lonLat": [
-            -3.53,
-            5.16
-          ],
-          "pop": 12800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "agnibilekrou",
-          "name": "Agnibilékrou",
-          "lonLat": [
-            -3.2,
-            7.13
-          ],
-          "pop": 12800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "assinie",
-          "name": "Assinie",
-          "lonLat": [
-            -3.285,
-            5.145
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -3.49,
+        6.73
       ],
-      "landmarks": []
+      "pop": 72400,
+      "slots": 7,
+      "port": [
+        -3.285,
+        5.145
+      ],
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "gold",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

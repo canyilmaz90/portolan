@@ -3,353 +3,108 @@
   "id": "souss-draa",
   "name": "Souss and Draa",
   "holder": "morocco",
-  "capital": "taroudant",
+  "capital": "souss",
   "counties": [
     {
       "id": "draa",
       "name": "Draa",
       "terrain": "desert",
-      "capital": "zagora",
-      "towns": [
-        {
-          "id": "zagora",
-          "name": "Zagora",
-          "lonLat": [
-            -5.84,
-            30.33
-          ],
-          "pop": 29900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Draa valley gateway to Timbuktu caravans"
-        },
-        {
-          "id": "ouarzazate",
-          "name": "Ouarzazate",
-          "lonLat": [
-            -6.91,
-            30.92
-          ],
-          "pop": 24200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Kasbah country under the High Atlas"
-        },
-        {
-          "id": "tamegroute",
-          "name": "Tamegroute",
-          "lonLat": [
-            -5.67,
-            29.82
-          ],
-          "pop": 20100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Holy zawiya and pottery"
-        },
-        {
-          "id": "agdz",
-          "name": "Agdz",
-          "lonLat": [
-            -6.45,
-            30.7
-          ],
-          "pop": 16000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "tazzarine",
-          "name": "Tazzarine",
-          "lonLat": [
-            -5.55,
-            30.77
-          ],
-          "pop": 11900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        -5.84,
+        30.33
       ],
-      "landmarks": []
+      "pop": 102100,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "fruit",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "guelmim",
       "name": "Guelmim",
       "terrain": "desert",
-      "capital": "guelmim",
-      "towns": [
-        {
-          "id": "guelmim",
-          "name": "Guelmim",
-          "lonLat": [
-            -10.06,
-            28.99
-          ],
-          "pop": 24200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Wad Nun, last caravan stop before the Sahara"
-        },
-        {
-          "id": "akka",
-          "name": "Akka",
-          "lonLat": [
-            -8.25,
-            29.4
-          ],
-          "pop": 16000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Caravan oasis and copper"
-        },
-        {
-          "id": "tata",
-          "name": "Tata",
-          "lonLat": [
-            -7.97,
-            29.74
-          ],
-          "pop": 16000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "copper",
-              "richness": 2
-            }
-          ],
-          "note": "Oasis of Anti-Atlas"
-        },
-        {
-          "id": "tan-tan",
-          "name": "Tan-Tan",
-          "lonLat": [
-            -11.1,
-            28.44
-          ],
-          "pop": 11900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "P"
-        },
-        {
-          "id": "assa",
-          "name": "Assa",
-          "lonLat": [
-            -9.43,
-            28.61
-          ],
-          "pop": 9800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        -10.06,
+        28.99
       ],
-      "landmarks": []
+      "pop": 77900,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 4
+        },
+        {
+          "id": "copper",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "souss",
       "name": "Souss",
       "terrain": "plains",
-      "capital": "taroudant",
-      "towns": [
+      "seat": [
+        -8.88,
+        30.47
+      ],
+      "pop": 136100,
+      "slots": 8,
+      "port": [
+        -9.67,
+        30.07
+      ],
+      "resources": [
         {
-          "id": "taroudant",
-          "name": "Taroudant",
-          "lonLat": [
-            -8.88,
-            30.47
-          ],
-          "pop": 50000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "sugar",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Sugar cane in the Souss valley"
+          "id": "sugar",
+          "richness": 4
         },
         {
-          "id": "massa",
-          "name": "Massa",
-          "lonLat": [
-            -9.67,
-            30.07
-          ],
-          "pop": 24200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Ribat of Massa on the Atlantic coast"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "tiznit",
-          "name": "Tiznit",
-          "lonLat": [
-            -9.73,
-            29.7
-          ],
-          "pop": 20100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "silver",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Sous silver mines at Tazalaght"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "sidi-ifni",
-          "name": "Sidi Ifni",
-          "lonLat": [
-            -10.17,
-            29.38
-          ],
-          "pop": 16000,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ]
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "tafraout",
-          "name": "Tafraout",
-          "lonLat": [
-            -8.98,
-            29.72
-          ],
-          "pop": 16000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Anti-Atlas almond valleys"
+          "id": "silver",
+          "richness": 3
         },
         {
-          "id": "agadir-morocco",
-          "name": "Agadir",
-          "lonLat": [
-            -9.6,
-            30.42
-          ],
-          "pop": 9800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ]
+          "id": "olive-oil",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [

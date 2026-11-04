@@ -3,169 +3,59 @@
   "id": "ngari",
   "name": "Ngari and Changtang",
   "holder": null,
-  "capital": "shiquanhe",
+  "capital": "ngari",
   "counties": [
     {
       "id": "changtang",
       "name": "Changtang",
       "terrain": "plateau",
-      "capital": "nyima",
-      "towns": [
+      "seat": [
+        87.24,
+        31.78
+      ],
+      "pop": 13100,
+      "slots": 4,
+      "resources": [
         {
-          "id": "nyima",
-          "name": "Nyima",
-          "lonLat": [
-            87.24,
-            31.78
-          ],
-          "pop": 10100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Nomads on the great northern lakes"
+          "id": "livestock",
+          "richness": 4
         },
         {
-          "id": "shuanghu",
-          "name": "Shuanghu",
-          "lonLat": [
-            88.84,
-            33.19
-          ],
-          "pop": 3000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Almost uninhabited northern grassland"
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "furs",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "ngari",
       "name": "Ngari",
       "terrain": "plateau",
-      "capital": "shiquanhe",
-      "towns": [
+      "seat": [
+        80.1,
+        32.5
+      ],
+      "pop": 68700,
+      "slots": 7,
+      "resources": [
         {
-          "id": "zanda",
-          "name": "Zanda",
-          "lonLat": [
-            79.8,
-            31.48
-          ],
-          "pop": 24200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Tsaparang in the Guge kingdom's red cliffs"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "burang",
-          "name": "Burang",
-          "lonLat": [
-            81.17,
-            30.29
-          ],
-          "pop": 20200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Purang, trade at the Nepal and Kumaon passes"
+          "id": "salt",
+          "richness": 3
         },
         {
-          "id": "shiquanhe",
-          "name": "Shiquanhe",
-          "lonLat": [
-            80.1,
-            32.5
-          ],
-          "pop": 10100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Gar, source of the Indus on the Ladakh road"
+          "id": "wool",
+          "richness": 2
         },
         {
-          "id": "gerze-tibet",
-          "name": "Gêrzê",
-          "lonLat": [
-            84.06,
-            32.3
-          ],
-          "pop": 8100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Salt lake country of the western plateau"
-        },
-        {
-          "id": "rutog",
-          "name": "Rutog",
-          "lonLat": [
-            79.72,
-            33.42
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Pangong lake herders"
+          "id": "gold",
+          "richness": 2
         }
       ],
       "landmarks": [

@@ -9,109 +9,62 @@
       "id": "ajmer",
       "name": "Ajmer",
       "terrain": "plains",
-      "capital": "ajmer",
-      "towns": [
-        {
-          "id": "ajmer",
-          "name": "Ajmer",
-          "lonLat": [
-            74.64,
-            26.45
-          ],
-          "pop": 220000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Ajayameru, Chauhan fort town"
-        }
+      "seat": [
+        74.64,
+        26.45
       ],
-      "landmarks": []
+      "pop": 220000,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "barmer",
       "name": "Barmer",
       "terrain": "desert",
-      "capital": "barmer",
-      "towns": [
-        {
-          "id": "barmer",
-          "name": "Barmer",
-          "lonLat": [
-            71.4,
-            25.75
-          ],
-          "pop": 105600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Mallani desert border town"
-        }
+      "seat": [
+        71.4,
+        25.75
       ],
-      "landmarks": []
+      "pop": 105600,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "jodhpur",
       "name": "Jodhpur",
       "terrain": "desert",
-      "capital": "jodhpur",
-      "towns": [
+      "seat": [
+        73.04,
+        26.35
+      ],
+      "pop": 352000,
+      "slots": 6,
+      "resources": [
         {
-          "id": "osian",
-          "name": "Osian",
-          "lonLat": [
-            72.92,
-            26.72
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Upakeshapura, Jain trading city of the Pratiharas"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "jodhpur",
-          "name": "Jodhpur",
-          "lonLat": [
-            73.04,
-            26.35
-          ],
-          "pop": 132000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Mandore, capital of the Pratiharas, and later Rathore land"
+          "id": "grain",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -131,61 +84,43 @@
       "id": "nagaur",
       "name": "Nagaur",
       "terrain": "desert",
-      "capital": "nagaur",
-      "towns": [
-        {
-          "id": "nagaur",
-          "name": "Nagaur",
-          "lonLat": [
-            73.715,
-            27.07
-          ],
-          "pop": 176000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 1
-            }
-          ],
-          "note": "Ahichchhatrapur, Chauhan outpost"
-        }
+      "seat": [
+        73.715,
+        27.07
       ],
-      "landmarks": []
+      "pop": 176000,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "horses",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "pali",
       "name": "Pali",
       "terrain": "desert",
-      "capital": "pali",
-      "towns": [
-        {
-          "id": "pali",
-          "name": "Pali",
-          "lonLat": [
-            73.32,
-            25.77
-          ],
-          "pop": 158400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Bangar belt caravan town"
-        }
+      "seat": [
+        73.32,
+        25.77
       ],
-      "landmarks": []
+      "pop": 158400,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

@@ -3,410 +3,93 @@
   "id": "khalkha",
   "name": "Khalkha",
   "holder": "northern-yuan",
-  "capital": "ulaanbaatar",
+  "capital": "tov",
   "counties": [
     {
       "id": "dornod",
       "name": "Dornod",
       "terrain": "steppe",
-      "capital": "choibalsan",
-      "towns": [
-        {
-          "id": "choibalsan",
-          "name": "Choibalsan",
-          "lonLat": [
-            114.52,
-            48.07
-          ],
-          "pop": 7100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 3
-            }
-          ],
-          "note": "Eastern steppe of the Tatars"
-        },
-        {
-          "id": "bayan-uul",
-          "name": "Bayan-Uul",
-          "lonLat": [
-            114.7,
-            49
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 3
-            }
-          ],
-          "note": "Onon plain"
-        },
-        {
-          "id": "dashbalbar",
-          "name": "Dashbalbar",
-          "lonLat": [
-            114.4,
-            49.5
-          ],
-          "pop": 5000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 3
-            }
-          ],
-          "note": "Gazelle steppe"
-        },
-        {
-          "id": "khalkhgol",
-          "name": "Khalkhgol",
-          "lonLat": [
-            118.6,
-            47.6
-          ],
-          "pop": 4000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 3
-            }
-          ],
-          "note": "Khalkh river steppe"
-        },
-        {
-          "id": "sumber",
-          "name": "Sumber",
-          "lonLat": [
-            116.2,
-            47.2
-          ],
-          "pop": 4000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Buir Nuur steppe"
-        }
+      "seat": [
+        114.52,
+        48.07
       ],
-      "landmarks": []
+      "pop": 26200,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "horses",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "dornogovi",
       "name": "Dornogovi",
       "terrain": "desert",
-      "capital": "sainshand",
-      "towns": [
-        {
-          "id": "sainshand",
-          "name": "Sainshand",
-          "lonLat": [
-            110.14,
-            44.89
-          ],
-          "pop": 5000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Gobi steppe station"
-        },
-        {
-          "id": "mandakh",
-          "name": "Mandakh",
-          "lonLat": [
-            108.3,
-            44.5
-          ],
-          "pop": 4000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Gobi waterhole"
-        },
-        {
-          "id": "khatanbulag",
-          "name": "Khatanbulag",
-          "lonLat": [
-            109.6,
-            43.2
-          ],
-          "pop": 4000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Desert-steppe"
-        },
-        {
-          "id": "zamyn-uud",
-          "name": "Zamyn-Üüd",
-          "lonLat": [
-            111.9,
-            43.7
-          ],
-          "pop": 3000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Khitan border steppe"
-        },
-        {
-          "id": "erdene",
-          "name": "Erdene",
-          "lonLat": [
-            111,
-            44.1
-          ],
-          "pop": 3000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Gobi steppe"
-        }
+      "seat": [
+        110.14,
+        44.89
       ],
-      "landmarks": []
+      "pop": 19000,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "horses",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "dundgovi",
       "name": "Dundgovi",
       "terrain": "steppe",
-      "capital": "mandalgovi",
-      "towns": [
-        {
-          "id": "mandalgovi",
-          "name": "Mandalgovi",
-          "lonLat": [
-            106.28,
-            45.76
-          ],
-          "pop": 7100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Gobi-steppe herders"
-        },
-        {
-          "id": "saintsagaan",
-          "name": "Saintsagaan",
-          "lonLat": [
-            107.5,
-            45.6
-          ],
-          "pop": 5000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Steppe valleys"
-        },
-        {
-          "id": "delgerkhangai",
-          "name": "Delgerkhangai",
-          "lonLat": [
-            105.2,
-            45.8
-          ],
-          "pop": 5000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Gobi steppe"
-        },
-        {
-          "id": "luus",
-          "name": "Luus",
-          "lonLat": [
-            105.9,
-            46.6
-          ],
-          "pop": 5000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Plateau pastures"
-        }
+      "seat": [
+        106.28,
+        45.76
       ],
-      "landmarks": []
+      "pop": 22100,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "horses",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "khentii",
       "name": "Khentii",
       "terrain": "steppe",
-      "capital": "ondorkhaan",
-      "towns": [
+      "seat": [
+        110.65,
+        47.32
+      ],
+      "pop": 28300,
+      "slots": 7,
+      "resources": [
         {
-          "id": "ondorkhaan",
-          "name": "Öndörkhaan",
-          "lonLat": [
-            110.65,
-            47.32
-          ],
-          "pop": 9100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 3
-            }
-          ],
-          "note": "Kherlen river steppe, Mongol homeland"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "dadal",
-          "name": "Dadal",
-          "lonLat": [
-            111.6,
-            49
-          ],
-          "pop": 7100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 3
-            }
-          ],
-          "note": "Onon headwaters, the Mongols' ancestral land"
+          "id": "horses",
+          "richness": 3
         },
         {
-          "id": "binder",
-          "name": "Binder",
-          "lonLat": [
-            110.8,
-            48.6
-          ],
-          "pop": 7100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            },
-            {
-              "id": "horses",
-              "richness": 3
-            }
-          ],
-          "note": "Kherlen headwaters"
-        },
-        {
-          "id": "norovlin",
-          "name": "Norovlin",
-          "lonLat": [
-            111.8,
-            48.7
-          ],
-          "pop": 5000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Kherlen steppe"
+          "id": "furs",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -436,112 +119,32 @@
       "id": "omnogovi",
       "name": "Ömnögovi",
       "terrain": "desert",
-      "capital": "dalanzadgad",
-      "towns": [
+      "seat": [
+        104.43,
+        43.57
+      ],
+      "pop": 17000,
+      "slots": 7,
+      "resources": [
         {
-          "id": "dalanzadgad",
-          "name": "Dalanzadgad",
-          "lonLat": [
-            104.43,
-            43.57
-          ],
-          "pop": 5000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Gobi settlement beneath the three beauties"
+          "id": "copper",
+          "richness": 5
         },
         {
-          "id": "khanbogd",
-          "name": "Khanbogd",
-          "lonLat": [
-            107.18,
-            43.1
-          ],
-          "pop": 3000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 5
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Oyu Tolgoi copper-gold, unknown yet"
+          "id": "coal",
+          "richness": 5
         },
         {
-          "id": "tsogttsetsii",
-          "name": "Tsogttsetsii",
-          "lonLat": [
-            105.6,
-            44.2
-          ],
-          "pop": 3000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 5
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Tavan Tolgoi coal, unknown yet"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "bayandalai",
-          "name": "Bayandalai",
-          "lonLat": [
-            103.5,
-            43.5
-          ],
-          "pop": 3000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Gobi gold"
+          "id": "horses",
+          "richness": 2
         },
         {
-          "id": "nomgon",
-          "name": "Nomgon",
-          "lonLat": [
-            105.6,
-            42.8
-          ],
-          "pop": 3000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Desert steppe"
+          "id": "gold",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -581,205 +184,49 @@
       "id": "selenge",
       "name": "Selenge",
       "terrain": "steppe",
-      "capital": "sukhbaatar",
-      "towns": [
-        {
-          "id": "sukhbaatar",
-          "name": "Sükhbaatar",
-          "lonLat": [
-            106.2,
-            50.23
-          ],
-          "pop": 7100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Selenga river valley"
-        },
-        {
-          "id": "darkhan",
-          "name": "Darkhan",
-          "lonLat": [
-            105.97,
-            49.49
-          ],
-          "pop": 7100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Kharaa river fields"
-        },
-        {
-          "id": "zuunkharaa",
-          "name": "Zuunkharaa",
-          "lonLat": [
-            106.3,
-            48.87
-          ],
-          "pop": 7100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "gold",
-              "richness": 3
-            }
-          ],
-          "note": "Boroo gold seams"
-        },
-        {
-          "id": "mandal",
-          "name": "Mandal",
-          "lonLat": [
-            107.3,
-            49
-          ],
-          "pop": 7100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Orkhon-Selenga basin"
-        },
-        {
-          "id": "altanbulag",
-          "name": "Altanbulag",
-          "lonLat": [
-            106.5,
-            50.3
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Kyakhta border"
-        }
+      "seat": [
+        106.2,
+        50.23
       ],
-      "landmarks": []
+      "pop": 34500,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "gold",
+          "richness": 3
+        },
+        {
+          "id": "furs",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "sukhbaatar",
       "name": "Sükhbaatar",
       "terrain": "steppe",
-      "capital": "baruun-urt",
-      "towns": [
+      "seat": [
+        113.28,
+        46.68
+      ],
+      "pop": 21100,
+      "slots": 6,
+      "resources": [
         {
-          "id": "baruun-urt",
-          "name": "Baruun-Urt",
-          "lonLat": [
-            113.28,
-            46.68
-          ],
-          "pop": 6100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 3
-            }
-          ],
-          "note": "Steppe of eastern Mongolia"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "dariganga",
-          "name": "Dariganga",
-          "lonLat": [
-            113.8,
-            45.3
-          ],
-          "pop": 5000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 3
-            }
-          ],
-          "note": "Volcanic plain"
-        },
-        {
-          "id": "erdenetsagaan",
-          "name": "Erdenetsagaan",
-          "lonLat": [
-            115,
-            45.6
-          ],
-          "pop": 5000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 3
-            }
-          ],
-          "note": "Steppe pastures"
-        },
-        {
-          "id": "tuvshinshiree",
-          "name": "Tüvshinshiree",
-          "lonLat": [
-            112,
-            45.9
-          ],
-          "pop": 5000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Steppe springs"
+          "id": "horses",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -799,140 +246,30 @@
       "id": "tov",
       "name": "Töv",
       "terrain": "steppe",
-      "capital": "ulaanbaatar",
-      "towns": [
-        {
-          "id": "ulaanbaatar",
-          "name": "Ulaanbaatar",
-          "lonLat": [
-            106.92,
-            47.92
-          ],
-          "pop": 10100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Tuul valley, Kereyid pastures"
-        },
-        {
-          "id": "zuunmod",
-          "name": "Zuunmod",
-          "lonLat": [
-            106.95,
-            47.7
-          ],
-          "pop": 7100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Bogd Khan mountain"
-        },
-        {
-          "id": "nalaikh",
-          "name": "Nalaikh",
-          "lonLat": [
-            107.25,
-            47.77
-          ],
-          "pop": 7100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Coal seams, unknown yet"
-        },
-        {
-          "id": "erdenesant",
-          "name": "Erdenesant",
-          "lonLat": [
-            104.8,
-            47.3
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Steppe valley"
-        },
-        {
-          "id": "lun",
-          "name": "Lun",
-          "lonLat": [
-            105.2,
-            47.85
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Tuul valley"
-        },
-        {
-          "id": "bayan",
-          "name": "Bayan",
-          "lonLat": [
-            106,
-            47.2
-          ],
-          "pop": 5000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 3
-            }
-          ],
-          "note": "Khustai steppe"
-        }
+      "seat": [
+        106.92,
+        47.92
       ],
-      "landmarks": []
+      "pop": 41500,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "horses",
+          "richness": 3
+        },
+        {
+          "id": "coal",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

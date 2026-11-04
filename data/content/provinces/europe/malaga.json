@@ -9,152 +9,79 @@
       "id": "malaga",
       "name": "Málaga",
       "terrain": "mountains",
-      "capital": "malaga",
-      "towns": [
-        {
-          "id": "malaga",
-          "name": "Málaga",
-          "lonLat": [
-            -4.42,
-            36.72
-          ],
-          "pop": 44500,
-          "slots": 6,
-          "port": true,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Malaka, port of figs and raisins"
-        },
-        {
-          "id": "velez-malaga",
-          "name": "Vélez-Málaga",
-          "lonLat": [
-            -4.1,
-            36.78
-          ],
-          "pop": 39400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "sugar",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Balish"
-        },
-        {
-          "id": "nerja",
-          "name": "Nerja",
-          "lonLat": [
-            -3.88,
-            36.75
-          ],
-          "pop": 14600,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "sugar",
-              "richness": 1
-            }
-          ],
-          "note": "Narixa"
-        }
+      "seat": [
+        -4.42,
+        36.72
       ],
-      "landmarks": []
+      "pop": 98500,
+      "slots": 7,
+      "port": [
+        -4.42,
+        36.72
+      ],
+      "resources": [
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        },
+        {
+          "id": "sugar",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "ronda",
       "name": "Ronda",
       "terrain": "mountains",
-      "capital": "ronda",
-      "towns": [
+      "seat": [
+        -5.17,
+        36.74
+      ],
+      "pop": 108700,
+      "slots": 5,
+      "port": [
+        -4.89,
+        36.51
+      ],
+      "resources": [
         {
-          "id": "ronda",
-          "name": "Ronda",
-          "lonLat": [
-            -5.17,
-            36.74
-          ],
-          "pop": 78800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Runda, gorge fortress"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "marbella",
-          "name": "Marbella",
-          "lonLat": [
-            -4.89,
-            36.51
-          ],
-          "pop": 29900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Marbal"
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "zahara",
       "name": "Zahara and Olvera",
       "terrain": "hills",
-      "capital": "zahara-seat",
-      "towns": [
-        {
-          "id": "zahara-seat",
-          "name": "Zahara and Olvera",
-          "lonLat": [
-            -5.52,
-            36.79
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        -5.52,
+        36.79
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

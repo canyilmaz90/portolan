@@ -3,268 +3,156 @@
   "id": "pomerania",
   "name": "Pomerania",
   "holder": "hre",
-  "capital": "wolin",
+  "capital": "kolobrzeg",
   "counties": [
     {
       "id": "kolobrzeg",
       "name": "Kołobrzeg",
       "terrain": "plains",
-      "capital": "wolin",
-      "towns": [
-        {
-          "id": "wolin",
-          "name": "Wolin",
-          "lonLat": [
-            14.62,
-            53.85
-          ],
-          "pop": 59900,
-          "slots": 6,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "amber",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Jomsborg-Wolin, the Baltic's greatest trading town"
-        },
-        {
-          "id": "kolobrzeg",
-          "name": "Kołobrzeg",
-          "lonLat": [
-            15,
-            54
-          ],
-          "pop": 24000,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Salsa Cholbergensis, salt-works on the Parsęta"
-        },
-        {
-          "id": "bialogard",
-          "name": "Białogard",
-          "lonLat": [
-            15.99,
-            54
-          ],
-          "pop": 19200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        14.62,
+        53.85
       ],
-      "landmarks": []
+      "pop": 103100,
+      "slots": 7,
+      "port": [
+        14.62,
+        53.85
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "amber",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "koszalin",
       "name": "Koszalin",
       "terrain": "hills",
-      "capital": "koszalin",
-      "towns": [
-        {
-          "id": "koszalin",
-          "name": "Koszalin",
-          "lonLat": [
-            16.18,
-            54.19
-          ],
-          "pop": 19200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "szczecinek",
-          "name": "Szczecinek",
-          "lonLat": [
-            16.7,
-            53.71
-          ],
-          "pop": 19200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "darlowo",
-          "name": "Darłowo",
-          "lonLat": [
-            16.37,
-            54.43
-          ],
-          "pop": 14400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "amber",
-              "richness": 1
-            }
-          ]
-        }
+      "seat": [
+        16.18,
+        54.19
       ],
-      "landmarks": []
+      "pop": 52800,
+      "slots": 5,
+      "port": [
+        16.37,
+        54.43
+      ],
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "amber",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "slupsk",
       "name": "Słupsk",
       "terrain": "plains",
-      "capital": "slupsk",
-      "towns": [
+      "seat": [
+        17.03,
+        54.46
+      ],
+      "pop": 36000,
+      "slots": 4,
+      "port": [
+        16.86,
+        54.58
+      ],
+      "resources": [
         {
-          "id": "slupsk",
-          "name": "Słupsk",
-          "lonLat": [
-            17.03,
-            54.46
-          ],
-          "pop": 24000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "amber",
-              "richness": 2
-            }
-          ],
-          "note": "Stolp on the Słupia"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "ustka",
-          "name": "Ustka",
-          "lonLat": [
-            16.86,
-            54.58
-          ],
-          "pop": 12000,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ]
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "amber",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "stargard",
       "name": "Stargard",
       "terrain": "plains",
-      "capital": "stargard",
-      "towns": [
-        {
-          "id": "stargard",
-          "name": "Stargard",
-          "lonLat": [
-            15.03,
-            53.34
-          ],
-          "pop": 24000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        15.03,
+        53.34
       ],
-      "landmarks": []
+      "pop": 24000,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "szczecin",
       "name": "Szczecin",
       "terrain": "plains",
-      "capital": "szczecin",
-      "towns": [
-        {
-          "id": "szczecin",
-          "name": "Szczecin",
-          "lonLat": [
-            14.55,
-            53.43
-          ],
-          "pop": 28700,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Stettin, a Pomeranian stronghold at the Oder's mouth"
-        }
+      "seat": [
+        14.55,
+        53.43
       ],
-      "landmarks": []
+      "pop": 28700,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

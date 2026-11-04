@@ -3,88 +3,49 @@
   "id": "kamata-prov",
   "name": "Kamata",
   "holder": "bengal",
-  "capital": "cooch-behar",
+  "capital": "koch-bihar",
   "counties": [
     {
       "id": "koch-bihar",
       "name": "Koch Bihar",
       "terrain": "plains",
-      "capital": "cooch-behar",
-      "towns": [
+      "seat": [
+        89.45,
+        26.32
+      ],
+      "pop": 290400,
+      "slots": 5,
+      "resources": [
         {
-          "id": "cooch-behar",
-          "name": "Cooch Behar",
-          "lonLat": [
-            89.45,
-            26.32
-          ],
-          "pop": 158400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Koch lands in the Brahmaputra plain"
+          "id": "timber",
+          "richness": 4
         },
         {
-          "id": "jalpaiguri",
-          "name": "Jalpaiguri",
-          "lonLat": [
-            88.72,
-            26.52
-          ],
-          "pop": 132000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Duars forest and tea lands"
+          "id": "rice",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "rangpur",
       "name": "Rangpur",
       "terrain": "plains",
-      "capital": "rangpur",
-      "towns": [
-        {
-          "id": "rangpur",
-          "name": "Rangpur",
-          "lonLat": [
-            89.25,
-            25.75
-          ],
-          "pop": 158400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "tobacco",
-              "richness": 2
-            }
-          ],
-          "note": "Teesta floodplain"
-        }
+      "seat": [
+        89.25,
+        25.75
       ],
-      "landmarks": []
+      "pop": 158400,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "tobacco",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

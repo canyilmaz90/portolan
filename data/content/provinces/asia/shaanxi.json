@@ -9,163 +9,57 @@
       "id": "ankang",
       "name": "Ankang",
       "terrain": "hills",
-      "capital": "ankang",
-      "towns": [
-        {
-          "id": "ankang",
-          "name": "Ankang",
-          "lonLat": [
-            109.03,
-            32.68
-          ],
-          "pop": 100900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Jinzhou, rice basin of the middle Han"
-        },
-        {
-          "id": "hanyin",
-          "name": "Hanyin",
-          "lonLat": [
-            108.51,
-            32.9
-          ],
-          "pop": 40300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Gold washed from the Han's tributaries"
-        },
-        {
-          "id": "ziyang",
-          "name": "Ziyang",
-          "lonLat": [
-            108.54,
-            32.52
-          ],
-          "pop": 30300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "tea",
-              "richness": 4
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Famed hill tea of the south Qinling"
-        },
-        {
-          "id": "xunyang",
-          "name": "Xunyang",
-          "lonLat": [
-            109.37,
-            32.84
-          ],
-          "pop": 30300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Valley town at the Han's Qinling bend"
-        },
-        {
-          "id": "pingli",
-          "name": "Pingli",
-          "lonLat": [
-            109.36,
-            32.39
-          ],
-          "pop": 20200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "tea",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Daba Mountain forest and tea"
-        },
-        {
-          "id": "shiquan",
-          "name": "Shiquan",
-          "lonLat": [
-            108.26,
-            33.04
-          ],
-          "pop": 20200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Mountain valley of the upper Han"
-        }
+      "seat": [
+        109.03,
+        32.68
       ],
-      "landmarks": []
+      "pop": 242200,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "tea",
+          "richness": 4
+        },
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "gold",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "baoji",
       "name": "Baoji",
       "terrain": "plains",
-      "capital": "baoji",
-      "towns": [
+      "seat": [
+        107.295,
+        34.4
+      ],
+      "pop": 100900,
+      "slots": 4,
+      "resources": [
         {
-          "id": "baoji",
-          "name": "Baoji",
-          "lonLat": [
-            107.295,
-            34.4
-          ],
-          "pop": 100900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Upper Wei gateway to Gansu and the Sichuan roads"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -185,129 +79,36 @@
       "id": "hanzhong",
       "name": "Hanzhong",
       "terrain": "hills",
-      "capital": "hanzhong",
-      "towns": [
+      "seat": [
+        107.03,
+        33.07
+      ],
+      "pop": 318600,
+      "slots": 8,
+      "resources": [
         {
-          "id": "hanzhong",
-          "name": "Hanzhong",
-          "lonLat": [
-            107.03,
-            33.07
-          ],
-          "pop": 121000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Xingyuan, rice basin on the Han between Qinling and Ba mountains"
+          "id": "rice",
+          "richness": 4
         },
         {
-          "id": "mianxian",
-          "name": "Mian County",
-          "lonLat": [
-            106.67,
-            33.15
-          ],
-          "pop": 60500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Iron forges and Zhuge Liang's old camp"
+          "id": "timber",
+          "richness": 4
         },
         {
-          "id": "chenggu",
-          "name": "Chenggu",
-          "lonLat": [
-            107.33,
-            33.16
-          ],
-          "pop": 60500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "tea",
-              "richness": 2
-            }
-          ],
-          "note": "Terraces and tea on the upper Han"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "ningqiang",
-          "name": "Ningqiang",
-          "lonLat": [
-            106.25,
-            32.83
-          ],
-          "pop": 40300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "tea",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Mountain tea and forest on the Shu road"
+          "id": "iron",
+          "richness": 3
         },
         {
-          "id": "liuba",
-          "name": "Liuba",
-          "lonLat": [
-            106.93,
-            33.62
-          ],
-          "pop": 20200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Qinling road station"
+          "id": "tea",
+          "richness": 3
         },
         {
-          "id": "foping",
-          "name": "Foping",
-          "lonLat": [
-            107.99,
-            33.52
-          ],
-          "pop": 16100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            }
-          ],
-          "note": "Deep forest of the Qinling"
+          "id": "livestock",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -337,121 +138,45 @@
       "id": "shangluo",
       "name": "Shangluo",
       "terrain": "plains",
-      "capital": "shangluo",
-      "towns": [
-        {
-          "id": "shangluo",
-          "name": "Shangluo",
-          "lonLat": [
-            109.94,
-            33.87
-          ],
-          "pop": 70600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Qinling valleys of timber and iron"
-        }
+      "seat": [
+        109.94,
+        33.87
       ],
-      "landmarks": []
+      "pop": 70600,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "weinan",
       "name": "Weinan",
       "terrain": "plains",
-      "capital": "weinan",
-      "towns": [
+      "seat": [
+        109.51,
+        34.5
+      ],
+      "pop": 322700,
+      "slots": 7,
+      "resources": [
         {
-          "id": "weinan",
-          "name": "Weinan",
-          "lonLat": [
-            109.51,
-            34.5
-          ],
-          "pop": 121000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Guanzhong fields down to the Yellow River"
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "lintong",
-          "name": "Lintong",
-          "lonLat": [
-            109.21,
-            34.37
-          ],
-          "pop": 80700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Hot springs below Mount Li, persimmons and pomegranates"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "hancheng",
-          "name": "Hancheng",
-          "lonLat": [
-            110.44,
-            35.48
-          ],
-          "pop": 70600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Old Shaanxi gate on the Yellow River"
-        },
-        {
-          "id": "huayin",
-          "name": "Huayin",
-          "lonLat": [
-            110.08,
-            34.55
-          ],
-          "pop": 50400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Tongguan pass beneath Mount Hua"
+          "id": "stone",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -481,70 +206,28 @@
       "id": "xi-an",
       "name": "Xi'an",
       "terrain": "plains",
-      "capital": "xi-an",
-      "towns": [
+      "seat": [
+        108.94,
+        34.27
+      ],
+      "pop": 373200,
+      "slots": 8,
+      "resources": [
         {
-          "id": "xi-an",
-          "name": "Xi'an",
-          "lonLat": [
-            108.94,
-            34.27
-          ],
-          "pop": 181500,
-          "slots": 8,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "silk",
-              "richness": 3
-            }
-          ],
-          "note": "Chang'an, once the world's greatest city, now the garrison of Yongxing"
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "xianyang",
-          "name": "Xianyang",
-          "lonLat": [
-            108.71,
-            34.33
-          ],
-          "pop": 100900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            }
-          ],
-          "note": "Old Qin capital on the Wei"
+          "id": "silk",
+          "richness": 3
         },
         {
-          "id": "sanyuan",
-          "name": "Sanyuan",
-          "lonLat": [
-            108.93,
-            34.62
-          ],
-          "pop": 90800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Wheat plain north of the Wei"
+          "id": "flax",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -564,133 +247,36 @@
       "id": "yan-an",
       "name": "Yan'an",
       "terrain": "plateau",
-      "capital": "yan-an",
-      "towns": [
+      "seat": [
+        109.49,
+        36.59
+      ],
+      "pop": 225900,
+      "slots": 8,
+      "resources": [
         {
-          "id": "yan-an",
-          "name": "Yan'an",
-          "lonLat": [
-            109.49,
-            36.59
-          ],
-          "pop": 60500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Yanzhou, loess-plateau fort on the Song and Xia border"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "huangling",
-          "name": "Huangling",
-          "lonLat": [
-            109.26,
-            35.58
-          ],
-          "pop": 40300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Qiaoshan forest and the Yellow Emperor's tomb"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "jingbian",
-          "name": "Jingbian",
-          "lonLat": [
-            108.79,
-            37.6
-          ],
-          "pop": 40300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Tongwan, the Xia people's old capital"
+          "id": "petroleum",
+          "richness": 3
         },
         {
-          "id": "yichuan",
-          "name": "Yichuan",
-          "lonLat": [
-            110.17,
-            36.05
-          ],
-          "pop": 30300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Millet and dates by the Yellow River"
+          "id": "timber",
+          "richness": 2
         },
         {
-          "id": "yanchang",
-          "name": "Yanchang",
-          "lonLat": [
-            110.01,
-            36.58
-          ],
-          "pop": 30300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "petroleum",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Black oil seeps noted in the 1050s"
+          "id": "salt",
+          "richness": 2
         },
         {
-          "id": "ganquan",
-          "name": "Ganquan",
-          "lonLat": [
-            109.35,
-            36.28
-          ],
-          "pop": 24200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Hills of millet and herds"
+          "id": "fruit",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -730,115 +316,30 @@
       "id": "yulin",
       "name": "Yulin",
       "terrain": "steppe",
-      "capital": "yulin",
-      "towns": [
-        {
-          "id": "yulin",
-          "name": "Yulin",
-          "lonLat": [
-            109.74,
-            38.29
-          ],
-          "pop": 50400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 3
-            }
-          ],
-          "note": "Frontier garrison where the desert meets the loess"
-        },
-        {
-          "id": "suide",
-          "name": "Suide",
-          "lonLat": [
-            110.26,
-            37.5
-          ],
-          "pop": 50400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Suizhou, gate on the Wuding River"
-        },
-        {
-          "id": "mizhi",
-          "name": "Mizhi",
-          "lonLat": [
-            110.18,
-            37.76
-          ],
-          "pop": 40300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Millet valleys, famed for beauties"
-        },
-        {
-          "id": "shenmu",
-          "name": "Shenmu",
-          "lonLat": [
-            110.5,
-            38.83
-          ],
-          "pop": 30300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 5
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Coal outcrops on the Ordos edge"
-        },
-        {
-          "id": "fugu",
-          "name": "Fugu",
-          "lonLat": [
-            111.065,
-            39.035
-          ],
-          "pop": 30300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Hills of coal on the river's western bank"
-        }
+      "seat": [
+        109.74,
+        38.29
       ],
-      "landmarks": []
+      "pop": 201700,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "coal",
+          "richness": 5
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "horses",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

@@ -9,130 +9,78 @@
       "id": "ayodhya",
       "name": "Ayodhya",
       "terrain": "plains",
-      "capital": "ayodhya",
-      "towns": [
-        {
-          "id": "ayodhya",
-          "name": "Ayodhya",
-          "lonLat": [
-            82.2,
-            26.8
-          ],
-          "pop": 352000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Saket, city of Rama, a Hindu pilgrim center"
-        }
+      "seat": [
+        82.2,
+        26.8
       ],
-      "landmarks": []
+      "pop": 352000,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "rice",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "bahraich",
       "name": "Bahraich",
       "terrain": "plains",
-      "capital": "bahraich",
-      "towns": [
+      "seat": [
+        81.6,
+        27.57
+      ],
+      "pop": 299200,
+      "slots": 5,
+      "resources": [
         {
-          "id": "bahraich",
-          "name": "Bahraich",
-          "lonLat": [
-            81.6,
-            27.57
-          ],
-          "pop": 193600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Terai forest edge on the Ghaghara"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "sravasti",
-          "name": "Shravasti",
-          "lonLat": [
-            82.05,
-            27.51
-          ],
-          "pop": 105600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Jetavana ruins, abandoned city of the Buddha"
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "rice",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "basti",
       "name": "Basti",
       "terrain": "plains",
-      "capital": "basti-seat",
-      "towns": [
-        {
-          "id": "basti-seat",
-          "name": "Basti",
-          "lonLat": [
-            82.79,
-            26.79
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        82.79,
+        26.79
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "gorakhpur",
       "name": "Gorakhpur",
       "terrain": "plains",
-      "capital": "gorakhpur",
-      "towns": [
+      "seat": [
+        83.37,
+        26.76
+      ],
+      "pop": 220000,
+      "slots": 4,
+      "resources": [
         {
-          "id": "gorakhpur",
-          "name": "Gorakhpur",
-          "lonLat": [
-            83.37,
-            26.76
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Natha yogi seat"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 3
         }
       ],
       "landmarks": [

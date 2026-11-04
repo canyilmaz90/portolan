@@ -3,97 +3,38 @@
   "id": "tibet",
   "name": "Tibet",
   "holder": "phagmodrupa",
-  "capital": "tsetang",
+  "capital": "lhokha",
   "counties": [
     {
       "id": "lhasa",
       "name": "Lhasa",
       "terrain": "plateau",
-      "capital": "lhasa",
-      "towns": [
+      "seat": [
+        91.14,
+        29.65
+      ],
+      "pop": 108900,
+      "slots": 7,
+      "resources": [
         {
-          "id": "lhasa",
-          "name": "Lhasa",
-          "lonLat": [
-            91.14,
-            29.65
-          ],
-          "pop": 40300,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Rasa, with the Jokhang temple of the old Tibetan kings"
+          "id": "livestock",
+          "richness": 4
         },
         {
-          "id": "damxung",
-          "name": "Damxung",
-          "lonLat": [
-            91.1,
-            30.48
-          ],
-          "pop": 24200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "High pastures below Nyenchen Tanglha"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "nagqu",
-          "name": "Nagqu",
-          "lonLat": [
-            92.05,
-            31.48
-          ],
-          "pop": 24200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Nomad country of the northern plateau"
+          "id": "wool",
+          "richness": 2
         },
         {
-          "id": "lhunze",
-          "name": "Lhünzê",
-          "lonLat": [
-            92.47,
-            28.4
-          ],
-          "pop": 20200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Southern border valleys toward Bhutan"
+          "id": "furs",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -123,91 +64,24 @@
       "id": "lhokha",
       "name": "Lhokha",
       "terrain": "plateau",
-      "capital": "tsetang",
-      "towns": [
+      "seat": [
+        91.77,
+        29.26
+      ],
+      "pop": 191600,
+      "slots": 7,
+      "resources": [
         {
-          "id": "tsetang",
-          "name": "Tsetang",
-          "lonLat": [
-            91.77,
-            29.26
-          ],
-          "pop": 80700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Yarlung valley, cradle of the Tibetan kings"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "medro-gongkar",
-          "name": "Medro Gongkar",
-          "lonLat": [
-            91.72,
-            29.84
-          ],
-          "pop": 40300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Barley terraces of the Kyichu valley"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "lhunzhub",
-          "name": "Lhünzhub",
-          "lonLat": [
-            91.65,
-            30
-          ],
-          "pop": 40300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Valley of barley and yaks"
-        },
-        {
-          "id": "samye",
-          "name": "Samye",
-          "lonLat": [
-            91.5,
-            29.32
-          ],
-          "pop": 30300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Tibet's first monastery and its fields"
+          "id": "wool",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -227,112 +101,28 @@
       "id": "nyingchi",
       "name": "Nyingchi",
       "terrain": "forest",
-      "capital": "nyingchi",
-      "towns": [
+      "seat": [
+        94.36,
+        29.65
+      ],
+      "pop": 70600,
+      "slots": 7,
+      "resources": [
         {
-          "id": "nyingchi",
-          "name": "Nyingchi",
-          "lonLat": [
-            94.36,
-            29.65
-          ],
-          "pop": 20200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Forest at the Nyang River's mouth"
+          "id": "timber",
+          "richness": 4
         },
         {
-          "id": "bomi",
-          "name": "Bomi",
-          "lonLat": [
-            95.77,
-            29.86
-          ],
-          "pop": 16100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Pomi, forests and glaciers of the Kham edge"
+          "id": "fruit",
+          "richness": 2
         },
         {
-          "id": "gongbogyamda",
-          "name": "Gongbo'gyamda",
-          "lonLat": [
-            93.25,
-            30
-          ],
-          "pop": 16100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Kongpo, home of Bon religion"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "mainling",
-          "name": "Mainling",
-          "lonLat": [
-            94.21,
-            29.23
-          ],
-          "pop": 12100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Lower Yarlung barley and woods"
-        },
-        {
-          "id": "medog",
-          "name": "Mêdog",
-          "lonLat": [
-            95.33,
-            29.32
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Jungle gorge of the Yarlung bend"
+          "id": "grain",
+          "richness": 2
         }
       ],
       "landmarks": [

@@ -3,55 +3,30 @@
   "id": "tochpan",
   "name": "Totonacapan and Sierra Norte",
   "holder": "aztecs",
-  "capital": "papantla",
+  "capital": "totonacapan",
   "counties": [
     {
       "id": "sierra-norte-de-puebla",
       "name": "Sierra Norte de Puebla",
       "terrain": "plateau",
-      "capital": "teziutlan",
-      "towns": [
+      "seat": [
+        -97.36,
+        19.82
+      ],
+      "pop": 103200,
+      "slots": 5,
+      "resources": [
         {
-          "id": "teziutlan",
-          "name": "Teziutlán",
-          "lonLat": [
-            -97.36,
-            19.82
-          ],
-          "pop": 51600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Forested northern sierra"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "zacatlan",
-          "name": "Zacatlán",
-          "lonLat": [
-            -97.96,
-            19.93
-          ],
-          "pop": 51600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Highland orchards and woods"
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "maize",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -71,91 +46,32 @@
       "id": "totonacapan",
       "name": "Totonacapan",
       "terrain": "plains",
-      "capital": "papantla",
-      "towns": [
+      "seat": [
+        -97.32,
+        20.45
+      ],
+      "pop": 206500,
+      "slots": 8,
+      "resources": [
         {
-          "id": "papantla",
-          "name": "Papantla",
-          "lonLat": [
-            -97.32,
-            20.45
-          ],
-          "pop": 80300,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Totonac land of vanilla and flyers"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "el-tajin",
-          "name": "El Tajín",
-          "lonLat": [
-            -97.38,
-            20.45
-          ],
-          "pop": 45900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 2
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "City of the thunder gods"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "misantla",
-          "name": "Misantla",
-          "lonLat": [
-            -96.85,
-            19.93
-          ],
-          "pop": 45900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Northern sierra town"
+          "id": "petroleum",
+          "richness": 3
         },
         {
-          "id": "poza-rica",
-          "name": "Poza Rica",
-          "lonLat": [
-            -97.46,
-            20.53
-          ],
-          "pop": 34400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "petroleum",
-              "richness": 3
-            }
-          ],
-          "note": "Oil beneath the coastal plain"
+          "id": "cotton",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 2
         }
       ],
       "landmarks": [

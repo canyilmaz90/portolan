@@ -3,120 +3,38 @@
   "id": "blambangan",
   "name": "Blambangan",
   "holder": "majapahit",
-  "capital": "banyuwangi",
+  "capital": "blambangan",
   "counties": [
     {
       "id": "blambangan",
       "name": "Blambangan",
       "terrain": "jungle",
-      "capital": "banyuwangi",
-      "towns": [
+      "seat": [
+        114.37,
+        -8.22
+      ],
+      "pop": 263000,
+      "slots": 8,
+      "port": [
+        114.37,
+        -8.22
+      ],
+      "resources": [
         {
-          "id": "banyuwangi",
-          "name": "Banyuwangi",
-          "lonLat": [
-            114.37,
-            -8.22
-          ],
-          "pop": 67900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "port": true,
-          "note": "Blambangan, the eastern tip's port"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "lumajang",
-          "name": "Lumajang",
-          "lonLat": [
-            113.165,
-            -8.095
-          ],
-          "pop": 67900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Plain below Semeru"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "genteng",
-          "name": "Genteng",
-          "lonLat": [
-            114.15,
-            -8.37
-          ],
-          "pop": 42400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Fields below the Ijen hills"
+          "id": "timber",
+          "richness": 2
         },
         {
-          "id": "muncar",
-          "name": "Muncar",
-          "lonLat": [
-            114.33,
-            -8.43
-          ],
-          "pop": 42400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "rice",
-              "richness": 1
-            }
-          ],
-          "port": true,
-          "note": "Fishing village on the strait"
-        },
-        {
-          "id": "rogojampi",
-          "name": "Rogojampi",
-          "lonLat": [
-            114.3,
-            -8.32
-          ],
-          "pop": 42400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "sugar",
-              "richness": 1
-            }
-          ],
-          "note": "Plain between sea and mountains"
+          "id": "sugar",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -136,31 +54,22 @@
       "id": "malang",
       "name": "Malang",
       "terrain": "plains",
-      "capital": "malang",
-      "towns": [
-        {
-          "id": "malang",
-          "name": "Malang",
-          "lonLat": [
-            112.63,
-            -7.98
-          ],
-          "pop": 135800,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Cool highland basin of the Singhasari"
-        }
+      "seat": [
+        112.63,
+        -7.98
       ],
-      "landmarks": []
+      "pop": 135800,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 4
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

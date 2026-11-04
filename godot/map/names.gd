@@ -115,24 +115,23 @@ func set_mode(mode: WorldMap.Mode) -> void:
 	_mode = mode
 
 
-## Names the ports on the chart: each port town ({names, county, lon_lat, pop, port}, SimHost.towns) the coast field
+## Names the ports on the chart: each county's harbor ({names, seat, port, pop}, SimHost.seats) the coast field
 ## (`coast`, as Terrain reads it) has room for, at each of the three sizes.
-func place_ports(map: WorldMap, towns: Dictionary, coast: PackedByteArray) -> void:
+func place_ports(map: WorldMap, seats: Dictionary, coast: PackedByteArray) -> void:
 	var error := placer.load_coast(coast, map.width, map.height, Terrain.COAST_ZERO, Terrain.COAST_STEPS)
 	if error:
 		push_error("names: " + error)
 		return
-	var town_names: PackedStringArray = towns.names
-	var pops: PackedInt32Array = towns.pop
-	var ports: PackedInt32Array = towns.port
-	var lon_lat: PackedVector2Array = towns.lon_lat
+	var town_names: PackedStringArray = seats.names
+	var pops: PackedInt32Array = seats.pop
+	var lon_lat: PackedVector2Array = seats.port
 	var which := PackedInt32Array()
 	var at := PackedVector2Array()
 	var lengths := PackedFloat32Array()
 	var weights := PackedFloat32Array()
 	var cap: float = _fonts[Kind.PORT_NEAR].get_ascent(MSDF_SIZE) * 0.68
 	for i in pops.size():
-		if ports[i] == 0:
+		if is_nan(lon_lat[i].x):
 			continue
 		which.append(i)
 		at.append(map.project(lon_lat[i].x, lon_lat[i].y))

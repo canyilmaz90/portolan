@@ -9,294 +9,151 @@
       "id": "como",
       "name": "Como",
       "terrain": "mountains",
-      "capital": "como",
-      "towns": [
+      "seat": [
+        9.09,
+        45.81
+      ],
+      "pop": 53400,
+      "slots": 5,
+      "resources": [
         {
-          "id": "como",
-          "name": "Como",
-          "lonLat": [
-            9.09,
-            45.81
-          ],
-          "pop": 44100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Lake city and gateway to the Alps"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "bellagio",
-          "name": "Bellagio",
-          "lonLat": [
-            9.26,
-            45.99
-          ],
-          "pop": 9300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Lake shore"
+          "id": "silk",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        },
+        {
+          "id": "olive-oil",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "lecco",
       "name": "Lecco",
       "terrain": "mountains",
-      "capital": "lecco",
-      "towns": [
-        {
-          "id": "lecco",
-          "name": "Lecco",
-          "lonLat": [
-            9.4,
-            45.86
-          ],
-          "pop": 18600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Lake Como's iron works"
-        }
+      "seat": [
+        9.4,
+        45.86
       ],
-      "landmarks": []
+      "pop": 18600,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "iron",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "lodi",
       "name": "Lodi",
       "terrain": "plains",
-      "capital": "lodi",
-      "towns": [
-        {
-          "id": "lodi",
-          "name": "Lodi",
-          "lonLat": [
-            9.5,
-            45.31
-          ],
-          "pop": 31000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Adda crossing"
-        }
+      "seat": [
+        9.5,
+        45.31
       ],
-      "landmarks": []
+      "pop": 31000,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "milan",
       "name": "Milan",
       "terrain": "plains",
-      "capital": "milan",
-      "towns": [
-        {
-          "id": "milan",
-          "name": "Milan",
-          "lonLat": [
-            9.19,
-            45.46
-          ],
-          "pop": 250700,
-          "slots": 8,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 1
-            },
-            {
-              "id": "silk",
-              "richness": 1
-            }
-          ],
-          "note": "Archbishopric, Italy's largest city after Rome"
-        },
-        {
-          "id": "monza",
-          "name": "Monza",
-          "lonLat": [
-            9.27,
-            45.58
-          ],
-          "pop": 31000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            }
-          ],
-          "note": "Palace and treasury of Queen Theodelinda"
-        },
-        {
-          "id": "legnano",
-          "name": "Legnano",
-          "lonLat": [
-            8.91,
-            45.6
-          ],
-          "pop": 18600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            }
-          ],
-          "note": "Olona crossing"
-        },
-        {
-          "id": "abbiategrasso",
-          "name": "Abbiategrasso",
-          "lonLat": [
-            8.92,
-            45.4
-          ],
-          "pop": 15500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Naviglio farms"
-        }
+      "seat": [
+        9.19,
+        45.46
       ],
-      "landmarks": []
+      "pop": 315800,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "flax",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 1
+        },
+        {
+          "id": "silk",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "valtellina",
       "name": "Valtellina",
       "terrain": "mountains",
-      "capital": "sondrio",
-      "towns": [
+      "seat": [
+        9.87,
+        46.17
+      ],
+      "pop": 24800,
+      "slots": 5,
+      "resources": [
         {
-          "id": "sondrio",
-          "name": "Sondrio",
-          "lonLat": [
-            9.87,
-            46.17
-          ],
-          "pop": 12400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Valtellina"
+          "id": "wine",
+          "richness": 3
         },
         {
-          "id": "chiavenna",
-          "name": "Chiavenna",
-          "lonLat": [
-            9.4,
-            46.32
-          ],
-          "pop": 12400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Pass road"
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "varese",
       "name": "Varese",
       "terrain": "mountains",
-      "capital": "varese",
-      "towns": [
-        {
-          "id": "varese",
-          "name": "Varese",
-          "lonLat": [
-            8.82,
-            45.82
-          ],
-          "pop": 18600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Insubrian lake country"
-        }
+      "seat": [
+        8.82,
+        45.82
       ],
-      "landmarks": []
+      "pop": 18600,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

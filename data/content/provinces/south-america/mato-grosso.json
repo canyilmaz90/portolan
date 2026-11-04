@@ -3,235 +3,46 @@
   "id": "mato-grosso",
   "name": "Mato Grosso",
   "holder": null,
-  "capital": "corumba-brazil",
+  "capital": "mato-grosso-do-sul",
   "counties": [
     {
       "id": "cuiaba",
       "name": "Cuiabá",
       "terrain": "plateau",
-      "capital": "cuiaba-brazil",
-      "towns": [
+      "seat": [
+        -56.1,
+        -15.6
+      ],
+      "pop": 129700,
+      "slots": 11,
+      "resources": [
         {
-          "id": "cuiaba-brazil",
-          "name": "Cuiabá",
-          "lonLat": [
-            -56.1,
-            -15.6
-          ],
-          "pop": 23700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Bororo and Guató lands on the upper Paraguay"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "caceres-brazil",
-          "name": "Cáceres",
-          "lonLat": [
-            -57.68,
-            -16.07
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Paraguay river at the edge of the Pantanal"
+          "id": "gems",
+          "richness": 4
         },
         {
-          "id": "rondonopolis-brazil",
-          "name": "Rondonópolis",
-          "lonLat": [
-            -54.64,
-            -16.47
-          ],
-          "pop": 19000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Bororo cerrado"
+          "id": "gold",
+          "richness": 3
         },
         {
-          "id": "pocone",
-          "name": "Poconé",
-          "lonLat": [
-            -56.62,
-            -16.26
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Pantanal gold"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "diamantino",
-          "name": "Diamantino",
-          "lonLat": [
-            -56.44,
-            -14.4
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gems",
-              "richness": 4
-            },
-            {
-              "id": "gold",
-              "richness": 1
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Diamond-bearing gravels"
+          "id": "stone",
+          "richness": 3
         },
         {
-          "id": "chapada-dos-guimaraes",
-          "name": "Chapada dos Guimarães",
-          "lonLat": [
-            -55.75,
-            -15.46
-          ],
-          "pop": 9500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Sandstone plateau"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "barra-do-garcas",
-          "name": "Barra do Garças",
-          "lonLat": [
-            -52.26,
-            -15.89
-          ],
-          "pop": 9500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "gems",
-              "richness": 1
-            }
-          ],
-          "note": "Bororo and Xavante on the Araguaia"
-        },
-        {
-          "id": "campo-novo-do-parecis",
-          "name": "Campo Novo do Parecis",
-          "lonLat": [
-            -57.89,
-            -13.66
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Paresí chiefdoms of the Parecis plateau"
-        },
-        {
-          "id": "nova-xavantina",
-          "name": "Nova Xavantina",
-          "lonLat": [
-            -52.35,
-            -14.67
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 1
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Xavante cerrado"
-        },
-        {
-          "id": "agua-boa-brazil",
-          "name": "Água Boa",
-          "lonLat": [
-            -52.16,
-            -14.05
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Upper Araguaia"
+          "id": "grain",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -251,221 +62,36 @@
       "id": "mato-grosso-do-sul",
       "name": "Mato Grosso do Sul",
       "terrain": "plateau",
-      "capital": "corumba-brazil",
-      "towns": [
+      "seat": [
+        -57.65,
+        -19
+      ],
+      "pop": 153500,
+      "slots": 11,
+      "resources": [
         {
-          "id": "dourados-brazil",
-          "name": "Dourados",
-          "lonLat": [
-            -54.81,
-            -22.22
-          ],
-          "pop": 23700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Guaraní-Kaiowá forests and fields"
+          "id": "fish",
+          "richness": 5
         },
         {
-          "id": "corumba-brazil",
-          "name": "Corumbá",
-          "lonLat": [
-            -57.65,
-            -19
-          ],
-          "pop": 15800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 5
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Guató fishers of the great wetland"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "ponta-pora",
-          "name": "Ponta Porã",
-          "lonLat": [
-            -55.73,
-            -22.54
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Kaiowá lands on the Paraguay border"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "aquidauana-brazil",
-          "name": "Aquidauana",
-          "lonLat": [
-            -55.79,
-            -20.47
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Terena lands"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "miranda-brazil",
-          "name": "Miranda",
-          "lonLat": [
-            -56.4,
-            -20.24
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Miranda river wetland"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "campo-grande-brazil",
-          "name": "Campo Grande",
-          "lonLat": [
-            -54.65,
-            -20.46
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Cerrado plateau of Kaiowá and Terena"
-        },
-        {
-          "id": "navirai",
-          "name": "Naviraí",
-          "lonLat": [
-            -54.2,
-            -23.06
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Guaraní forests"
-        },
-        {
-          "id": "tres-lagoas",
-          "name": "Três Lagoas",
-          "lonLat": [
-            -51.68,
-            -20.75
-          ],
-          "pop": 17400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Paraná river lands"
-        },
-        {
-          "id": "bonito-ms",
-          "name": "Bonito",
-          "lonLat": [
-            -56.48,
-            -21.12
-          ],
-          "pop": 17400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Rivers of clear water"
-        },
-        {
-          "id": "coxim-brazil",
-          "name": "Coxim",
-          "lonLat": [
-            -54.75,
-            -18.5
-          ],
-          "pop": 9500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Taquari river"
+          "id": "stone",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -485,221 +111,36 @@
       "id": "sinop-mato-grosso",
       "name": "Sinop",
       "terrain": "plateau",
-      "capital": "alta-floresta",
-      "towns": [
+      "seat": [
+        -56.09,
+        -9.88
+      ],
+      "pop": 129700,
+      "slots": 11,
+      "resources": [
         {
-          "id": "kuhikugu",
-          "name": "Kuhikugu",
-          "lonLat": [
-            -53.1,
-            -12.6
-          ],
-          "pop": 47500,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "Upper Xingu's walled \"garden cities,\" linked by roads"
+          "id": "gold",
+          "richness": 5
         },
         {
-          "id": "canarana",
-          "name": "Canarana",
-          "lonLat": [
-            -52.27,
-            -13.55
-          ],
-          "pop": 9500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "Upper Xingu approaches"
+          "id": "gems",
+          "richness": 5
         },
         {
-          "id": "alta-floresta",
-          "name": "Alta Floresta",
-          "lonLat": [
-            -56.09,
-            -9.88
-          ],
-          "pop": 9500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Rainforest of the Kayabi and Apiaká"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "juina",
-          "name": "Juína",
-          "lonLat": [
-            -58.74,
-            -11.38
-          ],
-          "pop": 9500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gems",
-              "richness": 5
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Rikbaktsa forest with diamonds"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "sorriso",
-          "name": "Sorriso",
-          "lonLat": [
-            -55.71,
-            -12.55
-          ],
-          "pop": 9500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Plateau savanna"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "aripuana",
-          "name": "Aripuanã",
-          "lonLat": [
-            -59.45,
-            -10.17
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Aripuanã river forest"
-        },
-        {
-          "id": "juara",
-          "name": "Juara",
-          "lonLat": [
-            -57.52,
-            -11.25
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Juruena forest"
-        },
-        {
-          "id": "sinop-brazil",
-          "name": "Sinop",
-          "lonLat": [
-            -55.5,
-            -11.86
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Kayabi and Mundurucu forest-cerrado"
-        },
-        {
-          "id": "lucas-do-rio-verde",
-          "name": "Lucas do Rio Verde",
-          "lonLat": [
-            -55.9,
-            -13.05
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 1
-            }
-          ],
-          "note": "Plateau grasslands"
-        },
-        {
-          "id": "peixoto-de-azevedo",
-          "name": "Peixoto de Azevedo",
-          "lonLat": [
-            -54.97,
-            -10.23
-          ],
-          "pop": 12600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 5
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Forest rich in gold"
+          "id": "livestock",
+          "richness": 1
         }
       ],
       "landmarks": [

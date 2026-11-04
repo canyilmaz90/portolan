@@ -9,112 +9,32 @@
       "id": "karonga",
       "name": "Karonga",
       "terrain": "hills",
-      "capital": "karonga",
-      "towns": [
+      "seat": [
+        33.93,
+        -9.93
+      ],
+      "pop": 114900,
+      "slots": 7,
+      "resources": [
         {
-          "id": "karonga",
-          "name": "Karonga",
-          "lonLat": [
-            33.93,
-            -9.93
-          ],
-          "pop": 29800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Ngonde kingdom at the lake head"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "kyungu",
-          "name": "Kyungu",
-          "lonLat": [
-            33.995,
-            -9.495
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Ngonde royal village"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "chitipa",
-          "name": "Chitipa",
-          "lonLat": [
-            33.27,
-            -9.7
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Misuku and Wandya highlands"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "rumphi",
-          "name": "Rumphi",
-          "lonLat": [
-            33.865,
-            -11.02
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Tumbuka farmers"
+          "id": "iron",
+          "richness": 2
         },
         {
-          "id": "nyika",
-          "name": "Nyika",
-          "lonLat": [
-            33.9,
-            -10.6
-          ],
-          "pop": 17000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Misty high grass plateau"
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -134,112 +54,36 @@
       "id": "mbeya",
       "name": "Mbeya",
       "terrain": "hills",
-      "capital": "mbeya",
-      "towns": [
+      "seat": [
+        33.46,
+        -8.91
+      ],
+      "pop": 170000,
+      "slots": 8,
+      "resources": [
         {
-          "id": "mbeya",
-          "name": "Mbeya",
-          "lonLat": [
-            33.46,
-            -8.91
-          ],
-          "pop": 42500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Nyakyusa-Safwa highlands"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "tukuyu",
-          "name": "Tukuyu",
-          "lonLat": [
-            33.64,
-            -9.25
-          ],
-          "pop": 42500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Rungwe farms around volcanic lakes"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "kyela",
-          "name": "Kyela",
-          "lonLat": [
-            33.81,
-            -9.58
-          ],
-          "pop": 34000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Nyakyusa lake plain"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "mbozi",
-          "name": "Mbozi",
-          "lonLat": [
-            32.93,
-            -9.1
-          ],
-          "pop": 34000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 3
-            }
-          ],
-          "note": "Nyiha smiths and iron meteorite"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "chunya",
-          "name": "Chunya",
-          "lonLat": [
-            33.43,
-            -8.54
-          ],
-          "pop": 17000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Mining and herding plateau"
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -259,94 +103,38 @@
       "id": "mzimba",
       "name": "Mzimba",
       "terrain": "hills",
-      "capital": "mzuzu",
-      "towns": [
-        {
-          "id": "mzuzu",
-          "name": "Mzuzu",
-          "lonLat": [
-            34.02,
-            -11.46
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Tumbuka plateau"
-        },
-        {
-          "id": "mzimba-town",
-          "name": "Mzimba",
-          "lonLat": [
-            33.6,
-            -11.9
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Ngoni-to-be plateau grasslands"
-        },
-        {
-          "id": "nkhata-bay",
-          "name": "Nkhata Bay",
-          "lonLat": [
-            34.29,
-            -11.6
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Lake harbor"
-        },
-        {
-          "id": "chintheche",
-          "name": "Chintheche",
-          "lonLat": [
-            34.2,
-            -11.87
-          ],
-          "pop": 12800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 1
-            }
-          ],
-          "note": "Beach villages on the lake"
-        }
+      "seat": [
+        34.02,
+        -11.46
       ],
-      "landmarks": []
+      "pop": 72400,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "rice",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

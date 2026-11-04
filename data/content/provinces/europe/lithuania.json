@@ -9,424 +9,157 @@
       "id": "alytus",
       "name": "Alytus",
       "terrain": "forest",
-      "capital": "alytus",
-      "towns": [
-        {
-          "id": "alytus",
-          "name": "Alytus",
-          "lonLat": [
-            24.04,
-            54.4
-          ],
-          "pop": 18000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Dzūkija pine forest"
-        },
-        {
-          "id": "varena",
-          "name": "Varėna",
-          "lonLat": [
-            24.57,
-            54.22
-          ],
-          "pop": 15100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "druskininkai",
-          "name": "Druskininkai",
-          "lonLat": [
-            23.97,
-            54.02
-          ],
-          "pop": 12000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Nemunas bank, salt springs"
-        }
+      "seat": [
+        24.04,
+        54.4
       ],
-      "landmarks": []
+      "pop": 45100,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "furs",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "kaunas",
       "name": "Kaunas",
       "terrain": "plains",
-      "capital": "kaunas",
-      "towns": [
-        {
-          "id": "kaunas",
-          "name": "Kaunas",
-          "lonLat": [
-            23.9,
-            54.9
-          ],
-          "pop": 24000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Where the Nemunas and Neris meet"
-        },
-        {
-          "id": "kedainiai",
-          "name": "Kėdainiai",
-          "lonLat": [
-            23.97,
-            55.29
-          ],
-          "pop": 21100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "kaisiadorys",
-          "name": "Kaišiadorys",
-          "lonLat": [
-            24.46,
-            54.87
-          ],
-          "pop": 15100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "prienai",
-          "name": "Prienai",
-          "lonLat": [
-            23.95,
-            54.63
-          ],
-          "pop": 15100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        23.9,
+        54.9
       ],
-      "landmarks": []
+      "pop": 75300,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "flax",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "marijampole",
       "name": "Marijampolė",
       "terrain": "forest",
-      "capital": "marijampole",
-      "towns": [
-        {
-          "id": "marijampole",
-          "name": "Marijampolė",
-          "lonLat": [
-            23.35,
-            54.56
-          ],
-          "pop": 21100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Sudovia"
-        }
+      "seat": [
+        23.35,
+        54.56
       ],
-      "landmarks": []
+      "pop": 21100,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "panevezys",
       "name": "Panevėžys",
       "terrain": "forest",
-      "capital": "panevezys",
-      "towns": [
+      "seat": [
+        24.36,
+        55.73
+      ],
+      "pop": 36200,
+      "slots": 5,
+      "resources": [
         {
-          "id": "panevezys",
-          "name": "Panevėžys",
-          "lonLat": [
-            24.36,
-            55.73
-          ],
-          "pop": 21100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 3
-            }
-          ],
-          "note": "Nevėžis river farms"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "rokiskis",
-          "name": "Rokiškis",
-          "lonLat": [
-            25.58,
-            55.96
-          ],
-          "pop": 15100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 3
-            }
-          ]
+          "id": "flax",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "utena",
       "name": "Utena",
       "terrain": "forest",
-      "capital": "utena",
-      "towns": [
-        {
-          "id": "utena",
-          "name": "Utena",
-          "lonLat": [
-            25.6,
-            55.5
-          ],
-          "pop": 21100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Lake Utena"
-        },
-        {
-          "id": "ukmerge",
-          "name": "Ukmergė",
-          "lonLat": [
-            24.88,
-            55.35
-          ],
-          "pop": 18000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 3
-            }
-          ],
-          "note": "Vilkmergė"
-        },
-        {
-          "id": "zarasai",
-          "name": "Zarasai",
-          "lonLat": [
-            26.25,
-            55.73
-          ],
-          "pop": 15100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Lake district"
-        },
-        {
-          "id": "ignalina",
-          "name": "Ignalina",
-          "lonLat": [
-            26.16,
-            55.34
-          ],
-          "pop": 15100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Ignalina"
-        }
+      "seat": [
+        25.6,
+        55.5
       ],
-      "landmarks": []
+      "pop": 69300,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "flax",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "vilnius",
       "name": "Vilnius",
       "terrain": "hills",
-      "capital": "vilnius",
-      "towns": [
+      "seat": [
+        25.28,
+        54.69
+      ],
+      "pop": 77900,
+      "slots": 7,
+      "resources": [
         {
-          "id": "kernave",
-          "name": "Kernavė",
-          "lonLat": [
-            24.85,
-            54.89
-          ],
-          "pop": 29900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Kernavė, hill-forts and a great trading town"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "vilnius",
-          "name": "Vilnius",
-          "lonLat": [
-            25.28,
-            54.69
-          ],
-          "pop": 18000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Where the Neris joins the Vilnia; Lithuanian hill-fort"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "trakai",
-          "name": "Trakai",
-          "lonLat": [
-            24.93,
-            54.64
-          ],
-          "pop": 18000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Trakai lakes"
-        },
-        {
-          "id": "medininkai",
-          "name": "Medininkai",
-          "lonLat": [
-            25.67,
-            54.62
-          ],
-          "pop": 12000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [

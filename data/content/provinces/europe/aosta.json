@@ -9,115 +9,30 @@
       "id": "aosta",
       "name": "Aosta",
       "terrain": "mountains",
-      "capital": "aosta",
-      "towns": [
-        {
-          "id": "aosta",
-          "name": "Aosta",
-          "lonLat": [
-            7.32,
-            45.74
-          ],
-          "pop": 17000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 3
-            }
-          ],
-          "note": "Roman Augusta Praetoria"
-        },
-        {
-          "id": "verres",
-          "name": "Verrès",
-          "lonLat": [
-            7.69,
-            45.67
-          ],
-          "pop": 5400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Lower valley"
-        },
-        {
-          "id": "saint-vincent",
-          "name": "Saint-Vincent",
-          "lonLat": [
-            7.65,
-            45.75
-          ],
-          "pop": 5400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Spa and vines"
-        },
-        {
-          "id": "cogne",
-          "name": "Cogne",
-          "lonLat": [
-            7.36,
-            45.61
-          ],
-          "pop": 4600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Iron mines of the Gran Paradiso"
-        },
-        {
-          "id": "courmayeur",
-          "name": "Courmayeur",
-          "lonLat": [
-            6.97,
-            45.79
-          ],
-          "pop": 3100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Valdigne at Mont Blanc"
-        }
+      "seat": [
+        7.32,
+        45.74
       ],
-      "landmarks": []
+      "pop": 35500,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "iron",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

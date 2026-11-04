@@ -3,49 +3,31 @@
   "id": "etchu",
   "name": "Etchū",
   "holder": "hatakeyama",
-  "capital": "imizu-seat",
+  "capital": "imizu",
   "counties": [
     {
       "id": "imizu",
       "name": "Imizu",
       "terrain": "hills",
-      "capital": "imizu-seat",
-      "towns": [
-        {
-          "id": "imizu-seat",
-          "name": "Imizu",
-          "lonLat": [
-            136.92,
-            36.44
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        136.92,
+        36.44
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "niikawa",
       "name": "Niikawa",
       "terrain": "mountains",
-      "capital": "niikawa-seat",
-      "towns": [
-        {
-          "id": "niikawa-seat",
-          "name": "Niikawa",
-          "lonLat": [
-            137.45,
-            36.59
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        137.45,
+        36.59
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

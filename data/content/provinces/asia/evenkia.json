@@ -9,411 +9,118 @@
       "id": "khatanga",
       "name": "Khatanga",
       "terrain": "tundra",
-      "capital": "khatanga",
-      "towns": [
-        {
-          "id": "khatanga",
-          "name": "Khatanga",
-          "lonLat": [
-            102.47,
-            71.98
-          ],
-          "pop": 1200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            }
-          ],
-          "note": "Nganasan hunters of the Taymyr"
-        },
-        {
-          "id": "dudinka",
-          "name": "Dudinka",
-          "lonLat": [
-            86.18,
-            69.4
-          ],
-          "pop": 1000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            }
-          ],
-          "note": "Nganasan and Dolgan country on the Yenisei"
-        },
-        {
-          "id": "novorybnaya",
-          "name": "Novorybnaya",
-          "lonLat": [
-            105.9,
-            71.8
-          ],
-          "pop": 800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Taymyr lakeshore"
-        },
-        {
-          "id": "syndassko",
-          "name": "Syndassko",
-          "lonLat": [
-            98,
-            73.4
-          ],
-          "pop": 600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Arctic coast hunters"
-        },
-        {
-          "id": "dikson",
-          "name": "Dikson",
-          "lonLat": [
-            80.51,
-            73.5
-          ],
-          "pop": 600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Kara Sea hunters"
-        }
+      "seat": [
+        102.47,
+        71.98
       ],
-      "landmarks": []
+      "pop": 4200,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "furs",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "norilsk",
       "name": "Norilsk",
       "terrain": "tundra",
-      "capital": "norilsk",
-      "towns": [
+      "seat": [
+        88.2,
+        69.35
+      ],
+      "pop": 2000,
+      "slots": 4,
+      "resources": [
         {
-          "id": "norilsk",
-          "name": "Norilsk",
-          "lonLat": [
-            88.2,
-            69.35
-          ],
-          "pop": 1200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 3
-            }
-          ],
-          "note": "Nickel-copper and coal under the tundra, unknown yet"
+          "id": "copper",
+          "richness": 3
         },
         {
-          "id": "talnakh",
-          "name": "Talnakh",
-          "lonLat": [
-            88.4,
-            69.5
-          ],
-          "pop": 800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 2
-            }
-          ],
-          "note": "Ore-rich plateau"
+          "id": "coal",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "tura",
       "name": "Tura",
       "terrain": "forest",
-      "capital": "tura",
-      "towns": [
+      "seat": [
+        100.07,
+        64.27
+      ],
+      "pop": 3200,
+      "slots": 4,
+      "resources": [
         {
-          "id": "tura",
-          "name": "Tura",
-          "lonLat": [
-            100.07,
-            64.27
-          ],
-          "pop": 1600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Evenk reindeer herders"
+          "id": "furs",
+          "richness": 3
         },
         {
-          "id": "baikit",
-          "name": "Baikit",
-          "lonLat": [
-            96.4,
-            61.68
-          ],
-          "pop": 1600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Evenk hunters on the Podkamennaya Tunguska"
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "turukhansk",
       "name": "Turukhansk",
       "terrain": "tundra",
-      "capital": "turukhansk",
-      "towns": [
-        {
-          "id": "turukhansk",
-          "name": "Turukhansk",
-          "lonLat": [
-            87.93,
-            65.8
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            }
-          ],
-          "note": "Ket and Selkup hunters at the Lower Tunguska mouth"
-        },
-        {
-          "id": "igarka",
-          "name": "Igarka",
-          "lonLat": [
-            86.58,
-            67.47
-          ],
-          "pop": 1200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Forest-tundra on the Yenisei"
-        },
-        {
-          "id": "kellog",
-          "name": "Kellog",
-          "lonLat": [
-            86.3,
-            62.5
-          ],
-          "pop": 1200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Ket hunters of the Kureyka"
-        }
+      "seat": [
+        87.93,
+        65.8
       ],
-      "landmarks": []
+      "pop": 4400,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "furs",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "yeniseysk",
       "name": "Yeniseysk",
       "terrain": "forest",
-      "capital": "yeniseysk",
-      "towns": [
-        {
-          "id": "yeniseysk",
-          "name": "Yeniseysk",
-          "lonLat": [
-            92.17,
-            58.45
-          ],
-          "pop": 6100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Taiga on the middle Yenisei"
-        },
-        {
-          "id": "lesosibirsk",
-          "name": "Lesosibirsk",
-          "lonLat": [
-            92.5,
-            58.23
-          ],
-          "pop": 5000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Pine forests at the Angara mouth"
-        },
-        {
-          "id": "boguchany",
-          "name": "Boguchany",
-          "lonLat": [
-            97.45,
-            58.38
-          ],
-          "pop": 5000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Angara river hunters"
-        },
-        {
-          "id": "kezhma",
-          "name": "Kezhma",
-          "lonLat": [
-            101.1,
-            59.1
-          ],
-          "pop": 3000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Upper Angara taiga"
-        },
-        {
-          "id": "pirovskoye",
-          "name": "Pirovskoye",
-          "lonLat": [
-            92.3,
-            59.5
-          ],
-          "pop": 3000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Hunting camps north of Yeniseysk"
-        }
+      "seat": [
+        92.17,
+        58.45
       ],
-      "landmarks": []
+      "pop": 22100,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "furs",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

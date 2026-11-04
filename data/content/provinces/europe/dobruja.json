@@ -9,135 +9,28 @@
       "id": "constanta",
       "name": "Constanța",
       "terrain": "plains",
-      "capital": "constanta",
-      "towns": [
+      "seat": [
+        28.65,
+        44.18
+      ],
+      "pop": 82100,
+      "slots": 9,
+      "port": [
+        28.65,
+        44.18
+      ],
+      "resources": [
         {
-          "id": "constanta",
-          "name": "Constanța",
-          "lonLat": [
-            28.65,
-            44.18
-          ],
-          "pop": 30400,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Tomis, Byzantine port of the Danube-delta frontier"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "mangalia",
-          "name": "Mangalia",
-          "lonLat": [
-            28.58,
-            43.82
-          ],
-          "pop": 15200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Kallatis"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "histria",
-          "name": "Histria",
-          "lonLat": [
-            28.765,
-            44.54
-          ],
-          "pop": 12200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Greek colony city, lagoon shore"
-        },
-        {
-          "id": "cernavoda",
-          "name": "Cernavodă",
-          "lonLat": [
-            28.06,
-            44.34
-          ],
-          "pop": 9100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Danube Axiopolis"
-        },
-        {
-          "id": "harsova",
-          "name": "Hârșova",
-          "lonLat": [
-            27.95,
-            44.69
-          ],
-          "pop": 9100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Carsium on the Danube"
-        },
-        {
-          "id": "murfatlar",
-          "name": "Murfatlar",
-          "lonLat": [
-            28.42,
-            44.17
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Chalk hills"
+          "id": "wine",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -157,234 +50,86 @@
       "id": "dobrich",
       "name": "Dobrich",
       "terrain": "plains",
-      "capital": "dobrich",
-      "towns": [
-        {
-          "id": "dobrich",
-          "name": "Dobrich",
-          "lonLat": [
-            27.83,
-            43.57
-          ],
-          "pop": 24300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Black Sea steppe of the first Bulgarian empire"
-        },
-        {
-          "id": "balchik",
-          "name": "Balchik",
-          "lonLat": [
-            28.16,
-            43.41
-          ],
-          "pop": 12200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Krounoi, white cliffs of the sea"
-        },
-        {
-          "id": "kavarna",
-          "name": "Kavarna",
-          "lonLat": [
-            28.34,
-            43.43
-          ],
-          "pop": 9100,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Bizone coast"
-        },
-        {
-          "id": "tervel",
-          "name": "Tervel",
-          "lonLat": [
-            27.4,
-            43.75
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 1
-            }
-          ],
-          "note": "Plateau farmland"
-        }
+      "seat": [
+        27.83,
+        43.57
       ],
-      "landmarks": []
+      "pop": 51700,
+      "slots": 7,
+      "port": [
+        28.16,
+        43.41
+      ],
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "wine",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "silistra",
       "name": "Silistra",
       "terrain": "plains",
-      "capital": "silistra",
-      "towns": [
-        {
-          "id": "silistra",
-          "name": "Silistra",
-          "lonLat": [
-            27.255,
-            44.12
-          ],
-          "pop": 30400,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Dristra, the Danube fortress where Sviatoslav was besieged"
-        }
+      "seat": [
+        27.255,
+        44.12
       ],
-      "landmarks": []
+      "pop": 30400,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "tulcea",
       "name": "Tulcea",
       "terrain": "marsh",
-      "capital": "tulcea",
-      "towns": [
+      "seat": [
+        28.8,
+        45.18
+      ],
+      "pop": 44400,
+      "slots": 7,
+      "port": [
+        29.65,
+        45.16
+      ],
+      "resources": [
         {
-          "id": "tulcea",
-          "name": "Tulcea",
-          "lonLat": [
-            28.8,
-            45.18
-          ],
-          "pop": 18200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Aegyssus at the head of the Danube Delta"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "isaccea",
-          "name": "Isaccea",
-          "lonLat": [
-            28.46,
-            45.27
-          ],
-          "pop": 9100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Noviodunum"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "babadag",
-          "name": "Babadag",
-          "lonLat": [
-            28.7,
-            44.89
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Uplands behind the lagoons"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "macin",
-          "name": "Măcin",
-          "lonLat": [
-            28.13,
-            45.25
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Granite hills near the Danube"
-        },
-        {
-          "id": "sulina",
-          "name": "Sulina",
-          "lonLat": [
-            29.65,
-            45.16
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            }
-          ],
-          "note": "Delta mouth"
+          "id": "stone",
+          "richness": 2
         }
       ],
       "landmarks": [

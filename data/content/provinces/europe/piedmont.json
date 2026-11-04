@@ -9,265 +9,143 @@
       "id": "biella",
       "name": "Biella",
       "terrain": "plains",
-      "capital": "biella",
-      "towns": [
-        {
-          "id": "biella",
-          "name": "Biella",
-          "lonLat": [
-            8.05,
-            45.57
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Cervo valley wool"
-        }
+      "seat": [
+        8.05,
+        45.57
       ],
-      "landmarks": []
+      "pop": 17000,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "wool",
+          "richness": 4
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "ivrea",
       "name": "Ivrea",
       "terrain": "hills",
-      "capital": "ivrea",
-      "towns": [
-        {
-          "id": "ivrea",
-          "name": "Ivrea",
-          "lonLat": [
-            7.87,
-            45.47
-          ],
-          "pop": 22400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Arduin's march, Ivrea royal seat"
-        }
+      "seat": [
+        7.87,
+        45.47
       ],
-      "landmarks": []
+      "pop": 22400,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "pinerolo",
       "name": "Pinerolo",
       "terrain": "hills",
-      "capital": "pinerolo",
-      "towns": [
-        {
-          "id": "pinerolo",
-          "name": "Pinerolo",
-          "lonLat": [
-            7.33,
-            44.89
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Chisone valley"
-        }
+      "seat": [
+        7.33,
+        44.89
       ],
-      "landmarks": []
+      "pop": 17000,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "susa",
       "name": "Susa",
       "terrain": "hills",
-      "capital": "susa",
-      "towns": [
+      "seat": [
+        7.05,
+        45.14
+      ],
+      "pop": 27800,
+      "slots": 5,
+      "resources": [
         {
-          "id": "susa",
-          "name": "Susa",
-          "lonLat": [
-            7.05,
-            45.14
-          ],
-          "pop": 19300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Alpine gateway of the Alpine margraves"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "santambrogio",
-          "name": "Sant'Ambrogio",
-          "lonLat": [
-            7.34,
-            45.1
-          ],
-          "pop": 8500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Sacra di San Michele abbey"
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "turin",
       "name": "Turin",
       "terrain": "hills",
-      "capital": "turin",
-      "towns": [
-        {
-          "id": "turin",
-          "name": "Turin",
-          "lonLat": [
-            7.69,
-            45.07
-          ],
-          "pop": 44900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Roman Augusta Taurinorum, Susa march"
-        },
-        {
-          "id": "chieri",
-          "name": "Chieri",
-          "lonLat": [
-            7.82,
-            45.01
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Piedmont hills"
-        },
-        {
-          "id": "carignano",
-          "name": "Carignano",
-          "lonLat": [
-            7.68,
-            44.91
-          ],
-          "pop": 10800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Po plain"
-        }
+      "seat": [
+        7.69,
+        45.07
       ],
-      "landmarks": []
+      "pop": 72700,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "vercelli",
       "name": "Vercelli",
       "terrain": "plains",
-      "capital": "vercelli",
-      "towns": [
+      "seat": [
+        8.42,
+        45.32
+      ],
+      "pop": 41800,
+      "slots": 5,
+      "resources": [
         {
-          "id": "vercelli",
-          "name": "Vercelli",
-          "lonLat": [
-            8.42,
-            45.32
-          ],
-          "pop": 33300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Sesia crossing"
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "varallo",
-          "name": "Varallo",
-          "lonLat": [
-            8.26,
-            45.82
-          ],
-          "pop": 8500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Sesia valley"
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

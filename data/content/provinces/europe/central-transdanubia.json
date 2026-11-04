@@ -3,84 +3,47 @@
   "id": "central-transdanubia",
   "name": "Central Transdanubia",
   "holder": "hungary",
-  "capital": "esztergom",
+  "capital": "komarom-esztergom",
   "counties": [
     {
       "id": "fejer",
       "name": "Fejér",
       "terrain": "hills",
-      "capital": "szekesfehervar",
-      "towns": [
-        {
-          "id": "szekesfehervar",
-          "name": "Székesfehérvár",
-          "lonLat": [
-            18.41,
-            47.19
-          ],
-          "pop": 85100,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Stephen's coronation city and royal burial place"
-        }
+      "seat": [
+        18.41,
+        47.19
       ],
-      "landmarks": []
+      "pop": 85100,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "komarom-esztergom",
       "name": "Komárom-Esztergom",
       "terrain": "hills",
-      "capital": "esztergom",
-      "towns": [
+      "seat": [
+        18.74,
+        47.79
+      ],
+      "pop": 127700,
+      "slots": 6,
+      "resources": [
         {
-          "id": "esztergom",
-          "name": "Esztergom",
-          "lonLat": [
-            18.74,
-            47.79
-          ],
-          "pop": 106400,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Stephen's birthplace, seat of the first archbishopric"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "tata-hungary",
-          "name": "Tata",
-          "lonLat": [
-            18.32,
-            47.65
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ]
+          "id": "fish",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -100,51 +63,26 @@
       "id": "veszprem",
       "name": "Veszprém",
       "terrain": "hills",
-      "capital": "veszprem",
-      "towns": [
+      "seat": [
+        17.91,
+        47.09
+      ],
+      "pop": 59500,
+      "slots": 5,
+      "resources": [
         {
-          "id": "veszprem",
-          "name": "Veszprém",
-          "lonLat": [
-            17.91,
-            47.09
-          ],
-          "pop": 42500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Queen's city, early bishopric"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "balatonfured",
-          "name": "Balatonfüred",
-          "lonLat": [
-            17.89,
-            46.96
-          ],
-          "pop": 17000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ]
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

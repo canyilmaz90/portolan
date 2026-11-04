@@ -3,58 +3,28 @@
   "id": "hadoti",
   "name": "Hadoti",
   "holder": "mewar",
-  "capital": "kota",
+  "capital": "hadoti",
   "counties": [
     {
       "id": "hadoti",
       "name": "Hadoti",
       "terrain": "plains",
-      "capital": "kota",
-      "towns": [
+      "seat": [
+        75.84,
+        25.18
+      ],
+      "pop": 264000,
+      "slots": 5,
+      "resources": [
         {
-          "id": "kota",
-          "name": "Kota",
-          "lonLat": [
-            75.84,
-            25.18
-          ],
-          "pop": 132000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Chambal river plain"
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "bundi",
-          "name": "Bundi",
-          "lonLat": [
-            75.64,
-            25.44
-          ],
-          "pop": 132000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Hara Rajput hills"
+          "id": "stone",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

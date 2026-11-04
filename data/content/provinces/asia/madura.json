@@ -3,28 +3,19 @@
   "id": "madura",
   "name": "Madura",
   "holder": "majapahit",
-  "capital": "madura-seat",
+  "capital": "madura",
   "counties": [
     {
       "id": "madura",
       "name": "Madura",
       "terrain": "plains",
-      "capital": "madura-seat",
-      "towns": [
-        {
-          "id": "madura-seat",
-          "name": "Madura",
-          "lonLat": [
-            113.41,
-            -7.06
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        113.41,
+        -7.06
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

@@ -3,55 +3,26 @@
   "id": "mindanao",
   "name": "Mindanao",
   "holder": null,
-  "capital": "zamboanga-city",
+  "capital": "zamboanga",
   "counties": [
     {
       "id": "butuan",
       "name": "Butuan",
       "terrain": "hills",
-      "capital": "butuan",
-      "towns": [
+      "seat": [
+        125.54,
+        8.95
+      ],
+      "pop": 67900,
+      "slots": 6,
+      "resources": [
         {
-          "id": "butuan",
-          "name": "Butuan",
-          "lonLat": [
-            125.54,
-            8.95
-          ],
-          "pop": 50900,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 4
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Rajahnate of Butuan, a gold-working trade power that sent envoys to Song China in 1001"
+          "id": "gold",
+          "richness": 4
         },
         {
-          "id": "cabadbaran",
-          "name": "Cabadbaran",
-          "lonLat": [
-            125.545,
-            9.12
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Agusan's lower valley"
+          "id": "rice",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -71,273 +42,69 @@
       "id": "cotabato",
       "name": "Cotabato",
       "terrain": "plains",
-      "capital": "cotabato-city",
-      "towns": [
-        {
-          "id": "cotabato-city",
-          "name": "Cotabato",
-          "lonLat": [
-            124.25,
-            7.22
-          ],
-          "pop": 30600,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Mouth of the Pulangi river, Maguindanao"
-        },
-        {
-          "id": "kidapawan",
-          "name": "Kidapawan",
-          "lonLat": [
-            125.09,
-            7.01
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Slopes of Mount Apo"
-        },
-        {
-          "id": "midsayap",
-          "name": "Midsayap",
-          "lonLat": [
-            124.53,
-            7.19
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Plains of the Pulangi"
-        },
-        {
-          "id": "dulawan",
-          "name": "Dulawan",
-          "lonLat": [
-            124.43,
-            6.96
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Upper river valley"
-        },
-        {
-          "id": "buluan",
-          "name": "Buluan",
-          "lonLat": [
-            124.8,
-            6.95
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Liguasan marsh's margins"
-        },
-        {
-          "id": "kalamansig",
-          "name": "Kalamansig",
-          "lonLat": [
-            124.055,
-            6.55
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Sultan Kudarat coast"
-        }
+      "seat": [
+        124.25,
+        7.22
       ],
-      "landmarks": []
+      "pop": 100300,
+      "slots": 8,
+      "port": [
+        124.25,
+        7.22
+      ],
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "davao",
       "name": "Davao",
       "terrain": "forest",
-      "capital": "davao-city",
-      "towns": [
+      "seat": [
+        125.46,
+        7.07
+      ],
+      "pop": 88400,
+      "slots": 8,
+      "port": [
+        126.22,
+        6.96
+      ],
+      "resources": [
         {
-          "id": "davao-city",
-          "name": "Davao",
-          "lonLat": [
-            125.46,
-            7.07
-          ],
-          "pop": 25500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Davao Gulf, home of Bagobo and Mandaya"
+          "id": "gold",
+          "richness": 4
         },
         {
-          "id": "tagum",
-          "name": "Tagum",
-          "lonLat": [
-            125.81,
-            7.45
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Hijo valley"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "mati",
-          "name": "Mati",
-          "lonLat": [
-            126.22,
-            6.96
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Pacific coast"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "malita",
-          "name": "Malita",
-          "lonLat": [
-            125.6,
-            6.41
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Davao del Sur coast"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "compostela",
-          "name": "Compostela",
-          "lonLat": [
-            126.08,
-            7.67
-          ],
-          "pop": 10200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Davao's gold hills"
-        },
-        {
-          "id": "samal",
-          "name": "Samal",
-          "lonLat": [
-            125.7,
-            7.06
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Island Garden City"
+          "id": "fruit",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -357,93 +124,28 @@
       "id": "lanao",
       "name": "Lanao",
       "terrain": "mountains",
-      "capital": "marawi",
-      "towns": [
+      "seat": [
+        124.29,
+        8
+      ],
+      "pop": 96800,
+      "slots": 7,
+      "port": [
+        124.245,
+        8.23
+      ],
+      "resources": [
         {
-          "id": "marawi",
-          "name": "Marawi",
-          "lonLat": [
-            124.29,
-            8
-          ],
-          "pop": 42400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Lake Lanao's shore, home of the Maranao"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "iligan",
-          "name": "Iligan",
-          "lonLat": [
-            124.245,
-            8.23
-          ],
-          "pop": 23800,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Bay at the foot of the Maria Cristina falls"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "tubod",
-          "name": "Tubod",
-          "lonLat": [
-            123.99,
-            8.05
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Lanao del Norte plain"
-        },
-        {
-          "id": "malabang",
-          "name": "Malabang",
-          "lonLat": [
-            124.065,
-            7.605
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Illana Bay coast"
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -463,494 +165,141 @@
       "id": "northern-mindanao",
       "name": "Northern Mindanao",
       "terrain": "plateau",
-      "capital": "cagayan-de-oro",
-      "towns": [
-        {
-          "id": "cagayan-de-oro",
-          "name": "Cagayan de Oro",
-          "lonLat": [
-            124.64,
-            8.48
-          ],
-          "pop": 30600,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Himologan, Macajalar Bay's harbor"
-        },
-        {
-          "id": "malaybalay",
-          "name": "Malaybalay",
-          "lonLat": [
-            125.13,
-            8.15
-          ],
-          "pop": 20400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Bukidnon plateau"
-        },
-        {
-          "id": "valencia-bukidnon",
-          "name": "Valencia",
-          "lonLat": [
-            125.09,
-            7.91
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Pulangi River valley"
-        },
-        {
-          "id": "gingoog",
-          "name": "Gingoog",
-          "lonLat": [
-            125.1,
-            8.82
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Misamis Oriental's coast"
-        },
-        {
-          "id": "mambajao",
-          "name": "Mambajao",
-          "lonLat": [
-            124.72,
-            9.245
-          ],
-          "pop": 10200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Camiguin, the volcanic island"
-        }
+      "seat": [
+        124.64,
+        8.48
       ],
-      "landmarks": []
+      "pop": 91800,
+      "slots": 8,
+      "port": [
+        124.64,
+        8.48
+      ],
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "south-cotabato",
       "name": "South Cotabato",
       "terrain": "plains",
-      "capital": "koronadal",
-      "towns": [
-        {
-          "id": "koronadal",
-          "name": "Koronadal",
-          "lonLat": [
-            124.85,
-            6.5
-          ],
-          "pop": 20400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Allah River valley"
-        },
-        {
-          "id": "general-santos",
-          "name": "General Santos",
-          "lonLat": [
-            125.175,
-            6.11
-          ],
-          "pop": 17000,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 5
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Tuna waters of Sarangani Bay"
-        },
-        {
-          "id": "tacurong",
-          "name": "Tacurong",
-          "lonLat": [
-            124.635,
-            6.635
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Cotabato basin"
-        },
-        {
-          "id": "lake-sebu",
-          "name": "Lake Sebu",
-          "lonLat": [
-            124.7,
-            6.28
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "T'boli people"
-        },
-        {
-          "id": "alabel",
-          "name": "Alabel",
-          "lonLat": [
-            125.29,
-            5.97
-          ],
-          "pop": 10200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Sarangani coast"
-        }
+      "seat": [
+        124.85,
+        6.5
       ],
-      "landmarks": []
+      "pop": 78200,
+      "slots": 8,
+      "port": [
+        125.175,
+        6.11
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 5
+        },
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "surigao",
       "name": "Surigao",
       "terrain": "hills",
-      "capital": "surigao",
-      "towns": [
-        {
-          "id": "surigao",
-          "name": "Surigao",
-          "lonLat": [
-            125.49,
-            9.78
-          ],
-          "pop": 20400,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Northern tip, the strait to Leyte"
-        },
-        {
-          "id": "bislig",
-          "name": "Bislig",
-          "lonLat": [
-            126.32,
-            8.21
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Pacific coast forests"
-        },
-        {
-          "id": "tandag",
-          "name": "Tandag",
-          "lonLat": [
-            126.2,
-            9.075
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Surigao del Sur's port"
-        },
-        {
-          "id": "dinagat",
-          "name": "San Jose",
-          "lonLat": [
-            125.585,
-            10.01
-          ],
-          "pop": 6800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Dinagat Island"
-        }
+      "seat": [
+        125.49,
+        9.78
       ],
-      "landmarks": []
+      "pop": 54400,
+      "slots": 7,
+      "port": [
+        125.49,
+        9.78
+      ],
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "gold",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "zamboanga",
       "name": "Zamboanga",
       "terrain": "hills",
-      "capital": "zamboanga-city",
-      "towns": [
-        {
-          "id": "zamboanga-city",
-          "name": "Zamboanga",
-          "lonLat": [
-            122.08,
-            6.91
-          ],
-          "pop": 30600,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "pearls",
-              "richness": 2
-            }
-          ],
-          "note": "Samboangan, a Subanen and Sama harbor"
-        },
-        {
-          "id": "dipolog",
-          "name": "Dipolog",
-          "lonLat": [
-            123.355,
-            8.59
-          ],
-          "pop": 20400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Zamboanga del Norte coast"
-        },
-        {
-          "id": "dapitan",
-          "name": "Dapitan",
-          "lonLat": [
-            123.43,
-            8.645
-          ],
-          "pop": 20400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Northern harbor"
-        },
-        {
-          "id": "ozamiz",
-          "name": "Ozamiz",
-          "lonLat": [
-            123.85,
-            8.15
-          ],
-          "pop": 20400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Misamis Occidental"
-        },
-        {
-          "id": "pagadian",
-          "name": "Pagadian",
-          "lonLat": [
-            123.43,
-            7.83
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Illana Bay coast"
-        },
-        {
-          "id": "ipil",
-          "name": "Ipil",
-          "lonLat": [
-            122.59,
-            7.78
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Sibugay Bay"
-        },
-        {
-          "id": "oroquieta",
-          "name": "Oroquieta",
-          "lonLat": [
-            123.8,
-            8.49
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Iligan Bay shore"
-        }
+      "seat": [
+        122.08,
+        6.91
       ],
-      "landmarks": []
+      "pop": 136000,
+      "slots": 9,
+      "port": [
+        122.08,
+        6.91
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "pearls",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

@@ -9,88 +9,24 @@
       "id": "kara",
       "name": "Kara",
       "terrain": "hills",
-      "capital": "kara",
-      "towns": [
+      "seat": [
+        1.19,
+        9.55
+      ],
+      "pop": 123700,
+      "slots": 7,
+      "resources": [
         {
-          "id": "bassar",
-          "name": "Bassar",
-          "lonLat": [
-            0.78,
-            9.25
-          ],
-          "pop": 36100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 5
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Ancient West African ironworking center"
+          "id": "iron",
+          "richness": 5
         },
         {
-          "id": "kara",
-          "name": "Kara",
-          "lonLat": [
-            1.19,
-            9.55
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "sokode",
-          "name": "Sokodé",
-          "lonLat": [
-            1.15,
-            8.98
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "niamtougou",
-          "name": "Niamtougou",
-          "lonLat": [
-            1.1,
-            9.77
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -110,70 +46,22 @@
       "id": "savanes-togo",
       "name": "Savanes (Togo)",
       "terrain": "plains",
-      "capital": "dapaong",
-      "towns": [
-        {
-          "id": "dapaong",
-          "name": "Dapaong",
-          "lonLat": [
-            0.2,
-            10.87
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "mango",
-          "name": "Mango",
-          "lonLat": [
-            0.47,
-            10.35
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "cinkasse",
-          "name": "Cinkassé",
-          "lonLat": [
-            0.02,
-            11
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        0.2,
+        10.87
       ],
-      "landmarks": []
+      "pop": 77300,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

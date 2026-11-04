@@ -32,7 +32,6 @@ ids! {
     /// The provinces of 1483 first, in content order; provinces made in the game follow, and their ids never return.
     ProvinceId;
     CountyId;
-    TownId;
     LandmarkId;
     ResourceId;
     BuildingId;

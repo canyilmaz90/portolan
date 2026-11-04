@@ -3,139 +3,50 @@
   "id": "manica",
   "name": "Manica",
   "holder": "mutapa",
-  "capital": "beira",
+  "capital": "sofala",
   "counties": [
     {
       "id": "manica",
       "name": "Manica",
       "terrain": "hills",
-      "capital": "manica-seat",
-      "towns": [
-        {
-          "id": "manica-seat",
-          "name": "Manica",
-          "lonLat": [
-            33.16,
-            -20.94
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        33.16,
+        -20.94
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "manicaland",
       "name": "Manicaland",
       "terrain": "mountains",
-      "capital": "mutare",
-      "towns": [
+      "seat": [
+        32.67,
+        -18.97
+      ],
+      "pop": 106200,
+      "slots": 7,
+      "resources": [
         {
-          "id": "mutare",
-          "name": "Mutare",
-          "lonLat": [
-            32.67,
-            -18.97
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Mutasa's Eastern Highlands"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "nyanga",
-          "name": "Nyanga",
-          "lonLat": [
-            32.74,
-            -18.22
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 3
-            }
-          ],
-          "note": "Terraced farms and stone-wall fields"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "chimanimani",
-          "name": "Chimanimani",
-          "lonLat": [
-            32.87,
-            -19.8
-          ],
-          "pop": 19100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Mountain forest"
+          "id": "stone",
+          "richness": 3
         },
         {
-          "id": "buhera",
-          "name": "Buhera",
-          "lonLat": [
-            31.43,
-            -19.33
-          ],
-          "pop": 19100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 1
-            }
-          ],
-          "note": "Dry hills"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "chipinge",
-          "name": "Chipinge",
-          "lonLat": [
-            32.62,
-            -20.19
-          ],
-          "pop": 17000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Southern highlands"
+          "id": "gold",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -155,139 +66,44 @@
       "id": "sofala",
       "name": "Sofala",
       "terrain": "plains",
-      "capital": "beira",
-      "towns": [
+      "seat": [
+        34.84,
+        -19.84
+      ],
+      "pop": 140200,
+      "slots": 8,
+      "port": [
+        34.72,
+        -20.165
+      ],
+      "resources": [
         {
-          "id": "sofala",
-          "name": "Sofala",
-          "lonLat": [
-            34.72,
-            -20.165
-          ],
-          "pop": 42500,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "ivory",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Swahili port of gold, supplied by the Zimbabwe plateau"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "gorongosa",
-          "name": "Gorongosa",
-          "lonLat": [
-            34.07,
-            -18.68
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "ivory",
-              "richness": 3
-            }
-          ],
-          "note": "Rift valley woodland"
+          "id": "gold",
+          "richness": 3
         },
         {
-          "id": "dondo",
-          "name": "Dondo",
-          "lonLat": [
-            34.74,
-            -19.6
-          ],
-          "pop": 19100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Pungwe farms"
+          "id": "ivory",
+          "richness": 3
         },
         {
-          "id": "inhaminga",
-          "name": "Inhaminga",
-          "lonLat": [
-            35,
-            -18.4
-          ],
-          "pop": 19100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "ivory",
-              "richness": 2
-            }
-          ],
-          "note": "Sena woodland"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "beira",
-          "name": "Beira",
-          "lonLat": [
-            34.84,
-            -19.84
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Pungwe estuary"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "chibabava",
-          "name": "Chibabava",
-          "lonLat": [
-            33.65,
-            -20.3
-          ],
-          "pop": 17000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 1
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Interior"
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [

@@ -11,7 +11,7 @@
       "default": null
     },
     "capital": {
-      "description": "The county of its capital in 1483; the county's capital town is the nation's.",
+      "description": "The county of its capital in 1483.",
       "type": "string"
     },
     "color": {

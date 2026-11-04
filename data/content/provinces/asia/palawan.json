@@ -3,123 +3,34 @@
   "id": "palawan",
   "name": "Palawan",
   "holder": "sulu",
-  "capital": "puerto-princesa",
+  "capital": "palawan",
   "counties": [
     {
       "id": "palawan",
       "name": "Palawan",
       "terrain": "forest",
-      "capital": "puerto-princesa",
-      "towns": [
+      "seat": [
+        118.745,
+        9.74
+      ],
+      "pop": 39100,
+      "slots": 7,
+      "port": [
+        118.745,
+        9.74
+      ],
+      "resources": [
         {
-          "id": "puerto-princesa",
-          "name": "Puerto Princesa",
-          "lonLat": [
-            118.745,
-            9.74
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Palawan's central coast"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "taytay",
-          "name": "Taytay",
-          "lonLat": [
-            119.52,
-            10.82
-          ],
-          "pop": 8500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "North Palawan's bay"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "brookes-point",
-          "name": "Brooke's Point",
-          "lonLat": [
-            117.84,
-            8.78
-          ],
-          "pop": 6800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Southern Palawan"
-        },
-        {
-          "id": "coron",
-          "name": "Coron",
-          "lonLat": [
-            120.2,
-            12.01
-          ],
-          "pop": 5100,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "pearls",
-              "richness": 2
-            }
-          ],
-          "note": "Calamian Islands"
-        },
-        {
-          "id": "roxas-palawan",
-          "name": "Roxas",
-          "lonLat": [
-            119.34,
-            10.32
-          ],
-          "pop": 5100,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Northwestern Palawan"
+          "id": "pearls",
+          "richness": 2
         }
       ],
       "landmarks": [

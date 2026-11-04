@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::content::Content;
 use crate::event::Event;
-use crate::ids::{ArmyId, BuildingId, CountyId, NationId, ProvinceId, TownId, UnitId, WarId};
+use crate::ids::{ArmyId, BuildingId, CountyId, NationId, ProvinceId, UnitId, WarId};
 use crate::military;
 use crate::rng::Rng;
 use crate::state::State;
@@ -31,10 +31,10 @@ pub enum Command {
         province: ProvinceId,
         county: CountyId,
     },
-    /// Trains regiments of a unit in one of the issuer's towns, paid for and called up now; when they're done they
-    /// join an army of the issuer's standing in its county, or form a new one (towns.rs).
+    /// Trains regiments of a unit in one of the issuer's counties, paid for and called up now; when they're done they
+    /// join an army of the issuer's standing there, or form a new one (counties.rs).
     Train {
-        town: TownId,
+        county: CountyId,
         unit: UnitId,
         count: u32,
     },
@@ -88,14 +88,14 @@ pub enum Command {
     CancelAccess {
         with: NationId,
     },
-    /// Starts a building in one of the issuer's towns (towns.rs).
+    /// Starts a building in one of the issuer's counties (counties.rs).
     Build {
-        town: TownId,
+        county: CountyId,
         building: BuildingId,
     },
-    /// Stops the building under way in a town; part of its cost comes back.
+    /// Stops the building under way in a county; part of its cost comes back.
     CancelBuild {
-        town: TownId,
+        county: CountyId,
     },
     /// Hands `count` random counties to random nations, for tests and the bench.
     DebugConquer {
@@ -148,8 +148,8 @@ pub fn validate(content: &Content, state: &State, issuer: NationId, command: &Co
             }
             Ok(())
         }
-        Command::Train { town, unit, count } => {
-            crate::towns::train_problem(content, state, issuer, *town, *unit, *count)
+        Command::Train { county, unit, count } => {
+            crate::counties::train_problem(content, state, issuer, *county, *unit, *count)
         }
         Command::MoveArmy { army, to } => {
             let a = own_army(state, issuer, *army)?;
@@ -195,14 +195,16 @@ pub fn validate(content: &Content, state: &State, issuer: NationId, command: &Co
             }
             Ok(())
         }
-        Command::Build { town, building } => crate::towns::build_problem(content, state, issuer, *town, *building),
-        Command::CancelBuild { town } => {
-            let t = content.towns.get(town.index()).ok_or("unknown town")?;
-            if state.counties[t.county.index()].holder != Some(issuer) {
-                return Err(format!("you don't hold {}", t.name));
+        Command::Build { county, building } => {
+            crate::counties::build_problem(content, state, issuer, *county, *building)
+        }
+        Command::CancelBuild { county } => {
+            let c = content.counties.get(county.index()).ok_or("unknown county")?;
+            if state.counties[county.index()].holder != Some(issuer) {
+                return Err(format!("you don't hold {}", c.name));
             }
-            if state.towns[town.index()].construction.is_none() {
-                return Err(format!("nothing is being built in {}", t.name));
+            if state.counties[county.index()].construction.is_none() {
+                return Err(format!("nothing is being built in {}", c.name));
             }
             Ok(())
         }
@@ -254,7 +256,9 @@ pub fn apply(content: &Content, state: &mut State, queued: &Queued, events: &mut
                 province: *province,
             });
         }
-        Command::Train { town, unit, count } => crate::towns::train(content, state, issuer, *town, *unit, *count),
+        Command::Train { county, unit, count } => {
+            crate::counties::train(content, state, issuer, *county, *unit, *count)
+        }
         Command::MoveArmy { army, to } => {
             let at = state.army(*army).expect("validated").county;
             let path = if at == *to {
@@ -307,8 +311,8 @@ pub fn apply(content: &Content, state: &mut State, queued: &Queued, events: &mut
             war::break_alliance(state, issuer, *with, events);
             war::send_home(content, state);
         }
-        Command::Build { town, building } => crate::towns::build(content, state, issuer, *town, *building),
-        Command::CancelBuild { town } => crate::towns::cancel(content, state, issuer, *town),
+        Command::Build { county, building } => crate::counties::build(content, state, issuer, *county, *building),
+        Command::CancelBuild { county } => crate::counties::cancel(content, state, issuer, *county),
         Command::RequestAccess { from } => war::grant_access(state, *from, issuer, events),
         Command::CancelAccess { with } => {
             war::end_access(state, issuer, *with, events);
@@ -466,26 +470,25 @@ mod tests {
         };
         let treasury = state.nations[alba.index()].treasury;
         let levy = content.unit("levy").unwrap();
-        let town = |id| content.counties[c(id).index()].capital;
         // Trained at Alba's capital, the regiments join the army standing there when they're done.
-        run(&mut state, alba, Command::Train { town: town("alba-1"), unit: levy, count: 3 }).unwrap();
+        run(&mut state, alba, Command::Train { county: c("alba-1"), unit: levy, count: 3 }).unwrap();
         assert_eq!(state.nations[alba.index()].treasury, treasury - 3 * 2_500);
         assert_eq!(
-            run(&mut state, alba, Command::Train { town: town("alba-1"), unit: levy, count: 1 }),
+            run(&mut state, alba, Command::Train { county: c("alba-1"), unit: levy, count: 1 }),
             Err("Alba One is already training".into())
         );
         for _ in 0..30 {
             state.day += 1;
-            crate::towns::construction(content, &mut state, &mut Vec::new());
+            crate::counties::construction(content, &mut state, &mut Vec::new());
         }
         let army = state.armies.iter().find(|a| a.owner == alba).unwrap().id;
         assert_eq!((state.army(army).unwrap().regiments(), state.army(army).unwrap().men), (5, 5_000));
         assert_eq!(
-            run(&mut state, alba, Command::Train { town: town("brem-1"), unit: levy, count: 1 }),
+            run(&mut state, alba, Command::Train { county: c("brem-1"), unit: levy, count: 1 }),
             Err("you don't hold Brem One".into())
         );
         assert_eq!(
-            run(&mut state, alba, Command::Train { town: town("alba-2"), unit: levy, count: 40 }),
+            run(&mut state, alba, Command::Train { county: c("alba-2"), unit: levy, count: 40 }),
             Err("Alba Two trains 1 to 4 regiments at once".into())
         );
         // Brem's land is closed to Alba in peace.

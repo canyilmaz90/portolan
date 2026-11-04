@@ -3,116 +3,44 @@
   "id": "makran",
   "name": "Makran",
   "holder": null,
-  "capital": "turbat",
+  "capital": "makran-pakistan",
   "counties": [
     {
       "id": "makran-pakistan",
       "name": "Makran",
       "terrain": "desert",
-      "capital": "turbat",
-      "towns": [
-        {
-          "id": "turbat",
-          "name": "Turbat",
-          "lonLat": [
-            63.05,
-            26
-          ],
-          "pop": 105600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Kech valley date groves"
-        },
-        {
-          "id": "gwadar",
-          "name": "Gwadar",
-          "lonLat": [
-            62.32,
-            25.12
-          ],
-          "pop": 70400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Fishing harbor on the Makran coast"
-        },
-        {
-          "id": "panjgur",
-          "name": "Panjgur",
-          "lonLat": [
-            64.09,
-            26.97
-          ],
-          "pop": 70400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Date oases of the interior"
-        },
-        {
-          "id": "pasni",
-          "name": "Pasni",
-          "lonLat": [
-            63.47,
-            25.26
-          ],
-          "pop": 52800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Fishing port"
-        },
-        {
-          "id": "jiwani",
-          "name": "Jiwani",
-          "lonLat": [
-            61.77,
-            25.05
-          ],
-          "pop": 35200,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Westernmost harbor on the Persian Gulf road"
-        }
+      "seat": [
+        63.05,
+        26
       ],
-      "landmarks": []
+      "pop": 334400,
+      "slots": 7,
+      "port": [
+        62.32,
+        25.12
+      ],
+      "resources": [
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 1
+        },
+        {
+          "id": "salt",
+          "richness": 1
+        },
+        {
+          "id": "livestock",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

@@ -9,143 +9,53 @@
       "id": "kem",
       "name": "Kem",
       "terrain": "forest",
-      "capital": "kem",
-      "towns": [
+      "seat": [
+        34.8,
+        64.95
+      ],
+      "pop": 17300,
+      "slots": 4,
+      "port": [
+        34.8,
+        64.95
+      ],
+      "resources": [
         {
-          "id": "kem",
-          "name": "Kem",
-          "lonLat": [
-            34.8,
-            64.95
-          ],
-          "pop": 10800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Pomor-Karelian settlement at the Kem's mouth"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "belomorsk",
-          "name": "Belomorsk",
-          "lonLat": [
-            34.78,
-            64.53
-          ],
-          "pop": 6500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Karelian White Sea shore, on Sumsky's coast"
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "medvezhyegorsk",
       "name": "Medvezhyegorsk",
       "terrain": "forest",
-      "capital": "medvezhyegorsk",
-      "towns": [
+      "seat": [
+        34.47,
+        62.9
+      ],
+      "pop": 34500,
+      "slots": 7,
+      "resources": [
         {
-          "id": "povenets",
-          "name": "Povenets",
-          "lonLat": [
-            34.8,
-            62.85
-          ],
-          "pop": 10800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Povenets, route to the White Sea"
+          "id": "timber",
+          "richness": 4
         },
         {
-          "id": "kondopoga",
-          "name": "Kondopoga",
-          "lonLat": [
-            34.28,
-            62.2
-          ],
-          "pop": 8600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "On Onega's Kondopoga Bay; marble and granite"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "medvezhyegorsk",
-          "name": "Medvezhyegorsk",
-          "lonLat": [
-            34.47,
-            62.9
-          ],
-          "pop": 8600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "On Onega's Povenets Bay"
-        },
-        {
-          "id": "segezha",
-          "name": "Segezha",
-          "lonLat": [
-            34.31,
-            63.74
-          ],
-          "pop": 6500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
+          "id": "stone",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -165,164 +75,69 @@
       "id": "petrozavodsk",
       "name": "Petrozavodsk",
       "terrain": "forest",
-      "capital": "petrozavodsk",
-      "towns": [
-        {
-          "id": "olonets",
-          "name": "Olonets",
-          "lonLat": [
-            32.97,
-            60.98
-          ],
-          "pop": 25900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Aunus, Livvi Karelian plains"
-        },
-        {
-          "id": "petrozavodsk",
-          "name": "Petrozavodsk",
-          "lonLat": [
-            34.35,
-            61.78
-          ],
-          "pop": 6500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Onega's west shore; Karelian bog-iron, the Shuya, 18th century city"
-        },
-        {
-          "id": "pryazha",
-          "name": "Pryazha",
-          "lonLat": [
-            33.5,
-            61.7
-          ],
-          "pop": 6500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        34.35,
+        61.78
       ],
-      "landmarks": []
+      "pop": 38900,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        },
+        {
+          "id": "flax",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "sortavala",
       "name": "Sortavala",
       "terrain": "hills",
-      "capital": "sortavala",
-      "towns": [
+      "seat": [
+        30.7,
+        61.7
+      ],
+      "pop": 38800,
+      "slots": 7,
+      "resources": [
         {
-          "id": "sortavala",
-          "name": "Sortavala",
-          "lonLat": [
-            30.7,
-            61.7
-          ],
-          "pop": 12900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 3
-            }
-          ],
-          "note": "Karelians on Ladoga's north shore"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "lahdenpohja",
-          "name": "Lahdenpohja",
-          "lonLat": [
-            30.2,
-            61.52
-          ],
-          "pop": 10800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ]
+          "id": "stone",
+          "richness": 3
         },
         {
-          "id": "pitkyaranta",
-          "name": "Pitkäranta",
-          "lonLat": [
-            31.48,
-            61.57
-          ],
-          "pop": 8600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "copper",
-              "richness": 2
-            }
-          ],
-          "note": "Ladoga shore with copper and tin ores"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "suojarvi",
-          "name": "Suojärvi",
-          "lonLat": [
-            32.43,
-            62.1
-          ],
-          "pop": 6500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "copper",
+          "richness": 2
+        },
+        {
+          "id": "furs",
+          "richness": 2
         }
       ],
       "landmarks": [

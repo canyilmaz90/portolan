@@ -3,95 +3,30 @@
   "id": "kakheti",
   "name": "Kakheti",
   "holder": "kakheti",
-  "capital": "telavi",
+  "capital": "kakheti",
   "counties": [
     {
       "id": "dusheti",
       "name": "Dusheti",
       "terrain": "mountains",
-      "capital": "dusheti",
-      "towns": [
+      "seat": [
+        44.7,
+        42.08
+      ],
+      "pop": 21500,
+      "slots": 6,
+      "resources": [
         {
-          "id": "dusheti",
-          "name": "Dusheti",
-          "lonLat": [
-            44.7,
-            42.08
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "tianeti",
-          "name": "Tianeti",
-          "lonLat": [
-            44.96,
-            42.11
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 2
         },
         {
-          "id": "pasanauri",
-          "name": "Pasanauri",
-          "lonLat": [
-            44.69,
-            42.35
-          ],
-          "pop": 4400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Aragvi gorge"
-        },
-        {
-          "id": "stepantsminda",
-          "name": "Stepantsminda",
-          "lonLat": [
-            44.64,
-            42.66
-          ],
-          "pop": 3500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 1
-            }
-          ],
-          "note": "Under Kazbek, the Darial road"
+          "id": "stone",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -111,158 +46,53 @@
       "id": "hereti",
       "name": "Hereti",
       "terrain": "mountains",
-      "capital": "zaqatala",
-      "towns": [
-        {
-          "id": "zaqatala",
-          "name": "Zaqatala",
-          "lonLat": [
-            46.64,
-            41.63
-          ],
-          "pop": 14200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "qakh",
-          "name": "Qakh",
-          "lonLat": [
-            46.92,
-            41.42
-          ],
-          "pop": 12600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "balakan",
-          "name": "Balakan",
-          "lonLat": [
-            46.4,
-            41.71
-          ],
-          "pop": 11000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        46.64,
+        41.63
       ],
-      "landmarks": []
+      "pop": 37800,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "kakheti",
       "name": "Kakheti",
       "terrain": "hills",
-      "capital": "telavi",
-      "towns": [
+      "seat": [
+        45.47,
+        41.92
+      ],
+      "pop": 55600,
+      "slots": 8,
+      "resources": [
         {
-          "id": "telavi",
-          "name": "Telavi",
-          "lonLat": [
-            45.47,
-            41.92
-          ],
-          "pop": 22700,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Heart of Kakheti, where the Kakhetian kings ruled"
+          "id": "wine",
+          "richness": 4
         },
         {
-          "id": "gurjaani",
-          "name": "Gurjaani",
-          "lonLat": [
-            45.8,
-            41.74
-          ],
-          "pop": 13600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Vineyards of the Alazani valley"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "kvareli",
-          "name": "Kvareli",
-          "lonLat": [
-            45.81,
-            41.95
-          ],
-          "pop": 10100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "akhmeta",
-          "name": "Akhmeta",
-          "lonLat": [
-            45.21,
-            42.03
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -292,71 +122,30 @@
       "id": "sighnaghi",
       "name": "Sighnaghi",
       "terrain": "hills",
-      "capital": "sighnaghi",
-      "towns": [
-        {
-          "id": "sighnaghi",
-          "name": "Sighnaghi",
-          "lonLat": [
-            45.92,
-            41.62
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "lagodekhi",
-          "name": "Lagodekhi",
-          "lonLat": [
-            46.28,
-            41.82
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "dedoplistskaro",
-          "name": "Dedoplistskaro",
-          "lonLat": [
-            46.11,
-            41.46
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Steppe pastures toward Shiraki"
-        }
+      "seat": [
+        45.92,
+        41.62
       ],
-      "landmarks": []
+      "pop": 21500,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

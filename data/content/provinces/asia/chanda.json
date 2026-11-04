@@ -9,223 +9,109 @@
       "id": "adilabad",
       "name": "Adilabad",
       "terrain": "forest",
-      "capital": "adilabad",
-      "towns": [
-        {
-          "id": "adilabad",
-          "name": "Adilabad",
-          "lonLat": [
-            78.53,
-            19.67
-          ],
-          "pop": 132000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Gond forest country"
-        },
-        {
-          "id": "nirmal",
-          "name": "Nirmal",
-          "lonLat": [
-            78.34,
-            19.1
-          ],
-          "pop": 132000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Smiths known for iron work"
-        },
-        {
-          "id": "mancherial",
-          "name": "Mancherial",
-          "lonLat": [
-            79.46,
-            18.87
-          ],
-          "pop": 105600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "kaghaznagar",
-          "name": "Kaghaznagar",
-          "lonLat": [
-            79.48,
-            19.33
-          ],
-          "pop": 70400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ]
-        }
+      "seat": [
+        78.53,
+        19.67
       ],
-      "landmarks": []
+      "pop": 440000,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "coal",
+          "richness": 3
+        },
+        {
+          "id": "cotton",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "chandrapur",
       "name": "Chandrapur",
       "terrain": "plains",
-      "capital": "chandrapur",
-      "towns": [
-        {
-          "id": "chandrapur",
-          "name": "Chandrapur",
-          "lonLat": [
-            79.3,
-            19.96
-          ],
-          "pop": 176000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Gond fortress above coalfields"
-        }
+      "seat": [
+        79.3,
+        19.96
       ],
-      "landmarks": []
+      "pop": 176000,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "coal",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "nagpur",
       "name": "Nagpur",
       "terrain": "plains",
-      "capital": "nagpur",
-      "towns": [
+      "seat": [
+        79.09,
+        21.15
+      ],
+      "pop": 396000,
+      "slots": 5,
+      "resources": [
         {
-          "id": "nagpur",
-          "name": "Nagpur",
-          "lonLat": [
-            79.09,
-            21.15
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "cotton",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Gond country town"
+          "id": "cotton",
+          "richness": 3
         },
         {
-          "id": "bhandara",
-          "name": "Bhandara",
-          "lonLat": [
-            79.65,
-            21.17
-          ],
-          "pop": 176000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "seoni",
       "name": "Seoni",
       "terrain": "plateau",
-      "capital": "seoni",
-      "towns": [
+      "seat": [
+        79.54,
+        22.09
+      ],
+      "pop": 193600,
+      "slots": 5,
+      "resources": [
         {
-          "id": "seoni",
-          "name": "Seoni",
-          "lonLat": [
-            79.54,
-            22.09
-          ],
-          "pop": 105600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Teak and sal forest"
+          "id": "timber",
+          "richness": 4
         },
         {
-          "id": "balaghat",
-          "name": "Balaghat",
-          "lonLat": [
-            80.19,
-            21.81
-          ],
-          "pop": 88000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 3
-            }
-          ],
-          "note": "Satpura uplands"
+          "id": "iron",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

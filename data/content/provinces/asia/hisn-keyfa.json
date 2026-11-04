@@ -3,96 +3,42 @@
   "id": "hisn-keyfa",
   "name": "Hısn Keyfa",
   "holder": "aq-qoyunlu",
-  "capital": "hasankeyf",
+  "capital": "hisn-keyfa",
   "counties": [
     {
       "id": "hisn-keyfa",
       "name": "Hısn Keyfa",
       "terrain": "hills",
-      "capital": "hasankeyf",
-      "towns": [
+      "seat": [
+        41.41,
+        37.71
+      ],
+      "pop": 49300,
+      "slots": 7,
+      "resources": [
         {
-          "id": "hasankeyf",
-          "name": "Hasankeyf",
-          "lonLat": [
-            41.41,
-            37.71
-          ],
-          "pop": 18900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Hisn Kayfa, a cave city above the Tigris"
+          "id": "petroleum",
+          "richness": 3
         },
         {
-          "id": "batman",
-          "name": "Batman",
-          "lonLat": [
-            41.13,
-            37.88
-          ],
-          "pop": 11400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "petroleum",
-              "richness": 3
-            }
-          ],
-          "note": "A village by the Batman river; oil sleeps under the hills"
+          "id": "stone",
+          "richness": 2
         },
         {
-          "id": "kozluk",
-          "name": "Kozluk",
-          "lonLat": [
-            41.49,
-            38.19
-          ],
-          "pop": 9500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "gercus",
-          "name": "Gercüş",
-          "lonLat": [
-            41.4,
-            37.58
-          ],
-          "pop": 9500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Syriac villages of the Tur Abdin edge"
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -112,47 +58,24 @@
       "id": "eruh",
       "name": "Eruh",
       "terrain": "hills",
-      "capital": "eruh",
-      "towns": [
+      "seat": [
+        42.18,
+        37.74
+      ],
+      "pop": 11400,
+      "slots": 4,
+      "resources": [
         {
-          "id": "pervari",
-          "name": "Pervari",
-          "lonLat": [
-            42.55,
-            38
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "fruit",
+          "richness": 2
         },
         {
-          "id": "eruh",
-          "name": "Eruh",
-          "lonLat": [
-            42.18,
-            37.74
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
       ]
     },
@@ -160,68 +83,28 @@
       "id": "siirt",
       "name": "Siirt",
       "terrain": "hills",
-      "capital": "siirt",
-      "towns": [
+      "seat": [
+        41.94,
+        37.93
+      ],
+      "pop": 34400,
+      "slots": 6,
+      "resources": [
         {
-          "id": "siirt",
-          "name": "Siirt",
-          "lonLat": [
-            41.94,
-            37.93
-          ],
-          "pop": 21100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Sa'ird, a Tigris-side town of wool blankets"
+          "id": "wool",
+          "richness": 3
         },
         {
-          "id": "kurtalan",
-          "name": "Kurtalan",
-          "lonLat": [
-            41.7,
-            37.93
-          ],
-          "pop": 7600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "baykan",
-          "name": "Baykan",
-          "lonLat": [
-            41.79,
-            38.16
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "copper",
+          "richness": 2
         }
       ]
     }

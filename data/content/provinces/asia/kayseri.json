@@ -9,48 +9,24 @@
       "id": "kayseri",
       "name": "Kayseri",
       "terrain": "plateau",
-      "capital": "kayseri",
-      "towns": [
+      "seat": [
+        35.48,
+        38.73
+      ],
+      "pop": 53300,
+      "slots": 6,
+      "resources": [
         {
-          "id": "kayseri",
-          "name": "Kayseri",
-          "lonLat": [
-            35.48,
-            38.73
-          ],
-          "pop": 42600,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "wool",
-              "richness": 3
-            }
-          ],
-          "note": "Caesarea of Cappadocia, a great city of the Byzantine eastern army"
+          "id": "wool",
+          "richness": 3
         },
         {
-          "id": "incesu",
-          "name": "İncesu",
-          "lonLat": [
-            35.18,
-            38.63
-          ],
-          "pop": 10700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 1
-            }
-          ]
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -70,47 +46,24 @@
       "id": "develi",
       "name": "Develi",
       "terrain": "plateau",
-      "capital": "develi",
-      "towns": [
+      "seat": [
+        35.49,
+        38.38
+      ],
+      "pop": 26800,
+      "slots": 4,
+      "resources": [
         {
-          "id": "develi",
-          "name": "Develi",
-          "lonLat": [
-            35.49,
-            38.38
-          ],
-          "pop": 16100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "tomarza",
-          "name": "Tomarza",
-          "lonLat": [
-            35.79,
-            38.46
-          ],
-          "pop": 10700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -130,27 +83,20 @@
       "id": "sarioglan",
       "name": "Sarıoğlan",
       "terrain": "plateau",
-      "capital": "sarioglan",
-      "towns": [
+      "seat": [
+        35.97,
+        39.08
+      ],
+      "pop": 4000,
+      "slots": 3,
+      "resources": [
         {
-          "id": "sarioglan",
-          "name": "Sarıoğlan",
-          "lonLat": [
-            35.97,
-            39.08
-          ],
-          "pop": 4000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
         }
       ]
     },
@@ -158,27 +104,20 @@
       "id": "zamanti",
       "name": "Zamantı",
       "terrain": "plateau",
-      "capital": "pinarbasi",
-      "towns": [
+      "seat": [
+        36.39,
+        38.72
+      ],
+      "pop": 10700,
+      "slots": 3,
+      "resources": [
         {
-          "id": "pinarbasi",
-          "name": "Pınarbaşı",
-          "lonLat": [
-            36.39,
-            38.72
-          ],
-          "pop": 10700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 1
         }
       ]
     }

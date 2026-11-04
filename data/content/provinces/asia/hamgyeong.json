@@ -9,225 +9,125 @@
       "id": "hamhung",
       "name": "Hamhung",
       "terrain": "mountains",
-      "capital": "hamhung",
-      "towns": [
-        {
-          "id": "hamhung",
-          "name": "Hamhung",
-          "lonLat": [
-            127.54,
-            39.92
-          ],
-          "pop": 261100,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Hamju on the Seongcheon river plain"
-        },
-        {
-          "id": "kowon",
-          "name": "Kowon",
-          "lonLat": [
-            127.24,
-            39.43
-          ],
-          "pop": 87000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "yonggwang",
-          "name": "Yonggwang",
-          "lonLat": [
-            127.4,
-            39.75
-          ],
-          "pop": 87000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "silver",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        127.54,
+        39.92
       ],
-      "landmarks": []
+      "pop": 435100,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "silver",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "hoeryong",
       "name": "Hoeryong",
       "terrain": "mountains",
-      "capital": "chongjin",
-      "towns": [
+      "seat": [
+        129.77,
+        41.79
+      ],
+      "pop": 152300,
+      "slots": 4,
+      "port": [
+        129.77,
+        41.79
+      ],
+      "resources": [
         {
-          "id": "chongjin",
-          "name": "Chongjin",
-          "lonLat": [
-            129.77,
-            41.79
-          ],
-          "pop": 87000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 3
-            }
-          ],
-          "note": "Fishing coast, iron below"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "hoeryong",
-          "name": "Hoeryong",
-          "lonLat": [
-            129.73,
-            42.44
-          ],
-          "pop": 65300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Tumen river valley"
+          "id": "iron",
+          "richness": 3
+        },
+        {
+          "id": "furs",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "hyesan",
       "name": "Hyesan",
       "terrain": "plateau",
-      "capital": "hyesan-seat",
-      "towns": [
-        {
-          "id": "hyesan-seat",
-          "name": "Hyesan",
-          "lonLat": [
-            128.01,
-            40.93
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        128.01,
+        40.93
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "kilju",
       "name": "Kilju",
       "terrain": "mountains",
-      "capital": "kilju",
-      "towns": [
+      "seat": [
+        129.33,
+        40.96
+      ],
+      "pop": 152300,
+      "slots": 4,
+      "resources": [
         {
-          "id": "kilju",
-          "name": "Kilju",
-          "lonLat": [
-            129.33,
-            40.96
-          ],
-          "pop": 87000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "kyongsong",
-          "name": "Kyongsong",
-          "lonLat": [
-            129.6,
-            41.6
-          ],
-          "pop": 65300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Northern frontier of the Jurchen tribes"
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "pukcheong",
       "name": "Pukcheong",
       "terrain": "mountains",
-      "capital": "tanchon",
-      "towns": [
-        {
-          "id": "tanchon",
-          "name": "Tanchon",
-          "lonLat": [
-            128.91,
-            40.45
-          ],
-          "pop": 130600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 3
-            }
-          ],
-          "note": "Coast of iron and magnesite"
-        }
+      "seat": [
+        128.91,
+        40.45
       ],
-      "landmarks": []
+      "pop": 130600,
+      "slots": 3,
+      "port": [
+        128.91,
+        40.45
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

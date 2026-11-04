@@ -9,137 +9,44 @@
       "id": "altay",
       "name": "Altay",
       "terrain": "steppe",
-      "capital": "altay",
-      "towns": [
+      "seat": [
+        88.14,
+        47.85
+      ],
+      "pop": 90800,
+      "slots": 8,
+      "resources": [
         {
-          "id": "altay",
-          "name": "Altay",
-          "lonLat": [
-            88.14,
-            47.85
-          ],
-          "pop": 20200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 3
-            }
-          ],
-          "note": "Kimek and Kyrgyz herders"
+          "id": "petroleum",
+          "richness": 5
         },
         {
-          "id": "tacheng",
-          "name": "Tacheng",
-          "lonLat": [
-            82.98,
-            46.75
-          ],
-          "pop": 20200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 3
-            }
-          ],
-          "note": "Emil valley Kimek steppe"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "burqin",
-          "name": "Burqin",
-          "lonLat": [
-            86.85,
-            47.7
-          ],
-          "pop": 16100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Burqin river valley"
+          "id": "horses",
+          "richness": 3
         },
         {
-          "id": "fuyun",
-          "name": "Fuyun",
-          "lonLat": [
-            89.52,
-            46.99
-          ],
-          "pop": 12100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "copper",
-              "richness": 2
-            }
-          ],
-          "note": "Irtysh valley gold"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "habahe",
-          "name": "Habahe",
-          "lonLat": [
-            86.4,
-            48.06
-          ],
-          "pop": 12100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Kazakh steppe edge"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "karamay",
-          "name": "Karamay",
-          "lonLat": [
-            84.89,
-            45.6
-          ],
-          "pop": 10100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "petroleum",
-              "richness": 5
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Black oil seeps, unknown yet"
+          "id": "gold",
+          "richness": 3
+        },
+        {
+          "id": "copper",
+          "richness": 2
+        },
+        {
+          "id": "furs",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -159,112 +66,28 @@
       "id": "urumqi",
       "name": "Urumqi",
       "terrain": "steppe",
-      "capital": "urumqi",
-      "towns": [
+      "seat": [
+        87.62,
+        43.82
+      ],
+      "pop": 181500,
+      "slots": 8,
+      "resources": [
         {
-          "id": "jimsar",
-          "name": "Jimsar",
-          "lonLat": [
-            89.18,
-            44
-          ],
-          "pop": 70600,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Beshbalik, Uyghur summer capital"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "urumqi",
-          "name": "Urumqi",
-          "lonLat": [
-            87.62,
-            43.82
-          ],
-          "pop": 40300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Tianshan pasture oasis under Uyghur rule"
+          "id": "horses",
+          "richness": 3
         },
         {
-          "id": "changji",
-          "name": "Changji",
-          "lonLat": [
-            87.31,
-            44.01
-          ],
-          "pop": 36300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 3
-            }
-          ],
-          "note": "Tianshan foothills"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "shihezi",
-          "name": "Shihezi",
-          "lonLat": [
-            86.04,
-            44.3
-          ],
-          "pop": 24200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Manas river plain"
-        },
-        {
-          "id": "qinggil",
-          "name": "Qinggil",
-          "lonLat": [
-            90.38,
-            46.67
-          ],
-          "pop": 10100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Eastern Altai"
+          "id": "gold",
+          "richness": 2
         }
       ],
       "landmarks": [

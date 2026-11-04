@@ -3,170 +3,67 @@
   "id": "gold-coast",
   "name": "Gold Coast",
   "holder": null,
-  "capital": "takoradi",
+  "capital": "wassa",
   "counties": [
     {
       "id": "accra",
       "name": "Accra",
       "terrain": "plains",
-      "capital": "accra",
-      "towns": [
+      "seat": [
+        -0.2,
+        5.56
+      ],
+      "pop": 59500,
+      "slots": 5,
+      "port": [
+        -0.2,
+        5.56
+      ],
+      "resources": [
         {
-          "id": "accra",
-          "name": "Accra",
-          "lonLat": [
-            -0.2,
-            5.56
-          ],
-          "pop": 42500,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Ga fishing towns"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "tema",
-          "name": "Tema",
-          "lonLat": [
-            0.02,
-            5.67
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "wassa",
       "name": "Wassa and Nzema",
       "terrain": "jungle",
-      "capital": "takoradi",
-      "towns": [
+      "seat": [
+        -1.76,
+        4.9
+      ],
+      "pop": 74400,
+      "slots": 7,
+      "port": [
+        -1.76,
+        4.9
+      ],
+      "resources": [
         {
-          "id": "tarkwa",
-          "name": "Tarkwa",
-          "lonLat": [
-            -2,
-            5.3
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 5
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Wassa goldfields"
+          "id": "gold",
+          "richness": 5
         },
         {
-          "id": "sefwi-wiawso",
-          "name": "Sefwi Wiawso",
-          "lonLat": [
-            -2.49,
-            6.2
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "takoradi",
-          "name": "Takoradi",
-          "lonLat": [
-            -1.76,
-            4.9
-          ],
-          "pop": 12800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Sekondi-Takoradi fishing coast"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "axim",
-          "name": "Axim",
-          "lonLat": [
-            -2.24,
-            4.87
-          ],
-          "pop": 10600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "half-assini",
-          "name": "Half Assini",
-          "lonLat": [
-            -2.89,
-            5.05
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "fruit",
+          "richness": 2
         }
       ],
       "landmarks": [

@@ -9,263 +9,104 @@
       "id": "dombes",
       "name": "Dombes",
       "terrain": "plains",
-      "capital": "trevoux",
-      "towns": [
+      "seat": [
+        4.77,
+        45.95
+      ],
+      "pop": 26300,
+      "slots": 5,
+      "resources": [
         {
-          "id": "trevoux",
-          "name": "Trévoux",
-          "lonLat": [
-            4.77,
-            45.95
-          ],
-          "pop": 15300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Saône bluff town"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "perouges",
-          "name": "Pérouges",
-          "lonLat": [
-            5.18,
-            45.9
-          ],
-          "pop": 11000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 3
-            }
-          ],
-          "note": "Fortified Dombes village"
+          "id": "flax",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "forez",
       "name": "Forez",
       "terrain": "mountains",
-      "capital": "montbrison",
-      "towns": [
+      "seat": [
+        4.07,
+        45.61
+      ],
+      "pop": 37200,
+      "slots": 5,
+      "resources": [
         {
-          "id": "montbrison",
-          "name": "Montbrison",
-          "lonLat": [
-            4.07,
-            45.61
-          ],
-          "pop": 25200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Forez counts' capital"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "saint-etienne",
-          "name": "Saint-Étienne",
-          "lonLat": [
-            4.39,
-            45.43
-          ],
-          "pop": 12000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Furan valley hamlets over a coal basin"
+          "id": "coal",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "lyon",
       "name": "Lyon",
       "terrain": "hills",
-      "capital": "lyon",
-      "towns": [
-        {
-          "id": "lyon",
-          "name": "Lyon",
-          "lonLat": [
-            4.84,
-            45.76
-          ],
-          "pop": 190500,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Lugdunum, archbishop's city at the confluence"
-        },
-        {
-          "id": "villefranche-sur-saone",
-          "name": "Villefranche-sur-Saône",
-          "lonLat": [
-            4.72,
-            45.99
-          ],
-          "pop": 23000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Beaujolais"
-        },
-        {
-          "id": "belleville",
-          "name": "Belleville",
-          "lonLat": [
-            4.75,
-            46.11
-          ],
-          "pop": 15300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 5
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Beaujolais vineyards"
-        },
-        {
-          "id": "givors",
-          "name": "Givors",
-          "lonLat": [
-            4.77,
-            45.59
-          ],
-          "pop": 11000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 2
-            },
-            {
-              "id": "coal",
-              "richness": 2
-            }
-          ],
-          "note": "Rhône bank"
-        },
-        {
-          "id": "larbresle",
-          "name": "L'Arbresle",
-          "lonLat": [
-            4.62,
-            45.84
-          ],
-          "pop": 11000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 3
-            }
-          ],
-          "note": "Brévenne valley"
-        },
-        {
-          "id": "tarare",
-          "name": "Tarare",
-          "lonLat": [
-            4.43,
-            45.9
-          ],
-          "pop": 11000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "flax",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Linen town"
-        }
+      "seat": [
+        4.84,
+        45.76
       ],
-      "landmarks": []
+      "pop": 261800,
+      "slots": 9,
+      "resources": [
+        {
+          "id": "wine",
+          "richness": 5
+        },
+        {
+          "id": "flax",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "silk",
+          "richness": 2
+        },
+        {
+          "id": "coal",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "roanne",
       "name": "Roanne",
       "terrain": "hills",
-      "capital": "roanne-seat",
-      "towns": [
-        {
-          "id": "roanne-seat",
-          "name": "Roanne",
-          "lonLat": [
-            4.03,
-            45.96
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        4.03,
+        45.96
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

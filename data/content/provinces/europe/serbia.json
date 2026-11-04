@@ -9,856 +9,340 @@
       "id": "bor",
       "name": "Bor",
       "terrain": "hills",
-      "capital": "negotin",
-      "towns": [
-        {
-          "id": "negotin",
-          "name": "Negotin",
-          "lonLat": [
-            22.54,
-            44.22
-          ],
-          "pop": 6700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Wine country on the Danube"
-        },
-        {
-          "id": "kladovo",
-          "name": "Kladovo",
-          "lonLat": [
-            22.61,
-            44.61
-          ],
-          "pop": 6700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Iron Gates"
-        },
-        {
-          "id": "bor-serbia",
-          "name": "Bor",
-          "lonLat": [
-            22.1,
-            44.07
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Copper in the Timok hills, unmined for centuries"
-        }
+      "seat": [
+        22.54,
+        44.22
       ],
-      "landmarks": []
+      "pop": 18300,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "copper",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "branicevo",
       "name": "Braničevo",
       "terrain": "hills",
-      "capital": "branicevo",
-      "towns": [
-        {
-          "id": "branicevo",
-          "name": "Braničevo",
-          "lonLat": [
-            21.2,
-            44.72
-          ],
-          "pop": 30400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "copper",
-              "richness": 1
-            }
-          ],
-          "note": "Roman Viminacium region; Byzantine fortress town"
-        },
-        {
-          "id": "pozarevac",
-          "name": "Požarevac",
-          "lonLat": [
-            21.19,
-            44.62
-          ],
-          "pop": 12200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Morava plain"
-        },
-        {
-          "id": "smederevo",
-          "name": "Smederevo",
-          "lonLat": [
-            21.055,
-            44.675
-          ],
-          "pop": 10300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Danube landing"
-        },
-        {
-          "id": "majdanpek",
-          "name": "Majdanpek",
-          "lonLat": [
-            21.915,
-            44.43
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Copper veins in the Miroč hills"
-        },
-        {
-          "id": "golubac",
-          "name": "Golubac",
-          "lonLat": [
-            21.64,
-            44.65
-          ],
-          "pop": 6700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Iron Gates fortress"
-        },
-        {
-          "id": "veliko-gradiste",
-          "name": "Veliko Gradište",
-          "lonLat": [
-            21.51,
-            44.76
-          ],
-          "pop": 6700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Danube meadows"
-        }
+      "seat": [
+        21.2,
+        44.72
       ],
-      "landmarks": []
+      "pop": 74800,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "copper",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "cacak",
       "name": "Čačak",
       "terrain": "hills",
-      "capital": "gornji-milanovac",
-      "towns": [
+      "seat": [
+        20.46,
+        44.02
+      ],
+      "pop": 11600,
+      "slots": 4,
+      "resources": [
         {
-          "id": "gornji-milanovac",
-          "name": "Gornji Milanovac",
-          "lonLat": [
-            20.46,
-            44.02
-          ],
-          "pop": 6700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Western uplands"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "rudnik",
-          "name": "Rudnik",
-          "lonLat": [
-            20.5,
-            44.13
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "silver",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 1
-            }
-          ],
-          "note": "Rudnik silver and lead"
+          "id": "silver",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 1
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "kragujevac",
       "name": "Kragujevac",
       "terrain": "hills",
-      "capital": "kragujevac",
-      "towns": [
-        {
-          "id": "kragujevac",
-          "name": "Kragujevac",
-          "lonLat": [
-            20.92,
-            44.01
-          ],
-          "pop": 10300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Wooded Šumadija"
-        },
-        {
-          "id": "topola",
-          "name": "Topola",
-          "lonLat": [
-            20.68,
-            44.25
-          ],
-          "pop": 6700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Šumadija forest"
-        },
-        {
-          "id": "aran-elovac",
-          "name": "Aranđelovac",
-          "lonLat": [
-            20.56,
-            44.31
-          ],
-          "pop": 6700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Bukulja hills marble"
-        }
+      "seat": [
+        20.92,
+        44.01
       ],
-      "landmarks": []
+      "pop": 23700,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "leskovac",
       "name": "Leskovac",
       "terrain": "hills",
-      "capital": "leskovac",
-      "towns": [
+      "seat": [
+        21.95,
+        43
+      ],
+      "pop": 20600,
+      "slots": 5,
+      "resources": [
         {
-          "id": "leskovac",
-          "name": "Leskovac",
-          "lonLat": [
-            21.95,
-            43
-          ],
-          "pop": 10300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            }
-          ],
-          "note": "Morava valley"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "prokuplje",
-          "name": "Prokuplje",
-          "lonLat": [
-            21.73,
-            43.085
-          ],
-          "pop": 10300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Hisarlak, Roman Hissar"
+          "id": "flax",
+          "richness": 2
+        },
+        {
+          "id": "wine",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "nis",
       "name": "Niš",
       "terrain": "hills",
-      "capital": "nis",
-      "towns": [
-        {
-          "id": "nis",
-          "name": "Niš",
-          "lonLat": [
-            21.9,
-            43.32
-          ],
-          "pop": 40700,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Naissus on the Nišava, a great Via Militaris junction"
-        },
-        {
-          "id": "aleksinac",
-          "name": "Aleksinac",
-          "lonLat": [
-            21.71,
-            43.54
-          ],
-          "pop": 10300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 1
-            }
-          ],
-          "note": "Morava gate"
-        },
-        {
-          "id": "pirot",
-          "name": "Pirot",
-          "lonLat": [
-            22.59,
-            43.15
-          ],
-          "pop": 10300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Nišava gorge"
-        },
-        {
-          "id": "knjazevac",
-          "name": "Knjaževac",
-          "lonLat": [
-            22.22,
-            43.465
-          ],
-          "pop": 6700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Timok sources"
-        },
-        {
-          "id": "bela-palanka",
-          "name": "Bela Palanka",
-          "lonLat": [
-            22.31,
-            43.22
-          ],
-          "pop": 6700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Via Militaris"
-        },
-        {
-          "id": "svrljig",
-          "name": "Svrljig",
-          "lonLat": [
-            22.13,
-            43.42
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Highlands"
-        }
+      "seat": [
+        21.9,
+        43.32
       ],
-      "landmarks": []
+      "pop": 79600,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "coal",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "pomoravlje",
       "name": "Pomoravlje",
       "terrain": "hills",
-      "capital": "krusevac",
-      "towns": [
-        {
-          "id": "krusevac",
-          "name": "Kruševac",
-          "lonLat": [
-            21.33,
-            43.58
-          ],
-          "pop": 10300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Morava confluence"
-        },
-        {
-          "id": "jagodina",
-          "name": "Jagodina",
-          "lonLat": [
-            21.26,
-            43.98
-          ],
-          "pop": 10300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Morava plain"
-        },
-        {
-          "id": "paracin",
-          "name": "Paraćin",
-          "lonLat": [
-            21.41,
-            43.86
-          ],
-          "pop": 8500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Morava valley"
-        },
-        {
-          "id": "cuprija",
-          "name": "Ćuprija",
-          "lonLat": [
-            21.38,
-            43.93
-          ],
-          "pop": 8500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Roman road, Horreum Margi"
-        },
-        {
-          "id": "trstenik",
-          "name": "Trstenik",
-          "lonLat": [
-            20.99,
-            43.62
-          ],
-          "pop": 6700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Western Morava"
-        },
-        {
-          "id": "despotovac",
-          "name": "Despotovac",
-          "lonLat": [
-            21.43,
-            44.09
-          ],
-          "pop": 6700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Resava forests"
-        }
+      "seat": [
+        21.33,
+        43.58
       ],
-      "landmarks": []
+      "pop": 51000,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "smederevo",
       "name": "Smederevo",
       "terrain": "plains",
-      "capital": "grocka",
-      "towns": [
-        {
-          "id": "grocka",
-          "name": "Grocka",
-          "lonLat": [
-            20.72,
-            44.67
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Danube vineyards"
-        }
+      "seat": [
+        20.72,
+        44.67
       ],
-      "landmarks": []
+      "pop": 8500,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "toplica",
       "name": "Toplica",
       "terrain": "hills",
-      "capital": "toplica-seat",
-      "towns": [
-        {
-          "id": "toplica-seat",
-          "name": "Toplica",
-          "lonLat": [
-            21.36,
-            43.18
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        21.36,
+        43.18
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "valjevo",
       "name": "Valjevo",
       "terrain": "hills",
-      "capital": "lazarevac",
-      "towns": [
-        {
-          "id": "lazarevac",
-          "name": "Lazarevac",
-          "lonLat": [
-            20.215,
-            44.39
-          ],
-          "pop": 6700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Kolubara lignite, unmined"
-        }
+      "seat": [
+        20.215,
+        44.39
       ],
-      "landmarks": []
+      "pop": 6700,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "coal",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "vranje",
       "name": "Vranje",
       "terrain": "hills",
-      "capital": "vranje",
-      "towns": [
-        {
-          "id": "vranje",
-          "name": "Vranje",
-          "lonLat": [
-            21.9,
-            42.55
-          ],
-          "pop": 10300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Ancient Bulgarian-Byzantine crossroads"
-        },
-        {
-          "id": "bujanovac",
-          "name": "Bujanovac",
-          "lonLat": [
-            21.75,
-            42.46
-          ],
-          "pop": 6700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Preševo valley"
-        },
-        {
-          "id": "vladicin-han",
-          "name": "Vladičin Han",
-          "lonLat": [
-            22.06,
-            42.71
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "South Morava gorge"
-        }
+      "seat": [
+        21.9,
+        42.55
       ],
-      "landmarks": []
+      "pop": 21900,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "zajecar",
       "name": "Zaječar",
       "terrain": "hills",
-      "capital": "zajecar",
-      "towns": [
+      "seat": [
+        22.28,
+        43.91
+      ],
+      "pop": 15200,
+      "slots": 4,
+      "resources": [
         {
-          "id": "zajecar",
-          "name": "Zaječar",
-          "lonLat": [
-            22.28,
-            43.91
-          ],
-          "pop": 10300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "copper",
-              "richness": 1
-            }
-          ],
-          "note": "Felix Romuliana lands"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "sokobanja",
-          "name": "Sokobanja",
-          "lonLat": [
-            21.87,
-            43.64
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Thermal springs"
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "copper",
+          "richness": 1
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

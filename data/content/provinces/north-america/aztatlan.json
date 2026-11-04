@@ -3,120 +3,50 @@
   "id": "aztatlan",
   "name": "Aztatlán",
   "holder": null,
-  "capital": "tepic",
+  "capital": "nayarit",
   "counties": [
     {
       "id": "colima",
       "name": "Colima",
       "terrain": "plains",
-      "capital": "colima-mexico",
-      "towns": [
+      "seat": [
+        -103.72,
+        19.24
+      ],
+      "pop": 206400,
+      "slots": 8,
+      "port": [
+        -104.32,
+        19.05
+      ],
+      "resources": [
         {
-          "id": "colima-mexico",
-          "name": "Colima",
-          "lonLat": [
-            -103.72,
-            19.24
-          ],
-          "pop": 68800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Capital of the Colima shaft-tomb valley"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "tecoman",
-          "name": "Tecomán",
-          "lonLat": [
-            -103.87,
-            18.91
-          ],
-          "pop": 45900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "cocoa",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Cacao groves on the coastal plain"
+          "id": "cocoa",
+          "richness": 3
         },
         {
-          "id": "manzanillo-mexico",
-          "name": "Manzanillo",
-          "lonLat": [
-            -104.32,
-            19.05
-          ],
-          "pop": 34400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "A bay of salt and fishers"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "comala",
-          "name": "Comala",
-          "lonLat": [
-            -103.76,
-            19.32
-          ],
-          "pop": 34400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Villages under the Volcán de Colima"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "armeria-mexico",
-          "name": "Armería",
-          "lonLat": [
-            -103.96,
-            18.93
-          ],
-          "pop": 22900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Salt flats at the river mouth"
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "cotton",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -136,228 +66,77 @@
       "id": "costa-alegre",
       "name": "Costa Alegre",
       "terrain": "mountains",
-      "capital": "puerto-vallarta",
-      "towns": [
-        {
-          "id": "autlan",
-          "name": "Autlán",
-          "lonLat": [
-            -104.37,
-            19.77
-          ],
-          "pop": 57400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Highland valley towns of the Sierra de Amula"
-        },
-        {
-          "id": "mascota",
-          "name": "Mascota",
-          "lonLat": [
-            -104.78,
-            20.52
-          ],
-          "pop": 34400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "silver",
-              "richness": 2
-            }
-          ],
-          "note": "Mountain valley with silver in the hills"
-        },
-        {
-          "id": "puerto-vallarta",
-          "name": "Puerto Vallarta",
-          "lonLat": [
-            -105.23,
-            20.65
-          ],
-          "pop": 22900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Fishing villages on Banderas Bay"
-        },
-        {
-          "id": "tomatlan-mexico",
-          "name": "Tomatlán",
-          "lonLat": [
-            -105.25,
-            19.93
-          ],
-          "pop": 18400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "cocoa",
-              "richness": 2
-            }
-          ],
-          "note": "A coastal river plain"
-        },
-        {
-          "id": "barra-de-navidad",
-          "name": "Barra de Navidad",
-          "lonLat": [
-            -104.68,
-            19.2
-          ],
-          "pop": 18400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "pearls",
-              "richness": 2
-            }
-          ],
-          "note": "A lagoon harbor"
-        }
+      "seat": [
+        -105.23,
+        20.65
       ],
-      "landmarks": []
+      "pop": 151500,
+      "slots": 7,
+      "port": [
+        -105.23,
+        20.65
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "maize",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "cotton",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "silver",
+          "richness": 2
+        },
+        {
+          "id": "cocoa",
+          "richness": 2
+        },
+        {
+          "id": "pearls",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "guadalajara-mexico",
       "name": "Guadalajara",
       "terrain": "plateau",
-      "capital": "tonala-jalisco",
-      "towns": [
+      "seat": [
+        -103.23,
+        20.62
+      ],
+      "pop": 252400,
+      "slots": 9,
+      "resources": [
         {
-          "id": "tonala-jalisco",
-          "name": "Tonalá",
-          "lonLat": [
-            -103.23,
-            20.62
-          ],
-          "pop": 68800,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Tonallan, seat of a Cazcan-Tecuexe lordship"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "chapala",
-          "name": "Chapala",
-          "lonLat": [
-            -103.19,
-            20.29
-          ],
-          "pop": 57400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Fishing towns on Mexico's largest lake"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "guadalajara-mexico",
-          "name": "Guadalajara",
-          "lonLat": [
-            -103.35,
-            20.67
-          ],
-          "pop": 45900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Zapopan valley villages"
+          "id": "stone",
+          "richness": 3
         },
         {
-          "id": "ameca-mexico",
-          "name": "Ameca",
-          "lonLat": [
-            -104.035,
-            20.56
-          ],
-          "pop": 45900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Fertile valley fields"
-        },
-        {
-          "id": "tequila-mexico",
-          "name": "Tequila",
-          "lonLat": [
-            -103.84,
-            20.88
-          ],
-          "pop": 34400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Obsidian hills and agave fields"
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -377,177 +156,44 @@
       "id": "nayarit",
       "name": "Nayarit",
       "terrain": "hills",
-      "capital": "tepic",
-      "towns": [
+      "seat": [
+        -104.89,
+        21.51
+      ],
+      "pop": 346500,
+      "slots": 10,
+      "port": [
+        -105.29,
+        21.54
+      ],
+      "resources": [
         {
-          "id": "tepic",
-          "name": "Tepic",
-          "lonLat": [
-            -104.89,
-            21.51
-          ],
-          "pop": 68800,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Highland valley under the Sangangüey volcano"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "santiago-ixcuintla",
-          "name": "Santiago Ixcuintla",
-          "lonLat": [
-            -105.21,
-            21.81
-          ],
-          "pop": 68800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Coastal marshes and lagoons"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "ixtlan-del-rio",
-          "name": "Ixtlán del Río",
-          "lonLat": [
-            -104.37,
-            21.04
-          ],
-          "pop": 57400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 3
-            }
-          ],
-          "note": "Obsidian, Ixtlán tomb culture"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "compostela-mexico",
-          "name": "Compostela",
-          "lonLat": [
-            -104.92,
-            21.23
-          ],
-          "pop": 45900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Valley below the Ceboruco"
+          "id": "stone",
+          "richness": 3
         },
         {
-          "id": "acaponeta",
-          "name": "Acaponeta",
-          "lonLat": [
-            -105.36,
-            22.49
-          ],
-          "pop": 45900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Northern river plain"
+          "id": "cotton",
+          "richness": 2
         },
         {
-          "id": "san-blas-mexico",
-          "name": "San Blas",
-          "lonLat": [
-            -105.29,
-            21.54
-          ],
-          "pop": 22900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Mangrove harbor"
+          "id": "salt",
+          "richness": 2
         },
         {
-          "id": "mexcaltitan",
-          "name": "Mexcaltitán",
-          "lonLat": [
-            -105.47,
-            21.91
-          ],
-          "pop": 18400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Island town claimed as Aztlán, the Mexica homeland"
-        },
-        {
-          "id": "bucerias",
-          "name": "Bucerías",
-          "lonLat": [
-            -105.33,
-            20.75
-          ],
-          "pop": 18400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "pearls",
-              "richness": 1
-            }
-          ],
-          "note": "Villages of Banderas Bay"
+          "id": "pearls",
+          "richness": 1
         }
       ],
       "landmarks": [

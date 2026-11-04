@@ -1,4 +1,4 @@
-// Towns' houses, walls and keeps (towns.gd): models whose colors are in their vertices, with the roofs (alpha 1)
+// Settlements' houses, walls and keeps (settlements.gd): models whose colors are in their vertices, with the roofs (alpha 1)
 // tinted by region from each instance's custom data. Each model stands on the ground at its instance's place, and
 // rises from it as the camera comes close (fade). Lit as the terrain is, softly from the north-west.
 shader_type spatial;

@@ -9,193 +9,74 @@
       "id": "chamba",
       "name": "Chamba",
       "terrain": "hills",
-      "capital": "chamba",
-      "towns": [
-        {
-          "id": "chamba",
-          "name": "Chamba",
-          "lonLat": [
-            76.12,
-            32.55
-          ],
-          "pop": 132000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Hill kingdom founded 920 AD"
-        }
+      "seat": [
+        76.12,
+        32.55
       ],
-      "landmarks": []
+      "pop": 132000,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "jammu",
       "name": "Jammu",
       "terrain": "hills",
-      "capital": "jammu",
-      "towns": [
-        {
-          "id": "jammu",
-          "name": "Jammu",
-          "lonLat": [
-            74.86,
-            32.73
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Duggar hill country below the Pir Panjal"
-        },
-        {
-          "id": "kathua",
-          "name": "Kathua",
-          "lonLat": [
-            75.52,
-            32.37
-          ],
-          "pop": 158400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Ravi river plain"
-        },
-        {
-          "id": "udhampur",
-          "name": "Udhampur",
-          "lonLat": [
-            75.14,
-            32.92
-          ],
-          "pop": 132000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Forest uplands toward Kashmir"
-        }
+      "seat": [
+        74.86,
+        32.73
       ],
-      "landmarks": []
+      "pop": 510400,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "kangra",
       "name": "Kangra",
       "terrain": "hills",
-      "capital": "kangra",
-      "towns": [
+      "seat": [
+        76.27,
+        32.1
+      ],
+      "pop": 510400,
+      "slots": 7,
+      "resources": [
         {
-          "id": "kangra",
-          "name": "Kangra",
-          "lonLat": [
-            76.27,
-            32.1
-          ],
-          "pop": 193600,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 1
-            }
-          ],
-          "note": "Nagarkot, fort and treasury of the Brajeshwari temple"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "palampur",
-          "name": "Palampur",
-          "lonLat": [
-            76.54,
-            32.11
-          ],
-          "pop": 105600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Terraced foothills of the Dhauladhar"
+          "id": "timber",
+          "richness": 2
         },
         {
-          "id": "nurpur",
-          "name": "Nurpur",
-          "lonLat": [
-            75.89,
-            32.3
-          ],
-          "pop": 105600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Pathania hill kingdom"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "hamirpur",
-          "name": "Hamirpur",
-          "lonLat": [
-            76.52,
-            31.69
-          ],
-          "pop": 105600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Low hills above the Beas"
+          "id": "gold",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -215,172 +96,74 @@
       "id": "kullu",
       "name": "Kullu",
       "terrain": "mountains",
-      "capital": "kullu",
-      "towns": [
+      "seat": [
+        77.1,
+        31.96
+      ],
+      "pop": 184800,
+      "slots": 5,
+      "resources": [
         {
-          "id": "kullu",
-          "name": "Kullu",
-          "lonLat": [
-            77.1,
-            31.96
-          ],
-          "pop": 132000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Kulantpitha, Valley of the Gods"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "manali",
-          "name": "Manali",
-          "lonLat": [
-            77.19,
-            32.24
-          ],
-          "pop": 52800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Pass road toward Lahaul"
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 1
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "mandi",
       "name": "Mandi",
       "terrain": "mountains",
-      "capital": "mandi",
-      "towns": [
-        {
-          "id": "mandi",
-          "name": "Mandi",
-          "lonLat": [
-            76.93,
-            31.71
-          ],
-          "pop": 132000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Rock-salt mines and market on the Beas"
-        }
+      "seat": [
+        76.93,
+        31.71
       ],
-      "landmarks": []
+      "pop": 132000,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "shimla",
       "name": "Shimla",
       "terrain": "mountains",
-      "capital": "shimla",
-      "towns": [
+      "seat": [
+        77.17,
+        31.1
+      ],
+      "pop": 343200,
+      "slots": 7,
+      "resources": [
         {
-          "id": "rampur-bushahr",
-          "name": "Rampur",
-          "lonLat": [
-            77.64,
-            31.41
-          ],
-          "pop": 105600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Sutlej valley market, Bushahr kingdom"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "nahan",
-          "name": "Nahan",
-          "lonLat": [
-            77.3,
-            30.56
-          ],
-          "pop": 105600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Sirmaur hills"
+          "id": "fruit",
+          "richness": 2
         },
         {
-          "id": "solan",
-          "name": "Solan",
-          "lonLat": [
-            77.1,
-            30.91
-          ],
-          "pop": 88000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Hill farms of Baghal"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "shimla",
-          "name": "Shimla",
-          "lonLat": [
-            77.17,
-            31.1
-          ],
-          "pop": 44000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 1
-            }
-          ],
-          "note": "Forested ridge above the Sutlej"
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -400,52 +183,22 @@
       "id": "spiti",
       "name": "Spiti",
       "terrain": "mountains",
-      "capital": "keylong",
-      "towns": [
+      "seat": [
+        77.03,
+        32.57
+      ],
+      "pop": 70400,
+      "slots": 4,
+      "resources": [
         {
-          "id": "keylong",
-          "name": "Keylong",
-          "lonLat": [
-            77.03,
-            32.57
-          ],
-          "pop": 44000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Lahaul, Buddhist valley"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "kaza",
-          "name": "Kaza",
-          "lonLat": [
-            78.07,
-            32.23
-          ],
-          "pop": 26400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "wool",
-              "richness": 1
-            }
-          ],
-          "note": "Spiti, high cold desert on the Tibet trade path"
+          "id": "wool",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

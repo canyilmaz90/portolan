@@ -9,190 +9,108 @@
       "id": "berane",
       "name": "Berane",
       "terrain": "mountains",
-      "capital": "berane",
-      "towns": [
-        {
-          "id": "berane",
-          "name": "Berane",
-          "lonLat": [
-            19.87,
-            42.84
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Lim valley, early episcopal seat"
-        }
+      "seat": [
+        19.87,
+        42.84
       ],
-      "landmarks": []
+      "pop": 6100,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "cetinje",
       "name": "Cetinje",
       "terrain": "mountains",
-      "capital": "rijeka-crnojevica",
-      "towns": [
-        {
-          "id": "rijeka-crnojevica",
-          "name": "Rijeka Crnojevića",
-          "lonLat": [
-            19.02,
-            42.35
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Skadar lake coast"
-        }
+      "seat": [
+        19.02,
+        42.35
       ],
-      "landmarks": []
+      "pop": 6100,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "kolasin",
       "name": "Kolašin",
       "terrain": "mountains",
-      "capital": "kolasin",
-      "towns": [
+      "seat": [
+        19.52,
+        42.82
+      ],
+      "pop": 12800,
+      "slots": 4,
+      "resources": [
         {
-          "id": "bijelo-polje",
-          "name": "Bijelo Polje",
-          "lonLat": [
-            19.75,
-            43.04
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Lim valley"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "kolasin",
-          "name": "Kolašin",
-          "lonLat": [
-            19.52,
-            42.82
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Tara and Morača headwaters"
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "niksic",
       "name": "Nikšić",
       "terrain": "mountains",
-      "capital": "niksic",
-      "towns": [
-        {
-          "id": "niksic",
-          "name": "Nikšić",
-          "lonLat": [
-            18.94,
-            42.77
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Onogošt"
-        }
+      "seat": [
+        18.94,
+        42.77
       ],
-      "landmarks": []
+      "pop": 6100,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "pljevlja",
       "name": "Pljevlja",
       "terrain": "mountains",
-      "capital": "pljevlja",
-      "towns": [
+      "seat": [
+        19.36,
+        43.36
+      ],
+      "pop": 10300,
+      "slots": 4,
+      "resources": [
         {
-          "id": "pljevlja",
-          "name": "Pljevlja",
-          "lonLat": [
-            19.36,
-            43.36
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Taslidža, Drina uplands"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "zabljak",
-          "name": "Žabljak",
-          "lonLat": [
-            19.12,
-            43.15
-          ],
-          "pop": 2400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Durmitor high pastures"
+          "id": "timber",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -212,70 +130,32 @@
       "id": "podgorica",
       "name": "Podgorica",
       "terrain": "mountains",
-      "capital": "podgorica",
-      "towns": [
+      "seat": [
+        19.26,
+        42.44
+      ],
+      "pop": 23100,
+      "slots": 6,
+      "resources": [
         {
-          "id": "podgorica",
-          "name": "Podgorica",
-          "lonLat": [
-            19.26,
-            42.44
-          ],
-          "pop": 9100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 3
-            }
-          ],
-          "note": "Ribnica, junction of the Morača and Zeta"
+          "id": "wine",
+          "richness": 3
         },
         {
-          "id": "doclea",
-          "name": "Doclea",
-          "lonLat": [
-            19.27,
-            42.47
-          ],
-          "pop": 9100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Duklja, seat of the Slavic principality"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "danilovgrad",
-          "name": "Danilovgrad",
-          "lonLat": [
-            19.1,
-            42.55
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Zeta plain"
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 1
         }
       ],
       "landmarks": [

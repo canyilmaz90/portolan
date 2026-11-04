@@ -9,28 +9,20 @@
       "id": "sivas",
       "name": "Sivas",
       "terrain": "plateau",
-      "capital": "sivas",
-      "towns": [
+      "seat": [
+        37.02,
+        39.75
+      ],
+      "pop": 42000,
+      "slots": 4,
+      "resources": [
         {
-          "id": "sivas",
-          "name": "Sivas",
-          "lonLat": [
-            37.02,
-            39.75
-          ],
-          "pop": 42000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Sebasteia, Byzantine city given by Vaspurakan's Artsruni lords in 1021"
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
         }
       ]
     },
@@ -38,27 +30,20 @@
       "id": "gurun",
       "name": "Gürün",
       "terrain": "plateau",
-      "capital": "gurun",
-      "towns": [
+      "seat": [
+        37.28,
+        38.72
+      ],
+      "pop": 10400,
+      "slots": 3,
+      "resources": [
         {
-          "id": "gurun",
-          "name": "Gürün",
-          "lonLat": [
-            37.28,
-            38.72
-          ],
-          "pop": 10400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 2
         }
       ]
     },
@@ -66,28 +51,20 @@
       "id": "kangal",
       "name": "Kangal",
       "terrain": "plateau",
-      "capital": "kangal",
-      "towns": [
+      "seat": [
+        37.39,
+        39.24
+      ],
+      "pop": 8500,
+      "slots": 3,
+      "resources": [
         {
-          "id": "kangal",
-          "name": "Kangal",
-          "lonLat": [
-            37.39,
-            39.24
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Hot fish springs"
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 1
         }
       ]
     },
@@ -95,27 +72,20 @@
       "id": "zara",
       "name": "Koçgiri",
       "terrain": "plateau",
-      "capital": "zara",
-      "towns": [
+      "seat": [
+        37.75,
+        39.9
+      ],
+      "pop": 10400,
+      "slots": 3,
+      "resources": [
         {
-          "id": "zara",
-          "name": "Zara",
-          "lonLat": [
-            37.75,
-            39.9
-          ],
-          "pop": 10400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ]
     },
@@ -123,27 +93,20 @@
       "id": "yildizeli",
       "name": "Yıldızeli",
       "terrain": "plateau",
-      "capital": "sarkisla",
-      "towns": [
+      "seat": [
+        36.4,
+        39.35
+      ],
+      "pop": 10400,
+      "slots": 3,
+      "resources": [
         {
-          "id": "sarkisla",
-          "name": "Şarkışla",
-          "lonLat": [
-            36.4,
-            39.35
-          ],
-          "pop": 10400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
         }
       ]
     }

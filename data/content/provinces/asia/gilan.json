@@ -9,141 +9,57 @@
       "id": "lahijan",
       "name": "Lahijan",
       "terrain": "forest",
-      "capital": "lahijan",
-      "towns": [
-        {
-          "id": "lahijan",
-          "name": "Lahijan",
-          "lonLat": [
-            50.01,
-            37.2
-          ],
-          "pop": 82800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "silk",
-              "richness": 4
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Lahijan, capital of eastern Gilan, silk, and tea later"
-        },
-        {
-          "id": "rudsar",
-          "name": "Rudsar",
-          "lonLat": [
-            50.29,
-            37.14
-          ],
-          "pop": 44200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "rudbar",
-          "name": "Rudbar",
-          "lonLat": [
-            49.42,
-            36.82
-          ],
-          "pop": 38600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 4
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Olive groves of the Sefid Rud gorge"
-        }
+      "seat": [
+        50.01,
+        37.2
       ],
-      "landmarks": []
+      "pop": 165600,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "silk",
+          "richness": 4
+        },
+        {
+          "id": "olive-oil",
+          "richness": 4
+        },
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "rasht",
       "name": "Rasht",
       "terrain": "forest",
-      "capital": "rasht",
-      "towns": [
+      "seat": [
+        49.58,
+        37.28
+      ],
+      "pop": 204300,
+      "slots": 7,
+      "port": [
+        49.46,
+        37.47
+      ],
+      "resources": [
         {
-          "id": "rasht",
-          "name": "Rasht",
-          "lonLat": [
-            49.58,
-            37.28
-          ],
-          "pop": 110400,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "silk",
-              "richness": 3
-            }
-          ],
-          "note": "Rasht, on the rice plain of Gilan"
+          "id": "rice",
+          "richness": 4
         },
         {
-          "id": "fuman",
-          "name": "Fuman",
-          "lonLat": [
-            49.31,
-            37.22
-          ],
-          "pop": 49700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            }
-          ]
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "anzali",
-          "name": "Anzali",
-          "lonLat": [
-            49.46,
-            37.47
-          ],
-          "pop": 44200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Caspian port by the lagoon"
+          "id": "silk",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -163,103 +79,67 @@
       "id": "talesh",
       "name": "Talesh",
       "terrain": "forest",
-      "capital": "talesh",
-      "towns": [
+      "seat": [
+        48.91,
+        37.8
+      ],
+      "pop": 77300,
+      "slots": 5,
+      "port": [
+        48.87,
+        38.43
+      ],
+      "resources": [
         {
-          "id": "talesh",
-          "name": "Talesh",
-          "lonLat": [
-            48.91,
-            37.8
-          ],
-          "pop": 44200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "astara-iran",
-          "name": "Astara",
-          "lonLat": [
-            48.87,
-            38.43
-          ],
-          "pop": 33100,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Border port on the Caspian"
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "tonekabon",
       "name": "Tonekabon",
       "terrain": "mountains",
-      "capital": "tonekabon",
-      "towns": [
+      "seat": [
+        50.87,
+        36.82
+      ],
+      "pop": 39800,
+      "slots": 4,
+      "port": [
+        50.87,
+        36.82
+      ],
+      "resources": [
         {
-          "id": "tonekabon",
-          "name": "Tonekabon",
-          "lonLat": [
-            50.87,
-            36.82
-          ],
-          "pop": 23200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "ramsar",
-          "name": "Ramsar",
-          "lonLat": [
-            50.67,
-            36.9
-          ],
-          "pop": 16600,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "rice",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

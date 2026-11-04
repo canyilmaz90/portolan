@@ -26,8 +26,8 @@ A grand strategy game on the real world map, in real time with pause, from 1 Jan
 
 ## The world of 1483
 
-- **Counties** (4,534) are what changes hands: conquered, ceded, settled or revolting one by one. Each has its land, its towns, its people and its buildings.
-- **Provinces** (1,270 in 1483) are how a nation runs its counties, and each runs a market. They aren't independent: the economy is the nation's.
+- **Counties** (4,650) are the smallest piece of the world (step 11, the user's call: towns are gone): what changes hands, conquered, ceded, settled or revolting one by one. Each has its seat, its people, its land's resources, a harbor if it lies on the sea, and its own buildings, walls and garrison.
+- **Provinces** (1,270 in 1483) are the unit a player runs: a province's panel lists its counties, and each county builds and trains from there. Each province runs a market. They aren't independent: the economy is the nation's.
   - The nation draws its provinces as it likes, with no limit on size or shape. The whole country can be one province, every county run directly by the central government, or it can be cut into many small ones.
   - It can move a county to another of its provinces, make a new province, rename one, or choose its capital (as learn-cc did).
   - The game starts with the provinces of 1483.
@@ -36,7 +36,6 @@ A grand strategy game on the real world map, in real time with pause, from 1 Jan
   - 249 of them, from learn-cc's `data/content/nations/`: name, color, capital, overlord, playable or not, banner.
   - The Holy Roman Empire is one nation on its main soil; the members drawn apart (Austria, Bohemia, Milan, the Swiss...) are its subjects. The Ottomans' vassals and tributaries (Wallachia, Moldavia, Crimea, Ragusa) are subjects too.
 - **Unowned land:** 315 of the 1,270 provinces of 1483 belong to no state: most of North America, Siberia, Australia, and much of Africa and the Amazon. Their people are there and are named.
-- **Towns** (14,434) name the places of each county and hold its people. Players don't manage them one by one.
 - **Accuracy matters to the user.** Borders are checked against several sources. Departures from the reference map are argued in learn-cc's lessons, and its open calls (Corvinus's Austrian conquests, Astrakhan in the Great Horde, the Lordship of the Isles) wait for the user.
 
 ## Systems
@@ -46,19 +45,19 @@ Each system says what v1 has. Numbers are tuned when the system is built.
 ### Economy
 
 - **The economy is the nation's.** It keeps a treasury of integer money, collects taxes and tariffs, and pays for armies, fleets and buildings.
-- **Counties produce.** Their people work the land's resources (from the towns' resources and richness) and the county's buildings. They pay taxes to the holder and give manpower.
-- **Provinces trade.** Each province's market, at its capital town, buys its counties' output and sells them what they need; the farther a county, the more its goods pay to get there. Prices follow supply and demand. Market buildings raise what a market can handle.
-- **Towns** (step 7, `crates/sim/src/towns.rs`) are where a county's people live, and they're state:
-  - **People and growth:** a town's people grow each month at peace and fed, faster with each building. They shrink under siege, under occupation and in hunger. A town that grows gains building slots.
-  - **Buildings:** they're built in a town's slots, one at a time, for money and needs (timber, stone, iron), and done after their days.
-    - A county's buildings stand in its capital town, a province's in its capital county's.
+- **Counties produce.** Their people work the land's resources (each county's, with its richness) and the county's buildings. They pay taxes to the holder and give manpower.
+- **Provinces trade.** Each province's market, at its capital county, buys its counties' output and sells them what they need; the farther a county, the more its goods pay to get there. Prices follow supply and demand. Market buildings raise what a market can handle.
+- **Counties are state** (step 7 for towns, step 11 for counties, `crates/sim/src/counties.rs`):
+  - **People and growth:** a county's people grow each month at peace and fed, faster with each building. They shrink under siege, under occupation and in hunger. A county that grows gains building slots.
+  - **Buildings:** they're built in a county's slots (2 to 12 in 1483), one at a time, for money and needs (timber, stone, iron), and done after their days.
+    - A province's buildings (a university, a senate) stand in its capital county.
     - Walls (three levels) take no slot.
-    - The game starts with what such a place had in 1483: about half its slots, by its size, what it leads and its land.
-  - **Walls and garrisons:** a walled town holds a garrison (men for each level, plus a share of its people) that fills up monthly. A siege is of the county's seat: each level of walls lengthens it, the besiegers must outnumber the garrison three to one, and the garrison wears down as the siege goes on.
-- **Step 7's lean economy** (`crates/sim/src/economy.rs`), from the towns up:
-  - **Tax and manpower:** each town of a county a nation holds and controls pays tax and gives manpower by its people, raised by its county's and province's buildings (a city hall, a university, barracks).
-  - **Production:** buildings earn by their town's people and cost upkeep. Producers make goods by the town's richness in their resource, raised by buildings that boost them (a mill).
-  - **Goods:** coin is minted, trade goods sell at their value, and needs go into the nation's stock. Towns eat food from it, and spare needs sell at a quarter of their value.
+    - The game starts with what such a place had in 1483: about half its slots, by its people, what it leads and its land.
+  - **Walls and garrisons:** a walled county holds a garrison (men for each level, plus a share of its people) that fills up monthly. A siege is of the county: each level of walls lengthens it, the besiegers must outnumber the garrison three to one, and the garrison wears down as the siege goes on.
+- **Step 7's lean economy** (`crates/sim/src/economy.rs`), from the counties up:
+  - **Tax and manpower:** each county a nation holds and controls pays tax and gives manpower by its people, raised by its own and its province's buildings (a city hall, a university, barracks).
+  - **Production:** buildings earn by their county's people and cost upkeep. Producers make goods by the county's richness in their resource, raised by buildings that boost them (a mill).
+  - **Goods:** coin is minted, trade goods sell at their value, and needs go into the nation's stock. Counties eat food from it, and spare needs sell at a quarter of their value.
   - **Subjects and regiments:** a subject pays a fifth of its tax to its overlord, and regiments cost their upkeep.
   - **Budgets:** the state keeps each nation's last month, which the AI and the UI read.
   - **Later:** markets arrive in M7. The numbers are in `data/content/rules.json` and `buildings.json`.
@@ -104,7 +103,7 @@ Each system says what v1 has. Numbers are tuned when the system is built.
     - horse charges harder in the open and against foot without pikes;
     - the winner's horse cuts down more of the fleeing;
     - guns shorten sieges.
-  - **Training replaces raising:** regiments are trained in a town over days, more at once in bigger towns. Men-at-arms need stables, and handgunners and bombards a foundry.
+  - **Training replaces raising:** regiments are trained in a county over days, more at once in more populous ones. Men-at-arms need stables, and handgunners and bombards a foundry.
   - **Starting armies** (`data/content/armies.json`): estimates for the 46 playable nations, for the user to review; the rest raise what their manpower and tax allow, in their region's mix (European, steppe, Islamic, Indian, East Asian, South-east Asian, African, American). The AI trains toward its region's mix.
 - **Step 5's lean version** (`crates/sim/src/military.rs`, `war.rs`):
   - armies of 1,000-man regiments, raised from manpower and money (trained by unit from step 8), with no generals yet;
@@ -189,7 +188,7 @@ The user's model: every nation starts with the knowledge and infrastructure it r
     - networks of rhumb lines, sixteen roses on a hidden circle and one at the center, in the eight winds (black), half winds (green) and quarter winds (red), with a painted rose at each center and a scale of leagues;
     - realms hand-colored along the inside of their borders, a subject's edged in its overlord's color;
     - ports named square to the coast and running inland, the great ones in red;
-    - hills in profile where the land is mountainous, castles with their holder's pennant at capitals and great towns;
+    - hills in profile where the land is mountainous, castles with their holder's pennant at capitals and great counties;
     - small islands painted red, gold or blue, the Red Sea red, shoals as red dots, lakes and rivers washed blue-green;
     - later: land a nation doesn't know left blank, with no coast drawn where none is known.
 - **The terrain up close:**
@@ -199,10 +198,10 @@ The user's model: every nation starts with the knowledge and infrastructure it r
   - fields as a patchwork of strips with hedges, rock and erosion gullies on steep slopes, snow lingering in gullies and on faces away from the sun, beaches along low coasts;
   - rivers that widen downstream; water by depth with waves and foam; haze when the camera tilts;
   - each pattern fades into its average once it's finer than a few screen pixels;
-  - **Towns as models** (step 7, `map/towns.gd`):
-    - each town is a cluster of houses put together from Quaternius's Medieval Village MegaKit (CC0) by `tools/build_houses.gd`;
-    - more and bigger houses the more people a town has, set on its own county's land;
-    - walled towns are ringed by walls and towers, with a keep at the middle of the great ones;
+  - **Settlements as models** (step 7, one per county since step 11, `map/settlements.gd`):
+    - each county's seat is a cluster of houses put together from Quaternius's Medieval Village MegaKit (CC0) by `tools/build_houses.gd`;
+    - more and bigger houses the more people the county has, set on its own land;
+    - walled counties are ringed by walls and towers, with a keep at the middle of the great ones;
     - houses are drawn about four hundred times life size, as the reference pictures draw towns, and only up close;
     - roofs are tinted by region.
 - **Borders** stay crisp vector lines at every zoom.
@@ -233,20 +232,20 @@ The user's model: every nation starts with the knowledge and infrastructure it r
   - **Randomness** comes from streams seeded by (seed, tag, keys), so the systems don't disturb each other's draws.
   - **Saves and replays:** a save is a header (kind, format, the content's hash) and the state with the day's pending orders; a replay is the seed plus the command log. A save loads only with the content it was made with; both reload to the same state hash. Migrating saves across content changes comes with the first release.
   - **The AI** (`crates/sim/src/ai.rs`) runs on the sim thread outside `step`, each nation every fifth day. It keeps no memory: it reads the same state a player has (terra incognita included, once it exists) and gives orders through the same queue, so a game with AI nations saves and replays like any other, and the same seed plays the same game. Step 5's AI keeps the regiments its tax pays for, declares war on weaker neighbors now and then, seeks allies against a stronger one, sends each army on an enemy army it can beat or the nearest enemy county, and makes peace when the score allows or when it's losing.
-- **The bridge** (`crates/bridge`) runs a session on its own thread (`runner.rs`). GDScript starts or loads a game from the content file's bytes, submits and validates orders, and polls what each day changed; speed and pause are settings of the session, not commands. Whenever a day changes who holds what, the sim thread sends a snapshot of it (`Politics`: each county's holder, province and occupier, the provinces, each nation's overlord, the wars and alliances), and every day where the armies stand, the sieges, the treasuries and the war scores (`Field`); the UI reads them between days (`nation`, `province`, `county`, `army`, `war`). Rarer questions (what a peace is worth) are asked on the sim thread between days. The player's nation is a setting of the session too: the AI plays every other. Counties, nations and provinces are numbered from 1 there, as the map numbers them.
+- **The bridge** (`crates/bridge`) runs a session on its own thread (`runner.rs`). GDScript starts or loads a game from the content file's bytes, submits and validates orders, and polls what each day changed; speed and pause are settings of the session, not commands. Whenever a day changes who holds what, the sim thread sends a snapshot of it (`Politics`: each county's holder, province and occupier, the provinces, each nation's overlord, the wars and alliances), and every day where the armies stand, the sieges, the treasuries and the war scores (`Field`); the UI reads them between days (`nation`, `province`, `county`, `army`, `war`); a province's panel asks the sim for its counties' buildings, options and training at once (`county_views`). Rarer questions (what a peace is worth) are asked on the sim thread between days. The player's nation is a setting of the session too: the AI plays every other. Counties, nations and provinces are numbered from 1 there, as the map numbers them.
 - **Godot** draws, takes input and shows the UI; no game rule lives there. Everything lies on the map's own grid (one world unit a pixel of the county image; x east and wrapping, z south). The map's mode is a global shader parameter (`map/map_mode.gdshaderinc`) every map shader reads; `main.gd` hands it to the layers:
   - **Borders and rivers** (`map/world_map.gd`): learn-cc's vector shapes, the borders built into lines at load (`crates/mapmesh`) that know which county lies on each side, styled on the GPU from small textures (each county's holder and province, each holder's color, overlord and realm, and what's selected), so a conquest rewrites a few bytes. Their bands are a fixed number of screen pixels wide: the terrain mode's holder bands, the political mode's subject bands, the chart's hand-colored washes, and the selection in gold. Rivers (`map/river.gdshader`) are strips from Natural Earth's rivers of 1000 AD, as wide as their stroke weight.
   - **The terrain** (`map/terrain.gd`): chunks of one grid mesh, finer near the camera, raised from the height field (real heights, 12 times exaggerated, rising as the camera comes down). The shader paints the land from Blue Marble, land cover and a snowline by latitude, with patterns from a tiling noise texture the bridge makes (`crates/mapmesh/src/noise.rs`); water by depth, with the shore where the coast field crosses 0. In the political mode it paints each county from the county image, so the colors follow the ground exactly. Borders, rivers and names stand on its ground. The camera finds the ground it sees by casting rays against the same heights in Rust.
   - **The chart** (`map/chart.gdshader`, `map/marks.gd`): the portolan mode's sheet, its rhumb-line networks and painted rose (`map/art/`, SVG), and its drawings as MultiMeshes: hills placed from the heights (`crates/mapmesh/src/hills.rs`) in three tiers by zoom, and castles flying their holder's pennant. Built the first time the chart shows.
   - **Names** (`map/names.gd`): realms', provinces' and counties' names along curves fitted to each one's largest stretch of land (`crates/mapmesh/src/labels.rs`), as glyph quads of MSDF fonts (Cinzel, EB Garamond), each kind over a band of camera heights; on the chart, the ports' names in IM Fell English, placed square to the coast by the coast field (`crates/mapmesh/src/ports.rs`), in three sizes. After conquests, curves are placed again on a thread of the bridge's and glyphs laid out a few milliseconds a frame.
   - Picking uses the county-id image, after the camera's ray meets the terrain.
-  - **The resources mode** (key 4): each county's land washed in its chief good's color, and each town's chief resource as its game-icons.net symbol (CC BY 3.0, credited in `godot/ui/icons/LICENSE.md`; written by `npm run content:icons`).
+  - **The resources mode** (key 4): each county's land washed in its chief good's color, and that resource's game-icons.net symbol at its seat (CC BY 3.0, credited in `godot/ui/icons/LICENSE.md`; written by `npm run content:icons`).
   - **Soldiers on the map** (step 8, `map/army_figures.gd`): up close, each army is a small group of figures built from boxes in its nation's color: a standard-bearer, and foot, horse and guns in its mix's shares. They bob as they march.
   - **Armies** (`ui/army_markers.gd`): a banner per army over its county on the ground, in its nation's color with its men and morale, moving along its way to the next county; crossed swords for a battle, a bar for a siege, the picked army's path ahead of it. Occupied land is striped in its occupier's color (terrain.gdshader).
-  - Selection goes country first: a click picks the nation holding the county (lit with its subjects), a second click on its land picks the province and the county; a click on a banner picks the army, and a right-click marches the player's army there (on a touch screen, a tap marches it, and Android's back steps back). The side panel, top bar, news and tooltip (`ui/`) show what the bridge reports, and each order's button is greyed with the sim's reason when it can't be given.
+  - Selection goes country first: a click picks the nation holding the county (lit with its subjects), a second click on its land picks the province, outlined with its counties' borders drawn clearly and the clicked county edged in gold, and its panel lists its counties with that one unfolded and its Build and Train menus; a click on a banner picks the army, and a right-click marches the player's army there (on a touch screen, a tap marches it, and Android's back steps back). The side panel, top bar, news and tooltip (`ui/`) show what the bridge reports, and each order's button is greyed with the sim's reason when it can't be given.
 - **The content pipeline:**
   - learn-cc's `scripts/map/` and `scripts/terrain/` (TypeScript, with their tests) build the map and the terrain into `build/`, and `scripts/map/export.ts` writes what Godot draws into `godot/data/map/`: shapes, the county image and a coast field (each pixel's signed distance to the shore). Ported in step 3, they rebuilt learn-cc's map byte for byte.
-  - Counties come first, then provinces are made of them, so the two always agree. A piece of a county cut off inside its neighbors' land (cutting units between seed points leaves thousands) goes to the county it borders most (step 10, `dropStrays` in `subregions.ts`). The map build reads the content for this: a piece with a content town or landmark on it (within 3 km) stays, and a piece of 1,000 km² or more moves only if enclosed and only within its province's holder's realm. So content edits to towns, landmarks or holders call for `map:build` again, like map edits.
+  - Counties come first, then provinces are made of them, so the two always agree. A piece of a county cut off inside its neighbors' land (cutting units between seed points leaves thousands) goes to the county it borders most (step 10, `dropStrays` in `subregions.ts`). The map build reads the content for this: a piece with a county's seat, harbor or landmark on it (within 3 km) stays, and a piece of 1,000 km² or more moves only if enclosed and only within its province's holder's realm. So content edits to seats, harbors, landmarks or holders call for `map:build` again, like map edits.
   - `scripts/map/export.ts` also writes the rivers (`rivers.bin.zst`) from the built map's rivers of 1000 AD, and the counties' links for the sim (`data/content/links.json`): shared borders and straits, with the distance between their middles.
   - `scripts/terrain/export.ts` resamples the raw rasters onto the map's grid into `godot/data/terrain/` (18 MB): heights in metres, eased at the shore so the land meets the water where the map's coast is; the sea's depth; the land's colors from NASA's Blue Marble Next Generation (July 2004, public domain), without today's water; land cover at full size (trees, conifers, crops, bare land; Copernicus LC100, CC BY 4.0); each lake's surface.
   - `crates/content` compiles `data/content/` into `godot/data/content.bin`. Its serde types are the content's format, and its checks are learn-cc's; `scripts/content/` checks the content against the map.

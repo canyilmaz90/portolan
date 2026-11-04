@@ -9,28 +9,20 @@
       "id": "anantnag",
       "name": "Anantnag",
       "terrain": "mountains",
-      "capital": "anantnag",
-      "towns": [
+      "seat": [
+        75.15,
+        33.73
+      ],
+      "pop": 220000,
+      "slots": 4,
+      "resources": [
         {
-          "id": "anantnag",
-          "name": "Anantnag",
-          "lonLat": [
-            75.15,
-            33.73
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Spring-fed rice fields of south Kashmir"
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "fruit",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -50,79 +42,45 @@
       "id": "baramulla",
       "name": "Baramulla",
       "terrain": "mountains",
-      "capital": "baramulla",
-      "towns": [
-        {
-          "id": "baramulla",
-          "name": "Baramulla",
-          "lonLat": [
-            74.34,
-            34.2
-          ],
-          "pop": 176000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Varahamula, gate of the valley"
-        }
+      "seat": [
+        74.34,
+        34.2
       ],
-      "landmarks": []
+      "pop": 176000,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "srinagar",
       "name": "Srinagar",
       "terrain": "mountains",
-      "capital": "srinagar",
-      "towns": [
+      "seat": [
+        74.8,
+        34.08
+      ],
+      "pop": 484000,
+      "slots": 6,
+      "resources": [
         {
-          "id": "srinagar",
-          "name": "Srinagar",
-          "lonLat": [
-            74.8,
-            34.08
-          ],
-          "pop": 352000,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Pravarapura, capital of the Utpala and Lohara kings"
+          "id": "spices",
+          "richness": 4
         },
         {
-          "id": "pampore",
-          "name": "Pampore",
-          "lonLat": [
-            74.93,
-            34.02
-          ],
-          "pop": 132000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "spices",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Saffron fields of Padmapura"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 3
         }
       ],
       "landmarks": [

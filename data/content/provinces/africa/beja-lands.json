@@ -3,214 +3,80 @@
   "id": "beja-lands",
   "name": "Beja Lands",
   "holder": null,
-  "capital": "adigrat",
+  "capital": "humera",
   "counties": [
     {
       "id": "gash-barka",
       "name": "Gash-Barka",
       "terrain": "plains",
-      "capital": "tesseney",
-      "towns": [
+      "seat": [
+        36.66,
+        15.11
+      ],
+      "pop": 17000,
+      "slots": 4,
+      "resources": [
         {
-          "id": "tesseney",
-          "name": "Tesseney",
-          "lonLat": [
-            36.66,
-            15.11
-          ],
-          "pop": 10300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "mogolo",
-          "name": "Mogolo",
-          "lonLat": [
-            37.4,
-            15.3
-          ],
-          "pop": 6700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Koka hills' gold"
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "gold",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "gedaref",
       "name": "Gedaref",
       "terrain": "plains",
-      "capital": "gedaref",
-      "towns": [
-        {
-          "id": "gedaref",
-          "name": "Gedaref",
-          "lonLat": [
-            35.38,
-            14.03
-          ],
-          "pop": 25300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Sorghum plains"
-        },
-        {
-          "id": "gallabat",
-          "name": "Gallabat",
-          "lonLat": [
-            36.145,
-            12.975
-          ],
-          "pop": 13400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "ivory",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "doka",
-          "name": "Doka",
-          "lonLat": [
-            35.77,
-            13.52
-          ],
-          "pop": 10300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "el-fashaga",
-          "name": "Al Fashaga",
-          "lonLat": [
-            36.2,
-            13.9
-          ],
-          "pop": 10300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        35.38,
+        14.03
       ],
-      "landmarks": []
+      "pop": 59300,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "ivory",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "humera",
       "name": "Humera",
       "terrain": "plateau",
-      "capital": "adigrat",
-      "towns": [
+      "seat": [
+        39.46,
+        14.28
+      ],
+      "pop": 73800,
+      "slots": 6,
+      "resources": [
         {
-          "id": "adigrat",
-          "name": "Adigrat",
-          "lonLat": [
-            39.46,
-            14.28
-          ],
-          "pop": 28400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "yeha",
-          "name": "Yeha",
-          "lonLat": [
-            39.43,
-            14.29
-          ],
-          "pop": 22700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Pre-Aksumite temple city"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "wukro",
-          "name": "Wukro",
-          "lonLat": [
-            39.6,
-            13.79
-          ],
-          "pop": 22700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "stone",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -240,84 +106,20 @@
       "id": "kassala",
       "name": "Kassala",
       "terrain": "plains",
-      "capital": "kassala",
-      "towns": [
+      "seat": [
+        36.4,
+        15.45
+      ],
+      "pop": 49000,
+      "slots": 6,
+      "resources": [
         {
-          "id": "kassala",
-          "name": "Kassala",
-          "lonLat": [
-            36.4,
-            15.45
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Taka, below the Taka mountains"
+          "id": "livestock",
+          "richness": 4
         },
         {
-          "id": "khashm-el-girba",
-          "name": "Khashm el-Girba",
-          "lonLat": [
-            35.9,
-            14.97
-          ],
-          "pop": 13400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "aroma",
-          "name": "Aroma",
-          "lonLat": [
-            36.1,
-            15
-          ],
-          "pop": 10300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "hamashkoreb",
-          "name": "Hamashkoreb",
-          "lonLat": [
-            36.2,
-            15.3
-          ],
-          "pop": 8300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            }
-          ]
+          "id": "grain",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -337,298 +139,94 @@
       "id": "marsa-alam",
       "name": "Marsa Alam",
       "terrain": "desert",
-      "capital": "marsa-alam",
-      "towns": [
-        {
-          "id": "aydhab",
-          "name": "Aydhab",
-          "lonLat": [
-            36.695,
-            22.185
-          ],
-          "pop": 18100,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Aydhab, the Red Sea port of pilgrims and India spices"
-        },
-        {
-          "id": "quseir",
-          "name": "Quseir",
-          "lonLat": [
-            34.28,
-            26.1
-          ],
-          "pop": 14400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Qusayr, Red Sea port of the pilgrim and Indian trade"
-        },
-        {
-          "id": "berenike",
-          "name": "Berenike",
-          "lonLat": [
-            35.48,
-            23.91
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "gems",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Ruined Hellenistic port; emerald workings at Wadi Sikait"
-        },
-        {
-          "id": "wadi-allaqi",
-          "name": "Wadi Allaqi",
-          "lonLat": [
-            33.7,
-            22.9
-          ],
-          "pop": 5700,
-          "slots": 1,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "The Eastern Desert's gold mines"
-        },
-        {
-          "id": "marsa-alam",
-          "name": "Marsa Alam",
-          "lonLat": [
-            34.89,
-            25.07
-          ],
-          "pop": 4600,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Fishing coast and caravan inlet to the Nile"
-        },
-        {
-          "id": "shalateen",
-          "name": "Shalateen",
-          "lonLat": [
-            35.61,
-            23.13
-          ],
-          "pop": 3600,
-          "slots": 1,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Ababda camel country and gold wadis"
-        }
+      "seat": [
+        34.89,
+        25.07
       ],
-      "landmarks": []
+      "pop": 52100,
+      "slots": 7,
+      "port": [
+        36.695,
+        22.185
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "gems",
+          "richness": 3
+        },
+        {
+          "id": "gold",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "northern-red-sea",
       "name": "Northern Red Sea",
       "terrain": "plateau",
-      "capital": "keren",
-      "towns": [
+      "seat": [
+        38.45,
+        15.78
+      ],
+      "pop": 34000,
+      "slots": 4,
+      "resources": [
         {
-          "id": "keren",
-          "name": "Keren",
-          "lonLat": [
-            38.45,
-            15.78
-          ],
-          "pop": 22700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Bogos highlands"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "halhal",
-          "name": "Halhal",
-          "lonLat": [
-            38.25,
-            15.87
-          ],
-          "pop": 11300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "red-sea-sudan",
       "name": "Red Sea Hills",
       "terrain": "desert",
-      "capital": "suakin",
-      "towns": [
+      "seat": [
+        37.33,
+        19.1
+      ],
+      "pop": 53600,
+      "slots": 6,
+      "port": [
+        37.33,
+        19.1
+      ],
+      "resources": [
         {
-          "id": "suakin",
-          "name": "Suakin",
-          "lonLat": [
-            37.33,
-            19.1
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "pearls",
-              "richness": 2
-            }
-          ],
-          "note": "Sawakin, an island port facing Jeddah"
+          "id": "livestock",
+          "richness": 4
         },
         {
-          "id": "tokar",
-          "name": "Tokar",
-          "lonLat": [
-            37.73,
-            18.43
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Baraka delta farms"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "sinkat",
-          "name": "Sinkat",
-          "lonLat": [
-            36.83,
-            18.84
-          ],
-          "pop": 13400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Red Sea Hills"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "port-sudan",
-          "name": "Port Sudan",
-          "lonLat": [
-            37.22,
-            19.62
-          ],
-          "pop": 3600,
-          "slots": 1,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ]
+          "id": "pearls",
+          "richness": 2
         },
         {
-          "id": "dongonab",
-          "name": "Dongonab",
-          "lonLat": [
-            37.1,
-            21.1
-          ],
-          "pop": 2600,
-          "slots": 1,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "pearls",
-              "richness": 2
-            }
-          ]
+          "id": "gold",
+          "richness": 2
         }
       ],
       "landmarks": [

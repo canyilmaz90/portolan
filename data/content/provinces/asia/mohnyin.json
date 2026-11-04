@@ -3,181 +3,78 @@
   "id": "mohnyin",
   "name": "Mohnyin",
   "holder": "mohnyin",
-  "capital": "mogaung",
+  "capital": "mohnyin",
   "counties": [
     {
       "id": "bhamo",
       "name": "Bhamo",
       "terrain": "jungle",
-      "capital": "bhamo",
-      "towns": [
-        {
-          "id": "bhamo",
-          "name": "Bhamo",
-          "lonLat": [
-            97.23,
-            24.27
-          ],
-          "pop": 13900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Terminus of the trade road to Yunnan"
-        },
-        {
-          "id": "shwegu",
-          "name": "Shwegu",
-          "lonLat": [
-            96.83,
-            24.23
-          ],
-          "pop": 7000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Irrawaddy teak country"
-        },
-        {
-          "id": "mansi",
-          "name": "Mansi",
-          "lonLat": [
-            97.15,
-            24.48
-          ],
-          "pop": 5200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Hill farms toward China"
-        }
+      "seat": [
+        97.23,
+        24.27
       ],
-      "landmarks": []
+      "pop": 26100,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "mohnyin",
       "name": "Mohnyin",
       "terrain": "forest",
-      "capital": "mogaung",
-      "towns": [
+      "seat": [
+        96.94,
+        25.3
+      ],
+      "pop": 15600,
+      "slots": 4,
+      "resources": [
         {
-          "id": "mogaung",
-          "name": "Mogaung",
-          "lonLat": [
-            96.94,
-            25.3
-          ],
-          "pop": 10400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "gems",
-              "richness": 2
-            }
-          ],
-          "note": "Mong Kawng, Shan outpost"
+          "id": "gems",
+          "richness": 5
         },
         {
-          "id": "hpakant",
-          "name": "Hpakant",
-          "lonLat": [
-            96.31,
-            25.62
-          ],
-          "pop": 5200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "gems",
-              "richness": 5
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Jadeite mines of the Uru river"
+          "id": "rice",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "myitkyina",
       "name": "Myitkyina",
       "terrain": "forest",
-      "capital": "myitkyina",
-      "towns": [
+      "seat": [
+        97.4,
+        25.38
+      ],
+      "pop": 15600,
+      "slots": 4,
+      "resources": [
         {
-          "id": "myitkyina",
-          "name": "Myitkyina",
-          "lonLat": [
-            97.4,
-            25.38
-          ],
-          "pop": 10400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "gems",
-              "richness": 2
-            }
-          ],
-          "note": "Head of Irrawaddy navigation among Jingpo clans"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "hukawng",
-          "name": "Hukawng",
-          "lonLat": [
-            96.22,
-            26.7
-          ],
-          "pop": 5200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "gems",
-              "richness": 2
-            }
-          ],
-          "note": "Hukawng valley jungle clans"
+          "id": "gems",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

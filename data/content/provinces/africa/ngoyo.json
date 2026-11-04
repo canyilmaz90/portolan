@@ -3,37 +3,32 @@
   "id": "ngoyo",
   "name": "Ngoyo",
   "holder": "ngoyo",
-  "capital": "cabinda",
+  "capital": "ngoyo",
   "counties": [
     {
       "id": "ngoyo",
       "name": "Ngoyo",
       "terrain": "jungle",
-      "capital": "cabinda",
-      "towns": [
-        {
-          "id": "cabinda",
-          "name": "Cabinda",
-          "lonLat": [
-            12.19,
-            -5.55
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        12.19,
+        -5.55
       ],
-      "landmarks": []
+      "pop": 21300,
+      "slots": 3,
+      "port": [
+        12.19,
+        -5.55
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

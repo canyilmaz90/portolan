@@ -9,265 +9,99 @@
       "id": "briancon",
       "name": "Briançon",
       "terrain": "mountains",
-      "capital": "briancon",
-      "towns": [
-        {
-          "id": "briancon",
-          "name": "Briançon",
-          "lonLat": [
-            6.64,
-            44.9
-          ],
-          "pop": 11000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "silver",
-              "richness": 2
-            }
-          ],
-          "note": "Alpine pass city"
-        }
+      "seat": [
+        6.64,
+        44.9
       ],
-      "landmarks": []
+      "pop": 11000,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "silver",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "die",
       "name": "Die",
       "terrain": "hills",
-      "capital": "die",
-      "towns": [
-        {
-          "id": "die",
-          "name": "Die",
-          "lonLat": [
-            5.37,
-            44.75
-          ],
-          "pop": 18600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Bishopric in the Drôme valley"
-        }
+      "seat": [
+        5.37,
+        44.75
       ],
-      "landmarks": []
+      "pop": 18600,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "gap",
       "name": "Gap",
       "terrain": "mountains",
-      "capital": "gap",
-      "towns": [
-        {
-          "id": "gap",
-          "name": "Gap",
-          "lonLat": [
-            6.08,
-            44.56
-          ],
-          "pop": 23000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Bishopric on the Luye"
-        },
-        {
-          "id": "embrun",
-          "name": "Embrun",
-          "lonLat": [
-            6.5,
-            44.56
-          ],
-          "pop": 18600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Archbishopric on the Durance"
-        },
-        {
-          "id": "tallard",
-          "name": "Tallard",
-          "lonLat": [
-            6.06,
-            44.46
-          ],
-          "pop": 8800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Durance valley castle"
-        },
-        {
-          "id": "serre-poncon",
-          "name": "Serre-Ponçon",
-          "lonLat": [
-            6.34,
-            44.51
-          ],
-          "pop": 7700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Durance gorge, fortified"
-        },
-        {
-          "id": "chorges",
-          "name": "Chorges",
-          "lonLat": [
-            6.28,
-            44.55
-          ],
-          "pop": 7700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Upper Durance"
-        }
+      "seat": [
+        6.08,
+        44.56
       ],
-      "landmarks": []
+      "pop": 65800,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "grenoble",
       "name": "Grenoble",
       "terrain": "mountains",
-      "capital": "grenoble",
-      "towns": [
+      "seat": [
+        5.72,
+        45.19
+      ],
+      "pop": 83200,
+      "slots": 7,
+      "resources": [
         {
-          "id": "grenoble",
-          "name": "Grenoble",
-          "lonLat": [
-            5.72,
-            45.19
-          ],
-          "pop": 38300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Gratianopolis, bishop's town at the Isère and Drac"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "voiron",
-          "name": "Voiron",
-          "lonLat": [
-            5.59,
-            45.36
-          ],
-          "pop": 18600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Chartreuse foothills"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "saint-marcellin",
-          "name": "Saint-Marcellin",
-          "lonLat": [
-            5.32,
-            45.15
-          ],
-          "pop": 18600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 1
-            }
-          ],
-          "note": "Isère valley"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "bourg-doisans",
-          "name": "Bourg-d'Oisans",
-          "lonLat": [
-            6.03,
-            45.05
-          ],
-          "pop": 7700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "silver",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Silver mines under the Écrins"
+          "id": "silver",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -287,163 +121,93 @@
       "id": "la-tour-du-pin",
       "name": "La Tour-du-Pin",
       "terrain": "mountains",
-      "capital": "la-tour-du-pin",
-      "towns": [
+      "seat": [
+        5.44,
+        45.57
+      ],
+      "pop": 37200,
+      "slots": 5,
+      "resources": [
         {
-          "id": "la-tour-du-pin",
-          "name": "La Tour-du-Pin",
-          "lonLat": [
-            5.44,
-            45.57
-          ],
-          "pop": 18600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Dauphin's lordship"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "bourgoin",
-          "name": "Bourgoin",
-          "lonLat": [
-            5.28,
-            45.59
-          ],
-          "pop": 18600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 1
-            }
-          ],
-          "note": "Bourbre valley"
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "wine",
+          "richness": 1
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "nyons",
       "name": "Nyons",
       "terrain": "hills",
-      "capital": "montelimar",
-      "towns": [
-        {
-          "id": "montelimar",
-          "name": "Montélimar",
-          "lonLat": [
-            4.75,
-            44.56
-          ],
-          "pop": 26300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            }
-          ],
-          "note": "Adhémar's castle"
-        }
+      "seat": [
+        4.75,
+        44.56
       ],
-      "landmarks": []
+      "pop": 26300,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "silk",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "valence",
       "name": "Valence",
       "terrain": "hills",
-      "capital": "valence",
-      "towns": [
+      "seat": [
+        4.89,
+        44.93
+      ],
+      "pop": 76700,
+      "slots": 5,
+      "resources": [
         {
-          "id": "valence",
-          "name": "Valence",
-          "lonLat": [
-            4.89,
-            44.93
-          ],
-          "pop": 46000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Rhône bishopric"
+          "id": "wine",
+          "richness": 3
         },
         {
-          "id": "romans-sur-isere",
-          "name": "Romans-sur-Isère",
-          "lonLat": [
-            5.05,
-            45.04
-          ],
-          "pop": 30700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Abbey town"
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "vienne",
       "name": "Vienne",
       "terrain": "mountains",
-      "capital": "vienne",
-      "towns": [
-        {
-          "id": "vienne",
-          "name": "Vienne",
-          "lonLat": [
-            4.87,
-            45.52
-          ],
-          "pop": 69000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Roman Vienna, archbishopric"
-        }
+      "seat": [
+        4.87,
+        45.52
       ],
-      "landmarks": []
+      "pop": 69000,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

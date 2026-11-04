@@ -3,123 +3,34 @@
   "id": "micronesia",
   "name": "Micronesia",
   "holder": null,
-  "capital": "hagatna",
+  "capital": "marianas",
   "counties": [
     {
       "id": "marianas",
       "name": "Marianas",
       "terrain": "hills",
-      "capital": "hagatna",
-      "towns": [
+      "seat": [
+        144.75,
+        13.48
+      ],
+      "pop": 81600,
+      "slots": 9,
+      "port": [
+        144.75,
+        13.48
+      ],
+      "resources": [
         {
-          "id": "hagatna",
-          "name": "Hagåtña",
-          "lonLat": [
-            144.75,
-            13.48
-          ],
-          "pop": 25500,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Chamorro latte-stone villages, Guam"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "saipan",
-          "name": "Garapan",
-          "lonLat": [
-            145.71,
-            15.21
-          ],
-          "pop": 20400,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Saipan's lagoon villages"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "tinian",
-          "name": "Tinian",
-          "lonLat": [
-            145.63,
-            15
-          ],
-          "pop": 17000,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Taga's latte village, with the largest latte stones"
-        },
-        {
-          "id": "umatac",
-          "name": "Umatac",
-          "lonLat": [
-            144.66,
-            13.3
-          ],
-          "pop": 10200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Guam's southwest coast"
-        },
-        {
-          "id": "rota",
-          "name": "Songsong",
-          "lonLat": [
-            145.12,
-            14.13
-          ],
-          "pop": 8500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Rota, a latte site"
+          "id": "rice",
+          "richness": 2
         }
       ],
       "landmarks": [

@@ -3,139 +3,38 @@
   "id": "wessex",
   "name": "Wessex",
   "holder": "england",
-  "capital": "dorchester",
+  "capital": "dorset",
   "counties": [
     {
       "id": "berkshire",
       "name": "Berkshire",
       "terrain": "plains",
-      "capital": "reading",
-      "towns": [
+      "seat": [
+        -0.97,
+        51.45
+      ],
+      "pop": 77300,
+      "slots": 8,
+      "resources": [
         {
-          "id": "wallingford",
-          "name": "Wallingford",
-          "lonLat": [
-            -1.145,
-            51.525
-          ],
-          "pop": 18100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Burh and bridge on the Thames"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "abingdon",
-          "name": "Abingdon",
-          "lonLat": [
-            -1.295,
-            51.55
-          ],
-          "pop": 18100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Great abbey on the Thames"
+          "id": "wool",
+          "richness": 3
         },
         {
-          "id": "reading",
-          "name": "Reading",
-          "lonLat": [
-            -0.97,
-            51.45
-          ],
-          "pop": 14400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Viking winter camp at the meeting of Thames and Kennet"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "wantage",
-          "name": "Wantage",
-          "lonLat": [
-            -1.43,
-            51.535
-          ],
-          "pop": 10800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Birthplace of King Alfred"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "windsor",
-          "name": "Windsor",
-          "lonLat": [
-            -0.61,
-            51.48
-          ],
-          "pop": 8600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Old Windsor, royal palace on the Thames"
-        },
-        {
-          "id": "newbury",
-          "name": "Newbury",
-          "lonLat": [
-            -1.32,
-            51.4
-          ],
-          "pop": 7300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Kennet valley wool farms"
+          "id": "fish",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -155,154 +54,40 @@
       "id": "dorset",
       "name": "Dorset",
       "terrain": "hills",
-      "capital": "dorchester",
-      "towns": [
+      "seat": [
+        -2.44,
+        50.71
+      ],
+      "pop": 93200,
+      "slots": 10,
+      "port": [
+        -2.11,
+        50.69
+      ],
+      "resources": [
         {
-          "id": "dorchester",
-          "name": "Dorchester",
-          "lonLat": [
-            -2.44,
-            50.71
-          ],
-          "pop": 18100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Durnovaria, old Roman market town"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "shaftesbury",
-          "name": "Shaftesbury",
-          "lonLat": [
-            -2.2,
-            51
-          ],
-          "pop": 18100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 3
-            }
-          ],
-          "note": "Alfred's hilltop abbey town"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "sherborne",
-          "name": "Sherborne",
-          "lonLat": [
-            -2.52,
-            50.95
-          ],
-          "pop": 18100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Cathedral seat of Wessex"
+          "id": "wool",
+          "richness": 3
         },
         {
-          "id": "wareham",
-          "name": "Wareham",
-          "lonLat": [
-            -2.11,
-            50.69
-          ],
-          "pop": 14400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Burh on the Purbeck harbor"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "bridport",
-          "name": "Bridport",
-          "lonLat": [
-            -2.76,
-            50.73
-          ],
-          "pop": 8600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "flax",
-              "richness": 3
-            }
-          ],
-          "note": "Cord and sailcloth town"
+          "id": "flax",
+          "richness": 3
         },
         {
-          "id": "weymouth",
-          "name": "Weymouth",
-          "lonLat": [
-            -2.46,
-            50.61
-          ],
-          "pop": 8600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Wyke Regis harbor"
-        },
-        {
-          "id": "poole",
-          "name": "Poole",
-          "lonLat": [
-            -1.98,
-            50.72
-          ],
-          "pop": 7300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Great shallow harbor"
+          "id": "salt",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -322,157 +107,40 @@
       "id": "hampshire",
       "name": "Hampshire",
       "terrain": "plains",
-      "capital": "winchester",
-      "towns": [
+      "seat": [
+        -1.31,
+        51.06
+      ],
+      "pop": 85600,
+      "slots": 10,
+      "port": [
+        -1.4,
+        50.9
+      ],
+      "resources": [
         {
-          "id": "southampton",
-          "name": "Southampton",
-          "lonLat": [
-            -1.4,
-            50.9
-          ],
-          "pop": 28900,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Hamwic, the old Saxon trading port"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "winchester",
-          "name": "Winchester",
-          "lonLat": [
-            -1.31,
-            51.06
-          ],
-          "pop": 15400,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 3
-            }
-          ],
-          "note": "Wintanceaster, capital of Wessex and of the kings of England"
+          "id": "wool",
+          "richness": 3
         },
         {
-          "id": "romsey",
-          "name": "Romsey",
-          "lonLat": [
-            -1.5,
-            50.99
-          ],
-          "pop": 10800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Abbey on the Test"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "basingstoke",
-          "name": "Basingstoke",
-          "lonLat": [
-            -1.09,
-            51.26
-          ],
-          "pop": 8600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Chalk down farmland"
+          "id": "salt",
+          "richness": 3
         },
         {
-          "id": "portsmouth",
-          "name": "Portsmouth",
-          "lonLat": [
-            -1.09,
-            50.8
-          ],
-          "pop": 7300,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Sea inlet harbor of Portchester"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "alton",
-          "name": "Alton",
-          "lonLat": [
-            -0.98,
-            51.15
-          ],
-          "pop": 7300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Forests of the Weald edge"
-        },
-        {
-          "id": "lymington",
-          "name": "Lymington",
-          "lonLat": [
-            -1.54,
-            50.76
-          ],
-          "pop": 7300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Salt pans and New Forest coast"
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -502,175 +170,36 @@
       "id": "isle-of-wight",
       "name": "Isle of Wight",
       "terrain": "plains",
-      "capital": "isle-of-wight-seat",
-      "towns": [
-        {
-          "id": "isle-of-wight-seat",
-          "name": "Isle of Wight",
-          "lonLat": [
-            -1.29,
-            50.68
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        -1.29,
+        50.68
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "wiltshire",
       "name": "Wiltshire",
       "terrain": "plains",
-      "capital": "salisbury",
-      "towns": [
+      "seat": [
+        -1.8,
+        51.07
+      ],
+      "pop": 80600,
+      "slots": 9,
+      "resources": [
         {
-          "id": "wilton",
-          "name": "Wilton",
-          "lonLat": [
-            -1.86,
-            51.08
-          ],
-          "pop": 21600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Capital of the shire"
+          "id": "wool",
+          "richness": 3
         },
         {
-          "id": "malmesbury",
-          "name": "Malmesbury",
-          "lonLat": [
-            -2.1,
-            51.58
-          ],
-          "pop": 14400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 3
-            }
-          ],
-          "note": "Burh and abbey on the Avon"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "salisbury",
-          "name": "Salisbury",
-          "lonLat": [
-            -1.8,
-            51.07
-          ],
-          "pop": 10800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Old Sarum, hill fort on the Plain"
-        },
-        {
-          "id": "warminster",
-          "name": "Warminster",
-          "lonLat": [
-            -2.18,
-            51.2
-          ],
-          "pop": 10800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Royal manor"
-        },
-        {
-          "id": "marlborough",
-          "name": "Marlborough",
-          "lonLat": [
-            -1.73,
-            51.42
-          ],
-          "pop": 8600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Down lands market"
-        },
-        {
-          "id": "cricklade",
-          "name": "Cricklade",
-          "lonLat": [
-            -1.86,
-            51.64
-          ],
-          "pop": 8600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Burh on the upper Thames"
-        },
-        {
-          "id": "devizes",
-          "name": "Devizes",
-          "lonLat": [
-            -1.99,
-            51.35
-          ],
-          "pop": 5800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 3
-            }
-          ],
-          "note": "Downland market with a royal manor"
+          "id": "livestock",
+          "richness": 3
         }
       ],
       "landmarks": [

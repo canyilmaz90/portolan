@@ -9,48 +9,20 @@
       "id": "elbistan",
       "name": "Elbistan",
       "terrain": "hills",
-      "capital": "elbistan",
-      "towns": [
+      "seat": [
+        37.19,
+        38.2
+      ],
+      "pop": 26200,
+      "slots": 4,
+      "resources": [
         {
-          "id": "elbistan",
-          "name": "Elbistan",
-          "lonLat": [
-            37.19,
-            38.2
-          ],
-          "pop": 16400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Plain of herds and wheat"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "afsin",
-          "name": "Afşin",
-          "lonLat": [
-            36.92,
-            38.25
-          ],
-          "pop": 9800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         }
       ]
     },
@@ -58,39 +30,20 @@
       "id": "goksun",
       "name": "Göksun",
       "terrain": "hills",
-      "capital": "goksun",
-      "towns": [
+      "seat": [
+        36.49,
+        38.02
+      ],
+      "pop": 11800,
+      "slots": 4,
+      "resources": [
         {
-          "id": "goksun",
-          "name": "Göksun",
-          "lonLat": [
-            36.49,
-            38.02
-          ],
-          "pop": 9800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "saimbeyli-seat",
-          "name": "Saimbeyli",
-          "lonLat": [
-            36.04,
-            37.94
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
+          "id": "livestock",
+          "richness": 2
         }
       ]
     }

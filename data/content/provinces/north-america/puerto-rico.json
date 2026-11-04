@@ -9,136 +9,32 @@
       "id": "ponce",
       "name": "Ponce",
       "terrain": "hills",
-      "capital": "ponce",
-      "towns": [
+      "seat": [
+        -66.61,
+        18.01
+      ],
+      "pop": 82800,
+      "slots": 8,
+      "port": [
+        -66.61,
+        18.01
+      ],
+      "resources": [
         {
-          "id": "ponce",
-          "name": "Ponce",
-          "lonLat": [
-            -66.61,
-            18.01
-          ],
-          "pop": 18400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "Dry southern coast of Boriken"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "caguana",
-          "name": "Caguana",
-          "lonLat": [
-            -66.7,
-            18.27
-          ],
-          "pop": 16100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 1
-            }
-          ],
-          "note": "Ceremonial plazas of the Taíno highlands"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "arecibo",
-          "name": "Arecibo",
-          "lonLat": [
-            -66.72,
-            18.47
-          ],
-          "pop": 16100,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "Northern river mouth"
+          "id": "fruit",
+          "richness": 2
         },
         {
-          "id": "yauco",
-          "name": "Yauco",
-          "lonLat": [
-            -66.85,
-            18.03
-          ],
-          "pop": 11500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Southwestern valley"
-        },
-        {
-          "id": "mayaguez",
-          "name": "Mayagüez",
-          "lonLat": [
-            -67.14,
-            18.2
-          ],
-          "pop": 11500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Western bay"
-        },
-        {
-          "id": "coamo",
-          "name": "Coamo",
-          "lonLat": [
-            -66.36,
-            18.08
-          ],
-          "pop": 9200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "gold",
-              "richness": 1
-            }
-          ],
-          "note": "Thermal springs and river valley"
+          "id": "gold",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -158,194 +54,67 @@
       "id": "san-juan-puerto-rico",
       "name": "San Juan",
       "terrain": "plains",
-      "capital": "san-juan-puerto-rico",
-      "towns": [
-        {
-          "id": "san-juan-puerto-rico",
-          "name": "San Juan",
-          "lonLat": [
-            -66.11,
-            18.47
-          ],
-          "pop": 18400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Islet and bay, later the Spanish capital"
-        },
-        {
-          "id": "caguas",
-          "name": "Caguas",
-          "lonLat": [
-            -66.04,
-            18.23
-          ],
-          "pop": 16100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Valley of central Boriken"
-        },
-        {
-          "id": "loiza",
-          "name": "Loíza",
-          "lonLat": [
-            -65.88,
-            18.43
-          ],
-          "pop": 11500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "gold",
-              "richness": 1
-            }
-          ],
-          "note": "Eastern river plain"
-        },
-        {
-          "id": "humacao",
-          "name": "Humacao",
-          "lonLat": [
-            -65.83,
-            18.15
-          ],
-          "pop": 9200,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Southeastern coast"
-        },
-        {
-          "id": "fajardo",
-          "name": "Fajardo",
-          "lonLat": [
-            -65.65,
-            18.33
-          ],
-          "pop": 9200,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Northeast corner"
-        }
+      "seat": [
+        -66.11,
+        18.47
       ],
-      "landmarks": []
+      "pop": 64400,
+      "slots": 7,
+      "port": [
+        -66.11,
+        18.47
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "maize",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "gold",
+          "richness": 1
+        },
+        {
+          "id": "salt",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "virgin-islands",
       "name": "Virgin Islands",
       "terrain": "plains",
-      "capital": "charlotte-amalie",
-      "towns": [
-        {
-          "id": "christiansted",
-          "name": "Christiansted",
-          "lonLat": [
-            -64.7,
-            17.75
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 1
-            }
-          ],
-          "note": "Santa Cruz north coast"
-        },
-        {
-          "id": "frederiksted",
-          "name": "Frederiksted",
-          "lonLat": [
-            -64.88,
-            17.71
-          ],
-          "pop": 4600,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Santa Cruz western shore"
-        },
-        {
-          "id": "charlotte-amalie",
-          "name": "Charlotte Amalie",
-          "lonLat": [
-            -64.93,
-            18.34
-          ],
-          "pop": 3400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 1
-            }
-          ],
-          "note": "St. Thomas harbor"
-        }
+      "seat": [
+        -64.93,
+        18.34
       ],
-      "landmarks": []
+      "pop": 13700,
+      "slots": 5,
+      "port": [
+        -64.7,
+        17.75
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "cotton",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

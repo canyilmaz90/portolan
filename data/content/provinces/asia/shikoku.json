@@ -3,343 +3,185 @@
   "id": "shikoku",
   "name": "Shikoku",
   "holder": "hosokawa",
-  "capital": "takamatsu",
+  "capital": "sanuki",
   "counties": [
     {
       "id": "awa",
       "name": "Awa",
       "terrain": "mountains",
-      "capital": "tokushima",
-      "towns": [
-        {
-          "id": "tokushima",
-          "name": "Tokushima",
-          "lonLat": [
-            134.56,
-            34.07
-          ],
-          "pop": 130600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "dyes",
-              "richness": 3
-            }
-          ],
-          "note": "Awa, indigo dye-growing"
-        },
-        {
-          "id": "naruto",
-          "name": "Naruto",
-          "lonLat": [
-            134.61,
-            34.17
-          ],
-          "pop": 65300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Whirlpool strait"
-        },
-        {
-          "id": "miyoshi-tokushima",
-          "name": "Miyoshi",
-          "lonLat": [
-            133.83,
-            34.02
-          ],
-          "pop": 52200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Iya valley"
-        }
+      "seat": [
+        134.56,
+        34.07
       ],
-      "landmarks": []
+      "pop": 248100,
+      "slots": 5,
+      "port": [
+        134.56,
+        34.07
+      ],
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "dyes",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "hata",
       "name": "Hata",
       "terrain": "mountains",
-      "capital": "nakamura",
-      "towns": [
-        {
-          "id": "nakamura",
-          "name": "Nakamura",
-          "lonLat": [
-            132.93,
-            32.99
-          ],
-          "pop": 43500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        132.93,
+        32.99
       ],
-      "landmarks": []
+      "pop": 43500,
+      "slots": 3,
+      "port": [
+        132.93,
+        32.99
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "nanyo",
       "name": "Nan'yo",
       "terrain": "hills",
-      "capital": "uwajima",
-      "towns": [
-        {
-          "id": "uwajima",
-          "name": "Uwajima",
-          "lonLat": [
-            132.56,
-            33.22
-          ],
-          "pop": 65300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Southern Iyo"
-        }
+      "seat": [
+        132.56,
+        33.22
       ],
-      "landmarks": []
+      "pop": 65300,
+      "slots": 3,
+      "port": [
+        132.56,
+        33.22
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "sanuki",
       "name": "Sanuki",
       "terrain": "mountains",
-      "capital": "takamatsu",
-      "towns": [
+      "seat": [
+        134.05,
+        34.34
+      ],
+      "pop": 239300,
+      "slots": 5,
+      "port": [
+        134.05,
+        34.34
+      ],
+      "resources": [
         {
-          "id": "takamatsu",
-          "name": "Takamatsu",
-          "lonLat": [
-            134.05,
-            34.34
-          ],
-          "pop": 152300,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Sanuki province, home of the Shikoku pilgrimage"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "marugame",
-          "name": "Marugame",
-          "lonLat": [
-            133.8,
-            34.29
-          ],
-          "pop": 87000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
+          "id": "salt",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "tosa",
       "name": "Tosa",
       "terrain": "mountains",
-      "capital": "kochi",
-      "towns": [
-        {
-          "id": "kochi",
-          "name": "Kochi",
-          "lonLat": [
-            133.55,
-            33.52
-          ],
-          "pop": 108800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Tosa's provincial seat"
-        },
-        {
-          "id": "muroto",
-          "name": "Muroto",
-          "lonLat": [
-            134.15,
-            33.29
-          ],
-          "pop": 43500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Pilgrimage cape"
-        },
-        {
-          "id": "susaki",
-          "name": "Susaki",
-          "lonLat": [
-            133.28,
-            33.39
-          ],
-          "pop": 43500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        133.55,
+        33.52
       ],
-      "landmarks": []
+      "pop": 195800,
+      "slots": 5,
+      "port": [
+        133.55,
+        33.52
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "toyo",
       "name": "Tōyo",
       "terrain": "hills",
-      "capital": "matsuyama",
-      "towns": [
-        {
-          "id": "matsuyama",
-          "name": "Matsuyama",
-          "lonLat": [
-            132.77,
-            33.84
-          ],
-          "pop": 130600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Iyo's hot springs, Dogo Onsen"
-        },
-        {
-          "id": "imabari",
-          "name": "Imabari",
-          "lonLat": [
-            133,
-            34.07
-          ],
-          "pop": 87000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Seto Inland Sea shipping"
-        },
-        {
-          "id": "niihama",
-          "name": "Niihama",
-          "lonLat": [
-            133.28,
-            33.96
-          ],
-          "pop": 87000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Copper mining, Besshi, later"
-        }
+      "seat": [
+        132.77,
+        33.84
       ],
-      "landmarks": []
+      "pop": 304600,
+      "slots": 6,
+      "port": [
+        132.77,
+        33.84
+      ],
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "copper",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

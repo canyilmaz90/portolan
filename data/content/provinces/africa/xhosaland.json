@@ -3,120 +3,42 @@
   "id": "xhosaland",
   "name": "Xhosaland",
   "holder": null,
-  "capital": "east-london",
+  "capital": "albany",
   "counties": [
     {
       "id": "albany",
       "name": "Albany",
       "terrain": "hills",
-      "capital": "east-london",
-      "towns": [
+      "seat": [
+        27.905,
+        -33.02
+      ],
+      "pop": 74500,
+      "slots": 7,
+      "port": [
+        27.905,
+        -33.02
+      ],
+      "resources": [
         {
-          "id": "bhisho",
-          "name": "Bhisho",
-          "lonLat": [
-            27.43,
-            -32.85
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Xhosa homeland"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "east-london",
-          "name": "East London",
-          "lonLat": [
-            27.905,
-            -33.02
-          ],
-          "pop": 14900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Buffalo river mouth, Xhosa coast"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "grahamstown",
-          "name": "Makhanda",
-          "lonLat": [
-            26.52,
-            -33.31
-          ],
-          "pop": 14900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Frontier hills"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "queenstown",
-          "name": "Komani",
-          "lonLat": [
-            26.88,
-            -31.9
-          ],
-          "pop": 14900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Thembu uplands"
+          "id": "fruit",
+          "richness": 2
         },
         {
-          "id": "gqeberha",
-          "name": "Gqeberha",
-          "lonLat": [
-            25.62,
-            -33.96
-          ],
-          "pop": 12800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Algoa Bay"
+          "id": "wool",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -136,31 +58,22 @@
       "id": "transkei",
       "name": "Transkei",
       "terrain": "hills",
-      "capital": "mthatha",
-      "towns": [
-        {
-          "id": "mthatha",
-          "name": "Mthatha",
-          "lonLat": [
-            28.78,
-            -31.59
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Thembu-Xhosa hills"
-        }
+      "seat": [
+        28.78,
+        -31.59
       ],
-      "landmarks": []
+      "pop": 21300,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

@@ -9,157 +9,38 @@
       "id": "asahan",
       "name": "Asahan",
       "terrain": "hills",
-      "capital": "asahan-seat",
-      "towns": [
-        {
-          "id": "asahan-seat",
-          "name": "Asahan",
-          "lonLat": [
-            99.93,
-            2.28
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        99.93,
+        2.28
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "medan",
       "name": "Medan",
       "terrain": "plains",
-      "capital": "medan",
-      "towns": [
-        {
-          "id": "medan",
-          "name": "Medan",
-          "lonLat": [
-            98.67,
-            3.59
-          ],
-          "pop": 20400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Deli's plain, home of the Karo"
-        },
-        {
-          "id": "kota-cina",
-          "name": "Kota Cina",
-          "lonLat": [
-            98.7,
-            3.7
-          ],
-          "pop": 17000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Tamil and Chinese trading town of the Malacca Strait"
-        },
-        {
-          "id": "binjai",
-          "name": "Binjai",
-          "lonLat": [
-            98.49,
-            3.6
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Wampu river"
-        },
-        {
-          "id": "pematang-siantar",
-          "name": "Pematang Siantar",
-          "lonLat": [
-            99.06,
-            2.96
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Simalungun"
-        },
-        {
-          "id": "tanjung-pura",
-          "name": "Tanjung Pura",
-          "lonLat": [
-            98.35,
-            3.98
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Langkat coast"
-        },
-        {
-          "id": "tebing-tinggi",
-          "name": "Tebing Tinggi",
-          "lonLat": [
-            99.16,
-            3.33
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Padang river"
-        }
+      "seat": [
+        98.67,
+        3.59
       ],
-      "landmarks": []
+      "pop": 98600,
+      "slots": 9,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

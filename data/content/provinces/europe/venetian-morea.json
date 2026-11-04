@@ -3,143 +3,98 @@
   "id": "venetian-morea",
   "name": "Venetian Morea",
   "holder": "venice",
-  "capital": "argos",
+  "capital": "nauplia",
   "counties": [
     {
       "id": "modon",
       "name": "Modon and Coron",
       "terrain": "mountains",
-      "capital": "methoni",
-      "towns": [
+      "seat": [
+        21.705,
+        36.825
+      ],
+      "pop": 14000,
+      "slots": 4,
+      "port": [
+        21.705,
+        36.825
+      ],
+      "resources": [
         {
-          "id": "methoni",
-          "name": "Methoni",
-          "lonLat": [
-            21.705,
-            36.825
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Modon, sea-gate of the west"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "mani",
-          "name": "Mani",
-          "lonLat": [
-            22.38,
-            36.67
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Pagan Maina; rugged coast"
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        },
+        {
+          "id": "olive-oil",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "monemvasia",
       "name": "Monemvasia",
       "terrain": "mountains",
-      "capital": "monemvasia",
-      "towns": [
-        {
-          "id": "monemvasia",
-          "name": "Monemvasia",
-          "lonLat": [
-            23.05,
-            36.69
-          ],
-          "pop": 10900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Rock fortress-town"
-        }
+      "seat": [
+        23.05,
+        36.69
       ],
-      "landmarks": []
+      "pop": 10900,
+      "slots": 3,
+      "port": [
+        23.05,
+        36.69
+      ],
+      "resources": [
+        {
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "nauplia",
       "name": "Nauplia",
       "terrain": "mountains",
-      "capital": "argos",
-      "towns": [
+      "seat": [
+        22.73,
+        37.63
+      ],
+      "pop": 22500,
+      "slots": 5,
+      "port": [
+        22.8,
+        37.57
+      ],
+      "resources": [
         {
-          "id": "argos",
-          "name": "Argos",
-          "lonLat": [
-            22.73,
-            37.63
-          ],
-          "pop": 12800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Argive plain"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "nafplio",
-          "name": "Nafplio",
-          "lonLat": [
-            22.8,
-            37.57
-          ],
-          "pop": 9700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Nauplia, fortress harbor"
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "olive-oil",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

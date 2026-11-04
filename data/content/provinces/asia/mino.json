@@ -3,70 +3,43 @@
   "id": "mino",
   "name": "Mino",
   "holder": "toki",
-  "capital": "mino-seat",
+  "capital": "mino",
   "counties": [
     {
       "id": "hida",
       "name": "Hida",
       "terrain": "plateau",
-      "capital": "hida-seat",
-      "towns": [
-        {
-          "id": "hida-seat",
-          "name": "Hida",
-          "lonLat": [
-            137.22,
-            36.15
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        137.22,
+        36.15
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "mino",
       "name": "Mino",
       "terrain": "hills",
-      "capital": "mino-seat",
-      "towns": [
-        {
-          "id": "mino-seat",
-          "name": "Mino",
-          "lonLat": [
-            136.74,
-            35.57
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        136.74,
+        35.57
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "tono",
       "name": "Tōnō",
       "terrain": "hills",
-      "capital": "tono-seat",
-      "towns": [
-        {
-          "id": "tono-seat",
-          "name": "Tōnō",
-          "lonLat": [
-            137.3,
-            35.46
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        137.3,
+        35.46
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

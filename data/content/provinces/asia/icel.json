@@ -9,29 +9,24 @@
       "id": "silifke",
       "name": "Silifke",
       "terrain": "hills",
-      "capital": "silifke",
-      "towns": [
+      "seat": [
+        33.88,
+        36.315
+      ],
+      "pop": 14800,
+      "slots": 4,
+      "port": [
+        33.88,
+        36.315
+      ],
+      "resources": [
         {
-          "id": "silifke",
-          "name": "Silifke",
-          "lonLat": [
-            33.88,
-            36.315
-          ],
-          "pop": 14800,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Seleucia on the Calycadnus, Byzantine port"
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -51,29 +46,24 @@
       "id": "anamur",
       "name": "Anamur",
       "terrain": "hills",
-      "capital": "anamur",
-      "towns": [
+      "seat": [
+        32.84,
+        36.08
+      ],
+      "pop": 8200,
+      "slots": 3,
+      "port": [
+        32.84,
+        36.08
+      ],
+      "resources": [
         {
-          "id": "anamur",
-          "name": "Anamur",
-          "lonLat": [
-            32.84,
-            36.08
-          ],
-          "pop": 8200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Anemurium's successor on Anatolia's southernmost cape"
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
       ]
     },
@@ -81,27 +71,20 @@
       "id": "mut",
       "name": "Mut",
       "terrain": "hills",
-      "capital": "mut-cukurova",
-      "towns": [
+      "seat": [
+        33.43,
+        36.64
+      ],
+      "pop": 8200,
+      "slots": 3,
+      "resources": [
         {
-          "id": "mut-cukurova",
-          "name": "Mut",
-          "lonLat": [
-            33.43,
-            36.64
-          ],
-          "pop": 8200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ]
     }

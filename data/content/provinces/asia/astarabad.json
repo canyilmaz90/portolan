@@ -3,78 +3,44 @@
   "id": "astarabad",
   "name": "Astarabad",
   "holder": "aq-qoyunlu",
-  "capital": "gorgan",
+  "capital": "astarabad",
   "counties": [
     {
       "id": "astarabad",
       "name": "Astarabad",
       "terrain": "plains",
-      "capital": "gorgan",
-      "towns": [
-        {
-          "id": "gorgan",
-          "name": "Gorgan",
-          "lonLat": [
-            54.43,
-            36.84
-          ],
-          "pop": 115900,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            }
-          ],
-          "note": "Gurgan, capital of the Ziyarid dynasty and a rich trading city"
-        },
-        {
-          "id": "aliabad-katul",
-          "name": "Aliabad-e Katul",
-          "lonLat": [
-            54.87,
-            36.91
-          ],
-          "pop": 26500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "bandar-torkaman",
-          "name": "Bandar-e Torkaman",
-          "lonLat": [
-            54.07,
-            36.9
-          ],
-          "pop": 13300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        54.43,
+        36.84
       ],
-      "landmarks": []
+      "pop": 155700,
+      "slots": 7,
+      "port": [
+        54.07,
+        36.9
+      ],
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "silk",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

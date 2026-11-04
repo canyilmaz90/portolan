@@ -9,290 +9,69 @@
       "id": "aldan",
       "name": "Aldan",
       "terrain": "mountains",
-      "capital": "neryungri",
-      "towns": [
-        {
-          "id": "olyokminsk",
-          "name": "Olyokminsk",
-          "lonLat": [
-            120.4,
-            60.37
-          ],
-          "pop": 6500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "On the Lena, at the mouth of the Olyokma"
-        },
-        {
-          "id": "neryungri",
-          "name": "Neryungri",
-          "lonLat": [
-            124.72,
-            56.66
-          ],
-          "pop": 5200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 4
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Evenk hunting grounds over the Southern Yakutian coalfield"
-        },
-        {
-          "id": "aldan",
-          "name": "Aldan",
-          "lonLat": [
-            125.38,
-            58.6
-          ],
-          "pop": 4400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Evenk hunters over the future gold fields"
-        },
-        {
-          "id": "tommot",
-          "name": "Tommot",
-          "lonLat": [
-            126.27,
-            58.96
-          ],
-          "pop": 3500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "On the Aldan river"
-        },
-        {
-          "id": "chulman",
-          "name": "Chulman",
-          "lonLat": [
-            124.9,
-            56.85
-          ],
-          "pop": 2600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 3
-            }
-          ],
-          "note": "Reindeer country of the Stanovoy range"
-        }
+      "seat": [
+        124.72,
+        56.66
       ],
-      "landmarks": []
+      "pop": 22200,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "coal",
+          "richness": 4
+        },
+        {
+          "id": "furs",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "gold",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "oymyakon",
       "name": "Oymyakon",
       "terrain": "tundra",
-      "capital": "srednekolymsk",
-      "towns": [
+      "seat": [
+        153.7,
+        67.46
+      ],
+      "pop": 20800,
+      "slots": 8,
+      "port": [
+        161.3,
+        68.75
+      ],
+      "resources": [
         {
-          "id": "srednekolymsk",
-          "name": "Srednekolymsk",
-          "lonLat": [
-            153.7,
-            67.46
-          ],
-          "pop": 3900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            }
-          ],
-          "note": "Yukaghir fishers and hunters on the middle Kolyma"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "zyryanka",
-          "name": "Zyryanka",
-          "lonLat": [
-            150.9,
-            65.73
-          ],
-          "pop": 3000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Yukaghir hunting country on the upper Kolyma"
+          "id": "furs",
+          "richness": 3
         },
         {
-          "id": "ust-nera",
-          "name": "Ust-Nera",
-          "lonLat": [
-            143.2,
-            64.57
-          ],
-          "pop": 3000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Evenk reindeer-herding country on the Indigirka"
+          "id": "gold",
+          "richness": 3
         },
         {
-          "id": "chersky",
-          "name": "Chersky",
-          "lonLat": [
-            161.3,
-            68.75
-          ],
-          "pop": 2600,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "ivory",
-              "richness": 2
-            }
-          ],
-          "note": "Kolyma delta, mammoth tusks and fish"
+          "id": "ivory",
+          "richness": 2
         },
         {
-          "id": "khandyga",
-          "name": "Khandyga",
-          "lonLat": [
-            135.6,
-            62.65
-          ],
-          "pop": 2200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 1
-            }
-          ],
-          "note": "Where the Aldan receives the Tompo"
-        },
-        {
-          "id": "chokurdakh",
-          "name": "Chokurdakh",
-          "lonLat": [
-            147.9,
-            70.62
-          ],
-          "pop": 2200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Indigirka lowlands"
-        },
-        {
-          "id": "oymyakon",
-          "name": "Oymyakon",
-          "lonLat": [
-            143.15,
-            63.46
-          ],
-          "pop": 2200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "horses",
-              "richness": 2
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Hardy horse herders in the coldest inhabited valley"
-        },
-        {
-          "id": "tomtor",
-          "name": "Tomtor",
-          "lonLat": [
-            143.2,
-            63.3
-          ],
-          "pop": 1700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "horses",
-              "richness": 2
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Highland pastures"
+          "id": "horses",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -312,134 +91,36 @@
       "id": "verkhoyansk",
       "name": "Verkhoyansk",
       "terrain": "mountains",
-      "capital": "verkhoyansk",
-      "towns": [
+      "seat": [
+        133.4,
+        67.55
+      ],
+      "pop": 15500,
+      "slots": 7,
+      "port": [
+        128.83,
+        71.64
+      ],
+      "resources": [
         {
-          "id": "verkhoyansk",
-          "name": "Verkhoyansk",
-          "lonLat": [
-            133.4,
-            67.55
-          ],
-          "pop": 4400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 1
-            }
-          ],
-          "note": "On the Yana, the Pole of Cold's hunting country"
+          "id": "furs",
+          "richness": 3
         },
         {
-          "id": "batagay",
-          "name": "Batagay",
-          "lonLat": [
-            134.64,
-            67.8
-          ],
-          "pop": 3500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "tin",
-              "richness": 3
-            }
-          ],
-          "note": "Trappers, with tin in the hills nearby"
+          "id": "tin",
+          "richness": 3
         },
         {
-          "id": "bulun",
-          "name": "Bulun",
-          "lonLat": [
-            127.4,
-            70.85
-          ],
-          "pop": 2200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "ivory",
-              "richness": 2
-            }
-          ],
-          "note": "Mammoth-ivory hunters of the Lena delta"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "deputatsky",
-          "name": "Deputatsky",
-          "lonLat": [
-            139.9,
-            69.4
-          ],
-          "pop": 2200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "tin",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Yana lowlands and tin hills"
+          "id": "ivory",
+          "richness": 2
         },
         {
-          "id": "tiksi",
-          "name": "Tiksi",
-          "lonLat": [
-            128.83,
-            71.64
-          ],
-          "pop": 1700,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Hunters on the Laptev Sea at the Lena's delta"
-        },
-        {
-          "id": "saskylakh",
-          "name": "Saskylakh",
-          "lonLat": [
-            114.08,
-            71.97
-          ],
-          "pop": 1500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Reindeer tundra of the Anabar"
+          "id": "horses",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -459,205 +140,65 @@
       "id": "vilyuy",
       "name": "Vilyuy",
       "terrain": "forest",
-      "capital": "mirny",
-      "towns": [
-        {
-          "id": "vilyuysk",
-          "name": "Vilyuysk",
-          "lonLat": [
-            121.62,
-            63.75
-          ],
-          "pop": 10900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "horses",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "On the Vilyuy, where Yakut herders were settling"
-        },
-        {
-          "id": "nyurba",
-          "name": "Nyurba",
-          "lonLat": [
-            118.3,
-            63.28
-          ],
-          "pop": 5200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Hay meadows on the Vilyuy"
-        },
-        {
-          "id": "zhigansk",
-          "name": "Zhigansk",
-          "lonLat": [
-            123.37,
-            66.77
-          ],
-          "pop": 5200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            }
-          ],
-          "note": "Fishing camps on the middle Lena"
-        },
-        {
-          "id": "mirny",
-          "name": "Mirny",
-          "lonLat": [
-            113.99,
-            62.53
-          ],
-          "pop": 4400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "gems",
-              "richness": 4
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Hunters above the world's great diamond pipes"
-        },
-        {
-          "id": "suntar",
-          "name": "Suntar",
-          "lonLat": [
-            117.65,
-            62.15
-          ],
-          "pop": 3900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "horses",
-              "richness": 2
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Taiga and meadow on the upper Vilyuy"
-        }
+      "seat": [
+        113.99,
+        62.53
       ],
-      "landmarks": []
+      "pop": 29600,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "gems",
+          "richness": 4
+        },
+        {
+          "id": "furs",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "horses",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "yakutsk",
       "name": "Yakutsk",
       "terrain": "forest",
-      "capital": "yakutsk",
-      "towns": [
+      "seat": [
+        129.73,
+        62.03
+      ],
+      "pop": 32700,
+      "slots": 6,
+      "resources": [
         {
-          "id": "yakutsk",
-          "name": "Yakutsk",
-          "lonLat": [
-            129.73,
-            62.03
-          ],
-          "pop": 13100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "horses",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Turkic horse-herders reached the middle Lena around now"
+          "id": "horses",
+          "richness": 3
         },
         {
-          "id": "churapcha",
-          "name": "Churapcha",
-          "lonLat": [
-            132.43,
-            62
-          ],
-          "pop": 8700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "horses",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Meadows east of the Lena where cattle and horses graze"
+          "id": "fish",
+          "richness": 2
         },
         {
-          "id": "pokrovsk",
-          "name": "Pokrovsk",
-          "lonLat": [
-            129.15,
-            61.48
-          ],
-          "pop": 6500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 1
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "On the Lena, upstream of its great bend"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "ust-maya",
-          "name": "Ust-Maya",
-          "lonLat": [
-            134.45,
-            60.4
-          ],
-          "pop": 4400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Where the Maya river joins the Aldan"
+          "id": "furs",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 1
         }
       ],
       "landmarks": [

@@ -3,202 +3,46 @@
   "id": "bajio",
   "name": "Bajío",
   "holder": null,
-  "capital": "guanajuato-mexico",
+  "capital": "guanajuato",
   "counties": [
     {
       "id": "guanajuato",
       "name": "Guanajuato",
       "terrain": "hills",
-      "capital": "guanajuato-mexico",
-      "towns": [
+      "seat": [
+        -101.2,
+        20.99
+      ],
+      "pop": 71300,
+      "slots": 10,
+      "resources": [
         {
-          "id": "irapuato-mexico",
-          "name": "Irapuato",
-          "lonLat": [
-            -101.35,
-            20.68
-          ],
-          "pop": 11500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 1
-            }
-          ],
-          "note": "Fertile Lerma river basin"
+          "id": "silver",
+          "richness": 3
         },
         {
-          "id": "guanajuato-mexico",
-          "name": "Guanajuato",
-          "lonLat": [
-            -101.2,
-            20.99
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "silver",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 1
-            }
-          ],
-          "note": "Chichimeca mountains with rich veins below"
+          "id": "maize",
+          "richness": 2
         },
         {
-          "id": "salamanca-mexico",
-          "name": "Salamanca",
-          "lonLat": [
-            -101.2,
-            20.57
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Lerma river farmland"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "san-miguel-de-allende",
-          "name": "San Miguel de Allende",
-          "lonLat": [
-            -100.74,
-            20.91
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 1
-            }
-          ],
-          "note": "Hot springs and Otomí hilltop villages"
+          "id": "gold",
+          "richness": 1
         },
         {
-          "id": "leon-guanajuato",
-          "name": "León",
-          "lonLat": [
-            -101.68,
-            21.12
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "maize",
-              "richness": 1
-            }
-          ],
-          "note": "Plains of the Chichimeca hunters"
+          "id": "fruit",
+          "richness": 1
         },
         {
-          "id": "dolores-hidalgo",
-          "name": "Dolores Hidalgo",
-          "lonLat": [
-            -100.93,
-            21.16
-          ],
-          "pop": 6900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Northern foothill pastures"
+          "id": "stone",
+          "richness": 1
         },
         {
-          "id": "silao-mexico",
-          "name": "Silao",
-          "lonLat": [
-            -101.43,
-            20.94
-          ],
-          "pop": 6900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Lerma tributary farms"
-        },
-        {
-          "id": "san-francisco-del-rincon",
-          "name": "San Francisco del Rincón",
-          "lonLat": [
-            -101.85,
-            21.02
-          ],
-          "pop": 4600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "High plains pasture"
-        },
-        {
-          "id": "romita-mexico",
-          "name": "Romita",
-          "lonLat": [
-            -101.52,
-            20.87
-          ],
-          "pop": 4600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Gentle plains and springs"
+          "id": "grain",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -218,121 +62,53 @@
       "id": "san-juan-del-rio",
       "name": "San Juan del Río",
       "terrain": "hills",
-      "capital": "san-juan-del-rio",
-      "towns": [
+      "seat": [
+        -99.99,
+        20.39
+      ],
+      "pop": 14900,
+      "slots": 4,
+      "resources": [
         {
-          "id": "san-juan-del-rio",
-          "name": "San Juan del Río",
-          "lonLat": [
-            -99.99,
-            20.39
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Gate to the Valley of Mexico"
+          "id": "maize",
+          "richness": 2
         },
         {
-          "id": "tequisquiapan",
-          "name": "Tequisquiapan",
-          "lonLat": [
-            -99.89,
-            20.52
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "gems",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Valley of opals"
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "gems",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "sierra-gorda",
       "name": "Sierra Gorda",
       "terrain": "hills",
-      "capital": "queretaro-city",
-      "towns": [
+      "seat": [
+        -100.39,
+        20.59
+      ],
+      "pop": 25300,
+      "slots": 6,
+      "resources": [
         {
-          "id": "queretaro-city",
-          "name": "Querétaro",
-          "lonLat": [
-            -100.39,
-            20.59
-          ],
-          "pop": 11500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Otomí valley hosting a meeting of cultures"
+          "id": "maize",
+          "richness": 2
         },
         {
-          "id": "jalpan-de-serra",
-          "name": "Jalpan de Serra",
-          "lonLat": [
-            -99.47,
-            21.22
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Pame villages of the Sierra Gorda"
+          "id": "timber",
+          "richness": 2
         },
         {
-          "id": "cadereyta",
-          "name": "Cadereyta",
-          "lonLat": [
-            -99.83,
-            20.7
-          ],
-          "pop": 4600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "silver",
-              "richness": 1
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Semi-arid hills with silver deposits"
+          "id": "livestock",
+          "richness": 1
+        },
+        {
+          "id": "silver",
+          "richness": 1
         }
       ],
       "landmarks": [

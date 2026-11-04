@@ -3,154 +3,80 @@
   "id": "guinee-forestiere",
   "name": "Guinée Forestière",
   "holder": null,
-  "capital": "macenta",
+  "capital": "nzerekore",
   "counties": [
     {
       "id": "beyla",
       "name": "Beyla",
       "terrain": "plains",
-      "capital": "beyla-seat",
-      "towns": [
-        {
-          "id": "beyla-seat",
-          "name": "Beyla",
-          "lonLat": [
-            -8.46,
-            8.8
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        -8.46,
+        8.8
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "kerouane",
       "name": "Kérouané",
       "terrain": "plains",
-      "capital": "kerouane",
-      "towns": [
-        {
-          "id": "kerouane",
-          "name": "Kérouané",
-          "lonLat": [
-            -9.01,
-            9.27
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -9.01,
+        9.27
       ],
-      "landmarks": []
+      "pop": 20600,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "kissidougou",
       "name": "Kissidougou",
       "terrain": "forest",
-      "capital": "gueckedou",
-      "towns": [
-        {
-          "id": "gueckedou",
-          "name": "Guéckédou",
-          "lonLat": [
-            -10.13,
-            8.57
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -10.13,
+        8.57
       ],
-      "landmarks": []
+      "pop": 30900,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "nzerekore",
       "name": "Nzérékoré",
       "terrain": "forest",
-      "capital": "macenta",
-      "towns": [
+      "seat": [
+        -9.47,
+        8.54
+      ],
+      "pop": 82400,
+      "slots": 6,
+      "resources": [
         {
-          "id": "macenta",
-          "name": "Macenta",
-          "lonLat": [
-            -9.47,
-            8.54
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Kissi and Toma forest lands"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "nzerekore",
-          "name": "Nzérékoré",
-          "lonLat": [
-            -8.82,
-            7.76
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Kpelle and Guerze forest"
-        },
-        {
-          "id": "seredou",
-          "name": "Sérédou",
-          "lonLat": [
-            -9.07,
-            8.43
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 3
         }
       ],
       "landmarks": [

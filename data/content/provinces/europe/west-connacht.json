@@ -9,178 +9,28 @@
       "id": "galway",
       "name": "Galway",
       "terrain": "hills",
-      "capital": "galway",
-      "towns": [
+      "seat": [
+        -9.055,
+        53.27
+      ],
+      "pop": 49400,
+      "slots": 10,
+      "port": [
+        -9.055,
+        53.27
+      ],
+      "resources": [
         {
-          "id": "tuam",
-          "name": "Tuam",
-          "lonLat": [
-            -8.85,
-            53.52
-          ],
-          "pop": 8900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Royal seat of the Uí Briúin"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "athenry",
-          "name": "Athenry",
-          "lonLat": [
-            -8.75,
-            53.3
-          ],
-          "pop": 7400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Gort Ceantaibh"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "ballinasloe",
-          "name": "Ballinasloe",
-          "lonLat": [
-            -8.22,
-            53.33
-          ],
-          "pop": 7400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Suck river"
-        },
-        {
-          "id": "loughrea",
-          "name": "Loughrea",
-          "lonLat": [
-            -8.57,
-            53.2
-          ],
-          "pop": 7400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Lake Lurgan"
-        },
-        {
-          "id": "clonfert",
-          "name": "Clonfert",
-          "lonLat": [
-            -8.3,
-            53.2
-          ],
-          "pop": 5900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "St Brendan's monastery"
-        },
-        {
-          "id": "galway",
-          "name": "Galway",
-          "lonLat": [
-            -9.055,
-            53.27
-          ],
-          "pop": 4400,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Gaillimh river mouth, ahead of the town"
-        },
-        {
-          "id": "clifden",
-          "name": "Clifden",
-          "lonLat": [
-            -10.02,
-            53.49
-          ],
-          "pop": 4400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Connemara coast"
-        },
-        {
-          "id": "kilronan",
-          "name": "Kilronan",
-          "lonLat": [
-            -9.615,
-            53.24
-          ],
-          "pop": 3600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Aran Islands, monastic Inishmore"
+          "id": "grain",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -200,159 +50,28 @@
       "id": "mayo",
       "name": "Mayo",
       "terrain": "mountains",
-      "capital": "castlebar",
-      "towns": [
+      "seat": [
+        -9.3,
+        53.85
+      ],
+      "pop": 42800,
+      "slots": 9,
+      "port": [
+        -9.16,
+        54.12
+      ],
+      "resources": [
         {
-          "id": "ballina",
-          "name": "Ballina",
-          "lonLat": [
-            -9.16,
-            54.12
-          ],
-          "pop": 8900,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Moy salmon"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "castlebar",
-          "name": "Castlebar",
-          "lonLat": [
-            -9.3,
-            53.85
-          ],
-          "pop": 7400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Lough Lannagh"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "westport",
-          "name": "Westport",
-          "lonLat": [
-            -9.52,
-            53.8
-          ],
-          "pop": 5900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Clew Bay"
-        },
-        {
-          "id": "cong",
-          "name": "Cong",
-          "lonLat": [
-            -9.28,
-            53.54
-          ],
-          "pop": 5900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "St Féichín's abbey between the Loughs"
-        },
-        {
-          "id": "killala",
-          "name": "Killala",
-          "lonLat": [
-            -9.22,
-            54.21
-          ],
-          "pop": 5900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Early see and bay"
-        },
-        {
-          "id": "achill",
-          "name": "Achill",
-          "lonLat": [
-            -10,
-            53.97
-          ],
-          "pop": 4400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Achill island"
-        },
-        {
-          "id": "belmullet",
-          "name": "Belmullet",
-          "lonLat": [
-            -9.99,
-            54.22
-          ],
-          "pop": 4400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Erris"
+          "id": "grain",
+          "richness": 2
         }
       ],
       "landmarks": [

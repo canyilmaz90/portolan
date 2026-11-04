@@ -9,364 +9,184 @@
       "id": "bielsko",
       "name": "Bielsko",
       "terrain": "hills",
-      "capital": "cieszyn",
-      "towns": [
+      "seat": [
+        18.63,
+        49.75
+      ],
+      "pop": 38400,
+      "slots": 5,
+      "resources": [
         {
-          "id": "cieszyn",
-          "name": "Cieszyn",
-          "lonLat": [
-            18.63,
-            49.75
-          ],
-          "pop": 24000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Cieszyn, border market"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "oswiecim",
-          "name": "Oświęcim",
-          "lonLat": [
-            19.22,
-            50.04
-          ],
-          "pop": 14400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "jelenia-gora",
       "name": "Jelenia Góra",
       "terrain": "plains",
-      "capital": "jelenia-gora",
-      "towns": [
-        {
-          "id": "jelenia-gora",
-          "name": "Jelenia Góra",
-          "lonLat": [
-            15.74,
-            50.9
-          ],
-          "pop": 12000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "gems",
-              "richness": 1
-            }
-          ],
-          "note": "Karkonosze foothills"
-        }
+      "seat": [
+        15.74,
+        50.9
       ],
-      "landmarks": []
+      "pop": 12000,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "gems",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "katowice",
       "name": "Katowice",
       "terrain": "hills",
-      "capital": "katowice",
-      "towns": [
+      "seat": [
+        19.02,
+        50.26
+      ],
+      "pop": 19200,
+      "slots": 4,
+      "resources": [
         {
-          "id": "bytom",
-          "name": "Bytom",
-          "lonLat": [
-            18.92,
-            50.35
-          ],
-          "pop": 14400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "silver",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Bytom, early silver and lead mining"
+          "id": "coal",
+          "richness": 3
         },
         {
-          "id": "katowice",
-          "name": "Katowice",
-          "lonLat": [
-            19.02,
-            50.26
-          ],
-          "pop": 4800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Village; its coal lies hidden"
+          "id": "silver",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "legnica",
       "name": "Legnica",
       "terrain": "plains",
-      "capital": "glogow",
-      "towns": [
+      "seat": [
+        16.09,
+        51.66
+      ],
+      "pop": 52700,
+      "slots": 6,
+      "resources": [
         {
-          "id": "glogow",
-          "name": "Głogów",
-          "lonLat": [
-            16.09,
-            51.66
-          ],
-          "pop": 28700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Głogów on the Oder"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "legnica",
-          "name": "Legnica",
-          "lonLat": [
-            16.16,
-            51.21
-          ],
-          "pop": 24000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "copper",
-              "richness": 2
-            }
-          ],
-          "note": "Legnica"
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "copper",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "nysa",
       "name": "Nysa",
       "terrain": "plains",
-      "capital": "nysa",
-      "towns": [
-        {
-          "id": "nysa",
-          "name": "Nysa",
-          "lonLat": [
-            17.33,
-            50.47
-          ],
-          "pop": 19200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Neisse"
-        }
+      "seat": [
+        17.33,
+        50.47
       ],
-      "landmarks": []
+      "pop": 19200,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "opole",
       "name": "Opole",
       "terrain": "plains",
-      "capital": "opole",
-      "towns": [
-        {
-          "id": "opole",
-          "name": "Opole",
-          "lonLat": [
-            17.92,
-            50.67
-          ],
-          "pop": 28700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Opole, Oppolini of the Bavarian Geographer"
-        },
-        {
-          "id": "raciborz",
-          "name": "Racibórz",
-          "lonLat": [
-            18.185,
-            50.15
-          ],
-          "pop": 19200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Ratibor, gateway to the Moravian Gate"
-        },
-        {
-          "id": "brzeg",
-          "name": "Brzeg",
-          "lonLat": [
-            17.46,
-            50.86
-          ],
-          "pop": 16800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        17.92,
+        50.67
       ],
-      "landmarks": []
+      "pop": 64700,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "swidnica",
       "name": "Świdnica",
       "terrain": "plains",
-      "capital": "swidnica-seat",
-      "towns": [
-        {
-          "id": "swidnica-seat",
-          "name": "Świdnica",
-          "lonLat": [
-            16.41,
-            50.85
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        16.41,
+        50.85
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "wroclaw",
       "name": "Wrocław",
       "terrain": "plains",
-      "capital": "wroclaw",
-      "towns": [
+      "seat": [
+        17.03,
+        51.11
+      ],
+      "pop": 79100,
+      "slots": 6,
+      "resources": [
         {
-          "id": "wroclaw",
-          "name": "Wrocław",
-          "lonLat": [
-            17.03,
-            51.11
-          ],
-          "pop": 59900,
-          "slots": 7,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Vratislavia, bishopric founded in 1000 and Silesia's capital"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "sleza",
-          "name": "Ślęża",
-          "lonLat": [
-            16.7,
-            50.87
-          ],
-          "pop": 19200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Sacred Ślęża mountain with an ancient cult"
+          "id": "stone",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

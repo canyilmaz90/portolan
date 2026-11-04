@@ -9,529 +9,265 @@
       "id": "chiayi",
       "name": "Chiayi",
       "terrain": "plains",
-      "capital": "chiayi",
-      "towns": [
-        {
-          "id": "chiayi",
-          "name": "Chiayi",
-          "lonLat": [
-            120.45,
-            23.48
-          ],
-          "pop": 26100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Plain of the Hoanya"
-        },
-        {
-          "id": "beigang",
-          "name": "Beigang",
-          "lonLat": [
-            120.3,
-            23.57
-          ],
-          "pop": 17400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "alishan",
-          "name": "Alishan",
-          "lonLat": [
-            120.8,
-            23.51
-          ],
-          "pop": 6500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Cypress forests of the mountain"
-        }
+      "seat": [
+        120.45,
+        23.48
       ],
-      "landmarks": []
+      "pop": 50000,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "hsinchu",
       "name": "Hsinchu",
       "terrain": "hills",
-      "capital": "hsinchu",
-      "towns": [
+      "seat": [
+        120.97,
+        24.8
+      ],
+      "pop": 60900,
+      "slots": 4,
+      "port": [
+        120.97,
+        24.8
+      ],
+      "resources": [
         {
-          "id": "hsinchu",
-          "name": "Hsinchu",
-          "lonLat": [
-            120.97,
-            24.8
-          ],
-          "pop": 34800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Taokas plain"
+          "id": "rice",
+          "richness": 2
         },
         {
-          "id": "miaoli",
-          "name": "Miaoli",
-          "lonLat": [
-            120.82,
-            24.56
-          ],
-          "pop": 26100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "petroleum",
-              "richness": 2
-            }
-          ],
-          "note": "Oil seeps in the hills"
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "petroleum",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "kaohsiung",
       "name": "Kaohsiung",
       "terrain": "plains",
-      "capital": "kaohsiung",
-      "towns": [
-        {
-          "id": "kaohsiung",
-          "name": "Kaohsiung",
-          "lonLat": [
-            120.29,
-            22.62
-          ],
-          "pop": 26100,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Takau bay lagoon"
-        },
-        {
-          "id": "pingtung",
-          "name": "Pingtung",
-          "lonLat": [
-            120.49,
-            22.67
-          ],
-          "pop": 26100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Plain of the Makatao"
-        },
-        {
-          "id": "hengchun",
-          "name": "Hengchun",
-          "lonLat": [
-            120.74,
-            22
-          ],
-          "pop": 13100,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Southern cape"
-        }
+      "seat": [
+        120.29,
+        22.62
       ],
-      "landmarks": []
+      "pop": 65300,
+      "slots": 5,
+      "port": [
+        120.29,
+        22.62
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "rice",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "taichung",
       "name": "Taichung",
       "terrain": "mountains",
-      "capital": "taichung",
-      "towns": [
-        {
-          "id": "taichung",
-          "name": "Taichung",
-          "lonLat": [
-            120.68,
-            24.15
-          ],
-          "pop": 34800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Central basin, Papora and Pazeh lands"
-        },
-        {
-          "id": "lukang",
-          "name": "Lukang",
-          "lonLat": [
-            120.43,
-            24.05
-          ],
-          "pop": 21800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Coast of the western plain"
-        },
-        {
-          "id": "puli",
-          "name": "Puli",
-          "lonLat": [
-            120.97,
-            23.97
-          ],
-          "pop": 17400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Mountain basin"
-        }
+      "seat": [
+        120.68,
+        24.15
       ],
-      "landmarks": []
+      "pop": 74000,
+      "slots": 5,
+      "port": [
+        120.43,
+        24.05
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "tainan",
       "name": "Tainan",
       "terrain": "plains",
-      "capital": "tainan",
-      "towns": [
-        {
-          "id": "tainan",
-          "name": "Tainan",
-          "lonLat": [
-            120.19,
-            23
-          ],
-          "pop": 26100,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Lagoon coast of the Siraya people"
-        },
-        {
-          "id": "xinying",
-          "name": "Xinying",
-          "lonLat": [
-            120.31,
-            23.31
-          ],
-          "pop": 13100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "penghu",
-          "name": "Penghu",
-          "lonLat": [
-            119.57,
-            23.57
-          ],
-          "pop": 13100,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Fishing islands, perhaps just off the area"
-        }
+      "seat": [
+        120.19,
+        23
       ],
-      "landmarks": []
+      "pop": 52300,
+      "slots": 5,
+      "port": [
+        120.19,
+        23
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "taipei",
       "name": "Taipei",
       "terrain": "hills",
-      "capital": "taipei",
-      "towns": [
-        {
-          "id": "taipei",
-          "name": "Taipei",
-          "lonLat": [
-            121.52,
-            25.04
-          ],
-          "pop": 34800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Basin of the Ketagalan people"
-        },
-        {
-          "id": "tamsui",
-          "name": "Tamsui",
-          "lonLat": [
-            121.43,
-            25.17
-          ],
-          "pop": 21800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "River mouth"
-        },
-        {
-          "id": "keelung",
-          "name": "Keelung",
-          "lonLat": [
-            121.74,
-            25.13
-          ],
-          "pop": 17400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 3
-            }
-          ],
-          "note": "Coal-rich northern harbor"
-        }
+      "seat": [
+        121.52,
+        25.04
       ],
-      "landmarks": []
+      "pop": 74000,
+      "slots": 5,
+      "port": [
+        121.43,
+        25.17
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "coal",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "taitung",
       "name": "Taitung",
       "terrain": "mountains",
-      "capital": "taitung",
-      "towns": [
+      "seat": [
+        121.15,
+        22.76
+      ],
+      "pop": 30500,
+      "slots": 4,
+      "port": [
+        121.15,
+        22.76
+      ],
+      "resources": [
         {
-          "id": "taitung",
-          "name": "Taitung",
-          "lonLat": [
-            121.15,
-            22.76
-          ],
-          "pop": 21800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "East coast valley of the Amis and Puyuma"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "lanyu",
-          "name": "Lanyu",
-          "lonLat": [
-            121.55,
-            22.05
-          ],
-          "pop": 8700,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Island of the Tao"
+          "id": "rice",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "yilan",
       "name": "Yilan",
       "terrain": "plains",
-      "capital": "yilan",
-      "towns": [
-        {
-          "id": "yilan",
-          "name": "Yilan",
-          "lonLat": [
-            121.75,
-            24.75
-          ],
-          "pop": 34800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Kavalan plain"
-        },
-        {
-          "id": "hualien",
-          "name": "Hualien",
-          "lonLat": [
-            121.6,
-            23.98
-          ],
-          "pop": 21800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "marble",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Marble coasts"
-        },
-        {
-          "id": "suao",
-          "name": "Su'ao",
-          "lonLat": [
-            121.86,
-            24.6
-          ],
-          "pop": 13100,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "East coast bay"
-        }
+      "seat": [
+        121.75,
+        24.75
       ],
-      "landmarks": []
+      "pop": 69700,
+      "slots": 5,
+      "port": [
+        121.6,
+        23.98
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "marble",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

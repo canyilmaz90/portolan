@@ -9,104 +9,49 @@
       "id": "bolzano",
       "name": "Bolzano",
       "terrain": "mountains",
-      "capital": "bolzano",
-      "towns": [
-        {
-          "id": "bolzano",
-          "name": "Bolzano",
-          "lonLat": [
-            11.35,
-            46.5
-          ],
-          "pop": 11600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Bauzanum, the Eisack-Talfer crossing"
-        }
+      "seat": [
+        11.35,
+        46.5
       ],
-      "landmarks": []
+      "pop": 11600,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "wine",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "brixen",
       "name": "Brixen",
       "terrain": "mountains",
-      "capital": "brixen",
-      "towns": [
+      "seat": [
+        11.66,
+        46.72
+      ],
+      "pop": 26300,
+      "slots": 6,
+      "resources": [
         {
-          "id": "brixen",
-          "name": "Brixen",
-          "lonLat": [
-            11.66,
-            46.72
-          ],
-          "pop": 13900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Bishop's seat on the Eisack"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "klausen",
-          "name": "Klausen",
-          "lonLat": [
-            11.57,
-            46.64
-          ],
-          "pop": 6200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "silver",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Eisack gorge toll and mines"
+          "id": "silver",
+          "richness": 3
         },
         {
-          "id": "sterzing",
-          "name": "Sterzing",
-          "lonLat": [
-            11.43,
-            46.89
-          ],
-          "pop": 6200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "silver",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Brenner road, mines at Gossensass"
+          "id": "wine",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -126,61 +71,43 @@
       "id": "bruneck",
       "name": "Bruneck",
       "terrain": "mountains",
-      "capital": "bruneck",
-      "towns": [
-        {
-          "id": "bruneck",
-          "name": "Bruneck",
-          "lonLat": [
-            11.94,
-            46.8
-          ],
-          "pop": 7000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Puster valley"
-        }
+      "seat": [
+        11.94,
+        46.8
       ],
-      "landmarks": []
+      "pop": 7000,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "merano",
       "name": "Merano and Vinschgau",
       "terrain": "mountains",
-      "capital": "meran",
-      "towns": [
-        {
-          "id": "meran",
-          "name": "Meran",
-          "lonLat": [
-            11.16,
-            46.67
-          ],
-          "pop": 10100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 4
-            },
-            {
-              "id": "wine",
-              "richness": 3
-            }
-          ],
-          "note": "Passer valley, Tirol castle above it"
-        }
+      "seat": [
+        11.16,
+        46.67
       ],
-      "landmarks": []
+      "pop": 10100,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "fruit",
+          "richness": 4
+        },
+        {
+          "id": "wine",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

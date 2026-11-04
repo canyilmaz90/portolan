@@ -196,6 +196,17 @@ Result (4 November):
 - **How:** `subregion-splits.json` names each county's districts and province, unit by unit; the towns and landmarks of the old provinces moved to the county they stand in, and 15 small counties got their chief town.
 - **No scraps of land inside others, worldwide:** cutting units between seeds left 9,349 stray pieces (256,000 km²) of counties inside their neighbors' land (land the districts don't cover went to the nearest seed even when its county lay elsewhere: a Dulkadir scrap inside Adana, a piece of Sis's Ayas inside Adana, Yahyalı cut off from Karaisalı). `map:build` now hands each stray to the county it borders most, before provinces are made of counties (`subregions.ts`, `dropStrays`). It never moves land a content town or landmark stands on (within 3 km), and a piece of 1,000 km² or more only if it is enclosed and only within its realm. Twenty-three towns stranded in such slivers moved to the county around them where the realm stays or worldhist agrees (Padang to Pesisir, Nafpaktos and Missolonghi to Aitoloakarnania, Tinnis to Sharqiyah...). Tbilisi, which a strip of Gardabani cut off from its own county, gets Gardabani and Rustavi. What remains detached is history (Venice's ports, Avignon, Montferrat, Tlaxcala, Ceuta and Tangier, Scania), land across a strait or a lake (Üsküdar), or one of 105 big pieces that are a matter of who held them, left for their own regions' turn.
 
+## Step 11: Counties are the smallest unit, run from their province
+
+The user's call after step 10's borders: "Remove the towns under counties. Counties are the smallest units now. Even, we should consider it like provinces are the main unit, counties are part of the province management." Asked, they chose buildings in each county, run from its province's panel, and one settlement per county on the map.
+
+Result (4 November):
+- **Towns are gone.** Their 14,449 entries folded into their 4,650 counties: each county has its seat (its capital town's place), its people (its towns' together), building slots (2 to 12, from its towns'), a harbor where it had a port (1,231) and its towns' resources at the richest one's richness. A province's capital is a county.
+- **Counties are state** (`crates/sim/src/counties.rs`, from `towns.rs`): people, buildings, construction, training, walls and garrison. A siege is of the county's own walls. Orders build and train in a county.
+- **The economy kept its size:** tax and manpower are the same; building income, goods, coin and upkeep were retuned so the world earns what it did (Venice 13% less, the Ottomans 28% more, the rest within 15%), and 1,698 counties start walled (428 with stone walls, 17 with a citadel). Ten years of the AI: 61 wars, 81 sieges and 59 counties changing hands, against 59, 85 and 51 before.
+- **The province panel:** its counties, the capital first, each with its people, resources, walls and buildings; the one clicked unfolds with its land, output and Build and Train menus (greyed items say why). The province is outlined on the map, its county borders drawn clearly, the clicked county edged in gold.
+- **The map:** one settlement per county at its seat; the chart's castles, port names and the resources mode's symbols come from the counties.
+
 ## v1
 
 - **M6: Pops and unrest.** Culture and religion groups per county, growth, migration, conversion, assimilation, revolts. New content: each county's culture and religion in 1483, written with checkers and reviewed by the user.

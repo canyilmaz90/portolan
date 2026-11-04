@@ -9,27 +9,20 @@
       "id": "mugla",
       "name": "Muğla",
       "terrain": "mountains",
-      "capital": "mugla",
-      "towns": [
+      "seat": [
+        28.36,
+        37.22
+      ],
+      "pop": 15800,
+      "slots": 3,
+      "resources": [
         {
-          "id": "mugla",
-          "name": "Muğla",
-          "lonLat": [
-            28.36,
-            37.22
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "olive-oil",
+          "richness": 2
         }
       ]
     },
@@ -37,50 +30,32 @@
       "id": "balat",
       "name": "Balat",
       "terrain": "plains",
-      "capital": "soke",
-      "towns": [
+      "seat": [
+        27.41,
+        37.75
+      ],
+      "pop": 31500,
+      "slots": 4,
+      "port": [
+        27.27,
+        37.38
+      ],
+      "resources": [
         {
-          "id": "soke",
-          "name": "Söke",
-          "lonLat": [
-            27.41,
-            37.75
-          ],
-          "pop": 18900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "The Menderes delta's plain"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "didim",
-          "name": "Didim",
-          "lonLat": [
-            27.27,
-            37.38
-          ],
-          "pop": 12600,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Didyma's coast, near ruined Miletus"
+          "id": "cotton",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "olive-oil",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -99,29 +74,24 @@
       "id": "bodrum",
       "name": "Bodrum",
       "terrain": "mountains",
-      "capital": "bodrum",
-      "towns": [
+      "seat": [
+        27.43,
+        37.04
+      ],
+      "pop": 12600,
+      "slots": 3,
+      "port": [
+        27.43,
+        37.04
+      ],
+      "resources": [
         {
-          "id": "bodrum",
-          "name": "Bodrum",
-          "lonLat": [
-            27.43,
-            37.04
-          ],
-          "pop": 12600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Halicarnassus"
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "olive-oil",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -141,49 +111,28 @@
       "id": "marmaris",
       "name": "Marmaris",
       "terrain": "mountains",
-      "capital": "marmaris",
-      "towns": [
+      "seat": [
+        28.265,
+        36.855
+      ],
+      "pop": 19000,
+      "slots": 4,
+      "port": [
+        28.265,
+        36.855
+      ],
+      "resources": [
         {
-          "id": "marmaris",
-          "name": "Marmaris",
-          "lonLat": [
-            28.265,
-            36.855
-          ],
-          "pop": 9500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "koycegiz",
-          "name": "Köyceğiz",
-          "lonLat": [
-            28.69,
-            36.97
-          ],
-          "pop": 9500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "incense",
-              "richness": 1
-            }
-          ],
-          "note": "Storax from its sweetgum forests"
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "incense",
+          "richness": 1
         }
       ]
     },
@@ -191,29 +140,24 @@
       "id": "megri",
       "name": "Meğri",
       "terrain": "mountains",
-      "capital": "fethiye",
-      "towns": [
+      "seat": [
+        29.12,
+        36.62
+      ],
+      "pop": 12600,
+      "slots": 3,
+      "port": [
+        29.12,
+        36.62
+      ],
+      "resources": [
         {
-          "id": "fethiye",
-          "name": "Fethiye",
-          "lonLat": [
-            29.12,
-            36.62
-          ],
-          "pop": 12600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Makri, on the Lycian coast"
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
       ]
     },
@@ -221,28 +165,20 @@
       "id": "milas",
       "name": "Milas",
       "terrain": "mountains",
-      "capital": "milas",
-      "towns": [
+      "seat": [
+        27.78,
+        37.31
+      ],
+      "pop": 15800,
+      "slots": 3,
+      "resources": [
         {
-          "id": "milas",
-          "name": "Milas",
-          "lonLat": [
-            27.78,
-            37.31
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "marble",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Mylasa, a town of marble"
+          "id": "marble",
+          "richness": 3
+        },
+        {
+          "id": "olive-oil",
+          "richness": 2
         }
       ]
     }

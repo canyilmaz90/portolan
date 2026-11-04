@@ -3,229 +3,141 @@
   "id": "shimotsuke",
   "name": "Hitachi and Shimotsuke",
   "holder": "koga-kubo",
-  "capital": "tsukuba",
+  "capital": "koga",
   "counties": [
     {
       "id": "ashikaga",
       "name": "Ashikaga",
       "terrain": "plains",
-      "capital": "ashikaga",
-      "towns": [
+      "seat": [
+        139.45,
+        36.34
+      ],
+      "pop": 239400,
+      "slots": 5,
+      "resources": [
         {
-          "id": "ashikaga",
-          "name": "Ashikaga",
-          "lonLat": [
-            139.45,
-            36.34
-          ],
-          "pop": 130600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "silk",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Home of a future shogunal family"
+          "id": "silk",
+          "richness": 3
         },
         {
-          "id": "oyama",
-          "name": "Oyama",
-          "lonLat": [
-            139.8,
-            36.31
-          ],
-          "pop": 108800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            }
-          ]
+          "id": "rice",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "hitachi",
       "name": "Hitachi",
       "terrain": "plains",
-      "capital": "mito",
-      "towns": [
-        {
-          "id": "mito",
-          "name": "Mito",
-          "lonLat": [
-            140.45,
-            36.37
-          ],
-          "pop": 174100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Hitachi province"
-        }
+      "seat": [
+        140.45,
+        36.37
       ],
-      "landmarks": []
+      "pop": 174100,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "horses",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "koga",
       "name": "Koga",
       "terrain": "plains",
-      "capital": "tsukuba",
-      "towns": [
-        {
-          "id": "tsukuba",
-          "name": "Tsukuba",
-          "lonLat": [
-            140.1,
-            36.2
-          ],
-          "pop": 108800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            }
-          ],
-          "note": "Twin-peaked sacred mountain"
-        }
+      "seat": [
+        140.1,
+        36.2
       ],
-      "landmarks": []
+      "pop": 108800,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "silk",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "namegata",
       "name": "Namegata",
       "terrain": "plains",
-      "capital": "tsuchiura",
-      "towns": [
+      "seat": [
+        140.2,
+        36.08
+      ],
+      "pop": 239300,
+      "slots": 5,
+      "port": [
+        140.64,
+        35.96
+      ],
+      "resources": [
         {
-          "id": "tsuchiura",
-          "name": "Tsuchiura",
-          "lonLat": [
-            140.2,
-            36.08
-          ],
-          "pop": 152300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Kasumigaura's shores"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "kashima",
-          "name": "Kashima",
-          "lonLat": [
-            140.64,
-            35.96
-          ],
-          "pop": 87000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Kashima shrine and the coastal sands"
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "nasu",
       "name": "Nasu",
       "terrain": "plains",
-      "capital": "nikko",
-      "towns": [
-        {
-          "id": "nikko",
-          "name": "Nikko",
-          "lonLat": [
-            139.6,
-            36.75
-          ],
-          "pop": 43500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "copper",
-              "richness": 2
-            }
-          ],
-          "note": "Mountain monasteries"
-        }
+      "seat": [
+        139.6,
+        36.75
       ],
-      "landmarks": []
+      "pop": 43500,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "copper",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "utsunomiya",
       "name": "Utsunomiya",
       "terrain": "plains",
-      "capital": "utsunomiya",
-      "towns": [
-        {
-          "id": "utsunomiya",
-          "name": "Utsunomiya",
-          "lonLat": [
-            139.88,
-            36.56
-          ],
-          "pop": 152300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Shimotsuke's main shrine"
-        }
+      "seat": [
+        139.88,
+        36.56
       ],
-      "landmarks": []
+      "pop": 152300,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "horses",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

@@ -3,115 +3,38 @@
   "id": "tao-klarjeti",
   "name": "Tao-Klarjeti",
   "holder": "samtskhe",
-  "capital": "ardahan",
+  "capital": "artaani",
   "counties": [
     {
       "id": "artaani",
       "name": "Artaani",
       "terrain": "mountains",
-      "capital": "ardahan",
-      "towns": [
+      "seat": [
+        42.7,
+        41.11
+      ],
+      "pop": 31900,
+      "slots": 7,
+      "resources": [
         {
-          "id": "ardahan",
-          "name": "Ardahan",
-          "lonLat": [
-            42.7,
-            41.11
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Georgian Tao-Klarjeti borderland, left to Byzantium by David of Tao in 1000"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "gole",
-          "name": "Göle",
-          "lonLat": [
-            42.6,
-            40.79
-          ],
-          "pop": 6600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ]
+          "id": "horses",
+          "richness": 2
         },
         {
-          "id": "cildir",
-          "name": "Çıldır",
-          "lonLat": [
-            43.13,
-            41.13
-          ],
-          "pop": 6600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "On a high lake"
+          "id": "wool",
+          "richness": 2
         },
         {
-          "id": "posof",
-          "name": "Posof",
-          "lonLat": [
-            42.73,
-            41.51
-          ],
-          "pop": 5400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "fish",
+          "richness": 2
         },
         {
-          "id": "damal",
-          "name": "Damal",
-          "lonLat": [
-            42.84,
-            41.35
-          ],
-          "pop": 5400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -131,71 +54,28 @@
       "id": "klarjeti",
       "name": "Klarjeti",
       "terrain": "mountains",
-      "capital": "artvin",
-      "towns": [
+      "seat": [
+        41.82,
+        41.18
+      ],
+      "pop": 25600,
+      "slots": 6,
+      "port": [
+        41.415,
+        41.395
+      ],
+      "resources": [
         {
-          "id": "artvin",
-          "name": "Artvin",
-          "lonLat": [
-            41.82,
-            41.18
-          ],
-          "pop": 9800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Georgian Tao-Klarjeti, a valley of princes"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "ardanuc",
-          "name": "Ardanuç",
-          "lonLat": [
-            42.06,
-            41.13
-          ],
-          "pop": 7900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Ardanuji, a Georgian royal fortress"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "hopa",
-          "name": "Hopa",
-          "lonLat": [
-            41.415,
-            41.395
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "A harbor of Colchis"
+          "id": "fish",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -215,28 +95,20 @@
       "id": "oltisi",
       "name": "Oltisi",
       "terrain": "plateau",
-      "capital": "oltu",
-      "towns": [
+      "seat": [
+        41.99,
+        40.54
+      ],
+      "pop": 7900,
+      "slots": 3,
+      "resources": [
         {
-          "id": "oltu",
-          "name": "Oltu",
-          "lonLat": [
-            41.99,
-            40.54
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Georgian borderland valley"
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
         }
       ]
     },
@@ -244,27 +116,20 @@
       "id": "shavsheti",
       "name": "Shavsheti",
       "terrain": "mountains",
-      "capital": "savsat",
-      "towns": [
+      "seat": [
+        42.35,
+        41.25
+      ],
+      "pop": 9800,
+      "slots": 3,
+      "resources": [
         {
-          "id": "savsat",
-          "name": "Şavşat",
-          "lonLat": [
-            42.35,
-            41.25
-          ],
-          "pop": 9800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ]
     },
@@ -272,48 +137,24 @@
       "id": "tao",
       "name": "Tao",
       "terrain": "mountains",
-      "capital": "yusufeli",
-      "towns": [
+      "seat": [
+        41.54,
+        40.82
+      ],
+      "pop": 18300,
+      "slots": 4,
+      "resources": [
         {
-          "id": "yusufeli",
-          "name": "Yusufeli",
-          "lonLat": [
-            41.54,
-            40.82
-          ],
-          "pop": 11700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Georgian monasteries in the Çoruh gorge"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "tortum",
-          "name": "Tortum",
-          "lonLat": [
-            41.55,
-            40.31
-          ],
-          "pop": 6600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
         }
       ],
       "landmarks": [

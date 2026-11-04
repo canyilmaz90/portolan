@@ -3,325 +3,80 @@
   "id": "putumayo",
   "name": "Putumayo",
   "holder": null,
-  "capital": "mocoa-colombia",
+  "capital": "putumayo",
   "counties": [
     {
       "id": "amazonas-colombia",
       "name": "Amazonas",
       "terrain": "jungle",
-      "capital": "leticia-colombia",
-      "towns": [
-        {
-          "id": "leticia-colombia",
-          "name": "Leticia",
-          "lonLat": [
-            -69.95,
-            -4.205
-          ],
-          "pop": 6300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "rubber",
-              "richness": 1
-            }
-          ],
-          "note": "Ticuna lands on the Amazon"
-        },
-        {
-          "id": "puerto-narino",
-          "name": "Puerto Nariño",
-          "lonLat": [
-            -70.36,
-            -3.77
-          ],
-          "pop": 4700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Ticuna villages by the Loretoyacu lakes"
-        },
-        {
-          "id": "tarapaca-colombia",
-          "name": "Tarapacá",
-          "lonLat": [
-            -69.74,
-            -2.89
-          ],
-          "pop": 4700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Putumayo river forest"
-        },
-        {
-          "id": "la-pedrera",
-          "name": "La Pedrera",
-          "lonLat": [
-            -69.58,
-            -1.32
-          ],
-          "pop": 3200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Caquetá river forest"
-        }
+      "seat": [
+        -69.95,
+        -4.205
       ],
-      "landmarks": []
+      "pop": 18900,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "rubber",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "caqueta",
       "name": "Caquetá",
       "terrain": "jungle",
-      "capital": "florencia-colombia",
-      "towns": [
-        {
-          "id": "florencia-colombia",
-          "name": "Florencia",
-          "lonLat": [
-            -75.61,
-            1.61
-          ],
-          "pop": 7900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Foothill forests at the edge of the Andes"
-        },
-        {
-          "id": "belen-de-los-andaquies-colombia",
-          "name": "Belén de los Andaquíes",
-          "lonLat": [
-            -75.87,
-            1.42
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Andaquí lands on the Andean slope"
-        },
-        {
-          "id": "san-vicente-del-caguan",
-          "name": "San Vicente del Caguán",
-          "lonLat": [
-            -74.77,
-            2.11
-          ],
-          "pop": 6300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Caguán river forest"
-        },
-        {
-          "id": "araracuara",
-          "name": "Araracuara",
-          "lonLat": [
-            -72.38,
-            -0.585
-          ],
-          "pop": 4700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Rapids of the Caquetá, long a hub for Amazonian peoples"
-        },
-        {
-          "id": "solano-colombia",
-          "name": "Solano",
-          "lonLat": [
-            -75.25,
-            0.7
-          ],
-          "pop": 3200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Caquetá river forest"
-        },
-        {
-          "id": "cartagena-del-chaira",
-          "name": "Cartagena del Chairá",
-          "lonLat": [
-            -74.84,
-            1.33
-          ],
-          "pop": 3200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Lowland forest"
-        }
+      "seat": [
+        -75.61,
+        1.61
       ],
-      "landmarks": []
+      "pop": 33200,
+      "slots": 9,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "maize",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "guaviare",
       "name": "Guaviare",
       "terrain": "jungle",
-      "capital": "san-jose-del-guaviare",
-      "towns": [
+      "seat": [
+        -72.65,
+        2.57
+      ],
+      "pop": 14300,
+      "slots": 7,
+      "resources": [
         {
-          "id": "san-jose-del-guaviare",
-          "name": "San José del Guaviare",
-          "lonLat": [
-            -72.65,
-            2.57
-          ],
-          "pop": 4700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Guayabero and Guaviare river forest"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "calamar-colombia",
-          "name": "Calamar",
-          "lonLat": [
-            -72.65,
-            1.96
-          ],
-          "pop": 3200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Guaviare river forest"
-        },
-        {
-          "id": "miraflores-guaviare",
-          "name": "Miraflores",
-          "lonLat": [
-            -71.95,
-            1.34
-          ],
-          "pop": 3200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Remote Nukak lands"
-        },
-        {
-          "id": "el-retorno",
-          "name": "El Retorno",
-          "lonLat": [
-            -72.63,
-            2.33
-          ],
-          "pop": 3200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Forest hunters"
+          "id": "timber",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -341,382 +96,94 @@
       "id": "orellana",
       "name": "Orellana",
       "terrain": "jungle",
-      "capital": "coca-ecuador",
-      "towns": [
-        {
-          "id": "puyo-ecuador",
-          "name": "Puyo",
-          "lonLat": [
-            -77.99,
-            -1.49
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Foothill forest of the Kichwa and Shuar"
-        },
-        {
-          "id": "coca-ecuador",
-          "name": "Coca",
-          "lonLat": [
-            -76.99,
-            -0.47
-          ],
-          "pop": 6300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Napo and Coca river junction"
-        },
-        {
-          "id": "nueva-loja",
-          "name": "Nueva Loja",
-          "lonLat": [
-            -76.935,
-            -0.07
-          ],
-          "pop": 4700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "petroleum",
-              "richness": 5
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Cofán and Siona forest over great oil fields"
-        }
+      "seat": [
+        -76.99,
+        -0.47
       ],
-      "landmarks": []
+      "pop": 18900,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "petroleum",
+          "richness": 5
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "putumayo",
       "name": "Putumayo",
       "terrain": "jungle",
-      "capital": "mocoa-colombia",
-      "towns": [
-        {
-          "id": "sibundoy-colombia",
-          "name": "Sibundoy",
-          "lonLat": [
-            -76.92,
-            1.2
-          ],
-          "pop": 23700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Kamsá and Inga valley, a high Andean basin of trade"
-        },
-        {
-          "id": "mocoa-colombia",
-          "name": "Mocoa",
-          "lonLat": [
-            -76.65,
-            1.15
-          ],
-          "pop": 9500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Foothill forest of the Ingano and Kofán"
-        },
-        {
-          "id": "puerto-asis",
-          "name": "Puerto Asís",
-          "lonLat": [
-            -76.5,
-            0.51
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Putumayo river lowlands"
-        },
-        {
-          "id": "orito-colombia",
-          "name": "Orito",
-          "lonLat": [
-            -76.87,
-            0.67
-          ],
-          "pop": 6300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "petroleum",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Foothill forest over oil"
-        },
-        {
-          "id": "valle-del-guamuez",
-          "name": "Valle del Guamuez",
-          "lonLat": [
-            -76.9,
-            0.43
-          ],
-          "pop": 6300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Cofán and Siona lowlands"
-        },
-        {
-          "id": "puerto-leguizamo",
-          "name": "Puerto Leguízamo",
-          "lonLat": [
-            -74.78,
-            -0.19
-          ],
-          "pop": 4700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Far river forest"
-        }
+      "seat": [
+        -76.65,
+        1.15
       ],
-      "landmarks": []
+      "pop": 58400,
+      "slots": 9,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "petroleum",
+          "richness": 4
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "maize",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "vaupes",
       "name": "Vaupés",
       "terrain": "jungle",
-      "capital": "mitu-colombia",
-      "towns": [
+      "seat": [
+        -70.23,
+        1.25
+      ],
+      "pop": 28600,
+      "slots": 10,
+      "resources": [
         {
-          "id": "mitu-colombia",
-          "name": "Mitú",
-          "lonLat": [
-            -70.23,
-            1.25
-          ],
-          "pop": 4700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Tukano peoples of the Vaupés"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "inirida-colombia",
-          "name": "Inírida",
-          "lonLat": [
-            -67.92,
-            3.87
-          ],
-          "pop": 4700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Curripaco and Puinave on the Guaviare and Inírida"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "caruru-colombia",
-          "name": "Carurú",
-          "lonLat": [
-            -71.29,
-            1.02
-          ],
-          "pop": 3200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Upper Vaupés river villages"
+          "id": "maize",
+          "richness": 2
         },
         {
-          "id": "taraira-colombia",
-          "name": "Taraira",
-          "lonLat": [
-            -69.64,
-            -0.57
-          ],
-          "pop": 3200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Southern Vaupés"
-        },
-        {
-          "id": "yavarate",
-          "name": "Yavaraté",
-          "lonLat": [
-            -69.275,
-            1.025
-          ],
-          "pop": 3200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Tukano longhouse country"
-        },
-        {
-          "id": "barranco-minas",
-          "name": "Barranco Minas",
-          "lonLat": [
-            -69.8,
-            3.48
-          ],
-          "pop": 3200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Remote river forest"
-        },
-        {
-          "id": "pana-pana",
-          "name": "Pana Pana",
-          "lonLat": [
-            -68.2,
-            1.725
-          ],
-          "pop": 3200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Rio Negro basin forest"
-        },
-        {
-          "id": "cacahual",
-          "name": "Cacahual",
-          "lonLat": [
-            -67.415,
-            3.255
-          ],
-          "pop": 3200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "gems",
-              "richness": 1
-            }
-          ],
-          "note": "Forest and granite hills"
+          "id": "gems",
+          "richness": 1
         }
       ],
       "landmarks": [

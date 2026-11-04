@@ -3,206 +3,96 @@
   "id": "cairo-giza",
   "name": "Cairo and Giza",
   "holder": "mamluks",
-  "capital": "cairo-egypt",
+  "capital": "cairo",
   "counties": [
     {
       "id": "cairo",
       "name": "Cairo",
       "terrain": "plains",
-      "capital": "cairo-egypt",
-      "towns": [
-        {
-          "id": "cairo-egypt",
-          "name": "Cairo",
-          "lonLat": [
-            31.24,
-            30.04
-          ],
-          "pop": 327000,
-          "slots": 11,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "flax",
-              "richness": 3
-            },
-            {
-              "id": "dyes",
-              "richness": 2
-            }
-          ],
-          "note": "Al-Qahira, founded 969 by the Fatimids beside Fustat"
-        },
-        {
-          "id": "fustat",
-          "name": "Fustat",
-          "lonLat": [
-            31.23,
-            30
-          ],
-          "pop": 218200,
-          "slots": 9,
-          "resources": [
-            {
-              "id": "flax",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 3
-            }
-          ],
-          "note": "Misr's old Arab capital, a city of tall houses"
-        },
-        {
-          "id": "helwan",
-          "name": "Helwan",
-          "lonLat": [
-            31.33,
-            29.85
-          ],
-          "pop": 14400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Quarries and orchards east of the Nile"
-        }
+      "seat": [
+        31.24,
+        30.04
       ],
-      "landmarks": []
+      "pop": 559600,
+      "slots": 10,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "flax",
+          "richness": 3
+        },
+        {
+          "id": "cotton",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 3
+        },
+        {
+          "id": "dyes",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "fayyum",
       "name": "Fayyum",
       "terrain": "plains",
-      "capital": "fayyum",
-      "towns": [
+      "seat": [
+        30.84,
+        29.31
+      ],
+      "pop": 163000,
+      "slots": 6,
+      "resources": [
         {
-          "id": "fayyum",
-          "name": "Fayyum",
-          "lonLat": [
-            30.84,
-            29.31
-          ],
-          "pop": 108800,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Garden oasis by Lake Moeris"
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "beni-suef",
-          "name": "Beni Suef",
-          "lonLat": [
-            31.1,
-            29.07
-          ],
-          "pop": 54200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "flax",
-              "richness": 3
-            }
-          ]
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "flax",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "giza",
       "name": "Giza",
       "terrain": "plains",
-      "capital": "giza",
-      "towns": [
+      "seat": [
+        31.21,
+        30.01
+      ],
+      "pop": 77900,
+      "slots": 6,
+      "resources": [
         {
-          "id": "giza",
-          "name": "Giza",
-          "lonLat": [
-            31.21,
-            30.01
-          ],
-          "pop": 45400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "stone",
-              "richness": 3
-            }
-          ],
-          "note": "Beneath the great pyramids"
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "memphis-egypt",
-          "name": "Memphis",
-          "lonLat": [
-            31.25,
-            29.85
-          ],
-          "pop": 18100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Mit Rahina, a village among the fallen temples of Memphis"
+          "id": "stone",
+          "richness": 3
         },
         {
-          "id": "bahariya",
-          "name": "Bahariya",
-          "lonLat": [
-            28.87,
-            28.35
-          ],
-          "pop": 14400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Western Desert oasis"
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [

@@ -9,182 +9,97 @@
       "id": "arras",
       "name": "Arras",
       "terrain": "plains",
-      "capital": "arras",
-      "towns": [
-        {
-          "id": "arras",
-          "name": "Arras",
-          "lonLat": [
-            2.78,
-            50.29
-          ],
-          "pop": 61300,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Abbey of Saint Vaast"
-        }
+      "seat": [
+        2.78,
+        50.29
       ],
-      "landmarks": []
+      "pop": 61300,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "wool",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "bethune",
       "name": "Béthune",
       "terrain": "plains",
-      "capital": "bethune",
-      "towns": [
-        {
-          "id": "bethune",
-          "name": "Béthune",
-          "lonLat": [
-            2.64,
-            50.53
-          ],
-          "pop": 15300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 4
-            }
-          ],
-          "note": "Hill fort"
-        }
+      "seat": [
+        2.64,
+        50.53
       ],
-      "landmarks": []
+      "pop": 15300,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "coal",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "boulogne",
       "name": "Boulogne",
       "terrain": "plains",
-      "capital": "boulogne-sur-mer",
-      "towns": [
-        {
-          "id": "boulogne-sur-mer",
-          "name": "Boulogne-sur-Mer",
-          "lonLat": [
-            1.61,
-            50.73
-          ],
-          "pop": 46000,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Gesoriacum, Channel port"
-        },
-        {
-          "id": "montreuil",
-          "name": "Montreuil",
-          "lonLat": [
-            1.76,
-            50.46
-          ],
-          "pop": 18400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Hill fortress on the Canche"
-        },
-        {
-          "id": "etaples",
-          "name": "Étaples",
-          "lonLat": [
-            1.64,
-            50.51
-          ],
-          "pop": 15300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            }
-          ],
-          "note": "Canche estuary"
-        }
+      "seat": [
+        1.61,
+        50.73
       ],
-      "landmarks": []
+      "pop": 79700,
+      "slots": 6,
+      "port": [
+        1.61,
+        50.73
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "saint-omer",
       "name": "Saint-Omer",
       "terrain": "plains",
-      "capital": "saint-omer",
-      "towns": [
+      "seat": [
+        2.25,
+        50.75
+      ],
+      "pop": 84300,
+      "slots": 5,
+      "resources": [
         {
-          "id": "saint-omer",
-          "name": "Saint-Omer",
-          "lonLat": [
-            2.25,
-            50.75
-          ],
-          "pop": 61300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Audomarus' abbey"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "therouanne",
-          "name": "Thérouanne",
-          "lonLat": [
-            2.25,
-            50.63
-          ],
-          "pop": 23000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Bishopric"
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

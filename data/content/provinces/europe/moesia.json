@@ -9,340 +9,86 @@
       "id": "pleven",
       "name": "Pleven",
       "terrain": "plains",
-      "capital": "pleven",
-      "towns": [
-        {
-          "id": "pleven",
-          "name": "Pleven",
-          "lonLat": [
-            24.62,
-            43.42
-          ],
-          "pop": 12200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Plevna, the Danubian plain"
-        },
-        {
-          "id": "nikopol",
-          "name": "Nikopol",
-          "lonLat": [
-            24.9,
-            43.7
-          ],
-          "pop": 7300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Nicopolis ad Istrum region, Danube crossing"
-        },
-        {
-          "id": "lovech",
-          "name": "Lovech",
-          "lonLat": [
-            24.72,
-            43.13
-          ],
-          "pop": 7300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Lovech fortress on the Osam"
-        },
-        {
-          "id": "troyan",
-          "name": "Troyan",
-          "lonLat": [
-            24.72,
-            42.89
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Balkan pass"
-        },
-        {
-          "id": "cherven-bryag",
-          "name": "Cherven Bryag",
-          "lonLat": [
-            24.09,
-            43.27
-          ],
-          "pop": 3600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Plateau farmland on the Iskar road"
-        }
+      "seat": [
+        24.62,
+        43.42
       ],
-      "landmarks": []
+      "pop": 35300,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "ruse",
       "name": "Ruse",
       "terrain": "plains",
-      "capital": "ruse",
-      "towns": [
-        {
-          "id": "ruse",
-          "name": "Ruse",
-          "lonLat": [
-            25.95,
-            43.85
-          ],
-          "pop": 14600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Prista, Danube river port"
-        },
-        {
-          "id": "razgrad",
-          "name": "Razgrad",
-          "lonLat": [
-            26.52,
-            43.53
-          ],
-          "pop": 7300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Abritus region"
-        },
-        {
-          "id": "tutrakan",
-          "name": "Tutrakan",
-          "lonLat": [
-            26.56,
-            43.94
-          ],
-          "pop": 7300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Transmariska on the Danube"
-        },
-        {
-          "id": "byala",
-          "name": "Byala",
-          "lonLat": [
-            25.74,
-            43.46
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Yantra mouth, Roman bridge"
-        },
-        {
-          "id": "isperih",
-          "name": "Isperih",
-          "lonLat": [
-            26.83,
-            43.72
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Thracian tombs of Sveshtari"
-        }
+      "seat": [
+        25.95,
+        43.85
       ],
-      "landmarks": []
+      "pop": 39000,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "shumen",
       "name": "Shumen",
       "terrain": "hills",
-      "capital": "shumen",
-      "towns": [
+      "seat": [
+        26.92,
+        43.27
+      ],
+      "pop": 114400,
+      "slots": 8,
+      "resources": [
         {
-          "id": "veliki-preslav",
-          "name": "Veliki Preslav",
-          "lonLat": [
-            26.82,
-            43.16
-          ],
-          "pop": 60800,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Capital of the Bulgarian Empire 893 to 972"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "pliska",
-          "name": "Pliska",
-          "lonLat": [
-            26.77,
-            43.37
-          ],
-          "pop": 29200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "First Bulgarian capital, a vast camp town"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "shumen",
-          "name": "Shumen",
-          "lonLat": [
-            26.92,
-            43.27
-          ],
-          "pop": 12200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Fortress overlooking the Preslav road"
+          "id": "wine",
+          "richness": 2
         },
         {
-          "id": "targovishte",
-          "name": "Targovishte",
-          "lonLat": [
-            26.57,
-            43.25
-          ],
-          "pop": 7300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Plateau farms"
-        },
-        {
-          "id": "madara",
-          "name": "Madara",
-          "lonLat": [
-            27.12,
-            43.27
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Rock relief of a horseman"
+          "id": "stone",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -372,360 +118,110 @@
       "id": "varna",
       "name": "Varna",
       "terrain": "plains",
-      "capital": "varna",
-      "towns": [
-        {
-          "id": "varna",
-          "name": "Varna",
-          "lonLat": [
-            27.92,
-            43.21
-          ],
-          "pop": 24300,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Odessos, a Bulgarian and Byzantine Black Sea port"
-        },
-        {
-          "id": "provadia",
-          "name": "Provadia",
-          "lonLat": [
-            27.44,
-            43.18
-          ],
-          "pop": 6100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Salt springs by Ovech"
-        },
-        {
-          "id": "devnya",
-          "name": "Devnya",
-          "lonLat": [
-            27.56,
-            43.22
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 1
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Marcianopolis neighbors"
-        },
-        {
-          "id": "byala-varna",
-          "name": "Byala",
-          "lonLat": [
-            27.88,
-            42.87
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Coast with small harbor"
-        },
-        {
-          "id": "obzor",
-          "name": "Obzor",
-          "lonLat": [
-            27.82,
-            42.825
-          ],
-          "pop": 3600,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Heliopolis"
-        }
+      "seat": [
+        27.92,
+        43.21
       ],
-      "landmarks": []
+      "pop": 43800,
+      "slots": 7,
+      "port": [
+        27.92,
+        43.21
+      ],
+      "resources": [
+        {
+          "id": "salt",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "veliko-tarnovo",
       "name": "Veliko Tarnovo",
       "terrain": "hills",
-      "capital": "veliko-tarnovo",
-      "towns": [
-        {
-          "id": "veliko-tarnovo",
-          "name": "Veliko Tarnovo",
-          "lonLat": [
-            25.65,
-            43.08
-          ],
-          "pop": 12200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Tarnovo, on three hills above the Yantra"
-        },
-        {
-          "id": "svishtov",
-          "name": "Svishtov",
-          "lonLat": [
-            25.35,
-            43.62
-          ],
-          "pop": 7300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Danube Dimum crossing"
-        },
-        {
-          "id": "gabrovo",
-          "name": "Gabrovo",
-          "lonLat": [
-            25.32,
-            42.87
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 1
-            }
-          ],
-          "note": "Balkan foothills"
-        },
-        {
-          "id": "sevlievo",
-          "name": "Sevlievo",
-          "lonLat": [
-            25.1,
-            43.02
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Rositsa valley"
-        },
-        {
-          "id": "pavlikeni",
-          "name": "Pavlikeni",
-          "lonLat": [
-            25.33,
-            43.24
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Yantra plain"
-        },
-        {
-          "id": "tryavna",
-          "name": "Tryavna",
-          "lonLat": [
-            25.49,
-            42.87
-          ],
-          "pop": 3600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 1
-            }
-          ],
-          "note": "Forest gorge"
-        }
+      "seat": [
+        25.65,
+        43.08
       ],
-      "landmarks": []
+      "pop": 37800,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "vidin",
       "name": "Vidin",
       "terrain": "hills",
-      "capital": "vidin",
-      "towns": [
+      "seat": [
+        22.87,
+        43.99
+      ],
+      "pop": 46200,
+      "slots": 7,
+      "resources": [
         {
-          "id": "vidin",
-          "name": "Vidin",
-          "lonLat": [
-            22.87,
-            43.99
-          ],
-          "pop": 24300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Bdin, a Bulgarian Danube fortress"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "montana",
-          "name": "Montana",
-          "lonLat": [
-            23.22,
-            43.41
-          ],
-          "pop": 7300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Ogosta valley"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "lom",
-          "name": "Lom",
-          "lonLat": [
-            23.24,
-            43.82
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Almus on the Danube"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "belogradchik",
-          "name": "Belogradchik",
-          "lonLat": [
-            22.68,
-            43.62
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Rock-fortress country"
+          "id": "silver",
+          "richness": 3
         },
         {
-          "id": "chiprovtsi",
-          "name": "Chiprovtsi",
-          "lonLat": [
-            22.9,
-            43.38
-          ],
-          "pop": 3600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "silver",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Silver mines of the Balkan"
+          "id": "stone",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -745,31 +241,22 @@
       "id": "vratsa",
       "name": "Vratsa",
       "terrain": "hills",
-      "capital": "vratsa",
-      "towns": [
-        {
-          "id": "vratsa",
-          "name": "Vratsa",
-          "lonLat": [
-            23.55,
-            43.21
-          ],
-          "pop": 7300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Balkan foothills"
-        }
+      "seat": [
+        23.55,
+        43.21
       ],
-      "landmarks": []
+      "pop": 7300,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

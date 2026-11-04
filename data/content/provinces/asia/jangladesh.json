@@ -9,52 +9,26 @@
       "id": "bikaner",
       "name": "Bikaner",
       "terrain": "desert",
-      "capital": "bikaner",
-      "towns": [
+      "seat": [
+        73.31,
+        28.02
+      ],
+      "pop": 176000,
+      "slots": 5,
+      "resources": [
         {
-          "id": "bikaner",
-          "name": "Bikaner",
-          "lonLat": [
-            73.31,
-            28.02
-          ],
-          "pop": 88000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 3
-            }
-          ],
-          "note": "Desert grazing, later a Rathore city"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "churu",
-          "name": "Churu",
-          "lonLat": [
-            74.97,
-            28.3
-          ],
-          "pop": 88000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Dry grazing at the Shekhawati edge"
+          "id": "wool",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 1
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

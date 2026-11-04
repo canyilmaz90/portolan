@@ -9,74 +9,36 @@
       "id": "hargeisa",
       "name": "Hargeisa",
       "terrain": "plateau",
-      "capital": "hargeisa",
-      "towns": [
+      "seat": [
+        44.06,
+        9.56
+      ],
+      "pop": 87700,
+      "slots": 7,
+      "port": [
+        43.47,
+        11.35
+      ],
+      "resources": [
         {
-          "id": "zeila",
-          "name": "Zeila",
-          "lonLat": [
-            43.47,
-            11.35
-          ],
-          "pop": 41300,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            },
-            {
-              "id": "incense",
-              "richness": 2
-            }
-          ],
-          "note": "Awdal, Adal's Red Sea port and Islamic trade city"
+          "id": "livestock",
+          "richness": 4
         },
         {
-          "id": "borama",
-          "name": "Borama",
-          "lonLat": [
-            43.18,
-            9.94
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "incense",
+          "richness": 2
         },
         {
-          "id": "hargeisa",
-          "name": "Hargeisa",
-          "lonLat": [
-            44.06,
-            9.56
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "incense",
-              "richness": 1
-            }
-          ],
-          "note": "Somali highland pastures"
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -96,91 +58,28 @@
       "id": "sanaag",
       "name": "Sanaag",
       "terrain": "mountains",
-      "capital": "erigavo",
-      "towns": [
+      "seat": [
+        47.37,
+        10.62
+      ],
+      "pop": 61900,
+      "slots": 7,
+      "port": [
+        48.2,
+        11.16
+      ],
+      "resources": [
         {
-          "id": "erigavo",
-          "name": "Erigavo",
-          "lonLat": [
-            47.37,
-            10.62
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "incense",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Frankincense and myrrh in the Cal Madow range"
+          "id": "incense",
+          "richness": 4
         },
         {
-          "id": "las-khorey",
-          "name": "Las Khorey",
-          "lonLat": [
-            48.2,
-            11.16
-          ],
-          "pop": 15500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "incense",
-              "richness": 3
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "maydh",
-          "name": "Maydh",
-          "lonLat": [
-            47.1,
-            10.98
-          ],
-          "pop": 15500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "incense",
-              "richness": 3
-            }
-          ],
-          "note": "Mait, an ancient incense harbor"
-        },
-        {
-          "id": "badhan",
-          "name": "Badhan",
-          "lonLat": [
-            48.3,
-            10.7
-          ],
-          "pop": 10300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "incense",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "fish",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -200,84 +99,30 @@
       "id": "togdheer",
       "name": "Togdheer",
       "terrain": "plateau",
-      "capital": "burao",
-      "towns": [
-        {
-          "id": "berbera",
-          "name": "Berbera",
-          "lonLat": [
-            45.01,
-            10.44
-          ],
-          "pop": 30900,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "incense",
-              "richness": 3
-            }
-          ],
-          "note": "Malao, an old incense and slave port"
-        },
-        {
-          "id": "burao",
-          "name": "Burao",
-          "lonLat": [
-            45.53,
-            9.52
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            }
-          ]
-        },
-        {
-          "id": "sheikh",
-          "name": "Sheikh",
-          "lonLat": [
-            45.2,
-            9.93
-          ],
-          "pop": 15500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "incense",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "oodweyne",
-          "name": "Oodweyne",
-          "lonLat": [
-            45.06,
-            9.4
-          ],
-          "pop": 10300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            }
-          ]
-        }
+      "seat": [
+        45.53,
+        9.52
       ],
-      "landmarks": []
+      "pop": 77300,
+      "slots": 7,
+      "port": [
+        45.01,
+        10.44
+      ],
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "incense",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

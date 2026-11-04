@@ -3,187 +3,57 @@
   "id": "lango-acholi",
   "name": "Lango and Acholi",
   "holder": null,
-  "capital": "gulu",
+  "capital": "acholi",
   "counties": [
     {
       "id": "acholi",
       "name": "Acholi",
       "terrain": "plains",
-      "capital": "gulu",
-      "towns": [
-        {
-          "id": "gulu",
-          "name": "Gulu",
-          "lonLat": [
-            32.3,
-            2.77
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Central Sudanic and Luo-speaking farmers"
-        },
-        {
-          "id": "kitgum",
-          "name": "Kitgum",
-          "lonLat": [
-            32.89,
-            3.28
-          ],
-          "pop": 12800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "pader",
-          "name": "Pader",
-          "lonLat": [
-            33.09,
-            2.8
-          ],
-          "pop": 10600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "pajule",
-          "name": "Pajule",
-          "lonLat": [
-            32.93,
-            2.97
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 1
-            }
-          ]
-        }
+      "seat": [
+        32.3,
+        2.77
       ],
-      "landmarks": []
+      "pop": 48900,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "lango",
       "name": "Lango",
       "terrain": "marsh",
-      "capital": "lira",
-      "towns": [
-        {
-          "id": "lira",
-          "name": "Lira",
-          "lonLat": [
-            32.9,
-            2.25
-          ],
-          "pop": 10600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "apac",
-          "name": "Apac",
-          "lonLat": [
-            32.54,
-            1.98
-          ],
-          "pop": 8500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "On Lake Kwania"
-        },
-        {
-          "id": "oyam",
-          "name": "Oyam",
-          "lonLat": [
-            32.38,
-            2.23
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "dokolo",
-          "name": "Dokolo",
-          "lonLat": [
-            33.17,
-            1.92
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        32.9,
+        2.25
       ],
-      "landmarks": []
+      "pop": 36100,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

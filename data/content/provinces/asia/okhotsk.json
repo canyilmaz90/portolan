@@ -3,247 +3,98 @@
   "id": "okhotsk",
   "name": "Okhotsk",
   "holder": null,
-  "capital": "susuman",
+  "capital": "kolyma",
   "counties": [
     {
       "id": "kolyma",
       "name": "Kolyma",
       "terrain": "mountains",
-      "capital": "susuman",
-      "towns": [
-        {
-          "id": "susuman",
-          "name": "Susuman",
-          "lonLat": [
-            148.17,
-            62.78
-          ],
-          "pop": 2200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            }
-          ],
-          "note": "Even hunting grounds above a rich gold river"
-        },
-        {
-          "id": "seymchan",
-          "name": "Seymchan",
-          "lonLat": [
-            152.4,
-            62.9
-          ],
-          "pop": 2200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            }
-          ],
-          "note": "On the Kolyma river"
-        },
-        {
-          "id": "yagodnoye",
-          "name": "Yagodnoye",
-          "lonLat": [
-            149.65,
-            62.53
-          ],
-          "pop": 1500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "tin",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Highland taiga"
-        },
-        {
-          "id": "palatka",
-          "name": "Palatka",
-          "lonLat": [
-            150.5,
-            60.1
-          ],
-          "pop": 1300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 1
-            }
-          ],
-          "note": "Even reindeer herders of the coastal ranges"
-        },
-        {
-          "id": "orotukan",
-          "name": "Orotukan",
-          "lonLat": [
-            151.7,
-            62.27
-          ],
-          "pop": 1300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Kolyma upper valley"
-        }
+      "seat": [
+        148.17,
+        62.78
       ],
-      "landmarks": []
+      "pop": 8500,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "gold",
+          "richness": 3
+        },
+        {
+          "id": "furs",
+          "richness": 3
+        },
+        {
+          "id": "tin",
+          "richness": 3
+        },
+        {
+          "id": "coal",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "magadan",
       "name": "Magadan",
       "terrain": "mountains",
-      "capital": "magadan",
-      "towns": [
+      "seat": [
+        150.8,
+        59.56
+      ],
+      "pop": 3900,
+      "slots": 4,
+      "port": [
+        150.8,
+        59.56
+      ],
+      "resources": [
         {
-          "id": "magadan",
-          "name": "Magadan",
-          "lonLat": [
-            150.8,
-            59.56
-          ],
-          "pop": 2200,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Sea hunters and salmon fishers of the Okhotsk coast"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "ola",
-          "name": "Ola",
-          "lonLat": [
-            151.3,
-            59.58
-          ],
-          "pop": 1700,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "River mouth salmon"
+          "id": "furs",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "omsukchan",
       "name": "Omsukchan",
       "terrain": "mountains",
-      "capital": "omsukchan",
-      "towns": [
-        {
-          "id": "omsukchan",
-          "name": "Omsukchan",
-          "lonLat": [
-            155.8,
-            62.53
-          ],
-          "pop": 1700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "tin",
-              "richness": 3
-            },
-            {
-              "id": "silver",
-              "richness": 2
-            }
-          ],
-          "note": "Highland hunters over rich ore"
-        },
-        {
-          "id": "omolon",
-          "name": "Omolon",
-          "lonLat": [
-            160.485,
-            65.195
-          ],
-          "pop": 1500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Reindeer herders on the Omolon river"
-        },
-        {
-          "id": "evensk",
-          "name": "Evensk",
-          "lonLat": [
-            159.2,
-            61.92
-          ],
-          "pop": 1500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Even coastal herders and fishers"
-        }
+      "seat": [
+        155.8,
+        62.53
       ],
-      "landmarks": []
+      "pop": 4700,
+      "slots": 5,
+      "port": [
+        159.2,
+        61.92
+      ],
+      "resources": [
+        {
+          "id": "tin",
+          "richness": 3
+        },
+        {
+          "id": "furs",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "silver",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

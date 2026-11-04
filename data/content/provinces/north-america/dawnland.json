@@ -3,140 +3,34 @@
   "id": "dawnland",
   "name": "Dawnland",
   "holder": null,
-  "capital": "bangor-maine",
+  "capital": "penobscot",
   "counties": [
     {
       "id": "new-hampshire",
       "name": "New Hampshire",
       "terrain": "forest",
-      "capital": "concord-new-hampshire",
-      "towns": [
+      "seat": [
+        -71.54,
+        43.21
+      ],
+      "pop": 24000,
+      "slots": 8,
+      "port": [
+        -70.76,
+        43.07
+      ],
+      "resources": [
         {
-          "id": "concord-new-hampshire",
-          "name": "Concord",
-          "lonLat": [
-            -71.54,
-            43.21
-          ],
-          "pop": 5700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "Penacook village at the Merrimack"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "manchester-new-hampshire",
-          "name": "Manchester",
-          "lonLat": [
-            -71.46,
-            42.99
-          ],
-          "pop": 4600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Amoskeag Falls, a great fishery"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "portsmouth-new-hampshire",
-          "name": "Portsmouth",
-          "lonLat": [
-            -70.76,
-            43.07
-          ],
-          "pop": 4600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Piscataqua coastal Abenaki"
-        },
-        {
-          "id": "keene-new-hampshire",
-          "name": "Keene",
-          "lonLat": [
-            -72.28,
-            42.93
-          ],
-          "pop": 3400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Connecticut valley farmers"
-        },
-        {
-          "id": "plymouth-new-hampshire",
-          "name": "Plymouth",
-          "lonLat": [
-            -71.69,
-            43.76
-          ],
-          "pop": 3400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Pemigewasset valley"
-        },
-        {
-          "id": "conway-new-hampshire",
-          "name": "Conway",
-          "lonLat": [
-            -71.12,
-            43.98
-          ],
-          "pop": 2300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            }
-          ],
-          "note": "Pequawket Abenaki on the Saco"
+          "id": "furs",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -156,224 +50,32 @@
       "id": "penobscot",
       "name": "Penobscot",
       "terrain": "forest",
-      "capital": "bangor-maine",
-      "towns": [
+      "seat": [
+        -68.77,
+        44.8
+      ],
+      "pop": 46800,
+      "slots": 10,
+      "port": [
+        -68.215,
+        44.38
+      ],
+      "resources": [
         {
-          "id": "bangor-maine",
-          "name": "Bangor",
-          "lonLat": [
-            -68.77,
-            44.8
-          ],
-          "pop": 5700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            }
-          ],
-          "note": "Penobscot villages at head of tide"
+          "id": "fish",
+          "richness": 5
         },
         {
-          "id": "old-town-maine",
-          "name": "Old Town",
-          "lonLat": [
-            -68.65,
-            44.93
-          ],
-          "pop": 8000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 4
-            }
-          ],
-          "note": "Penobscot Nation's island villages"
+          "id": "timber",
+          "richness": 4
         },
         {
-          "id": "bar-harbor",
-          "name": "Bar Harbor",
-          "lonLat": [
-            -68.215,
-            44.38
-          ],
-          "pop": 4600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 5
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Wabanaki summer camps on Mount Desert"
+          "id": "furs",
+          "richness": 3
         },
         {
-          "id": "machias-maine",
-          "name": "Machias",
-          "lonLat": [
-            -67.46,
-            44.72
-          ],
-          "pop": 4600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Passamaquoddy shellfishers"
-        },
-        {
-          "id": "eastport-maine",
-          "name": "Eastport",
-          "lonLat": [
-            -67.035,
-            44.885
-          ],
-          "pop": 4600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 5
-            }
-          ],
-          "note": "Passamaquoddy fishers"
-        },
-        {
-          "id": "skowhegan",
-          "name": "Skowhegan",
-          "lonLat": [
-            -69.755,
-            44.76
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Norridgewock Abenaki on the Kennebec"
-        },
-        {
-          "id": "ellsworth-maine",
-          "name": "Ellsworth",
-          "lonLat": [
-            -68.42,
-            44.54
-          ],
-          "pop": 3400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Union River Penobscots"
-        },
-        {
-          "id": "houlton-maine",
-          "name": "Houlton",
-          "lonLat": [
-            -67.84,
-            46.13
-          ],
-          "pop": 3400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Maliseet hunters on the Meduxnekeag"
-        },
-        {
-          "id": "caribou-maine",
-          "name": "Caribou",
-          "lonLat": [
-            -68.01,
-            46.86
-          ],
-          "pop": 3400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Wabanaki hunting grounds"
-        },
-        {
-          "id": "fort-kent",
-          "name": "Fort Kent",
-          "lonLat": [
-            -68.59,
-            47.26
-          ],
-          "pop": 3400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Saint John River Maliseet"
+          "id": "maize",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -403,114 +105,32 @@
       "id": "southern-maine",
       "name": "Southern Maine",
       "terrain": "forest",
-      "capital": "portland-maine",
-      "towns": [
+      "seat": [
+        -70.26,
+        43.66
+      ],
+      "pop": 21700,
+      "slots": 7,
+      "port": [
+        -70.26,
+        43.66
+      ],
+      "resources": [
         {
-          "id": "portland-maine",
-          "name": "Portland",
-          "lonLat": [
-            -70.26,
-            43.66
-          ],
-          "pop": 5700,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Abenaki villages on Casco Bay"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "saco-maine",
-          "name": "Saco",
-          "lonLat": [
-            -70.44,
-            43.5
-          ],
-          "pop": 5700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Sokoki farmers at the river mouth"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "augusta-maine",
-          "name": "Augusta",
-          "lonLat": [
-            -69.78,
-            44.31
-          ],
-          "pop": 4600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Kennebec Abenaki at the fall line"
+          "id": "furs",
+          "richness": 3
         },
         {
-          "id": "lewiston-maine",
-          "name": "Lewiston",
-          "lonLat": [
-            -70.21,
-            44.1
-          ],
-          "pop": 3400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Androscoggin fishing grounds"
-        },
-        {
-          "id": "rangeley-maine",
-          "name": "Rangeley",
-          "lonLat": [
-            -70.64,
-            44.96
-          ],
-          "pop": 2300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Lake country hunters"
+          "id": "maize",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -530,133 +150,28 @@
       "id": "vermont",
       "name": "Vermont",
       "terrain": "forest",
-      "capital": "burlington-vermont",
-      "towns": [
+      "seat": [
+        -73.21,
+        44.48
+      ],
+      "pop": 28600,
+      "slots": 8,
+      "resources": [
         {
-          "id": "burlington-vermont",
-          "name": "Burlington",
-          "lonLat": [
-            -73.21,
-            44.48
-          ],
-          "pop": 6900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "Missisquoi and Winooski villages on Champlain"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "swanton-vermont",
-          "name": "Swanton",
-          "lonLat": [
-            -73.12,
-            44.92
-          ],
-          "pop": 5700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Missisquoi, a great Abenaki town"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "rutland-vermont",
-          "name": "Rutland",
-          "lonLat": [
-            -72.97,
-            43.61
-          ],
-          "pop": 4600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Otter Creek valley"
+          "id": "furs",
+          "richness": 3
         },
         {
-          "id": "brattleboro-vermont",
-          "name": "Brattleboro",
-          "lonLat": [
-            -72.56,
-            42.85
-          ],
-          "pop": 4600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Connecticut River Pocumtucs"
-        },
-        {
-          "id": "montpelier-vermont",
-          "name": "Montpelier",
-          "lonLat": [
-            -72.58,
-            44.26
-          ],
-          "pop": 3400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Winooski headwaters"
-        },
-        {
-          "id": "st-johnsbury",
-          "name": "St. Johnsbury",
-          "lonLat": [
-            -72.02,
-            44.42
-          ],
-          "pop": 3400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Cowasuck villages on the upper Connecticut"
+          "id": "timber",
+          "richness": 3
         }
       ],
       "landmarks": [

@@ -3,154 +3,73 @@
   "id": "central-luzon",
   "name": "Central Luzon",
   "holder": null,
-  "capital": "cabanatuan",
+  "capital": "nueva-ecija",
   "counties": [
     {
       "id": "nueva-ecija",
       "name": "Nueva Ecija",
       "terrain": "plains",
-      "capital": "cabanatuan",
-      "towns": [
-        {
-          "id": "cabanatuan",
-          "name": "Cabanatuan",
-          "lonLat": [
-            120.97,
-            15.49
-          ],
-          "pop": 42400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Ricefields of the great central plain"
-        },
-        {
-          "id": "tarlac",
-          "name": "Tarlac",
-          "lonLat": [
-            120.6,
-            15.48
-          ],
-          "pop": 33900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Plains of the Pampanga-Agno basin"
-        },
-        {
-          "id": "baler",
-          "name": "Baler",
-          "lonLat": [
-            121.56,
-            15.76
-          ],
-          "pop": 13600,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Aurora's isolated Pacific coast"
-        }
+      "seat": [
+        120.97,
+        15.49
       ],
-      "landmarks": []
+      "pop": 89900,
+      "slots": 6,
+      "port": [
+        121.56,
+        15.76
+      ],
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 4
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "pampanga",
       "name": "Pampanga",
       "terrain": "plains",
-      "capital": "macabebe",
-      "towns": [
-        {
-          "id": "macabebe",
-          "name": "Macabebe",
-          "lonLat": [
-            120.7,
-            14.91
-          ],
-          "pop": 42400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Pampanga's river-delta, home of the Kapampangan"
-        },
-        {
-          "id": "balanga",
-          "name": "Balanga",
-          "lonLat": [
-            120.54,
-            14.68
-          ],
-          "pop": 20400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Bataan's shore of fishponds"
-        },
-        {
-          "id": "olongapo",
-          "name": "Olongapo",
-          "lonLat": [
-            120.28,
-            14.83
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Subic Bay, a Zambales harbor"
-        }
+      "seat": [
+        120.7,
+        14.91
       ],
-      "landmarks": []
+      "pop": 79800,
+      "slots": 6,
+      "port": [
+        120.54,
+        14.68
+      ],
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

@@ -3,96 +3,70 @@
   "id": "northeast-cambodia",
   "name": "Northeast Cambodia",
   "holder": "cambodia",
-  "capital": "gia-nghia",
+  "capital": "dak-nong",
   "counties": [
     {
       "id": "dak-nong",
       "name": "Đắk Nông",
       "terrain": "plateau",
-      "capital": "gia-nghia",
-      "towns": [
-        {
-          "id": "gia-nghia",
-          "name": "Gia Nghĩa",
-          "lonLat": [
-            107.7,
-            12
-          ],
-          "pop": 8700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "gems",
-              "richness": 1
-            }
-          ]
-        }
+      "seat": [
+        107.7,
+        12
       ],
-      "landmarks": []
+      "pop": 8700,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "gems",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "mondulkiri",
       "name": "Mondulkiri",
       "terrain": "forest",
-      "capital": "sen-monorom",
-      "towns": [
-        {
-          "id": "sen-monorom",
-          "name": "Sen Monorom",
-          "lonLat": [
-            107.19,
-            12.45
-          ],
-          "pop": 5200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "ivory",
-              "richness": 2
-            }
-          ],
-          "note": "Mondulkiri plateau"
-        }
+      "seat": [
+        107.19,
+        12.45
       ],
-      "landmarks": []
+      "pop": 5200,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "ivory",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "ratanakiri",
       "name": "Ratanakiri",
       "terrain": "forest",
-      "capital": "banlung",
-      "towns": [
-        {
-          "id": "banlung",
-          "name": "Banlung",
-          "lonLat": [
-            106.99,
-            13.74
-          ],
-          "pop": 5200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "gems",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Ratanakiri"
-        }
+      "seat": [
+        106.99,
+        13.74
       ],
-      "landmarks": []
+      "pop": 5200,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "gems",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

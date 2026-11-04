@@ -9,290 +9,128 @@
       "id": "apurimac",
       "name": "Apurímac",
       "terrain": "mountains",
-      "capital": "abancay",
-      "towns": [
-        {
-          "id": "andahuaylas",
-          "name": "Andahuaylas",
-          "lonLat": [
-            -73.37,
-            -13.66
-          ],
-          "pop": 19000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Chanka homeland, lake and fields"
-        },
-        {
-          "id": "abancay",
-          "name": "Abancay",
-          "lonLat": [
-            -72.88,
-            -13.63
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Quechua valley farms"
-        },
-        {
-          "id": "chalhuanca",
-          "name": "Chalhuanca",
-          "lonLat": [
-            -73.25,
-            -14.29
-          ],
-          "pop": 9500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "silver",
-              "richness": 1
-            }
-          ]
-        }
+      "seat": [
+        -72.88,
+        -13.63
       ],
-      "landmarks": []
+      "pop": 41200,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "maize",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 2
+        },
+        {
+          "id": "silver",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "chumbivilcas",
       "name": "Chumbivilcas",
       "terrain": "mountains",
-      "capital": "chumbivilcas-seat",
-      "towns": [
-        {
-          "id": "chumbivilcas-seat",
-          "name": "Chumbivilcas",
-          "lonLat": [
-            -71.57,
-            -14.59
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        -71.57,
+        -14.59
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "cusco",
       "name": "Cusco",
       "terrain": "mountains",
-      "capital": "cusco",
-      "towns": [
-        {
-          "id": "cusco",
-          "name": "Cusco",
-          "lonLat": [
-            -71.97,
-            -13.52
-          ],
-          "pop": 39500,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Qosqo, a Killke highland town on the rise"
-        },
-        {
-          "id": "pisac",
-          "name": "Pisac",
-          "lonLat": [
-            -71.85,
-            -13.42
-          ],
-          "pop": 14200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Terraces above the Urubamba"
-        },
-        {
-          "id": "ollantaytambo",
-          "name": "Ollantaytambo",
-          "lonLat": [
-            -72.26,
-            -13.26
-          ],
-          "pop": 9500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -71.97,
+        -13.52
       ],
-      "landmarks": []
+      "pop": 63200,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "maize",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "la-convencion",
       "name": "La Convención",
       "terrain": "jungle",
-      "capital": "quillabamba",
-      "towns": [
-        {
-          "id": "quillabamba",
-          "name": "Quillabamba",
-          "lonLat": [
-            -72.69,
-            -12.86
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Cloud-forest valleys of the Urubamba"
-        },
-        {
-          "id": "pichari",
-          "name": "Pichari",
-          "lonLat": [
-            -73.825,
-            -12.52
-          ],
-          "pop": 4700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "santa-teresa-cusco",
-          "name": "Santa Teresa",
-          "lonLat": [
-            -72.59,
-            -13.13
-          ],
-          "pop": 4700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 1
-            }
-          ]
-        }
+      "seat": [
+        -72.69,
+        -12.86
       ],
-      "landmarks": []
+      "pop": 17300,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "gold",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "paucartambo",
       "name": "Paucartambo",
       "terrain": "mountains",
-      "capital": "paucartambo",
-      "towns": [
-        {
-          "id": "paucartambo",
-          "name": "Paucartambo",
-          "lonLat": [
-            -71.6,
-            -13.32
-          ],
-          "pop": 9500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -71.6,
+        -13.32
       ],
-      "landmarks": []
+      "pop": 9500,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "maize",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "vilcanota",
       "name": "Vilcanota",
       "terrain": "mountains",
-      "capital": "sicuani",
-      "towns": [
+      "seat": [
+        -71.23,
+        -14.27
+      ],
+      "pop": 15800,
+      "slots": 3,
+      "resources": [
         {
-          "id": "sicuani",
-          "name": "Sicuani",
-          "lonLat": [
-            -71.23,
-            -14.27
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 3
-            }
-          ],
-          "note": "Herders of the upper Vilcanota"
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 3
         }
       ],
       "landmarks": [

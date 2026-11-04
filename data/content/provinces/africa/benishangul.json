@@ -3,57 +3,28 @@
   "id": "benishangul",
   "name": "Benishangul",
   "holder": null,
-  "capital": "asosa",
+  "capital": "benishangul",
   "counties": [
     {
       "id": "benishangul",
       "name": "Benishangul-Gumuz",
       "terrain": "hills",
-      "capital": "asosa",
-      "towns": [
+      "seat": [
+        34.53,
+        10.07
+      ],
+      "pop": 30900,
+      "slots": 4,
+      "resources": [
         {
-          "id": "asosa",
-          "name": "Asosa",
-          "lonLat": [
-            34.53,
-            10.07
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Gold-washing Berta country"
+          "id": "gold",
+          "richness": 3
         },
         {
-          "id": "bambasi",
-          "name": "Bambasi",
-          "lonLat": [
-            34.72,
-            9.75
-          ],
-          "pop": 10300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ]
+          "id": "grain",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

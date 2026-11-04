@@ -9,61 +9,43 @@
       "id": "bologna",
       "name": "Bologna",
       "terrain": "plains",
-      "capital": "bologna",
-      "towns": [
-        {
-          "id": "bologna",
-          "name": "Bologna",
-          "lonLat": [
-            11.34,
-            44.49
-          ],
-          "pop": 93600,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Emilian city and early university seat"
-        }
+      "seat": [
+        11.34,
+        44.49
       ],
-      "landmarks": []
+      "pop": 93600,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "imola",
       "name": "Imola",
       "terrain": "plains",
-      "capital": "imola",
-      "towns": [
-        {
-          "id": "imola",
-          "name": "Imola",
-          "lonLat": [
-            11.71,
-            44.35
-          ],
-          "pop": 24800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Via Emilia"
-        }
+      "seat": [
+        11.71,
+        44.35
       ],
-      "landmarks": []
+      "pop": 24800,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

@@ -9,183 +9,55 @@
       "id": "hinthada",
       "name": "Hinthada",
       "terrain": "plains",
-      "capital": "hinthada",
-      "towns": [
-        {
-          "id": "hinthada",
-          "name": "Hinthada",
-          "lonLat": [
-            95.46,
-            17.64
-          ],
-          "pop": 43500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Henzada on the Irrawaddy"
-        },
-        {
-          "id": "myanaung",
-          "name": "Myanaung",
-          "lonLat": [
-            95.32,
-            18.28
-          ],
-          "pop": 34800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "zalun",
-          "name": "Zalun",
-          "lonLat": [
-            95.5,
-            17.1
-          ],
-          "pop": 34800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "kyangin",
-          "name": "Kyangin",
-          "lonLat": [
-            95.155,
-            18.47
-          ],
-          "pop": 20900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        95.46,
+        17.64
       ],
-      "landmarks": []
+      "pop": 134000,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "pathein",
       "name": "Pathein",
       "terrain": "marsh",
-      "capital": "pathein",
-      "towns": [
-        {
-          "id": "pathein",
-          "name": "Pathein",
-          "lonLat": [
-            94.73,
-            16.78
-          ],
-          "pop": 60900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Kusima, Irrawaddy delta port"
-        },
-        {
-          "id": "myaungmya",
-          "name": "Myaungmya",
-          "lonLat": [
-            94.93,
-            16.6
-          ],
-          "pop": 43500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "labutta",
-          "name": "Labutta",
-          "lonLat": [
-            94.77,
-            16.15
-          ],
-          "pop": 26100,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "ngapudaw",
-          "name": "Ngapudaw",
-          "lonLat": [
-            94.65,
-            16
-          ],
-          "pop": 17400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        94.73,
+        16.78
       ],
-      "landmarks": []
+      "pop": 147900,
+      "slots": 7,
+      "port": [
+        94.77,
+        16.15
+      ],
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

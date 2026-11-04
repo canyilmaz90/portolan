@@ -3,118 +3,42 @@
   "id": "tonga-plateau",
   "name": "Tonga Plateau",
   "holder": null,
-  "capital": "choma",
+  "capital": "southern-zambia",
   "counties": [
     {
       "id": "central-zambia",
       "name": "Central Zambia",
       "terrain": "plateau",
-      "capital": "kabwe",
-      "towns": [
+      "seat": [
+        28.45,
+        -14.45
+      ],
+      "pop": 106300,
+      "slots": 7,
+      "resources": [
         {
-          "id": "kabwe",
-          "name": "Kabwe",
-          "lonLat": [
-            28.45,
-            -14.45
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Lenje and Lala ironmakers; Broken Hill skull land"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "mumbwa",
-          "name": "Mumbwa",
-          "lonLat": [
-            27.06,
-            -14.99
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Kafue Flats margin"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "serenje",
-          "name": "Serenje",
-          "lonLat": [
-            30.22,
-            -13.23
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "ivory",
-              "richness": 2
-            }
-          ],
-          "note": "Lala highland"
+          "id": "copper",
+          "richness": 2
         },
         {
-          "id": "mkushi",
-          "name": "Mkushi",
-          "lonLat": [
-            29.49,
-            -13.27
-          ],
-          "pop": 19100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Lala woodland"
+          "id": "iron",
+          "richness": 2
         },
         {
-          "id": "kapiri",
-          "name": "Kapiri Mposhi",
-          "lonLat": [
-            28.68,
-            -13.97
-          ],
-          "pop": 19100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Lenje plateau"
+          "id": "ivory",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -134,247 +58,61 @@
       "id": "lusaka",
       "name": "Lusaka",
       "terrain": "plateau",
-      "capital": "lusaka",
-      "towns": [
-        {
-          "id": "lusaka",
-          "name": "Lusaka",
-          "lonLat": [
-            28.28,
-            -15.42
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Soli and Lenje plateau villages"
-        },
-        {
-          "id": "chilanga",
-          "name": "Chilanga",
-          "lonLat": [
-            28.27,
-            -15.55
-          ],
-          "pop": 19100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Soli farmland"
-        },
-        {
-          "id": "kafue-town",
-          "name": "Kafue",
-          "lonLat": [
-            28.18,
-            -15.77
-          ],
-          "pop": 19100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Kafue riverside"
-        },
-        {
-          "id": "chongwe",
-          "name": "Chongwe",
-          "lonLat": [
-            28.68,
-            -15.33
-          ],
-          "pop": 17000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Plateau villages"
-        },
-        {
-          "id": "luangwa-town",
-          "name": "Luangwa",
-          "lonLat": [
-            30.4,
-            -15.62
-          ],
-          "pop": 12800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "ivory",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Zambezi confluence"
-        }
+      "seat": [
+        28.28,
+        -15.42
       ],
-      "landmarks": []
+      "pop": 89300,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "ivory",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "southern-zambia",
       "name": "Southern Zambia",
       "terrain": "plateau",
-      "capital": "choma",
-      "towns": [
+      "seat": [
+        26.99,
+        -16.81
+      ],
+      "pop": 161600,
+      "slots": 9,
+      "resources": [
         {
-          "id": "choma",
-          "name": "Choma",
-          "lonLat": [
-            26.99,
-            -16.81
-          ],
-          "pop": 34000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Plateau Tonga, great cattle herds"
+          "id": "livestock",
+          "richness": 4
         },
         {
-          "id": "kalomo",
-          "name": "Kalomo",
-          "lonLat": [
-            26.48,
-            -17.03
-          ],
-          "pop": 29800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Early Kalomo Culture mounds"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "monze",
-          "name": "Monze",
-          "lonLat": [
-            27.48,
-            -16.28
-          ],
-          "pop": 29800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Tonga shrine of Monze"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "livingstone",
-          "name": "Livingstone",
-          "lonLat": [
-            25.85,
-            -17.85
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Toka-Leya at the great falls"
+          "id": "iron",
+          "richness": 2
         },
         {
-          "id": "mazabuka",
-          "name": "Mazabuka",
-          "lonLat": [
-            27.75,
-            -15.86
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "sugar",
-              "richness": 1
-            }
-          ],
-          "note": "Tonga plains"
-        },
-        {
-          "id": "siavonga",
-          "name": "Siavonga",
-          "lonLat": [
-            28.71,
-            -16.54
-          ],
-          "pop": 17000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Gwembe valley and river"
+          "id": "sugar",
+          "richness": 1
         }
       ],
       "landmarks": [

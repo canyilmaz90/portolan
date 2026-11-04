@@ -9,349 +9,151 @@
       "id": "cahors",
       "name": "Cahors",
       "terrain": "hills",
-      "capital": "cahors",
-      "towns": [
+      "seat": [
+        1.44,
+        44.45
+      ],
+      "pop": 77700,
+      "slots": 5,
+      "resources": [
         {
-          "id": "cahors",
-          "name": "Cahors",
-          "lonLat": [
-            1.44,
-            44.45
-          ],
-          "pop": 58000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Bishop's city on the Lot"
+          "id": "wine",
+          "richness": 4
         },
         {
-          "id": "gourdon",
-          "name": "Gourdon",
-          "lonLat": [
-            1.38,
-            44.74
-          ],
-          "pop": 19700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Quercy hills"
+          "id": "grain",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "figeac",
       "name": "Figeac",
       "terrain": "hills",
-      "capital": "figeac",
-      "towns": [
+      "seat": [
+        2.03,
+        44.61
+      ],
+      "pop": 43800,
+      "slots": 5,
+      "resources": [
         {
-          "id": "figeac",
-          "name": "Figeac",
-          "lonLat": [
-            2.03,
-            44.61
-          ],
-          "pop": 29600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Abbey on the Célé"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "rocamadour",
-          "name": "Rocamadour",
-          "lonLat": [
-            1.62,
-            44.8
-          ],
-          "pop": 14200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 3
-            }
-          ],
-          "note": "Pilgrimage shrine of the Black Madonna"
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "millau",
       "name": "Millau",
       "terrain": "plateau",
-      "capital": "millau",
-      "towns": [
+      "seat": [
+        3.08,
+        44.1
+      ],
+      "pop": 53700,
+      "slots": 5,
+      "resources": [
         {
-          "id": "millau",
-          "name": "Millau",
-          "lonLat": [
-            3.08,
-            44.1
-          ],
-          "pop": 29600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 4
-            }
-          ],
-          "note": "Sheep for Roquefort country"
+          "id": "wool",
+          "richness": 4
         },
         {
-          "id": "saint-affrique",
-          "name": "Saint-Affrique",
-          "lonLat": [
-            2.89,
-            43.96
-          ],
-          "pop": 24100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "wool",
-              "richness": 3
-            }
-          ],
-          "note": "Sorgues valley"
+          "id": "livestock",
+          "richness": 4
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "montauban",
       "name": "Montauban",
       "terrain": "hills",
-      "capital": "moissac",
-      "towns": [
-        {
-          "id": "moissac",
-          "name": "Moissac",
-          "lonLat": [
-            1.09,
-            44.1
-          ],
-          "pop": 33900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Benedictine abbey on the Tarn"
-        },
-        {
-          "id": "montauban",
-          "name": "Montauban",
-          "lonLat": [
-            1.35,
-            44.02
-          ],
-          "pop": 9900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Tarn river plain before its bastide"
-        },
-        {
-          "id": "moncuq",
-          "name": "Moncuq",
-          "lonLat": [
-            1.05,
-            44.35
-          ],
-          "pop": 9900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Southern Quercy"
-        }
+      "seat": [
+        1.09,
+        44.1
       ],
-      "landmarks": []
+      "pop": 53700,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "rodez",
       "name": "Rodez",
       "terrain": "plateau",
-      "capital": "rodez",
-      "towns": [
-        {
-          "id": "rodez",
-          "name": "Rodez",
-          "lonLat": [
-            2.57,
-            44.35
-          ],
-          "pop": 48200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Counts' city on its hill"
-        },
-        {
-          "id": "conques",
-          "name": "Conques",
-          "lonLat": [
-            2.4,
-            44.6
-          ],
-          "pop": 19700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Pilgrimage abbey with the relics of Sainte Foy"
-        },
-        {
-          "id": "espalion",
-          "name": "Espalion",
-          "lonLat": [
-            2.77,
-            44.52
-          ],
-          "pop": 19700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Lot valley"
-        }
+      "seat": [
+        2.57,
+        44.35
       ],
-      "landmarks": []
+      "pop": 87600,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "villefranche-de-rouergue",
       "name": "Villefranche-de-Rouergue",
       "terrain": "plateau",
-      "capital": "villefranche-de-rouergue",
-      "towns": [
+      "seat": [
+        2.04,
+        44.35
+      ],
+      "pop": 24100,
+      "slots": 4,
+      "resources": [
         {
-          "id": "villefranche-de-rouergue",
-          "name": "Villefranche-de-Rouergue",
-          "lonLat": [
-            2.04,
-            44.35
-          ],
-          "pop": 14200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Aveyron valley before its bastide"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "decazeville",
-          "name": "Decazeville",
-          "lonLat": [
-            2.25,
-            44.57
-          ],
-          "pop": 9900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Hamlets over a Rouergue coal field"
+          "id": "coal",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

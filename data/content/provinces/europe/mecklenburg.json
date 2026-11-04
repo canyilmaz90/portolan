@@ -3,148 +3,51 @@
   "id": "mecklenburg",
   "name": "Duchy of Mecklenburg",
   "holder": "hre",
-  "capital": "waren",
+  "capital": "mecklenburg-stargard",
   "counties": [
     {
       "id": "ludwigslust",
       "name": "Ludwigslust",
       "terrain": "plains",
-      "capital": "ludwigslust",
-      "towns": [
-        {
-          "id": "ludwigslust",
-          "name": "Ludwigslust",
-          "lonLat": [
-            11.5,
-            53.32
-          ],
-          "pop": 22500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Elde plain"
-        }
+      "seat": [
+        11.5,
+        53.32
       ],
-      "landmarks": []
+      "pop": 22500,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "mecklenburg-stargard",
       "name": "Mecklenburg-Stargard",
       "terrain": "forest",
-      "capital": "waren",
-      "towns": [
+      "seat": [
+        12.68,
+        53.52
+      ],
+      "pop": 130200,
+      "slots": 8,
+      "resources": [
         {
-          "id": "neubrandenburg",
-          "name": "Neubrandenburg",
-          "lonLat": [
-            13.26,
-            53.56
-          ],
-          "pop": 35700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Tollensesee, Liutizi stronghold region"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "waren",
-          "name": "Waren",
-          "lonLat": [
-            12.68,
-            53.52
-          ],
-          "pop": 27000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Lake Müritz"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "neustrelitz",
-          "name": "Neustrelitz",
-          "lonLat": [
-            13.06,
-            53.36
-          ],
-          "pop": 27000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Lake country"
-        },
-        {
-          "id": "robel",
-          "name": "Röbel",
-          "lonLat": [
-            12.61,
-            53.38
-          ],
-          "pop": 22500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Müritz lakes"
-        },
-        {
-          "id": "furstenberg",
-          "name": "Fürstenberg",
-          "lonLat": [
-            13.095,
-            53.22
-          ],
-          "pop": 18000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Havel lakes"
+          "id": "grain",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -164,135 +67,61 @@
       "id": "rostock",
       "name": "Rostock",
       "terrain": "plains",
-      "capital": "rostock",
-      "towns": [
+      "seat": [
+        12.14,
+        54.09
+      ],
+      "pop": 62700,
+      "slots": 6,
+      "port": [
+        12.14,
+        54.09
+      ],
+      "resources": [
         {
-          "id": "rostock",
-          "name": "Rostock",
-          "lonLat": [
-            12.14,
-            54.09
-          ],
-          "pop": 35700,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Warnow estuary, Slavic Roztoc"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "gustrow",
-          "name": "Güstrow",
-          "lonLat": [
-            12.18,
-            53.8
-          ],
-          "pop": 27000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Warnow's upper valley"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 1
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "schwerin",
       "name": "Schwerin",
       "terrain": "plains",
-      "capital": "schwerin",
-      "towns": [
+      "seat": [
+        11.41,
+        53.63
+      ],
+      "pop": 98400,
+      "slots": 7,
+      "port": [
+        11.47,
+        53.89
+      ],
+      "resources": [
         {
-          "id": "schwerin",
-          "name": "Schwerin",
-          "lonLat": [
-            11.41,
-            53.63
-          ],
-          "pop": 35700,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Zuarin, Obotrite fortress on the lake"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "mecklenburg-village",
-          "name": "Mecklenburg",
-          "lonLat": [
-            11.57,
-            53.89
-          ],
-          "pop": 35700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Mikilenburg, great fortress of the Obotrites"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "wismar",
-          "name": "Wismar",
-          "lonLat": [
-            11.47,
-            53.89
-          ],
-          "pop": 27000,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Bay of Wismar"
+          "id": "livestock",
+          "richness": 3
         }
       ],
       "landmarks": [

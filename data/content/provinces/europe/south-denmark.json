@@ -3,289 +3,63 @@
   "id": "south-denmark",
   "name": "Southern Jutland and Funen",
   "holder": "denmark",
-  "capital": "odense",
+  "capital": "funen",
   "counties": [
     {
       "id": "funen",
       "name": "Funen",
       "terrain": "plains",
-      "capital": "odense",
-      "towns": [
-        {
-          "id": "odense",
-          "name": "Odense",
-          "lonLat": [
-            10.39,
-            55.4
-          ],
-          "pop": 23500,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Óðinsvé, Odin's sanctuary and a cult centre"
-        },
-        {
-          "id": "nyborg",
-          "name": "Nyborg",
-          "lonLat": [
-            10.79,
-            55.31
-          ],
-          "pop": 18700,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Crossing of the Great Belt, meeting place of the Danehof"
-        },
-        {
-          "id": "svendborg",
-          "name": "Svendborg",
-          "lonLat": [
-            10.61,
-            55.065
-          ],
-          "pop": 16400,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Sound of South Funen"
-        },
-        {
-          "id": "kerteminde",
-          "name": "Kerteminde",
-          "lonLat": [
-            10.66,
-            55.45
-          ],
-          "pop": 16400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Kerteminde Fjord"
-        },
-        {
-          "id": "faaborg",
-          "name": "Faaborg",
-          "lonLat": [
-            10.24,
-            55.1
-          ],
-          "pop": 14000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Funen's southern archipelago"
-        },
-        {
-          "id": "assens",
-          "name": "Assens",
-          "lonLat": [
-            9.9,
-            55.27
-          ],
-          "pop": 14000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 4
-            }
-          ],
-          "note": "Western Funen"
-        },
-        {
-          "id": "middelfart",
-          "name": "Middelfart",
-          "lonLat": [
-            9.73,
-            55.5
-          ],
-          "pop": 14000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Little Belt crossing"
-        },
-        {
-          "id": "rudkobing",
-          "name": "Rudkøbing",
-          "lonLat": [
-            10.71,
-            54.94
-          ],
-          "pop": 11700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Langeland"
-        }
+      "seat": [
+        10.39,
+        55.4
       ],
-      "landmarks": []
+      "pop": 128700,
+      "slots": 11,
+      "port": [
+        10.39,
+        55.4
+      ],
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "ribe",
       "name": "Ribe",
       "terrain": "plains",
-      "capital": "ribe",
-      "towns": [
+      "seat": [
+        8.76,
+        55.33
+      ],
+      "pop": 70300,
+      "slots": 8,
+      "port": [
+        8.76,
+        55.33
+      ],
+      "resources": [
         {
-          "id": "ribe",
-          "name": "Ribe",
-          "lonLat": [
-            8.76,
-            55.33
-          ],
-          "pop": 23500,
-          "slots": 6,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Denmark's oldest town, a North Sea trade centre"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "jelling",
-          "name": "Jelling",
-          "lonLat": [
-            9.42,
-            55.76
-          ],
-          "pop": 18700,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Royal seat of Gorm and Harald Bluetooth"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "vejle",
-          "name": "Vejle",
-          "lonLat": [
-            9.495,
-            55.71
-          ],
-          "pop": 16400,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Vejle Fjord"
-        },
-        {
-          "id": "esbjerg",
-          "name": "Esbjerg",
-          "lonLat": [
-            8.45,
-            55.47
-          ],
-          "pop": 11700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "West Jutland North Sea coast"
+          "id": "livestock",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -315,96 +89,30 @@
       "id": "sonderjylland",
       "name": "Sønderjylland",
       "terrain": "plains",
-      "capital": "haderslev",
-      "towns": [
-        {
-          "id": "haderslev",
-          "name": "Haderslev",
-          "lonLat": [
-            9.49,
-            55.25
-          ],
-          "pop": 18700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 4
-            }
-          ],
-          "note": "Haderslev Fjord"
-        },
-        {
-          "id": "kolding",
-          "name": "Kolding",
-          "lonLat": [
-            9.47,
-            55.49
-          ],
-          "pop": 16400,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Kolding Fjord, on the old Hærvejen"
-        },
-        {
-          "id": "sonderborg",
-          "name": "Sønderborg",
-          "lonLat": [
-            9.76,
-            54.905
-          ],
-          "pop": 16400,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 4
-            }
-          ],
-          "note": "Als island"
-        },
-        {
-          "id": "tonder",
-          "name": "Tønder",
-          "lonLat": [
-            8.87,
-            54.94
-          ],
-          "pop": 16400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Marsh coast"
-        }
+      "seat": [
+        9.49,
+        55.25
       ],
-      "landmarks": []
+      "pop": 67900,
+      "slots": 8,
+      "port": [
+        9.47,
+        55.49
+      ],
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

@@ -3,215 +3,128 @@
   "id": "prey-nokor",
   "name": "Prey Nokor",
   "holder": "cambodia",
-  "capital": "bien-hoa",
+  "capital": "dong-nai",
   "counties": [
     {
       "id": "binh-phuoc",
       "name": "Bình Phước",
       "terrain": "plains",
-      "capital": "dong-xoai",
-      "towns": [
-        {
-          "id": "dong-xoai",
-          "name": "Đồng Xoài",
-          "lonLat": [
-            106.9,
-            11.53
-          ],
-          "pop": 8700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "rubber",
-              "richness": 1
-            }
-          ]
-        }
+      "seat": [
+        106.9,
+        11.53
       ],
-      "landmarks": []
+      "pop": 8700,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "rubber",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "dong-nai",
       "name": "Đồng Nai",
       "terrain": "plains",
-      "capital": "bien-hoa",
-      "towns": [
-        {
-          "id": "bien-hoa",
-          "name": "Biên Hòa",
-          "lonLat": [
-            106.82,
-            10.95
-          ],
-          "pop": 17400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "ba-ria",
-          "name": "Bà Rịa",
-          "lonLat": [
-            107.17,
-            10.5
-          ],
-          "pop": 13900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "vung-tau",
-          "name": "Vũng Tàu",
-          "lonLat": [
-            107.08,
-            10.35
-          ],
-          "pop": 8700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        106.82,
+        10.95
       ],
-      "landmarks": []
+      "pop": 40000,
+      "slots": 6,
+      "port": [
+        107.08,
+        10.35
+      ],
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "saigon",
       "name": "Saigon",
       "terrain": "plains",
-      "capital": "saigon",
-      "towns": [
+      "seat": [
+        106.7,
+        10.78
+      ],
+      "pop": 27800,
+      "slots": 5,
+      "resources": [
         {
-          "id": "saigon",
-          "name": "Saigon",
-          "lonLat": [
-            106.7,
-            10.78
-          ],
-          "pop": 13900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Prey Nokor, a Khmer fishing village on the river"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "thu-dau-mot",
-          "name": "Thủ Dầu Một",
-          "lonLat": [
-            106.65,
-            11
-          ],
-          "pop": 13900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ]
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "svay-rieng",
       "name": "Svay Rieng",
       "terrain": "plains",
-      "capital": "svay-rieng",
-      "towns": [
-        {
-          "id": "svay-rieng",
-          "name": "Svay Rieng",
-          "lonLat": [
-            105.8,
-            11.09
-          ],
-          "pop": 34800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        105.8,
+        11.09
       ],
-      "landmarks": []
+      "pop": 34800,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "tay-ninh",
       "name": "Tây Ninh",
       "terrain": "plains",
-      "capital": "tay-ninh",
-      "towns": [
-        {
-          "id": "tay-ninh",
-          "name": "Tây Ninh",
-          "lonLat": [
-            106.1,
-            11.31
-          ],
-          "pop": 17400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Khmer border plains"
-        }
+      "seat": [
+        106.1,
+        11.31
       ],
-      "landmarks": []
+      "pop": 17400,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

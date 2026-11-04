@@ -3,225 +3,112 @@
   "id": "north-wales",
   "name": "North Wales",
   "holder": "england",
-  "capital": "bangor-wales",
+  "capital": "gwynedd",
   "counties": [
     {
       "id": "anglesey",
       "name": "Anglesey",
       "terrain": "mountains",
-      "capital": "aberffraw",
-      "towns": [
+      "seat": [
+        -4.45,
+        53.19
+      ],
+      "pop": 18400,
+      "slots": 5,
+      "port": [
+        -4.45,
+        53.19
+      ],
+      "resources": [
         {
-          "id": "aberffraw",
-          "name": "Aberffraw",
-          "lonLat": [
-            -4.45,
-            53.19
-          ],
-          "pop": 12900,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Seat of the princes of Gwynedd on Anglesey"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "holyhead",
-          "name": "Holyhead",
-          "lonLat": [
-            -4.565,
-            53.295
-          ],
-          "pop": 5500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "copper",
-              "richness": 2
-            }
-          ],
-          "note": "Caergybi, with copper from Parys Mountain"
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "copper",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "denbighshire",
       "name": "Denbighshire",
       "terrain": "hills",
-      "capital": "rhuddlan",
-      "towns": [
-        {
-          "id": "rhuddlan",
-          "name": "Rhuddlan",
-          "lonLat": [
-            -3.47,
-            53.29
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Rhuddlan ford where the Clwyd meets the sea"
-        },
-        {
-          "id": "deganwy",
-          "name": "Deganwy",
-          "lonLat": [
-            -3.83,
-            53.3
-          ],
-          "pop": 7400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Hill fort of the kings of Gwynedd"
-        },
-        {
-          "id": "denbigh",
-          "name": "Denbigh",
-          "lonLat": [
-            -3.42,
-            53.18
-          ],
-          "pop": 4400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Dinbych, Vale of Clwyd"
-        }
+      "seat": [
+        -3.47,
+        53.29
       ],
-      "landmarks": []
+      "pop": 21000,
+      "slots": 6,
+      "port": [
+        -3.47,
+        53.29
+      ],
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "flintshire",
       "name": "Flintshire",
       "terrain": "hills",
-      "capital": "wrexham",
-      "towns": [
+      "seat": [
+        -3,
+        53.05
+      ],
+      "pop": 20900,
+      "slots": 6,
+      "port": [
+        -3.28,
+        53.27
+      ],
+      "resources": [
         {
-          "id": "wrexham",
-          "name": "Wrexham",
-          "lonLat": [
-            -3,
-            53.05
-          ],
-          "pop": 5500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 3
-            }
-          ],
-          "note": "Gwrecsam, border farmland over coal"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "mold",
-          "name": "Mold",
-          "lonLat": [
-            -3.14,
-            53.17
-          ],
-          "pop": 5500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Yr Wyddgrug, lead and iron hills"
+          "id": "coal",
+          "richness": 3
         },
         {
-          "id": "bangor-on-dee",
-          "name": "Bangor-on-Dee",
-          "lonLat": [
-            -2.99,
-            53
-          ],
-          "pop": 5500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Bangor Is-coed, a huge early monastery"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "basingwerk",
-          "name": "Basingwerk",
-          "lonLat": [
-            -3.28,
-            53.27
-          ],
-          "pop": 4400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "silver",
-              "richness": 2
-            }
-          ],
-          "note": "Dee estuary with Flintshire lead and silver"
+          "id": "iron",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "silver",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -241,115 +128,36 @@
       "id": "gwynedd",
       "name": "Gwynedd",
       "terrain": "mountains",
-      "capital": "bangor-wales",
-      "towns": [
+      "seat": [
+        -4.13,
+        53.23
+      ],
+      "pop": 22600,
+      "slots": 7,
+      "port": [
+        -4.13,
+        53.23
+      ],
+      "resources": [
         {
-          "id": "bangor-wales",
-          "name": "Bangor",
-          "lonLat": [
-            -4.13,
-            53.23
-          ],
-          "pop": 7400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Cathedral seat of Saint Deiniol"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "caernarfon",
-          "name": "Caernarfon",
-          "lonLat": [
-            -4.27,
-            53.14
-          ],
-          "pop": 5500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Roman Segontium by the Menai Strait"
+          "id": "wool",
+          "richness": 3
         },
         {
-          "id": "harlech",
-          "name": "Harlech",
-          "lonLat": [
-            -4.11,
-            52.86
-          ],
-          "pop": 3700,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Ardudwy coast"
+          "id": "fish",
+          "richness": 2
         },
         {
-          "id": "bala",
-          "name": "Bala",
-          "lonLat": [
-            -3.6,
-            52.91
-          ],
-          "pop": 3000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Penllyn, lakeside pasture"
+          "id": "stone",
+          "richness": 2
         },
         {
-          "id": "dolgellau",
-          "name": "Dolgellau",
-          "lonLat": [
-            -3.89,
-            52.74
-          ],
-          "pop": 3000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 1
-            }
-          ],
-          "note": "Meirionnydd uplands"
+          "id": "gold",
+          "richness": 1
         }
       ],
       "landmarks": [

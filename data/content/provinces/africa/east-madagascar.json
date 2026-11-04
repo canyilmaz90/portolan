@@ -3,121 +3,34 @@
   "id": "east-madagascar",
   "name": "East Coast of Madagascar",
   "holder": null,
-  "capital": "toamasina",
+  "capital": "analanjirofo",
   "counties": [
     {
       "id": "analanjirofo",
       "name": "Analanjirofo",
       "terrain": "jungle",
-      "capital": "toamasina",
-      "towns": [
+      "seat": [
+        49.41,
+        -18.15
+      ],
+      "pop": 76600,
+      "slots": 7,
+      "port": [
+        49.41,
+        -18.15
+      ],
+      "resources": [
         {
-          "id": "ambatondrazaka",
-          "name": "Ambatondrazaka",
-          "lonLat": [
-            48.47,
-            -17.83
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Alaotra plain rice and fish"
+          "id": "rice",
+          "richness": 4
         },
         {
-          "id": "toamasina",
-          "name": "Toamasina",
-          "lonLat": [
-            49.41,
-            -18.15
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Betsimisaraka east coast"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "moramanga",
-          "name": "Moramanga",
-          "lonLat": [
-            48.23,
-            -18.95
-          ],
-          "pop": 14900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Forest corridor to the highlands"
-        },
-        {
-          "id": "fenerive",
-          "name": "Fenerive Est",
-          "lonLat": [
-            49.42,
-            -17.52
-          ],
-          "pop": 12800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Coastal Betsimisaraka"
-        },
-        {
-          "id": "fort-dauphin-east",
-          "name": "Vatomandry",
-          "lonLat": [
-            48.97,
-            -19.33
-          ],
-          "pop": 10600,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Rainforest shore"
+          "id": "timber",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -137,32 +50,26 @@
       "id": "antemoro",
       "name": "Antemoro",
       "terrain": "jungle",
-      "capital": "mananjary",
-      "towns": [
-        {
-          "id": "mananjary",
-          "name": "Mananjary",
-          "lonLat": [
-            48.34,
-            -21.23
-          ],
-          "pop": 12800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "South-east coast"
-        }
+      "seat": [
+        48.34,
+        -21.23
       ],
-      "landmarks": []
+      "pop": 12800,
+      "slots": 3,
+      "port": [
+        48.34,
+        -21.23
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

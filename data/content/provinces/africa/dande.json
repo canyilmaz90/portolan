@@ -3,80 +3,36 @@
   "id": "dande",
   "name": "Dande",
   "holder": "kongo",
-  "capital": "caxito",
+  "capital": "dande",
   "counties": [
     {
       "id": "dande",
       "name": "Dande",
       "terrain": "hills",
-      "capital": "caxito",
-      "towns": [
-        {
-          "id": "caxito",
-          "name": "Caxito",
-          "lonLat": [
-            13.66,
-            -8.58
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Dembos hills"
-        },
-        {
-          "id": "ambriz",
-          "name": "Ambriz",
-          "lonLat": [
-            13.12,
-            -7.85
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Northern coastal town"
-        },
-        {
-          "id": "icolo-e-bengo",
-          "name": "Icolo e Bengo",
-          "lonLat": [
-            13.75,
-            -9
-          ],
-          "pop": 19100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Bengo river lands"
-        }
+      "seat": [
+        13.66,
+        -8.58
       ],
-      "landmarks": []
+      "pop": 65900,
+      "slots": 6,
+      "port": [
+        13.12,
+        -7.85
+      ],
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

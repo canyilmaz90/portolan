@@ -9,103 +9,49 @@
       "id": "bar",
       "name": "Bar",
       "terrain": "mountains",
-      "capital": "bar-montenegro",
-      "towns": [
+      "seat": [
+        19.09,
+        42.09
+      ],
+      "pop": 20000,
+      "slots": 5,
+      "port": [
+        19.09,
+        42.09
+      ],
+      "resources": [
         {
-          "id": "bar-montenegro",
-          "name": "Bar",
-          "lonLat": [
-            19.09,
-            42.09
-          ],
-          "pop": 10900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Antivari, a coastal town of Duklja"
+          "id": "olive-oil",
+          "richness": 3
         },
         {
-          "id": "ulcinj",
-          "name": "Ulcinj",
-          "lonLat": [
-            19.22,
-            41.93
-          ],
-          "pop": 9100,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Olcinium, a harbor of salt and pirates"
+          "id": "fish",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "durres",
       "name": "Durrës",
       "terrain": "plains",
-      "capital": "durres",
-      "towns": [
+      "seat": [
+        19.45,
+        41.32
+      ],
+      "pop": 65700,
+      "slots": 6,
+      "port": [
+        19.45,
+        41.32
+      ],
+      "resources": [
         {
-          "id": "durres",
-          "name": "Durrës",
-          "lonLat": [
-            19.45,
-            41.32
-          ],
-          "pop": 60800,
-          "slots": 7,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Dyrrachion, start of the Via Egnatia and Byzantine capital of the theme"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "shijak",
-          "name": "Shijak",
-          "lonLat": [
-            19.56,
-            41.35
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Delta fields"
+          "id": "grain",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -125,54 +71,26 @@
       "id": "kotor",
       "name": "Kotor",
       "terrain": "mountains",
-      "capital": "kotor",
-      "towns": [
+      "seat": [
+        18.765,
+        42.435
+      ],
+      "pop": 18800,
+      "slots": 5,
+      "port": [
+        18.765,
+        42.435
+      ],
+      "resources": [
         {
-          "id": "kotor",
-          "name": "Kotor",
-          "lonLat": [
-            18.765,
-            42.435
-          ],
-          "pop": 10900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Cattaro, Byzantine city in the gulf"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "budva",
-          "name": "Budva",
-          "lonLat": [
-            18.84,
-            42.29
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Butua"
+          "id": "olive-oil",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

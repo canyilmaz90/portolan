@@ -9,136 +9,80 @@
       "id": "leczyca",
       "name": "Łęczyca",
       "terrain": "plains",
-      "capital": "leczyca",
-      "towns": [
-        {
-          "id": "leczyca",
-          "name": "Łęczyca",
-          "lonLat": [
-            19.2,
-            52.06
-          ],
-          "pop": 28700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Łęczyca on the Bzura, a Piast seat"
-        }
+      "seat": [
+        19.2,
+        52.06
       ],
-      "landmarks": []
+      "pop": 28700,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "piotrkow",
       "name": "Piotrków",
       "terrain": "plains",
-      "capital": "lodz",
-      "towns": [
+      "seat": [
+        19.46,
+        51.77
+      ],
+      "pop": 21600,
+      "slots": 4,
+      "resources": [
         {
-          "id": "piotrkow",
-          "name": "Piotrków Trybunalski",
-          "lonLat": [
-            19.7,
-            51.4
-          ],
-          "pop": 14400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "lodz",
-          "name": "Łódź",
-          "lonLat": [
-            19.46,
-            51.77
-          ],
-          "pop": 7200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "A village, later a great city"
+          "id": "timber",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "rawa",
       "name": "Rawa",
       "terrain": "plains",
-      "capital": "rawa-seat",
-      "towns": [
-        {
-          "id": "rawa-seat",
-          "name": "Rawa",
-          "lonLat": [
-            20.07,
-            51.91
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        20.07,
+        51.91
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "sieradz",
       "name": "Sieradz",
       "terrain": "plains",
-      "capital": "sieradz",
-      "towns": [
-        {
-          "id": "sieradz",
-          "name": "Sieradz",
-          "lonLat": [
-            18.73,
-            51.6
-          ],
-          "pop": 24000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Sieradz on the Warta"
-        }
+      "seat": [
+        18.73,
+        51.6
       ],
-      "landmarks": []
+      "pop": 24000,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

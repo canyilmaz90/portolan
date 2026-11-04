@@ -9,286 +9,119 @@
       "id": "aranda",
       "name": "Aranda de Duero",
       "terrain": "plateau",
-      "capital": "aranda",
-      "towns": [
+      "seat": [
+        -3.69,
+        41.67
+      ],
+      "pop": 32400,
+      "slots": 4,
+      "resources": [
         {
-          "id": "aranda",
-          "name": "Aranda de Duero",
-          "lonLat": [
-            -3.69,
-            41.67
-          ],
-          "pop": 17800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "On the Douro"
+          "id": "wine",
+          "richness": 3
         },
         {
-          "id": "silos",
-          "name": "Santo Domingo de Silos",
-          "lonLat": [
-            -3.42,
-            41.96
-          ],
-          "pop": 14600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Visigothic monastery"
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "avila",
       "name": "Ávila",
       "terrain": "plateau",
-      "capital": "avila",
-      "towns": [
-        {
-          "id": "avila",
-          "name": "Ávila",
-          "lonLat": [
-            -4.7,
-            40.66
-          ],
-          "pop": 17800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Abula, desolated border, resettled 1088"
-        },
-        {
-          "id": "arevalo",
-          "name": "Arévalo",
-          "lonLat": [
-            -4.72,
-            41.06
-          ],
-          "pop": 17800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Pine and plains"
-        },
-        {
-          "id": "piedrahita",
-          "name": "Piedrahíta",
-          "lonLat": [
-            -5.33,
-            40.46
-          ],
-          "pop": 12100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Alto Tormes"
-        },
-        {
-          "id": "arenas",
-          "name": "Arenas de San Pedro",
-          "lonLat": [
-            -5.09,
-            40.21
-          ],
-          "pop": 12100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "South slope of Gredos"
-        },
-        {
-          "id": "cebreros",
-          "name": "Cebreros",
-          "lonLat": [
-            -4.47,
-            40.46
-          ],
-          "pop": 12100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Gredos foothills"
-        }
+      "seat": [
+        -4.7,
+        40.66
       ],
-      "landmarks": []
+      "pop": 71900,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "burgo-de-osma",
       "name": "El Burgo de Osma",
       "terrain": "plateau",
-      "capital": "burgo-de-osma",
-      "towns": [
+      "seat": [
+        -3.07,
+        41.59
+      ],
+      "pop": 35600,
+      "slots": 4,
+      "resources": [
         {
-          "id": "burgo-de-osma",
-          "name": "El Burgo de Osma",
-          "lonLat": [
-            -3.07,
-            41.59
-          ],
-          "pop": 17800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Uxama, bishopric"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "san-esteban",
-          "name": "San Esteban de Gormaz",
-          "lonLat": [
-            -3.2,
-            41.57
-          ],
-          "pop": 17800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Fortress of the Douro line"
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "wine",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "burgos",
       "name": "Burgos",
       "terrain": "plateau",
-      "capital": "burgos",
-      "towns": [
+      "seat": [
+        -3.7,
+        42.34
+      ],
+      "pop": 64800,
+      "slots": 6,
+      "resources": [
         {
-          "id": "burgos",
-          "name": "Burgos",
-          "lonLat": [
-            -3.7,
-            42.34
-          ],
-          "pop": 29200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 4
-            }
-          ],
-          "note": "Founded 884 as a fortress, soon Castile's capital"
+          "id": "wool",
+          "richness": 4
         },
         {
-          "id": "lerma",
-          "name": "Lerma",
-          "lonLat": [
-            -3.76,
-            42.03
-          ],
-          "pop": 17800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 1
-            }
-          ],
-          "note": "On the Arlanza"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "briviesca",
-          "name": "Briviesca",
-          "lonLat": [
-            -3.32,
-            42.55
-          ],
-          "pop": 17800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Bureba"
+          "id": "wine",
+          "richness": 1
+        },
+        {
+          "id": "salt",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -308,125 +141,28 @@
       "id": "la-rioja",
       "name": "La Rioja",
       "terrain": "hills",
-      "capital": "logrono",
-      "towns": [
+      "seat": [
+        -2.45,
+        42.47
+      ],
+      "pop": 126400,
+      "slots": 8,
+      "resources": [
         {
-          "id": "najera",
-          "name": "Nájera",
-          "lonLat": [
-            -2.73,
-            42.42
-          ],
-          "pop": 29200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Royal seat of Navarre"
+          "id": "wine",
+          "richness": 3
         },
         {
-          "id": "calahorra",
-          "name": "Calahorra",
-          "lonLat": [
-            -1.96,
-            42.3
-          ],
-          "pop": 29200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Calagurris on the Ebro"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "logrono",
-          "name": "Logroño",
-          "lonLat": [
-            -2.45,
-            42.47
-          ],
-          "pop": 23500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "On the Ebro and the pilgrim road"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "haro",
-          "name": "Haro",
-          "lonLat": [
-            -2.85,
-            42.58
-          ],
-          "pop": 17800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            }
-          ],
-          "note": "Rioja Alta wine"
-        },
-        {
-          "id": "arnedo",
-          "name": "Arnedo",
-          "lonLat": [
-            -2.1,
-            42.23
-          ],
-          "pop": 14600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Cidacos valley"
-        },
-        {
-          "id": "santo-domingo",
-          "name": "Santo Domingo de la Calzada",
-          "lonLat": [
-            -2.95,
-            42.44
-          ],
-          "pop": 12100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "A road-side hamlet"
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -446,248 +182,78 @@
       "id": "merindades",
       "name": "Merindades",
       "terrain": "plateau",
-      "capital": "medina-de-pomar",
-      "towns": [
-        {
-          "id": "medina-de-pomar",
-          "name": "Medina de Pomar",
-          "lonLat": [
-            -3.48,
-            42.93
-          ],
-          "pop": 14600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 1
-            }
-          ],
-          "note": "Las Merindades"
-        }
+      "seat": [
+        -3.48,
+        42.93
       ],
-      "landmarks": []
+      "pop": 14600,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "palencia",
       "name": "Palencia",
       "terrain": "plains",
-      "capital": "palencia",
-      "towns": [
-        {
-          "id": "palencia",
-          "name": "Palencia",
-          "lonLat": [
-            -4.53,
-            42.01
-          ],
-          "pop": 42600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 1
-            }
-          ],
-          "note": "Pallantia, rebuilt as a city of the Castilian march"
-        },
-        {
-          "id": "carrion",
-          "name": "Carrión de los Condes",
-          "lonLat": [
-            -4.6,
-            42.34
-          ],
-          "pop": 24200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Road to Santiago"
-        },
-        {
-          "id": "aguilar",
-          "name": "Aguilar de Campoo",
-          "lonLat": [
-            -4.26,
-            42.79
-          ],
-          "pop": 18400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Foothills of the Cantabrian mountains"
-        },
-        {
-          "id": "fromista",
-          "name": "Frómista",
-          "lonLat": [
-            -4.41,
-            42.27
-          ],
-          "pop": 18400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Grain town on the Camino"
-        },
-        {
-          "id": "cervera-pisuerga",
-          "name": "Cervera de Pisuerga",
-          "lonLat": [
-            -4.5,
-            42.86
-          ],
-          "pop": 15300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Mountain valley"
-        }
+      "seat": [
+        -4.53,
+        42.01
       ],
-      "landmarks": []
+      "pop": 118900,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "wool",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "segovia",
       "name": "Segovia",
       "terrain": "plateau",
-      "capital": "segovia",
-      "towns": [
+      "seat": [
+        -4.12,
+        40.95
+      ],
+      "pop": 82600,
+      "slots": 7,
+      "resources": [
         {
-          "id": "segovia",
-          "name": "Segovia",
-          "lonLat": [
-            -4.12,
-            40.95
-          ],
-          "pop": 23500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 5
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Roman Segovia under Muslim border"
+          "id": "wool",
+          "richness": 5
         },
         {
-          "id": "cuellar",
-          "name": "Cuéllar",
-          "lonLat": [
-            -4.31,
-            41.4
-          ],
-          "pop": 17800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Pine forests"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "sepulveda",
-          "name": "Sepúlveda",
-          "lonLat": [
-            -3.75,
-            41.3
-          ],
-          "pop": 14600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Fortress on the Duratón"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "coca",
-          "name": "Coca",
-          "lonLat": [
-            -4.52,
-            41.22
-          ],
-          "pop": 14600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Cauca"
-        },
-        {
-          "id": "riaza",
-          "name": "Riaza",
-          "lonLat": [
-            -3.46,
-            41.26
-          ],
-          "pop": 12100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Sierra de Ayllón"
+          "id": "livestock",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -707,66 +273,24 @@
       "id": "soria",
       "name": "Soria",
       "terrain": "plateau",
-      "capital": "soria",
-      "towns": [
+      "seat": [
+        -2.47,
+        41.76
+      ],
+      "pop": 47000,
+      "slots": 6,
+      "resources": [
         {
-          "id": "soria",
-          "name": "Soria",
-          "lonLat": [
-            -2.47,
-            41.76
-          ],
-          "pop": 17800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "On the upper Douro"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "almazan",
-          "name": "Almazán",
-          "lonLat": [
-            -2.53,
-            41.49
-          ],
-          "pop": 14600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "On the Douro"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "medinaceli",
-          "name": "Medinaceli",
-          "lonLat": [
-            -2.43,
-            41.17
-          ],
-          "pop": 14600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Madinat Salim, Almanzor's frontier base, where he died"
+          "id": "wool",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -786,128 +310,26 @@
       "id": "valladolid",
       "name": "Valladolid",
       "terrain": "plains",
-      "capital": "valladolid",
-      "towns": [
-        {
-          "id": "valladolid",
-          "name": "Valladolid",
-          "lonLat": [
-            -4.72,
-            41.65
-          ],
-          "pop": 24200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 1
-            }
-          ],
-          "note": "A small settlement at the Pisuerga, to be Castile's heart"
-        },
-        {
-          "id": "medina-del-campo",
-          "name": "Medina del Campo",
-          "lonLat": [
-            -4.91,
-            41.31
-          ],
-          "pop": 18400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Cereal heartland"
-        },
-        {
-          "id": "tordesillas",
-          "name": "Tordesillas",
-          "lonLat": [
-            -5,
-            41.5
-          ],
-          "pop": 18400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "On the Douro"
-        },
-        {
-          "id": "penafiel",
-          "name": "Peñafiel",
-          "lonLat": [
-            -4.12,
-            41.6
-          ],
-          "pop": 18400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Ribera del Duero"
-        },
-        {
-          "id": "simancas",
-          "name": "Simancas",
-          "lonLat": [
-            -4.82,
-            41.59
-          ],
-          "pop": 18400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Fortress where Almanzor was checked"
-        },
-        {
-          "id": "medina-de-rioseco",
-          "name": "Medina de Rioseco",
-          "lonLat": [
-            -5.05,
-            41.88
-          ],
-          "pop": 18400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Tierra de Campos"
-        }
+      "seat": [
+        -4.72,
+        41.65
       ],
-      "landmarks": []
+      "pop": 116200,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

@@ -9,110 +9,28 @@
       "id": "hama",
       "name": "Hama",
       "terrain": "plains",
-      "capital": "hama",
-      "towns": [
+      "seat": [
+        36.75,
+        35.13
+      ],
+      "pop": 216400,
+      "slots": 8,
+      "resources": [
         {
-          "id": "hama",
-          "name": "Hama",
-          "lonLat": [
-            36.75,
-            35.13
-          ],
-          "pop": 96600,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Hama, on the Orontes with its great water wheels"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "masyaf",
-          "name": "Masyaf",
-          "lonLat": [
-            36.34,
-            35.06
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "apamea",
-          "name": "Apamea",
-          "lonLat": [
-            36.4,
-            35.42
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Afamiya, with its colonnaded street still standing"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "shaizar",
-          "name": "Shaizar",
-          "lonLat": [
-            36.57,
-            35.28
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Shayzar on the Orontes, seat of the Banu Munqidh"
-        },
-        {
-          "id": "mhardeh",
-          "name": "Mhardeh",
-          "lonLat": [
-            36.58,
-            35.25
-          ],
-          "pop": 27100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "cotton",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -132,110 +50,32 @@
       "id": "homs",
       "name": "Homs",
       "terrain": "plains",
-      "capital": "homs",
-      "towns": [
+      "seat": [
+        36.72,
+        34.73
+      ],
+      "pop": 193300,
+      "slots": 8,
+      "resources": [
         {
-          "id": "homs",
-          "name": "Homs",
-          "lonLat": [
-            36.72,
-            34.73
-          ],
-          "pop": 96600,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Hims, between the Orontes and the Mediterranean gap"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "rastan",
-          "name": "Rastan",
-          "lonLat": [
-            36.73,
-            34.92
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Arethusa on the Orontes"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "qusayr",
-          "name": "Qusayr",
-          "lonLat": [
-            36.58,
-            34.51
-          ],
-          "pop": 27100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "talkalakh",
-          "name": "Talkalakh",
-          "lonLat": [
-            36.26,
-            34.67
-          ],
-          "pop": 27100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ]
+          "id": "cotton",
+          "richness": 2
         },
         {
-          "id": "hisn-al-akrad",
-          "name": "Hisn al-Akrad",
-          "lonLat": [
-            36.29,
-            34.76
-          ],
-          "pop": 11600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Fortress of the Kurds, later Krak des Chevaliers"
+          "id": "olive-oil",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -255,48 +95,20 @@
       "id": "palmyra",
       "name": "Palmyra",
       "terrain": "desert",
-      "capital": "palmyra",
-      "towns": [
+      "seat": [
+        38.28,
+        34.55
+      ],
+      "pop": 77300,
+      "slots": 5,
+      "resources": [
         {
-          "id": "palmyra",
-          "name": "Palmyra",
-          "lonLat": [
-            38.28,
-            34.55
-          ],
-          "pop": 58000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Tadmur, an oasis of caravans among Roman ruins"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "sukhnah",
-          "name": "Sukhnah",
-          "lonLat": [
-            38.87,
-            34.89
-          ],
-          "pop": 19300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
+          "id": "salt",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -316,30 +128,22 @@
       "id": "salamiyah",
       "name": "Salamiyah",
       "terrain": "plains",
-      "capital": "salamiyah",
-      "towns": [
-        {
-          "id": "salamiyah",
-          "name": "Salamiyah",
-          "lonLat": [
-            37.05,
-            35.01
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        37.05,
+        35.01
       ],
-      "landmarks": []
+      "pop": 30900,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

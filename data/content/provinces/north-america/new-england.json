@@ -3,369 +3,71 @@
   "id": "new-england",
   "name": "New England",
   "holder": null,
-  "capital": "boston-massachusetts",
+  "capital": "massachusetts-bay",
   "counties": [
     {
       "id": "connecticut",
       "name": "Connecticut",
       "terrain": "hills",
-      "capital": "hartford-connecticut",
-      "towns": [
-        {
-          "id": "hartford-connecticut",
-          "name": "Hartford",
-          "lonLat": [
-            -72.68,
-            41.76
-          ],
-          "pop": 8000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "maize",
-              "richness": 4
-            }
-          ],
-          "note": "Podunk and Saukiog farmers of the river valley"
-        },
-        {
-          "id": "new-london-connecticut",
-          "name": "New London",
-          "lonLat": [
-            -72.1,
-            41.36
-          ],
-          "pop": 8000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 5
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "Pequot and Mohegan coast"
-        },
-        {
-          "id": "new-haven-connecticut",
-          "name": "New Haven",
-          "lonLat": [
-            -72.93,
-            41.31
-          ],
-          "pop": 6900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "Quinnipiac harbor"
-        },
-        {
-          "id": "norwich-connecticut",
-          "name": "Norwich",
-          "lonLat": [
-            -72.08,
-            41.52
-          ],
-          "pop": 5700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "Mohegan at the head of tide"
-        },
-        {
-          "id": "stratford-connecticut",
-          "name": "Stratford",
-          "lonLat": [
-            -73.13,
-            41.18
-          ],
-          "pop": 5700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "Paugussett shore"
-        },
-        {
-          "id": "litchfield-connecticut",
-          "name": "Litchfield",
-          "lonLat": [
-            -73.19,
-            41.75
-          ],
-          "pop": 3400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Highland hunting country"
-        }
+      "seat": [
+        -72.68,
+        41.76
       ],
-      "landmarks": []
+      "pop": 37700,
+      "slots": 8,
+      "port": [
+        -72.1,
+        41.36
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 5
+        },
+        {
+          "id": "maize",
+          "richness": 4
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "furs",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "massachusetts-bay",
       "name": "Massachusetts Bay",
       "terrain": "hills",
-      "capital": "boston-massachusetts",
-      "towns": [
+      "seat": [
+        -71.06,
+        42.36
+      ],
+      "pop": 71000,
+      "slots": 11,
+      "port": [
+        -70.3,
+        41.7
+      ],
+      "resources": [
         {
-          "id": "boston-massachusetts",
-          "name": "Boston",
-          "lonLat": [
-            -71.06,
-            42.36
-          ],
-          "pop": 9200,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 5
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "Massachusett villages around the bay"
+          "id": "fish",
+          "richness": 5
         },
         {
-          "id": "barnstable-massachusetts",
-          "name": "Barnstable",
-          "lonLat": [
-            -70.3,
-            41.7
-          ],
-          "pop": 11400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 5
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Wampanoag shellfishers"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "martha-s-vineyard",
-          "name": "Martha's Vineyard",
-          "lonLat": [
-            -70.6,
-            41.4
-          ],
-          "pop": 8000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 5
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "Noepe, a populous Wampanoag island"
+          "id": "furs",
+          "richness": 2
         },
         {
-          "id": "plymouth-massachusetts",
-          "name": "Plymouth",
-          "lonLat": [
-            -70.745,
-            42.005
-          ],
-          "pop": 6900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "Pokanoket farming and shellfishing"
-        },
-        {
-          "id": "nantucket-massachusetts",
-          "name": "Nantucket",
-          "lonLat": [
-            -70.1,
-            41.28
-          ],
-          "pop": 6900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 5
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Wampanoag island people"
-        },
-        {
-          "id": "woods-hole",
-          "name": "Falmouth",
-          "lonLat": [
-            -70.62,
-            41.55
-          ],
-          "pop": 6900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Wampanoag villages"
-        },
-        {
-          "id": "salem-massachusetts",
-          "name": "Salem",
-          "lonLat": [
-            -70.9,
-            42.52
-          ],
-          "pop": 5700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "Naumkeag fishing town"
-        },
-        {
-          "id": "lowell-massachusetts",
-          "name": "Lowell",
-          "lonLat": [
-            -71.32,
-            42.63
-          ],
-          "pop": 5700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "Pawtucket Falls, Pennacook fishery"
-        },
-        {
-          "id": "worcester-massachusetts",
-          "name": "Worcester",
-          "lonLat": [
-            -71.8,
-            42.26
-          ],
-          "pop": 5700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Nipmuc territory"
-        },
-        {
-          "id": "gloucester-massachusetts",
-          "name": "Gloucester",
-          "lonLat": [
-            -70.66,
-            42.61
-          ],
-          "pop": 4600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 5
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Pawtucket coast"
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -395,116 +97,24 @@
       "id": "rhode-island",
       "name": "Rhode Island",
       "terrain": "plains",
-      "capital": "providence-rhode-island",
-      "towns": [
+      "seat": [
+        -71.41,
+        41.82
+      ],
+      "pop": 34400,
+      "slots": 8,
+      "port": [
+        -71.41,
+        41.82
+      ],
+      "resources": [
         {
-          "id": "providence-rhode-island",
-          "name": "Providence",
-          "lonLat": [
-            -71.41,
-            41.82
-          ],
-          "pop": 8000,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "Narragansett villages on the bay"
+          "id": "fish",
+          "richness": 5
         },
         {
-          "id": "south-kingstown",
-          "name": "South Kingstown",
-          "lonLat": [
-            -71.52,
-            41.47
-          ],
-          "pop": 8000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "maize",
-              "richness": 4
-            }
-          ],
-          "note": "Narragansett heartland"
-        },
-        {
-          "id": "newport-rhode-island",
-          "name": "Newport",
-          "lonLat": [
-            -71.31,
-            41.49
-          ],
-          "pop": 6900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 5
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "Aquidneck island fishing and farming"
-        },
-        {
-          "id": "westerly-rhode-island",
-          "name": "Westerly",
-          "lonLat": [
-            -71.83,
-            41.38
-          ],
-          "pop": 6900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "Niantic and Narragansett"
-        },
-        {
-          "id": "woonsocket-rhode-island",
-          "name": "Woonsocket",
-          "lonLat": [
-            -71.51,
-            42
-          ],
-          "pop": 4600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "Blackstone valley"
+          "id": "maize",
+          "richness": 4
         }
       ],
       "landmarks": [
@@ -524,112 +134,28 @@
       "id": "western-massachusetts",
       "name": "Western Massachusetts",
       "terrain": "hills",
-      "capital": "springfield-massachusetts",
-      "towns": [
+      "seat": [
+        -72.59,
+        42.1
+      ],
+      "pop": 24000,
+      "slots": 7,
+      "resources": [
         {
-          "id": "springfield-massachusetts",
-          "name": "Springfield",
-          "lonLat": [
-            -72.59,
-            42.1
-          ],
-          "pop": 6900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "maize",
-              "richness": 4
-            }
-          ],
-          "note": "Agawam and Pocumtuc farmers at the Connecticut"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "northampton-massachusetts",
-          "name": "Northampton",
-          "lonLat": [
-            -72.64,
-            42.32
-          ],
-          "pop": 5700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Norwottuck fertile meadows"
+          "id": "maize",
+          "richness": 4
         },
         {
-          "id": "greenfield-massachusetts",
-          "name": "Greenfield",
-          "lonLat": [
-            -72.6,
-            42.59
-          ],
-          "pop": 5700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "Pocumtuc fishing at Peskeompskut"
+          "id": "furs",
+          "richness": 3
         },
         {
-          "id": "pittsfield-massachusetts",
-          "name": "Pittsfield",
-          "lonLat": [
-            -73.25,
-            42.45
-          ],
-          "pop": 3400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Mahican Berkshire country"
-        },
-        {
-          "id": "north-adams",
-          "name": "North Adams",
-          "lonLat": [
-            -73.11,
-            42.7
-          ],
-          "pop": 2300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Hoosic valley hunters"
+          "id": "timber",
+          "richness": 3
         }
       ],
       "landmarks": [

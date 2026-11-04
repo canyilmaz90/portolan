@@ -9,192 +9,76 @@
       "id": "braga",
       "name": "Braga",
       "terrain": "hills",
-      "capital": "braga",
-      "towns": [
-        {
-          "id": "braga",
-          "name": "Braga",
-          "lonLat": [
-            -8.42,
-            41.55
-          ],
-          "pop": 36200,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            }
-          ],
-          "note": "Bracara Augusta, ancient archbishopric of Gallaecia"
-        },
-        {
-          "id": "guimaraes",
-          "name": "Guimarães",
-          "lonLat": [
-            -8.3,
-            41.44
-          ],
-          "pop": 21600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "flax",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Where the County of Portucale began"
-        },
-        {
-          "id": "barcelos",
-          "name": "Barcelos",
-          "lonLat": [
-            -8.62,
-            41.54
-          ],
-          "pop": 10800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            }
-          ],
-          "note": "On the Cávado"
-        }
+      "seat": [
+        -8.42,
+        41.55
       ],
-      "landmarks": []
+      "pop": 68600,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "flax",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "porto",
       "name": "Porto",
       "terrain": "hills",
-      "capital": "porto",
-      "towns": [
+      "seat": [
+        -8.61,
+        41.15
+      ],
+      "pop": 36200,
+      "slots": 5,
+      "port": [
+        -8.61,
+        41.15
+      ],
+      "resources": [
         {
-          "id": "porto",
-          "name": "Porto",
-          "lonLat": [
-            -8.61,
-            41.15
-          ],
-          "pop": 21600,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Portus Cale, the name of the country"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "vila-nova-de-gaia",
-          "name": "Vila Nova de Gaia",
-          "lonLat": [
-            -8.61,
-            41.13
-          ],
-          "pop": 14600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Cale, on the south bank"
+          "id": "wine",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "viana-do-castelo",
       "name": "Viana do Castelo",
       "terrain": "hills",
-      "capital": "ponte-de-lima",
-      "towns": [
-        {
-          "id": "ponte-de-lima",
-          "name": "Ponte de Lima",
-          "lonLat": [
-            -8.59,
-            41.77
-          ],
-          "pop": 10800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Roman bridge on the Lima"
-        },
-        {
-          "id": "viana",
-          "name": "Viana do Castelo",
-          "lonLat": [
-            -8.83,
-            41.695
-          ],
-          "pop": 8900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Mouth of the Lima"
-        },
-        {
-          "id": "caminha",
-          "name": "Caminha",
-          "lonLat": [
-            -8.84,
-            41.87
-          ],
-          "pop": 8900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "At the Minho's mouth"
-        }
+      "seat": [
+        -8.59,
+        41.77
       ],
-      "landmarks": []
+      "pop": 28600,
+      "slots": 5,
+      "port": [
+        -8.83,
+        41.695
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

@@ -3,114 +3,32 @@
   "id": "west-nile",
   "name": "West Nile",
   "holder": null,
-  "capital": "arua",
+  "capital": "west-nile",
   "counties": [
     {
       "id": "west-nile",
       "name": "West Nile",
       "terrain": "hills",
-      "capital": "arua",
-      "towns": [
-        {
-          "id": "arua",
-          "name": "Arua",
-          "lonLat": [
-            30.91,
-            3.02
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Madi and Lugbara hills"
-        },
-        {
-          "id": "nebbi",
-          "name": "Nebbi",
-          "lonLat": [
-            31.09,
-            2.48
-          ],
-          "pop": 10600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "moyo",
-          "name": "Moyo",
-          "lonLat": [
-            31.72,
-            3.66
-          ],
-          "pop": 10600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "koboko",
-          "name": "Koboko",
-          "lonLat": [
-            30.96,
-            3.41
-          ],
-          "pop": 10600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "pakwach",
-          "name": "Pakwach",
-          "lonLat": [
-            31.495,
-            2.465
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Where the Nile leaves Lake Albert"
-        }
+      "seat": [
+        30.91,
+        3.02
       ],
-      "landmarks": []
+      "pop": 57300,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

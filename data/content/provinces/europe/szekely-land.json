@@ -3,122 +3,53 @@
   "id": "szekely-land",
   "name": "Székely Land",
   "holder": "hungary",
-  "capital": "miercurea-ciuc",
+  "capital": "harghita",
   "counties": [
     {
       "id": "covasna",
       "name": "Covasna",
       "terrain": "mountains",
-      "capital": "sfantu-gheorghe",
-      "towns": [
-        {
-          "id": "sfantu-gheorghe",
-          "name": "Sfântu Gheorghe",
-          "lonLat": [
-            25.79,
-            45.86
-          ],
-          "pop": 9100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        25.79,
+        45.86
       ],
-      "landmarks": []
+      "pop": 9100,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "harghita",
       "name": "Harghita",
       "terrain": "mountains",
-      "capital": "miercurea-ciuc",
-      "towns": [
-        {
-          "id": "miercurea-ciuc",
-          "name": "Miercurea Ciuc",
-          "lonLat": [
-            25.8,
-            46.36
-          ],
-          "pop": 9100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "odorheiu-secuiesc",
-          "name": "Odorheiu Secuiesc",
-          "lonLat": [
-            25.3,
-            46.3
-          ],
-          "pop": 9100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "gheorgheni",
-          "name": "Gheorgheni",
-          "lonLat": [
-            25.59,
-            46.72
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "praid",
-          "name": "Praid",
-          "lonLat": [
-            25.13,
-            46.55
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 5
-            }
-          ],
-          "note": "Salt mountain"
-        }
+      "seat": [
+        25.8,
+        46.36
       ],
-      "landmarks": []
+      "pop": 30400,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "salt",
+          "richness": 5
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

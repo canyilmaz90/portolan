@@ -3,157 +3,82 @@
   "id": "lata",
   "name": "Lata",
   "holder": "gujarat",
-  "capital": "vadodara",
+  "capital": "baroda",
   "counties": [
     {
       "id": "baroda",
       "name": "Baroda",
       "terrain": "plains",
-      "capital": "vadodara",
-      "towns": [
+      "seat": [
+        73.19,
+        22.31
+      ],
+      "pop": 528000,
+      "slots": 6,
+      "resources": [
         {
-          "id": "vadodara",
-          "name": "Vadodara",
-          "lonLat": [
-            73.19,
-            22.31
-          ],
-          "pop": 264000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 3
-            }
-          ],
-          "note": "Vatapadraka, city of banyan trees"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "bharuch",
-          "name": "Bharuch",
-          "lonLat": [
-            72.99,
-            21.71
-          ],
-          "pop": 264000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "cotton",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Bhrigukaccha, ancient western port"
+          "id": "cotton",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "surat",
       "name": "Surat",
       "terrain": "plains",
-      "capital": "surat",
-      "towns": [
-        {
-          "id": "surat",
-          "name": "Surat",
-          "lonLat": [
-            72.83,
-            21.17
-          ],
-          "pop": 132000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "cotton",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Suryapur, river port on the Tapti"
-        }
+      "seat": [
+        72.83,
+        21.17
       ],
-      "landmarks": []
+      "pop": 132000,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "cotton",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "valsad",
       "name": "Valsad",
       "terrain": "plains",
-      "capital": "navsari",
-      "towns": [
-        {
-          "id": "navsari",
-          "name": "Navsari",
-          "lonLat": [
-            72.92,
-            20.95
-          ],
-          "pop": 158400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Settled by Parsi refugees"
-        },
-        {
-          "id": "sanjan",
-          "name": "Sanjan",
-          "lonLat": [
-            72.82,
-            20.2
-          ],
-          "pop": 88000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Where the Parsis landed from Persia"
-        },
-        {
-          "id": "ahwa",
-          "name": "Ahwa",
-          "lonLat": [
-            73.69,
-            20.76
-          ],
-          "pop": 52800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 5
-            }
-          ],
-          "note": "Dang forests of teak"
-        }
+      "seat": [
+        72.92,
+        20.95
       ],
-      "landmarks": []
+      "pop": 299200,
+      "slots": 6,
+      "port": [
+        72.82,
+        20.2
+      ],
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 5
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

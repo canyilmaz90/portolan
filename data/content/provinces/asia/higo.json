@@ -3,34 +3,26 @@
   "id": "higo",
   "name": "Higo",
   "holder": "kikuchi",
-  "capital": "kumamoto",
+  "capital": "kikuchi",
   "counties": [
     {
       "id": "aso",
       "name": "Aso",
       "terrain": "hills",
-      "capital": "aso",
-      "towns": [
+      "seat": [
+        131.1,
+        32.95
+      ],
+      "pop": 52200,
+      "slots": 3,
+      "resources": [
         {
-          "id": "aso",
-          "name": "Aso",
-          "lonLat": [
-            131.1,
-            32.95
-          ],
-          "pop": 52200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "horses",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "World's largest caldera, with shrine"
+          "id": "horses",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -50,133 +42,76 @@
       "id": "chikugo",
       "name": "Chikugo",
       "terrain": "plains",
-      "capital": "kurume",
-      "towns": [
-        {
-          "id": "kurume",
-          "name": "Kurume",
-          "lonLat": [
-            130.52,
-            33.32
-          ],
-          "pop": 130600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Chikugo plain"
-        }
+      "seat": [
+        130.52,
+        33.32
       ],
-      "landmarks": []
+      "pop": 130600,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "kikuchi",
       "name": "Kikuchi",
       "terrain": "hills",
-      "capital": "kumamoto",
-      "towns": [
-        {
-          "id": "kumamoto",
-          "name": "Kumamoto",
-          "lonLat": [
-            130.74,
-            32.8
-          ],
-          "pop": 130600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Higo province's plain"
-        }
+      "seat": [
+        130.74,
+        32.8
       ],
-      "landmarks": []
+      "pop": 130600,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "horses",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "kuma",
       "name": "Kuma",
       "terrain": "hills",
-      "capital": "yatsushiro",
-      "towns": [
-        {
-          "id": "yatsushiro",
-          "name": "Yatsushiro",
-          "lonLat": [
-            130.6,
-            32.51
-          ],
-          "pop": 87000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "amakusa",
-          "name": "Amakusa",
-          "lonLat": [
-            130.19,
-            32.46
-          ],
-          "pop": 65300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 3
-            }
-          ],
-          "note": "Islands off Higo"
-        },
-        {
-          "id": "hitoyoshi",
-          "name": "Hitoyoshi",
-          "lonLat": [
-            130.77,
-            32.21
-          ],
-          "pop": 52200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        130.6,
+        32.51
       ],
-      "landmarks": []
+      "pop": 204500,
+      "slots": 5,
+      "port": [
+        130.6,
+        32.51
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

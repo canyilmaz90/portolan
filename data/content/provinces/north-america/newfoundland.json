@@ -3,231 +3,46 @@
   "id": "newfoundland",
   "name": "Newfoundland and Labrador",
   "holder": null,
-  "capital": "corner-brook-newfoundland-and-labrador",
+  "capital": "labrador",
   "counties": [
     {
       "id": "labrador",
       "name": "Labrador",
       "terrain": "forest",
-      "capital": "corner-brook-newfoundland-and-labrador",
-      "towns": [
+      "seat": [
+        -57.95,
+        48.95
+      ],
+      "pop": 7100,
+      "slots": 9,
+      "port": [
+        -61.69,
+        56.54
+      ],
+      "resources": [
         {
-          "id": "corner-brook-newfoundland-and-labrador",
-          "name": "Corner Brook",
-          "lonLat": [
-            -57.95,
-            48.95
-          ],
-          "pop": 800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Beothuk and Mi'kmaq lands on the Humber"
+          "id": "iron",
+          "richness": 5
         },
         {
-          "id": "nain-newfoundland-and-labrador",
-          "name": "Nain",
-          "lonLat": [
-            -61.69,
-            56.54
-          ],
-          "pop": 1400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "ivory",
-              "richness": 3
-            },
-            {
-              "id": "copper",
-              "richness": 4
-            }
-          ],
-          "note": "Dorset hunters of the Torngat coast"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "goose-bay",
-          "name": "Happy Valley-Goose Bay",
-          "lonLat": [
-            -60.33,
-            53.3
-          ],
-          "pop": 700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Innu hunting lands at Lake Melville"
+          "id": "copper",
+          "richness": 4
         },
         {
-          "id": "cartwright-newfoundland-and-labrador",
-          "name": "Cartwright",
-          "lonLat": [
-            -57.015,
-            53.705
-          ],
-          "pop": 700,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "The Wonderstrands: Markland of the Norse sagas"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "hopedale-newfoundland-and-labrador",
-          "name": "Hopedale",
-          "lonLat": [
-            -60.22,
-            55.45
-          ],
-          "pop": 700,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "ivory",
-              "richness": 2
-            }
-          ]
+          "id": "ivory",
+          "richness": 3
         },
         {
-          "id": "labrador-city-newfoundland-and-labrador",
-          "name": "Labrador City",
-          "lonLat": [
-            -66.92,
-            52.95
-          ],
-          "pop": 700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 5
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Iron in the Labrador Trough"
-        },
-        {
-          "id": "st-anthony-newfoundland",
-          "name": "St. Anthony",
-          "lonLat": [
-            -55.6,
-            51.36
-          ],
-          "pop": 600,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "ivory",
-              "richness": 1
-            }
-          ],
-          "note": "Maritime Archaic and Dorset on the Strait of Belle Isle"
-        },
-        {
-          "id": "red-bay-newfoundland-and-labrador",
-          "name": "Red Bay",
-          "lonLat": [
-            -56.41,
-            51.735
-          ],
-          "pop": 500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "ivory",
-              "richness": 2
-            }
-          ],
-          "note": "Dorset and Maritime Archaic hunters"
-        },
-        {
-          "id": "port-hope-simpson",
-          "name": "Port Hope Simpson",
-          "lonLat": [
-            -56.3,
-            52.53
-          ],
-          "pop": 500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "churchill-falls",
-          "name": "Churchill Falls",
-          "lonLat": [
-            -63.97,
-            53.55
-          ],
-          "pop": 500,
-          "slots": 1,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Grand Falls, a thundering wonder on the Churchill River"
+          "id": "furs",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -257,197 +72,38 @@
       "id": "newfoundland",
       "name": "Newfoundland",
       "terrain": "hills",
-      "capital": "st-johns-newfoundland",
-      "towns": [
-        {
-          "id": "st-johns-newfoundland",
-          "name": "St. John's",
-          "lonLat": [
-            -52.71,
-            47.56
-          ],
-          "pop": 900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 5
-            },
-            {
-              "id": "furs",
-              "richness": 1
-            }
-          ],
-          "note": "Beothuk summer fishing camps"
-        },
-        {
-          "id": "bonavista-newfoundland-and-labrador",
-          "name": "Bonavista",
-          "lonLat": [
-            -53.1,
-            48.645
-          ],
-          "pop": 800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 5
-            }
-          ],
-          "note": "Bonavista Bay, where Beothuk gathered"
-        },
-        {
-          "id": "placentia-newfoundland-and-labrador",
-          "name": "Placentia",
-          "lonLat": [
-            -53.975,
-            47.235
-          ],
-          "pop": 700,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 5
-            }
-          ],
-          "note": "Rich Placentia Bay"
-        },
-        {
-          "id": "port-au-choix",
-          "name": "Port au Choix",
-          "lonLat": [
-            -57.35,
-            50.71
-          ],
-          "pop": 700,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Maritime Archaic cemeteries, Dorset hunters"
-        },
-        {
-          "id": "trinity-newfoundland-and-labrador",
-          "name": "Trinity",
-          "lonLat": [
-            -53.36,
-            48.37
-          ],
-          "pop": 600,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "ferryland-newfoundland-and-labrador",
-          "name": "Ferryland",
-          "lonLat": [
-            -52.88,
-            47.02
-          ],
-          "pop": 600,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 5
-            },
-            {
-              "id": "furs",
-              "richness": 1
-            }
-          ],
-          "note": "Beothuk camps"
-        },
-        {
-          "id": "gander-newfoundland-and-labrador",
-          "name": "Gander",
-          "lonLat": [
-            -54.62,
-            48.965
-          ],
-          "pop": 600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Caribou crossing of the Gander"
-        },
-        {
-          "id": "port-aux-basques-newfoundland-and-labrador",
-          "name": "Port aux Basques",
-          "lonLat": [
-            -59.14,
-            47.57
-          ],
-          "pop": 500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "furs",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "lanse-aux-meadows",
-          "name": "L'Anse aux Meadows",
-          "lonLat": [
-            -55.53,
-            51.6
-          ],
-          "pop": 200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Norse camp: Leif's Vinland (bog iron and timber), c. 1000"
-        }
+      "seat": [
+        -52.71,
+        47.56
       ],
-      "landmarks": []
+      "pop": 5600,
+      "slots": 9,
+      "port": [
+        -52.71,
+        47.56
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 5
+        },
+        {
+          "id": "furs",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

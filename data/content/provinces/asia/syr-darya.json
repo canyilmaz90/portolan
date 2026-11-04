@@ -9,72 +9,42 @@
       "id": "kyzylorda",
       "name": "Kyzylorda",
       "terrain": "desert",
-      "capital": "kyzylorda",
-      "towns": [
+      "seat": [
+        65.5,
+        44.85
+      ],
+      "pop": 37700,
+      "slots": 5,
+      "resources": [
         {
-          "id": "jand",
-          "name": "Jand",
-          "lonLat": [
-            64.98,
-            45.5
-          ],
-          "pop": 22700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Jand, Oghuz capital on the Syr Darya"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "kyzylorda",
-          "name": "Kyzylorda",
-          "lonLat": [
-            65.5,
-            44.85
-          ],
-          "pop": 15000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Syr Darya oases, Jand and Sygnak were towns near here"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "suzak",
       "name": "Suzak",
       "terrain": "plains",
-      "capital": "suzak-seat",
-      "towns": [
-        {
-          "id": "suzak-seat",
-          "name": "Suzak",
-          "lonLat": [
-            68.67,
-            44.76
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        68.67,
+        44.76
       ],
+      "pop": 2000,
+      "slots": 3,
+      "resources": [],
       "landmarks": [
         {
           "id": "karatau-range",

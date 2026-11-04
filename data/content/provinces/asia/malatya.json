@@ -9,68 +9,24 @@
       "id": "malatya",
       "name": "Malatya",
       "terrain": "hills",
-      "capital": "malatya",
-      "towns": [
+      "seat": [
+        38.31,
+        38.35
+      ],
+      "pop": 63400,
+      "slots": 6,
+      "resources": [
         {
-          "id": "malatya",
-          "name": "Malatya",
-          "lonLat": [
-            38.31,
-            38.35
-          ],
-          "pop": 43600,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Melitene, a Byzantine frontier city after its ruin and rebuilding"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "dogansehir",
-          "name": "Doğanşehir",
-          "lonLat": [
-            37.88,
-            38.09
-          ],
-          "pop": 11000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "puturge",
-          "name": "Pütürge",
-          "lonLat": [
-            38.87,
-            38.2
-          ],
-          "pop": 8800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ]
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -90,48 +46,28 @@
       "id": "arapgir",
       "name": "Arapgir",
       "terrain": "hills",
-      "capital": "arguvan",
-      "towns": [
+      "seat": [
+        38.25,
+        38.78
+      ],
+      "pop": 17600,
+      "slots": 4,
+      "resources": [
         {
-          "id": "arguvan",
-          "name": "Arguvan",
-          "lonLat": [
-            38.25,
-            38.78
-          ],
-          "pop": 8800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ]
+          "id": "silver",
+          "richness": 3
         },
         {
-          "id": "keban",
-          "name": "Keban",
-          "lonLat": [
-            38.75,
-            38.8
-          ],
-          "pop": 8800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "silver",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Silver and lead on the Euphrates"
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "wool",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 1
         }
       ]
     },
@@ -139,48 +75,24 @@
       "id": "darende",
       "name": "Darende",
       "terrain": "hills",
-      "capital": "darende",
-      "towns": [
+      "seat": [
+        37.5,
+        38.55
+      ],
+      "pop": 22000,
+      "slots": 5,
+      "resources": [
         {
-          "id": "hekimhan",
-          "name": "Hekimhan",
-          "lonLat": [
-            37.93,
-            38.8
-          ],
-          "pop": 11000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Iron from the Hekimhan hills"
+          "id": "iron",
+          "richness": 3
         },
         {
-          "id": "darende",
-          "name": "Darende",
-          "lonLat": [
-            37.5,
-            38.55
-          ],
-          "pop": 11000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ]
     },
@@ -188,28 +100,20 @@
       "id": "divrigi",
       "name": "Divriği",
       "terrain": "plateau",
-      "capital": "divrigi",
-      "towns": [
+      "seat": [
+        38.12,
+        39.37
+      ],
+      "pop": 12600,
+      "slots": 3,
+      "resources": [
         {
-          "id": "divrigi",
-          "name": "Divriği",
-          "lonLat": [
-            38.12,
-            39.37
-          ],
-          "pop": 12600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Tephrike, a Paulician stronghold of ironworkers"
+          "id": "iron",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ]
     }

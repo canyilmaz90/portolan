@@ -9,29 +9,24 @@
       "id": "gelibolu",
       "name": "Gelibolu",
       "terrain": "hills",
-      "capital": "gelibolu",
-      "towns": [
+      "seat": [
+        26.665,
+        40.42
+      ],
+      "pop": 12600,
+      "slots": 3,
+      "port": [
+        26.665,
+        40.42
+      ],
+      "resources": [
         {
-          "id": "gelibolu",
-          "name": "Gelibolu",
-          "lonLat": [
-            26.665,
-            40.42
-          ],
-          "pop": 12600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Gallipoli"
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 1
         }
       ]
     },
@@ -39,49 +34,32 @@
       "id": "kesan",
       "name": "Keşan",
       "terrain": "plains",
-      "capital": "kesan",
-      "towns": [
+      "seat": [
+        26.63,
+        40.86
+      ],
+      "pop": 28400,
+      "slots": 4,
+      "port": [
+        26.08,
+        40.72
+      ],
+      "resources": [
         {
-          "id": "kesan",
-          "name": "Keşan",
-          "lonLat": [
-            26.63,
-            40.86
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 1
-            }
-          ]
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "enez",
-          "name": "Enez",
-          "lonLat": [
-            26.08,
-            40.72
-          ],
-          "pop": 12600,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Ainos, at the Maritsa's mouth"
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "wool",
+          "richness": 1
         }
       ]
     },
@@ -89,50 +67,28 @@
       "id": "rodoscuk",
       "name": "Rodoscuk",
       "terrain": "plains",
-      "capital": "tekirdag",
-      "towns": [
+      "seat": [
+        27.5,
+        40.99
+      ],
+      "pop": 37900,
+      "slots": 5,
+      "port": [
+        27.5,
+        40.99
+      ],
+      "resources": [
         {
-          "id": "tekirdag",
-          "name": "Tekirdağ",
-          "lonLat": [
-            27.5,
-            40.99
-          ],
-          "pop": 28400,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Rhaedestus"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "sarkoy",
-          "name": "Şarköy",
-          "lonLat": [
-            27.11,
-            40.62
-          ],
-          "pop": 9500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
       ]
     }

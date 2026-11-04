@@ -3,160 +3,65 @@
   "id": "gedo-lands",
   "name": "Gedo and Lower Juba",
   "holder": null,
-  "capital": "garbahaarrey",
+  "capital": "gedo",
   "counties": [
     {
       "id": "gedo",
       "name": "Gedo",
       "terrain": "steppe",
-      "capital": "garbahaarrey",
-      "towns": [
-        {
-          "id": "luuq",
-          "name": "Luuq",
-          "lonLat": [
-            42.54,
-            3.8
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Jubba river town"
-        },
-        {
-          "id": "bardera",
-          "name": "Bardera",
-          "lonLat": [
-            42.28,
-            2.34
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "garbahaarrey",
-          "name": "Garbahaarrey",
-          "lonLat": [
-            42.23,
-            3.33
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "beledhawo",
-          "name": "Beledhawo",
-          "lonLat": [
-            41.765,
-            3.805
-          ],
-          "pop": 12800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        42.23,
+        3.33
       ],
-      "landmarks": []
+      "pop": 72400,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "lower-juba",
       "name": "Lower Juba",
       "terrain": "plains",
-      "capital": "kismayo",
-      "towns": [
-        {
-          "id": "kismayo",
-          "name": "Kismayo",
-          "lonLat": [
-            42.55,
-            -0.355
-          ],
-          "pop": 21300,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "ivory",
-              "richness": 1
-            }
-          ],
-          "note": "Port at the Jubba's mouth"
-        },
-        {
-          "id": "jamaame",
-          "name": "Jamaame",
-          "lonLat": [
-            42.75,
-            0.07
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "afmadow",
-          "name": "Afmadow",
-          "lonLat": [
-            42.08,
-            0.51
-          ],
-          "pop": 12800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        42.55,
+        -0.355
       ],
-      "landmarks": []
+      "pop": 51100,
+      "slots": 6,
+      "port": [
+        42.55,
+        -0.355
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "ivory",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

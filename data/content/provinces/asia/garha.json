@@ -9,79 +9,45 @@
       "id": "damoh",
       "name": "Damoh",
       "terrain": "plateau",
-      "capital": "damoh",
-      "towns": [
-        {
-          "id": "damoh",
-          "name": "Damoh",
-          "lonLat": [
-            79.44,
-            23.84
-          ],
-          "pop": 132000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Hata ruins among the hills"
-        }
+      "seat": [
+        79.44,
+        23.84
       ],
-      "landmarks": []
+      "pop": 132000,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "jabalpur",
       "name": "Jabalpur",
       "terrain": "plateau",
-      "capital": "jabalpur",
-      "towns": [
+      "seat": [
+        79.93,
+        23.18
+      ],
+      "pop": 554400,
+      "slots": 6,
+      "resources": [
         {
-          "id": "tripuri",
-          "name": "Tripuri",
-          "lonLat": [
-            79.84,
-            23.13
-          ],
-          "pop": 396000,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Tewar, capital of the Kalachuri kings of Dahala"
+          "id": "marble",
+          "richness": 3
         },
         {
-          "id": "jabalpur",
-          "name": "Jabalpur",
-          "lonLat": [
-            79.93,
-            23.18
-          ],
-          "pop": 158400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "marble",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Narmada city near the marble gorge"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -101,31 +67,22 @@
       "id": "mandla",
       "name": "Mandla",
       "terrain": "plateau",
-      "capital": "mandla",
-      "towns": [
-        {
-          "id": "mandla",
-          "name": "Mandla",
-          "lonLat": [
-            80.37,
-            22.6
-          ],
-          "pop": 105600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Gond kingdom of the upper Narmada"
-        }
+      "seat": [
+        80.37,
+        22.6
       ],
-      "landmarks": []
+      "pop": 105600,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

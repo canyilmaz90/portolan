@@ -9,102 +9,47 @@
       "id": "putyvl",
       "name": "Putyvl",
       "terrain": "plains",
-      "capital": "putyvl",
-      "towns": [
-        {
-          "id": "putyvl",
-          "name": "Putyvl",
-          "lonLat": [
-            33.87,
-            51.34
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Seversk fortress town, home of Yaroslavna's lament"
-        },
-        {
-          "id": "romny",
-          "name": "Romny",
-          "lonLat": [
-            33.48,
-            50.75
-          ],
-          "pop": 15800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            }
-          ],
-          "note": "Romen, a Seversk stronghold on the Sula"
-        },
-        {
-          "id": "konotop",
-          "name": "Konotop",
-          "lonLat": [
-            33.21,
-            51.24
-          ],
-          "pop": 7900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        33.87,
+        51.34
       ],
-      "landmarks": []
+      "pop": 39500,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "flax",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "sumy",
       "name": "Sumy",
       "terrain": "plains",
-      "capital": "sumy",
-      "towns": [
-        {
-          "id": "sumy",
-          "name": "Sumy",
-          "lonLat": [
-            34.8,
-            50.91
-          ],
-          "pop": 14000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Seversk lands on the Psel"
-        }
+      "seat": [
+        34.8,
+        50.91
       ],
-      "landmarks": []
+      "pop": 14000,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

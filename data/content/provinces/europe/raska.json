@@ -3,277 +3,81 @@
   "id": "raska",
   "name": "Raška",
   "holder": "ottomans",
-  "capital": "ras",
+  "capital": "raska-land",
   "counties": [
     {
       "id": "raska-land",
       "name": "Raška",
       "terrain": "mountains",
-      "capital": "ras",
-      "towns": [
-        {
-          "id": "ras",
-          "name": "Ras",
-          "lonLat": [
-            20.51,
-            43.14
-          ],
-          "pop": 9100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Ras, the Serbian princes' stronghold under Byzantine suzerainty"
-        },
-        {
-          "id": "kraljevo",
-          "name": "Kraljevo",
-          "lonLat": [
-            20.69,
-            43.72
-          ],
-          "pop": 9100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Ibar and Morava junction"
-        },
-        {
-          "id": "raska",
-          "name": "Raška",
-          "lonLat": [
-            20.61,
-            43.29
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Ibar valley"
-        },
-        {
-          "id": "tutin",
-          "name": "Tutin",
-          "lonLat": [
-            20.33,
-            42.99
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Pešter highlands"
-        },
-        {
-          "id": "sjenica",
-          "name": "Sjenica",
-          "lonLat": [
-            20.145,
-            43.12
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Pešter plateau pastures"
-        },
-        {
-          "id": "vrnjacka-banja",
-          "name": "Vrnjačka Banja",
-          "lonLat": [
-            20.9,
-            43.62
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Thermal springs"
-        }
+      "seat": [
+        20.51,
+        43.14
       ],
-      "landmarks": []
+      "pop": 39000,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 2
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "horses",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "zlatibor",
       "name": "Zlatibor",
       "terrain": "mountains",
-      "capital": "uzice",
-      "towns": [
-        {
-          "id": "uzice",
-          "name": "Užice",
-          "lonLat": [
-            19.85,
-            43.86
-          ],
-          "pop": 9100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Đetinja gorge fortress"
-        },
-        {
-          "id": "pozega-raska",
-          "name": "Požega",
-          "lonLat": [
-            20.04,
-            43.85
-          ],
-          "pop": 9100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Skrapež valley, orchards and plums"
-        },
-        {
-          "id": "prijepolje",
-          "name": "Prijepolje",
-          "lonLat": [
-            19.64,
-            43.39
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Lim valley"
-        },
-        {
-          "id": "zlatibor",
-          "name": "Zlatibor",
-          "lonLat": [
-            19.72,
-            43.74
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Golden mountain pastures"
-        },
-        {
-          "id": "priboj",
-          "name": "Priboj",
-          "lonLat": [
-            19.52,
-            43.58
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Lim gorge"
-        },
-        {
-          "id": "ivanjica",
-          "name": "Ivanjica",
-          "lonLat": [
-            20.16,
-            43.635
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Moravica valley"
-        }
+      "seat": [
+        19.85,
+        43.86
       ],
-      "landmarks": []
+      "pop": 39000,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

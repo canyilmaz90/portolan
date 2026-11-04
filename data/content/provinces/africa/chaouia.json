@@ -9,203 +9,65 @@
       "id": "casablanca",
       "name": "Casablanca",
       "terrain": "plains",
-      "capital": "casablanca",
-      "towns": [
-        {
-          "id": "settat",
-          "name": "Settat",
-          "lonLat": [
-            -7.62,
-            33
-          ],
-          "pop": 29900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Chaouia plain"
-        },
-        {
-          "id": "casablanca",
-          "name": "Casablanca",
-          "lonLat": [
-            -7.62,
-            33.59
-          ],
-          "pop": 24200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Anfa, a Berghouata port"
-        },
-        {
-          "id": "berrechid",
-          "name": "Berrechid",
-          "lonLat": [
-            -7.59,
-            33.27
-          ],
-          "pop": 20100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Tamesna's cornlands"
-        },
-        {
-          "id": "khouribga",
-          "name": "Khouribga",
-          "lonLat": [
-            -6.91,
-            32.88
-          ],
-          "pop": 16000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Phosphates beneath the plateau, of no use for centuries"
-        },
-        {
-          "id": "benslimane",
-          "name": "Benslimane",
-          "lonLat": [
-            -7.12,
-            33.62
-          ],
-          "pop": 16000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Cork-oak forest"
-        },
-        {
-          "id": "mohammedia",
-          "name": "Mohammedia",
-          "lonLat": [
-            -7.38,
-            33.69
-          ],
-          "pop": 16000,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        -7.62,
+        33.59
       ],
-      "landmarks": []
+      "pop": 122200,
+      "slots": 8,
+      "port": [
+        -7.62,
+        33.59
+      ],
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "rabat",
       "name": "Rabat",
       "terrain": "plains",
-      "capital": "sale",
-      "towns": [
+      "seat": [
+        -6.8,
+        34.05
+      ],
+      "pop": 65000,
+      "slots": 6,
+      "port": [
+        -6.8,
+        34.05
+      ],
+      "resources": [
         {
-          "id": "sale",
-          "name": "Salé",
-          "lonLat": [
-            -6.8,
-            34.05
-          ],
-          "pop": 34600,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Sala, a port at the Bou Regreg"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "khemisset",
-          "name": "Khémisset",
-          "lonLat": [
-            -6.07,
-            33.82
-          ],
-          "pop": 16500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Zemmour plateau"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "chellah",
-          "name": "Chellah",
-          "lonLat": [
-            -6.82,
-            34
-          ],
-          "pop": 13900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Salé's Ribat and Barghawata ruins at Sala Colonia"
+          "id": "fish",
+          "richness": 2
         }
       ],
       "landmarks": [

@@ -9,69 +9,32 @@
       "id": "bac-ninh",
       "name": "Bắc Ninh",
       "terrain": "hills",
-      "capital": "bac-ninh",
-      "towns": [
+      "seat": [
+        106.07,
+        21.19
+      ],
+      "pop": 200000,
+      "slots": 7,
+      "resources": [
         {
-          "id": "bac-ninh",
-          "name": "Bắc Ninh",
-          "lonLat": [
-            106.07,
-            21.19
-          ],
-          "pop": 95600,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            }
-          ],
-          "note": "Luy Lâu, an early Buddhist centre"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "bac-giang",
-          "name": "Bắc Giang",
-          "lonLat": [
-            106.19,
-            21.27
-          ],
-          "pop": 60900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "silk",
+          "richness": 2
         },
         {
-          "id": "luc-nam",
-          "name": "Lục Nam",
-          "lonLat": [
-            106.4,
-            21.3
-          ],
-          "pop": 43500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Upland valleys east of the delta"
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [

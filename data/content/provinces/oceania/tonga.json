@@ -3,145 +3,30 @@
   "id": "tonga",
   "name": "Tonga",
   "holder": null,
-  "capital": "nukualofa",
+  "capital": "tonga",
   "counties": [
     {
       "id": "tonga",
       "name": "Tonga",
       "terrain": "plains",
-      "capital": "nukualofa",
-      "towns": [
+      "seat": [
+        -175.22,
+        -21.14
+      ],
+      "pop": 21500,
+      "slots": 9,
+      "port": [
+        -175.13,
+        -21.2
+      ],
+      "resources": [
         {
-          "id": "mua",
-          "name": "Muʻa",
-          "lonLat": [
-            -175.13,
-            -21.2
-          ],
-          "pop": 6800,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "port": true,
-          "note": "Lapaha, seat of the Tuʻi Tonga"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "nukualofa",
-          "name": "Nukuʻalofa",
-          "lonLat": [
-            -175.22,
-            -21.14
-          ],
-          "pop": 4200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "port": true,
-          "note": "Northern coast of the main island"
-        },
-        {
-          "id": "kolonga",
-          "name": "Kolonga",
-          "lonLat": [
-            -175.055,
-            -21.15
-          ],
-          "pop": 3400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "port": true,
-          "note": "Eastern lagoon"
-        },
-        {
-          "id": "hihifo",
-          "name": "Hihifo",
-          "lonLat": [
-            -175.3,
-            -21.15
-          ],
-          "pop": 3400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "port": true,
-          "note": "Western villages"
-        },
-        {
-          "id": "pangai",
-          "name": "Pangai",
-          "lonLat": [
-            -174.35,
-            -19.8
-          ],
-          "pop": 2500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "port": true,
-          "note": "Lifuka, main island of the group"
-        },
-        {
-          "id": "haano",
-          "name": "Haʻano",
-          "lonLat": [
-            -174.27,
-            -19.65
-          ],
-          "pop": 1200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "port": true,
-          "note": "Northern island"
+          "id": "fruit",
+          "richness": 3
         }
       ],
       "landmarks": [

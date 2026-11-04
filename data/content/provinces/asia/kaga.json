@@ -3,133 +3,73 @@
   "id": "kaga",
   "name": "Kaga",
   "holder": "togashi",
-  "capital": "kanazawa",
+  "capital": "kaga",
   "counties": [
     {
       "id": "kaga",
       "name": "Kaga",
       "terrain": "hills",
-      "capital": "kanazawa",
-      "towns": [
-        {
-          "id": "kanazawa",
-          "name": "Kanazawa",
-          "lonLat": [
-            136.66,
-            36.56
-          ],
-          "pop": 130600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            }
-          ],
-          "note": "Kaga, rice and gold-leaf lands"
-        },
-        {
-          "id": "komatsu",
-          "name": "Komatsu",
-          "lonLat": [
-            136.45,
-            36.41
-          ],
-          "pop": 108800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Kaga's coastal plain"
-        },
-        {
-          "id": "kanazawa-minato",
-          "name": "Mikuriya",
-          "lonLat": [
-            136.63,
-            36.65
-          ],
-          "pop": 43500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Kaga coast harbor"
-        }
+      "seat": [
+        136.66,
+        36.56
       ],
-      "landmarks": []
+      "pop": 282900,
+      "slots": 6,
+      "port": [
+        136.63,
+        36.65
+      ],
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "silk",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "noto",
       "name": "Noto",
       "terrain": "hills",
-      "capital": "nanao",
-      "towns": [
+      "seat": [
+        136.97,
+        37.04
+      ],
+      "pop": 174100,
+      "slots": 4,
+      "port": [
+        136.97,
+        37.04
+      ],
+      "resources": [
         {
-          "id": "nanao",
-          "name": "Nanao",
-          "lonLat": [
-            136.97,
-            37.04
-          ],
-          "pop": 108800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Noto's provincial seat"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "wajima",
-          "name": "Wajima",
-          "lonLat": [
-            136.9,
-            37.39
-          ],
-          "pop": 65300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Lacquer-making coast"
+          "id": "rice",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

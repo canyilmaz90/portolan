@@ -9,68 +9,32 @@
       "id": "sheki",
       "name": "Shaki",
       "terrain": "mountains",
-      "capital": "sheki",
-      "towns": [
+      "seat": [
+        47.19,
+        41.19
+      ],
+      "pop": 47300,
+      "slots": 6,
+      "resources": [
         {
-          "id": "sheki",
-          "name": "Sheki",
-          "lonLat": [
-            47.19,
-            41.19
-          ],
-          "pop": 31600,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "silk",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Nukha, a silk town in the Caucasian foothills"
+          "id": "silk",
+          "richness": 4
         },
         {
-          "id": "oghuz",
-          "name": "Oghuz",
-          "lonLat": [
-            47.46,
-            41.07
-          ],
-          "pop": 11000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "kish",
-          "name": "Kish",
-          "lonLat": [
-            47.18,
-            41.21
-          ],
-          "pop": 4700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [

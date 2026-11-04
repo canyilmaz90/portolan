@@ -3,57 +3,34 @@
   "id": "aki",
   "name": "Aki",
   "holder": "ouchi",
-  "capital": "hiroshima",
+  "capital": "aki",
   "counties": [
     {
       "id": "aki",
       "name": "Aki",
       "terrain": "hills",
-      "capital": "hiroshima",
-      "towns": [
+      "seat": [
+        132.46,
+        34.39
+      ],
+      "pop": 121800,
+      "slots": 4,
+      "port": [
+        132.46,
+        34.39
+      ],
+      "resources": [
         {
-          "id": "hiroshima",
-          "name": "Hiroshima",
-          "lonLat": [
-            132.46,
-            34.39
-          ],
-          "pop": 87000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Delta of the Ota river"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "miyajima",
-          "name": "Itsukushima",
-          "lonLat": [
-            132.3,
-            34.315
-          ],
-          "pop": 34800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Shrine island; the Taira will build here"
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [

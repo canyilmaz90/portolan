@@ -3,325 +3,96 @@
   "id": "barotseland",
   "name": "Barotseland",
   "holder": null,
-  "capital": "lealui",
+  "capital": "western-zambia",
   "counties": [
     {
       "id": "caprivi",
       "name": "Caprivi",
       "terrain": "marsh",
-      "capital": "katima-mulilo",
-      "towns": [
-        {
-          "id": "katima-mulilo",
-          "name": "Katima Mulilo",
-          "lonLat": [
-            24.27,
-            -17.5
-          ],
-          "pop": 14900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Mafwe and Subiya on the Zambezi"
-        },
-        {
-          "id": "bukalo",
-          "name": "Bukalo",
-          "lonLat": [
-            24.55,
-            -17.55
-          ],
-          "pop": 12800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 1
-            }
-          ],
-          "note": "Floodplain farming"
-        },
-        {
-          "id": "kongola",
-          "name": "Kongola",
-          "lonLat": [
-            23.35,
-            -17.8
-          ],
-          "pop": 10600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "ivory",
-              "richness": 2
-            }
-          ],
-          "note": "Linyanti swamp edge"
-        },
-        {
-          "id": "linyanti",
-          "name": "Linyanti",
-          "lonLat": [
-            23.995,
-            -18.16
-          ],
-          "pop": 10600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Papyrus swamps"
-        }
+      "seat": [
+        24.27,
+        -17.5
       ],
-      "landmarks": []
+      "pop": 48900,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "ivory",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "rice",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "cuando-cubango",
       "name": "Cuando Cubango",
       "terrain": "steppe",
-      "capital": "menongue",
-      "towns": [
-        {
-          "id": "menongue",
-          "name": "Menongue",
-          "lonLat": [
-            17.69,
-            -14.66
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Ganguela uplands"
-        },
-        {
-          "id": "cuito-cuanavale",
-          "name": "Cuito Cuanavale",
-          "lonLat": [
-            19.17,
-            -15.17
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "ivory",
-              "richness": 3
-            }
-          ],
-          "note": "Cuito river"
-        },
-        {
-          "id": "mavinga",
-          "name": "Mavinga",
-          "lonLat": [
-            20.19,
-            -15.8
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "ivory",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Remote woodland with game"
-        },
-        {
-          "id": "cuangar-okavango",
-          "name": "Cuangar",
-          "lonLat": [
-            18.63,
-            -17.6
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Okavango river villages"
-        },
-        {
-          "id": "dirico",
-          "name": "Dirico",
-          "lonLat": [
-            20.76,
-            -17.97
-          ],
-          "pop": 6400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Okavango upstream"
-        }
+      "seat": [
+        17.69,
+        -14.66
       ],
-      "landmarks": []
+      "pop": 48900,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "ivory",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "okavango",
       "name": "Okavango",
       "terrain": "marsh",
-      "capital": "maun",
-      "towns": [
+      "seat": [
+        23.42,
+        -19.98
+      ],
+      "pop": 44600,
+      "slots": 7,
+      "resources": [
         {
-          "id": "shakawe",
-          "name": "Shakawe",
-          "lonLat": [
-            21.84,
-            -18.37
-          ],
-          "pop": 10600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 1
-            }
-          ],
-          "note": "Delta river fishers"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "tsodilo",
-          "name": "Tsodilo",
-          "lonLat": [
-            21.74,
-            -18.75
-          ],
-          "pop": 10600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "San rock-art hills"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "maun",
-          "name": "Maun",
-          "lonLat": [
-            23.42,
-            -19.98
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Tawana borderland on the delta"
+          "id": "stone",
+          "richness": 2
         },
         {
-          "id": "gumare",
-          "name": "Gumare",
-          "lonLat": [
-            22.15,
-            -19.37
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Wetland villages"
-        },
-        {
-          "id": "sehithwa",
-          "name": "Sehithwa",
-          "lonLat": [
-            22.72,
-            -20.46
-          ],
-          "pop": 6400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Lake Ngami shore"
+          "id": "rice",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -351,136 +122,34 @@
       "id": "western-zambia",
       "name": "Barotse Floodplain",
       "terrain": "marsh",
-      "capital": "lealui",
-      "towns": [
-        {
-          "id": "mongu",
-          "name": "Mongu",
-          "lonLat": [
-            23.13,
-            -15.25
-          ],
-          "pop": 29800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Lozi plain's rim"
-        },
-        {
-          "id": "lealui",
-          "name": "Lealui",
-          "lonLat": [
-            23.2,
-            -15.4
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Lozi capital on the floodplain"
-        },
-        {
-          "id": "kalabo",
-          "name": "Kalabo",
-          "lonLat": [
-            22.68,
-            -14.97
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Mound villages"
-        },
-        {
-          "id": "senanga",
-          "name": "Senanga",
-          "lonLat": [
-            23.27,
-            -16.12
-          ],
-          "pop": 19100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Zambezi riverside"
-        },
-        {
-          "id": "sesheke",
-          "name": "Sesheke",
-          "lonLat": [
-            24.3,
-            -17.47
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Southern Lozi"
-        },
-        {
-          "id": "kaoma",
-          "name": "Kaoma",
-          "lonLat": [
-            24.8,
-            -14.8
-          ],
-          "pop": 17000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Nkoya woodland"
-        }
+      "seat": [
+        23.2,
+        -15.4
       ],
-      "landmarks": []
+      "pop": 129700,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

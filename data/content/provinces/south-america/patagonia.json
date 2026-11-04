@@ -3,503 +3,149 @@
   "id": "patagonia",
   "name": "Patagonia",
   "holder": null,
-  "capital": "viedma",
+  "capital": "rio-negro-argentina",
   "counties": [
     {
       "id": "aysen",
       "name": "Aysén",
       "terrain": "forest",
-      "capital": "coyhaique",
-      "towns": [
-        {
-          "id": "coyhaique",
-          "name": "Coyhaique",
-          "lonLat": [
-            -72.07,
-            -45.57
-          ],
-          "pop": 1300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "puerto-aysen",
-          "name": "Puerto Aysén",
-          "lonLat": [
-            -72.7,
-            -45.4
-          ],
-          "pop": 1300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Chono canoe people on the fjords"
-        },
-        {
-          "id": "chile-chico",
-          "name": "Chile Chico",
-          "lonLat": [
-            -71.73,
-            -46.54
-          ],
-          "pop": 1300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Lake General Carrera"
-        },
-        {
-          "id": "cochrane-chile",
-          "name": "Cochrane",
-          "lonLat": [
-            -72.57,
-            -47.25
-          ],
-          "pop": 900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "puerto-chacabuco",
-          "name": "Puerto Chacabuco",
-          "lonLat": [
-            -72.82,
-            -45.46
-          ],
-          "pop": 800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -72.07,
+        -45.57
       ],
-      "landmarks": []
+      "pop": 5600,
+      "slots": 6,
+      "port": [
+        -72.82,
+        -45.46
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "esquel",
       "name": "Esquel",
       "terrain": "steppe",
-      "capital": "esquel",
-      "towns": [
-        {
-          "id": "esquel",
-          "name": "Esquel",
-          "lonLat": [
-            -71.32,
-            -42.91
-          ],
-          "pop": 1600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Tehuelche camps by the cordillera"
-        },
-        {
-          "id": "comodoro-rivadavia",
-          "name": "Comodoro Rivadavia",
-          "lonLat": [
-            -67.5,
-            -45.86
-          ],
-          "pop": 1600,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "petroleum",
-              "richness": 5
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Oil under the coastal steppe"
-        },
-        {
-          "id": "sarmiento-argentina",
-          "name": "Sarmiento",
-          "lonLat": [
-            -69.08,
-            -45.59
-          ],
-          "pop": 1300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -71.32,
+        -42.91
       ],
-      "landmarks": []
+      "pop": 4500,
+      "slots": 5,
+      "port": [
+        -67.5,
+        -45.86
+      ],
+      "resources": [
+        {
+          "id": "petroleum",
+          "richness": 5
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "rio-negro-argentina",
       "name": "Río Negro",
       "terrain": "steppe",
-      "capital": "viedma",
-      "towns": [
-        {
-          "id": "viedma",
-          "name": "Viedma",
-          "lonLat": [
-            -63.01,
-            -40.825
-          ],
-          "pop": 2400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "general-roca",
-          "name": "General Roca",
-          "lonLat": [
-            -67.58,
-            -39.03
-          ],
-          "pop": 2400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "bariloche",
-          "name": "San Carlos de Bariloche",
-          "lonLat": [
-            -71.31,
-            -41.13
-          ],
-          "pop": 2400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Puelche and Huilliche crossing the Andes by Lake Nahuel Huapi"
-        },
-        {
-          "id": "san-antonio-oeste",
-          "name": "San Antonio Oeste",
-          "lonLat": [
-            -65.11,
-            -40.73
-          ],
-          "pop": 1600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "choele-choel",
-          "name": "Choele Choel",
-          "lonLat": [
-            -65.66,
-            -39.29
-          ],
-          "pop": 1600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "ingeniero-jacobacci",
-          "name": "Ingeniero Jacobacci",
-          "lonLat": [
-            -69.6,
-            -41.33
-          ],
-          "pop": 1100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "las-grutas",
-          "name": "Las Grutas",
-          "lonLat": [
-            -65.09,
-            -40.81
-          ],
-          "pop": 900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        -63.01,
+        -40.825
       ],
-      "landmarks": []
+      "pop": 12400,
+      "slots": 7,
+      "port": [
+        -65.09,
+        -40.81
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "wool",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "santa-cruz-patagonia",
       "name": "Santa Cruz",
       "terrain": "steppe",
-      "capital": "puerto-deseado",
-      "towns": [
+      "seat": [
+        -65.895,
+        -47.75
+      ],
+      "pop": 9300,
+      "slots": 8,
+      "port": [
+        -65.895,
+        -47.75
+      ],
+      "resources": [
         {
-          "id": "puerto-deseado",
-          "name": "Puerto Deseado",
-          "lonLat": [
-            -65.895,
-            -47.75
-          ],
-          "pop": 1600,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ]
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "caleta-olivia",
-          "name": "Caleta Olivia",
-          "lonLat": [
-            -67.52,
-            -46.44
-          ],
-          "pop": 1300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "petroleum",
-              "richness": 3
-            }
-          ]
+          "id": "coal",
+          "richness": 4
         },
         {
-          "id": "puerto-san-julian",
-          "name": "Puerto San Julián",
-          "lonLat": [
-            -67.73,
-            -49.31
-          ],
-          "pop": 1300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "petroleum",
+          "richness": 3
         },
         {
-          "id": "rio-gallegos",
-          "name": "Río Gallegos",
-          "lonLat": [
-            -69.22,
-            -51.62
-          ],
-          "pop": 1300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Tehuelche camps on the river"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "perito-moreno",
-          "name": "Perito Moreno",
-          "lonLat": [
-            -70.93,
-            -46.59
-          ],
-          "pop": 1100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "timber",
+          "richness": 2
         },
         {
-          "id": "puerto-santa-cruz",
-          "name": "Puerto Santa Cruz",
-          "lonLat": [
-            -68.53,
-            -50.02
-          ],
-          "pop": 1100,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "el-calafate",
-          "name": "El Calafate",
-          "lonLat": [
-            -72.27,
-            -50.34
-          ],
-          "pop": 800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Lake Argentino"
-        },
-        {
-          "id": "rio-turbio",
-          "name": "Río Turbio",
-          "lonLat": [
-            -72.3,
-            -51.55
-          ],
-          "pop": 800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
+          "id": "salt",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -529,86 +175,32 @@
       "id": "trelew",
       "name": "Trelew",
       "terrain": "steppe",
-      "capital": "trelew",
-      "towns": [
+      "seat": [
+        -65.31,
+        -43.25
+      ],
+      "pop": 5300,
+      "slots": 6,
+      "port": [
+        -65.04,
+        -42.77
+      ],
+      "resources": [
         {
-          "id": "trelew",
-          "name": "Trelew",
-          "lonLat": [
-            -65.31,
-            -43.25
-          ],
-          "pop": 1600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Tehuelche on the Chubut valley"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "puerto-madryn",
-          "name": "Puerto Madryn",
-          "lonLat": [
-            -65.04,
-            -42.77
-          ],
-          "pop": 1300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "rawson-argentina",
-          "name": "Rawson",
-          "lonLat": [
-            -65.1,
-            -43.3
-          ],
-          "pop": 1300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ]
+          "id": "salt",
+          "richness": 1
         },
         {
-          "id": "gaiman",
-          "name": "Gaiman",
-          "lonLat": [
-            -65.49,
-            -43.29
-          ],
-          "pop": 1100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ]
+          "id": "grain",
+          "richness": 1
         }
       ],
       "landmarks": [

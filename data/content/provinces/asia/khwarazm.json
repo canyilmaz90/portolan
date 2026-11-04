@@ -3,101 +3,34 @@
   "id": "khwarazm",
   "name": "Khwarazm",
   "holder": "timurids",
-  "capital": "urgench",
+  "capital": "khorezm",
   "counties": [
     {
       "id": "dasoguz",
       "name": "Dasoguz",
       "terrain": "desert",
-      "capital": "dasoguz",
-      "towns": [
+      "seat": [
+        59.97,
+        41.83
+      ],
+      "pop": 69100,
+      "slots": 8,
+      "resources": [
         {
-          "id": "kunya-urgench",
-          "name": "Kunya-Urgench",
-          "lonLat": [
-            59.15,
-            42.32
-          ],
-          "pop": 48200,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            },
-            {
-              "id": "silk",
-              "richness": 1
-            }
-          ],
-          "note": "Gurganj, Khwarazm's capital, big Silk Road city"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "dasoguz",
-          "name": "Dasoguz",
-          "lonLat": [
-            59.97,
-            41.83
-          ],
-          "pop": 8700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Right-bank Khwarazm oases"
+          "id": "cotton",
+          "richness": 2
         },
         {
-          "id": "gubadag",
-          "name": "Gubadag",
-          "lonLat": [
-            59.6,
-            41.65
-          ],
-          "pop": 7000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Irrigated lands near the Dashoguz canal"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "boldumsaz",
-          "name": "Boldumsaz",
-          "lonLat": [
-            59.77,
-            42.05
-          ],
-          "pop": 5200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Oasis by the old canals"
+          "id": "silk",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -117,120 +50,28 @@
       "id": "khorezm",
       "name": "Khorezm",
       "terrain": "plains",
-      "capital": "urgench",
-      "towns": [
+      "seat": [
+        60.63,
+        41.55
+      ],
+      "pop": 149500,
+      "slots": 9,
+      "resources": [
         {
-          "id": "urgench",
-          "name": "Urgench",
-          "lonLat": [
-            60.63,
-            41.55
-          ],
-          "pop": 51700,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Gurganj/Urgench irrigated oasis, home of al-Biruni's world"
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "khiva",
-          "name": "Khiva",
-          "lonLat": [
-            60.36,
-            41.38
-          ],
-          "pop": 43000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            },
-            {
-              "id": "cotton",
-              "richness": 3
-            }
-          ],
-          "note": "Hazarasp and Khiva, Silk Road oasis towns"
+          "id": "cotton",
+          "richness": 3
         },
         {
-          "id": "hazarasp",
-          "name": "Hazarasp",
-          "lonLat": [
-            61.08,
-            41.32
-          ],
-          "pop": 20600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Fortress town on the Amu"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "gurlen",
-          "name": "Gurlen",
-          "lonLat": [
-            60.64,
-            41.76
-          ],
-          "pop": 17100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Fertile canal land"
-        },
-        {
-          "id": "shavat",
-          "name": "Shavat",
-          "lonLat": [
-            60.3,
-            41.65
-          ],
-          "pop": 17100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "cotton",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Garden land watered by canals"
+          "id": "silk",
+          "richness": 2
         }
       ],
       "landmarks": [

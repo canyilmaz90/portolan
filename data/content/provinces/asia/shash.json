@@ -9,209 +9,69 @@
       "id": "sirdaryo",
       "name": "Sirdaryo",
       "terrain": "steppe",
-      "capital": "guliston",
-      "towns": [
-        {
-          "id": "guliston",
-          "name": "Guliston",
-          "lonLat": [
-            68.78,
-            40.49
-          ],
-          "pop": 16100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Hungry Steppe, Syr Darya terrace"
-        },
-        {
-          "id": "syrdarya",
-          "name": "Syrdarya",
-          "lonLat": [
-            68.67,
-            40.85
-          ],
-          "pop": 13300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "River edge fields"
-        },
-        {
-          "id": "yangiyer",
-          "name": "Yangiyer",
-          "lonLat": [
-            68.82,
-            40.27
-          ],
-          "pop": 10800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Steppe farmland"
-        }
+      "seat": [
+        68.78,
+        40.49
       ],
-      "landmarks": []
+      "pop": 40200,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "cotton",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "tashkent",
       "name": "Tashkent",
       "terrain": "plains",
-      "capital": "tashkent",
-      "towns": [
+      "seat": [
+        69.25,
+        41.3
+      ],
+      "pop": 147300,
+      "slots": 9,
+      "resources": [
         {
-          "id": "tashkent",
-          "name": "Tashkent",
-          "lonLat": [
-            69.25,
-            41.3
-          ],
-          "pop": 35000,
-          "slots": 7,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "cotton",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 3
-            }
-          ],
-          "note": "Chach, caravan oasis city, Karakhanid cultural centre"
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "kasan",
-          "name": "Kasan",
-          "lonLat": [
-            69.73,
-            41.17
-          ],
-          "pop": 32200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Chirchiq oasis town"
+          "id": "coal",
+          "richness": 4
         },
         {
-          "id": "bekabad",
-          "name": "Bekabad",
-          "lonLat": [
-            69.27,
-            40.22
-          ],
-          "pop": 26600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "cotton",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Syr Darya cotton fields"
+          "id": "cotton",
+          "richness": 3
         },
         {
-          "id": "parkent",
-          "name": "Parkent",
-          "lonLat": [
-            69.67,
-            41.3
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "silver",
-              "richness": 2
-            }
-          ],
-          "note": "Chatkal foothills, silver known"
+          "id": "silk",
+          "richness": 3
         },
         {
-          "id": "angren",
-          "name": "Angren",
-          "lonLat": [
-            70.1,
-            41.02
-          ],
-          "pop": 16100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 4
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Hidden coal in Angren valley"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "chinaz",
-          "name": "Chinaz",
-          "lonLat": [
-            68.77,
-            40.93
-          ],
-          "pop": 16100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Syr Darya crossing"
+          "id": "silver",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [

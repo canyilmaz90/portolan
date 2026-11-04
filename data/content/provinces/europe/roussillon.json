@@ -9,28 +9,20 @@
       "id": "cerdagne",
       "name": "Cerdagne",
       "terrain": "mountains",
-      "capital": "prades",
-      "towns": [
+      "seat": [
+        2.42,
+        42.62
+      ],
+      "pop": 19700,
+      "slots": 3,
+      "resources": [
         {
-          "id": "prades",
-          "name": "Prades",
-          "lonLat": [
-            2.42,
-            42.62
-          ],
-          "pop": 19700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 4
-            }
-          ],
-          "note": "Conflent iron"
+          "id": "iron",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -50,116 +42,46 @@
       "id": "perpignan",
       "name": "Perpignan",
       "terrain": "mountains",
-      "capital": "perpignan",
-      "towns": [
-        {
-          "id": "elne",
-          "name": "Elne",
-          "lonLat": [
-            2.97,
-            42.6
-          ],
-          "pop": 33900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 3
-            }
-          ],
-          "note": "Ancient Illiberis, cathedral city"
-        },
-        {
-          "id": "perpignan",
-          "name": "Perpignan",
-          "lonLat": [
-            2.9,
-            42.7
-          ],
-          "pop": 29600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 3
-            }
-          ],
-          "note": "Roussillon village before its rise"
-        },
-        {
-          "id": "ille-sur-tet",
-          "name": "Ille-sur-Têt",
-          "lonLat": [
-            2.62,
-            42.67
-          ],
-          "pop": 19700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 3
-            }
-          ],
-          "note": "Têt valley"
-        },
-        {
-          "id": "ceret",
-          "name": "Céret",
-          "lonLat": [
-            2.75,
-            42.49
-          ],
-          "pop": 17500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Tech valley"
-        },
-        {
-          "id": "collioure",
-          "name": "Collioure",
-          "lonLat": [
-            3.08,
-            42.53
-          ],
-          "pop": 14200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "olive-oil",
-              "richness": 3
-            }
-          ],
-          "note": "Port of the Côte Vermeille"
-        }
+      "seat": [
+        2.9,
+        42.7
       ],
-      "landmarks": []
+      "pop": 114900,
+      "slots": 8,
+      "port": [
+        3.08,
+        42.53
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "olive-oil",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

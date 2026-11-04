@@ -9,138 +9,63 @@
       "id": "campobasso",
       "name": "Campobasso",
       "terrain": "hills",
-      "capital": "campobasso",
-      "towns": [
-        {
-          "id": "termoli",
-          "name": "Termoli",
-          "lonLat": [
-            14.99,
-            42
-          ],
-          "pop": 27100,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Adriatic fishing village"
-        },
-        {
-          "id": "larino",
-          "name": "Larino",
-          "lonLat": [
-            14.92,
-            41.8
-          ],
-          "pop": 27100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Larinum"
-        },
-        {
-          "id": "boiano",
-          "name": "Boiano",
-          "lonLat": [
-            14.47,
-            41.48
-          ],
-          "pop": 27100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Bovianum"
-        },
-        {
-          "id": "campobasso",
-          "name": "Campobasso",
-          "lonLat": [
-            14.66,
-            41.56
-          ],
-          "pop": 22400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Samnite hill town"
-        }
+      "seat": [
+        14.66,
+        41.56
       ],
-      "landmarks": []
+      "pop": 103700,
+      "slots": 6,
+      "port": [
+        14.99,
+        42
+      ],
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "wool",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "isernia",
       "name": "Isernia",
       "terrain": "hills",
-      "capital": "isernia",
-      "towns": [
+      "seat": [
+        14.23,
+        41.59
+      ],
+      "pop": 62700,
+      "slots": 4,
+      "resources": [
         {
-          "id": "isernia",
-          "name": "Isernia",
-          "lonLat": [
-            14.23,
-            41.59
-          ],
-          "pop": 35600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 1
-            }
-          ],
-          "note": "Aesernia"
+          "id": "olive-oil",
+          "richness": 3
         },
         {
-          "id": "venafro",
-          "name": "Venafro",
-          "lonLat": [
-            14.04,
-            41.48
-          ],
-          "pop": 27100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Venafrum"
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 1
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

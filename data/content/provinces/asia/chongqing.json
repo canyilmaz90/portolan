@@ -9,133 +9,40 @@
       "id": "chongqing",
       "name": "Chongqing",
       "terrain": "hills",
-      "capital": "chongqing",
-      "towns": [
+      "seat": [
+        106.55,
+        29.56
+      ],
+      "pop": 887600,
+      "slots": 9,
+      "resources": [
         {
-          "id": "hechuan",
-          "name": "Hechuan",
-          "lonLat": [
-            106.28,
-            29.97
-          ],
-          "pop": 181500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Hezhou, three rivers meet"
+          "id": "rice",
+          "richness": 4
         },
         {
-          "id": "chongqing",
-          "name": "Chongqing",
-          "lonLat": [
-            106.55,
-            29.56
-          ],
-          "pop": 161400,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Yuzhou, port on the Yangtze and Jialing confluence"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "jiangjin",
-          "name": "Jiangjin",
-          "lonLat": [
-            106.26,
-            29.29
-          ],
-          "pop": 161400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Yangtze port town"
+          "id": "iron",
+          "richness": 3
         },
         {
-          "id": "dazu",
-          "name": "Dazu",
-          "lonLat": [
-            105.72,
-            29.7
-          ],
-          "pop": 141200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Beishan carvings were already being cut"
+          "id": "salt",
+          "richness": 2
         },
         {
-          "id": "yongchuan",
-          "name": "Yongchuan",
-          "lonLat": [
-            105.93,
-            29.36
-          ],
-          "pop": 141200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Bamboo and rice basin"
+          "id": "stone",
+          "richness": 2
         },
         {
-          "id": "qijiang",
-          "name": "Qijiang",
-          "lonLat": [
-            106.65,
-            28.96
-          ],
-          "pop": 100900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 2
-            }
-          ],
-          "note": "Iron and coal in the south hills"
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "coal",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -155,298 +62,94 @@
       "id": "fuling",
       "name": "Fuling",
       "terrain": "hills",
-      "capital": "fuling",
-      "towns": [
-        {
-          "id": "fuling",
-          "name": "Fuling",
-          "lonLat": [
-            107.39,
-            29.7
-          ],
-          "pop": 181500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Fuzhou on the Wu River's mouth"
-        },
-        {
-          "id": "nanchuan",
-          "name": "Nanchuan",
-          "lonLat": [
-            107.1,
-            29.16
-          ],
-          "pop": 100900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "bauxite",
-              "richness": 3
-            }
-          ],
-          "note": "Jinfo Mountain forests and bauxite"
-        },
-        {
-          "id": "wulong",
-          "name": "Wulong",
-          "lonLat": [
-            107.76,
-            29.33
-          ],
-          "pop": 60500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Karst gorges on the Wu River"
-        }
+      "seat": [
+        107.39,
+        29.7
       ],
-      "landmarks": []
+      "pop": 342900,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 4
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "bauxite",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "qianjiang",
       "name": "Qianjiang",
       "terrain": "mountains",
-      "capital": "shizhu",
-      "towns": [
+      "seat": [
+        108.11,
+        30
+      ],
+      "pop": 121000,
+      "slots": 4,
+      "resources": [
         {
-          "id": "shizhu",
-          "name": "Shizhu",
-          "lonLat": [
-            108.11,
-            30
-          ],
-          "pop": 60500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Hill villages above the Yangtze"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "youyang",
-          "name": "Youyang",
-          "lonLat": [
-            108.77,
-            28.84
-          ],
-          "pop": 60500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "tea",
-              "richness": 2
-            }
-          ],
-          "note": "Tujia and Miao mountain valleys"
+          "id": "rice",
+          "richness": 2
+        },
+        {
+          "id": "tea",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "wanzhou",
       "name": "Wanzhou",
       "terrain": "mountains",
-      "capital": "wanzhou",
-      "towns": [
+      "seat": [
+        108.38,
+        30.81
+      ],
+      "pop": 736400,
+      "slots": 10,
+      "resources": [
         {
-          "id": "wanzhou",
-          "name": "Wanzhou",
-          "lonLat": [
-            108.38,
-            30.81
-          ],
-          "pop": 141200,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Wanzhou, Three Gorges river port"
+          "id": "rice",
+          "richness": 4
         },
         {
-          "id": "kaizhou",
-          "name": "Kaizhou",
-          "lonLat": [
-            108.39,
-            31.17
-          ],
-          "pop": 100900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Kaizhou, the northern Daba foothills"
+          "id": "salt",
+          "richness": 4
         },
         {
-          "id": "fengjie",
-          "name": "Fengjie",
-          "lonLat": [
-            109.46,
-            31.02
-          ],
-          "pop": 100900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Kuizhou, gateway to the Qutang Gorge"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "liangping",
-          "name": "Liangping",
-          "lonLat": [
-            107.8,
-            30.67
-          ],
-          "pop": 100900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            }
-          ],
-          "note": "Rich terraced fields"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "yunyang",
-          "name": "Yunyang",
-          "lonLat": [
-            108.69,
-            30.95
-          ],
-          "pop": 90800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Salt springs of Yun'an"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "zhongzhou",
-          "name": "Zhong",
-          "lonLat": [
-            108.04,
-            30.3
-          ],
-          "pop": 90800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Zhongzhou, orange groves on the Yangtze"
-        },
-        {
-          "id": "wushan-chongqing",
-          "name": "Wushan",
-          "lonLat": [
-            109.88,
-            31.07
-          ],
-          "pop": 60500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Wu Mountain beside the Wu Gorge"
-        },
-        {
-          "id": "wuxi",
-          "name": "Wuxi",
-          "lonLat": [
-            109.63,
-            31.4
-          ],
-          "pop": 50400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Daning's brine springs"
+          "id": "flax",
+          "richness": 2
         }
       ],
       "landmarks": [

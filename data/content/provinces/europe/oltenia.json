@@ -9,172 +9,78 @@
       "id": "craiova",
       "name": "Craiova",
       "terrain": "plains",
-      "capital": "craiova",
-      "towns": [
-        {
-          "id": "craiova",
-          "name": "Craiova",
-          "lonLat": [
-            23.8,
-            44.32
-          ],
-          "pop": 17600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Oltenia plain"
-        },
-        {
-          "id": "calafat",
-          "name": "Calafat",
-          "lonLat": [
-            22.93,
-            43.99
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Danube ford opposite Vidin"
-        },
-        {
-          "id": "bailesti",
-          "name": "Băilești",
-          "lonLat": [
-            23.35,
-            44.03
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Lowland lakes"
-        }
+      "seat": [
+        23.8,
+        44.32
       ],
-      "landmarks": []
+      "pop": 34600,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "gorj",
       "name": "Gorj",
       "terrain": "mountains",
-      "capital": "targu-jiu",
-      "towns": [
+      "seat": [
+        23.28,
+        45.04
+      ],
+      "pop": 17600,
+      "slots": 4,
+      "resources": [
         {
-          "id": "targu-jiu",
-          "name": "Târgu Jiu",
-          "lonLat": [
-            23.28,
-            45.04
-          ],
-          "pop": 11500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Jiu valley under the Carpathians"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "motru",
-          "name": "Motru",
-          "lonLat": [
-            22.99,
-            44.81
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Lignite beds, unmined"
+          "id": "coal",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "mehedinti",
       "name": "Mehedinți",
       "terrain": "mountains",
-      "capital": "drobeta-turnu-severin",
-      "towns": [
+      "seat": [
+        22.66,
+        44.635
+      ],
+      "pop": 31600,
+      "slots": 5,
+      "resources": [
         {
-          "id": "drobeta-turnu-severin",
-          "name": "Drobeta-Turnu Severin",
-          "lonLat": [
-            22.66,
-            44.635
-          ],
-          "pop": 23100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Roman bridge ruins, Danube Iron Gates"
+          "id": "fish",
+          "richness": 2
         },
         {
-          "id": "baia-de-arama",
-          "name": "Baia de Aramă",
-          "lonLat": [
-            22.83,
-            44.95
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 1
-            }
-          ],
-          "note": "Mehedinți mountains"
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "copper",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -194,52 +100,34 @@
       "id": "olt",
       "name": "Olt",
       "terrain": "plains",
-      "capital": "slatina",
-      "towns": [
-        {
-          "id": "slatina",
-          "name": "Slatina",
-          "lonLat": [
-            24.37,
-            44.43
-          ],
-          "pop": 11500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "On the Olt"
-        }
+      "seat": [
+        24.37,
+        44.43
       ],
-      "landmarks": []
+      "pop": 11500,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "valcea",
       "name": "Vâlcea",
       "terrain": "mountains",
-      "capital": "valcea-seat",
-      "towns": [
-        {
-          "id": "valcea-seat",
-          "name": "Vâlcea",
-          "lonLat": [
-            24.18,
-            45.1
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        24.18,
+        45.1
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

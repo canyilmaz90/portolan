@@ -9,112 +9,36 @@
       "id": "kathmandu",
       "name": "Kathmandu",
       "terrain": "hills",
-      "capital": "kathmandu",
-      "towns": [
+      "seat": [
+        85.31,
+        27.7
+      ],
+      "pop": 915200,
+      "slots": 9,
+      "resources": [
         {
-          "id": "kathmandu",
-          "name": "Kathmandu",
-          "lonLat": [
-            85.31,
-            27.7
-          ],
-          "pop": 264000,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "flax",
-              "richness": 1
-            }
-          ],
-          "note": "Yengal, trading city of the Newar valley"
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "patan-lalitpur",
-          "name": "Patan",
-          "lonLat": [
-            85.32,
-            27.67
-          ],
-          "pop": 220000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "copper",
-              "richness": 1
-            }
-          ],
-          "note": "Yala, city of metalworkers"
+          "id": "fruit",
+          "richness": 2
         },
         {
-          "id": "bhaktapur",
-          "name": "Bhaktapur",
-          "lonLat": [
-            85.43,
-            27.67
-          ],
-          "pop": 193600,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "stone",
-              "richness": 1
-            }
-          ],
-          "note": "Khwopa, rice and pottery"
+          "id": "timber",
+          "richness": 2
         },
         {
-          "id": "banepa",
-          "name": "Banepa",
-          "lonLat": [
-            85.52,
-            27.63
-          ],
-          "pop": 132000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Eastern gateway of the valley"
+          "id": "flax",
+          "richness": 1
         },
         {
-          "id": "nuwakot",
-          "name": "Nuwakot",
-          "lonLat": [
-            85.17,
-            27.91
-          ],
-          "pop": 105600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Fort on the road to Tibet"
+          "id": "copper",
+          "richness": 1
+        },
+        {
+          "id": "stone",
+          "richness": 1
         }
       ],
       "landmarks": [

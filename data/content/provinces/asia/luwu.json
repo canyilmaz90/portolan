@@ -3,99 +3,38 @@
   "id": "luwu",
   "name": "Luwu",
   "holder": "luwu",
-  "capital": "palopo",
+  "capital": "luwu",
   "counties": [
     {
       "id": "luwu",
       "name": "Luwu",
       "terrain": "mountains",
-      "capital": "palopo",
-      "towns": [
+      "seat": [
+        120.2,
+        -3
+      ],
+      "pop": 51000,
+      "slots": 7,
+      "port": [
+        120.2,
+        -3
+      ],
+      "resources": [
         {
-          "id": "palopo",
-          "name": "Palopo",
-          "lonLat": [
-            120.2,
-            -3
-          ],
-          "pop": 20400,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 4
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Luwu"
+          "id": "iron",
+          "richness": 5
         },
         {
-          "id": "masamba",
-          "name": "Masamba",
-          "lonLat": [
-            120.33,
-            -2.55
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Luwu Utara"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "malili",
-          "name": "Malili",
-          "lonLat": [
-            121.08,
-            -2.64
-          ],
-          "pop": 10200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 5
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Nickel"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "sorowako",
-          "name": "Sorowako",
-          "lonLat": [
-            121.35,
-            -2.53
-          ],
-          "pop": 6800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 5
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Lake Matano"
+          "id": "fish",
+          "richness": 3
         }
       ],
       "landmarks": [

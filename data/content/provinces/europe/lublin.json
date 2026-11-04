@@ -9,136 +9,84 @@
       "id": "chelm",
       "name": "Chełm",
       "terrain": "plains",
-      "capital": "chelm",
-      "towns": [
-        {
-          "id": "chelm",
-          "name": "Chełm",
-          "lonLat": [
-            23.47,
-            51.14
-          ],
-          "pop": 35900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Cherven towns, long contested between Poland and Rus"
-        }
+      "seat": [
+        23.47,
+        51.14
       ],
-      "landmarks": []
+      "pop": 35900,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "lublin",
       "name": "Lublin",
       "terrain": "plains",
-      "capital": "lublin",
-      "towns": [
+      "seat": [
+        22.57,
+        51.25
+      ],
+      "pop": 47900,
+      "slots": 5,
+      "resources": [
         {
-          "id": "lublin",
-          "name": "Lublin",
-          "lonLat": [
-            22.57,
-            51.25
-          ],
-          "pop": 35900,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Lublin"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "kazimierz",
-          "name": "Kazimierz Dolny",
-          "lonLat": [
-            21.97,
-            51.32
-          ],
-          "pop": 12000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Vistula crossing"
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "lukow",
       "name": "Łuków",
       "terrain": "plains",
-      "capital": "lukow-seat",
-      "towns": [
-        {
-          "id": "lukow-seat",
-          "name": "Łuków",
-          "lonLat": [
-            22.16,
-            51.89
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        22.16,
+        51.89
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "zamosc",
       "name": "Zamość",
       "terrain": "plains",
-      "capital": "zamosc",
-      "towns": [
-        {
-          "id": "zamosc",
-          "name": "Zamość",
-          "lonLat": [
-            23.25,
-            50.72
-          ],
-          "pop": 12000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        23.25,
+        50.72
       ],
-      "landmarks": []
+      "pop": 12000,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

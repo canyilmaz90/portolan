@@ -9,48 +9,20 @@
       "id": "bellary",
       "name": "Bellary",
       "terrain": "plateau",
-      "capital": "bellary",
-      "towns": [
+      "seat": [
+        76.92,
+        15.14
+      ],
+      "pop": 352000,
+      "slots": 5,
+      "resources": [
         {
-          "id": "bellary",
-          "name": "Bellary",
-          "lonLat": [
-            76.92,
-            15.14
-          ],
-          "pop": 176000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "iron",
+          "richness": 3
         },
         {
-          "id": "hosapete",
-          "name": "Hosapete",
-          "lonLat": [
-            76.39,
-            15.27
-          ],
-          "pop": 176000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 3
-            }
-          ],
-          "note": "Near the Tungabhadra, below Hampi's hills"
+          "id": "grain",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -70,140 +42,97 @@
       "id": "chitradurga",
       "name": "Chitradurga",
       "terrain": "plains",
-      "capital": "chitradurga-seat",
-      "towns": [
-        {
-          "id": "chitradurga-seat",
-          "name": "Chitradurga",
-          "lonLat": [
-            76.35,
-            14.21
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        76.35,
+        14.21
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "dharwad",
       "name": "Dharwad",
       "terrain": "plateau",
-      "capital": "dharwad",
-      "towns": [
-        {
-          "id": "dharwad",
-          "name": "Dharwad",
-          "lonLat": [
-            75,
-            15.46
-          ],
-          "pop": 158400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        75,
+        15.46
       ],
-      "landmarks": []
+      "pop": 158400,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "cotton",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "koppal",
       "name": "Koppal",
       "terrain": "plateau",
-      "capital": "gadag",
-      "towns": [
-        {
-          "id": "gadag",
-          "name": "Gadag",
-          "lonLat": [
-            75.62,
-            15.43
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "cotton",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Lakkundi's temple builders"
-        }
+      "seat": [
+        75.62,
+        15.43
       ],
-      "landmarks": []
+      "pop": 220000,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "cotton",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "raichur",
       "name": "Raichur",
       "terrain": "plateau",
-      "capital": "raichur",
-      "towns": [
-        {
-          "id": "raichur",
-          "name": "Raichur",
-          "lonLat": [
-            77.35,
-            16.2
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Doab fortress town"
-        }
+      "seat": [
+        77.35,
+        16.2
       ],
-      "landmarks": []
+      "pop": 220000,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "cotton",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "shimoga",
       "name": "Shimoga",
       "terrain": "hills",
-      "capital": "shivamogga",
-      "towns": [
-        {
-          "id": "shivamogga",
-          "name": "Shivamogga",
-          "lonLat": [
-            75.57,
-            13.93
-          ],
-          "pop": 158400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        75.57,
+        13.93
       ],
-      "landmarks": []
+      "pop": 158400,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

@@ -3,94 +3,34 @@
   "id": "igala-okun",
   "name": "Igala and Okun",
   "holder": null,
-  "capital": "idah",
+  "capital": "igala",
   "counties": [
     {
       "id": "abuja",
       "name": "Abuja",
       "terrain": "hills",
-      "capital": "abuja",
-      "towns": [
+      "seat": [
+        7.49,
+        9.06
+      ],
+      "pop": 97900,
+      "slots": 7,
+      "resources": [
         {
-          "id": "suleja",
-          "name": "Suleja",
-          "lonLat": [
-            7.21,
-            9.155
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "abuja",
-          "name": "Abuja",
-          "lonLat": [
-            7.49,
-            9.06
-          ],
-          "pop": 25800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Gbagyi villages beneath Aso Rock"
+          "id": "iron",
+          "richness": 2
         },
         {
-          "id": "kwali",
-          "name": "Kwali",
-          "lonLat": [
-            7.02,
-            8.88
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "fruit",
+          "richness": 2
         },
         {
-          "id": "kuje",
-          "name": "Kuje",
-          "lonLat": [
-            7.23,
-            8.88
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -120,69 +60,28 @@
       "id": "igala",
       "name": "Igala",
       "terrain": "plains",
-      "capital": "idah",
-      "towns": [
+      "seat": [
+        6.74,
+        6.73
+      ],
+      "pop": 103100,
+      "slots": 7,
+      "resources": [
         {
-          "id": "idah",
-          "name": "Idah",
-          "lonLat": [
-            6.74,
-            6.73
-          ],
-          "pop": 46400,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Igala kingdom's capital"
+          "id": "iron",
+          "richness": 4
         },
         {
-          "id": "anyigba",
-          "name": "Anyigba",
-          "lonLat": [
-            7.15,
-            7.49
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 3
-            }
-          ],
-          "note": "Okaba coal, of no use for centuries yet"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "ajaokuta",
-          "name": "Ajaokuta",
-          "lonLat": [
-            6.65,
-            7.57
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "coal",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -202,71 +101,30 @@
       "id": "okun",
       "name": "Okun",
       "terrain": "plains",
-      "capital": "lokoja",
-      "towns": [
-        {
-          "id": "okene",
-          "name": "Okene",
-          "lonLat": [
-            6.23,
-            7.55
-          ],
-          "pop": 36100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "kabba",
-          "name": "Kabba",
-          "lonLat": [
-            6.07,
-            7.83
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "lokoja",
-          "name": "Lokoja",
-          "lonLat": [
-            6.74,
-            7.8
-          ],
-          "pop": 25800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Niger-Benue confluence"
-        }
+      "seat": [
+        6.74,
+        7.8
       ],
-      "landmarks": []
+      "pop": 92800,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

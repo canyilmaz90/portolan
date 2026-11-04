@@ -9,341 +9,155 @@
       "id": "hasselt",
       "name": "Hasselt",
       "terrain": "plains",
-      "capital": "hasselt",
-      "towns": [
-        {
-          "id": "hasselt",
-          "name": "Hasselt",
-          "lonLat": [
-            5.34,
-            50.93
-          ],
-          "pop": 23700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Demer valley market"
-        },
-        {
-          "id": "maaseik",
-          "name": "Maaseik",
-          "lonLat": [
-            5.79,
-            51.1
-          ],
-          "pop": 12800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Maas crossing"
-        },
-        {
-          "id": "genk",
-          "name": "Genk",
-          "lonLat": [
-            5.5,
-            50.97
-          ],
-          "pop": 10900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 3
-            }
-          ],
-          "note": "Kempen heaths over coal"
-        },
-        {
-          "id": "bree",
-          "name": "Bree",
-          "lonLat": [
-            5.6,
-            51.14
-          ],
-          "pop": 9400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Heath"
-        }
+      "seat": [
+        5.34,
+        50.93
       ],
-      "landmarks": []
+      "pop": 56800,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "coal",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "huy",
       "name": "Huy",
       "terrain": "hills",
-      "capital": "waremme",
-      "towns": [
-        {
-          "id": "waremme",
-          "name": "Waremme",
-          "lonLat": [
-            5.25,
-            50.7
-          ],
-          "pop": 15800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 5
-            }
-          ],
-          "note": "Hesbaye breadbasket"
-        }
+      "seat": [
+        5.25,
+        50.7
       ],
-      "landmarks": []
+      "pop": 15800,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 5
+        }
+      ]
     },
     {
       "id": "liege",
       "name": "Liège",
       "terrain": "hills",
-      "capital": "liege",
-      "towns": [
+      "seat": [
+        5.57,
+        50.63
+      ],
+      "pop": 40200,
+      "slots": 5,
+      "resources": [
         {
-          "id": "liege",
-          "name": "Liège",
-          "lonLat": [
-            5.57,
-            50.63
-          ],
-          "pop": 24400,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 4
-            }
-          ],
-          "note": "Bishop Notger's fortified city"
+          "id": "coal",
+          "richness": 4
         },
         {
-          "id": "vise",
-          "name": "Visé",
-          "lonLat": [
-            5.7,
-            50.74
-          ],
-          "pop": 15800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Meuse crossing"
+          "id": "iron",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "tongeren",
       "name": "Tongeren",
       "terrain": "plains",
-      "capital": "tongeren",
-      "towns": [
+      "seat": [
+        5.46,
+        50.78
+      ],
+      "pop": 78800,
+      "slots": 5,
+      "resources": [
         {
-          "id": "tongeren",
-          "name": "Tongeren",
-          "lonLat": [
-            5.46,
-            50.78
-          ],
-          "pop": 39400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Atuatuca, oldest town of Belgium"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "sint-truiden",
-          "name": "Sint-Truiden",
-          "lonLat": [
-            5.19,
-            50.82
-          ],
-          "pop": 39400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Abbey of Saint Trudo"
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "verviers",
       "name": "Verviers",
       "terrain": "hills",
-      "capital": "stavelot",
-      "towns": [
-        {
-          "id": "stavelot",
-          "name": "Stavelot",
-          "lonLat": [
-            5.93,
-            50.39
-          ],
-          "pop": 23700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Abbey in the Ardennes"
-        },
-        {
-          "id": "malmedy",
-          "name": "Malmedy",
-          "lonLat": [
-            6.03,
-            50.43
-          ],
-          "pop": 18800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Twin abbey"
-        },
-        {
-          "id": "verviers",
-          "name": "Verviers",
-          "lonLat": [
-            5.86,
-            50.59
-          ],
-          "pop": 12800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Vesdre valley"
-        },
-        {
-          "id": "spa",
-          "name": "Spa",
-          "lonLat": [
-            5.86,
-            50.49
-          ],
-          "pop": 7900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Springs in the forests"
-        }
+      "seat": [
+        5.93,
+        50.39
       ],
-      "landmarks": []
+      "pop": 63200,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 4
+        },
+        {
+          "id": "wool",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "weert",
       "name": "Weert",
       "terrain": "hills",
-      "capital": "thorn",
-      "towns": [
-        {
-          "id": "thorn",
-          "name": "Thorn",
-          "lonLat": [
-            5.84,
-            51.16
-          ],
-          "pop": 12800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Abbey town"
-        }
+      "seat": [
+        5.84,
+        51.16
       ],
-      "landmarks": []
+      "pop": 12800,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

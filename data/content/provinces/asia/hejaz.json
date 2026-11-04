@@ -9,260 +9,102 @@
       "id": "al-ula",
       "name": "Al-Ula",
       "terrain": "hills",
-      "capital": "al-ula-seat",
-      "towns": [
-        {
-          "id": "al-ula-seat",
-          "name": "Al-Ula",
-          "lonLat": [
-            37.9,
-            26.46
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        37.9,
+        26.46
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "al-wajh",
       "name": "Al Wajh",
       "terrain": "desert",
-      "capital": "duba",
-      "towns": [
+      "seat": [
+        35.7,
+        27.35
+      ],
+      "pop": 4400,
+      "slots": 4,
+      "port": [
+        35.7,
+        27.35
+      ],
+      "resources": [
         {
-          "id": "duba",
-          "name": "Duba",
-          "lonLat": [
-            35.7,
-            27.35
-          ],
-          "pop": 2200,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Red Sea port facing Egypt"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "al-wajh",
-          "name": "Al-Wajh",
-          "lonLat": [
-            36.46,
-            26.24
-          ],
-          "pop": 2200,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Coral harbour of the northern Red Sea"
+          "id": "livestock",
+          "richness": 1
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "jeddah",
       "name": "Jeddah",
       "terrain": "desert",
-      "capital": "jeddah",
-      "towns": [
-        {
-          "id": "jeddah",
-          "name": "Jeddah",
-          "lonLat": [
-            39.17,
-            21.54
-          ],
-          "pop": 11000,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "pearls",
-              "richness": 1
-            }
-          ],
-          "note": "Pilgrim port on the Red Sea"
-        },
-        {
-          "id": "rabigh",
-          "name": "Rabigh",
-          "lonLat": [
-            39.03,
-            22.8
-          ],
-          "pop": 5500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Port at the Juhfa meeting point"
-        },
-        {
-          "id": "usfan",
-          "name": "Usfan",
-          "lonLat": [
-            39.37,
-            21.99
-          ],
-          "pop": 2200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 1
-            }
-          ],
-          "note": "A halting place on the Medina road"
-        }
+      "seat": [
+        39.17,
+        21.54
       ],
-      "landmarks": []
+      "pop": 18700,
+      "slots": 6,
+      "port": [
+        39.17,
+        21.54
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "pearls",
+          "richness": 1
+        },
+        {
+          "id": "fruit",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "jizan",
       "name": "Jizan",
       "terrain": "plains",
-      "capital": "jizan",
-      "towns": [
+      "seat": [
+        42.55,
+        16.89
+      ],
+      "pop": 30800,
+      "slots": 7,
+      "port": [
+        42.55,
+        16.89
+      ],
+      "resources": [
         {
-          "id": "sabya",
-          "name": "Sabya",
-          "lonLat": [
-            42.63,
-            17.15
-          ],
-          "pop": 11000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Sorghum and cotton plain"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "jizan",
-          "name": "Jizan",
-          "lonLat": [
-            42.55,
-            16.89
-          ],
-          "pop": 8800,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Red Sea port of the Tihama"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "abu-arish",
-          "name": "Abu Arish",
-          "lonLat": [
-            42.83,
-            16.97
-          ],
-          "pop": 5500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ]
+          "id": "cotton",
+          "richness": 2
         },
         {
-          "id": "samtah",
-          "name": "Samtah",
-          "lonLat": [
-            42.94,
-            16.6
-          ],
-          "pop": 3300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "farasan",
-          "name": "Farasan",
-          "lonLat": [
-            42.1,
-            16.7
-          ],
-          "pop": 2200,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "pearls",
-              "richness": 2
-            }
-          ],
-          "note": "Red Sea island"
+          "id": "pearls",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -282,28 +124,20 @@
       "id": "mecca",
       "name": "Mecca",
       "terrain": "desert",
-      "capital": "mecca",
-      "towns": [
+      "seat": [
+        39.83,
+        21.42
+      ],
+      "pop": 44200,
+      "slots": 6,
+      "resources": [
         {
-          "id": "mecca",
-          "name": "Mecca",
-          "lonLat": [
-            39.83,
-            21.42
-          ],
-          "pop": 44200,
-          "slots": 8,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Makkah, the holiest city of Islam, fed by pilgrims"
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -333,86 +167,32 @@
       "id": "medina",
       "name": "Medina",
       "terrain": "desert",
-      "capital": "medina",
-      "towns": [
+      "seat": [
+        39.61,
+        24.47
+      ],
+      "pop": 41900,
+      "slots": 8,
+      "resources": [
         {
-          "id": "medina",
-          "name": "Medina",
-          "lonLat": [
-            39.61,
-            24.47
-          ],
-          "pop": 33100,
-          "slots": 7,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Al-Madinah al-Munawwarah, the Prophet's city and tomb"
+          "id": "gold",
+          "richness": 4
         },
         {
-          "id": "khaybar",
-          "name": "Khaybar",
-          "lonLat": [
-            39.3,
-            25.7
-          ],
-          "pop": 4400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Oasis of date palms and fortresses"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "mahd",
-          "name": "Mahd adh-Dhahab",
-          "lonLat": [
-            40.86,
-            23.5
-          ],
-          "pop": 3300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 4
-            },
-            {
-              "id": "silver",
-              "richness": 2
-            }
-          ],
-          "note": "Caliphs' gold mine, the Cradle of Gold"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "ais",
-          "name": "Al-Ays",
-          "lonLat": [
-            38.99,
-            26
-          ],
-          "pop": 1100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "silver",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -432,79 +212,53 @@
       "id": "midian",
       "name": "Midian",
       "terrain": "desert",
-      "capital": "tabuk-hejaz",
-      "towns": [
-        {
-          "id": "tabuk-hejaz",
-          "name": "Tabuk",
-          "lonLat": [
-            36.57,
-            28.38
-          ],
-          "pop": 4400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Oasis on the Syria road"
-        }
+      "seat": [
+        36.57,
+        28.38
       ],
-      "landmarks": []
+      "pop": 4400,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "qunfudhah",
       "name": "Qunfudhah",
       "terrain": "hills",
-      "capital": "qunfudhah-seat",
-      "towns": [
-        {
-          "id": "qunfudhah-seat",
-          "name": "Qunfudhah",
-          "lonLat": [
-            41.61,
-            19.42
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        41.61,
+        19.42
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "tabuk",
       "name": "Tabuk",
       "terrain": "desert",
-      "capital": "tayma",
-      "towns": [
+      "seat": [
+        38.55,
+        27.63
+      ],
+      "pop": 3300,
+      "slots": 3,
+      "resources": [
         {
-          "id": "tayma",
-          "name": "Tayma",
-          "lonLat": [
-            38.55,
-            27.63
-          ],
-          "pop": 3300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Ancient oasis of the Babylonian king Nabonidus"
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -524,111 +278,28 @@
       "id": "taif",
       "name": "Taif",
       "terrain": "mountains",
-      "capital": "taif",
-      "towns": [
+      "seat": [
+        40.42,
+        21.27
+      ],
+      "pop": 18700,
+      "slots": 7,
+      "port": [
+        40.27,
+        20.15
+      ],
+      "resources": [
         {
-          "id": "taif",
-          "name": "Taif",
-          "lonLat": [
-            40.42,
-            21.27
-          ],
-          "pop": 8800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Hill garden city of the Hejaz, roses and grapes"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "layth",
-          "name": "Al Lith",
-          "lonLat": [
-            40.27,
-            20.15
-          ],
-          "pop": 3300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Red Sea coast village"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "ranyah",
-          "name": "Ranyah",
-          "lonLat": [
-            41.9,
-            21.26
-          ],
-          "pop": 2200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Oasis in Wadi Ranyah"
-        },
-        {
-          "id": "turabah",
-          "name": "Turabah",
-          "lonLat": [
-            41.65,
-            21.21
-          ],
-          "pop": 2200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "khurma",
-          "name": "Khurma",
-          "lonLat": [
-            42.04,
-            21.91
-          ],
-          "pop": 2200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "fish",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -648,74 +319,30 @@
       "id": "yanbu",
       "name": "Yanbu",
       "terrain": "desert",
-      "capital": "yanbu",
-      "towns": [
-        {
-          "id": "yanbu",
-          "name": "Yanbu",
-          "lonLat": [
-            38.06,
-            24.09
-          ],
-          "pop": 5500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Yanbu al-Bahr, port of Medina"
-        },
-        {
-          "id": "yanbu-nakhl",
-          "name": "Yanbu an-Nakhl",
-          "lonLat": [
-            38.2,
-            24.14
-          ],
-          "pop": 3300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Palm oasis inland from the port"
-        },
-        {
-          "id": "badr",
-          "name": "Badr",
-          "lonLat": [
-            38.94,
-            23.915
-          ],
-          "pop": 2200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Site of the first battle of Islam"
-        }
+      "seat": [
+        38.06,
+        24.09
       ],
-      "landmarks": []
+      "pop": 11000,
+      "slots": 5,
+      "port": [
+        38.06,
+        24.09
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

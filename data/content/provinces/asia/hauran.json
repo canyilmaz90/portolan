@@ -3,118 +3,30 @@
   "id": "hauran",
   "name": "Hauran",
   "holder": "mamluks",
-  "capital": "daraa",
+  "capital": "hauran",
   "counties": [
     {
       "id": "ajloun",
       "name": "Ajloun",
       "terrain": "hills",
-      "capital": "ajloun",
-      "towns": [
+      "seat": [
+        35.75,
+        32.33
+      ],
+      "pop": 43000,
+      "slots": 7,
+      "resources": [
         {
-          "id": "irbid",
-          "name": "Irbid",
-          "lonLat": [
-            35.85,
-            32.55
-          ],
-          "pop": 16600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Arbela of the Decapolis"
+          "id": "olive-oil",
+          "richness": 3
         },
         {
-          "id": "jerash",
-          "name": "Jerash",
-          "lonLat": [
-            35.89,
-            32.28
-          ],
-          "pop": 11000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Gerasa, a shrunken Roman city of the Decapolis"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "ajloun",
-          "name": "Ajloun",
-          "lonLat": [
-            35.75,
-            32.33
-          ],
-          "pop": 6600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Forested hills above the Jordan Valley"
-        },
-        {
-          "id": "pella",
-          "name": "Pella",
-          "lonLat": [
-            35.62,
-            32.45
-          ],
-          "pop": 5500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Fihl, a Jordan Valley town of banana and cane"
-        },
-        {
-          "id": "umm-qais",
-          "name": "Umm Qais",
-          "lonLat": [
-            35.68,
-            32.65
-          ],
-          "pop": 3300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Gadara, above the Yarmuk"
+          "id": "grain",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -134,109 +46,32 @@
       "id": "hauran",
       "name": "Hauran",
       "terrain": "plains",
-      "capital": "daraa",
-      "towns": [
+      "seat": [
+        36.1,
+        32.62
+      ],
+      "pop": 216400,
+      "slots": 8,
+      "resources": [
         {
-          "id": "bosra",
-          "name": "Bosra",
-          "lonLat": [
-            36.48,
-            32.52
-          ],
-          "pop": 77300,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 3
-            }
-          ],
-          "note": "Busra, a great basalt city of the Hauran"
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "daraa",
-          "name": "Daraa",
-          "lonLat": [
-            36.1,
-            32.62
-          ],
-          "pop": 58000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Adhri'at, the Hauran's granary"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "nawa",
-          "name": "Nawa",
-          "lonLat": [
-            36.04,
-            32.89
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "stone",
+          "richness": 3
         },
         {
-          "id": "izra",
-          "name": "Izra",
-          "lonLat": [
-            36.25,
-            32.86
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ]
+          "id": "wine",
+          "richness": 2
         },
         {
-          "id": "quneitra",
-          "name": "Quneitra",
-          "lonLat": [
-            35.82,
-            33.13
-          ],
-          "pop": 19300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "fruit",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -256,182 +91,57 @@
       "id": "mafraq",
       "name": "Mafraq",
       "terrain": "steppe",
-      "capital": "mafraq",
-      "towns": [
-        {
-          "id": "mafraq",
-          "name": "Mafraq",
-          "lonLat": [
-            36.21,
-            32.34
-          ],
-          "pop": 4400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Bedouin grazing and wheat on the Hauran edge"
-        },
-        {
-          "id": "ramtha",
-          "name": "Ramtha",
-          "lonLat": [
-            36.085,
-            32.515
-          ],
-          "pop": 4400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "umm-al-jimal",
-          "name": "Umm al-Jimal",
-          "lonLat": [
-            36.37,
-            32.33
-          ],
-          "pop": 3300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Black basalt town of the Hauran steppe"
-        },
-        {
-          "id": "azraq",
-          "name": "Azraq",
-          "lonLat": [
-            36.855,
-            31.965
-          ],
-          "pop": 1100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Oasis in the eastern desert"
-        }
+      "seat": [
+        36.21,
+        32.34
       ],
-      "landmarks": []
+      "pop": 13200,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "suwayda",
       "name": "Suwayda",
       "terrain": "hills",
-      "capital": "suwayda",
-      "towns": [
+      "seat": [
+        36.57,
+        32.71
+      ],
+      "pop": 112100,
+      "slots": 7,
+      "resources": [
         {
-          "id": "suwayda",
-          "name": "Suwayda",
-          "lonLat": [
-            36.57,
-            32.71
-          ],
-          "pop": 38600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Dionysias, a basalt town of the Jebel Druze"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "shahba",
-          "name": "Shahba",
-          "lonLat": [
-            36.62,
-            32.85
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 3
-            }
-          ],
-          "note": "Philippopolis, built by the Arab emperor Philip"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "salkhad",
-          "name": "Salkhad",
-          "lonLat": [
-            36.71,
-            32.49
-          ],
-          "pop": 27100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "stone",
+          "richness": 3
         },
         {
-          "id": "qanawat",
-          "name": "Qanawat",
-          "lonLat": [
-            36.61,
-            32.74
-          ],
-          "pop": 15500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 3
-            }
-          ],
-          "note": "Canatha, Roman ruin among vineyards"
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 3
         }
       ],
       "landmarks": [

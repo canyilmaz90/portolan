@@ -3,114 +3,34 @@
   "id": "itza",
   "name": "Itzá Petén",
   "holder": "itza",
-  "capital": "flores-guatemala",
+  "capital": "itza",
   "counties": [
     {
       "id": "itza",
       "name": "Itzá",
       "terrain": "jungle",
-      "capital": "flores-guatemala",
-      "towns": [
+      "seat": [
+        -89.89,
+        16.93
+      ],
+      "pop": 128500,
+      "slots": 9,
+      "resources": [
         {
-          "id": "tikal-guatemala",
-          "name": "Tikal",
-          "lonLat": [
-            -89.62,
-            17.22
-          ],
-          "pop": 45900,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 2
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Once the greatest Maya capital, now a lingering shadow"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "flores-guatemala",
-          "name": "Flores",
-          "lonLat": [
-            -89.89,
-            16.93
-          ],
-          "pop": 27500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Island on Lake Petén Itzá, later the Itzá capital Nojpetén"
+          "id": "fish",
+          "richness": 2
         },
         {
-          "id": "yaxha-guatemala",
-          "name": "Yaxhá",
-          "lonLat": [
-            -89.4,
-            17.07
-          ],
-          "pop": 22900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Lakeside city of Petén"
+          "id": "maize",
+          "richness": 2
         },
         {
-          "id": "uaxactun-guatemala",
-          "name": "Uaxactún",
-          "lonLat": [
-            -89.63,
-            17.4
-          ],
-          "pop": 18400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Old rival of Tikal"
-        },
-        {
-          "id": "poptun-guatemala",
-          "name": "Poptún",
-          "lonLat": [
-            -89.42,
-            16.33
-          ],
-          "pop": 13800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Mountain pine ridge"
+          "id": "stone",
+          "richness": 2
         }
       ],
       "landmarks": [

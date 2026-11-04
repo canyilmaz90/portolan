@@ -3,151 +3,63 @@
   "id": "south-sulawesi",
   "name": "South Sulawesi Highlands",
   "holder": null,
-  "capital": "sengkang",
+  "capital": "wajo",
   "counties": [
     {
       "id": "mandar",
       "name": "Mandar",
       "terrain": "mountains",
-      "capital": "polewali",
-      "towns": [
-        {
-          "id": "polewali",
-          "name": "Polewali",
-          "lonLat": [
-            119.35,
-            -3.43
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Mandar"
-        },
-        {
-          "id": "majene",
-          "name": "Majene",
-          "lonLat": [
-            118.965,
-            -3.54
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Sailors"
-        },
-        {
-          "id": "mamuju",
-          "name": "Mamuju",
-          "lonLat": [
-            118.89,
-            -2.67
-          ],
-          "pop": 10200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Coast"
-        }
+      "seat": [
+        119.35,
+        -3.43
       ],
-      "landmarks": []
+      "pop": 37400,
+      "slots": 6,
+      "port": [
+        119.35,
+        -3.43
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "gold",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "toraja",
       "name": "Toraja",
       "terrain": "mountains",
-      "capital": "rantepao",
-      "towns": [
+      "seat": [
+        119.9,
+        -2.97
+      ],
+      "pop": 56100,
+      "slots": 6,
+      "resources": [
         {
-          "id": "rantepao",
-          "name": "Rantepao",
-          "lonLat": [
-            119.9,
-            -2.97
-          ],
-          "pop": 25500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 4
-            }
-          ],
-          "note": "Toraja"
+          "id": "livestock",
+          "richness": 4
         },
         {
-          "id": "makale",
-          "name": "Makale",
-          "lonLat": [
-            119.85,
-            -3.1
-          ],
-          "pop": 20400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Toraja"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "enrekang",
-          "name": "Enrekang",
-          "lonLat": [
-            119.77,
-            -3.56
-          ],
-          "pop": 10200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "coffee",
-              "richness": 3
-            }
-          ],
-          "note": "Highland"
+          "id": "coffee",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -167,92 +79,28 @@
       "id": "wajo",
       "name": "Wajo",
       "terrain": "plains",
-      "capital": "sengkang",
-      "towns": [
+      "seat": [
+        120.03,
+        -4.13
+      ],
+      "pop": 90000,
+      "slots": 8,
+      "port": [
+        119.605,
+        -3.94
+      ],
+      "resources": [
         {
-          "id": "sengkang",
-          "name": "Sengkang",
-          "lonLat": [
-            120.03,
-            -4.13
-          ],
-          "pop": 33900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 4
-            }
-          ],
-          "note": "Wajo"
+          "id": "rice",
+          "richness": 4
         },
         {
-          "id": "watansoppeng",
-          "name": "Watansoppeng",
-          "lonLat": [
-            119.88,
-            -4.35
-          ],
-          "pop": 25500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Soppeng"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "pinrang",
-          "name": "Pinrang",
-          "lonLat": [
-            119.65,
-            -3.79
-          ],
-          "pop": 17000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Plain"
-        },
-        {
-          "id": "parepare",
-          "name": "Parepare",
-          "lonLat": [
-            119.605,
-            -3.94
-          ],
-          "pop": 13600,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Port"
+          "id": "livestock",
+          "richness": 3
         }
       ],
       "landmarks": [

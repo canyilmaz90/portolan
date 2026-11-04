@@ -3,172 +3,111 @@
   "id": "inaba",
   "name": "Inaba",
   "holder": "yamana",
-  "capital": "tottori",
+  "capital": "inaba",
   "counties": [
     {
       "id": "bingo",
       "name": "Bingo",
       "terrain": "hills",
-      "capital": "fukuyama",
-      "towns": [
-        {
-          "id": "fukuyama",
-          "name": "Fukuyama",
-          "lonLat": [
-            133.36,
-            34.49
-          ],
-          "pop": 108800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Bingo"
-        },
-        {
-          "id": "onomichi",
-          "name": "Onomichi",
-          "lonLat": [
-            133.2,
-            34.41
-          ],
-          "pop": 87000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Shipping and salt on the Inland Sea"
-        },
-        {
-          "id": "miyoshi",
-          "name": "Miyoshi",
-          "lonLat": [
-            132.85,
-            34.8
-          ],
-          "pop": 65300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        133.36,
+        34.49
       ],
-      "landmarks": []
+      "pop": 261100,
+      "slots": 6,
+      "port": [
+        133.36,
+        34.49
+      ],
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "hoki",
       "name": "Hōki",
       "terrain": "plains",
-      "capital": "yonago",
-      "towns": [
-        {
-          "id": "yonago",
-          "name": "Yonago",
-          "lonLat": [
-            133.33,
-            35.43
-          ],
-          "pop": 87000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Hoki, tatara ironworks"
-        }
+      "seat": [
+        133.33,
+        35.43
       ],
-      "landmarks": []
+      "pop": 87000,
+      "slots": 3,
+      "port": [
+        133.33,
+        35.43
+      ],
+      "resources": [
+        {
+          "id": "iron",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "inaba",
       "name": "Inaba",
       "terrain": "plains",
-      "capital": "tottori",
-      "towns": [
-        {
-          "id": "tottori",
-          "name": "Tottori",
-          "lonLat": [
-            134.24,
-            35.5
-          ],
-          "pop": 108800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Inaba's sand dunes"
-        }
+      "seat": [
+        134.24,
+        35.5
       ],
-      "landmarks": []
+      "pop": 108800,
+      "slots": 3,
+      "port": [
+        134.24,
+        35.5
+      ],
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "tajima",
       "name": "Tajima",
       "terrain": "hills",
-      "capital": "toyooka",
-      "towns": [
-        {
-          "id": "toyooka",
-          "name": "Toyooka",
-          "lonLat": [
-            134.82,
-            35.54
-          ],
-          "pop": 65300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            }
-          ],
-          "note": "Tajima's coast"
-        }
+      "seat": [
+        134.82,
+        35.54
       ],
-      "landmarks": []
+      "pop": 65300,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "silk",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

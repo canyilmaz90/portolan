@@ -3,77 +3,28 @@
   "id": "kaffa",
   "name": "Kaffa",
   "holder": "kaffa",
-  "capital": "bonga",
+  "capital": "kaffa",
   "counties": [
     {
       "id": "kaffa",
       "name": "Kaffa",
       "terrain": "forest",
-      "capital": "bonga",
-      "towns": [
-        {
-          "id": "bonga",
-          "name": "Bonga",
-          "lonLat": [
-            36.24,
-            7.27
-          ],
-          "pop": 53200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "coffee",
-              "richness": 5
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Kingdom of Kaffa, home of wild coffee"
-        },
-        {
-          "id": "masha",
-          "name": "Masha",
-          "lonLat": [
-            35.48,
-            7.74
-          ],
-          "pop": 31900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "coffee",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "tepi",
-          "name": "Tepi",
-          "lonLat": [
-            35.42,
-            7.2
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "coffee",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        36.24,
+        7.27
       ],
-      "landmarks": []
+      "pop": 106400,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "coffee",
+          "richness": 5
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

@@ -3,134 +3,34 @@
   "id": "cameroon-coast",
   "name": "Cameroon Coast and Grassfields",
   "holder": null,
-  "capital": "bamenda",
+  "capital": "grassfields",
   "counties": [
     {
       "id": "grassfields",
       "name": "Grassfields",
       "terrain": "mountains",
-      "capital": "bamenda",
-      "towns": [
+      "seat": [
+        10.16,
+        5.96
+      ],
+      "pop": 351000,
+      "slots": 9,
+      "resources": [
         {
-          "id": "bafoussam",
-          "name": "Bafoussam",
-          "lonLat": [
-            10.42,
-            5.48
-          ],
-          "pop": 85100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "foumban",
-          "name": "Foumban",
-          "lonLat": [
-            10.9,
-            5.72
-          ],
-          "pop": 63800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "bamenda",
-          "name": "Bamenda",
-          "lonLat": [
-            10.16,
-            5.96
-          ],
-          "pop": 53200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Chiefdoms of the Grassfields"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "dschang",
-          "name": "Dschang",
-          "lonLat": [
-            10.07,
-            5.45
-          ],
-          "pop": 53200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "bafut",
-          "name": "Bafut",
-          "lonLat": [
-            10.1,
-            6.09
-          ],
-          "pop": 53200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "kumbo",
-          "name": "Kumbo",
-          "lonLat": [
-            10.68,
-            6.2
-          ],
-          "pop": 42500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "iron",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -160,222 +60,65 @@
       "id": "littoral",
       "name": "Littoral",
       "terrain": "jungle",
-      "capital": "douala",
-      "towns": [
-        {
-          "id": "douala",
-          "name": "Douala",
-          "lonLat": [
-            9.7,
-            4.05
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Wouri estuary, home of the Sawa"
-        },
-        {
-          "id": "edea",
-          "name": "Edéa",
-          "lonLat": [
-            10.13,
-            3.8
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Sanaga falls"
-        },
-        {
-          "id": "nkongsamba",
-          "name": "Nkongsamba",
-          "lonLat": [
-            9.94,
-            4.95
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "mbanga",
-          "name": "Mbanga",
-          "lonLat": [
-            9.57,
-            4.5
-          ],
-          "pop": 12800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "yabassi",
-          "name": "Yabassi",
-          "lonLat": [
-            9.97,
-            4.46
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        9.7,
+        4.05
       ],
-      "landmarks": []
+      "pop": 72300,
+      "slots": 7,
+      "port": [
+        9.7,
+        4.05
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "southwest-cameroon",
       "name": "Southwest",
       "terrain": "mountains",
-      "capital": "buea",
-      "towns": [
+      "seat": [
+        9.24,
+        4.15
+      ],
+      "pop": 51000,
+      "slots": 7,
+      "port": [
+        9.2,
+        4.02
+      ],
+      "resources": [
         {
-          "id": "kumba",
-          "name": "Kumba",
-          "lonLat": [
-            9.45,
-            4.64
-          ],
-          "pop": 12800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "buea",
-          "name": "Buea",
-          "lonLat": [
-            9.24,
-            4.15
-          ],
-          "pop": 10600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Slopes of Mount Cameroon"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "mamfe",
-          "name": "Mamfe",
-          "lonLat": [
-            9.29,
-            5.76
-          ],
-          "pop": 10600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ]
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "limbe",
-          "name": "Limbe",
-          "lonLat": [
-            9.2,
-            4.02
-          ],
-          "pop": 8500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "tiko",
-          "name": "Tiko",
-          "lonLat": [
-            9.36,
-            4.08
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ]
+          "id": "fish",
+          "richness": 3
         }
       ],
       "landmarks": [

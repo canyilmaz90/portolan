@@ -3,117 +3,82 @@
   "id": "burghausen",
   "name": "Rentamt Burghausen",
   "holder": "hre",
-  "capital": "passau-innviertel",
+  "capital": "braunau",
   "counties": [
     {
       "id": "braunau",
       "name": "Braunau",
       "terrain": "hills",
-      "capital": "passau-innviertel",
-      "towns": [
-        {
-          "id": "passau-innviertel",
-          "name": "Passau Innviertel",
-          "lonLat": [
-            13.46,
-            48.25
-          ],
-          "pop": 30100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Inn valley farmland"
-        }
+      "seat": [
+        13.46,
+        48.25
       ],
-      "landmarks": []
+      "pop": 30100,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "burghausen",
       "name": "Burghausen",
       "terrain": "plains",
-      "capital": "burghausen-seat",
-      "towns": [
-        {
-          "id": "burghausen-seat",
-          "name": "Burghausen",
-          "lonLat": [
-            12.49,
-            48.26
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        12.49,
+        48.26
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "kufstein",
       "name": "Kufstein",
       "terrain": "mountains",
-      "capital": "kufstein",
-      "towns": [
-        {
-          "id": "kufstein",
-          "name": "Kufstein",
-          "lonLat": [
-            12.17,
-            47.58
-          ],
-          "pop": 15000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Inn valley frontier with Bavaria"
-        }
+      "seat": [
+        12.17,
+        47.58
       ],
-      "landmarks": []
+      "pop": 15000,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "traunstein",
       "name": "Traunstein",
       "terrain": "hills",
-      "capital": "burghausen",
-      "towns": [
-        {
-          "id": "burghausen",
-          "name": "Burghausen",
-          "lonLat": [
-            12.69,
-            48.04
-          ],
-          "pop": 25900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        12.69,
+        48.04
       ],
-      "landmarks": []
+      "pop": 25900,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

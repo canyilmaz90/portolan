@@ -2,10 +2,10 @@
 // - every content province is a playable map region of the same name, with exactly the map's subregions as its
 //   counties (same ids and names: counties are drawn on the map, described in content); with `complete`, every
 //   playable map region has its province;
-// - every town and landmark lies inside its county's land, and a port is on the sea (its county has a coast and it
-//   is within PORT_KM of coastal waters);
+// - every county's seat, harbor and landmarks lie inside its land, and a harbor is on the sea (its county has a coast
+//   and it is within PORT_KM of coastal waters);
 // - every resource can be produced by some building.
-// Warnings are for gaps that are fine while the world is being authored: a resource no town has yet.
+// Warnings are for gaps that are fine while the world is being authored: a resource no county has yet.
 
 import type { Feature, MultiPolygon, Polygon } from "geojson";
 import { feature } from "topojson-client";
@@ -14,7 +14,7 @@ import type { MapMeta } from "../map/meta.ts";
 import { containsPoint, polygonsOf } from "../map/geom.ts";
 import type { Content } from "./load.ts";
 
-/** How far a port may be from the sea (the edge of coastal waters), km: far enough for the great river and estuary ports (London, Bruges, Lübeck, Seville). */
+/** How far a harbor may be from the sea (the edge of coastal waters), km: far enough for the great river and estuary ports (London, Bruges, Lübeck, Seville). */
 const PORT_KM = 25;
 
 export function contentProblems(world: Content, meta: MapMeta, topo: Topology, complete = true): { errors: string[]; warnings: string[] } {
@@ -46,15 +46,20 @@ export function contentProblems(world: Content, meta: MapMeta, topo: Topology, c
       }
       if (onMapSub.name !== county.name) errors.push(`county "${county.id}" is "${county.name}" here but "${onMapSub.name}" on the map`);
       const shape = shapes.get(county.id)!;
-      for (const place of [...county.towns, ...(county.landmarks ?? [])]) {
+      const places = [
+        { id: `${county.id}'s seat`, lonLat: county.seat },
+        ...(county.port ? [{ id: `${county.id}'s harbor`, lonLat: county.port }] : []),
+        ...(county.landmarks ?? []),
+      ];
+      for (const place of places) {
         if (containsPoint(shape, place.lonLat)) continue;
         const near = nearestInside(shape, place.lonLat);
         errors.push(`"${place.id}" at [${place.lonLat.join(", ")}] is outside ${county.name} (${province.name})${near ? `; the nearest point inside is [${near.join(", ")}]` : ""}`);
       }
-      for (const town of county.towns.filter((x) => x.port)) {
-        const km = toSea(town.lonLat);
-        if (!onMapSub.coastal) errors.push(`port "${town.id}" is in ${county.name}, which has no coast`);
-        else if (km > PORT_KM) errors.push(`port "${town.id}" at [${town.lonLat.join(", ")}] is ${Math.round(km)} km from the sea`);
+      if (county.port) {
+        const km = toSea(county.port);
+        if (!onMapSub.coastal) errors.push(`${county.name} has a harbor but no coast`);
+        else if (km > PORT_KM) errors.push(`${county.name}'s harbor at [${county.port.join(", ")}] is ${Math.round(km)} km from the sea`);
       }
     }
   }
@@ -85,13 +90,13 @@ export function contentProblems(world: Content, meta: MapMeta, topo: Topology, c
   }
   const produced = new Set(world.buildingIds.flatMap((b) => world.buildings[b]!.produces?.resource ?? []));
   for (const r of world.resourceIds) if (!produced.has(r)) errors.push(`no building produces resource "${r}"`);
-  const found = new Set(world.townIds.flatMap((s) => (world.towns[s]!.resources ?? []).map((r) => r.id)));
+  const found = new Set(world.countyIds.flatMap((c) => (world.counties[c]!.resources ?? []).map((r) => r.id)));
   const missing = world.resourceIds.filter((r) => !found.has(r));
-  if (missing.length > 0) warnings.push(`no town has ${missing.join(", ")} yet`);
+  if (missing.length > 0) warnings.push(`no county has ${missing.join(", ")} yet`);
   return { errors, warnings };
 }
 
-/** The nearest point inside a shape on a 0.005° grid within 0.15° (about 15 km), for fixing a town that's just outside. */
+/** The nearest point inside a shape on a 0.005° grid within 0.15° (about 15 km), for fixing a place that's just outside. */
 function nearestInside(shape: Polygon | MultiPolygon, [lon, lat]: readonly number[]): [number, number] | null {
   let best: { p: [number, number]; d: number } | null = null;
   for (let j = -30; j <= 30; j++) {

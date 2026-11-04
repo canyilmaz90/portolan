@@ -3,205 +3,67 @@
   "id": "akan-forest",
   "name": "Akan Forest",
   "holder": null,
-  "capital": "kumasi",
+  "capital": "ashanti",
   "counties": [
     {
       "id": "akyem",
       "name": "Akyem",
       "terrain": "plains",
-      "capital": "kibi",
-      "towns": [
-        {
-          "id": "kibi",
-          "name": "Kibi",
-          "lonLat": [
-            -0.55,
-            6.17
-          ],
-          "pop": 31900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Akyem Abuakwa gold-bearing hills"
-        },
-        {
-          "id": "nsawam",
-          "name": "Nsawam",
-          "lonLat": [
-            -0.35,
-            5.81
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "koforidua",
-          "name": "Koforidua",
-          "lonLat": [
-            -0.26,
-            6.09
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -0.55,
+        6.17
       ],
-      "landmarks": []
+      "pop": 74500,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "gold",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "ashanti",
       "name": "Ashanti",
       "terrain": "forest",
-      "capital": "kumasi",
-      "towns": [
+      "seat": [
+        -1.62,
+        6.69
+      ],
+      "pop": 151000,
+      "slots": 9,
+      "resources": [
         {
-          "id": "kumasi",
-          "name": "Kumasi",
-          "lonLat": [
-            -1.62,
-            6.69
-          ],
-          "pop": 42500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Forest land of the Akan, where Asante later rose"
+          "id": "gold",
+          "richness": 5
         },
         {
-          "id": "obuasi",
-          "name": "Obuasi",
-          "lonLat": [
-            -1.67,
-            6.2
-          ],
-          "pop": 31900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 5
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Richest gold belt of the forest"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "konongo",
-          "name": "Konongo",
-          "lonLat": [
-            -1.22,
-            6.62
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ]
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "ejisu",
-          "name": "Ejisu",
-          "lonLat": [
-            -1.46,
-            6.73
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "fruit",
+          "richness": 2
         },
         {
-          "id": "bekwai",
-          "name": "Bekwai",
-          "lonLat": [
-            -1.58,
-            6.45
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "mampong",
-          "name": "Mampong",
-          "lonLat": [
-            -1.4,
-            7.06
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ]
+          "id": "livestock",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -221,116 +83,34 @@
       "id": "fante-coast",
       "name": "Fante Coast",
       "terrain": "plains",
-      "capital": "cape-coast",
-      "towns": [
-        {
-          "id": "cape-coast",
-          "name": "Cape Coast",
-          "lonLat": [
-            -1.25,
-            5.11
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Fante fishing coast"
-        },
-        {
-          "id": "mankessim",
-          "name": "Mankessim",
-          "lonLat": [
-            -1.03,
-            5.28
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "elmina",
-          "name": "Elmina",
-          "lonLat": [
-            -1.35,
-            5.08
-          ],
-          "pop": 12800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Edina, the coast's gold outlet"
-        },
-        {
-          "id": "winneba",
-          "name": "Winneba",
-          "lonLat": [
-            -0.62,
-            5.35
-          ],
-          "pop": 12800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "saltpond",
-          "name": "Saltpond",
-          "lonLat": [
-            -1.06,
-            5.21
-          ],
-          "pop": 10600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        -1.25,
+        5.11
       ],
-      "landmarks": []
+      "pop": 70200,
+      "slots": 8,
+      "port": [
+        -1.25,
+        5.11
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

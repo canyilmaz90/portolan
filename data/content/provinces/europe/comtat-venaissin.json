@@ -9,128 +9,55 @@
       "id": "avignon",
       "name": "Avignon",
       "terrain": "plains",
-      "capital": "avignon",
-      "towns": [
-        {
-          "id": "avignon",
-          "name": "Avignon",
-          "lonLat": [
-            4.81,
-            43.95
-          ],
-          "pop": 72300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Rhône bridge and episcopal seat"
-        },
-        {
-          "id": "orange",
-          "name": "Orange",
-          "lonLat": [
-            4.81,
-            44.14
-          ],
-          "pop": 36100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Roman Arausio, principality"
-        },
-        {
-          "id": "cavaillon",
-          "name": "Cavaillon",
-          "lonLat": [
-            5.04,
-            43.84
-          ],
-          "pop": 31800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Durance plain"
-        }
+      "seat": [
+        4.81,
+        43.95
       ],
-      "landmarks": []
+      "pop": 140200,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "fruit",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "carpentras",
       "name": "Carpentras",
       "terrain": "plains",
-      "capital": "carpentras",
-      "towns": [
+      "seat": [
+        5.05,
+        44.06
+      ],
+      "pop": 53600,
+      "slots": 5,
+      "resources": [
         {
-          "id": "carpentras",
-          "name": "Carpentras",
-          "lonLat": [
-            5.05,
-            44.06
-          ],
-          "pop": 36100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Comtat Venaissin capital"
+          "id": "fruit",
+          "richness": 4
         },
         {
-          "id": "vaison",
-          "name": "Vaison",
-          "lonLat": [
-            5.08,
-            44.24
-          ],
-          "pop": 17500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 3
-            }
-          ],
-          "note": "Roman Vasio, bishopric"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "olive-oil",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

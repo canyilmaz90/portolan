@@ -9,91 +9,24 @@
       "id": "dodoma",
       "name": "Dodoma",
       "terrain": "plateau",
-      "capital": "dodoma",
-      "towns": [
+      "seat": [
+        35.74,
+        -6.17
+      ],
+      "pop": 114900,
+      "slots": 6,
+      "resources": [
         {
-          "id": "dodoma",
-          "name": "Dodoma",
-          "lonLat": [
-            35.74,
-            -6.17
-          ],
-          "pop": 38300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Gogo herders on the dry central plateau"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "kondoa",
-          "name": "Kondoa",
-          "lonLat": [
-            35.78,
-            -4.9
-          ],
-          "pop": 29800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Rock-shelter country of painters and farmers"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "mpwapwa",
-          "name": "Mpwapwa",
-          "lonLat": [
-            36.48,
-            -6.35
-          ],
-          "pop": 25500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Hill villages above the Gogo plains"
-        },
-        {
-          "id": "bahi",
-          "name": "Bahi",
-          "lonLat": [
-            35.31,
-            -5.98
-          ],
-          "pop": 21300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Salt pans of the Bahi swamp"
+          "id": "salt",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -113,91 +46,32 @@
       "id": "iringa",
       "name": "Iringa",
       "terrain": "plateau",
-      "capital": "iringa",
-      "towns": [
+      "seat": [
+        35.69,
+        -7.77
+      ],
+      "pop": 104100,
+      "slots": 6,
+      "resources": [
         {
-          "id": "iringa",
-          "name": "Iringa",
-          "lonLat": [
-            35.69,
-            -7.77
-          ],
-          "pop": 42500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Hehe highlands, with hill forts to come"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "mafinga",
-          "name": "Mafinga",
-          "lonLat": [
-            35.3,
-            -8.85
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Highland forests and millet fields"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "kalenga",
-          "name": "Kalenga",
-          "lonLat": [
-            35.59,
-            -7.75
-          ],
-          "pop": 19100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Smiths of the Little Ruaha"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "ruaha-gorge",
-          "name": "Ruaha",
-          "lonLat": [
-            34.9,
-            -7.6
-          ],
-          "pop": 17000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "ivory",
-              "richness": 2
-            }
-          ],
-          "note": "Elephant country along the Great Ruaha"
+          "id": "iron",
+          "richness": 2
+        },
+        {
+          "id": "ivory",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -217,112 +91,40 @@
       "id": "morogoro",
       "name": "Morogoro",
       "terrain": "hills",
-      "capital": "morogoro",
-      "towns": [
+      "seat": [
+        37.66,
+        -6.82
+      ],
+      "pop": 127600,
+      "slots": 7,
+      "resources": [
         {
-          "id": "morogoro",
-          "name": "Morogoro",
-          "lonLat": [
-            37.66,
-            -6.82
-          ],
-          "pop": 38300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Luguru mountain farms"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "kilosa",
-          "name": "Kilosa",
-          "lonLat": [
-            36.99,
-            -6.84
-          ],
-          "pop": 29800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Plains on the caravan way to the coast"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "kilombero",
-          "name": "Kilombero",
-          "lonLat": [
-            36.68,
-            -8
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Rice and fish on the flooded valley"
+          "id": "timber",
+          "richness": 2
         },
         {
-          "id": "ulanga",
-          "name": "Ulanga",
-          "lonLat": [
-            36.7,
-            -8.9
-          ],
-          "pop": 17000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "gems",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Mahenge hills, rich in gems later"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "ruaha-mikumi",
-          "name": "Mikumi",
-          "lonLat": [
-            37,
-            -7.4
-          ],
-          "pop": 17000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "ivory",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Grass plains with elephant herds"
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "gems",
+          "richness": 2
+        },
+        {
+          "id": "ivory",
+          "richness": 2
         }
       ],
       "landmarks": [

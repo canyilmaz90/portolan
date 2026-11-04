@@ -9,240 +9,143 @@
       "id": "barysaw",
       "name": "Barysaw",
       "terrain": "plains",
-      "capital": "borisov",
-      "towns": [
-        {
-          "id": "borisov",
-          "name": "Borisov",
-          "lonLat": [
-            28.5,
-            54.23
-          ],
-          "pop": 24000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        28.5,
+        54.23
       ],
-      "landmarks": []
+      "pop": 24000,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "furs",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "grodno",
       "name": "Grodno",
       "terrain": "plains",
-      "capital": "grodno",
-      "towns": [
+      "seat": [
+        23.83,
+        53.68
+      ],
+      "pop": 59900,
+      "slots": 5,
+      "resources": [
         {
-          "id": "grodno",
-          "name": "Grodno",
-          "lonLat": [
-            23.83,
-            53.68
-          ],
-          "pop": 35900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Hrodna on the Neman, a Rus fortress"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "volkovysk",
-          "name": "Vawkavysk",
-          "lonLat": [
-            24.45,
-            53.15
-          ],
-          "pop": 24000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "lida",
       "name": "Lida",
       "terrain": "plains",
-      "capital": "lida",
-      "towns": [
-        {
-          "id": "lida",
-          "name": "Lida",
-          "lonLat": [
-            25.3,
-            53.89
-          ],
-          "pop": 19200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        25.3,
+        53.89
       ],
-      "landmarks": []
+      "pop": 19200,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "minsk",
       "name": "Minsk",
       "terrain": "plains",
-      "capital": "minsk",
-      "towns": [
+      "seat": [
+        27.56,
+        53.9
+      ],
+      "pop": 71900,
+      "slots": 6,
+      "resources": [
         {
-          "id": "minsk",
-          "name": "Minsk",
-          "lonLat": [
-            27.56,
-            53.9
-          ],
-          "pop": 47900,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Menesk, a Drutsk-Polotsk borderland"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "zaslavl",
-          "name": "Zaslawye",
-          "lonLat": [
-            27.29,
-            54
-          ],
-          "pop": 24000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Izyaslavl"
+          "id": "timber",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "navahrudak",
       "name": "Navahrudak",
       "terrain": "plains",
-      "capital": "novogrudok",
-      "towns": [
-        {
-          "id": "novogrudok",
-          "name": "Navahrudak",
-          "lonLat": [
-            25.82,
-            53.6
-          ],
-          "pop": 35900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Novogorodok, a later capital of Lithuania"
-        }
+      "seat": [
+        25.82,
+        53.6
       ],
-      "landmarks": []
+      "pop": 35900,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "slutsk",
       "name": "Slutsk",
       "terrain": "plains",
-      "capital": "slutsk",
-      "towns": [
-        {
-          "id": "slutsk",
-          "name": "Slutsk",
-          "lonLat": [
-            27.57,
-            53.03
-          ],
-          "pop": 24000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        27.57,
+        53.03
       ],
-      "landmarks": []
+      "pop": 24000,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "vileyka",
       "name": "Vileyka",
       "terrain": "plains",
-      "capital": "vileyka-seat",
-      "towns": [
-        {
-          "id": "vileyka-seat",
-          "name": "Vileyka",
-          "lonLat": [
-            27.04,
-            54.42
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        27.04,
+        54.42
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

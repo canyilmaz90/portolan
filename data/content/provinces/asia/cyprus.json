@@ -9,143 +9,61 @@
       "id": "famagusta",
       "name": "Famagusta",
       "terrain": "plains",
-      "capital": "famagusta",
-      "towns": [
-        {
-          "id": "famagusta",
-          "name": "Famagusta",
-          "lonLat": [
-            33.94,
-            35.12
-          ],
-          "pop": 9200,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Ammochostos, rising since Salamis fell"
-        },
-        {
-          "id": "salamis",
-          "name": "Salamis",
-          "lonLat": [
-            33.9,
-            35.18
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Constantia, the island's great ruined city"
-        },
-        {
-          "id": "pyla",
-          "name": "Pyla",
-          "lonLat": [
-            33.71,
-            34.98
-          ],
-          "pop": 4400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        33.94,
+        35.12
       ],
-      "landmarks": []
+      "pop": 21500,
+      "slots": 6,
+      "port": [
+        33.94,
+        35.12
+      ],
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "kyrenia",
       "name": "Kyrenia",
       "terrain": "plains",
-      "capital": "morphou",
-      "towns": [
+      "seat": [
+        32.99,
+        35.2
+      ],
+      "pop": 25000,
+      "slots": 6,
+      "port": [
+        33.32,
+        35.335
+      ],
+      "resources": [
         {
-          "id": "morphou",
-          "name": "Morphou",
-          "lonLat": [
-            32.99,
-            35.2
-          ],
-          "pop": 10100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ]
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "kyrenia",
-          "name": "Kyrenia",
-          "lonLat": [
-            33.32,
-            35.335
-          ],
-          "pop": 9200,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 3
-            }
-          ],
-          "note": "Kyrenia castle harbor under the Pentadaktylos range"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "lapithos",
-          "name": "Lapithos",
-          "lonLat": [
-            33.17,
-            35.34
-          ],
-          "pop": 5700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ]
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "olive-oil",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -175,69 +93,36 @@
       "id": "larnaca",
       "name": "Larnaca",
       "terrain": "hills",
-      "capital": "larnaca",
-      "towns": [
+      "seat": [
+        33.63,
+        34.92
+      ],
+      "pop": 21500,
+      "slots": 6,
+      "port": [
+        33.63,
+        34.92
+      ],
+      "resources": [
         {
-          "id": "larnaca",
-          "name": "Larnaca",
-          "lonLat": [
-            33.63,
-            34.92
-          ],
-          "pop": 11400,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Kition by the Salt Lake, a small port"
+          "id": "salt",
+          "richness": 4
         },
         {
-          "id": "kiti",
-          "name": "Kiti",
-          "lonLat": [
-            33.57,
-            34.83
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "lefkara",
-          "name": "Lefkara",
-          "lonLat": [
-            33.3,
-            34.87
-          ],
-          "pop": 4400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "olive-oil",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -267,96 +152,40 @@
       "id": "limassol",
       "name": "Limassol",
       "terrain": "mountains",
-      "capital": "limassol",
-      "towns": [
+      "seat": [
+        33.04,
+        34.67
+      ],
+      "pop": 25300,
+      "slots": 7,
+      "port": [
+        33.04,
+        34.67
+      ],
+      "resources": [
         {
-          "id": "limassol",
-          "name": "Limassol",
-          "lonLat": [
-            33.04,
-            34.67
-          ],
-          "pop": 9200,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "sugar",
-              "richness": 4
-            }
-          ],
-          "note": "Lemesos, a small coastal town after Amathus"
+          "id": "wine",
+          "richness": 4
         },
         {
-          "id": "omodos",
-          "name": "Omodos",
-          "lonLat": [
-            32.81,
-            34.85
-          ],
-          "pop": 6900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Troodos foothill vineyards"
+          "id": "sugar",
+          "richness": 4
         },
         {
-          "id": "kourion",
-          "name": "Kourion",
-          "lonLat": [
-            32.89,
-            34.665
-          ],
-          "pop": 5700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 4
         },
         {
-          "id": "platres",
-          "name": "Platres",
-          "lonLat": [
-            32.86,
-            34.89
-          ],
-          "pop": 3500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            },
-            {
-              "id": "copper",
-              "richness": 3
-            }
-          ],
-          "note": "Copper of the Troodos massif"
+          "id": "copper",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -376,80 +205,53 @@
       "id": "nicosia",
       "name": "Nicosia",
       "terrain": "plains",
-      "capital": "nicosia",
-      "towns": [
-        {
-          "id": "nicosia",
-          "name": "Nicosia",
-          "lonLat": [
-            33.38,
-            35.17
-          ],
-          "pop": 22700,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "copper",
-              "richness": 2
-            }
-          ],
-          "note": "Lefkosia, capital of the Byzantine island"
-        }
+      "seat": [
+        33.38,
+        35.17
       ],
-      "landmarks": []
+      "pop": 22700,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "copper",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "paphos",
       "name": "Paphos",
       "terrain": "mountains",
-      "capital": "paphos",
-      "towns": [
+      "seat": [
+        32.42,
+        34.77
+      ],
+      "pop": 17100,
+      "slots": 5,
+      "port": [
+        32.42,
+        34.77
+      ],
+      "resources": [
         {
-          "id": "paphos",
-          "name": "Paphos",
-          "lonLat": [
-            32.42,
-            34.77
-          ],
-          "pop": 11400,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Paphos, a harbor and Byzantine see"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "kouklia",
-          "name": "Kouklia",
-          "lonLat": [
-            32.58,
-            34.71
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Palaepaphos, Aphrodite's old sanctuary"
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
         }
       ],
       "landmarks": [

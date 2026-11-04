@@ -3,146 +3,36 @@
   "id": "andaman-islands",
   "name": "Andaman Islands",
   "holder": null,
-  "capital": "port-blair",
+  "capital": "andaman-nicobar",
   "counties": [
     {
       "id": "andaman-nicobar",
       "name": "Andaman and Nicobar",
       "terrain": "jungle",
-      "capital": "port-blair",
-      "towns": [
-        {
-          "id": "port-blair",
-          "name": "Port Blair",
-          "lonLat": [
-            92.74,
-            11.67
-          ],
-          "pop": 17600,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Andamanese hunter-fishers"
-        },
-        {
-          "id": "car-nicobar",
-          "name": "Car Nicobar",
-          "lonLat": [
-            92.78,
-            9.16
-          ],
-          "pop": 17600,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Coconut island trading with passing ships"
-        },
-        {
-          "id": "diglipur",
-          "name": "Diglipur",
-          "lonLat": [
-            92.97,
-            13.28
-          ],
-          "pop": 13200,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "nancowry",
-          "name": "Nancowry",
-          "lonLat": [
-            93.5,
-            8.005
-          ],
-          "pop": 13200,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "hut-bay",
-          "name": "Hut Bay",
-          "lonLat": [
-            92.55,
-            10.58
-          ],
-          "pop": 8800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Onge on Little Andaman"
-        },
-        {
-          "id": "campbell-bay",
-          "name": "Campbell Bay",
-          "lonLat": [
-            93.92,
-            7
-          ],
-          "pop": 8800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Great Nicobar, Shompen forest"
-        }
+      "seat": [
+        92.74,
+        11.67
       ],
-      "landmarks": []
+      "pop": 79200,
+      "slots": 7,
+      "port": [
+        92.74,
+        11.67
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

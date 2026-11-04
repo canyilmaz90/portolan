@@ -9,79 +9,45 @@
       "id": "dadu",
       "name": "Dadu",
       "terrain": "plains",
-      "capital": "sehwan",
-      "towns": [
-        {
-          "id": "sehwan",
-          "name": "Sehwan",
-          "lonLat": [
-            67.86,
-            26.42
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Sivistan, ancient shrine town"
-        }
+      "seat": [
+        67.86,
+        26.42
       ],
-      "landmarks": []
+      "pop": 220000,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "jacobabad",
       "name": "Jacobabad",
       "terrain": "plains",
-      "capital": "larkana",
-      "towns": [
+      "seat": [
+        68.21,
+        27.56
+      ],
+      "pop": 325600,
+      "slots": 5,
+      "resources": [
         {
-          "id": "larkana",
-          "name": "Larkana",
-          "lonLat": [
-            68.21,
-            27.56
-          ],
-          "pop": 193600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Rice basin of the Indus"
+          "id": "rice",
+          "richness": 4
         },
         {
-          "id": "shikarpur",
-          "name": "Shikarpur",
-          "lonLat": [
-            68.64,
-            27.96
-          ],
-          "pop": 132000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Northern Sindh farmland"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "cotton",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -101,73 +67,30 @@
       "id": "sukkur",
       "name": "Sukkur",
       "terrain": "plains",
-      "capital": "sukkur",
-      "towns": [
-        {
-          "id": "sukkur",
-          "name": "Sukkur",
-          "lonLat": [
-            68.86,
-            27.7
-          ],
-          "pop": 158400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Gorge of the Indus at Bukkur"
-        },
-        {
-          "id": "alor",
-          "name": "Alor",
-          "lonLat": [
-            68.93,
-            27.6
-          ],
-          "pop": 132000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Aror, Brahmin dynasty capital, ruined by the Indus shifting course"
-        },
-        {
-          "id": "ghotki",
-          "name": "Ghotki",
-          "lonLat": [
-            69.32,
-            28
-          ],
-          "pop": 132000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Border with Multan"
-        }
+      "seat": [
+        68.86,
+        27.7
       ],
-      "landmarks": []
+      "pop": 422400,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

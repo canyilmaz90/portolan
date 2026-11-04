@@ -9,485 +9,196 @@
       "id": "abbeville",
       "name": "Abbeville",
       "terrain": "plains",
-      "capital": "abbeville",
-      "towns": [
+      "seat": [
+        1.83,
+        50.11
+      ],
+      "pop": 61300,
+      "slots": 5,
+      "port": [
+        1.63,
+        50.18
+      ],
+      "resources": [
         {
-          "id": "abbeville",
-          "name": "Abbeville",
-          "lonLat": [
-            1.83,
-            50.11
-          ],
-          "pop": 38300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Somme estuary"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "saint-valery-sur-somme",
-          "name": "Saint-Valery-sur-Somme",
-          "lonLat": [
-            1.63,
-            50.18
-          ],
-          "pop": 23000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Where William embarked"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "amiens",
       "name": "Amiens",
       "terrain": "plains",
-      "capital": "amiens",
-      "towns": [
-        {
-          "id": "corbie",
-          "name": "Corbie",
-          "lonLat": [
-            2.51,
-            49.91
-          ],
-          "pop": 46000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Great abbey"
-        },
-        {
-          "id": "peronne",
-          "name": "Péronne",
-          "lonLat": [
-            2.93,
-            49.93
-          ],
-          "pop": 38300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Count's fortress"
-        },
-        {
-          "id": "montdidier",
-          "name": "Montdidier",
-          "lonLat": [
-            2.57,
-            49.65
-          ],
-          "pop": 15300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Picard plateau"
-        },
-        {
-          "id": "amiens",
-          "name": "Amiens",
-          "lonLat": [
-            2.3,
-            49.89
-          ],
-          "pop": 14200,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "flax",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Samarobriva, Gothic cathedral to come, cloth town"
-        },
-        {
-          "id": "albert",
-          "name": "Albert",
-          "lonLat": [
-            2.65,
-            50
-          ],
-          "pop": 12300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Ancre valley"
-        }
+      "seat": [
+        2.3,
+        49.89
       ],
-      "landmarks": []
+      "pop": 126100,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "flax",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "beauvais",
       "name": "Beauvais",
       "terrain": "plains",
-      "capital": "beauvais",
-      "towns": [
+      "seat": [
+        2.08,
+        49.43
+      ],
+      "pop": 62400,
+      "slots": 5,
+      "resources": [
         {
-          "id": "beauvais",
-          "name": "Beauvais",
-          "lonLat": [
-            2.08,
-            49.43
-          ],
-          "pop": 47100,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Cathedral city of the Beauvaisis"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "chaumont-en-vexin",
-          "name": "Chaumont-en-Vexin",
-          "lonLat": [
-            1.89,
-            49.27
-          ],
-          "pop": 15300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Vexin border castle"
+          "id": "wool",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 1
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "compiegne",
       "name": "Compiègne",
       "terrain": "plains",
-      "capital": "compiegne",
-      "towns": [
-        {
-          "id": "compiegne",
-          "name": "Compiegne",
-          "lonLat": [
-            2.83,
-            49.42
-          ],
-          "pop": 36100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Palace town on the Oise"
-        },
-        {
-          "id": "noyon",
-          "name": "Noyon",
-          "lonLat": [
-            3,
-            49.58
-          ],
-          "pop": 36100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Charlemagne crowned here, Capet's coronation"
-        },
-        {
-          "id": "senlis",
-          "name": "Senlis",
-          "lonLat": [
-            2.58,
-            49.21
-          ],
-          "pop": 31800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Royal town"
-        },
-        {
-          "id": "creil",
-          "name": "Creil",
-          "lonLat": [
-            2.48,
-            49.26
-          ],
-          "pop": 20800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Oise crossing with stone quarries"
-        }
+      "seat": [
+        2.83,
+        49.42
       ],
-      "landmarks": []
+      "pop": 124800,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "laon",
       "name": "Laon",
       "terrain": "plains",
-      "capital": "laon",
-      "towns": [
+      "seat": [
+        3.62,
+        49.56
+      ],
+      "pop": 73600,
+      "slots": 5,
+      "resources": [
         {
-          "id": "laon",
-          "name": "Laon",
-          "lonLat": [
-            3.62,
-            49.56
-          ],
-          "pop": 61300,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Royal hill citadel and bishopric"
+          "id": "wine",
+          "richness": 3
         },
         {
-          "id": "vervins",
-          "name": "Vervins",
-          "lonLat": [
-            3.9,
-            49.83
-          ],
-          "pop": 12300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Thiérache"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "saint-quentin",
       "name": "Saint-Quentin",
       "terrain": "plains",
-      "capital": "saint-quentin",
-      "towns": [
-        {
-          "id": "saint-quentin",
-          "name": "Saint-Quentin",
-          "lonLat": [
-            3.29,
-            49.85
-          ],
-          "pop": 38300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 3
-            }
-          ],
-          "note": "Vermandois"
-        },
-        {
-          "id": "guise",
-          "name": "Guise",
-          "lonLat": [
-            3.63,
-            49.9
-          ],
-          "pop": 15300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Thiérache"
-        },
-        {
-          "id": "chauny",
-          "name": "Chauny",
-          "lonLat": [
-            3.22,
-            49.62
-          ],
-          "pop": 12300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Oise"
-        }
+      "seat": [
+        3.29,
+        49.85
       ],
-      "landmarks": []
+      "pop": 65900,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "flax",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "soissons",
       "name": "Soissons",
       "terrain": "plains",
-      "capital": "soissons",
-      "towns": [
+      "seat": [
+        3.33,
+        49.38
+      ],
+      "pop": 76700,
+      "slots": 5,
+      "resources": [
         {
-          "id": "soissons",
-          "name": "Soissons",
-          "lonLat": [
-            3.33,
-            49.38
-          ],
-          "pop": 53700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "wine",
-              "richness": 3
-            }
-          ],
-          "note": "Aisne abbey city"
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "chateau-thierry",
-          "name": "Château-Thierry",
-          "lonLat": [
-            3.4,
-            49.04
-          ],
-          "pop": 23000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Marne castle"
+          "id": "wine",
+          "richness": 4
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

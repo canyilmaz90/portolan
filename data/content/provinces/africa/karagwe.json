@@ -3,116 +3,42 @@
   "id": "karagwe",
   "name": "Karagwe and Buhaya",
   "holder": null,
-  "capital": "bukoba",
+  "capital": "kagera",
   "counties": [
     {
       "id": "kagera",
       "name": "Kagera",
       "terrain": "hills",
-      "capital": "bukoba",
-      "towns": [
+      "seat": [
+        31.81,
+        -1.33
+      ],
+      "pop": 155200,
+      "slots": 8,
+      "resources": [
         {
-          "id": "bukoba",
-          "name": "Bukoba",
-          "lonLat": [
-            31.81,
-            -1.33
-          ],
-          "pop": 42500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Haya banana groves on the lake"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "kayanga",
-          "name": "Kayanga",
-          "lonLat": [
-            30.63,
-            -1.28
-          ],
-          "pop": 42500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Karagwe's cattle kingdom"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "muleba",
-          "name": "Muleba",
-          "lonLat": [
-            31.66,
-            -1.75
-          ],
-          "pop": 31900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Haya steel furnaces"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "ngara",
-          "name": "Ngara",
-          "lonLat": [
-            30.65,
-            -2.5
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "iron",
+          "richness": 3
         },
         {
-          "id": "biharamulo",
-          "name": "Biharamulo",
-          "lonLat": [
-            31.43,
-            -1.3
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [

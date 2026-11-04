@@ -9,116 +9,28 @@
       "id": "bukhara",
       "name": "Bukhara",
       "terrain": "desert",
-      "capital": "bukhara",
-      "towns": [
+      "seat": [
+        64.42,
+        39.77
+      ],
+      "pop": 215100,
+      "slots": 9,
+      "resources": [
         {
-          "id": "bukhara",
-          "name": "Bukhara",
-          "lonLat": [
-            64.42,
-            39.77
-          ],
-          "pop": 83900,
-          "slots": 8,
-          "resources": [
-            {
-              "id": "cotton",
-              "richness": 4
-            },
-            {
-              "id": "silk",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 4
-            }
-          ],
-          "note": "Samanid capital, one of the greatest centres of learning in Islam"
+          "id": "cotton",
+          "richness": 4
         },
         {
-          "id": "gijduvan",
-          "name": "Gijduvan",
-          "lonLat": [
-            64.68,
-            40.1
-          ],
-          "pop": 40200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 3
-            }
-          ],
-          "note": "Oasis town north of Bukhara"
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "vabkent",
-          "name": "Vabkent",
-          "lonLat": [
-            64.52,
-            39.77
-          ],
-          "pop": 32200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Canals around Bukhara"
+          "id": "silk",
+          "richness": 3
         },
         {
-          "id": "romitan",
-          "name": "Romitan",
-          "lonLat": [
-            64.37,
-            39.93
-          ],
-          "pop": 32200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "cotton",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            }
-          ],
-          "note": "Agricultural satellite of Bukhara"
-        },
-        {
-          "id": "shafirkan",
-          "name": "Shafirkan",
-          "lonLat": [
-            64.52,
-            40.12
-          ],
-          "pop": 26600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 3
-            }
-          ],
-          "note": "Walled farms"
+          "id": "fruit",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -138,345 +50,136 @@
       "id": "chardzhou",
       "name": "Chardzhou",
       "terrain": "desert",
-      "capital": "turkmenabat",
-      "towns": [
-        {
-          "id": "turkmenabat",
-          "name": "Turkmenabat",
-          "lonLat": [
-            63.57,
-            39.07
-          ],
-          "pop": 58700,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "cotton",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            }
-          ],
-          "note": "Amul/Charjuy, key Amu Darya crossing"
-        },
-        {
-          "id": "kerki",
-          "name": "Kerki",
-          "lonLat": [
-            65.2,
-            37.83
-          ],
-          "pop": 26900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Upper Amu Darya crossing"
-        },
-        {
-          "id": "farab",
-          "name": "Farab",
-          "lonLat": [
-            63.3,
-            39.17
-          ],
-          "pop": 21700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 3
-            }
-          ],
-          "note": "River-bank farmland"
-        },
-        {
-          "id": "dargan-ata",
-          "name": "Dargan-Ata",
-          "lonLat": [
-            62.295,
-            40.46
-          ],
-          "pop": 16100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 3
-            }
-          ],
-          "note": "Amu Darya oasis"
-        }
+      "seat": [
+        63.57,
+        39.07
       ],
-      "landmarks": []
+      "pop": 123400,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "cotton",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "silk",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "jizzakh",
       "name": "Jizzakh",
       "terrain": "steppe",
-      "capital": "jizzakh",
-      "towns": [
-        {
-          "id": "jizzakh",
-          "name": "Jizzakh",
-          "lonLat": [
-            67.84,
-            40.12
-          ],
-          "pop": 26600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Sogdian Dizak, Hungry Steppe road"
-        },
-        {
-          "id": "zomin",
-          "name": "Zomin",
-          "lonLat": [
-            68.4,
-            39.97
-          ],
-          "pop": 10800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Mountain foothills"
-        },
-        {
-          "id": "gallaorol",
-          "name": "Gallaorol",
-          "lonLat": [
-            67.6,
-            40.03
-          ],
-          "pop": 10800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Steppe-edge farms"
-        },
-        {
-          "id": "forish",
-          "name": "Forish",
-          "lonLat": [
-            66.9,
-            40.57
-          ],
-          "pop": 8000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Aydar lake region"
-        }
+      "seat": [
+        67.84,
+        40.12
       ],
-      "landmarks": []
+      "pop": 56200,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "karshi",
       "name": "Karshi",
       "terrain": "plains",
-      "capital": "qarshi",
-      "towns": [
+      "seat": [
+        65.8,
+        38.87
+      ],
+      "pop": 66800,
+      "slots": 6,
+      "resources": [
         {
-          "id": "qarshi",
-          "name": "Qarshi",
-          "lonLat": [
-            65.8,
-            38.87
-          ],
-          "pop": 40200,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Nasaf/Nakhshab, the steppe-edge caravan oasis"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "guzar",
-          "name": "Guzar",
-          "lonLat": [
-            66.25,
-            38.62
-          ],
-          "pop": 26600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Foothills town"
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "cotton",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "navoi",
       "name": "Navoi",
       "terrain": "desert",
-      "capital": "navoi",
-      "towns": [
+      "seat": [
+        65.37,
+        40.1
+      ],
+      "pop": 53500,
+      "slots": 6,
+      "resources": [
         {
-          "id": "karmana",
-          "name": "Karmana",
-          "lonLat": [
-            65.3,
-            40.13
-          ],
-          "pop": 32200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 3
-            }
-          ],
-          "note": "Zarafshan town between Bukhara and Samarkand"
+          "id": "cotton",
+          "richness": 3
         },
         {
-          "id": "navoi",
-          "name": "Navoi",
-          "lonLat": [
-            65.37,
-            40.1
-          ],
-          "pop": 21300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "cotton",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Kyzylkum fringe, Zarafshan reach, a Silk Road caravan town"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "nurata",
       "name": "Nurata",
       "terrain": "desert",
-      "capital": "nurota",
-      "towns": [
+      "seat": [
+        65.68,
+        40.57
+      ],
+      "pop": 34600,
+      "slots": 4,
+      "resources": [
         {
-          "id": "nurota",
-          "name": "Nurota",
-          "lonLat": [
-            65.68,
-            40.57
-          ],
-          "pop": 26600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Nur, Alexander's old fort"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "zarafshan",
-          "name": "Zarafshan",
-          "lonLat": [
-            64.2,
-            41.55
-          ],
-          "pop": 8000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "gold",
-              "richness": 3
-            }
-          ],
-          "note": "Kyzylkum desert, gold-bearing hills"
+          "id": "gold",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -496,120 +199,28 @@
       "id": "samarkand",
       "name": "Samarkand",
       "terrain": "plains",
-      "capital": "samarkand",
-      "towns": [
+      "seat": [
+        66.96,
+        39.65
+      ],
+      "pop": 242000,
+      "slots": 10,
+      "resources": [
         {
-          "id": "samarkand",
-          "name": "Samarkand",
-          "lonLat": [
-            66.96,
-            39.65
-          ],
-          "pop": 83900,
-          "slots": 10,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "cotton",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 4
-            }
-          ],
-          "note": "Samanid city of paper and fruit, Sogdian Afrasiab"
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "kattakurgan",
-          "name": "Kattakurgan",
-          "lonLat": [
-            66.25,
-            39.9
-          ],
-          "pop": 53500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "cotton",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Zarafshan crossroads"
+          "id": "fruit",
+          "richness": 4
         },
         {
-          "id": "urgut",
-          "name": "Urgut",
-          "lonLat": [
-            67.25,
-            39.4
-          ],
-          "pop": 40200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Mountain town of orchard terraces"
+          "id": "cotton",
+          "richness": 3
         },
         {
-          "id": "jomboy",
-          "name": "Jomboy",
-          "lonLat": [
-            67.1,
-            39.7
-          ],
-          "pop": 32200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Zarafshan valley farms"
-        },
-        {
-          "id": "ishtikhan",
-          "name": "Ishtikhan",
-          "lonLat": [
-            66.48,
-            39.97
-          ],
-          "pop": 32200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Canal-fed orchard land"
+          "id": "silk",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -639,56 +250,30 @@
       "id": "shahrisabz",
       "name": "Shahrisabz",
       "terrain": "plains",
-      "capital": "shahrisabz",
-      "towns": [
+      "seat": [
+        66.83,
+        39.05
+      ],
+      "pop": 116100,
+      "slots": 6,
+      "resources": [
         {
-          "id": "shahrisabz",
-          "name": "Shahrisabz",
-          "lonLat": [
-            66.83,
-            39.05
-          ],
-          "pop": 83900,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Kesh, Sogdian city at Tamerlane's later home"
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "kitob",
-          "name": "Kitob",
-          "lonLat": [
-            66.88,
-            39.12
-          ],
-          "pop": 32200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Ancient valley farm"
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

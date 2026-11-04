@@ -9,71 +9,28 @@
       "id": "adana",
       "name": "Adana",
       "terrain": "plains",
-      "capital": "adana",
-      "towns": [
+      "seat": [
+        35.32,
+        37
+      ],
+      "pop": 57400,
+      "slots": 7,
+      "port": [
+        35.38,
+        36.57
+      ],
+      "resources": [
         {
-          "id": "adana",
-          "name": "Adana",
-          "lonLat": [
-            35.32,
-            37
-          ],
-          "pop": 32800,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 3
-            }
-          ],
-          "note": "Adana, below its Roman bridge on the Seyhan"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "ceyhan",
-          "name": "Ceyhan",
-          "lonLat": [
-            35.82,
-            37.03
-          ],
-          "pop": 16400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Rich delta farmland on the Ceyhan river"
+          "id": "cotton",
+          "richness": 3
         },
         {
-          "id": "karatas",
-          "name": "Karataş",
-          "lonLat": [
-            35.38,
-            36.57
-          ],
-          "pop": 8200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Magarsus, a fishing harbor"
+          "id": "fish",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -93,29 +50,24 @@
       "id": "ayas",
       "name": "Ayas",
       "terrain": "plains",
-      "capital": "yumurtalik",
-      "towns": [
+      "seat": [
+        35.775,
+        36.77
+      ],
+      "pop": 8200,
+      "slots": 3,
+      "port": [
+        35.775,
+        36.77
+      ],
+      "resources": [
         {
-          "id": "yumurtalik",
-          "name": "Yumurtalık",
-          "lonLat": [
-            35.775,
-            36.77
-          ],
-          "pop": 8200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Ayas, the Gulf of Alexandretta's harbor"
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
         }
       ]
     },
@@ -123,48 +75,24 @@
       "id": "karaisali",
       "name": "Karaisalı",
       "terrain": "plains",
-      "capital": "pozanti",
-      "towns": [
+      "seat": [
+        34.87,
+        37.43
+      ],
+      "pop": 17300,
+      "slots": 4,
+      "resources": [
         {
-          "id": "yahyali",
-          "name": "Yahyalı",
-          "lonLat": [
-            35.36,
-            38.1
-          ],
-          "pop": 10700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "silver",
-              "richness": 1
-            }
-          ]
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "pozanti",
-          "name": "Pozantı",
-          "lonLat": [
-            34.87,
-            37.43
-          ],
-          "pop": 6600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "silver",
-              "richness": 1
-            }
-          ],
-          "note": "At the northern end of the Cilician Gates"
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "silver",
+          "richness": 1
         }
       ]
     }

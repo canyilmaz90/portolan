@@ -9,80 +9,53 @@
       "id": "dargwa",
       "name": "Dargwa",
       "terrain": "mountains",
-      "capital": "kumukh",
-      "towns": [
-        {
-          "id": "kumukh",
-          "name": "Kumukh",
-          "lonLat": [
-            47.03,
-            42.15
-          ],
-          "pop": 10900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Lak highland capital"
-        }
+      "seat": [
+        47.03,
+        42.15
       ],
-      "landmarks": []
+      "pop": 10900,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "derbent",
       "name": "Derbent",
       "terrain": "mountains",
-      "capital": "derbent",
-      "towns": [
+      "seat": [
+        48.29,
+        42.06
+      ],
+      "pop": 80200,
+      "slots": 6,
+      "port": [
+        48.29,
+        42.06
+      ],
+      "resources": [
         {
-          "id": "derbent",
-          "name": "Derbent",
-          "lonLat": [
-            48.29,
-            42.06
-          ],
-          "pop": 72900,
-          "slots": 6,
-          "port": true,
-          "resources": [
-            {
-              "id": "silk",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Darband, the Iron Gate on the Silk Road"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "samur",
-          "name": "Samur",
-          "lonLat": [
-            47.9,
-            41.6
-          ],
-          "pop": 7300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Southern lowland valley"
+          "id": "silk",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [

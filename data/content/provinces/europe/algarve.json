@@ -9,163 +9,69 @@
       "id": "faro",
       "name": "Faro",
       "terrain": "hills",
-      "capital": "faro",
-      "towns": [
-        {
-          "id": "faro",
-          "name": "Faro",
-          "lonLat": [
-            -7.93,
-            37.02
-          ],
-          "pop": 19100,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Santa Maria, port with its lagoon"
-        },
-        {
-          "id": "tavira",
-          "name": "Tavira",
-          "lonLat": [
-            -7.65,
-            37.13
-          ],
-          "pop": 11400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Tunny fishery"
-        },
-        {
-          "id": "loule",
-          "name": "Loulé",
-          "lonLat": [
-            -8.02,
-            37.14
-          ],
-          "pop": 11400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Al-Ulya"
-        },
-        {
-          "id": "alcoutim",
-          "name": "Alcoutim",
-          "lonLat": [
-            -7.47,
-            37.47
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "copper",
-              "richness": 1
-            }
-          ],
-          "note": "Guadiana"
-        }
+      "seat": [
+        -7.93,
+        37.02
       ],
-      "landmarks": []
+      "pop": 47600,
+      "slots": 7,
+      "port": [
+        -7.93,
+        37.02
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "olive-oil",
+          "richness": 2
+        },
+        {
+          "id": "copper",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "lagos-portugal",
       "name": "Lagos",
       "terrain": "hills",
-      "capital": "silves",
-      "towns": [
+      "seat": [
+        -8.44,
+        37.19
+      ],
+      "pop": 46300,
+      "slots": 6,
+      "port": [
+        -8.67,
+        37.1
+      ],
+      "resources": [
         {
-          "id": "silves",
-          "name": "Silves",
-          "lonLat": [
-            -8.44,
-            37.19
-          ],
-          "pop": 25400,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "copper",
-              "richness": 1
-            }
-          ],
-          "note": "Xelb, capital of the Algarve"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "lagos-lusitania",
-          "name": "Lagos",
-          "lonLat": [
-            -8.67,
-            37.1
-          ],
-          "pop": 11400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Lacobriga"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "portimao",
-          "name": "Portimão",
-          "lonLat": [
-            -8.54,
-            37.14
-          ],
-          "pop": 9500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Arade estuary"
+          "id": "copper",
+          "richness": 1
         }
       ],
       "landmarks": [

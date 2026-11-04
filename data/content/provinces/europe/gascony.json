@@ -9,331 +9,151 @@
       "id": "auch",
       "name": "Auch",
       "terrain": "hills",
-      "capital": "auch",
-      "towns": [
+      "seat": [
+        0.59,
+        43.65
+      ],
+      "pop": 63500,
+      "slots": 5,
+      "resources": [
         {
-          "id": "auch",
-          "name": "Auch",
-          "lonLat": [
-            0.59,
-            43.65
-          ],
-          "pop": 49300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 3
-            }
-          ],
-          "note": "Archbishopric of Gascony"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "mirande",
-          "name": "Mirande",
-          "lonLat": [
-            0.4,
-            43.51
-          ],
-          "pop": 14200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Pyrenean foothills"
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "born",
       "name": "Born",
       "terrain": "forest",
-      "capital": "mimizan",
-      "towns": [
+      "seat": [
+        -1.28,
+        44.21
+      ],
+      "pop": 21900,
+      "slots": 4,
+      "port": [
+        -1.28,
+        44.21
+      ],
+      "resources": [
         {
-          "id": "mimizan",
-          "name": "Mimizan",
-          "lonLat": [
-            -1.28,
-            44.21
-          ],
-          "pop": 12000,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Abbey in the dunes"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "biscarrosse",
-          "name": "Biscarrosse",
-          "lonLat": [
-            -1.25,
-            44.44
-          ],
-          "pop": 9900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Lagoon on the coast"
+          "id": "fish",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "condom",
       "name": "Condom",
       "terrain": "hills",
-      "capital": "condom",
-      "towns": [
-        {
-          "id": "condom",
-          "name": "Condom",
-          "lonLat": [
-            0.37,
-            43.96
-          ],
-          "pop": 30700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Abbey town on the Baïse"
-        },
-        {
-          "id": "lectoure",
-          "name": "Lectoure",
-          "lonLat": [
-            0.63,
-            43.93
-          ],
-          "pop": 30700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Gascony's old Civitas Lactoratensium"
-        },
-        {
-          "id": "eauze",
-          "name": "Éauze",
-          "lonLat": [
-            0.1,
-            43.86
-          ],
-          "pop": 30700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Ancient metropolis of Novempopulana"
-        },
-        {
-          "id": "fleurance",
-          "name": "Fleurance",
-          "lonLat": [
-            0.66,
-            43.84
-          ],
-          "pop": 18600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Gers plain"
-        }
+      "seat": [
+        0.37,
+        43.96
       ],
-      "landmarks": []
+      "pop": 110700,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "dax",
       "name": "Dax",
       "terrain": "forest",
-      "capital": "dax",
-      "towns": [
-        {
-          "id": "dax",
-          "name": "Dax",
-          "lonLat": [
-            -1.05,
-            43.71
-          ],
-          "pop": 42700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Aquae Tarbellicae, salt springs"
-        }
+      "seat": [
+        -1.05,
+        43.71
       ],
-      "landmarks": []
+      "pop": 42700,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "salt",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "labourd",
       "name": "Labourd",
       "terrain": "mountains",
-      "capital": "bayonne",
-      "towns": [
-        {
-          "id": "bayonne",
-          "name": "Bayonne",
-          "lonLat": [
-            -1.47,
-            43.49
-          ],
-          "pop": 61300,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Lapurdum, Adour mouth"
-        }
+      "seat": [
+        -1.47,
+        43.49
       ],
-      "landmarks": []
+      "pop": 61300,
+      "slots": 4,
+      "port": [
+        -1.47,
+        43.49
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "mont-de-marsan",
       "name": "Mont-de-Marsan",
       "terrain": "forest",
-      "capital": "mont-de-marsan",
-      "towns": [
-        {
-          "id": "saint-sever",
-          "name": "Saint-Sever",
-          "lonLat": [
-            -0.57,
-            43.76
-          ],
-          "pop": 30700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 3
-            }
-          ],
-          "note": "Benedictine abbey on its bluff"
-        },
-        {
-          "id": "mont-de-marsan",
-          "name": "Mont-de-Marsan",
-          "lonLat": [
-            -0.5,
-            43.89
-          ],
-          "pop": 24100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Marsan viscounts on the Midou"
-        },
-        {
-          "id": "sore",
-          "name": "Sore",
-          "lonLat": [
-            -0.57,
-            44.33
-          ],
-          "pop": 9900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Landes forest sheepherders"
-        }
+      "seat": [
+        -0.5,
+        43.89
       ],
-      "landmarks": []
+      "pop": 64700,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

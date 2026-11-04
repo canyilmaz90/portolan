@@ -9,91 +9,64 @@
       "id": "jhang",
       "name": "Jhang",
       "terrain": "plains",
-      "capital": "jhang",
-      "towns": [
-        {
-          "id": "jhang",
-          "name": "Jhang",
-          "lonLat": [
-            72.32,
-            31.27
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Chenab-Jhelum land"
-        }
+      "seat": [
+        72.32,
+        31.27
       ],
-      "landmarks": []
+      "pop": 220000,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "multan",
       "name": "Multan",
       "terrain": "plains",
-      "capital": "multan",
-      "towns": [
-        {
-          "id": "multan",
-          "name": "Multan",
-          "lonLat": [
-            71.47,
-            30.2
-          ],
-          "pop": 528000,
-          "slots": 8,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 3
-            }
-          ],
-          "note": "City of the Sun Temple and an Ismaili emirate"
-        }
+      "seat": [
+        71.47,
+        30.2
       ],
-      "landmarks": []
+      "pop": 528000,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "cotton",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "muzaffargarh",
       "name": "Muzaffargarh",
       "terrain": "plains",
-      "capital": "muzaffargarh",
-      "towns": [
-        {
-          "id": "muzaffargarh",
-          "name": "Muzaffargarh",
-          "lonLat": [
-            71.19,
-            30.07
-          ],
-          "pop": 193600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Mango and date groves"
-        }
+      "seat": [
+        71.19,
+        30.07
       ],
-      "landmarks": []
+      "pop": 193600,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

@@ -3,28 +3,19 @@
   "id": "phongsaly",
   "name": "Phongsaly",
   "holder": null,
-  "capital": "phongsaly-seat",
+  "capital": "phongsaly",
   "counties": [
     {
       "id": "phongsaly",
       "name": "Phongsaly",
       "terrain": "hills",
-      "capital": "phongsaly-seat",
-      "towns": [
-        {
-          "id": "phongsaly-seat",
-          "name": "Phongsaly",
-          "lonLat": [
-            102.27,
-            21.42
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        102.27,
+        21.42
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

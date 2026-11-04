@@ -3,152 +3,99 @@
   "id": "breisgau",
   "name": "Breisgau and the Black Forest",
   "holder": "hre",
-  "capital": "freiburg",
+  "capital": "breisgau",
   "counties": [
     {
       "id": "baar",
       "name": "Baar",
       "terrain": "mountains",
-      "capital": "villingen",
-      "towns": [
-        {
-          "id": "villingen",
-          "name": "Villingen",
-          "lonLat": [
-            8.46,
-            48.06
-          ],
-          "pop": 48800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Baar plateau by Danube's source"
-        }
+      "seat": [
+        8.46,
+        48.06
       ],
-      "landmarks": []
+      "pop": 48800,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "breisgau",
       "name": "Breisgau",
       "terrain": "mountains",
-      "capital": "freiburg",
-      "towns": [
+      "seat": [
+        7.85,
+        47.99
+      ],
+      "pop": 97600,
+      "slots": 5,
+      "resources": [
         {
-          "id": "freiburg",
-          "name": "Freiburg",
-          "lonLat": [
-            7.85,
-            47.99
-          ],
-          "pop": 48800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "silver",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Zähringen market town at the Black Forest edge"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "breisach",
-          "name": "Breisach",
-          "lonLat": [
-            7.595,
-            48.035
-          ],
-          "pop": 48800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Hill fortress above the Rhine"
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "silver",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "fricktal",
       "name": "Fricktal",
       "terrain": "hills",
-      "capital": "rheinfelden",
-      "towns": [
-        {
-          "id": "rheinfelden",
-          "name": "Rheinfelden",
-          "lonLat": [
-            7.8,
-            47.56
-          ],
-          "pop": 22500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Rhine crossing, salt springs"
-        }
+      "seat": [
+        7.8,
+        47.56
       ],
-      "landmarks": []
+      "pop": 22500,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "waldshut",
       "name": "Waldshut",
       "terrain": "mountains",
-      "capital": "st-blasien",
-      "towns": [
-        {
-          "id": "st-blasien",
-          "name": "St. Blasien",
-          "lonLat": [
-            8.13,
-            47.76
-          ],
-          "pop": 24400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Mountain abbey"
-        }
+      "seat": [
+        8.13,
+        47.76
       ],
-      "landmarks": []
+      "pop": 24400,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

@@ -3,305 +3,84 @@
   "id": "medri-bahri",
   "name": "Medri Bahri",
   "holder": "medri-bahri",
-  "capital": "massawa",
+  "capital": "debub",
   "counties": [
     {
       "id": "barentu",
       "name": "Barentu",
       "terrain": "plains",
-      "capital": "barentu",
-      "towns": [
+      "seat": [
+        37.59,
+        15.11
+      ],
+      "pop": 26800,
+      "slots": 4,
+      "resources": [
         {
-          "id": "barentu",
-          "name": "Barentu",
-          "lonLat": [
-            37.59,
-            15.11
-          ],
-          "pop": 13400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Kunama grain lands"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "agordat",
-          "name": "Agordat",
-          "lonLat": [
-            37.88,
-            15.56
-          ],
-          "pop": 13400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "debub",
       "name": "Debub",
       "terrain": "desert",
-      "capital": "massawa",
-      "towns": [
-        {
-          "id": "massawa",
-          "name": "Massawa",
-          "lonLat": [
-            39.45,
-            15.61
-          ],
-          "pop": 28400,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "pearls",
-              "richness": 3
-            }
-          ],
-          "note": "Mitsiwa, port of the Dahlak Muslims"
-        },
-        {
-          "id": "adulis",
-          "name": "Adulis",
-          "lonLat": [
-            39.65,
-            15.25
-          ],
-          "pop": 13900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Abandoned Aksumite port"
-        },
-        {
-          "id": "nakfa",
-          "name": "Nakfa",
-          "lonLat": [
-            38.47,
-            16.65
-          ],
-          "pop": 11300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            }
-          ]
-        },
-        {
-          "id": "afabet",
-          "name": "Afabet",
-          "lonLat": [
-            38.8,
-            16.6
-          ],
-          "pop": 8300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "karora",
-          "name": "Karora",
-          "lonLat": [
-            38.4,
-            17.7
-          ],
-          "pop": 4100,
-          "slots": 1,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        39.45,
+        15.61
       ],
-      "landmarks": []
+      "pop": 66000,
+      "slots": 7,
+      "port": [
+        39.45,
+        15.61
+      ],
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "pearls",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "maekel",
       "name": "Maekel",
       "terrain": "plateau",
-      "capital": "asmara",
-      "towns": [
+      "seat": [
+        38.93,
+        15.34
+      ],
+      "pop": 127400,
+      "slots": 8,
+      "resources": [
         {
-          "id": "asmara",
-          "name": "Asmara",
-          "lonLat": [
-            38.93,
-            15.34
-          ],
-          "pop": 22700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Four highland villages, which will merge"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "mendefera",
-          "name": "Mendefera",
-          "lonLat": [
-            38.81,
-            14.89
-          ],
-          "pop": 22700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "dekemhare",
-          "name": "Dekemhare",
-          "lonLat": [
-            39.05,
-            15.07
-          ],
-          "pop": 22700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "senafe",
-          "name": "Senafe",
-          "lonLat": [
-            39.43,
-            14.72
-          ],
-          "pop": 22700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "adi-keyh",
-          "name": "Adi Keyh",
-          "lonLat": [
-            39.38,
-            14.84
-          ],
-          "pop": 17000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "adi-teklezan",
-          "name": "Adi Teklezan",
-          "lonLat": [
-            38.705,
-            15.16
-          ],
-          "pop": 11300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "ghinda",
-          "name": "Ghinda",
-          "lonLat": [
-            39,
-            15.45
-          ],
-          "pop": 8300,
-          "slots": 1,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "fruit",
+          "richness": 2
         }
       ],
       "landmarks": [

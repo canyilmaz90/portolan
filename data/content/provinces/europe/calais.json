@@ -9,32 +9,26 @@
       "id": "calais",
       "name": "Calais",
       "terrain": "plains",
-      "capital": "calais",
-      "towns": [
-        {
-          "id": "calais",
-          "name": "Calais",
-          "lonLat": [
-            1.86,
-            50.95
-          ],
-          "pop": 12300,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Dune coast"
-        }
+      "seat": [
+        1.86,
+        50.95
       ],
-      "landmarks": []
+      "pop": 12300,
+      "slots": 3,
+      "port": [
+        1.86,
+        50.95
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

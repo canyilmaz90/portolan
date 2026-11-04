@@ -3,98 +3,74 @@
   "id": "bizen",
   "name": "Bizen",
   "holder": "akamatsu",
-  "capital": "okayama",
+  "capital": "bizen",
   "counties": [
     {
       "id": "bitchu",
       "name": "Bitchū",
       "terrain": "plains",
-      "capital": "kurashiki",
-      "towns": [
-        {
-          "id": "kurashiki",
-          "name": "Kurashiki",
-          "lonLat": [
-            133.77,
-            34.59
-          ],
-          "pop": 130600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Bitchu's bay"
-        }
+      "seat": [
+        133.77,
+        34.59
       ],
-      "landmarks": []
+      "pop": 130600,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "bizen",
       "name": "Bizen",
       "terrain": "plains",
-      "capital": "okayama",
-      "towns": [
-        {
-          "id": "okayama",
-          "name": "Okayama",
-          "lonLat": [
-            133.92,
-            34.66
-          ],
-          "pop": 174100,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Bizen's coast and iron-working"
-        }
+      "seat": [
+        133.92,
+        34.66
       ],
-      "landmarks": []
+      "pop": 174100,
+      "slots": 4,
+      "port": [
+        133.92,
+        34.66
+      ],
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "mimasaka",
       "name": "Mimasaka",
       "terrain": "plains",
-      "capital": "tsuyama",
-      "towns": [
-        {
-          "id": "tsuyama",
-          "name": "Tsuyama",
-          "lonLat": [
-            134,
-            35.07
-          ],
-          "pop": 108800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Mimasaka basin"
-        }
+      "seat": [
+        134,
+        35.07
       ],
-      "landmarks": []
+      "pop": 108800,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "iron",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

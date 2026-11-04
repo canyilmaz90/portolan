@@ -3,98 +3,52 @@
   "id": "prignitz",
   "name": "Prignitz and Ruppin",
   "holder": "hre",
-  "capital": "oranienburg",
+  "capital": "oberhavel",
   "counties": [
     {
       "id": "oberhavel",
       "name": "Oberhavel",
       "terrain": "forest",
-      "capital": "oranienburg",
-      "towns": [
+      "seat": [
+        13.24,
+        52.75
+      ],
+      "pop": 17200,
+      "slots": 4,
+      "resources": [
         {
-          "id": "oranienburg",
-          "name": "Oranienburg",
-          "lonLat": [
-            13.24,
-            52.75
-          ],
-          "pop": 8600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "gransee",
-          "name": "Gransee",
-          "lonLat": [
-            13.16,
-            53.01
-          ],
-          "pop": 8600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ]
+          "id": "fish",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "prignitz",
       "name": "Prignitz",
       "terrain": "plains",
-      "capital": "prignitz-seat",
-      "towns": [
-        {
-          "id": "prignitz-seat",
-          "name": "Prignitz",
-          "lonLat": [
-            12.02,
-            53.09
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        12.02,
+        53.09
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "ruppin",
       "name": "Ruppin",
       "terrain": "plains",
-      "capital": "ruppin-seat",
-      "towns": [
-        {
-          "id": "ruppin-seat",
-          "name": "Ruppin",
-          "lonLat": [
-            12.74,
-            52.98
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        12.74,
+        52.98
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

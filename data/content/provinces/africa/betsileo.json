@@ -3,76 +3,34 @@
   "id": "betsileo",
   "name": "Betsileo",
   "holder": null,
-  "capital": "fianarantsoa",
+  "capital": "betsileo",
   "counties": [
     {
       "id": "betsileo",
       "name": "Betsileo",
       "terrain": "plateau",
-      "capital": "fianarantsoa",
-      "towns": [
+      "seat": [
+        47.09,
+        -21.45
+      ],
+      "pop": 68100,
+      "slots": 6,
+      "resources": [
         {
-          "id": "fianarantsoa",
-          "name": "Fianarantsoa",
-          "lonLat": [
-            47.09,
-            -21.45
-          ],
-          "pop": 29800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Betsileo terraces"
+          "id": "livestock",
+          "richness": 4
         },
         {
-          "id": "ambositra",
-          "name": "Ambositra",
-          "lonLat": [
-            47.24,
-            -20.53
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Zafimaniry woodlands"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "ihosy",
-          "name": "Ihosy",
-          "lonLat": [
-            46.14,
-            -22.4
-          ],
-          "pop": 12800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "gems",
-              "richness": 2
-            }
-          ],
-          "note": "Bara highland"
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "gems",
+          "richness": 2
         }
       ],
       "landmarks": [

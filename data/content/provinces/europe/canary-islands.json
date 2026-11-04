@@ -9,113 +9,80 @@
       "id": "el-hierro",
       "name": "El Hierro",
       "terrain": "hills",
-      "capital": "el-hierro-seat",
-      "towns": [
-        {
-          "id": "el-hierro-seat",
-          "name": "El Hierro",
-          "lonLat": [
-            -17.99,
-            27.72
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        -17.99,
+        27.72
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "fuerteventura",
       "name": "Fuerteventura",
       "terrain": "hills",
-      "capital": "betancuria",
-      "towns": [
-        {
-          "id": "betancuria",
-          "name": "Betancuria",
-          "lonLat": [
-            -14.06,
-            28.43
-          ],
-          "pop": 2500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "dyes",
-              "richness": 1
-            }
-          ],
-          "note": "Fuerteventura herding"
-        }
+      "seat": [
+        -14.06,
+        28.43
       ],
-      "landmarks": []
+      "pop": 2500,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "dyes",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "la-gomera",
       "name": "La Gomera",
       "terrain": "mountains",
-      "capital": "la-gomera",
-      "towns": [
-        {
-          "id": "la-gomera",
-          "name": "San Sebastián de La Gomera",
-          "lonLat": [
-            -17.11,
-            28.09
-          ],
-          "pop": 3800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Gomera"
-        }
+      "seat": [
+        -17.11,
+        28.09
       ],
-      "landmarks": []
+      "pop": 3800,
+      "slots": 3,
+      "port": [
+        -17.11,
+        28.09
+      ],
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "lanzarote",
       "name": "Lanzarote",
       "terrain": "hills",
-      "capital": "teguise",
-      "towns": [
-        {
-          "id": "teguise",
-          "name": "Teguise",
-          "lonLat": [
-            -13.56,
-            29.06
-          ],
-          "pop": 3800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "dyes",
-              "richness": 2
-            }
-          ],
-          "note": "Lanzarote orchil lichen and goats"
-        }
+      "seat": [
+        -13.56,
+        29.06
       ],
-      "landmarks": []
+      "pop": 3800,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "dyes",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

@@ -9,126 +9,76 @@
       "id": "kaiserslautern",
       "name": "Kaiserslautern",
       "terrain": "hills",
-      "capital": "kaiserslautern",
-      "towns": [
-        {
-          "id": "kaiserslautern",
-          "name": "Kaiserslautern",
-          "lonLat": [
-            7.77,
-            49.44
-          ],
-          "pop": 42800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Barbarossa's"
-        }
+      "seat": [
+        7.77,
+        49.44
       ],
-      "landmarks": []
+      "pop": 42800,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "kreuznach",
       "name": "Kreuznach",
       "terrain": "hills",
-      "capital": "bad-kreuznach",
-      "towns": [
-        {
-          "id": "bad-kreuznach",
-          "name": "Bad Kreuznach",
-          "lonLat": [
-            7.87,
-            49.84
-          ],
-          "pop": 28600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        7.87,
+        49.84
       ],
-      "landmarks": []
+      "pop": 28600,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "simmern",
       "name": "Simmern",
       "terrain": "plains",
-      "capital": "simmern-seat",
-      "towns": [
-        {
-          "id": "simmern-seat",
-          "name": "Simmern",
-          "lonLat": [
-            7.51,
-            50.03
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        7.51,
+        50.03
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "zweibrucken",
       "name": "Zweibrücken",
       "terrain": "hills",
-      "capital": "homburg",
-      "towns": [
+      "seat": [
+        7.34,
+        49.33
+      ],
+      "pop": 39100,
+      "slots": 4,
+      "resources": [
         {
-          "id": "homburg",
-          "name": "Homburg",
-          "lonLat": [
-            7.34,
-            49.33
-          ],
-          "pop": 21400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ]
+          "id": "timber",
+          "richness": 4
         },
         {
-          "id": "pirmasens",
-          "name": "Pirmasens",
-          "lonLat": [
-            7.6,
-            49.2
-          ],
-          "pop": 17700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            }
-          ]
+          "id": "grain",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

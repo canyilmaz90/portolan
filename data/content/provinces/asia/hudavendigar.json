@@ -9,71 +9,32 @@
       "id": "bursa",
       "name": "Bursa",
       "terrain": "hills",
-      "capital": "bursa",
-      "towns": [
+      "seat": [
+        29.06,
+        40.19
+      ],
+      "pop": 88400,
+      "slots": 7,
+      "port": [
+        28.88,
+        40.37
+      ],
+      "resources": [
         {
-          "id": "bursa",
-          "name": "Bursa",
-          "lonLat": [
-            29.06,
-            40.19
-          ],
-          "pop": 56800,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "silk",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Prusa, below Mount Olympus"
+          "id": "olive-oil",
+          "richness": 3
         },
         {
-          "id": "mudanya",
-          "name": "Mudanya",
-          "lonLat": [
-            28.88,
-            40.37
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
+          "id": "silk",
+          "richness": 2
         },
         {
-          "id": "gemlik",
-          "name": "Gemlik",
-          "lonLat": [
-            29.15,
-            40.43
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Kios"
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -93,28 +54,20 @@
       "id": "adranos",
       "name": "Adranos",
       "terrain": "hills",
-      "capital": "orhaneli",
-      "towns": [
+      "seat": [
+        28.99,
+        39.9
+      ],
+      "pop": 4000,
+      "slots": 3,
+      "resources": [
         {
-          "id": "orhaneli",
-          "name": "Orhaneli",
-          "lonLat": [
-            28.99,
-            39.9
-          ],
-          "pop": 4000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Adranos, in the hills behind Bursa"
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ]
     },
@@ -122,69 +75,32 @@
       "id": "bilecik",
       "name": "Bilecik",
       "terrain": "hills",
-      "capital": "bilecik",
-      "towns": [
+      "seat": [
+        29.98,
+        40.15
+      ],
+      "pop": 38800,
+      "slots": 6,
+      "resources": [
         {
-          "id": "bilecik",
-          "name": "Bilecik",
-          "lonLat": [
-            29.98,
-            40.15
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "silk",
-              "richness": 2
-            },
-            {
-              "id": "marble",
-              "richness": 2
-            }
-          ],
-          "note": "Belokome, a mulberry-and-silk town"
+          "id": "silk",
+          "richness": 2
         },
         {
-          "id": "bozuyuk",
-          "name": "Bozüyük",
-          "lonLat": [
-            30.04,
-            39.91
-          ],
-          "pop": 12600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "marble",
+          "richness": 2
         },
         {
-          "id": "osmaneli",
-          "name": "Osmaneli",
-          "lonLat": [
-            30.01,
-            40.35
-          ],
-          "pop": 10400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Lefke, on the Sangarius"
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
         }
       ]
     },
@@ -192,27 +108,20 @@
       "id": "mihalic",
       "name": "Mihaliç",
       "terrain": "hills",
-      "capital": "mustafakemalpasa",
-      "towns": [
+      "seat": [
+        28.41,
+        40.04
+      ],
+      "pop": 18900,
+      "slots": 3,
+      "resources": [
         {
-          "id": "mustafakemalpasa",
-          "name": "Mustafakemalpaşa",
-          "lonLat": [
-            28.41,
-            40.04
-          ],
-          "pop": 18900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ]
     },
@@ -220,27 +129,20 @@
       "id": "inegol",
       "name": "İnegöl",
       "terrain": "hills",
-      "capital": "inegol",
-      "towns": [
+      "seat": [
+        29.51,
+        40.08
+      ],
+      "pop": 25300,
+      "slots": 3,
+      "resources": [
         {
-          "id": "inegol",
-          "name": "İnegöl",
-          "lonLat": [
-            29.51,
-            40.08
-          ],
-          "pop": 25300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
         }
       ]
     }

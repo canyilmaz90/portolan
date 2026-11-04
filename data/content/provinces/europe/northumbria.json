@@ -3,81 +3,42 @@
   "id": "northumbria",
   "name": "Northumberland and Durham",
   "holder": "england",
-  "capital": "bamburgh",
+  "capital": "northumberland",
   "counties": [
     {
       "id": "durham",
       "name": "Durham",
       "terrain": "hills",
-      "capital": "durham",
-      "towns": [
+      "seat": [
+        -1.57,
+        54.78
+      ],
+      "pop": 35100,
+      "slots": 7,
+      "port": [
+        -1.21,
+        54.69
+      ],
+      "resources": [
         {
-          "id": "durham",
-          "name": "Durham",
-          "lonLat": [
-            -1.57,
-            54.78
-          ],
-          "pop": 15500,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 2
-            }
-          ],
-          "note": "Peninsula where Cuthbert's body found rest in 995"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "hartlepool",
-          "name": "Hartlepool",
-          "lonLat": [
-            -1.21,
-            54.69
-          ],
-          "pop": 9800,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Heruteu, Hild's early abbey"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "darlington",
-          "name": "Darlington",
-          "lonLat": [
-            -1.55,
-            54.52
-          ],
-          "pop": 9800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Skerne farms"
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "coal",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -97,143 +58,40 @@
       "id": "northumberland",
       "name": "Northumberland",
       "terrain": "hills",
-      "capital": "bamburgh",
-      "towns": [
+      "seat": [
+        -1.71,
+        55.61
+      ],
+      "pop": 54600,
+      "slots": 9,
+      "port": [
+        -1.71,
+        55.61
+      ],
+      "resources": [
         {
-          "id": "bamburgh",
-          "name": "Bamburgh",
-          "lonLat": [
-            -1.71,
-            55.61
-          ],
-          "pop": 13600,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Royal fortress of the earls of Bernicia"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "alnwick",
-          "name": "Alnwick",
-          "lonLat": [
-            -1.71,
-            55.41
-          ],
-          "pop": 9800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Aln valley"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "hexham",
-          "name": "Hexham",
-          "lonLat": [
-            -2.1,
-            54.97
-          ],
-          "pop": 9800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 1
-            }
-          ],
-          "note": "Wilfrid's minster, burned by Danes"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "morpeth",
-          "name": "Morpeth",
-          "lonLat": [
-            -1.69,
-            55.17
-          ],
-          "pop": 9800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 3
-            }
-          ],
-          "note": "Wansbeck"
+          "id": "coal",
+          "richness": 3
         },
         {
-          "id": "lindisfarne",
-          "name": "Lindisfarne",
-          "lonLat": [
-            -1.79,
-            55.645
-          ],
-          "pop": 5800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Holy Island of St Cuthbert, now abandoned by monks"
+          "id": "wool",
+          "richness": 2
         },
         {
-          "id": "yeavering",
-          "name": "Yeavering",
-          "lonLat": [
-            -2.1,
-            55.57
-          ],
-          "pop": 5800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Ad Gefrin, once a royal hall"
+          "id": "iron",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -263,97 +121,30 @@
       "id": "tyneside",
       "name": "Tyneside",
       "terrain": "hills",
-      "capital": "newcastle-northumbria",
-      "towns": [
-        {
-          "id": "newcastle-northumbria",
-          "name": "Newcastle upon Tyne",
-          "lonLat": [
-            -1.61,
-            54.97
-          ],
-          "pop": 9800,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "coal",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Monkchester, Tyne crossing, ahead of the new castle"
-        },
-        {
-          "id": "sunderland",
-          "name": "Sunderland",
-          "lonLat": [
-            -1.38,
-            54.9
-          ],
-          "pop": 9800,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 3
-            }
-          ],
-          "note": "Monkwearmouth, birthplace of the Venerable Bede"
-        },
-        {
-          "id": "jarrow",
-          "name": "Jarrow",
-          "lonLat": [
-            -1.49,
-            54.98
-          ],
-          "pop": 9800,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "coal",
-              "richness": 3
-            }
-          ],
-          "note": "Monastery of Bede"
-        },
-        {
-          "id": "tynemouth",
-          "name": "Tynemouth",
-          "lonLat": [
-            -1.425,
-            55.02
-          ],
-          "pop": 5800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            }
-          ],
-          "note": "Priory by the Tyne mouth"
-        }
+      "seat": [
+        -1.61,
+        54.97
       ],
-      "landmarks": []
+      "pop": 35200,
+      "slots": 8,
+      "port": [
+        -1.38,
+        54.9
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "coal",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

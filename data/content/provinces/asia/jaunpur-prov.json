@@ -3,118 +3,50 @@
   "id": "jaunpur-prov",
   "name": "Jaunpur",
   "holder": "delhi",
-  "capital": "varanasi",
+  "capital": "jaunpur",
   "counties": [
     {
       "id": "ghazipur",
       "name": "Ghazipur",
       "terrain": "plains",
-      "capital": "ghazipur-seat",
-      "towns": [
-        {
-          "id": "ghazipur-seat",
-          "name": "Ghazipur",
-          "lonLat": [
-            83.58,
-            25.83
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        83.58,
+        25.83
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "jaunpur",
       "name": "Jaunpur",
       "terrain": "plains",
-      "capital": "varanasi",
-      "towns": [
+      "seat": [
+        83.01,
+        25.32
+      ],
+      "pop": 1408000,
+      "slots": 9,
+      "resources": [
         {
-          "id": "varanasi",
-          "name": "Varanasi",
-          "lonLat": [
-            83.01,
-            25.32
-          ],
-          "pop": 704000,
-          "slots": 9,
-          "resources": [
-            {
-              "id": "silk",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Kashi, holy city and weaving center"
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "prayagraj",
-          "name": "Prayagraj",
-          "lonLat": [
-            81.85,
-            25.43
-          ],
-          "pop": 352000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Prayaga at the confluence of the Ganges and Yamuna"
+          "id": "silk",
+          "richness": 3
         },
         {
-          "id": "jaunpur",
-          "name": "Jaunpur",
-          "lonLat": [
-            82.68,
-            25.75
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            }
-          ],
-          "note": "Yavanapura on the Gomti"
+          "id": "fish",
+          "richness": 2
         },
         {
-          "id": "sarnath",
-          "name": "Sarnath",
-          "lonLat": [
-            83.02,
-            25.38
-          ],
-          "pop": 132000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 1
-            }
-          ],
-          "note": "Deer Park of the Buddha's first sermon"
+          "id": "flax",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -134,52 +66,34 @@
       "id": "mirzapur",
       "name": "Mirzapur",
       "terrain": "plains",
-      "capital": "mirzapur",
-      "towns": [
-        {
-          "id": "mirzapur",
-          "name": "Mirzapur",
-          "lonLat": [
-            82.57,
-            25.15
-          ],
-          "pop": 158400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Vindhya forest and sandstone"
-        }
+      "seat": [
+        82.57,
+        25.15
       ],
-      "landmarks": []
+      "pop": 158400,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "stone",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "sultanpur",
       "name": "Sultanpur",
       "terrain": "plains",
-      "capital": "sultanpur-seat",
-      "towns": [
-        {
-          "id": "sultanpur-seat",
-          "name": "Sultanpur",
-          "lonLat": [
-            82.01,
-            26.12
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        82.01,
+        26.12
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

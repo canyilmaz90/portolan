@@ -9,126 +9,83 @@
       "id": "hirado",
       "name": "Hirado",
       "terrain": "plains",
-      "capital": "hirado-seat",
-      "towns": [
-        {
-          "id": "hirado-seat",
-          "name": "Hirado",
-          "lonLat": [
-            129.67,
-            33.27
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        129.67,
+        33.27
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "nagasaki",
       "name": "Nagasaki",
       "terrain": "plains",
-      "capital": "nagasaki",
-      "towns": [
-        {
-          "id": "nagasaki",
-          "name": "Nagasaki",
-          "lonLat": [
-            129.87,
-            32.75
-          ],
-          "pop": 34800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "A harbor village with Chinese ships still rare"
-        }
+      "seat": [
+        129.87,
+        32.75
       ],
-      "landmarks": []
+      "pop": 34800,
+      "slots": 3,
+      "port": [
+        129.87,
+        32.75
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "saga",
       "name": "Saga",
       "terrain": "plains",
-      "capital": "saga",
-      "towns": [
+      "seat": [
+        130.3,
+        33.25
+      ],
+      "pop": 217600,
+      "slots": 5,
+      "port": [
+        129.97,
+        33.45
+      ],
+      "resources": [
         {
-          "id": "saga",
-          "name": "Saga",
-          "lonLat": [
-            130.3,
-            33.25
-          ],
-          "pop": 108800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Hizen granary"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "karatsu",
-          "name": "Karatsu",
-          "lonLat": [
-            129.97,
-            33.45
-          ],
-          "pop": 108800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 3
-            }
-          ],
-          "note": "Gateway to Korea"
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "coal",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "tsushima",
       "name": "Tsushima",
       "terrain": "plains",
-      "capital": "tsushima-seat",
-      "towns": [
-        {
-          "id": "tsushima-seat",
-          "name": "Tsushima",
-          "lonLat": [
-            129.39,
-            34.58
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        129.39,
+        34.58
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

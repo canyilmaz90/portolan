@@ -9,161 +9,61 @@
       "id": "chieti",
       "name": "Chieti",
       "terrain": "hills",
-      "capital": "chieti",
-      "towns": [
-        {
-          "id": "chieti",
-          "name": "Chieti",
-          "lonLat": [
-            14.17,
-            42.35
-          ],
-          "pop": 53400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Teate, hill city"
-        },
-        {
-          "id": "lanciano",
-          "name": "Lanciano",
-          "lonLat": [
-            14.39,
-            42.23
-          ],
-          "pop": 44900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Anxanum"
-        },
-        {
-          "id": "vasto",
-          "name": "Vasto",
-          "lonLat": [
-            14.71,
-            42.11
-          ],
-          "pop": 27100,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Histonium"
-        },
-        {
-          "id": "ortona",
-          "name": "Ortona",
-          "lonLat": [
-            14.4,
-            42.35
-          ],
-          "pop": 27100,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Adriatic port"
-        },
-        {
-          "id": "atessa",
-          "name": "Atessa",
-          "lonLat": [
-            14.45,
-            42.07
-          ],
-          "pop": 17800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Sangro valley"
-        }
+      "seat": [
+        14.17,
+        42.35
       ],
-      "landmarks": []
+      "pop": 170300,
+      "slots": 7,
+      "port": [
+        14.71,
+        42.11
+      ],
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        },
+        {
+          "id": "olive-oil",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "laquila",
       "name": "L'Aquila",
       "terrain": "mountains",
-      "capital": "laquila",
-      "towns": [
+      "seat": [
+        13.4,
+        42.35
+      ],
+      "pop": 40200,
+      "slots": 4,
+      "resources": [
         {
-          "id": "laquila",
-          "name": "L'Aquila",
-          "lonLat": [
-            13.4,
-            42.35
-          ],
-          "pop": 22400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Land of Amiternum and Forcona, before the 1254 founding"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "carsoli",
-          "name": "Carsoli",
-          "lonLat": [
-            13.09,
-            42.1
-          ],
-          "pop": 17800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Carseoli"
+          "id": "wool",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -183,70 +83,24 @@
       "id": "marsica",
       "name": "Marsica and Sulmona",
       "terrain": "mountains",
-      "capital": "sulmona",
-      "towns": [
+      "seat": [
+        13.93,
+        42.05
+      ],
+      "pop": 102900,
+      "slots": 6,
+      "resources": [
         {
-          "id": "sulmona",
-          "name": "Sulmona",
-          "lonLat": [
-            13.93,
-            42.05
-          ],
-          "pop": 44900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Sulmo, birthplace of Ovid"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "celano",
-          "name": "Celano",
-          "lonLat": [
-            13.55,
-            42.08
-          ],
-          "pop": 35600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "On Lake Fucino"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "avezzano",
-          "name": "Avezzano",
-          "lonLat": [
-            13.43,
-            42.03
-          ],
-          "pop": 22400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Fucino shore"
+          "id": "fish",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -266,161 +120,63 @@
       "id": "pescara",
       "name": "Pescara",
       "terrain": "hills",
-      "capital": "pescara",
-      "towns": [
-        {
-          "id": "pescara",
-          "name": "Pescara",
-          "lonLat": [
-            14.21,
-            42.46
-          ],
-          "pop": 27100,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Aternum at the Aterno's mouth"
-        }
+      "seat": [
+        14.21,
+        42.46
       ],
-      "landmarks": []
+      "pop": 27100,
+      "slots": 3,
+      "port": [
+        14.21,
+        42.46
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "teramo",
       "name": "Teramo",
       "terrain": "hills",
-      "capital": "teramo",
-      "towns": [
-        {
-          "id": "teramo",
-          "name": "Teramo",
-          "lonLat": [
-            13.7,
-            42.66
-          ],
-          "pop": 44900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Interamnia"
-        },
-        {
-          "id": "atri",
-          "name": "Atri",
-          "lonLat": [
-            14,
-            42.58
-          ],
-          "pop": 35600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Hatria"
-        },
-        {
-          "id": "campli",
-          "name": "Campli",
-          "lonLat": [
-            13.68,
-            42.73
-          ],
-          "pop": 22400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Foothill town"
-        },
-        {
-          "id": "giulianova",
-          "name": "Giulianova",
-          "lonLat": [
-            13.96,
-            42.75
-          ],
-          "pop": 17800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Castrum Novum"
-        },
-        {
-          "id": "civitella",
-          "name": "Civitella del Tronto",
-          "lonLat": [
-            13.67,
-            42.77
-          ],
-          "pop": 17800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Border hills"
-        },
-        {
-          "id": "roseto",
-          "name": "Roseto",
-          "lonLat": [
-            14,
-            42.68
-          ],
-          "pop": 17800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "olive-oil",
-              "richness": 1
-            }
-          ],
-          "note": "Rosburgo coast"
-        }
+      "seat": [
+        13.7,
+        42.66
       ],
-      "landmarks": []
+      "pop": 156300,
+      "slots": 7,
+      "port": [
+        13.96,
+        42.75
+      ],
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "olive-oil",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

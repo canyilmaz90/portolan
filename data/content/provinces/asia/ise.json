@@ -3,108 +3,71 @@
   "id": "ise",
   "name": "Ise",
   "holder": "kitabatake",
-  "capital": "tsu",
+  "capital": "ise",
   "counties": [
     {
       "id": "iga",
       "name": "Iga",
       "terrain": "plains",
-      "capital": "iga-seat",
-      "towns": [
-        {
-          "id": "iga-seat",
-          "name": "Iga",
-          "lonLat": [
-            136.17,
-            34.75
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        136.17,
+        34.75
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "ise",
       "name": "Ise",
       "terrain": "mountains",
-      "capital": "tsu",
-      "towns": [
-        {
-          "id": "tsu",
-          "name": "Tsu",
-          "lonLat": [
-            136.51,
-            34.72
-          ],
-          "pop": 108800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        136.51,
+        34.72
       ],
-      "landmarks": []
+      "pop": 108800,
+      "slots": 3,
+      "port": [
+        136.51,
+        34.72
+      ],
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "shima",
       "name": "Shima",
       "terrain": "mountains",
-      "capital": "ise",
-      "towns": [
+      "seat": [
+        136.72,
+        34.46
+      ],
+      "pop": 182800,
+      "slots": 5,
+      "port": [
+        136.72,
+        34.46
+      ],
+      "resources": [
         {
-          "id": "ise",
-          "name": "Ise",
-          "lonLat": [
-            136.72,
-            34.46
-          ],
-          "pop": 130600,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "pearls",
-              "richness": 2
-            }
-          ],
-          "note": "Ise Grand Shrine, shrine of the Sun Goddess"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "shingu",
-          "name": "Shingu",
-          "lonLat": [
-            135.99,
-            33.73
-          ],
-          "pop": 52200,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Kumano Hayatama"
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "pearls",
+          "richness": 2
         }
       ],
       "landmarks": [

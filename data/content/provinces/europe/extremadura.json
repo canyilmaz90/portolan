@@ -3,301 +3,130 @@
   "id": "extremadura",
   "name": "Extremadura",
   "holder": "castile",
-  "capital": "merida",
+  "capital": "merida-spain",
   "counties": [
     {
       "id": "alcantara",
       "name": "Alcántara",
       "terrain": "hills",
-      "capital": "alcantara",
-      "towns": [
-        {
-          "id": "alcantara",
-          "name": "Alcántara",
-          "lonLat": [
-            -6.89,
-            39.72
-          ],
-          "pop": 8900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Qantarat as-Saif, bridge town"
-        }
+      "seat": [
+        -6.89,
+        39.72
       ],
-      "landmarks": []
+      "pop": 8900,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "badajoz",
       "name": "Badajoz",
       "terrain": "plains",
-      "capital": "badajoz",
-      "towns": [
+      "seat": [
+        -6.97,
+        38.88
+      ],
+      "pop": 31200,
+      "slots": 5,
+      "resources": [
         {
-          "id": "badajoz",
-          "name": "Badajoz",
-          "lonLat": [
-            -6.97,
-            38.88
-          ],
-          "pop": 24200,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 1
-            }
-          ],
-          "note": "Batalyaws, soon a taifa capital"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "olivenza",
-          "name": "Olivenza",
-          "lonLat": [
-            -7.1,
-            38.68
-          ],
-          "pop": 7000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "On the Guadiana"
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "wine",
+          "richness": 1
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "caceres",
       "name": "Cáceres",
       "terrain": "hills",
-      "capital": "caceres",
-      "towns": [
+      "seat": [
+        -6.37,
+        39.47
+      ],
+      "pop": 24200,
+      "slots": 4,
+      "resources": [
         {
-          "id": "caceres",
-          "name": "Cáceres",
-          "lonLat": [
-            -6.37,
-            39.47
-          ],
-          "pop": 17200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Qasris"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "montanchez",
-          "name": "Montánchez",
-          "lonLat": [
-            -6.15,
-            39.22
-          ],
-          "pop": 7000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Hams and acorns"
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 1
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "la-serena",
       "name": "La Serena",
       "terrain": "plains",
-      "capital": "villanueva-de-la-serena",
-      "towns": [
-        {
-          "id": "villanueva-de-la-serena",
-          "name": "Villanueva de la Serena",
-          "lonLat": [
-            -5.8,
-            38.97
-          ],
-          "pop": 7000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Guadiana plain"
-        },
-        {
-          "id": "castuera",
-          "name": "Castuera",
-          "lonLat": [
-            -5.55,
-            38.72
-          ],
-          "pop": 7000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 3
-            }
-          ],
-          "note": "La Serena sheep lands"
-        },
-        {
-          "id": "zalamea",
-          "name": "Zalamea de la Serena",
-          "lonLat": [
-            -5.65,
-            38.65
-          ],
-          "pop": 7000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Plain"
-        },
-        {
-          "id": "cabeza-del-buey",
-          "name": "Cabeza del Buey",
-          "lonLat": [
-            -5.22,
-            38.72
-          ],
-          "pop": 7000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Sierra Morena"
-        },
-        {
-          "id": "herrera",
-          "name": "Herrera del Duque",
-          "lonLat": [
-            -5.05,
-            39.17
-          ],
-          "pop": 5100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Siberia"
-        }
+      "seat": [
+        -5.8,
+        38.97
       ],
-      "landmarks": []
+      "pop": 33100,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "merida-spain",
       "name": "Mérida",
       "terrain": "plains",
-      "capital": "merida",
-      "towns": [
+      "seat": [
+        -6.34,
+        38.92
+      ],
+      "pop": 43900,
+      "slots": 5,
+      "resources": [
         {
-          "id": "merida",
-          "name": "Mérida",
-          "lonLat": [
-            -6.34,
-            38.92
-          ],
-          "pop": 35000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Roman Emerita and Muslim Marida"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "almendralejo",
-          "name": "Almendralejo",
-          "lonLat": [
-            -6.41,
-            38.68
-          ],
-          "pop": 8900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Tierra de Barros"
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "olive-oil",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -317,28 +146,20 @@
       "id": "plasencia",
       "name": "Plasencia",
       "terrain": "hills",
-      "capital": "coria",
-      "towns": [
+      "seat": [
+        -6.54,
+        39.99
+      ],
+      "pop": 14000,
+      "slots": 3,
+      "resources": [
         {
-          "id": "coria",
-          "name": "Coria",
-          "lonLat": [
-            -6.54,
-            39.99
-          ],
-          "pop": 14000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Caura"
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -358,103 +179,43 @@
       "id": "trujillo",
       "name": "Trujillo",
       "terrain": "hills",
-      "capital": "trujillo",
-      "towns": [
+      "seat": [
+        -5.88,
+        39.46
+      ],
+      "pop": 17200,
+      "slots": 4,
+      "resources": [
         {
-          "id": "trujillo",
-          "name": "Trujillo",
-          "lonLat": [
-            -5.88,
-            39.46
-          ],
-          "pop": 10200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Turgalium"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "navalmoral",
-          "name": "Navalmoral de la Mata",
-          "lonLat": [
-            -5.54,
-            39.89
-          ],
-          "pop": 7000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Tagus valley"
+          "id": "grain",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "zafra",
       "name": "Zafra",
       "terrain": "plains",
-      "capital": "zafra",
-      "towns": [
+      "seat": [
+        -6.42,
+        38.42
+      ],
+      "pop": 19100,
+      "slots": 4,
+      "resources": [
         {
-          "id": "zafra",
-          "name": "Zafra",
-          "lonLat": [
-            -6.42,
-            38.42
-          ],
-          "pop": 10200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Sufra"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "jerez-caballeros",
-          "name": "Jerez de los Caballeros",
-          "lonLat": [
-            -6.77,
-            38.32
-          ],
-          "pop": 8900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Sierra Morena"
+          "id": "grain",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

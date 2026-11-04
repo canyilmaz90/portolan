@@ -3,123 +3,65 @@
   "id": "gurma",
   "name": "Gurma",
   "holder": "gurma",
-  "capital": "fada-ngourma",
+  "capital": "gourma",
   "counties": [
     {
       "id": "gnagna",
       "name": "Gnagna",
       "terrain": "plains",
-      "capital": "gnagna-seat",
-      "towns": [
-        {
-          "id": "gnagna-seat",
-          "name": "Gnagna",
-          "lonLat": [
-            0.23,
-            12.78
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        0.23,
+        12.78
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "gourma",
       "name": "Gourma",
       "terrain": "plains",
-      "capital": "fada-ngourma",
-      "towns": [
+      "seat": [
+        0.36,
+        12.06
+      ],
+      "pop": 19600,
+      "slots": 4,
+      "resources": [
         {
-          "id": "fada-ngourma",
-          "name": "Fada N'Gourma",
-          "lonLat": [
-            0.36,
-            12.06
-          ],
-          "pop": 14400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Gurma country"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "pama",
-          "name": "Pama",
-          "lonLat": [
-            0.71,
-            11.25
-          ],
-          "pop": 5200,
-          "slots": 1,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "ivory",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "ivory",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "tapoa",
       "name": "Tapoa",
       "terrain": "plains",
-      "capital": "diapaga",
-      "towns": [
+      "seat": [
+        1.79,
+        12.07
+      ],
+      "pop": 18000,
+      "slots": 4,
+      "resources": [
         {
-          "id": "diapaga",
-          "name": "Diapaga",
-          "lonLat": [
-            1.79,
-            12.07
-          ],
-          "pop": 10800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "kantchari",
-          "name": "Kantchari",
-          "lonLat": [
-            1.52,
-            12.49
-          ],
-          "pop": 7200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

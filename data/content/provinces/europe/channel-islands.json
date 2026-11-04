@@ -3,49 +3,31 @@
   "id": "channel-islands",
   "name": "Channel Islands",
   "holder": "england",
-  "capital": "guernsey-seat",
+  "capital": "guernsey",
   "counties": [
     {
       "id": "guernsey",
       "name": "Guernsey",
       "terrain": "plains",
-      "capital": "guernsey-seat",
-      "towns": [
-        {
-          "id": "guernsey-seat",
-          "name": "Guernsey",
-          "lonLat": [
-            -2.58,
-            49.46
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        -2.58,
+        49.46
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "jersey",
       "name": "Jersey",
       "terrain": "plains",
-      "capital": "jersey-seat",
-      "towns": [
-        {
-          "id": "jersey-seat",
-          "name": "Jersey",
-          "lonLat": [
-            -2.18,
-            49.22
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        -2.18,
+        49.22
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

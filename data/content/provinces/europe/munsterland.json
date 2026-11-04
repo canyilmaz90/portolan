@@ -9,325 +9,151 @@
       "id": "coesfeld",
       "name": "Coesfeld",
       "terrain": "plains",
-      "capital": "coesfeld",
-      "towns": [
+      "seat": [
+        7.17,
+        51.95
+      ],
+      "pop": 31900,
+      "slots": 4,
+      "resources": [
         {
-          "id": "coesfeld",
-          "name": "Coesfeld",
-          "lonLat": [
-            7.17,
-            51.95
-          ],
-          "pop": 19900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Berkel"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "ahaus",
-          "name": "Ahaus",
-          "lonLat": [
-            7.01,
-            52.08
-          ],
-          "pop": 12000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "flax",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "emsland",
       "name": "Emsland",
       "terrain": "hills",
-      "capital": "meppen",
-      "towns": [
+      "seat": [
+        7.29,
+        52.69
+      ],
+      "pop": 30000,
+      "slots": 4,
+      "resources": [
         {
-          "id": "meppen",
-          "name": "Meppen",
-          "lonLat": [
-            7.29,
-            52.69
-          ],
-          "pop": 15000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Ems"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "lingen",
-          "name": "Lingen",
-          "lonLat": [
-            7.32,
-            52.52
-          ],
-          "pop": 15000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Ems"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "munster",
       "name": "Münster",
       "terrain": "plains",
-      "capital": "munster",
-      "towns": [
-        {
-          "id": "munster",
-          "name": "Münster",
-          "lonLat": [
-            7.63,
-            51.96
-          ],
-          "pop": 59400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Mimigernaford, Liudger's bishopric"
-        },
-        {
-          "id": "warendorf",
-          "name": "Warendorf",
-          "lonLat": [
-            7.99,
-            51.95
-          ],
-          "pop": 19900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "horses",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Ems"
-        },
-        {
-          "id": "telgte",
-          "name": "Telgte",
-          "lonLat": [
-            7.78,
-            51.98
-          ],
-          "pop": 12000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        7.63,
+        51.96
       ],
-      "landmarks": []
+      "pop": 91300,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "horses",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "osnabruck",
       "name": "Osnabrück",
       "terrain": "hills",
-      "capital": "osnabruck",
-      "towns": [
-        {
-          "id": "osnabruck",
-          "name": "Osnabrück",
-          "lonLat": [
-            8.05,
-            52.28
-          ],
-          "pop": 56300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Bishopric founded by Charlemagne"
-        },
-        {
-          "id": "quakenbruck",
-          "name": "Quakenbrück",
-          "lonLat": [
-            7.95,
-            52.68
-          ],
-          "pop": 15000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Hase"
-        },
-        {
-          "id": "bramsche",
-          "name": "Bramsche",
-          "lonLat": [
-            7.98,
-            52.41
-          ],
-          "pop": 15000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Hase"
-        },
-        {
-          "id": "bad-iburg",
-          "name": "Bad Iburg",
-          "lonLat": [
-            8.04,
-            52.16
-          ],
-          "pop": 13100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Teutoburg"
-        }
+      "seat": [
+        8.05,
+        52.28
       ],
-      "landmarks": []
+      "pop": 99400,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "steinfurt",
       "name": "Steinfurt",
       "terrain": "plains",
-      "capital": "steinfurt",
-      "towns": [
-        {
-          "id": "steinfurt",
-          "name": "Steinfurt",
-          "lonLat": [
-            7.34,
-            52.15
-          ],
-          "pop": 15800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        7.34,
+        52.15
       ],
-      "landmarks": []
+      "pop": 15800,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "vechta",
       "name": "Vechta",
       "terrain": "marsh",
-      "capital": "cloppenburg",
-      "towns": [
-        {
-          "id": "cloppenburg",
-          "name": "Cloppenburg",
-          "lonLat": [
-            8.05,
-            52.85
-          ],
-          "pop": 13100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 3
-            }
-          ],
-          "note": "Heath"
-        }
+      "seat": [
+        8.05,
+        52.85
       ],
-      "landmarks": []
+      "pop": 13100,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "flax",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

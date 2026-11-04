@@ -9,112 +9,32 @@
       "id": "gilgit",
       "name": "Gilgit",
       "terrain": "mountains",
-      "capital": "gilgit",
-      "towns": [
+      "seat": [
+        74.31,
+        35.92
+      ],
+      "pop": 413600,
+      "slots": 7,
+      "resources": [
         {
-          "id": "gilgit",
-          "name": "Gilgit",
-          "lonLat": [
-            74.31,
-            35.92
-          ],
-          "pop": 132000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "gems",
-              "richness": 2
-            }
-          ],
-          "note": "Bolor, old Buddhist kingdom on the Silk Road"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "hunza",
-          "name": "Hunza",
-          "lonLat": [
-            74.66,
-            36.32
-          ],
-          "pop": 88000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Terraced orchards beneath Rakaposhi"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "astore",
-          "name": "Astore",
-          "lonLat": [
-            74.71,
-            35.495
-          ],
-          "pop": 70400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Alpine pastures under Nanga Parbat"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "chilas",
-          "name": "Chilas",
-          "lonLat": [
-            74.1,
-            35.42
-          ],
-          "pop": 70400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 1
-            }
-          ],
-          "note": "Indus gorge, rock-carved Buddhist route"
+          "id": "gems",
+          "richness": 2
         },
         {
-          "id": "gupis",
-          "name": "Gupis",
-          "lonLat": [
-            73.4,
-            36.17
-          ],
-          "pop": 52800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 1
-            }
-          ],
-          "note": "Ghizer valley, route to Wakhan"
+          "id": "stone",
+          "richness": 1
         }
       ],
       "landmarks": [

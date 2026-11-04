@@ -9,91 +9,32 @@
       "id": "cao-bang",
       "name": "Cao Bằng",
       "terrain": "mountains",
-      "capital": "cao-bang",
-      "towns": [
+      "seat": [
+        106.25,
+        22.67
+      ],
+      "pop": 26900,
+      "slots": 6,
+      "resources": [
         {
-          "id": "cao-bang",
-          "name": "Cao Bằng",
-          "lonLat": [
-            106.25,
-            22.67
-          ],
-          "pop": 10400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "tin",
-              "richness": 2
-            }
-          ],
-          "note": "Quảng Nguyên, Nùng chieftains of the Giao border"
+          "id": "tin",
+          "richness": 5
         },
         {
-          "id": "trung-khanh",
-          "name": "Trùng Khánh",
-          "lonLat": [
-            106.52,
-            22.82
-          ],
-          "pop": 7000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Border valley under the Bản Giốc falls"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "tinh-tuc",
-          "name": "Tĩnh Túc",
-          "lonLat": [
-            105.98,
-            22.65
-          ],
-          "pop": 5200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "tin",
-              "richness": 5
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Tin mines of the Nùng hills"
+          "id": "timber",
+          "richness": 2
         },
         {
-          "id": "bao-lac",
-          "name": "Bảo Lạc",
-          "lonLat": [
-            105.67,
-            22.95
-          ],
-          "pop": 4300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "High highland gold-washing country"
+          "id": "livestock",
+          "richness": 1
+        },
+        {
+          "id": "grain",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -113,22 +54,13 @@
       "id": "thai-nguyen",
       "name": "Thái Nguyên",
       "terrain": "hills",
-      "capital": "thai-nguyen-seat",
-      "towns": [
-        {
-          "id": "thai-nguyen-seat",
-          "name": "Thái Nguyên",
-          "lonLat": [
-            105.83,
-            22.18
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        105.83,
+        22.18
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

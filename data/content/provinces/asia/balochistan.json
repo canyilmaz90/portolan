@@ -3,146 +3,59 @@
   "id": "balochistan",
   "name": "Balochistan",
   "holder": null,
-  "capital": "bela",
+  "capital": "lasbela",
   "counties": [
     {
       "id": "kalat",
       "name": "Kalat",
       "terrain": "plateau",
-      "capital": "kalat",
-      "towns": [
+      "seat": [
+        66.59,
+        29.03
+      ],
+      "pop": 246400,
+      "slots": 5,
+      "resources": [
         {
-          "id": "khuzdar",
-          "name": "Khuzdar",
-          "lonLat": [
-            66.62,
-            27.8
-          ],
-          "pop": 158400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Qusdar, capital of Turan in the Arab period"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "kalat",
-          "name": "Kalat",
-          "lonLat": [
-            66.59,
-            29.03
-          ],
-          "pop": 88000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Qalat, hill fort of the Brahui"
+          "id": "grain",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "lasbela",
       "name": "Lasbela",
       "terrain": "desert",
-      "capital": "bela",
-      "towns": [
+      "seat": [
+        66.31,
+        26.23
+      ],
+      "pop": 272800,
+      "slots": 6,
+      "port": [
+        66.59,
+        25.43
+      ],
+      "resources": [
         {
-          "id": "bela",
-          "name": "Bela",
-          "lonLat": [
-            66.31,
-            26.23
-          ],
-          "pop": 105600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Armabil, Arab-era caravan town"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "uthal",
-          "name": "Uthal",
-          "lonLat": [
-            66.62,
-            25.81
-          ],
-          "pop": 70400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Porali river farms"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "sonmiani",
-          "name": "Sonmiani",
-          "lonLat": [
-            66.59,
-            25.43
-          ],
-          "pop": 52800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Harbor of the Lasbela coast"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "ormara",
-          "name": "Ormara",
-          "lonLat": [
-            64.62,
-            25.2
-          ],
-          "pop": 44000,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Fishing port on the Makran coast"
+          "id": "salt",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -162,52 +75,26 @@
       "id": "zhob",
       "name": "Zhob",
       "terrain": "mountains",
-      "capital": "zhob",
-      "towns": [
+      "seat": [
+        69.45,
+        31.34
+      ],
+      "pop": 140800,
+      "slots": 5,
+      "resources": [
         {
-          "id": "zhob",
-          "name": "Zhob",
-          "lonLat": [
-            69.45,
-            31.34
-          ],
-          "pop": 70400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Pashtun highland, Zhob valley"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "loralai",
-          "name": "Loralai",
-          "lonLat": [
-            68.6,
-            30.37
-          ],
-          "pop": 70400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Barkhan and Loralai grazing"
+          "id": "timber",
+          "richness": 1
+        },
+        {
+          "id": "grain",
+          "richness": 1
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

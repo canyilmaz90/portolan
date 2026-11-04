@@ -9,319 +9,90 @@
       "id": "chagai",
       "name": "Chagai",
       "terrain": "plateau",
-      "capital": "saindak",
-      "towns": [
-        {
-          "id": "kharan",
-          "name": "Kharan",
-          "lonLat": [
-            65.42,
-            28.58
-          ],
-          "pop": 44000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Desert oasis herders"
-        },
-        {
-          "id": "dalbandin",
-          "name": "Dalbandin",
-          "lonLat": [
-            64.4,
-            28.89
-          ],
-          "pop": 44000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "copper",
-              "richness": 2
-            }
-          ],
-          "note": "Desert market on the Kandahar-Zahedan road"
-        },
-        {
-          "id": "nushki",
-          "name": "Nushki",
-          "lonLat": [
-            66,
-            29.55
-          ],
-          "pop": 44000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Dry plain on the caravan road"
-        },
-        {
-          "id": "saindak",
-          "name": "Saindak",
-          "lonLat": [
-            63.94,
-            29.3
-          ],
-          "pop": 26400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 4
-            },
-            {
-              "id": "gold",
-              "richness": 3
-            }
-          ],
-          "note": "Hills rich in copper and gold"
-        },
-        {
-          "id": "nokkundi",
-          "name": "Nokkundi",
-          "lonLat": [
-            62.75,
-            28.82
-          ],
-          "pop": 26400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Desert halt near the Iranian border"
-        },
-        {
-          "id": "taftan",
-          "name": "Taftan",
-          "lonLat": [
-            61.705,
-            28.715
-          ],
-          "pop": 22000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 1
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Volcano on the Persian road"
-        }
+      "seat": [
+        63.94,
+        29.3
       ],
-      "landmarks": []
+      "pop": 206800,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "copper",
+          "richness": 4
+        },
+        {
+          "id": "gold",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "quetta",
       "name": "Quetta",
       "terrain": "mountains",
-      "capital": "quetta",
-      "towns": [
-        {
-          "id": "quetta",
-          "name": "Quetta",
-          "lonLat": [
-            66.99,
-            30.18
-          ],
-          "pop": 105600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Shal, fruit valley on the Bolan-Kandahar road"
-        },
-        {
-          "id": "pishin-balochistan",
-          "name": "Pishin",
-          "lonLat": [
-            66.99,
-            30.58
-          ],
-          "pop": 88000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Orchards of the Pishin lora"
-        },
-        {
-          "id": "mastung",
-          "name": "Mastung",
-          "lonLat": [
-            66.85,
-            29.8
-          ],
-          "pop": 88000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Valley farms on the road to Quetta"
-        },
-        {
-          "id": "ziarat",
-          "name": "Ziarat",
-          "lonLat": [
-            67.72,
-            30.38
-          ],
-          "pop": 35200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Juniper forest highlands"
-        }
+      "seat": [
+        66.99,
+        30.18
       ],
-      "landmarks": []
+      "pop": 316800,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "sibi",
       "name": "Sibi",
       "terrain": "plains",
-      "capital": "sibi",
-      "towns": [
+      "seat": [
+        67.88,
+        29.55
+      ],
+      "pop": 378400,
+      "slots": 7,
+      "resources": [
         {
-          "id": "sibi",
-          "name": "Sibi",
-          "lonLat": [
-            67.88,
-            29.55
-          ],
-          "pop": 123200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Kachhi plain at the mouth of the Bolan"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "dera-murad-jamali",
-          "name": "Dera Murad Jamali",
-          "lonLat": [
-            68.12,
-            28.55
-          ],
-          "pop": 105600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Nari river irrigation"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "dhadar",
-          "name": "Dhadar",
-          "lonLat": [
-            67.64,
-            29.48
-          ],
-          "pop": 88000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Bolan Pass lowlands"
+          "id": "rice",
+          "richness": 2
         },
         {
-          "id": "dera-bugti",
-          "name": "Dera Bugti",
-          "lonLat": [
-            69.15,
-            29.03
-          ],
-          "pop": 61600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Bugti tribal hills"
+          "id": "fruit",
+          "richness": 2
         }
       ],
       "landmarks": [

@@ -3,176 +3,59 @@
   "id": "western-polynesia",
   "name": "Western Polynesia",
   "holder": null,
-  "capital": "apia",
+  "capital": "upolu",
   "counties": [
     {
       "id": "american-samoa",
       "name": "American Samoa",
       "terrain": "jungle",
-      "capital": "pago-pago",
-      "towns": [
-        {
-          "id": "pago-pago",
-          "name": "Pago Pago",
-          "lonLat": [
-            -170.7,
-            -14.28
-          ],
-          "pop": 5100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "port": true,
-          "note": "Deep harbor of Tutuila"
-        },
-        {
-          "id": "leone",
-          "name": "Leone",
-          "lonLat": [
-            -170.79,
-            -14.34
-          ],
-          "pop": 5100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "port": true,
-          "note": "Old western village of Tutuila"
-        },
-        {
-          "id": "tau",
-          "name": "Taʻū",
-          "lonLat": [
-            -169.5,
-            -14.24
-          ],
-          "pop": 3400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "port": true,
-          "note": "Manuʻa, sacred seat of the Samoan chiefs"
-        }
+      "seat": [
+        -170.7,
+        -14.28
       ],
-      "landmarks": []
+      "pop": 13600,
+      "slots": 6,
+      "port": [
+        -170.7,
+        -14.28
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "savaii",
       "name": "Savaiʻi",
       "terrain": "jungle",
-      "capital": "salelologa",
-      "towns": [
+      "seat": [
+        -172.21,
+        -13.74
+      ],
+      "pop": 27200,
+      "slots": 7,
+      "port": [
+        -172.21,
+        -13.74
+      ],
+      "resources": [
         {
-          "id": "salelologa",
-          "name": "Salelologa",
-          "lonLat": [
-            -172.21,
-            -13.74
-          ],
-          "pop": 8500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "port": true,
-          "note": "East coast of the largest island"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "safotu",
-          "name": "Safotu",
-          "lonLat": [
-            -172.395,
-            -13.47
-          ],
-          "pop": 6800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "port": true,
-          "note": "Northern coast villages"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "palauli",
-          "name": "Palauli",
-          "lonLat": [
-            -172.35,
-            -13.75
-          ],
-          "pop": 6800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "port": true,
-          "note": "Southern coast"
-        },
-        {
-          "id": "asau",
-          "name": "Asau",
-          "lonLat": [
-            -172.615,
-            -13.51
-          ],
-          "pop": 5100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "port": true,
-          "note": "Northwest coast"
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -192,98 +75,26 @@
       "id": "upolu",
       "name": "Upolu",
       "terrain": "jungle",
-      "capital": "apia",
-      "towns": [
-        {
-          "id": "apia",
-          "name": "Apia",
-          "lonLat": [
-            -171.75,
-            -13.835
-          ],
-          "pop": 11900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "port": true,
-          "note": "Harbor villages of Upolu's north coast"
-        },
-        {
-          "id": "falealili",
-          "name": "Falealili",
-          "lonLat": [
-            -171.94,
-            -13.99
-          ],
-          "pop": 6800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "port": true,
-          "note": "South coast villages"
-        },
-        {
-          "id": "mulifanua",
-          "name": "Mulifanua",
-          "lonLat": [
-            -172.025,
-            -13.84
-          ],
-          "pop": 6800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "port": true,
-          "note": "Western point toward Savaiʻi"
-        },
-        {
-          "id": "aleipata",
-          "name": "Aleipata",
-          "lonLat": [
-            -171.44,
-            -14.005
-          ],
-          "pop": 6800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "port": true,
-          "note": "Eastern end of the island"
-        }
+      "seat": [
+        -171.75,
+        -13.835
       ],
-      "landmarks": []
+      "pop": 32300,
+      "slots": 7,
+      "port": [
+        -171.75,
+        -13.835
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

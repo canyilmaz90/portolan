@@ -9,95 +9,32 @@
       "id": "basra",
       "name": "Basra",
       "terrain": "marsh",
-      "capital": "basra",
-      "towns": [
+      "seat": [
+        47.78,
+        30.51
+      ],
+      "pop": 157900,
+      "slots": 8,
+      "resources": [
         {
-          "id": "basra",
-          "name": "Basra",
-          "lonLat": [
-            47.78,
-            30.51
-          ],
-          "pop": 110400,
-          "slots": 8,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "pearls",
-              "richness": 2
-            }
-          ],
-          "note": "Al-Basrah, the Gulf's greatest port, dates and spices of the Indies"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "abu-al-khasib",
-          "name": "Abu al-Khasib",
-          "lonLat": [
-            47.97,
-            30.45
-          ],
-          "pop": 22100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Date palm groves on the Shatt al-Arab"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "zubayr",
-          "name": "Zubayr",
-          "lonLat": [
-            47.7,
-            30.39
-          ],
-          "pop": 16600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Old caravan stop west of Basra"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "qurna",
-          "name": "Qurna",
-          "lonLat": [
-            47.42,
-            31.01
-          ],
-          "pop": 8800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Where the Tigris and Euphrates meet"
+          "id": "pearls",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -117,344 +54,115 @@
       "id": "faw",
       "name": "Faw",
       "terrain": "marsh",
-      "capital": "faw",
-      "towns": [
-        {
-          "id": "faw",
-          "name": "Al-Faw",
-          "lonLat": [
-            48.48,
-            29.97
-          ],
-          "pop": 8800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Shatt al-Arab mouth"
-        }
+      "seat": [
+        48.48,
+        29.97
       ],
-      "landmarks": []
+      "pop": 8800,
+      "slots": 3,
+      "port": [
+        48.48,
+        29.97
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "kut",
       "name": "Kut",
       "terrain": "plains",
-      "capital": "kut",
-      "towns": [
-        {
-          "id": "kut",
-          "name": "Kut",
-          "lonLat": [
-            46.04,
-            32.51
-          ],
-          "pop": 27600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Tigris river port town of the plain"
-        },
-        {
-          "id": "wasit-city",
-          "name": "Wasit",
-          "lonLat": [
-            46.3,
-            32.2
-          ],
-          "pop": 16600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Al-Hajjaj's old garrison city, in decline"
-        },
-        {
-          "id": "numaniyah",
-          "name": "Numaniyah",
-          "lonLat": [
-            45.4,
-            32.55
-          ],
-          "pop": 11000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "badra",
-          "name": "Badra",
-          "lonLat": [
-            45.96,
-            33.1
-          ],
-          "pop": 11000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Frontier town on the road to Persia"
-        }
+      "seat": [
+        46.04,
+        32.51
       ],
-      "landmarks": []
+      "pop": 66200,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "maysan",
       "name": "Maysan",
       "terrain": "marsh",
-      "capital": "amarah",
-      "towns": [
-        {
-          "id": "amarah",
-          "name": "Amarah",
-          "lonLat": [
-            47.15,
-            31.84
-          ],
-          "pop": 16600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Marsh Tigris town"
-        },
-        {
-          "id": "majar",
-          "name": "Majar al-Kabir",
-          "lonLat": [
-            47.15,
-            31.58
-          ],
-          "pop": 11000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "qalat-salih",
-          "name": "Qal'at Salih",
-          "lonLat": [
-            47.27,
-            31.52
-          ],
-          "pop": 8800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "ali-gharbi",
-          "name": "Ali al-Gharbi",
-          "lonLat": [
-            46.69,
-            32.46
-          ],
-          "pop": 8800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "kahla",
-          "name": "Kahla",
-          "lonLat": [
-            47.04,
-            31.7
-          ],
-          "pop": 6600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        47.15,
+        31.84
       ],
-      "landmarks": []
+      "pop": 51800,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "nasiriyah",
       "name": "Nasiriyah",
       "terrain": "marsh",
-      "capital": "nasiriyah",
-      "towns": [
+      "seat": [
+        46.26,
+        31.05
+      ],
+      "pop": 58500,
+      "slots": 7,
+      "resources": [
         {
-          "id": "nasiriyah",
-          "name": "Nasiriyah",
-          "lonLat": [
-            46.26,
-            31.05
-          ],
-          "pop": 22100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Ur's neighbourhood, marsh grain"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "shatra",
-          "name": "Shatra",
-          "lonLat": [
-            46.17,
-            31.41
-          ],
-          "pop": 13300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ]
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "suq-al-shuyukh",
-          "name": "Suq al-Shuyukh",
-          "lonLat": [
-            46.3,
-            30.88
-          ],
-          "pop": 11000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Marsh market on the Euphrates"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "chibayish",
-          "name": "Chibayish",
-          "lonLat": [
-            47.02,
-            30.95
-          ],
-          "pop": 8800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Marsh Arabs' reed houses"
-        },
-        {
-          "id": "ur",
-          "name": "Ur",
-          "lonLat": [
-            46.1,
-            30.96
-          ],
-          "pop": 3300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Ruined Sumerian city and ziggurat"
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -474,68 +182,28 @@
       "id": "samawa",
       "name": "Samawa",
       "terrain": "desert",
-      "capital": "samawah",
-      "towns": [
+      "seat": [
+        45.29,
+        31.31
+      ],
+      "pop": 29800,
+      "slots": 5,
+      "resources": [
         {
-          "id": "samawah",
-          "name": "Samawah",
-          "lonLat": [
-            45.29,
-            31.31
-          ],
-          "pop": 13300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Euphrates town on the edge of the desert"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "rumaytha",
-          "name": "Rumaytha",
-          "lonLat": [
-            45.2,
-            31.52
-          ],
-          "pop": 11000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "fruit",
+          "richness": 2
         },
         {
-          "id": "khidr",
-          "name": "Al-Khidr",
-          "lonLat": [
-            45.55,
-            31.15
-          ],
-          "pop": 5500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -555,30 +223,22 @@
       "id": "suwayra",
       "name": "Suwayra",
       "terrain": "plains",
-      "capital": "suwayra",
-      "towns": [
-        {
-          "id": "suwayra",
-          "name": "Suwayra",
-          "lonLat": [
-            44.78,
-            32.93
-          ],
-          "pop": 13300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        44.78,
+        32.93
       ],
-      "landmarks": []
+      "pop": 13300,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

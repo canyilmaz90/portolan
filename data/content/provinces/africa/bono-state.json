@@ -3,224 +3,44 @@
   "id": "bono-state",
   "name": "Bono",
   "holder": "bono",
-  "capital": "bondoukou",
+  "capital": "bono",
   "counties": [
     {
       "id": "bono",
       "name": "Bono",
       "terrain": "plains",
-      "capital": "bondoukou",
-      "towns": [
-        {
-          "id": "begho",
-          "name": "Begho",
-          "lonLat": [
-            -2.25,
-            7.8
-          ],
-          "pop": 53200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "ivory",
-              "richness": 2
-            },
-            {
-              "id": "cotton",
-              "richness": 1
-            }
-          ],
-          "note": "Begho, Akan trade town where the Sahel met the forest"
-        },
-        {
-          "id": "techiman",
-          "name": "Techiman",
-          "lonLat": [
-            -1.93,
-            7.58
-          ],
-          "pop": 42500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Bono Manso, early Akan kingdom of the north"
-        },
-        {
-          "id": "bondoukou",
-          "name": "Bondoukou",
-          "lonLat": [
-            -2.8,
-            8.04
-          ],
-          "pop": 42500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Dyula and Gyaman trade town"
-        },
-        {
-          "id": "sunyani",
-          "name": "Sunyani",
-          "lonLat": [
-            -2.33,
-            7.34
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Bono and Brong savanna"
-        },
-        {
-          "id": "kintampo",
-          "name": "Kintampo",
-          "lonLat": [
-            -1.73,
-            8.06
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "wenchi",
-          "name": "Wenchi",
-          "lonLat": [
-            -2.1,
-            7.74
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "bouna",
-          "name": "Bouna",
-          "lonLat": [
-            -2.99,
-            9.27
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "berekum",
-          "name": "Berekum",
-          "lonLat": [
-            -2.58,
-            7.45
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "tanda",
-          "name": "Tanda",
-          "lonLat": [
-            -3.17,
-            7.8
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "nassian",
-          "name": "Nassian",
-          "lonLat": [
-            -3.47,
-            8.46
-          ],
-          "pop": 12800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "ivory",
-              "richness": 1
-            }
-          ]
-        }
+      "seat": [
+        -2.8,
+        8.04
       ],
-      "landmarks": []
+      "pop": 270200,
+      "slots": 11,
+      "resources": [
+        {
+          "id": "gold",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "ivory",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "cotton",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

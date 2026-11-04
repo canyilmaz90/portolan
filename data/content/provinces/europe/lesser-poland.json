@@ -9,365 +9,179 @@
       "id": "czestochowa",
       "name": "Częstochowa",
       "terrain": "hills",
-      "capital": "czestochowa",
-      "towns": [
-        {
-          "id": "czestochowa",
-          "name": "Częstochowa",
-          "lonLat": [
-            19.12,
-            50.81
-          ],
-          "pop": 9600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        19.12,
+        50.81
       ],
-      "landmarks": []
+      "pop": 9600,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "iron",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "kielce",
       "name": "Kielce",
       "terrain": "hills",
-      "capital": "kielce",
-      "towns": [
-        {
-          "id": "kielce",
-          "name": "Kielce",
-          "lonLat": [
-            20.63,
-            50.87
-          ],
-          "pop": 19200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 3
-            }
-          ],
-          "note": "Kielce, a bishops' village on the Łysogóry's edge"
-        }
+      "seat": [
+        20.63,
+        50.87
       ],
-      "landmarks": []
+      "pop": 19200,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "stone",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "krakow",
       "name": "Kraków",
       "terrain": "hills",
-      "capital": "krakow",
-      "towns": [
-        {
-          "id": "krakow",
-          "name": "Kraków",
-          "lonLat": [
-            19.94,
-            50.06
-          ],
-          "pop": 47900,
-          "slots": 7,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            },
-            {
-              "id": "silver",
-              "richness": 1
-            }
-          ],
-          "note": "Cracovia, a bishopric from 1000 and Lesser Poland's chief city"
-        },
-        {
-          "id": "wieliczka",
-          "name": "Wieliczka",
-          "lonLat": [
-            20.06,
-            49.99
-          ],
-          "pop": 14400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 5
-            }
-          ],
-          "note": "Salt springs of Magna Sal"
-        },
-        {
-          "id": "tyniec",
-          "name": "Tyniec",
-          "lonLat": [
-            19.79,
-            50.02
-          ],
-          "pop": 12000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Benedictine monastery on the Vistula, founded 1044"
-        }
+      "seat": [
+        19.94,
+        50.06
       ],
-      "landmarks": []
+      "pop": 74300,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "salt",
+          "richness": 5
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 3
+        },
+        {
+          "id": "silver",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "nowy-sacz",
       "name": "Nowy Sącz",
       "terrain": "hills",
-      "capital": "nowy-sacz",
-      "towns": [
-        {
-          "id": "nowy-sacz",
-          "name": "Nowy Sącz",
-          "lonLat": [
-            20.7,
-            49.62
-          ],
-          "pop": 12000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        20.7,
+        49.62
       ],
-      "landmarks": []
+      "pop": 12000,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "oswiecim",
       "name": "Oświęcim",
       "terrain": "hills",
-      "capital": "oswiecim-seat",
-      "towns": [
-        {
-          "id": "oswiecim-seat",
-          "name": "Oświęcim",
-          "lonLat": [
-            19.61,
-            49.8
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        19.61,
+        49.8
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "radom",
       "name": "Radom",
       "terrain": "plains",
-      "capital": "radom",
-      "towns": [
-        {
-          "id": "radom",
-          "name": "Radom",
-          "lonLat": [
-            21.15,
-            51.4
-          ],
-          "pop": 19200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Radom, a borderland town"
-        },
-        {
-          "id": "kozienice",
-          "name": "Kozienice",
-          "lonLat": [
-            21.55,
-            51.58
-          ],
-          "pop": 12000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Forests along the Vistula"
-        },
-        {
-          "id": "przytyk",
-          "name": "Przytyk",
-          "lonLat": [
-            20.95,
-            51.47
-          ],
-          "pop": 9600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "szydlowiec",
-          "name": "Szydłowiec",
-          "lonLat": [
-            20.85,
-            51.22
-          ],
-          "pop": 9600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        21.15,
+        51.4
       ],
-      "landmarks": []
+      "pop": 50400,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "sandomierz",
       "name": "Sandomierz",
       "terrain": "hills",
-      "capital": "sandomierz",
-      "towns": [
-        {
-          "id": "sandomierz",
-          "name": "Sandomierz",
-          "lonLat": [
-            21.75,
-            50.68
-          ],
-          "pop": 43100,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Sandomierz, a Piast stronghold on the Vistula"
-        },
-        {
-          "id": "wislica",
-          "name": "Wiślica",
-          "lonLat": [
-            20.68,
-            50.35
-          ],
-          "pop": 35900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Wiślica, capital of the Vistulans' older state"
-        },
-        {
-          "id": "opatow",
-          "name": "Opatów",
-          "lonLat": [
-            21.42,
-            50.8
-          ],
-          "pop": 12000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        21.75,
+        50.68
       ],
-      "landmarks": []
+      "pop": 91000,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "tarnow",
       "name": "Tarnów",
       "terrain": "plains",
-      "capital": "tarnow-seat",
-      "towns": [
-        {
-          "id": "tarnow-seat",
-          "name": "Tarnów",
-          "lonLat": [
-            20.9,
-            50.03
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        20.9,
+        50.03
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

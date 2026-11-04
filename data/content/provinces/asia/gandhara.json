@@ -3,148 +3,55 @@
   "id": "gandhara",
   "name": "Gandhara",
   "holder": null,
-  "capital": "mansehra",
+  "capital": "hazara",
   "counties": [
     {
       "id": "chitral",
       "name": "Chitral",
       "terrain": "mountains",
-      "capital": "chitral",
-      "towns": [
-        {
-          "id": "chitral",
-          "name": "Chitral",
-          "lonLat": [
-            71.79,
-            35.85
-          ],
-          "pop": 132000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Remote valleys below the Hindu Kush"
-        }
+      "seat": [
+        71.79,
+        35.85
       ],
-      "landmarks": []
+      "pop": 132000,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "hazara",
       "name": "Hazara",
       "terrain": "mountains",
-      "capital": "mansehra",
-      "towns": [
+      "seat": [
+        73.2,
+        34.33
+      ],
+      "pop": 809600,
+      "slots": 8,
+      "resources": [
         {
-          "id": "mansehra",
-          "name": "Mansehra",
-          "lonLat": [
-            73.2,
-            34.33
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Pakhli, home of Ashoka's rock edicts"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "haripur",
-          "name": "Haripur",
-          "lonLat": [
-            72.93,
-            33.99
-          ],
-          "pop": 220000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Plain toward Taxila"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "abbottabad",
-          "name": "Abbottabad",
-          "lonLat": [
-            73.22,
-            34.15
-          ],
-          "pop": 176000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Hill villages of the Orash plain"
+          "id": "fruit",
+          "richness": 2
         },
         {
-          "id": "batagram",
-          "name": "Batagram",
-          "lonLat": [
-            73.02,
-            34.68
-          ],
-          "pop": 105600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Alpine valleys of the Kunhar"
-        },
-        {
-          "id": "dasu-kohistan",
-          "name": "Kohistan",
-          "lonLat": [
-            73.29,
-            35.29
-          ],
-          "pop": 88000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Indus gorge hamlets"
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -164,70 +71,28 @@
       "id": "swat",
       "name": "Swat",
       "terrain": "mountains",
-      "capital": "mingora",
-      "towns": [
+      "seat": [
+        72.36,
+        34.77
+      ],
+      "pop": 554400,
+      "slots": 6,
+      "resources": [
         {
-          "id": "mingora",
-          "name": "Mingora",
-          "lonLat": [
-            72.36,
-            34.77
-          ],
-          "pop": 264000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "gems",
-              "richness": 3
-            }
-          ],
-          "note": "Udegram and Bazira, Swat valley towns, emerald country"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "buner",
-          "name": "Buner",
-          "lonLat": [
-            72.47,
-            34.535
-          ],
-          "pop": 158400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Hill farms of the Ashvaka"
+          "id": "gems",
+          "richness": 3
         },
         {
-          "id": "dir",
-          "name": "Dir",
-          "lonLat": [
-            71.88,
-            35.15
-          ],
-          "pop": 132000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Highland pastures and forests"
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [

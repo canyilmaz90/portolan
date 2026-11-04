@@ -3,118 +3,46 @@
   "id": "oran-dahra",
   "name": "Oran and the Dahra",
   "holder": "tlemcen",
-  "capital": "mascara",
+  "capital": "mostaganem",
   "counties": [
     {
       "id": "mostaganem",
       "name": "Mostaganem",
       "terrain": "hills",
-      "capital": "mascara",
-      "towns": [
+      "seat": [
+        0.14,
+        35.4
+      ],
+      "pop": 94800,
+      "slots": 8,
+      "port": [
+        0.09,
+        35.93
+      ],
+      "resources": [
         {
-          "id": "mascara",
-          "name": "Mascara",
-          "lonLat": [
-            0.14,
-            35.4
-          ],
-          "pop": 27300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Ghris plain, Berber tribal hub"
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "mostaganem",
-          "name": "Mostaganem",
-          "lonLat": [
-            0.09,
-            35.93
-          ],
-          "pop": 20100,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Port at the Chelif's mouth"
+          "id": "wine",
+          "richness": 3
         },
         {
-          "id": "relizane",
-          "name": "Relizane",
-          "lonLat": [
-            0.55,
-            35.74
-          ],
-          "pop": 20100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Chelif plain"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "mohammadia",
-          "name": "Mohammadia",
-          "lonLat": [
-            0.07,
-            35.58
-          ],
-          "pop": 16500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "fruit",
+          "richness": 2
         },
         {
-          "id": "tighennif",
-          "name": "Tighennif",
-          "lonLat": [
-            0.3,
-            35.4
-          ],
-          "pop": 10800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Where Ternifine man's bones lay"
+          "id": "cotton",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -134,92 +62,34 @@
       "id": "oran",
       "name": "Oran",
       "terrain": "plains",
-      "capital": "oran-algeria",
-      "towns": [
-        {
-          "id": "oran-algeria",
-          "name": "Oran",
-          "lonLat": [
-            -0.64,
-            35.7
-          ],
-          "pop": 20100,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Wahran, founded 902 by Andalusi sailors"
-        },
-        {
-          "id": "ain-temouchent",
-          "name": "Aïn Témouchent",
-          "lonLat": [
-            -1.06,
-            35.415
-          ],
-          "pop": 20100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Plains of the Beni Ameur"
-        },
-        {
-          "id": "mers-el-kebir",
-          "name": "Mers el-Kébir",
-          "lonLat": [
-            -0.705,
-            35.73
-          ],
-          "pop": 10800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "arzew",
-          "name": "Arzew",
-          "lonLat": [
-            -0.31,
-            35.85
-          ],
-          "pop": 10800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Old Arsenaria, salt-marsh port"
-        }
+      "seat": [
+        -0.64,
+        35.7
       ],
-      "landmarks": []
+      "pop": 61800,
+      "slots": 7,
+      "port": [
+        -0.64,
+        35.7
+      ],
+      "resources": [
+        {
+          "id": "salt",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

@@ -3,228 +3,57 @@
   "id": "guera-chari",
   "name": "Guéra and Chari",
   "holder": null,
-  "capital": "mongo",
+  "capital": "guera",
   "counties": [
     {
       "id": "chari-baguirmi",
       "name": "Chari-Baguirmi",
       "terrain": "plains",
-      "capital": "massenya",
-      "towns": [
-        {
-          "id": "massenya",
-          "name": "Massenya",
-          "lonLat": [
-            16.17,
-            11.4
-          ],
-          "pop": 36100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Baguirmi's capital by the Chari"
-        },
-        {
-          "id": "bousso",
-          "name": "Bousso",
-          "lonLat": [
-            16.7,
-            10.5
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "mailao",
-          "name": "Mailao",
-          "lonLat": [
-            16.6,
-            11.35
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "ndjamena",
-          "name": "N'Djamena",
-          "lonLat": [
-            15.05,
-            12.11
-          ],
-          "pop": 10300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "A river village at the Chari-Logone confluence"
-        }
+      "seat": [
+        16.17,
+        11.4
       ],
-      "landmarks": []
+      "pop": 92800,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "guera",
       "name": "Guéra",
       "terrain": "hills",
-      "capital": "mongo",
-      "towns": [
-        {
-          "id": "mongo",
-          "name": "Mongo",
-          "lonLat": [
-            18.68,
-            12.18
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Hadjerai massif"
-        },
-        {
-          "id": "am-timan",
-          "name": "Am Timan",
-          "lonLat": [
-            20.28,
-            11.03
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "bitkine",
-          "name": "Bitkine",
-          "lonLat": [
-            18.22,
-            11.98
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "melfi",
-          "name": "Mélfi",
-          "lonLat": [
-            17.93,
-            11.06
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "abou-deia",
-          "name": "Abou Deïa",
-          "lonLat": [
-            19.28,
-            11.46
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "haraze",
-          "name": "Haraze Mangueigne",
-          "lonLat": [
-            20.64,
-            9.99
-          ],
-          "pop": 15500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        18.68,
+        12.18
       ],
-      "landmarks": []
+      "pop": 134000,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

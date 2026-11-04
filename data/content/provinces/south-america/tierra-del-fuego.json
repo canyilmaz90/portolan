@@ -3,121 +3,38 @@
   "id": "tierra-del-fuego",
   "name": "Tierra del Fuego",
   "holder": null,
-  "capital": "puerto-williams",
+  "capital": "punta-arenas",
   "counties": [
     {
       "id": "punta-arenas",
       "name": "Punta Arenas",
       "terrain": "steppe",
-      "capital": "puerto-williams",
-      "towns": [
+      "seat": [
+        -67.62,
+        -54.93
+      ],
+      "pop": 6400,
+      "slots": 6,
+      "port": [
+        -67.62,
+        -54.93
+      ],
+      "resources": [
         {
-          "id": "puerto-williams",
-          "name": "Puerto Williams",
-          "lonLat": [
-            -67.62,
-            -54.93
-          ],
-          "pop": 1900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Yaghan canoe people of the channels"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "puerto-toro",
-          "name": "Puerto Toro",
-          "lonLat": [
-            -67.08,
-            -55.08
-          ],
-          "pop": 1300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ]
+          "id": "furs",
+          "richness": 2
         },
         {
-          "id": "punta-arenas",
-          "name": "Punta Arenas",
-          "lonLat": [
-            -70.925,
-            -53.16
-          ],
-          "pop": 1300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Tehuelche and Kawésqar on the strait"
+          "id": "timber",
+          "richness": 2
         },
         {
-          "id": "porvenir",
-          "name": "Porvenir",
-          "lonLat": [
-            -70.37,
-            -53.29
-          ],
-          "pop": 1100,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Selk'nam hunters"
-        },
-        {
-          "id": "puerto-del-hambre",
-          "name": "Puerto del Hambre",
-          "lonLat": [
-            -70.945,
-            -53.61
-          ],
-          "pop": 800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -137,140 +54,61 @@
       "id": "tierra-del-fuego",
       "name": "Tierra del Fuego",
       "terrain": "forest",
-      "capital": "ushuaia",
-      "towns": [
-        {
-          "id": "ushuaia",
-          "name": "Ushuaia",
-          "lonLat": [
-            -68.31,
-            -54.795
-          ],
-          "pop": 1400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Yaghan shell middens on the Beagle Channel"
-        },
-        {
-          "id": "rio-grande-argentina",
-          "name": "Río Grande",
-          "lonLat": [
-            -67.7,
-            -53.79
-          ],
-          "pop": 1400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Selk'nam guanaco hunters"
-        },
-        {
-          "id": "tolhuin",
-          "name": "Tolhuin",
-          "lonLat": [
-            -67.19,
-            -54.51
-          ],
-          "pop": 900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -68.31,
+        -54.795
       ],
-      "landmarks": []
+      "pop": 3700,
+      "slots": 5,
+      "port": [
+        -68.31,
+        -54.795
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "furs",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "ultima-esperanza",
       "name": "Última Esperanza",
       "terrain": "forest",
-      "capital": "puerto-natales",
-      "towns": [
+      "seat": [
+        -72.51,
+        -51.725
+      ],
+      "pop": 2300,
+      "slots": 5,
+      "port": [
+        -72.51,
+        -51.725
+      ],
+      "resources": [
         {
-          "id": "puerto-natales",
-          "name": "Puerto Natales",
-          "lonLat": [
-            -72.51,
-            -51.725
-          ],
-          "pop": 1100,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Aónikenk and Kawésqar"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "cerro-castillo",
-          "name": "Cerro Castillo",
-          "lonLat": [
-            -72.34,
-            -51.26
-          ],
-          "pop": 600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "puerto-eden",
-          "name": "Puerto Edén",
-          "lonLat": [
-            -74.41,
-            -49.13
-          ],
-          "pop": 600,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "furs",
-              "richness": 1
-            }
-          ],
-          "note": "Kawésqar canoe nomads"
+          "id": "furs",
+          "richness": 2
         }
       ],
       "landmarks": [

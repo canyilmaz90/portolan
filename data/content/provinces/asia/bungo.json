@@ -3,108 +3,63 @@
   "id": "bungo",
   "name": "Bungo",
   "holder": "otomo",
-  "capital": "funai",
+  "capital": "bungo",
   "counties": [
     {
       "id": "bungo",
       "name": "Bungo",
       "terrain": "hills",
-      "capital": "funai",
-      "towns": [
+      "seat": [
+        131.61,
+        33.24
+      ],
+      "pop": 174100,
+      "slots": 4,
+      "port": [
+        131.61,
+        33.24
+      ],
+      "resources": [
         {
-          "id": "funai",
-          "name": "Funai",
-          "lonLat": [
-            131.61,
-            33.24
-          ],
-          "pop": 130600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Bungo's provincial seat"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "beppu",
-          "name": "Beppu",
-          "lonLat": [
-            131.49,
-            33.28
-          ],
-          "pop": 43500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Hot springs"
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "usa",
       "name": "Usa",
       "terrain": "hills",
-      "capital": "usa",
-      "towns": [
+      "seat": [
+        131.35,
+        33.53
+      ],
+      "pop": 174100,
+      "slots": 4,
+      "port": [
+        131.35,
+        33.53
+      ],
+      "resources": [
         {
-          "id": "usa",
-          "name": "Usa",
-          "lonLat": [
-            131.35,
-            33.53
-          ],
-          "pop": 108800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Usa Hachiman shrine, Japan's major cult"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "hita",
-          "name": "Hita",
-          "lonLat": [
-            130.93,
-            33.32
-          ],
-          "pop": 65300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
       ],
       "landmarks": [

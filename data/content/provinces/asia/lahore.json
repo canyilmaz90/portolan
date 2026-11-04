@@ -9,274 +9,128 @@
       "id": "amritsar",
       "name": "Amritsar",
       "terrain": "plains",
-      "capital": "amritsar",
-      "towns": [
+      "seat": [
+        74.87,
+        31.63
+      ],
+      "pop": 413600,
+      "slots": 5,
+      "resources": [
         {
-          "id": "amritsar",
-          "name": "Amritsar",
-          "lonLat": [
-            74.87,
-            31.63
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Plain of the Beas and Ravi, before the holy city"
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "gurdaspur",
-          "name": "Gurdaspur",
-          "lonLat": [
-            75.41,
-            32.04
-          ],
-          "pop": 193600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Upper Bari doab"
+          "id": "livestock",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "faisalabad",
       "name": "Faisalabad",
       "terrain": "plains",
-      "capital": "faisalabad-seat",
-      "towns": [
-        {
-          "id": "faisalabad-seat",
-          "name": "Faisalabad",
-          "lonLat": [
-            72.77,
-            30.99
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        72.77,
+        30.99
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "gujranwala",
       "name": "Gujranwala",
       "terrain": "plains",
-      "capital": "gujranwala",
-      "towns": [
-        {
-          "id": "gujranwala",
-          "name": "Gujranwala",
-          "lonLat": [
-            74.19,
-            32.16
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Chenab doab fields"
-        }
+      "seat": [
+        74.19,
+        32.16
       ],
-      "landmarks": []
+      "pop": 220000,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "jalandhar",
       "name": "Jalandhar",
       "terrain": "plains",
-      "capital": "jalandhar",
-      "towns": [
-        {
-          "id": "jalandhar",
-          "name": "Jalandhar",
-          "lonLat": [
-            75.58,
-            31.33
-          ],
-          "pop": 352000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Trigarta, long-standing hill and plain kingdom"
-        },
-        {
-          "id": "hoshiarpur",
-          "name": "Hoshiarpur",
-          "lonLat": [
-            75.91,
-            31.53
-          ],
-          "pop": 193600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Foothill fields"
-        },
-        {
-          "id": "kapurthala",
-          "name": "Kapurthala",
-          "lonLat": [
-            75.38,
-            31.38
-          ],
-          "pop": 176000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "sugar",
-              "richness": 2
-            }
-          ],
-          "note": "Bist doab villages"
-        }
+      "seat": [
+        75.58,
+        31.33
       ],
-      "landmarks": []
+      "pop": 721600,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "cotton",
+          "richness": 2
+        },
+        {
+          "id": "sugar",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "lahore",
       "name": "Lahore",
       "terrain": "plains",
-      "capital": "lahore",
-      "towns": [
-        {
-          "id": "lahore",
-          "name": "Lahore",
-          "lonLat": [
-            74.34,
-            31.55
-          ],
-          "pop": 528000,
-          "slots": 7,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Lohawar, Ghaznavid provincial capital after 1021"
-        },
-        {
-          "id": "kasur",
-          "name": "Kasur",
-          "lonLat": [
-            74.45,
-            31.12
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Sutlej bank farmland"
-        },
-        {
-          "id": "sheikhupura",
-          "name": "Sheikhupura",
-          "lonLat": [
-            74,
-            31.71
-          ],
-          "pop": 193600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Ravi-Chenab plain"
-        }
+      "seat": [
+        74.34,
+        31.55
       ],
-      "landmarks": []
+      "pop": 941600,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "cotton",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "sahiwal",
       "name": "Sahiwal",
       "terrain": "plains",
-      "capital": "sahiwal",
-      "towns": [
+      "seat": [
+        73.11,
+        30.66
+      ],
+      "pop": 220000,
+      "slots": 4,
+      "resources": [
         {
-          "id": "sahiwal",
-          "name": "Sahiwal",
-          "lonLat": [
-            73.11,
-            30.66
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Ravi grassland near Harappa"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -296,52 +150,26 @@
       "id": "sialkot",
       "name": "Sialkot",
       "terrain": "plains",
-      "capital": "sialkot",
-      "towns": [
+      "seat": [
+        74.52,
+        32.5
+      ],
+      "pop": 528000,
+      "slots": 6,
+      "resources": [
         {
-          "id": "sialkot",
-          "name": "Sialkot",
-          "lonLat": [
-            74.52,
-            32.5
-          ],
-          "pop": 308000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 1
-            }
-          ],
-          "note": "Sakala, old capital of the Madra and Huna"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "gujrat-punjab",
-          "name": "Gujrat",
-          "lonLat": [
-            74.08,
-            32.57
-          ],
-          "pop": 220000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Chenab bank settlement"
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 1
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

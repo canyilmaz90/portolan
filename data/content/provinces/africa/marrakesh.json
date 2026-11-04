@@ -3,275 +3,87 @@
   "id": "marrakesh",
   "name": "Marrakesh",
   "holder": "morocco",
-  "capital": "el-jadida",
+  "capital": "doukkala",
   "counties": [
     {
       "id": "doukkala",
       "name": "Doukkala",
       "terrain": "plains",
-      "capital": "el-jadida",
-      "towns": [
-        {
-          "id": "safi",
-          "name": "Safi",
-          "lonLat": [
-            -9.24,
-            32.3
-          ],
-          "pop": 29900,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Asfi, Almoravid-to-be port"
-        },
-        {
-          "id": "sidi-bennour",
-          "name": "Sidi Bennour",
-          "lonLat": [
-            -8.43,
-            32.65
-          ],
-          "pop": 24200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "azemmour",
-          "name": "Azemmour",
-          "lonLat": [
-            -8.34,
-            33.28
-          ],
-          "pop": 20100,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Port on the Oum Er-Rbia"
-        },
-        {
-          "id": "el-jadida",
-          "name": "El Jadida",
-          "lonLat": [
-            -8.5,
-            33.23
-          ],
-          "pop": 16000,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Coastal Doukkala, unnamed then"
-        },
-        {
-          "id": "youssoufia",
-          "name": "Youssoufia",
-          "lonLat": [
-            -8.53,
-            32.25
-          ],
-          "pop": 16000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Phosphate under the plateau, of no use for centuries"
-        },
-        {
-          "id": "zemamra",
-          "name": "Zemamra",
-          "lonLat": [
-            -8.7,
-            32.62
-          ],
-          "pop": 16000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "oualidia",
-          "name": "Oualidia",
-          "lonLat": [
-            -9.04,
-            32.73
-          ],
-          "pop": 9800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "P"
-        }
+      "seat": [
+        -8.5,
+        33.23
       ],
-      "landmarks": []
+      "pop": 132000,
+      "slots": 8,
+      "port": [
+        -9.24,
+        32.3
+      ],
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "marrakesh",
       "name": "Marrakesh",
       "terrain": "plains",
-      "capital": "marrakesh",
-      "towns": [
+      "seat": [
+        -8,
+        31.63
+      ],
+      "pop": 132000,
+      "slots": 8,
+      "port": [
+        -9.77,
+        31.51
+      ],
+      "resources": [
         {
-          "id": "aghmat",
-          "name": "Aghmat",
-          "lonLat": [
-            -7.215,
-            31.43
-          ],
-          "pop": 50000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "silver",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Aghmat Ourika, the Haouz's old capital below the Atlas"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "marrakesh",
-          "name": "Marrakesh",
-          "lonLat": [
-            -8,
-            31.63
-          ],
-          "pop": 29900,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Not yet founded: the Almoravids raise it in 1070; Masmuda farms stand here"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "chichaoua",
-          "name": "Chichaoua",
-          "lonLat": [
-            -8.76,
-            31.54
-          ],
-          "pop": 20100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "silver",
+          "richness": 3
         },
         {
-          "id": "amizmiz",
-          "name": "Amizmiz",
-          "lonLat": [
-            -8.25,
-            31.22
-          ],
-          "pop": 20100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "High Atlas valley"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "essaouira",
-          "name": "Essaouira",
-          "lonLat": [
-            -9.77,
-            31.51
-          ],
-          "pop": 11900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Island coast of Mogador"
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -291,114 +103,30 @@
       "id": "tadla",
       "name": "Tadla",
       "terrain": "plateau",
-      "capital": "beni-mellal",
-      "towns": [
-        {
-          "id": "beni-mellal",
-          "name": "Béni Mellal",
-          "lonLat": [
-            -6.36,
-            32.34
-          ],
-          "pop": 40200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Springs at the foot of the Middle Atlas"
-        },
-        {
-          "id": "kasba-tadla",
-          "name": "Kasba Tadla",
-          "lonLat": [
-            -6.27,
-            32.6
-          ],
-          "pop": 24200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Oum Er-Rbia ford"
-        },
-        {
-          "id": "azilal",
-          "name": "Azilal",
-          "lonLat": [
-            -6.57,
-            31.96
-          ],
-          "pop": 20100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "High Atlas valleys"
-        },
-        {
-          "id": "fkih-ben-salah",
-          "name": "Fkih Ben Salah",
-          "lonLat": [
-            -6.69,
-            32.5
-          ],
-          "pop": 20100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Tadla plain"
-        },
-        {
-          "id": "oued-zem",
-          "name": "Oued Zem",
-          "lonLat": [
-            -6.57,
-            32.72
-          ],
-          "pop": 16000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        -6.36,
+        32.34
       ],
-      "landmarks": []
+      "pop": 120600,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

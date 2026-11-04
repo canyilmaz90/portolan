@@ -9,49 +9,28 @@
       "id": "kyustendil",
       "name": "Kyustendil",
       "terrain": "mountains",
-      "capital": "kyustendil",
-      "towns": [
+      "seat": [
+        22.69,
+        42.28
+      ],
+      "pop": 17000,
+      "slots": 5,
+      "resources": [
         {
-          "id": "kyustendil",
-          "name": "Kyustendil",
-          "lonLat": [
-            22.69,
-            42.28
-          ],
-          "pop": 9700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Pautalia, Roman spa town of the Struma"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "pernik",
-          "name": "Pernik",
-          "lonLat": [
-            23.03,
-            42.6
-          ],
-          "pop": 7300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 2
-            },
-            {
-              "id": "coal",
-              "richness": 1
-            }
-          ],
-          "note": "Krakra fortress; Struma uplands"
+          "id": "iron",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 1
+        },
+        {
+          "id": "coal",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -71,94 +50,30 @@
       "id": "sofia",
       "name": "Sofia",
       "terrain": "mountains",
-      "capital": "sofia",
-      "towns": [
-        {
-          "id": "sofia",
-          "name": "Sofia",
-          "lonLat": [
-            23.32,
-            42.7
-          ],
-          "pop": 48600,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Sredets, the Bulgarian western stronghold under Byzantine eyes"
-        },
-        {
-          "id": "samokov",
-          "name": "Samokov",
-          "lonLat": [
-            23.55,
-            42.34
-          ],
-          "pop": 7300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Iron forges of the Iskar"
-        },
-        {
-          "id": "ihtiman",
-          "name": "Ihtiman",
-          "lonLat": [
-            23.82,
-            42.43
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Pass between Sofia and Thrace"
-        },
-        {
-          "id": "botevgrad",
-          "name": "Botevgrad",
-          "lonLat": [
-            23.79,
-            42.9
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Balkan pass"
-        }
+      "seat": [
+        23.32,
+        42.7
       ],
-      "landmarks": []
+      "pop": 65700,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "iron",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

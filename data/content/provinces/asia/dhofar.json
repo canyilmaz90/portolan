@@ -3,177 +3,63 @@
   "id": "dhofar",
   "name": "Dhofar",
   "holder": null,
-  "capital": "salalah",
+  "capital": "dhofar",
   "counties": [
     {
       "id": "al-wusta",
       "name": "Al Wusta",
       "terrain": "desert",
-      "capital": "haima",
-      "towns": [
-        {
-          "id": "haima",
-          "name": "Haima",
-          "lonLat": [
-            56.29,
-            19.96
-          ],
-          "pop": 1000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Oasis at the edge of the desert"
-        },
-        {
-          "id": "duqm",
-          "name": "Duqm",
-          "lonLat": [
-            57.7,
-            19.67
-          ],
-          "pop": 800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Fishing harbor on a quiet bay"
-        },
-        {
-          "id": "mahut",
-          "name": "Mahut",
-          "lonLat": [
-            57.2,
-            20
-          ],
-          "pop": 600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ]
-        }
+      "seat": [
+        56.29,
+        19.96
       ],
-      "landmarks": []
+      "pop": 2400,
+      "slots": 5,
+      "port": [
+        57.7,
+        19.67
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "dhofar",
       "name": "Dhofar",
       "terrain": "hills",
-      "capital": "salalah",
-      "towns": [
+      "seat": [
+        54.09,
+        17.02
+      ],
+      "pop": 18900,
+      "slots": 7,
+      "port": [
+        54.09,
+        17.02
+      ],
+      "resources": [
         {
-          "id": "salalah",
-          "name": "Salalah",
-          "lonLat": [
-            54.09,
-            17.02
-          ],
-          "pop": 10500,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "incense",
-              "richness": 5
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Zafar, great port of the frankincense trade"
+          "id": "incense",
+          "richness": 5
         },
         {
-          "id": "mirbat",
-          "name": "Mirbat",
-          "lonLat": [
-            54.69,
-            16.99
-          ],
-          "pop": 4200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "incense",
-              "richness": 3
-            }
-          ],
-          "note": "Mirbat, a harbor that exported horses to India"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "taqah",
-          "name": "Taqah",
-          "lonLat": [
-            54.4,
-            17.04
-          ],
-          "pop": 2800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "incense",
-              "richness": 2
-            }
-          ],
-          "note": "Fishing village"
-        },
-        {
-          "id": "rakhyut",
-          "name": "Rakhyut",
-          "lonLat": [
-            53.43,
-            16.75
-          ],
-          "pop": 1400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "incense",
-              "richness": 2
-            }
-          ],
-          "note": "Fishermen and frankincense collectors of the far west"
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -193,52 +79,28 @@
       "id": "najd",
       "name": "Najd",
       "terrain": "desert",
-      "capital": "shisr",
-      "towns": [
+      "seat": [
+        53.64,
+        18.25
+      ],
+      "pop": 1300,
+      "slots": 4,
+      "resources": [
         {
-          "id": "shisr",
-          "name": "Shisr",
-          "lonLat": [
-            53.64,
-            18.25
-          ],
-          "pop": 1000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "incense",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "petroleum",
-              "richness": 2
-            }
-          ],
-          "note": "Desert oasis said to be Ubar"
+          "id": "incense",
+          "richness": 2
         },
         {
-          "id": "mazyunah",
-          "name": "Mazyunah",
-          "lonLat": [
-            52.6,
-            17.9
-          ],
-          "pop": 300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ]
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "petroleum",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 1
         }
       ],
       "landmarks": [

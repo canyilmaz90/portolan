@@ -9,29 +9,24 @@
       "id": "samsun",
       "name": "Samsun",
       "terrain": "hills",
-      "capital": "samsun",
-      "towns": [
+      "seat": [
+        36.33,
+        41.29
+      ],
+      "pop": 23000,
+      "slots": 4,
+      "port": [
+        36.33,
+        41.29
+      ],
+      "resources": [
         {
-          "id": "samsun",
-          "name": "Samsun",
-          "lonLat": [
-            36.33,
-            41.29
-          ],
-          "pop": 23000,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Amisos, a harbor for the Pontic trade"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
       ]
     },
@@ -39,28 +34,20 @@
       "id": "bafra",
       "name": "Bafra",
       "terrain": "hills",
-      "capital": "bafra",
-      "towns": [
+      "seat": [
+        35.91,
+        41.57
+      ],
+      "pop": 15800,
+      "slots": 3,
+      "resources": [
         {
-          "id": "bafra",
-          "name": "Bafra",
-          "lonLat": [
-            35.91,
-            41.57
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Kızılırmak delta fields"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -80,29 +67,24 @@
       "id": "ordu",
       "name": "Bayramlı",
       "terrain": "mountains",
-      "capital": "ordu",
-      "towns": [
+      "seat": [
+        37.88,
+        40.98
+      ],
+      "pop": 15800,
+      "slots": 4,
+      "port": [
+        37.88,
+        40.98
+      ],
+      "resources": [
         {
-          "id": "ordu",
-          "name": "Ordu",
-          "lonLat": [
-            37.88,
-            40.98
-          ],
-          "pop": 15800,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Kotyora, among hazel groves"
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
       ]
     },
@@ -110,27 +92,20 @@
       "id": "carsamba",
       "name": "Çarşamba",
       "terrain": "hills",
-      "capital": "carsamba",
-      "towns": [
+      "seat": [
+        36.73,
+        41.2
+      ],
+      "pop": 12600,
+      "slots": 3,
+      "resources": [
         {
-          "id": "carsamba",
-          "name": "Çarşamba",
-          "lonLat": [
-            36.73,
-            41.2
-          ],
-          "pop": 12600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
         }
       ]
     },
@@ -138,50 +113,24 @@
       "id": "unye",
       "name": "Ünye",
       "terrain": "mountains",
-      "capital": "unye",
-      "towns": [
+      "seat": [
+        37.29,
+        41.13
+      ],
+      "pop": 28400,
+      "slots": 5,
+      "port": [
+        37.29,
+        41.13
+      ],
+      "resources": [
         {
-          "id": "unye",
-          "name": "Ünye",
-          "lonLat": [
-            37.29,
-            41.13
-          ],
-          "pop": 15800,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Oinaion, a small harbor"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "fatsa",
-          "name": "Fatsa",
-          "lonLat": [
-            37.5,
-            41.03
-          ],
-          "pop": 12600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
+          "id": "fish",
+          "richness": 2
         }
       ]
     }

@@ -40,28 +40,21 @@ func build(heights: Heights, map: WorldMap, sim: SimHost) -> void:
 		material.set_shader_parameter("max_px", 46.0)
 		_layers.append([_place(multimesh, material, map.width), material, tier[1]])
 
-	var towns := sim.towns()
-	var county_of: PackedInt32Array = towns.county
-	var pops: PackedInt32Array = towns.pop
-	var ports: PackedInt32Array = towns.port
-	var lon_lat: PackedVector2Array = towns.lon_lat
-	# Each county's greatest town, for the capitals.
-	var greatest := {}
-	for i in pops.size():
-		var county := county_of[i]
-		if not greatest.has(county) or pops[i] > pops[greatest[county]]:
-			greatest[county] = i
+	var seats := sim.seats()
+	var pops: PackedInt32Array = seats.pop
+	var harbors: PackedVector2Array = seats.port
+	var lon_lat: PackedVector2Array = seats.seat
 	var chosen := {}
 	for n in range(1, map.holders.size() + 1):
 		var capital: int = sim.nation(n).get("capital", 0)
-		if greatest.has(capital):
-			chosen[greatest[capital]] = true
+		if capital > 0:
+			chosen[capital - 1] = true
 	for i in pops.size():
-		if pops[i] >= GREAT_TOWN or (ports[i] == 1 and pops[i] >= GREAT_TOWN / 2):
+		if pops[i] >= GREAT_TOWN or (not is_nan(harbors[i].x) and pops[i] >= GREAT_TOWN / 2):
 			chosen[i] = true
 	var at := []
 	for i in chosen:
-		at.append([map.project(lon_lat[i].x, lon_lat[i].y), county_of[i]])
+		at.append([map.project(lon_lat[i].x, lon_lat[i].y), i + 1])
 	# North to south, so nearer castles stand in front.
 	at.sort_custom(func(a, b): return a[0].y < b[0].y)
 	var multimesh := _multimesh(at.size())

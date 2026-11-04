@@ -9,73 +9,26 @@
       "id": "kengtung",
       "name": "Kengtung",
       "terrain": "plateau",
-      "capital": "kengtung",
-      "towns": [
-        {
-          "id": "kengtung",
-          "name": "Kengtung",
-          "lonLat": [
-            99.6,
-            21.29
-          ],
-          "pop": 13900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Highland basin on the Mekong trade route"
-        },
-        {
-          "id": "tachileik",
-          "name": "Tachileik",
-          "lonLat": [
-            99.88,
-            20.45
-          ],
-          "pop": 7000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Southern border valley"
-        },
-        {
-          "id": "mong-hsat",
-          "name": "Mong Hsat",
-          "lonLat": [
-            99.26,
-            20.52
-          ],
-          "pop": 7000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Mekong tributary plain"
-        }
+      "seat": [
+        99.6,
+        21.29
       ],
-      "landmarks": []
+      "pop": 27900,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

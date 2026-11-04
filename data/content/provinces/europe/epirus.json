@@ -9,50 +9,32 @@
       "id": "arta",
       "name": "Arta",
       "terrain": "mountains",
-      "capital": "arta",
-      "towns": [
+      "seat": [
+        20.98,
+        39.16
+      ],
+      "pop": 18300,
+      "slots": 5,
+      "port": [
+        20.745,
+        38.96
+      ],
+      "resources": [
         {
-          "id": "arta",
-          "name": "Arta",
-          "lonLat": [
-            20.98,
-            39.16
-          ],
-          "pop": 12200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "olive-oil",
-              "richness": 3
-            }
-          ],
-          "note": "Arta on the Arachthos"
+          "id": "olive-oil",
+          "richness": 3
         },
         {
-          "id": "preveza",
-          "name": "Preveza",
-          "lonLat": [
-            20.745,
-            38.96
-          ],
-          "pop": 6100,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Gulf of Amvrakia"
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -72,114 +54,32 @@
       "id": "ioannina",
       "name": "Ioannina",
       "terrain": "mountains",
-      "capital": "ioannina",
-      "towns": [
+      "seat": [
+        20.85,
+        39.67
+      ],
+      "pop": 31800,
+      "slots": 7,
+      "port": [
+        20.265,
+        39.5
+      ],
+      "resources": [
         {
-          "id": "ioannina",
-          "name": "Ioannina",
-          "lonLat": [
-            20.85,
-            39.67
-          ],
-          "pop": 12200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Ioannina, fortress and lake town"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "igoumenitsa",
-          "name": "Igoumenitsa",
-          "lonLat": [
-            20.265,
-            39.5
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Gulf harbor"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "parga",
-          "name": "Parga",
-          "lonLat": [
-            20.405,
-            39.29
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Coastal fortress"
+          "id": "olive-oil",
+          "richness": 3
         },
         {
-          "id": "metsovo",
-          "name": "Metsovo",
-          "lonLat": [
-            21.18,
-            39.77
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Pindus pass"
-        },
-        {
-          "id": "konitsa",
-          "name": "Konitsa",
-          "lonLat": [
-            20.74,
-            40.04
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Aoos valley"
+          "id": "timber",
+          "richness": 3
         }
       ],
       "landmarks": [

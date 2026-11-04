@@ -9,119 +9,50 @@
       "id": "fiemme",
       "name": "Fiemme and Primiero",
       "terrain": "mountains",
-      "capital": "fiemme-seat",
-      "towns": [
-        {
-          "id": "fiemme-seat",
-          "name": "Fiemme and Primiero",
-          "lonLat": [
-            11.58,
-            46.2
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        11.58,
+        46.2
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "trento",
       "name": "Trento",
       "terrain": "mountains",
-      "capital": "trento",
-      "towns": [
-        {
-          "id": "trento",
-          "name": "Trento",
-          "lonLat": [
-            11.12,
-            46.07
-          ],
-          "pop": 19300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Bishop-prince's city on the Adige"
-        },
-        {
-          "id": "pergine",
-          "name": "Pergine",
-          "lonLat": [
-            11.24,
-            46.06
-          ],
-          "pop": 7700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "silver",
-              "richness": 2
-            }
-          ],
-          "note": "Fersina valley mining"
-        },
-        {
-          "id": "borgo-valsugana",
-          "name": "Borgo Valsugana",
-          "lonLat": [
-            11.46,
-            46.05
-          ],
-          "pop": 7000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Brenta headwaters"
-        },
-        {
-          "id": "cles",
-          "name": "Cles",
-          "lonLat": [
-            11.03,
-            46.36
-          ],
-          "pop": 6200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Val di Non orchards"
-        }
+      "seat": [
+        11.12,
+        46.07
       ],
-      "landmarks": []
+      "pop": 40200,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "silver",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

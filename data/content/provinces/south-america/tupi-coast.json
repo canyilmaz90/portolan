@@ -9,267 +9,73 @@
       "id": "espirito-santo",
       "name": "Espírito Santo",
       "terrain": "forest",
-      "capital": "vitoria-brazil",
-      "towns": [
-        {
-          "id": "vitoria-brazil",
-          "name": "Vitória",
-          "lonLat": [
-            -40.305,
-            -20.325
-          ],
-          "pop": 9500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Island and bay of the Tupinikin"
-        },
-        {
-          "id": "linhares",
-          "name": "Linhares",
-          "lonLat": [
-            -40.07,
-            -19.39
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "guarapari",
-          "name": "Guarapari",
-          "lonLat": [
-            -40.5,
-            -20.67
-          ],
-          "pop": 6300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "colatina",
-          "name": "Colatina",
-          "lonLat": [
-            -40.63,
-            -19.54
-          ],
-          "pop": 6300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Rio Doce forest"
-        },
-        {
-          "id": "cachoeiro-de-itapemirim",
-          "name": "Cachoeiro de Itapemirim",
-          "lonLat": [
-            -41.11,
-            -20.85
-          ],
-          "pop": 6300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "marble",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -40.305,
+        -20.325
       ],
-      "landmarks": []
+      "pop": 36300,
+      "slots": 7,
+      "port": [
+        -40.305,
+        -20.325
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "marble",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "rio-de-janeiro",
       "name": "Rio de Janeiro",
       "terrain": "forest",
-      "capital": "rio-de-janeiro",
-      "towns": [
+      "seat": [
+        -43.17,
+        -22.91
+      ],
+      "pop": 68000,
+      "slots": 9,
+      "port": [
+        -43.17,
+        -22.91
+      ],
+      "resources": [
         {
-          "id": "rio-de-janeiro",
-          "name": "Rio de Janeiro",
-          "lonLat": [
-            -43.17,
-            -22.91
-          ],
-          "pop": 19000,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Guanabara, the Tamoio's bay"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "campos-dos-goytacazes",
-          "name": "Campos dos Goytacazes",
-          "lonLat": [
-            -41.3,
-            -21.75
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Goitacá plains"
+          "id": "salt",
+          "richness": 4
         },
         {
-          "id": "cabo-frio",
-          "name": "Cabo Frio",
-          "lonLat": [
-            -42.02,
-            -22.88
-          ],
-          "pop": 11100,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 4
-            }
-          ],
-          "note": "Salt lagoons and brazilwood coast"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "paraty",
-          "name": "Paraty",
-          "lonLat": [
-            -44.71,
-            -23.22
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "angra-dos-reis",
-          "name": "Angra dos Reis",
-          "lonLat": [
-            -44.325,
-            -23.005
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
+          "id": "fruit",
+          "richness": 2
         },
         {
-          "id": "petropolis",
-          "name": "Petrópolis",
-          "lonLat": [
-            -43.18,
-            -22.51
-          ],
-          "pop": 4700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "volta-redonda",
-          "name": "Volta Redonda",
-          "lonLat": [
-            -44.1,
-            -22.52
-          ],
-          "pop": 4700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 1
-            }
-          ]
+          "id": "iron",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -289,226 +95,42 @@
       "id": "sao-paulo",
       "name": "São Paulo",
       "terrain": "forest",
-      "capital": "sao-paulo",
-      "towns": [
-        {
-          "id": "sao-paulo",
-          "name": "São Paulo",
-          "lonLat": [
-            -46.63,
-            -23.55
-          ],
-          "pop": 15800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Piratininga plateau above the Serra do Mar"
-        },
-        {
-          "id": "santos",
-          "name": "Santos",
-          "lonLat": [
-            -46.33,
-            -23.96
-          ],
-          "pop": 20500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "presidente-prudente",
-          "name": "Presidente Prudente",
-          "lonLat": [
-            -51.39,
-            -22.12
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Guaraní and Kaingang lands between the rivers"
-        },
-        {
-          "id": "ribeirao-preto",
-          "name": "Ribeirão Preto",
-          "lonLat": [
-            -47.81,
-            -21.18
-          ],
-          "pop": 12600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Rich red soils of the plateau"
-        },
-        {
-          "id": "campinas",
-          "name": "Campinas",
-          "lonLat": [
-            -47.06,
-            -22.91
-          ],
-          "pop": 14200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "aracatuba",
-          "name": "Araçatuba",
-          "lonLat": [
-            -50.43,
-            -21.21
-          ],
-          "pop": 6300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "marilia",
-          "name": "Marília",
-          "lonLat": [
-            -49.95,
-            -22.21
-          ],
-          "pop": 6300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "assis",
-          "name": "Assis",
-          "lonLat": [
-            -50.41,
-            -22.66
-          ],
-          "pop": 11000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "sao-carlos",
-          "name": "São Carlos",
-          "lonLat": [
-            -47.89,
-            -22.02
-          ],
-          "pop": 6300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "araraquara",
-          "name": "Araraquara",
-          "lonLat": [
-            -48.18,
-            -21.79
-          ],
-          "pop": 6300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -46.63,
+        -23.55
       ],
-      "landmarks": []
+      "pop": 107200,
+      "slots": 11,
+      "port": [
+        -46.33,
+        -23.96
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

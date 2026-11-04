@@ -3,34 +3,26 @@
   "id": "ruha",
   "name": "Ruha",
   "holder": "mamluks",
-  "capital": "sanliurfa",
+  "capital": "ruha",
   "counties": [
     {
       "id": "ruha",
       "name": "Ruha",
       "terrain": "plains",
-      "capital": "sanliurfa",
-      "towns": [
+      "seat": [
+        38.79,
+        37.16
+      ],
+      "pop": 28700,
+      "slots": 4,
+      "resources": [
         {
-          "id": "sanliurfa",
-          "name": "Şanlıurfa",
-          "lonLat": [
-            38.79,
-            37.16
-          ],
-          "pop": 28700,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Edessa, holy city of the Mandylion, its pools full of carp"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "cotton",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -60,68 +52,24 @@
       "id": "harran",
       "name": "Harran",
       "terrain": "plains",
-      "capital": "harran",
-      "towns": [
+      "seat": [
+        39.03,
+        36.86
+      ],
+      "pop": 37500,
+      "slots": 6,
+      "resources": [
         {
-          "id": "harran",
-          "name": "Harran",
-          "lonLat": [
-            39.03,
-            36.86
-          ],
-          "pop": 18900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Carrhae, a pagan Sabian school town"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "tell-abyad",
-          "name": "Tell Abyad",
-          "lonLat": [
-            38.97,
-            36.695
-          ],
-          "pop": 11000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "akcakale",
-          "name": "Akçakale",
-          "lonLat": [
-            38.95,
-            36.71
-          ],
-          "pop": 7600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 1
-            }
-          ]
+          "id": "cotton",
+          "richness": 1
         }
       ]
     },
@@ -129,45 +77,20 @@
       "id": "ras-al-ayn",
       "name": "Ras al-Ayn",
       "terrain": "plains",
-      "capital": "ras-al-ayn",
-      "towns": [
+      "seat": [
+        40.07,
+        36.85
+      ],
+      "pop": 22100,
+      "slots": 4,
+      "resources": [
         {
-          "id": "ras-al-ayn",
-          "name": "Ras al-Ayn",
-          "lonLat": [
-            40.07,
-            36.85
-          ],
-          "pop": 16600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Resaina, by the Khabur springs"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "tell-halaf",
-          "name": "Tell Halaf",
-          "lonLat": [
-            40.03,
-            36.83
-          ],
-          "pop": 5500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Ancient Guzana's mound by the springs"
+          "id": "fish",
+          "richness": 2
         }
       ]
     },
@@ -175,47 +98,20 @@
       "id": "suruc",
       "name": "Suruç",
       "terrain": "plateau",
-      "capital": "suruc",
-      "towns": [
+      "seat": [
+        38.43,
+        36.98
+      ],
+      "pop": 26100,
+      "slots": 5,
+      "resources": [
         {
-          "id": "kobani",
-          "name": "Kobani",
-          "lonLat": [
-            38.35,
-            36.885
-          ],
-          "pop": 16600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "suruc",
-          "name": "Suruç",
-          "lonLat": [
-            38.43,
-            36.98
-          ],
-          "pop": 9500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         }
       ]
     }

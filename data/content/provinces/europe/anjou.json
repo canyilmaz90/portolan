@@ -9,158 +9,76 @@
       "id": "angers",
       "name": "Angers",
       "terrain": "plains",
-      "capital": "angers",
-      "towns": [
+      "seat": [
+        -0.55,
+        47.47
+      ],
+      "pop": 113900,
+      "slots": 6,
+      "resources": [
         {
-          "id": "angers",
-          "name": "Angers",
-          "lonLat": [
-            -0.55,
-            47.47
-          ],
-          "pop": 94200,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Count Fulk Nerra's capital"
+          "id": "wine",
+          "richness": 3
         },
         {
-          "id": "segre",
-          "name": "Segré",
-          "lonLat": [
-            -0.87,
-            47.69
-          ],
-          "pop": 19700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Slate and iron ore country"
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "cholet",
       "name": "Cholet",
       "terrain": "plains",
-      "capital": "cholet",
-      "towns": [
-        {
-          "id": "cholet",
-          "name": "Cholet",
-          "lonLat": [
-            -0.88,
-            47.06
-          ],
-          "pop": 24100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Mauges bocage"
-        }
+      "seat": [
+        -0.88,
+        47.06
       ],
-      "landmarks": []
+      "pop": 24100,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "saumur",
       "name": "Saumur",
       "terrain": "plains",
-      "capital": "saumur",
-      "towns": [
-        {
-          "id": "saumur",
-          "name": "Saumur",
-          "lonLat": [
-            -0.08,
-            47.26
-          ],
-          "pop": 47100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 3
-            }
-          ],
-          "note": "Fortress and tuffeau stone"
-        },
-        {
-          "id": "bauge",
-          "name": "Baugé",
-          "lonLat": [
-            -0.1,
-            47.54
-          ],
-          "pop": 24100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 1
-            }
-          ],
-          "note": "Fortified frontier town"
-        },
-        {
-          "id": "fontevraud",
-          "name": "Fontevraud",
-          "lonLat": [
-            -0.05,
-            47.18
-          ],
-          "pop": 24100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Great double monastery founded in 1101 soon"
-        }
+      "seat": [
+        -0.08,
+        47.26
       ],
-      "landmarks": []
+      "pop": 95300,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

@@ -3,28 +3,19 @@
   "id": "tututepec",
   "name": "Tututepec",
   "holder": "tututepec",
-  "capital": "tututepec-seat",
+  "capital": "tututepec",
   "counties": [
     {
       "id": "tututepec",
       "name": "Tututepec",
       "terrain": "mountains",
-      "capital": "tututepec-seat",
-      "towns": [
-        {
-          "id": "tututepec-seat",
-          "name": "Tututepec",
-          "lonLat": [
-            -97.69,
-            16.39
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        -97.69,
+        16.39
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

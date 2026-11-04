@@ -3,197 +3,78 @@
   "id": "eastern-ubangi",
   "name": "Eastern Ubangi",
   "holder": null,
-  "capital": "bangassou",
+  "capital": "mbomou",
   "counties": [
     {
       "id": "haute-kotto",
       "name": "Haute-Kotto",
       "terrain": "steppe",
-      "capital": "bria",
-      "towns": [
+      "seat": [
+        21.99,
+        6.54
+      ],
+      "pop": 34100,
+      "slots": 4,
+      "resources": [
         {
-          "id": "bria",
-          "name": "Bria",
-          "lonLat": [
-            21.99,
-            6.54
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gems",
-              "richness": 3
-            },
-            {
-              "id": "ivory",
-              "richness": 2
-            }
-          ],
-          "note": "Diamond country of the Kotto"
+          "id": "gems",
+          "richness": 3
         },
         {
-          "id": "yalinga",
-          "name": "Yalinga",
-          "lonLat": [
-            23.26,
-            6.52
-          ],
-          "pop": 12800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "gems",
-              "richness": 2
-            },
-            {
-              "id": "ivory",
-              "richness": 2
-            }
-          ]
+          "id": "ivory",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "mbomou",
       "name": "Mbomou",
       "terrain": "forest",
-      "capital": "bangassou",
-      "towns": [
-        {
-          "id": "bangassou",
-          "name": "Bangassou",
-          "lonLat": [
-            22.82,
-            4.74
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "ivory",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Mbomou river ports"
-        },
-        {
-          "id": "rafai",
-          "name": "Rafaï",
-          "lonLat": [
-            23.92,
-            4.95
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "ivory",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "zemio",
-          "name": "Zemio",
-          "lonLat": [
-            25.14,
-            5.03
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "ivory",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "obo",
-          "name": "Obo",
-          "lonLat": [
-            25.49,
-            5.4
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "ivory",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        22.82,
+        4.74
       ],
-      "landmarks": []
+      "pop": 72300,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "ivory",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "gold",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "vakaga",
       "name": "Vakaga and Bamingui-Bangoran",
       "terrain": "steppe",
-      "capital": "ndele",
-      "towns": [
+      "seat": [
+        20.65,
+        8.41
+      ],
+      "pop": 38300,
+      "slots": 4,
+      "resources": [
         {
-          "id": "ndele",
-          "name": "Ndélé",
-          "lonLat": [
-            20.65,
-            8.41
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Sultanate of Dar al-Kuti marches"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "birao",
-          "name": "Birao",
-          "lonLat": [
-            22.78,
-            10.29
-          ],
-          "pop": 12800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ]
+          "id": "grain",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

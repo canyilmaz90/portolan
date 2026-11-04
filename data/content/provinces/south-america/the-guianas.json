@@ -9,206 +9,61 @@
       "id": "demerara",
       "name": "Demerara",
       "terrain": "marsh",
-      "capital": "georgetown-guyana",
-      "towns": [
-        {
-          "id": "georgetown-guyana",
-          "name": "Georgetown",
-          "lonLat": [
-            -58.17,
-            6.8
-          ],
-          "pop": 15800,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Arawak coastal plain, raised fields"
-        },
-        {
-          "id": "new-amsterdam-guyana",
-          "name": "New Amsterdam",
-          "lonLat": [
-            -57.53,
-            6.25
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Berbice river and ridged fields"
-        },
-        {
-          "id": "mahaicony",
-          "name": "Mahaicony",
-          "lonLat": [
-            -57.8,
-            6.6
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Raised fields on the coast"
-        },
-        {
-          "id": "anna-regina",
-          "name": "Anna Regina",
-          "lonLat": [
-            -58.5,
-            7.26
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Essequibo coast"
-        },
-        {
-          "id": "mabaruma",
-          "name": "Mabaruma",
-          "lonLat": [
-            -59.78,
-            8.2
-          ],
-          "pop": 9500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Warao and Arawak shore of the Barima"
-        },
-        {
-          "id": "parika",
-          "name": "Parika",
-          "lonLat": [
-            -58.42,
-            6.86
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Essequibo river mouth"
-        },
-        {
-          "id": "linden-guyana",
-          "name": "Linden",
-          "lonLat": [
-            -58.25,
-            6.095
-          ],
-          "pop": 6300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "bauxite",
-              "richness": 5
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Demerara river forest and bauxite"
-        }
+      "seat": [
+        -58.17,
+        6.8
       ],
-      "landmarks": []
+      "pop": 77600,
+      "slots": 9,
+      "port": [
+        -58.17,
+        6.8
+      ],
+      "resources": [
+        {
+          "id": "bauxite",
+          "richness": 5
+        },
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "essequibo",
       "name": "Essequibo",
       "terrain": "jungle",
-      "capital": "bartica",
-      "towns": [
+      "seat": [
+        -58.63,
+        6.4
+      ],
+      "pop": 11100,
+      "slots": 5,
+      "resources": [
         {
-          "id": "bartica",
-          "name": "Bartica",
-          "lonLat": [
-            -58.63,
-            6.4
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Confluence of the Cuyuni, Mazaruni and Essequibo"
+          "id": "gold",
+          "richness": 3
         },
         {
-          "id": "mahdia",
-          "name": "Mahdia",
-          "lonLat": [
-            -59.15,
-            5.27
-          ],
-          "pop": 3200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "gems",
-              "richness": 2
-            }
-          ],
-          "note": "Potaro hills"
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "gems",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -228,482 +83,125 @@
       "id": "french-guiana",
       "name": "French Guiana",
       "terrain": "jungle",
-      "capital": "cayenne",
-      "towns": [
-        {
-          "id": "cayenne",
-          "name": "Cayenne",
-          "lonLat": [
-            -52.33,
-            4.94
-          ],
-          "pop": 15800,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Galibi, Palikur and Lokono coast"
-        },
-        {
-          "id": "kourou",
-          "name": "Kourou",
-          "lonLat": [
-            -52.65,
-            5.16
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Coastal savannas and mangroves"
-        },
-        {
-          "id": "saint-laurent-du-maroni",
-          "name": "Saint-Laurent-du-Maroni",
-          "lonLat": [
-            -54.03,
-            5.5
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Lower Maroni river villages"
-        },
-        {
-          "id": "saint-georges-oyapock",
-          "name": "Saint-Georges",
-          "lonLat": [
-            -51.815,
-            3.9
-          ],
-          "pop": 9500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Palikur lands on the Oyapock"
-        },
-        {
-          "id": "sinnamary",
-          "name": "Sinnamary",
-          "lonLat": [
-            -52.96,
-            5.38
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Coast between savanna and swamp"
-        },
-        {
-          "id": "maripasoula",
-          "name": "Maripasoula",
-          "lonLat": [
-            -54.03,
-            3.64
-          ],
-          "pop": 4700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Wayana and Tekos on the upper Maroni"
-        }
+      "seat": [
+        -52.33,
+        4.94
       ],
-      "landmarks": []
+      "pop": 63300,
+      "slots": 9,
+      "port": [
+        -52.33,
+        4.94
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "gold",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "paramaribo",
       "name": "Paramaribo",
       "terrain": "marsh",
-      "capital": "paramaribo",
-      "towns": [
-        {
-          "id": "paramaribo",
-          "name": "Paramaribo",
-          "lonLat": [
-            -55.17,
-            5.85
-          ],
-          "pop": 15800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Arawak and Carib river villages"
-        },
-        {
-          "id": "nieuw-nickerie",
-          "name": "Nieuw Nickerie",
-          "lonLat": [
-            -56.99,
-            5.93
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Arawak coast on the Corantijn"
-        },
-        {
-          "id": "totness",
-          "name": "Totness",
-          "lonLat": [
-            -56.33,
-            5.89
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Coronie coast"
-        },
-        {
-          "id": "galibi",
-          "name": "Galibi",
-          "lonLat": [
-            -53.99,
-            5.745
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "pearls",
-              "richness": 1
-            }
-          ],
-          "note": "Carib (Kalina) shores at the Marowijne mouth"
-        },
-        {
-          "id": "albina",
-          "name": "Albina",
-          "lonLat": [
-            -54.065,
-            5.51
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Marowijne coast"
-        },
-        {
-          "id": "moengo",
-          "name": "Moengo",
-          "lonLat": [
-            -54.4,
-            5.6
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "bauxite",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Cottica river forest"
-        }
+      "seat": [
+        -55.17,
+        5.85
       ],
-      "landmarks": []
+      "pop": 83800,
+      "slots": 9,
+      "port": [
+        -53.99,
+        5.745
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "bauxite",
+          "richness": 4
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "pearls",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "rupununi",
       "name": "Rupununi",
       "terrain": "steppe",
-      "capital": "lethem",
-      "towns": [
-        {
-          "id": "skeldon",
-          "name": "Skeldon",
-          "lonLat": [
-            -57.145,
-            5.87
-          ],
-          "pop": 9500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Corentyne coast"
-        },
-        {
-          "id": "lethem",
-          "name": "Lethem",
-          "lonLat": [
-            -59.8,
-            3.38
-          ],
-          "pop": 6300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Wapishana savanna"
-        },
-        {
-          "id": "annai",
-          "name": "Annai",
-          "lonLat": [
-            -59.12,
-            3.95
-          ],
-          "pop": 4700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Makushi savanna"
-        },
-        {
-          "id": "aishalton",
-          "name": "Aishalton",
-          "lonLat": [
-            -59.32,
-            2.49
-          ],
-          "pop": 3200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Southern Wapishana lands"
-        },
-        {
-          "id": "surama",
-          "name": "Surama",
-          "lonLat": [
-            -59.1,
-            4
-          ],
-          "pop": 3200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Makushi forest edge"
-        }
+      "seat": [
+        -59.8,
+        3.38
       ],
-      "landmarks": []
+      "pop": 26900,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "sipaliwini",
       "name": "Sipaliwini",
       "terrain": "jungle",
-      "capital": "kwamalasamutu",
-      "towns": [
-        {
-          "id": "kwamalasamutu",
-          "name": "Kwamalasamutu",
-          "lonLat": [
-            -56.77,
-            2.35
-          ],
-          "pop": 4700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Trio and Akuriyo hunters in the interior"
-        },
-        {
-          "id": "apoera",
-          "name": "Apoera",
-          "lonLat": [
-            -57.19,
-            5.165
-          ],
-          "pop": 3200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Corantijn river forest"
-        },
-        {
-          "id": "paloemeu",
-          "name": "Paloemeu",
-          "lonLat": [
-            -55.45,
-            3.35
-          ],
-          "pop": 3200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 1
-            }
-          ],
-          "note": "Upper Tapanahoni forest"
-        },
-        {
-          "id": "pokigron",
-          "name": "Pokigron",
-          "lonLat": [
-            -55.355,
-            4.47
-          ],
-          "pop": 3200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Suriname river rapids"
-        }
+      "seat": [
+        -56.77,
+        2.35
       ],
-      "landmarks": []
+      "pop": 14300,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "gold",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

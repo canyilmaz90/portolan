@@ -3,231 +3,93 @@
   "id": "luxembourg",
   "name": "Duchy of Luxembourg",
   "holder": "luxembourg",
-  "capital": "luxembourg-seat",
+  "capital": "luxembourg",
   "counties": [
     {
       "id": "arlon",
       "name": "Arlon",
       "terrain": "forest",
-      "capital": "arlon",
-      "towns": [
-        {
-          "id": "arlon",
-          "name": "Arlon",
-          "lonLat": [
-            5.81,
-            49.68
-          ],
-          "pop": 23700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Roman Orolaunum"
-        },
-        {
-          "id": "bouillon",
-          "name": "Bouillon",
-          "lonLat": [
-            5.07,
-            49.8
-          ],
-          "pop": 15800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Castle of Godfrey"
-        },
-        {
-          "id": "virton",
-          "name": "Virton",
-          "lonLat": [
-            5.53,
-            49.57
-          ],
-          "pop": 15800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Gaume"
-        }
+      "seat": [
+        5.81,
+        49.68
       ],
-      "landmarks": []
+      "pop": 55300,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "iron",
+          "richness": 4
+        },
+        {
+          "id": "timber",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "diekirch",
       "name": "Diekirch",
       "terrain": "plains",
-      "capital": "diekirch-seat",
-      "towns": [
-        {
-          "id": "diekirch-seat",
-          "name": "Diekirch",
-          "lonLat": [
-            5.97,
-            49.92
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        5.97,
+        49.92
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "grevenmacher",
       "name": "Grevenmacher",
       "terrain": "plains",
-      "capital": "grevenmacher-seat",
-      "towns": [
-        {
-          "id": "grevenmacher-seat",
-          "name": "Grevenmacher",
-          "lonLat": [
-            6.34,
-            49.72
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        6.34,
+        49.72
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "la-roche",
       "name": "La Roche",
       "terrain": "forest",
-      "capital": "bastogne",
-      "towns": [
-        {
-          "id": "saint-hubert",
-          "name": "Saint-Hubert",
-          "lonLat": [
-            5.37,
-            50.03
-          ],
-          "pop": 23700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 5
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Ardennes abbey"
-        },
-        {
-          "id": "bastogne",
-          "name": "Bastogne",
-          "lonLat": [
-            5.72,
-            50
-          ],
-          "pop": 15800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Ardennes crossroads"
-        },
-        {
-          "id": "marche-en-famenne",
-          "name": "Marche-en-Famenne",
-          "lonLat": [
-            5.34,
-            50.23
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Famenne"
-        },
-        {
-          "id": "la-roche",
-          "name": "La Roche",
-          "lonLat": [
-            5.58,
-            50.18
-          ],
-          "pop": 12800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            }
-          ],
-          "note": "Ourthe castle"
-        }
+      "seat": [
+        5.72,
+        50
       ],
-      "landmarks": []
+      "pop": 68100,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 5
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "luxembourg",
       "name": "Luxembourg",
       "terrain": "plains",
-      "capital": "luxembourg-seat",
-      "towns": [
-        {
-          "id": "luxembourg-seat",
-          "name": "Luxembourg",
-          "lonLat": [
-            6.07,
-            49.61
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        6.07,
+        49.61
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

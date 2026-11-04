@@ -3,139 +3,42 @@
   "id": "butua",
   "name": "Butua",
   "holder": "torwa",
-  "capital": "gwanda",
+  "capital": "matabeleland-south",
   "counties": [
     {
       "id": "matabeleland-north",
       "name": "Matabeleland North",
       "terrain": "plateau",
-      "capital": "lupane",
-      "towns": [
+      "seat": [
+        27.8,
+        -18.93
+      ],
+      "pop": 82900,
+      "slots": 7,
+      "resources": [
         {
-          "id": "bulawayo",
-          "name": "Bulawayo",
-          "lonLat": [
-            28.61,
-            -20.09
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Kalanga and Khami region"
+          "id": "coal",
+          "richness": 4
         },
         {
-          "id": "lupane",
-          "name": "Lupane",
-          "lonLat": [
-            27.8,
-            -18.93
-          ],
-          "pop": 17000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Sandy teak woodland"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "tsholotsho",
-          "name": "Tsholotsho",
-          "lonLat": [
-            27.77,
-            -19.77
-          ],
-          "pop": 14900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Kalanga lands"
+          "id": "ivory",
+          "richness": 3
         },
         {
-          "id": "hwange",
-          "name": "Hwange",
-          "lonLat": [
-            26.5,
-            -18.37
-          ],
-          "pop": 10600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 4
-            },
-            {
-              "id": "ivory",
-              "richness": 3
-            }
-          ],
-          "note": "Tonga and San in the woodland"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "binga",
-          "name": "Binga",
-          "lonLat": [
-            27.33,
-            -17.62
-          ],
-          "pop": 10600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "ivory",
-              "richness": 2
-            }
-          ],
-          "note": "Tonga of the Zambezi"
+          "id": "timber",
+          "richness": 2
         },
         {
-          "id": "victoria-falls-town",
-          "name": "Victoria Falls",
-          "lonLat": [
-            25.84,
-            -17.93
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "ivory",
-              "richness": 3
-            }
-          ],
-          "note": "Mosi-oa-Tunya"
+          "id": "grain",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -155,112 +58,32 @@
       "id": "matabeleland-south",
       "name": "Matabeleland South",
       "terrain": "plateau",
-      "capital": "gwanda",
-      "towns": [
+      "seat": [
+        29,
+        -20.94
+      ],
+      "pop": 97800,
+      "slots": 8,
+      "resources": [
         {
-          "id": "khami",
-          "name": "Khami",
-          "lonLat": [
-            28.43,
-            -20.17
-          ],
-          "pop": 34000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 4
-            }
-          ],
-          "note": "Stone-walled capital, Torwa Rozwi kings"
+          "id": "livestock",
+          "richness": 4
         },
         {
-          "id": "gwanda",
-          "name": "Gwanda",
-          "lonLat": [
-            29,
-            -20.94
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Gold belts of the south-west"
+          "id": "gold",
+          "richness": 3
         },
         {
-          "id": "plumtree",
-          "name": "Plumtree",
-          "lonLat": [
-            27.8,
-            -20.49
-          ],
-          "pop": 17000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Kalanga border country"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "matobo",
-          "name": "Matobo",
-          "lonLat": [
-            28.5,
-            -20.55
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Granite hills with painted caves"
+          "id": "stone",
+          "richness": 2
         },
         {
-          "id": "beitbridge",
-          "name": "Beitbridge",
-          "lonLat": [
-            30,
-            -22.22
-          ],
-          "pop": 12800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "copper",
-              "richness": 1
-            }
-          ],
-          "note": "Limpopo crossing"
+          "id": "copper",
+          "richness": 1
         }
       ],
       "landmarks": [

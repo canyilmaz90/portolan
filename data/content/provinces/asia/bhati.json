@@ -9,49 +9,24 @@
       "id": "comilla",
       "name": "Comilla",
       "terrain": "hills",
-      "capital": "comilla",
-      "towns": [
+      "seat": [
+        91.18,
+        23.46
+      ],
+      "pop": 457600,
+      "slots": 6,
+      "resources": [
         {
-          "id": "comilla",
-          "name": "Comilla",
-          "lonLat": [
-            91.18,
-            23.46
-          ],
-          "pop": 264000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 3
-            }
-          ],
-          "note": "Samatata and the Chandra kingdom"
+          "id": "rice",
+          "richness": 4
         },
         {
-          "id": "noakhali",
-          "name": "Noakhali",
-          "lonLat": [
-            91.1,
-            22.82
-          ],
-          "pop": 193600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Meghna delta land"
+          "id": "cotton",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -71,124 +46,51 @@
       "id": "dhaka",
       "name": "Dhaka",
       "terrain": "plains",
-      "capital": "dhaka",
-      "towns": [
-        {
-          "id": "vikramapura",
-          "name": "Vikramapura",
-          "lonLat": [
-            90.43,
-            23.55
-          ],
-          "pop": 440000,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 3
-            }
-          ],
-          "note": "Chandra and Sena capital in the delta"
-        },
-        {
-          "id": "sonargaon",
-          "name": "Sonargaon",
-          "lonLat": [
-            90.6,
-            23.65
-          ],
-          "pop": 264000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "cotton",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Suvarnagrama, river port of the east delta"
-        },
-        {
-          "id": "dhaka",
-          "name": "Dhaka",
-          "lonLat": [
-            90.41,
-            23.81
-          ],
-          "pop": 132000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "cotton",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Fine muslin weavers"
-        }
+      "seat": [
+        90.41,
+        23.81
       ],
-      "landmarks": []
+      "pop": 836000,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "cotton",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "mymensingh",
       "name": "Mymensingh",
       "terrain": "plains",
-      "capital": "mymensingh",
-      "towns": [
+      "seat": [
+        90.4,
+        24.75
+      ],
+      "pop": 413600,
+      "slots": 5,
+      "resources": [
         {
-          "id": "mymensingh",
-          "name": "Mymensingh",
-          "lonLat": [
-            90.4,
-            24.75
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Brahmaputra floodplain"
+          "id": "rice",
+          "richness": 4
         },
         {
-          "id": "tangail",
-          "name": "Tangail",
-          "lonLat": [
-            89.92,
-            24.25
-          ],
-          "pop": 193600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "cotton",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Muslin and saris of the Jamuna"
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "cotton",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

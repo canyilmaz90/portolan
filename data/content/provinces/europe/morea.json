@@ -9,176 +9,94 @@
       "id": "aitoloakarnania",
       "name": "Aetolia-Acarnania",
       "terrain": "hills",
-      "capital": "agrinio",
-      "towns": [
-        {
-          "id": "nafpaktos",
-          "name": "Nafpaktos",
-          "lonLat": [
-            21.85,
-            38.395
-          ],
-          "pop": 9700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Naupaktos, a naval base"
-        },
-        {
-          "id": "agrinio",
-          "name": "Agrinio",
-          "lonLat": [
-            21.4,
-            38.62
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Aitolia plain"
-        },
-        {
-          "id": "missolonghi",
-          "name": "Missolonghi",
-          "lonLat": [
-            21.43,
-            38.37
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Lagoon fisheries"
-        }
+      "seat": [
+        21.4,
+        38.62
       ],
-      "landmarks": []
+      "pop": 25500,
+      "slots": 6,
+      "port": [
+        21.85,
+        38.395
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "olive-oil",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "corinth",
       "name": "Corinth",
       "terrain": "mountains",
-      "capital": "corinth",
-      "towns": [
-        {
-          "id": "corinth",
-          "name": "Corinth",
-          "lonLat": [
-            22.93,
-            37.94
-          ],
-          "pop": 31600,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "silk",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Korinthos, between two gulfs"
-        }
+      "seat": [
+        22.93,
+        37.94
       ],
-      "landmarks": []
+      "pop": 31600,
+      "slots": 4,
+      "port": [
+        22.93,
+        37.94
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "silk",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "elis",
       "name": "Elis",
       "terrain": "hills",
-      "capital": "pyrgos",
-      "towns": [
+      "seat": [
+        21.47,
+        37.67
+      ],
+      "pop": 22500,
+      "slots": 5,
+      "port": [
+        21.15,
+        37.93
+      ],
+      "resources": [
         {
-          "id": "pyrgos",
-          "name": "Pyrgos",
-          "lonLat": [
-            21.47,
-            37.67
-          ],
-          "pop": 9700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 3
-            }
-          ],
-          "note": "Alpheios plain"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "elis",
-          "name": "Elis",
-          "lonLat": [
-            21.37,
-            37.9
-          ],
-          "pop": 7900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Ilida plain"
+          "id": "wine",
+          "richness": 3
         },
         {
-          "id": "kyllini",
-          "name": "Kyllini",
-          "lonLat": [
-            21.15,
-            37.93
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Cape Chelonatas coast"
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -198,156 +116,82 @@
       "id": "kalamata",
       "name": "Kalamata",
       "terrain": "mountains",
-      "capital": "kalamata",
-      "towns": [
-        {
-          "id": "kalamata",
-          "name": "Kalamata",
-          "lonLat": [
-            22.11,
-            37.04
-          ],
-          "pop": 9700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Calamata"
-        }
+      "seat": [
+        22.11,
+        37.04
       ],
-      "landmarks": []
+      "pop": 9700,
+      "slots": 3,
+      "port": [
+        22.11,
+        37.04
+      ],
+      "resources": [
+        {
+          "id": "olive-oil",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "kefalonia",
       "name": "Kefalonia",
       "terrain": "hills",
-      "capital": "zakynthos",
-      "towns": [
-        {
-          "id": "zakynthos",
-          "name": "Zakynthos",
-          "lonLat": [
-            20.9,
-            37.78
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 3
-            }
-          ],
-          "note": "Zante's fruitful plain"
-        },
-        {
-          "id": "argostoli",
-          "name": "Argostoli",
-          "lonLat": [
-            20.49,
-            38.18
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Kefalonia"
-        },
-        {
-          "id": "lefkada",
-          "name": "Lefkada",
-          "lonLat": [
-            20.705,
-            38.83
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Salt pans of the Lefkas lagoon"
-        },
-        {
-          "id": "ithaca",
-          "name": "Ithaca",
-          "lonLat": [
-            20.72,
-            38.37
-          ],
-          "pop": 3000,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Odysseus' isle"
-        }
+      "seat": [
+        20.9,
+        37.78
       ],
-      "landmarks": []
+      "pop": 21900,
+      "slots": 6,
+      "port": [
+        20.9,
+        37.78
+      ],
+      "resources": [
+        {
+          "id": "salt",
+          "richness": 4
+        },
+        {
+          "id": "olive-oil",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "mistra",
       "name": "Mistra",
       "terrain": "mountains",
-      "capital": "sparta",
-      "towns": [
+      "seat": [
+        22.43,
+        37.07
+      ],
+      "pop": 15800,
+      "slots": 3,
+      "resources": [
         {
-          "id": "sparta",
-          "name": "Sparta",
-          "lonLat": [
-            22.43,
-            37.07
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Lakedaimon on the Evrotas"
+          "id": "olive-oil",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -367,62 +211,47 @@
       "id": "patras",
       "name": "Patras",
       "terrain": "hills",
-      "capital": "patras",
-      "towns": [
-        {
-          "id": "patras",
-          "name": "Patras",
-          "lonLat": [
-            21.73,
-            38.25
-          ],
-          "pop": 25500,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "silk",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Patrai, Byzantine metropolis with silk and wine"
-        }
+      "seat": [
+        21.73,
+        38.25
       ],
-      "landmarks": []
+      "pop": 25500,
+      "slots": 4,
+      "port": [
+        21.73,
+        38.25
+      ],
+      "resources": [
+        {
+          "id": "silk",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "tripolitsa",
       "name": "Tripolitsa",
       "terrain": "mountains",
-      "capital": "tripoli-peloponnese",
-      "towns": [
-        {
-          "id": "tripoli-peloponnese",
-          "name": "Tripoli",
-          "lonLat": [
-            22.37,
-            37.51
-          ],
-          "pop": 15800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Arcadian plateau, near ancient Tegea"
-        }
+      "seat": [
+        22.37,
+        37.51
       ],
-      "landmarks": []
+      "pop": 15800,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

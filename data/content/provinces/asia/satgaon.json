@@ -3,119 +3,78 @@
   "id": "satgaon",
   "name": "Satgaon",
   "holder": "bengal",
-  "capital": "bardhaman",
+  "capital": "barddhaman",
   "counties": [
     {
       "id": "barddhaman",
       "name": "Barddhaman",
       "terrain": "plains",
-      "capital": "bardhaman",
-      "towns": [
+      "seat": [
+        87.86,
+        23.23
+      ],
+      "pop": 484000,
+      "slots": 6,
+      "resources": [
         {
-          "id": "bardhaman",
-          "name": "Bardhaman",
-          "lonLat": [
-            87.86,
-            23.23
-          ],
-          "pop": 264000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Vardhamanabhukti, rice heartland"
+          "id": "rice",
+          "richness": 4
         },
         {
-          "id": "saptagram",
-          "name": "Saptagram",
-          "lonLat": [
-            88.38,
-            22.97
-          ],
-          "pop": 220000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "cotton",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "River port of the Saraswati"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "cotton",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "tamluk",
       "name": "Tamluk",
       "terrain": "plains",
-      "capital": "tamralipta",
-      "towns": [
-        {
-          "id": "tamralipta",
-          "name": "Tamluk",
-          "lonLat": [
-            87.92,
-            22.3
-          ],
-          "pop": 264000,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Tamralipta, ancient port, silting up"
-        }
+      "seat": [
+        87.92,
+        22.3
       ],
-      "landmarks": []
+      "pop": 264000,
+      "slots": 4,
+      "port": [
+        87.92,
+        22.3
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "twenty-four-parganas",
       "name": "Twenty-Four Parganas",
       "terrain": "plains",
-      "capital": "kolkata",
-      "towns": [
-        {
-          "id": "kolkata",
-          "name": "Kolkata",
-          "lonLat": [
-            88.36,
-            22.57
-          ],
-          "pop": 70400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Kalikata, small villages beside the Hooghly"
-        }
+      "seat": [
+        88.36,
+        22.57
       ],
-      "landmarks": []
+      "pop": 70400,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

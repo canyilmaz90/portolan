@@ -3,341 +3,75 @@
   "id": "west-country",
   "name": "West Country",
   "holder": "england",
-  "capital": "bath",
+  "capital": "somerset",
   "counties": [
     {
       "id": "bristol",
       "name": "Bristol",
       "terrain": "hills",
-      "capital": "bristol",
-      "towns": [
-        {
-          "id": "bristol",
-          "name": "Bristol",
-          "lonLat": [
-            -2.59,
-            51.45
-          ],
-          "pop": 21600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Brycgstow, mint town at the Avon crossing"
-        },
-        {
-          "id": "berkeley",
-          "name": "Berkeley",
-          "lonLat": [
-            -2.49,
-            51.66
-          ],
-          "pop": 10800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Severn lowland farms"
-        },
-        {
-          "id": "thornbury",
-          "name": "Thornbury",
-          "lonLat": [
-            -2.52,
-            51.61
-          ],
-          "pop": 7300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Lowland borough"
-        },
-        {
-          "id": "keynsham",
-          "name": "Keynsham",
-          "lonLat": [
-            -2.5,
-            51.41
-          ],
-          "pop": 5800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Avon valley"
-        },
-        {
-          "id": "portishead",
-          "name": "Portishead",
-          "lonLat": [
-            -2.77,
-            51.48
-          ],
-          "pop": 5800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Severn Sea landing"
-        }
+      "seat": [
+        -2.59,
+        51.45
       ],
-      "landmarks": []
+      "pop": 51300,
+      "slots": 7,
+      "port": [
+        -2.49,
+        51.66
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "cornwall",
       "name": "Cornwall",
       "terrain": "hills",
-      "capital": "bodmin",
-      "towns": [
+      "seat": [
+        -4.72,
+        50.47
+      ],
+      "pop": 61500,
+      "slots": 11,
+      "port": [
+        -4.94,
+        50.54
+      ],
+      "resources": [
         {
-          "id": "launceston",
-          "name": "Launceston",
-          "lonLat": [
-            -4.36,
-            50.64
-          ],
-          "pop": 12100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Dunheved gate of Cornwall"
+          "id": "tin",
+          "richness": 4
         },
         {
-          "id": "bodmin",
-          "name": "Bodmin",
-          "lonLat": [
-            -4.72,
-            50.47
-          ],
-          "pop": 9800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "tin",
-              "richness": 3
-            }
-          ],
-          "note": "Cornwall's chief minster"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "padstow",
-          "name": "Padstow",
-          "lonLat": [
-            -4.94,
-            50.54
-          ],
-          "pop": 7300,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Petroc's harbor"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "penzance",
-          "name": "Penzance",
-          "lonLat": [
-            -5.54,
-            50.12
-          ],
-          "pop": 5800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "tin",
-              "richness": 4
-            }
-          ],
-          "note": "Mount's Bay"
+          "id": "stone",
+          "richness": 3
         },
         {
-          "id": "truro",
-          "name": "Truro",
-          "lonLat": [
-            -5.05,
-            50.26
-          ],
-          "pop": 4900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "tin",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Estuary of Kenwyn"
-        },
-        {
-          "id": "tintagel",
-          "name": "Tintagel",
-          "lonLat": [
-            -4.75,
-            50.67
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Cliff headland"
-        },
-        {
-          "id": "fowey",
-          "name": "Fowey",
-          "lonLat": [
-            -4.64,
-            50.33
-          ],
-          "pop": 4900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "tin",
-              "richness": 2
-            }
-          ],
-          "note": "Ria harbor"
-        },
-        {
-          "id": "st-austell",
-          "name": "St Austell",
-          "lonLat": [
-            -4.79,
-            50.34
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "tin",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Clay hills"
-        },
-        {
-          "id": "st-michaels-mount",
-          "name": "St Michael's Mount",
-          "lonLat": [
-            -5.485,
-            50.13
-          ],
-          "pop": 3900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "tin",
-              "richness": 2
-            }
-          ],
-          "note": "Tidal island and abbey"
-        },
-        {
-          "id": "lands-end",
-          "name": "Land's End",
-          "lonLat": [
-            -5.69,
-            50.07
-          ],
-          "pop": 3000,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "tin",
-              "richness": 3
-            }
-          ],
-          "note": "Last land"
+          "id": "grain",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -357,213 +91,44 @@
       "id": "devon",
       "name": "Devon",
       "terrain": "hills",
-      "capital": "exeter",
-      "towns": [
+      "seat": [
+        -3.53,
+        50.72
+      ],
+      "pop": 71900,
+      "slots": 11,
+      "port": [
+        -3.53,
+        50.72
+      ],
+      "resources": [
         {
-          "id": "barnstaple",
-          "name": "Barnstaple",
-          "lonLat": [
-            -4.06,
-            51.08
-          ],
-          "pop": 12100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Burh on the Taw estuary"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "totnes",
-          "name": "Totnes",
-          "lonLat": [
-            -3.69,
-            50.43
-          ],
-          "pop": 9800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Burh at the head of the Dart estuary"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "exeter",
-          "name": "Exeter",
-          "lonLat": [
-            -3.53,
-            50.72
-          ],
-          "pop": 9600,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 3
-            }
-          ],
-          "note": "Escancestre, burh of Wessex and cathedral city"
+          "id": "wool",
+          "richness": 3
         },
         {
-          "id": "lydford",
-          "name": "Lydford",
-          "lonLat": [
-            -4.11,
-            50.64
-          ],
-          "pop": 7300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "tin",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Burh on Dartmoor edge"
+          "id": "tin",
+          "richness": 3
         },
         {
-          "id": "tavistock",
-          "name": "Tavistock",
-          "lonLat": [
-            -4.14,
-            50.55
-          ],
-          "pop": 7300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "silver",
-              "richness": 3
-            },
-            {
-              "id": "tin",
-              "richness": 3
-            }
-          ],
-          "note": "Abbey near the silver mines of Dartmoor"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "crediton",
-          "name": "Crediton",
-          "lonLat": [
-            -3.65,
-            50.79
-          ],
-          "pop": 7300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Bishopric of Devon"
+          "id": "silver",
+          "richness": 3
         },
         {
-          "id": "axminster",
-          "name": "Axminster",
-          "lonLat": [
-            -3.01,
-            50.78
-          ],
-          "pop": 5800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Minster on the Axe"
-        },
-        {
-          "id": "plymouth",
-          "name": "Plymouth",
-          "lonLat": [
-            -4.14,
-            50.37
-          ],
-          "pop": 4900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            }
-          ],
-          "note": "Sutton Harbor"
-        },
-        {
-          "id": "bideford",
-          "name": "Bideford",
-          "lonLat": [
-            -4.2,
-            51.02
-          ],
-          "pop": 3900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Torridge estuary"
-        },
-        {
-          "id": "exmouth",
-          "name": "Exmouth",
-          "lonLat": [
-            -3.41,
-            50.625
-          ],
-          "pop": 3900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Exe mouth"
+          "id": "salt",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -583,112 +148,32 @@
       "id": "gloucestershire",
       "name": "Gloucestershire",
       "terrain": "hills",
-      "capital": "gloucester",
-      "towns": [
+      "seat": [
+        -2.24,
+        51.86
+      ],
+      "pop": 68600,
+      "slots": 8,
+      "resources": [
         {
-          "id": "gloucester",
-          "name": "Gloucester",
-          "lonLat": [
-            -2.24,
-            51.86
-          ],
-          "pop": 24700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Roman colonia on the Severn, a royal borough"
+          "id": "wool",
+          "richness": 5
         },
         {
-          "id": "cirencester",
-          "name": "Cirencester",
-          "lonLat": [
-            -1.97,
-            51.72
-          ],
-          "pop": 17600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 5
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Corinium, Roman wool town"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "tewkesbury",
-          "name": "Tewkesbury",
-          "lonLat": [
-            -2.16,
-            51.99
-          ],
-          "pop": 10700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Severn meeting"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "evesham",
-          "name": "Evesham",
-          "lonLat": [
-            -1.86,
-            52.06
-          ],
-          "pop": 10700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Abbey in the Vale"
+          "id": "iron",
+          "richness": 2
         },
         {
-          "id": "cheltenham",
-          "name": "Cheltenham",
-          "lonLat": [
-            -2.08,
-            51.9
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Fertile vale"
+          "id": "fish",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -708,177 +193,44 @@
       "id": "somerset",
       "name": "Somerset",
       "terrain": "plains",
-      "capital": "bath",
-      "towns": [
+      "seat": [
+        -2.29,
+        51.325
+      ],
+      "pop": 101100,
+      "slots": 10,
+      "port": [
+        -3,
+        51.13
+      ],
+      "resources": [
         {
-          "id": "glastonbury",
-          "name": "Glastonbury",
-          "lonLat": [
-            -2.72,
-            51.15
-          ],
-          "pop": 25200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Great abbey in the Somerset levels"
+          "id": "stone",
+          "richness": 3
         },
         {
-          "id": "taunton",
-          "name": "Taunton",
-          "lonLat": [
-            -3.1,
-            51.02
-          ],
-          "pop": 18100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 3
-            }
-          ],
-          "note": "Tone valley minster"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "wells",
-          "name": "Wells",
-          "lonLat": [
-            -2.65,
-            51.21
-          ],
-          "pop": 14400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Minster of the springs"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "cheddar",
-          "name": "Cheddar",
-          "lonLat": [
-            -2.78,
-            51.28
-          ],
-          "pop": 10800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 3
-            }
-          ],
-          "note": "Royal palace under the gorge"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "bath",
-          "name": "Bath",
-          "lonLat": [
-            -2.29,
-            51.325
-          ],
-          "pop": 9600,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Roman spa city where Edgar was crowned"
+          "id": "wool",
+          "richness": 3
         },
         {
-          "id": "bridgwater",
-          "name": "Bridgwater",
-          "lonLat": [
-            -3,
-            51.13
-          ],
-          "pop": 8600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Parrett estuary"
+          "id": "salt",
+          "richness": 3
         },
         {
-          "id": "axbridge",
-          "name": "Axbridge",
-          "lonLat": [
-            -2.82,
-            51.29
-          ],
-          "pop": 8600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Fortress burh on the Mendip edge"
-        },
-        {
-          "id": "watchet",
-          "name": "Watchet",
-          "lonLat": [
-            -3.33,
-            51.18
-          ],
-          "pop": 5800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 1
-            }
-          ],
-          "note": "Mint town on the Bristol Channel"
+          "id": "iron",
+          "richness": 1
         }
       ],
       "landmarks": [

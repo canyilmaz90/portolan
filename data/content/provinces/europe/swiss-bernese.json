@@ -9,130 +9,70 @@
       "id": "bern",
       "name": "Bern",
       "terrain": "mountains",
-      "capital": "bern",
-      "towns": [
-        {
-          "id": "bern",
-          "name": "Bern",
-          "lonLat": [
-            7.45,
-            46.95
-          ],
-          "pop": 16900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Aare bend with only villages, founded in 1191"
-        }
+      "seat": [
+        7.45,
+        46.95
       ],
-      "landmarks": []
+      "pop": 16900,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "emmental",
       "name": "Emmental",
       "terrain": "mountains",
-      "capital": "burgdorf",
-      "towns": [
+      "seat": [
+        7.63,
+        47.06
+      ],
+      "pop": 39400,
+      "slots": 5,
+      "resources": [
         {
-          "id": "burgdorf",
-          "name": "Burgdorf",
-          "lonLat": [
-            7.63,
-            47.06
-          ],
-          "pop": 22500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Emmental gateway"
+          "id": "livestock",
+          "richness": 4
         },
         {
-          "id": "langnau",
-          "name": "Langnau",
-          "lonLat": [
-            7.79,
-            46.94
-          ],
-          "pop": 16900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Emmental valley"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "interlaken",
       "name": "Interlaken",
       "terrain": "mountains",
-      "capital": "interlaken",
-      "towns": [
+      "seat": [
+        7.86,
+        46.69
+      ],
+      "pop": 37600,
+      "slots": 4,
+      "resources": [
         {
-          "id": "interlaken",
-          "name": "Interlaken",
-          "lonLat": [
-            7.86,
-            46.69
-          ],
-          "pop": 28200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Augustinian monastery between two lakes"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "lauterbrunnen",
-          "name": "Lauterbrunnen",
-          "lonLat": [
-            7.91,
-            46.59
-          ],
-          "pop": 9400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Glacier valley of waterfalls"
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -152,61 +92,43 @@
       "id": "seeland",
       "name": "Seeland",
       "terrain": "mountains",
-      "capital": "biel",
-      "towns": [
-        {
-          "id": "biel",
-          "name": "Biel",
-          "lonLat": [
-            7.25,
-            47.14
-          ],
-          "pop": 22500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Bielersee shore"
-        }
+      "seat": [
+        7.25,
+        47.14
       ],
-      "landmarks": []
+      "pop": 22500,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "thun",
       "name": "Thun",
       "terrain": "mountains",
-      "capital": "thun",
-      "towns": [
-        {
-          "id": "thun",
-          "name": "Thun",
-          "lonLat": [
-            7.63,
-            46.76
-          ],
-          "pop": 28200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Zähringen lake town"
-        }
+      "seat": [
+        7.63,
+        46.76
       ],
-      "landmarks": []
+      "pop": 28200,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

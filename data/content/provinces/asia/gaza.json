@@ -3,99 +3,42 @@
   "id": "gaza",
   "name": "Gaza",
   "holder": "mamluks",
-  "capital": "jerusalem",
+  "capital": "judea-samaria",
   "counties": [
     {
       "id": "beersheba",
       "name": "Beersheba",
       "terrain": "desert",
-      "capital": "beersheba",
-      "towns": [
+      "seat": [
+        34.79,
+        31.25
+      ],
+      "pop": 18700,
+      "slots": 6,
+      "port": [
+        34.57,
+        31.67
+      ],
+      "resources": [
         {
-          "id": "ashkelon",
-          "name": "Ashkelon",
-          "lonLat": [
-            34.57,
-            31.67
-          ],
-          "pop": 11000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Asqalan, a harbour fortress on the coast"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "beersheba",
-          "name": "Beersheba",
-          "lonLat": [
-            34.79,
-            31.25
-          ],
-          "pop": 3300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Bir al-Saba, a wells town at the desert edge"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "elat",
-          "name": "Eilat",
-          "lonLat": [
-            34.95,
-            29.56
-          ],
-          "pop": 2200,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "copper",
-              "richness": 1
-            }
-          ],
-          "note": "Head of the Gulf of Aqaba"
+          "id": "fish",
+          "richness": 2
         },
         {
-          "id": "avdat",
-          "name": "Avdat",
-          "lonLat": [
-            34.77,
-            30.79
-          ],
-          "pop": 2200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Nabatean caravan town in the desert"
+          "id": "wine",
+          "richness": 2
+        },
+        {
+          "id": "copper",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -115,163 +58,61 @@
       "id": "gaza-palestine",
       "name": "Gaza",
       "terrain": "desert",
-      "capital": "gaza",
-      "towns": [
-        {
-          "id": "gaza",
-          "name": "Gaza",
-          "lonLat": [
-            34.47,
-            31.5
-          ],
-          "pop": 27600,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Gaza, a coastal port and grain market"
-        }
+      "seat": [
+        34.47,
+        31.5
       ],
-      "landmarks": []
+      "pop": 27600,
+      "slots": 4,
+      "port": [
+        34.47,
+        31.5
+      ],
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "judea-samaria",
       "name": "Judea and Samaria",
       "terrain": "hills",
-      "capital": "jerusalem",
-      "towns": [
+      "seat": [
+        35.23,
+        31.78
+      ],
+      "pop": 80500,
+      "slots": 9,
+      "resources": [
         {
-          "id": "jerusalem",
-          "name": "Jerusalem",
-          "lonLat": [
-            35.23,
-            31.78
-          ],
-          "pop": 33100,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Al-Quds, holy to three faiths"
+          "id": "olive-oil",
+          "richness": 3
         },
         {
-          "id": "nablus",
-          "name": "Nablus",
-          "lonLat": [
-            35.26,
-            32.22
-          ],
-          "pop": 22100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Neapolis, the Samaritan heartland"
+          "id": "wine",
+          "richness": 3
         },
         {
-          "id": "hebron",
-          "name": "Hebron",
-          "lonLat": [
-            35.1,
-            31.53
-          ],
-          "pop": 11000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Tomb of Abraham"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "bethlehem",
-          "name": "Bethlehem",
-          "lonLat": [
-            35.2,
-            31.7
-          ],
-          "pop": 5500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Birthplace of Jesus"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "jericho",
-          "name": "Jericho",
-          "lonLat": [
-            35.46,
-            31.86
-          ],
-          "pop": 5500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "sugar",
-              "richness": 2
-            }
-          ],
-          "note": "The oldest city, among date palms and cane"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "ramallah",
-          "name": "Ramallah",
-          "lonLat": [
-            35.2,
-            31.9
-          ],
-          "pop": 3300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "sugar",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -311,22 +152,13 @@
       "id": "negev",
       "name": "Negev",
       "terrain": "plains",
-      "capital": "negev-seat",
-      "towns": [
-        {
-          "id": "negev-seat",
-          "name": "Negev",
-          "lonLat": [
-            34.6,
-            30.37
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        34.6,
+        30.37
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

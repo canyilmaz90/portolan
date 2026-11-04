@@ -9,117 +9,24 @@
       "id": "bangka-belitung",
       "name": "Bangka Belitung",
       "terrain": "jungle",
-      "capital": "pangkal-pinang",
-      "towns": [
+      "seat": [
+        106.12,
+        -2.13
+      ],
+      "pop": 35700,
+      "slots": 7,
+      "port": [
+        106.12,
+        -2.13
+      ],
+      "resources": [
         {
-          "id": "pangkal-pinang",
-          "name": "Pangkal Pinang",
-          "lonLat": [
-            106.12,
-            -2.13
-          ],
-          "pop": 8500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "tin",
-              "richness": 5
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Bangka"
+          "id": "tin",
+          "richness": 5
         },
         {
-          "id": "muntok",
-          "name": "Muntok",
-          "lonLat": [
-            105.15,
-            -2.06
-          ],
-          "pop": 8500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "tin",
-              "richness": 5
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Tin harbor"
-        },
-        {
-          "id": "sungailiat",
-          "name": "Sungailiat",
-          "lonLat": [
-            106.12,
-            -1.86
-          ],
-          "pop": 6800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "tin",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "East Bangka"
-        },
-        {
-          "id": "tanjung-pandan",
-          "name": "Tanjung Pandan",
-          "lonLat": [
-            107.65,
-            -2.75
-          ],
-          "pop": 6800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "tin",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Belitung"
-        },
-        {
-          "id": "manggar",
-          "name": "Manggar",
-          "lonLat": [
-            108.2,
-            -2.88
-          ],
-          "pop": 5100,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "tin",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "East Belitung"
+          "id": "fish",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -139,251 +46,69 @@
       "id": "bengkulu",
       "name": "Bengkulu",
       "terrain": "hills",
-      "capital": "bengkulu",
-      "towns": [
-        {
-          "id": "bengkulu",
-          "name": "Bengkulu",
-          "lonLat": [
-            102.265,
-            -3.795
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "spices",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Coast"
-        },
-        {
-          "id": "curup",
-          "name": "Curup",
-          "lonLat": [
-            102.52,
-            -3.47
-          ],
-          "pop": 10200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Rejang Lebong"
-        },
-        {
-          "id": "mukomuko",
-          "name": "Mukomuko",
-          "lonLat": [
-            101.1,
-            -2.57
-          ],
-          "pop": 6800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "North coast"
-        },
-        {
-          "id": "manna",
-          "name": "Manna",
-          "lonLat": [
-            102.93,
-            -4.46
-          ],
-          "pop": 6800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "spices",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "South"
-        },
-        {
-          "id": "arga-makmur",
-          "name": "Arga Makmur",
-          "lonLat": [
-            102.2,
-            -3.46
-          ],
-          "pop": 6800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Highland"
-        }
+      "seat": [
+        102.265,
+        -3.795
       ],
-      "landmarks": []
+      "pop": 44200,
+      "slots": 7,
+      "port": [
+        102.265,
+        -3.795
+      ],
+      "resources": [
+        {
+          "id": "spices",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "gold",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "jambi",
       "name": "Jambi",
       "terrain": "jungle",
-      "capital": "jambi",
-      "towns": [
+      "seat": [
+        103.62,
+        -1.6
+      ],
+      "pop": 86700,
+      "slots": 9,
+      "port": [
+        103.47,
+        -0.82
+      ],
+      "resources": [
         {
-          "id": "jambi",
-          "name": "Jambi",
-          "lonLat": [
-            103.62,
-            -1.6
-          ],
-          "pop": 25500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Malayu, 7th-11th century trading kingdom"
+          "id": "gold",
+          "richness": 3
         },
         {
-          "id": "muara-jambi",
-          "name": "Muara Jambi",
-          "lonLat": [
-            103.67,
-            -1.47
-          ],
-          "pop": 17000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Buddhist temple city"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "sungai-penuh",
-          "name": "Sungai Penuh",
-          "lonLat": [
-            101.39,
-            -2.07
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 3
-            }
-          ],
-          "note": "Kerinci"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "muara-bungo",
-          "name": "Muara Bungo",
-          "lonLat": [
-            102.12,
-            -1.49
-          ],
-          "pop": 10200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Batang Hari"
-        },
-        {
-          "id": "kuala-tungkal",
-          "name": "Kuala Tungkal",
-          "lonLat": [
-            103.47,
-            -0.82
-          ],
-          "pop": 8500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Coast"
-        },
-        {
-          "id": "sarolangun",
-          "name": "Sarolangun",
-          "lonLat": [
-            102.64,
-            -2.3
-          ],
-          "pop": 8500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Batang Asai"
+          "id": "rice",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -403,133 +128,36 @@
       "id": "lahat",
       "name": "Lahat",
       "terrain": "mountains",
-      "capital": "lahat",
-      "towns": [
+      "seat": [
+        103.54,
+        -3.79
+      ],
+      "pop": 73100,
+      "slots": 8,
+      "resources": [
         {
-          "id": "lahat",
-          "name": "Lahat",
-          "lonLat": [
-            103.54,
-            -3.79
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 2
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Pasemah"
+          "id": "coal",
+          "richness": 4
         },
         {
-          "id": "pagar-alam",
-          "name": "Pagar Alam",
-          "lonLat": [
-            103.26,
-            -4.03
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "coffee",
-              "richness": 3
-            }
-          ],
-          "note": "Pasemah plateau"
+          "id": "rice",
+          "richness": 4
         },
         {
-          "id": "muara-enim",
-          "name": "Muara Enim",
-          "lonLat": [
-            103.77,
-            -3.65
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 4
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Coal"
+          "id": "petroleum",
+          "richness": 4
         },
         {
-          "id": "lubuklinggau",
-          "name": "Lubuklinggau",
-          "lonLat": [
-            102.86,
-            -3.3
-          ],
-          "pop": 10200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Musi Rawas"
+          "id": "coffee",
+          "richness": 3
         },
         {
-          "id": "baturaja",
-          "name": "Baturaja",
-          "lonLat": [
-            104.17,
-            -4.13
-          ],
-          "pop": 10200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Ogan"
+          "id": "gold",
+          "richness": 3
         },
         {
-          "id": "prabumulih",
-          "name": "Prabumulih",
-          "lonLat": [
-            104.255,
-            -3.42
-          ],
-          "pop": 8500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "petroleum",
-              "richness": 4
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Oil"
+          "id": "timber",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -549,272 +177,73 @@
       "id": "lampung",
       "name": "Lampung",
       "terrain": "hills",
-      "capital": "bandar-lampung",
-      "towns": [
-        {
-          "id": "bandar-lampung",
-          "name": "Bandar Lampung",
-          "lonLat": [
-            105.26,
-            -5.43
-          ],
-          "pop": 17000,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "spices",
-              "richness": 3
-            }
-          ],
-          "note": "Lampung bay"
-        },
-        {
-          "id": "metro",
-          "name": "Metro",
-          "lonLat": [
-            105.31,
-            -5.11
-          ],
-          "pop": 10200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "spices",
-              "richness": 3
-            }
-          ],
-          "note": "Way Sekampung"
-        },
-        {
-          "id": "kotabumi",
-          "name": "Kotabumi",
-          "lonLat": [
-            104.9,
-            -4.83
-          ],
-          "pop": 10200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "spices",
-              "richness": 4
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Pepper lands"
-        },
-        {
-          "id": "kalianda",
-          "name": "Kalianda",
-          "lonLat": [
-            105.6,
-            -5.73
-          ],
-          "pop": 8500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Sunda Strait"
-        },
-        {
-          "id": "krui",
-          "name": "Krui",
-          "lonLat": [
-            103.9,
-            -5.19
-          ],
-          "pop": 8500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "spices",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Damar"
-        },
-        {
-          "id": "menggala",
-          "name": "Menggala",
-          "lonLat": [
-            105.28,
-            -4.47
-          ],
-          "pop": 8500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Tulang Bawang"
-        },
-        {
-          "id": "liwa",
-          "name": "Liwa",
-          "lonLat": [
-            104.07,
-            -5.03
-          ],
-          "pop": 6800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "spices",
-              "richness": 3
-            },
-            {
-              "id": "coffee",
-              "richness": 3
-            }
-          ],
-          "note": "Highlands"
-        }
+      "seat": [
+        105.26,
+        -5.43
       ],
-      "landmarks": []
+      "pop": 69700,
+      "slots": 9,
+      "port": [
+        105.26,
+        -5.43
+      ],
+      "resources": [
+        {
+          "id": "spices",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "coffee",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "palembang",
       "name": "Palembang",
       "terrain": "marsh",
-      "capital": "palembang",
-      "towns": [
+      "seat": [
+        104.76,
+        -2.99
+      ],
+      "pop": 115500,
+      "slots": 9,
+      "port": [
+        104.85,
+        -2.35
+      ],
+      "resources": [
         {
-          "id": "palembang",
-          "name": "Palembang",
-          "lonLat": [
-            104.76,
-            -2.99
-          ],
-          "pop": 67900,
-          "slots": 7,
-          "resources": [
-            {
-              "id": "silver",
-              "richness": 2
-            },
-            {
-              "id": "gold",
-              "richness": 3
-            }
-          ],
-          "note": "Srivijaya, great port trading all across the Malacca Strait"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "sungsang",
-          "name": "Sungsang",
-          "lonLat": [
-            104.85,
-            -2.35
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Musi mouth"
+          "id": "rice",
+          "richness": 4
         },
         {
-          "id": "kayuagung",
-          "name": "Kayuagung",
-          "lonLat": [
-            104.84,
-            -3.4
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Ogan"
+          "id": "gold",
+          "richness": 3
         },
         {
-          "id": "tanjung-api-api",
-          "name": "Tanjung Api-Api",
-          "lonLat": [
-            104.88,
-            -2.65
-          ],
-          "pop": 10200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Coast"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "sekayu",
-          "name": "Sekayu",
-          "lonLat": [
-            103.85,
-            -2.88
-          ],
-          "pop": 10200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Musi"
+          "id": "silver",
+          "richness": 2
         }
       ],
       "landmarks": [

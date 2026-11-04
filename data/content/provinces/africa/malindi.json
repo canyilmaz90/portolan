@@ -9,94 +9,36 @@
       "id": "malindi",
       "name": "Malindi",
       "terrain": "plains",
-      "capital": "malindi",
-      "towns": [
+      "seat": [
+        40.12,
+        -3.21
+      ],
+      "pop": 83000,
+      "slots": 7,
+      "port": [
+        40.12,
+        -3.21
+      ],
+      "resources": [
         {
-          "id": "malindi",
-          "name": "Malindi",
-          "lonLat": [
-            40.12,
-            -3.21
-          ],
-          "pop": 29800,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Swahili harbor, rival of Mombasa"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "kilifi",
-          "name": "Kilifi",
-          "lonLat": [
-            39.85,
-            -3.63
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Creek harbor and coconut groves"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "gedi",
-          "name": "Gedi",
-          "lonLat": [
-            40.07,
-            -3.25
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Forest-set coral stone town"
+          "id": "fruit",
+          "richness": 2
         },
         {
-          "id": "takaungu",
-          "name": "Takaungu",
-          "lonLat": [
-            39.85,
-            -3.68
-          ],
-          "pop": 14900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Small coast town"
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
         }
       ],
       "landmarks": [

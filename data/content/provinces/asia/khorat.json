@@ -3,55 +3,26 @@
   "id": "khorat",
   "name": "Khorat",
   "holder": "ayutthaya",
-  "capital": "khorat-city",
+  "capital": "nakhon-ratchasima",
   "counties": [
     {
       "id": "buri-ram",
       "name": "Buri Ram",
       "terrain": "plateau",
-      "capital": "buriram",
-      "towns": [
+      "seat": [
+        103.1,
+        14.99
+      ],
+      "pop": 87000,
+      "slots": 6,
+      "resources": [
         {
-          "id": "buriram",
-          "name": "Buriram",
-          "lonLat": [
-            103.1,
-            14.99
-          ],
-          "pop": 43500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 3
-            }
-          ],
-          "note": "Seat near the extinct volcanic Phanom Rung"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "phanom-rung",
-          "name": "Phanom Rung",
-          "lonLat": [
-            102.94,
-            14.53
-          ],
-          "pop": 43500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Khmer hilltop temple"
+          "id": "stone",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -71,98 +42,53 @@
       "id": "chaiyaphum",
       "name": "Chaiyaphum",
       "terrain": "plateau",
-      "capital": "chaiyaphum",
-      "towns": [
-        {
-          "id": "chaiyaphum",
-          "name": "Chaiyaphum",
-          "lonLat": [
-            102.03,
-            15.8
-          ],
-          "pop": 26100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        102.03,
+        15.8
       ],
-      "landmarks": []
+      "pop": 26100,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "nakhon-ratchasima",
       "name": "Nakhon Ratchasima",
       "terrain": "plateau",
-      "capital": "khorat-city",
-      "towns": [
+      "seat": [
+        102.1,
+        14.97
+      ],
+      "pop": 130500,
+      "slots": 7,
+      "resources": [
         {
-          "id": "phimai",
-          "name": "Phimai",
-          "lonLat": [
-            102.5,
-            15.22
-          ],
-          "pop": 60900,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Vimayapura, Khmer temple-city"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "khorat-city",
-          "name": "Nakhon Ratchasima",
-          "lonLat": [
-            102.1,
-            14.97
-          ],
-          "pop": 52200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Khorat plateau gateway to Angkor"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "pak-chong",
-          "name": "Pak Chong",
-          "lonLat": [
-            101.42,
-            14.71
-          ],
-          "pop": 17400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [

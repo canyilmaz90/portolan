@@ -3,139 +3,34 @@
   "id": "east-anglia",
   "name": "East Anglia",
   "holder": "england",
-  "capital": "norwich",
+  "capital": "norfolk",
   "counties": [
     {
       "id": "cambridgeshire",
       "name": "Cambridgeshire",
       "terrain": "marsh",
-      "capital": "cambridge",
-      "towns": [
+      "seat": [
+        0.12,
+        52.21
+      ],
+      "pop": 118400,
+      "slots": 9,
+      "resources": [
         {
-          "id": "ely",
-          "name": "Ely",
-          "lonLat": [
-            0.26,
-            52.4
-          ],
-          "pop": 28600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 5
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Abbey on an island in the fens"
+          "id": "fish",
+          "richness": 5
         },
         {
-          "id": "cambridge",
-          "name": "Cambridge",
-          "lonLat": [
-            0.12,
-            52.21
-          ],
-          "pop": 24600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Grantebrycge, Danish-held river town"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "peterborough",
-          "name": "Peterborough",
-          "lonLat": [
-            -0.24,
-            52.57
-          ],
-          "pop": 20400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Medehamstede, a great fen abbey"
+          "id": "salt",
+          "richness": 3
         },
         {
-          "id": "huntingdon",
-          "name": "Huntingdon",
-          "lonLat": [
-            -0.18,
-            52.33
-          ],
-          "pop": 20400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Danish burh on the Ouse"
-        },
-        {
-          "id": "ramsey",
-          "name": "Ramsey",
-          "lonLat": [
-            -0.1,
-            52.45
-          ],
-          "pop": 16300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Fenland abbey"
-        },
-        {
-          "id": "wisbech",
-          "name": "Wisbech",
-          "lonLat": [
-            0.16,
-            52.66
-          ],
-          "pop": 8100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Fens on the Wash"
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -155,175 +50,40 @@
       "id": "essex",
       "name": "Essex",
       "terrain": "plains",
-      "capital": "colchester",
-      "towns": [
+      "seat": [
+        0.9,
+        51.89
+      ],
+      "pop": 99100,
+      "slots": 10,
+      "port": [
+        0.9,
+        51.89
+      ],
+      "resources": [
         {
-          "id": "colchester",
-          "name": "Colchester",
-          "lonLat": [
-            0.9,
-            51.89
-          ],
-          "pop": 31000,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Camulodunum, Danish burh and port"
+          "id": "salt",
+          "richness": 4
         },
         {
-          "id": "maldon",
-          "name": "Maldon",
-          "lonLat": [
-            0.68,
-            51.73
-          ],
-          "pop": 19400,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 4
-            }
-          ],
-          "note": "Burh where Byrhtnoth fell in 991"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "chelmsford",
-          "name": "Chelmsford",
-          "lonLat": [
-            0.47,
-            51.74
-          ],
-          "pop": 11600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Chelmer farmland"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "barking",
-          "name": "Barking",
-          "lonLat": [
-            0.08,
-            51.605
-          ],
-          "pop": 11600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Abbey on the Thames marsh"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "waltham",
-          "name": "Waltham",
-          "lonLat": [
-            0,
-            51.69
-          ],
-          "pop": 7700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Forest of Waltham"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "saffron-walden",
-          "name": "Saffron Walden",
-          "lonLat": [
-            0.24,
-            52.02
-          ],
-          "pop": 7700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Chalk farmland"
-        },
-        {
-          "id": "harwich",
-          "name": "Harwich",
-          "lonLat": [
-            1.28,
-            51.94
-          ],
-          "pop": 6200,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Stour estuary"
-        },
-        {
-          "id": "southend",
-          "name": "Southend",
-          "lonLat": [
-            0.71,
-            51.54
-          ],
-          "pop": 3900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Thames estuary coast"
+          "id": "wool",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -343,175 +103,36 @@
       "id": "norfolk",
       "name": "Norfolk",
       "terrain": "plains",
-      "capital": "norwich",
-      "towns": [
+      "seat": [
+        1.3,
+        52.63
+      ],
+      "pop": 133100,
+      "slots": 11,
+      "port": [
+        1.73,
+        52.61
+      ],
+      "resources": [
         {
-          "id": "thetford",
-          "name": "Thetford",
-          "lonLat": [
-            0.74,
-            52.41
-          ],
-          "pop": 32700,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Royal seat of the kings of East Anglia"
+          "id": "fish",
+          "richness": 5
         },
         {
-          "id": "great-yarmouth",
-          "name": "Great Yarmouth",
-          "lonLat": [
-            1.73,
-            52.61
-          ],
-          "pop": 20400,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 5
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Herring fisheries on the coast"
+          "id": "salt",
+          "richness": 4
         },
         {
-          "id": "kings-lynn",
-          "name": "King's Lynn",
-          "lonLat": [
-            0.4,
-            52.75
-          ],
-          "pop": 20400,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 4
-            }
-          ],
-          "note": "Salt marsh port of the Wash"
+          "id": "wool",
+          "richness": 3
         },
         {
-          "id": "norwich",
-          "name": "Norwich",
-          "lonLat": [
-            1.3,
-            52.63
-          ],
-          "pop": 15400,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Nordwic, one of the largest towns of England"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "north-elmham",
-          "name": "North Elmham",
-          "lonLat": [
-            0.95,
-            52.75
-          ],
-          "pop": 12300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Bishopric of the East Angles"
-        },
-        {
-          "id": "wells-next-the-sea",
-          "name": "Wells-next-the-Sea",
-          "lonLat": [
-            0.85,
-            52.96
-          ],
-          "pop": 12300,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "North coast"
-        },
-        {
-          "id": "cromer",
-          "name": "Cromer",
-          "lonLat": [
-            1.3,
-            52.92
-          ],
-          "pop": 9800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Cliffs fishing towns"
-        },
-        {
-          "id": "walsingham",
-          "name": "Walsingham",
-          "lonLat": [
-            0.88,
-            52.9
-          ],
-          "pop": 9800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Farm villages"
+          "id": "livestock",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -531,153 +152,32 @@
       "id": "suffolk",
       "name": "Suffolk",
       "terrain": "plains",
-      "capital": "ipswich",
-      "towns": [
+      "seat": [
+        1.16,
+        52.06
+      ],
+      "pop": 118600,
+      "slots": 10,
+      "port": [
+        1.16,
+        52.06
+      ],
+      "resources": [
         {
-          "id": "ipswich",
-          "name": "Ipswich",
-          "lonLat": [
-            1.16,
-            52.06
-          ],
-          "pop": 32700,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Gippeswic, Anglo-Saxon trading port"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "bury-st-edmunds",
-          "name": "Bury St Edmunds",
-          "lonLat": [
-            0.72,
-            52.25
-          ],
-          "pop": 24600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 3
-            }
-          ],
-          "note": "Beodricesworth with the shrine of King Edmund"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "dunwich",
-          "name": "Dunwich",
-          "lonLat": [
-            1.63,
-            52.27
-          ],
-          "pop": 20400,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Bishop's see of the coast"
+          "id": "wool",
+          "richness": 3
         },
         {
-          "id": "sutton-hoo",
-          "name": "Sutton Hoo",
-          "lonLat": [
-            1.34,
-            52.09
-          ],
-          "pop": 12300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Royal burial ground by the Deben"
-        },
-        {
-          "id": "sudbury",
-          "name": "Sudbury",
-          "lonLat": [
-            0.73,
-            52.04
-          ],
-          "pop": 12300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Stour valley"
-        },
-        {
-          "id": "lowestoft",
-          "name": "Lowestoft",
-          "lonLat": [
-            1.75,
-            52.48
-          ],
-          "pop": 9800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            }
-          ],
-          "note": "Coastal fishing"
-        },
-        {
-          "id": "framlingham",
-          "name": "Framlingham",
-          "lonLat": [
-            1.35,
-            52.22
-          ],
-          "pop": 6500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Inland market"
+          "id": "livestock",
+          "richness": 3
         }
       ],
       "landmarks": [

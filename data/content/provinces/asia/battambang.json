@@ -9,161 +9,97 @@
       "id": "battambang",
       "name": "Battambang",
       "terrain": "plains",
-      "capital": "battambang",
-      "towns": [
-        {
-          "id": "battambang",
-          "name": "Battambang",
-          "lonLat": [
-            103.2,
-            13.1
-          ],
-          "pop": 69500,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Rice-bowl of the Khmer north-west"
-        },
-        {
-          "id": "moung-ruessei",
-          "name": "Moung Ruessei",
-          "lonLat": [
-            103.52,
-            12.97
-          ],
-          "pop": 26100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "pailin",
-          "name": "Pailin",
-          "lonLat": [
-            102.61,
-            12.85
-          ],
-          "pop": 10400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "gems",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Ruby and sapphire country"
-        }
+      "seat": [
+        103.2,
+        13.1
       ],
-      "landmarks": []
+      "pop": 106000,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 4
+        },
+        {
+          "id": "gems",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "kampong-chhnang",
       "name": "Kampong Chhnang",
       "terrain": "plains",
-      "capital": "kampong-chhnang",
-      "towns": [
-        {
-          "id": "kampong-chhnang",
-          "name": "Kampong Chhnang",
-          "lonLat": [
-            104.67,
-            12.25
-          ],
-          "pop": 43500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Tonle Sap potters and fishers"
-        }
+      "seat": [
+        104.67,
+        12.25
       ],
-      "landmarks": []
+      "pop": 43500,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "rice",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "koh-kong",
       "name": "Koh Kong",
       "terrain": "jungle",
-      "capital": "koh-kong",
-      "towns": [
-        {
-          "id": "koh-kong",
-          "name": "Koh Kong",
-          "lonLat": [
-            102.985,
-            11.62
-          ],
-          "pop": 10400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        102.985,
+        11.62
       ],
-      "landmarks": []
+      "pop": 10400,
+      "slots": 3,
+      "port": [
+        102.985,
+        11.62
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "pursat",
       "name": "Pursat",
       "terrain": "jungle",
-      "capital": "pursat",
-      "towns": [
-        {
-          "id": "pursat",
-          "name": "Pursat",
-          "lonLat": [
-            103.92,
-            12.54
-          ],
-          "pop": 34800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        103.92,
+        12.54
       ],
-      "landmarks": []
+      "pop": 34800,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

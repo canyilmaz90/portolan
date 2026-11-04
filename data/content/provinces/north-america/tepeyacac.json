@@ -3,169 +3,71 @@
   "id": "tepeyacac",
   "name": "Tepeaca and Itzocan",
   "holder": "aztecs",
-  "capital": "tlapa",
+  "capital": "izucar-de-matamoros",
   "counties": [
     {
       "id": "izucar-de-matamoros",
       "name": "Izúcar de Matamoros",
       "terrain": "mountains",
-      "capital": "tlapa",
-      "towns": [
-        {
-          "id": "atlixco",
-          "name": "Atlixco",
-          "lonLat": [
-            -98.43,
-            18.91
-          ],
-          "pop": 72300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "Fertile valley below Popocatépetl"
-        },
-        {
-          "id": "tlapa",
-          "name": "Tlapa",
-          "lonLat": [
-            -98.57,
-            17.55
-          ],
-          "pop": 68800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 3
-            }
-          ],
-          "note": "Tlachinollan, Nahua-Tlapanec tribute city"
-        },
-        {
-          "id": "izucar",
-          "name": "Izúcar de Matamoros",
-          "lonLat": [
-            -98.47,
-            18.6
-          ],
-          "pop": 62000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "cotton",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Itzocan, a Popoloca river town"
-        },
-        {
-          "id": "olinala",
-          "name": "Olinalá",
-          "lonLat": [
-            -98.73,
-            17.78
-          ],
-          "pop": 34400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "dyes",
-              "richness": 2
-            }
-          ],
-          "note": "Lacquer chests and lacquer trees"
-        },
-        {
-          "id": "xalpatlahuac",
-          "name": "Xalpatláhuac",
-          "lonLat": [
-            -98.65,
-            17.7
-          ],
-          "pop": 27500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Mountain villages"
-        }
+      "seat": [
+        -98.57,
+        17.55
       ],
-      "landmarks": []
+      "pop": 265000,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "maize",
+          "richness": 3
+        },
+        {
+          "id": "cotton",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "dyes",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "tepeaca",
       "name": "Tepeaca",
       "terrain": "plateau",
-      "capital": "cholula",
-      "towns": [
+      "seat": [
+        -98.3,
+        19.06
+      ],
+      "pop": 165200,
+      "slots": 7,
+      "resources": [
         {
-          "id": "cholula",
-          "name": "Cholula",
-          "lonLat": [
-            -98.3,
-            19.06
-          ],
-          "pop": 123900,
-          "slots": 7,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Great pilgrimage city of Quetzalcoatl"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "puebla-mexico",
-          "name": "Puebla",
-          "lonLat": [
-            -98.2,
-            19.04
-          ],
-          "pop": 41300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Fields where the Angelópolis would rise"
+          "id": "stone",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
         }
       ],
       "landmarks": [

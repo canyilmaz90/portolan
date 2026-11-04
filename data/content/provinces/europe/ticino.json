@@ -3,109 +3,57 @@
   "id": "ticino",
   "name": "Ticino",
   "holder": "milan",
-  "capital": "bellinzona",
+  "capital": "ticino",
   "counties": [
     {
       "id": "lugano",
       "name": "Lugano",
       "terrain": "mountains",
-      "capital": "lugano",
-      "towns": [
+      "seat": [
+        8.95,
+        46.01
+      ],
+      "pop": 45100,
+      "slots": 5,
+      "resources": [
         {
-          "id": "lugano",
-          "name": "Lugano",
-          "lonLat": [
-            8.95,
-            46.01
-          ],
-          "pop": 28200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Lake town"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "mendrisio",
-          "name": "Mendrisio",
-          "lonLat": [
-            8.98,
-            45.87
-          ],
-          "pop": 16900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Southern Ticino"
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "ticino",
       "name": "Ticino",
       "terrain": "mountains",
-      "capital": "bellinzona",
-      "towns": [
+      "seat": [
+        9.02,
+        46.19
+      ],
+      "pop": 50700,
+      "slots": 5,
+      "resources": [
         {
-          "id": "bellinzona",
-          "name": "Bellinzona",
-          "lonLat": [
-            9.02,
-            46.19
-          ],
-          "pop": 28200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 3
-            }
-          ],
-          "note": "Gate to the Alpine passes"
+          "id": "wine",
+          "richness": 3
         },
         {
-          "id": "locarno",
-          "name": "Locarno",
-          "lonLat": [
-            8.8,
-            46.17
-          ],
-          "pop": 22500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Lago Maggiore port"
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

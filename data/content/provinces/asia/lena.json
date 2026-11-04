@@ -9,115 +9,34 @@
       "id": "kirensk",
       "name": "Kirensk",
       "terrain": "forest",
-      "capital": "kirensk",
-      "towns": [
-        {
-          "id": "kirensk",
-          "name": "Kirensk",
-          "lonLat": [
-            108.1,
-            57.78
-          ],
-          "pop": 3000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Upper Lena taiga"
-        },
-        {
-          "id": "ust-kut",
-          "name": "Ust-Kut",
-          "lonLat": [
-            105.7,
-            56.8
-          ],
-          "pop": 3000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Lena river hunters"
-        },
-        {
-          "id": "bodaibo",
-          "name": "Bodaibo",
-          "lonLat": [
-            114.2,
-            57.85
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 4
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Gold of the Vitim and Lena rivers"
-        },
-        {
-          "id": "yerbogachen",
-          "name": "Yerbogachen",
-          "lonLat": [
-            108,
-            61.27
-          ],
-          "pop": 1600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Evenk reindeer herders"
-        },
-        {
-          "id": "mama",
-          "name": "Mama",
-          "lonLat": [
-            112.9,
-            58.3
-          ],
-          "pop": 1600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "gems",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Mica deposits of the Mama basin"
-        }
+      "seat": [
+        108.1,
+        57.78
       ],
-      "landmarks": []
+      "pop": 11200,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "gold",
+          "richness": 4
+        },
+        {
+          "id": "furs",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "gems",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

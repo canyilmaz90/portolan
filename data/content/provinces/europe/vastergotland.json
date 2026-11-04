@@ -3,174 +3,79 @@
   "id": "vastergotland",
   "name": "Västergötland",
   "holder": "sweden",
-  "capital": "skara",
+  "capital": "skaraborg",
   "counties": [
     {
       "id": "alvsborg",
       "name": "Älvsborg",
       "terrain": "plains",
-      "capital": "goteborg",
-      "towns": [
-        {
-          "id": "boras",
-          "name": "Borås",
-          "lonLat": [
-            12.94,
-            57.72
-          ],
-          "pop": 11900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "flax",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Upland farms of Västergötland"
-        },
-        {
-          "id": "lodose",
-          "name": "Lödöse",
-          "lonLat": [
-            12.15,
-            58.03
-          ],
-          "pop": 7400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "River trading town on Göta älv"
-        },
-        {
-          "id": "goteborg",
-          "name": "Gothenburg",
-          "lonLat": [
-            11.97,
-            57.71
-          ],
-          "pop": 3600,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Göta älv's mouth, future great port"
-        }
+      "seat": [
+        11.97,
+        57.71
       ],
-      "landmarks": []
+      "pop": 22900,
+      "slots": 7,
+      "port": [
+        11.97,
+        57.71
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "flax",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "dalsland",
       "name": "Dalsland",
       "terrain": "plains",
-      "capital": "dalsland-seat",
-      "towns": [
-        {
-          "id": "dalsland-seat",
-          "name": "Dalsland",
-          "lonLat": [
-            12.57,
-            58.87
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        12.57,
+        58.87
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "skaraborg",
       "name": "Skaraborg",
       "terrain": "plains",
-      "capital": "skara",
-      "towns": [
+      "seat": [
+        13.44,
+        58.39
+      ],
+      "pop": 46300,
+      "slots": 7,
+      "resources": [
         {
-          "id": "skara",
-          "name": "Skara",
-          "lonLat": [
-            13.44,
-            58.39
-          ],
-          "pop": 17900,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Västergötland's oldest bishopric, about 1000"
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "skovde",
-          "name": "Skövde",
-          "lonLat": [
-            13.85,
-            58.39
-          ],
-          "pop": 15000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Falbygden plain"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "lidkoping",
-          "name": "Lidköping",
-          "lonLat": [
-            13.19,
-            58.5
-          ],
-          "pop": 13400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Lake Vänern coast"
+          "id": "fish",
+          "richness": 3
         }
       ],
       "landmarks": [

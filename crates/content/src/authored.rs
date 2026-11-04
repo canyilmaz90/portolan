@@ -4,7 +4,7 @@
 //!
 //!   rules.json, resources.json, buildings.json   one file each
 //!   nations/<id>.json                            one nation per file
-//!   provinces/<continent>/<id>.json              one province of 1483 (its holder, counties, towns, landmarks) per file
+//!   provinces/<continent>/<id>.json              one province of 1483 (its holder, counties, landmarks) per file
 //!   links.json                                   which counties an army can march between, written by the map
 //!                                                export (`npm run map:export`) from the map's borders and straits
 //!
@@ -27,11 +27,11 @@ pub struct Rules {
     pub starting_stock: BTreeMap<String, u32>,
     /// Monthly tax per 1000 people.
     pub tax_per_1000_pop: i64,
-    /// Food a town eats each month, per building slot (its size).
+    /// Food a county eats each month, per building slot (its size).
     pub food_per_slot: u32,
     /// Share of the cost returned when a construction is cancelled, in percent.
     pub cancel_refund_pct: u32,
-    /// Whether towns start with what such a place had built, or with nothing.
+    /// Whether counties start with what such a place had built, or with nothing.
     #[serde(default)]
     pub starting_buildings: bool,
     /// Percent of a subject's tax it pays its overlord each month.
@@ -52,22 +52,22 @@ pub struct Rules {
     pub siege_days: u32,
     /// Years after a peace before the same nations may fight again.
     pub truce_years: u32,
-    /// How a town's people change each month, in basis points: growth at peace and fed, plus more for each building;
-    /// losses under siege, under occupation and in hunger.
-    pub town_growth_bp: i64,
+    /// How a county's people change each month, in basis points: growth at peace and fed, plus more for each
+    /// building; losses under siege, under occupation and in hunger.
+    pub growth_bp: i64,
     pub building_growth_bp: i64,
     pub siege_loss_bp: i64,
     pub occupation_loss_bp: i64,
     pub hunger_loss_bp: i64,
-    /// A town gains a building slot for each this many people it grows beyond its size in 1483, up to `maxNewSlots`.
+    /// A county gains a building slot for each this many people it grows beyond its size in 1483, up to `maxNewSlots`.
     pub pop_per_slot: u32,
     pub max_new_slots: u32,
-    /// A walled town's garrison at full strength: men for each level of its walls, plus basis points of its people.
+    /// A walled county's garrison at full strength: men for each level of its walls, plus basis points of its people.
     pub garrison_per_wall: u32,
     pub garrison_pop_bp: i64,
-    /// Percent each level of a county seat's walls adds to the days of its siege.
+    /// Percent each level of a county's walls adds to the days of its siege.
     pub wall_siege_pct: u32,
-    /// Months of its towns' food a nation keeps in stock; needs beyond that sell at a quarter of their value.
+    /// Months of its counties' food a nation keeps in stock; needs beyond that sell at a quarter of their value.
     pub stock_months: i64,
 }
 
@@ -138,12 +138,11 @@ pub struct Resource {
     pub icon: String,
 }
 
-/// Where a building may go: any town; its county's capital, one per county; its province's capital, one per province.
+/// Where a building may go: any county, one of each per county; or its province's capital county, one per province.
 #[derive(Clone, Copy, Default, PartialEq, Eq, Deserialize, JsonSchema)]
 #[serde(rename_all = "kebab-case")]
 pub enum Scope {
     #[default]
-    Town,
     County,
     Province,
 }
@@ -153,7 +152,6 @@ pub enum Scope {
 pub enum Capital {
     Nation,
     Province,
-    County,
 }
 
 #[derive(Deserialize, JsonSchema)]
@@ -178,28 +176,28 @@ pub struct Building {
     pub build_days: u32,
     /// Paid monthly.
     pub upkeep: i64,
-    /// Earned monthly for each 10,000 people of its town.
+    /// Earned monthly for each 10,000 people of its county.
     #[serde(default)]
     pub income: i64,
-    /// Monthly output: perRichness times the town's richness in that resource, which it must have.
+    /// Monthly output: perRichness times the county's richness in that resource, which it must have.
     pub produces: Option<Produces>,
-    /// Raises its town's output of these resources by this percentage; the town must have one of them.
+    /// Raises its county's output of these resources by this percentage; the county must have one of them.
     pub boosts: Option<Boosts>,
-    /// Raises the tax of every town in its county or province (by its scope) by this percentage.
+    /// Raises the tax of its county, or of every county in its province (by its scope), by this percentage.
     #[serde(default)]
     pub tax_pct: u32,
-    /// Raises the manpower of every town in its county or province (by its scope) by this percentage.
+    /// Raises the manpower of its county, or of every county in its province (by its scope), by this percentage.
     #[serde(default)]
     pub manpower_pct: u32,
-    /// The level of walls it gives its town, 1 to 3; walls take no slot.
+    /// The level of walls it gives its county, 1 to 3; walls take no slot.
     #[serde(default)]
     pub fort: u32,
-    /// A building its town must have first.
+    /// A building its county must have first.
     pub needs: Option<String>,
-    /// Which towns have it when the game starts: those of `pop` people or more that lead their nation, province or
-    /// county (if `capital` says), and, for a producer, whose resource is at least `richness`. A town takes such
-    /// buildings by `rank`, lowest first and one per rank, until half its slots are built (rounded up, always leaving
-    /// one free). Walls go by `pop` or `capital`, either, and a town takes the strongest that fits.
+    /// Which counties have it when the game starts: those of `pop` people or more that lead their nation or province
+    /// (if `capital` says), and, for a producer, whose resource is at least `richness`. A county takes such buildings
+    /// by `rank`, lowest first and one per rank, until half its slots are built (rounded up, always leaving one free).
+    /// Walls go by `pop` or `capital`, either, and a county takes the strongest that fits.
     pub start: Option<Start>,
 }
 
@@ -228,7 +226,7 @@ pub struct Unit {
     /// Blunts horse charging it.
     #[serde(default)]
     pub anti_horse: bool,
-    /// A building the training town must have.
+    /// A building the training county must have.
     pub building: Option<String>,
     /// Needs a regiment's training uses up, besides money.
     #[serde(default)]
@@ -313,28 +311,6 @@ fn one() -> u32 {
     1
 }
 
-/// A place in a county: a city, town or village with the land around it. Its people pay tax and its land holds
-/// resources.
-#[derive(Deserialize, JsonSchema)]
-#[serde(deny_unknown_fields, rename_all = "camelCase")]
-pub struct Town {
-    pub id: String,
-    /// Its name today (İzmir, not Smyrna).
-    pub name: String,
-    pub lon_lat: [f64; 2],
-    /// The people of the place and its land.
-    pub pop: u32,
-    /// Building capacity, 1 to 12.
-    pub slots: u32,
-    /// On the sea, with a harbor's worth of coast.
-    #[serde(default)]
-    pub port: bool,
-    #[serde(default)]
-    pub resources: Vec<Richness>,
-    /// What it was or is known for: "Smyrna, the Aegean's great port".
-    pub note: Option<String>,
-}
-
 #[derive(Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct Richness {
@@ -376,22 +352,29 @@ pub enum Terrain {
     Tundra,
 }
 
-/// What nations hold: a county is conquered on its own, and belongs to one of its holder's provinces. The same id as
-/// on the map, where it's a subregion.
+/// The smallest piece of the world: a county is conquered on its own, holds its people, resources and buildings, and
+/// belongs to one of its holder's provinces. The same id as on the map, where it's a subregion.
 #[derive(Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct County {
     pub id: String,
+    /// Its seat's name today (İzmir, not Smyrna).
     pub name: String,
-    pub terrain: Terrain,
-    /// The town that leads it.
-    pub capital: String,
-    /// 1 to 10.
-    pub towns: Vec<Town>,
-    #[serde(default)]
-    pub landmarks: Vec<Landmark>,
     /// Who lived there, where no state held it in 1483: "Haudenosaunee", "Sámi".
     pub people: Option<String>,
+    pub terrain: Terrain,
+    /// Where its seat stands, [lon, lat]: its walls, its settlement on the map.
+    pub seat: [f64; 2],
+    /// Its people in 1483.
+    pub pop: u32,
+    /// Building capacity, 1 to 12.
+    pub slots: u32,
+    /// Its harbor, [lon, lat], if it has one on the sea.
+    pub port: Option<[f64; 2]>,
+    #[serde(default)]
+    pub resources: Vec<Richness>,
+    #[serde(default)]
+    pub landmarks: Vec<Landmark>,
 }
 
 /// A province as it was on 1 January 1483: its holder's grouping of counties, which the holder can redraw in the
@@ -405,7 +388,7 @@ pub struct Province {
     pub name: String,
     /// Who held it in 1483; null where no state did.
     pub holder: Option<String>,
-    /// The town that leads the province; it leads its county too.
+    /// The county that leads the province.
     pub capital: String,
     pub counties: Vec<County>,
 }
@@ -450,7 +433,7 @@ pub struct Nation {
     /// Lowercase #rrggbb.
     pub color: String,
     pub flag: Option<Flag>,
-    /// The county of its capital in 1483; the county's capital town is the nation's.
+    /// The county of its capital in 1483.
     pub capital: String,
     /// The nation it was subject to in 1483: a vassal, a tributary that was truly subject (Wallachia to the
     /// Ottomans), a member of the Holy Roman Empire, a daimyo of the shogunate.

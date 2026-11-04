@@ -9,28 +9,20 @@
       "id": "bolu",
       "name": "Bolu",
       "terrain": "mountains",
-      "capital": "bolu",
-      "towns": [
+      "seat": [
+        31.61,
+        40.74
+      ],
+      "pop": 15200,
+      "slots": 4,
+      "resources": [
         {
-          "id": "bolu",
-          "name": "Bolu",
-          "lonLat": [
-            31.61,
-            40.74
-          ],
-          "pop": 15200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Claudiopolis, on the road from Constantinople"
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
         }
       ]
     },
@@ -38,91 +30,36 @@
       "id": "bartin",
       "name": "Bartın",
       "terrain": "mountains",
-      "capital": "bartin",
-      "towns": [
+      "seat": [
+        32.34,
+        41.64
+      ],
+      "pop": 31000,
+      "slots": 7,
+      "port": [
+        32.39,
+        41.75
+      ],
+      "resources": [
         {
-          "id": "amasra",
-          "name": "Amasra",
-          "lonLat": [
-            32.39,
-            41.75
-          ],
-          "pop": 11400,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 2
-            }
-          ],
-          "note": "Amastris, a walled Byzantine harbor"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "bartin",
-          "name": "Bartın",
-          "lonLat": [
-            32.34,
-            41.64
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "A river port town on the Paphlagonian coast"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "ulus",
-          "name": "Ulus",
-          "lonLat": [
-            32.64,
-            41.58
-          ],
-          "pop": 6000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ]
+          "id": "coal",
+          "richness": 2
         },
         {
-          "id": "kurucasile",
-          "name": "Kurucaşile",
-          "lonLat": [
-            32.72,
-            41.84
-          ],
-          "pop": 4400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 1
+        },
+        {
+          "id": "livestock",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -142,67 +79,24 @@
       "id": "devrek",
       "name": "Devrek",
       "terrain": "hills",
-      "capital": "devrek",
-      "towns": [
+      "seat": [
+        31.96,
+        41.22
+      ],
+      "pop": 18000,
+      "slots": 5,
+      "resources": [
         {
-          "id": "mengen",
-          "name": "Mengen",
-          "lonLat": [
-            32.07,
-            40.94
-          ],
-          "pop": 6000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "caycuma",
-          "name": "Çaycuma",
-          "lonLat": [
-            32.08,
-            41.43
-          ],
-          "pop": 6000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "devrek",
-          "name": "Devrek",
-          "lonLat": [
-            31.96,
-            41.22
-          ],
-          "pop": 6000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ]
+          "id": "grain",
+          "richness": 2
         }
       ]
     },
@@ -210,72 +104,32 @@
       "id": "eregli",
       "name": "Ereğli",
       "terrain": "hills",
-      "capital": "karadeniz-eregli",
-      "towns": [
+      "seat": [
+        31.42,
+        41.28
+      ],
+      "pop": 27200,
+      "slots": 6,
+      "port": [
+        31.42,
+        41.28
+      ],
+      "resources": [
         {
-          "id": "karadeniz-eregli",
-          "name": "Karadeniz Ereğli",
-          "lonLat": [
-            31.42,
-            41.28
-          ],
-          "pop": 13600,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Heraclea Pontica, a Black Sea port"
+          "id": "coal",
+          "richness": 4
         },
         {
-          "id": "zonguldak",
-          "name": "Zonguldak",
-          "lonLat": [
-            31.8,
-            41.45
-          ],
-          "pop": 7600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "coal",
-              "richness": 4
-            }
-          ],
-          "note": "A hamlet on a coast of black coal"
+          "id": "fish",
+          "richness": 2
         },
         {
-          "id": "akcakoca",
-          "name": "Akçakoca",
-          "lonLat": [
-            31.12,
-            41.09
-          ],
-          "pop": 6000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
+          "id": "iron",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -295,49 +149,20 @@
       "id": "gerede",
       "name": "Gerede",
       "terrain": "mountains",
-      "capital": "gerede",
-      "towns": [
+      "seat": [
+        32.2,
+        40.8
+      ],
+      "pop": 16800,
+      "slots": 4,
+      "resources": [
         {
-          "id": "gerede",
-          "name": "Gerede",
-          "lonLat": [
-            32.2,
-            40.8
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Krateia, a road town"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "eskipazar",
-          "name": "Eskipazar",
-          "lonLat": [
-            32.53,
-            40.95
-          ],
-          "pop": 7600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Hadrianopolis, in ruins"
+          "id": "livestock",
+          "richness": 2
         }
       ]
     },
@@ -345,48 +170,24 @@
       "id": "konuralp",
       "name": "Konuralp",
       "terrain": "plains",
-      "capital": "duzce",
-      "towns": [
+      "seat": [
+        31.16,
+        40.84
+      ],
+      "pop": 19600,
+      "slots": 4,
+      "resources": [
         {
-          "id": "duzce",
-          "name": "Düzce",
-          "lonLat": [
-            31.16,
-            40.84
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Prusias ad Hypium, on a fertile plain"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "yigilca",
-          "name": "Yığılca",
-          "lonLat": [
-            31.45,
-            40.96
-          ],
-          "pop": 6000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ]
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -406,47 +207,24 @@
       "id": "mudurnu",
       "name": "Mudurnu",
       "terrain": "mountains",
-      "capital": "mudurnu",
-      "towns": [
+      "seat": [
+        31.21,
+        40.47
+      ],
+      "pop": 13600,
+      "slots": 4,
+      "resources": [
         {
-          "id": "mudurnu",
-          "name": "Mudurnu",
-          "lonLat": [
-            31.21,
-            40.47
-          ],
-          "pop": 7600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "goynuk",
-          "name": "Göynük",
-          "lonLat": [
-            30.79,
-            40.4
-          ],
-          "pop": 6000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
         }
       ],
       "landmarks": [

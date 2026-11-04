@@ -3,28 +3,19 @@
   "id": "glatz",
   "name": "Glatz",
   "holder": "bohemia",
-  "capital": "klodzko-seat",
+  "capital": "klodzko",
   "counties": [
     {
       "id": "klodzko",
       "name": "Kłodzko",
       "terrain": "hills",
-      "capital": "klodzko-seat",
-      "towns": [
-        {
-          "id": "klodzko-seat",
-          "name": "Kłodzko",
-          "lonLat": [
-            16.66,
-            50.31
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        16.66,
+        50.31
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

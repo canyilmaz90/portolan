@@ -3,151 +3,90 @@
   "id": "terra-di-bari",
   "name": "Terra di Bari",
   "holder": "naples",
-  "capital": "trani",
+  "capital": "barletta",
   "counties": [
     {
       "id": "altamura",
       "name": "Altamura",
       "terrain": "plains",
-      "capital": "altamura",
-      "towns": [
-        {
-          "id": "altamura",
-          "name": "Altamura",
-          "lonLat": [
-            16.55,
-            40.83
-          ],
-          "pop": 20900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Murgia plateau"
-        }
+      "seat": [
+        16.55,
+        40.83
       ],
-      "landmarks": []
+      "pop": 20900,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "bari",
       "name": "Bari",
       "terrain": "plains",
-      "capital": "bari",
-      "towns": [
+      "seat": [
+        16.87,
+        41.12
+      ],
+      "pop": 79000,
+      "slots": 6,
+      "port": [
+        16.87,
+        41.12
+      ],
+      "resources": [
         {
-          "id": "bari",
-          "name": "Bari",
-          "lonLat": [
-            16.87,
-            41.12
-          ],
-          "pop": 51100,
-          "slots": 6,
-          "port": true,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Seat of the Byzantine catepan of Italy"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "monopoli",
-          "name": "Monopoli",
-          "lonLat": [
-            17.3,
-            40.95
-          ],
-          "pop": 27900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Adriatic port"
+          "id": "olive-oil",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "barletta",
       "name": "Barletta",
       "terrain": "plains",
-      "capital": "trani",
-      "towns": [
+      "seat": [
+        16.415,
+        41.28
+      ],
+      "pop": 99100,
+      "slots": 5,
+      "port": [
+        16.415,
+        41.28
+      ],
+      "resources": [
         {
-          "id": "trani",
-          "name": "Trani",
-          "lonLat": [
-            16.415,
-            41.28
-          ],
-          "pop": 56500,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Port of Apulia"
+          "id": "olive-oil",
+          "richness": 3
         },
         {
-          "id": "barletta",
-          "name": "Barletta",
-          "lonLat": [
-            16.28,
-            41.32
-          ],
-          "pop": 42600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Barduli"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "wine",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

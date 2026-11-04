@@ -9,49 +9,20 @@
       "id": "gwalior",
       "name": "Gwalior",
       "terrain": "plains",
-      "capital": "gwalior",
-      "towns": [
+      "seat": [
+        78.18,
+        26.22
+      ],
+      "pop": 440000,
+      "slots": 6,
+      "resources": [
         {
-          "id": "gwalior",
-          "name": "Gwalior",
-          "lonLat": [
-            78.18,
-            26.22
-          ],
-          "pop": 308000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Gopadri, Kachchhapaghata hill fortress"
+          "id": "stone",
+          "richness": 3
         },
         {
-          "id": "datia",
-          "name": "Datia",
-          "lonLat": [
-            78.46,
-            25.67
-          ],
-          "pop": 132000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 1
-            }
-          ],
-          "note": "Dandi fort town"
+          "id": "grain",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -71,52 +42,22 @@
       "id": "morena",
       "name": "Morena",
       "terrain": "plains",
-      "capital": "morena",
-      "towns": [
+      "seat": [
+        78,
+        26.5
+      ],
+      "pop": 352000,
+      "slots": 5,
+      "resources": [
         {
-          "id": "morena",
-          "name": "Morena",
-          "lonLat": [
-            78,
-            26.5
-          ],
-          "pop": 193600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Chambal ravines"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "bhind",
-          "name": "Bhind",
-          "lonLat": [
-            78.79,
-            26.56
-          ],
-          "pop": 158400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Ancient Pandava lands"
+          "id": "livestock",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

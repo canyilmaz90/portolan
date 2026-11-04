@@ -3,114 +3,30 @@
   "id": "kenya-highlands",
   "name": "Kenya Highlands",
   "holder": null,
-  "capital": "nyeri",
+  "capital": "central-kenya",
   "counties": [
     {
       "id": "central-kenya",
       "name": "Central Kenya",
       "terrain": "mountains",
-      "capital": "nyeri",
-      "towns": [
+      "seat": [
+        36.95,
+        -0.42
+      ],
+      "pop": 212700,
+      "slots": 8,
+      "resources": [
         {
-          "id": "nyeri",
-          "name": "Nyeri",
-          "lonLat": [
-            36.95,
-            -0.42
-          ],
-          "pop": 53200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Kikuyu ridge farms"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "muranga",
-          "name": "Murang'a",
-          "lonLat": [
-            37.15,
-            -0.72
-          ],
-          "pop": 53200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ]
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "kiambu",
-          "name": "Kiambu",
-          "lonLat": [
-            36.83,
-            -1.17
-          ],
-          "pop": 42500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "thika",
-          "name": "Thika",
-          "lonLat": [
-            37.07,
-            -1.04
-          ],
-          "pop": 31900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "kerugoya",
-          "name": "Kerugoya",
-          "lonLat": [
-            37.28,
-            -0.5
-          ],
-          "pop": 31900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -130,180 +46,47 @@
       "id": "meru",
       "name": "Meru",
       "terrain": "hills",
-      "capital": "meru",
-      "towns": [
-        {
-          "id": "meru",
-          "name": "Meru",
-          "lonLat": [
-            37.65,
-            0.05
-          ],
-          "pop": 53200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "embu",
-          "name": "Embu",
-          "lonLat": [
-            37.45,
-            -0.53
-          ],
-          "pop": 42500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "chuka",
-          "name": "Chuka",
-          "lonLat": [
-            37.65,
-            -0.33
-          ],
-          "pop": 31900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "maua",
-          "name": "Maua",
-          "lonLat": [
-            37.94,
-            0.23
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        37.65,
+        0.05
       ],
-      "landmarks": []
+      "pop": 153100,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "ukambani",
       "name": "Ukambani",
       "terrain": "plains",
-      "capital": "machakos",
-      "towns": [
-        {
-          "id": "machakos",
-          "name": "Machakos",
-          "lonLat": [
-            37.26,
-            -1.52
-          ],
-          "pop": 42500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Kamba traders and ironworkers"
-        },
-        {
-          "id": "kitui",
-          "name": "Kitui",
-          "lonLat": [
-            38.01,
-            -1.37
-          ],
-          "pop": 42500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "wote",
-          "name": "Wote",
-          "lonLat": [
-            37.63,
-            -1.78
-          ],
-          "pop": 31900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "mwingi",
-          "name": "Mwingi",
-          "lonLat": [
-            38.06,
-            -0.93
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ]
-        }
+      "seat": [
+        37.26,
+        -1.52
       ],
-      "landmarks": []
+      "pop": 138200,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

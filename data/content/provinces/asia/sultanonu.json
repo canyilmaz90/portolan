@@ -9,69 +9,24 @@
       "id": "eskisehir",
       "name": "Eskişehir",
       "terrain": "plateau",
-      "capital": "eskisehir",
-      "towns": [
+      "seat": [
+        30.52,
+        39.77
+      ],
+      "pop": 45800,
+      "slots": 6,
+      "resources": [
         {
-          "id": "eskisehir",
-          "name": "Eskişehir",
-          "lonLat": [
-            30.52,
-            39.77
-          ],
-          "pop": 29400,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Dorylaion, the great crossroads of western Anatolia"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "sogut",
-          "name": "Söğüt",
-          "lonLat": [
-            30.18,
-            40.02
-          ],
-          "pop": 8200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Frontier pastures"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "alpu",
-          "name": "Alpu",
-          "lonLat": [
-            30.96,
-            39.77
-          ],
-          "pop": 8200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "wool",
+          "richness": 2
         }
       ]
     },
@@ -79,48 +34,24 @@
       "id": "seyitgazi",
       "name": "Seyyid Gazi",
       "terrain": "plateau",
-      "capital": "seyitgazi",
-      "towns": [
+      "seat": [
+        30.69,
+        39.45
+      ],
+      "pop": 23000,
+      "slots": 5,
+      "resources": [
         {
-          "id": "seyitgazi",
-          "name": "Seyitgazi",
-          "lonLat": [
-            30.69,
-            39.45
-          ],
-          "pop": 12600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Nakoleia"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "cifteler",
-          "name": "Çifteler",
-          "lonLat": [
-            31.04,
-            39.38
-          ],
-          "pop": 10400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "horses",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "horses",
+          "richness": 2
         }
       ]
     },
@@ -128,28 +59,20 @@
       "id": "sivrihisar",
       "name": "Sivrihisar",
       "terrain": "plateau",
-      "capital": "sivrihisar",
-      "towns": [
+      "seat": [
+        31.54,
+        39.45
+      ],
+      "pop": 15800,
+      "slots": 3,
+      "resources": [
         {
-          "id": "sivrihisar",
-          "name": "Sivrihisar",
-          "lonLat": [
-            31.54,
-            39.45
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Meerschaum in the hills"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 2
         }
       ]
     }

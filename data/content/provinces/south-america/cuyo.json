@@ -3,134 +3,38 @@
   "id": "cuyo",
   "name": "Cuyo",
   "holder": null,
-  "capital": "mendoza-argentina",
+  "capital": "mendoza",
   "counties": [
     {
       "id": "mendoza",
       "name": "Mendoza",
       "terrain": "mountains",
-      "capital": "mendoza-argentina",
-      "towns": [
+      "seat": [
+        -68.84,
+        -32.89
+      ],
+      "pop": 25300,
+      "slots": 7,
+      "resources": [
         {
-          "id": "mendoza-argentina",
-          "name": "Mendoza",
-          "lonLat": [
-            -68.84,
-            -32.89
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Huarpe irrigators on the Andean piedmont"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "san-rafael-argentina",
-          "name": "San Rafael",
-          "lonLat": [
-            -68.33,
-            -34.62
-          ],
-          "pop": 4700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ]
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "san-martin-argentina",
-          "name": "San Martín",
-          "lonLat": [
-            -68.48,
-            -33.08
-          ],
-          "pop": 4700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "fruit",
+          "richness": 2
         },
         {
-          "id": "tupungato",
-          "name": "Tupungato",
-          "lonLat": [
-            -69.15,
-            -33.37
-          ],
-          "pop": 4000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "silver",
+          "richness": 2
         },
         {
-          "id": "uspallata",
-          "name": "Uspallata",
-          "lonLat": [
-            -69.35,
-            -32.59
-          ],
-          "pop": 2400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "silver",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "malargue",
-          "name": "Malargüe",
-          "lonLat": [
-            -69.58,
-            -35.48
-          ],
-          "pop": 1600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "uranium",
-              "richness": 2
-            }
-          ]
+          "id": "uranium",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -150,88 +54,32 @@
       "id": "san-juan",
       "name": "San Juan",
       "terrain": "desert",
-      "capital": "san-juan-argentina",
-      "towns": [
+      "seat": [
+        -68.54,
+        -31.54
+      ],
+      "pop": 17500,
+      "slots": 6,
+      "resources": [
         {
-          "id": "san-juan-argentina",
-          "name": "San Juan",
-          "lonLat": [
-            -68.54,
-            -31.54
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Huarpe oasis of the Tulum valley"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "jachal",
-          "name": "Jáchal",
-          "lonLat": [
-            -68.74,
-            -30.24
-          ],
-          "pop": 4000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "calingasta",
-          "name": "Calingasta",
-          "lonLat": [
-            -69.42,
-            -31.33
-          ],
-          "pop": 3200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "silver",
-              "richness": 2
-            }
-          ]
+          "id": "fruit",
+          "richness": 2
         },
         {
-          "id": "valle-fertil",
-          "name": "Valle Fértil",
-          "lonLat": [
-            -67.46,
-            -30.63
-          ],
-          "pop": 2400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 1
-            }
-          ]
+          "id": "silver",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -251,70 +99,26 @@
       "id": "san-luis",
       "name": "San Luis",
       "terrain": "hills",
-      "capital": "san-luis-argentina",
-      "towns": [
-        {
-          "id": "san-luis-argentina",
-          "name": "San Luis",
-          "lonLat": [
-            -66.34,
-            -33.3
-          ],
-          "pop": 4700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "villa-mercedes",
-          "name": "Villa Mercedes",
-          "lonLat": [
-            -65.46,
-            -33.68
-          ],
-          "pop": 4000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "merlo-argentina",
-          "name": "Merlo",
-          "lonLat": [
-            -65.01,
-            -32.34
-          ],
-          "pop": 4000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -66.34,
+        -33.3
       ],
-      "landmarks": []
+      "pop": 12700,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

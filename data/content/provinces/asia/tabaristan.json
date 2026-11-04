@@ -9,69 +9,32 @@
       "id": "amol",
       "name": "Amol",
       "terrain": "mountains",
-      "capital": "amol",
-      "towns": [
+      "seat": [
+        52.35,
+        36.47
+      ],
+      "pop": 155800,
+      "slots": 7,
+      "resources": [
         {
-          "id": "amol",
-          "name": "Amol",
-          "lonLat": [
-            52.35,
-            36.47
-          ],
-          "pop": 99400,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 3
-            }
-          ],
-          "note": "Amol, capital of Tabaristan and a great textile centre"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "babol",
-          "name": "Babol",
-          "lonLat": [
-            52.665,
-            36.55
-          ],
-          "pop": 39800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ]
+          "id": "silk",
+          "richness": 3
         },
         {
-          "id": "nur",
-          "name": "Nur",
-          "lonLat": [
-            52,
-            36.57
-          ],
-          "pop": 16600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Alborz forest valleys"
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -101,159 +64,57 @@
       "id": "chalus",
       "name": "Chalus",
       "terrain": "mountains",
-      "capital": "chalus",
-      "towns": [
+      "seat": [
+        51.42,
+        36.65
+      ],
+      "pop": 43100,
+      "slots": 5,
+      "port": [
+        51.42,
+        36.65
+      ],
+      "resources": [
         {
-          "id": "chalus",
-          "name": "Chalus",
-          "lonLat": [
-            51.42,
-            36.65
-          ],
-          "pop": 23200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "nowshahr",
-          "name": "Nowshahr",
-          "lonLat": [
-            51.5,
-            36.65
-          ],
-          "pop": 19900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
+          "id": "timber",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "sari",
       "name": "Sari",
       "terrain": "forest",
-      "capital": "sari",
-      "towns": [
+      "seat": [
+        53.06,
+        36.56
+      ],
+      "pop": 178900,
+      "slots": 8,
+      "resources": [
         {
-          "id": "sari",
-          "name": "Sari",
-          "lonLat": [
-            53.06,
-            36.56
-          ],
-          "pop": 82800,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 3
-            }
-          ],
-          "note": "Sari, a seat of the Ziyarid and Bavandid dynasties"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "behshahr",
-          "name": "Behshahr",
-          "lonLat": [
-            53.55,
-            36.69
-          ],
-          "pop": 26500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ]
+          "id": "silk",
+          "richness": 3
         },
         {
-          "id": "qaem-shahr",
-          "name": "Qaem Shahr",
-          "lonLat": [
-            52.86,
-            36.46
-          ],
-          "pop": 26500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ]
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "neka",
-          "name": "Neka",
-          "lonLat": [
-            53.3,
-            36.65
-          ],
-          "pop": 23200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "juybar",
-          "name": "Juybar",
-          "lonLat": [
-            52.91,
-            36.64
-          ],
-          "pop": 19900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [

@@ -9,113 +9,34 @@
       "id": "pyay",
       "name": "Pyay",
       "terrain": "plains",
-      "capital": "pyay-seat",
-      "towns": [
-        {
-          "id": "pyay-seat",
-          "name": "Pyay",
-          "lonLat": [
-            95.54,
-            18.86
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        95.54,
+        18.86
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "taungoo",
       "name": "Taungoo",
       "terrain": "plains",
-      "capital": "taungoo",
-      "towns": [
-        {
-          "id": "taungoo",
-          "name": "Taungoo",
-          "lonLat": [
-            96.43,
-            18.94
-          ],
-          "pop": 52200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Tangu, seat of a future empire"
-        },
-        {
-          "id": "pyu",
-          "name": "Pyu",
-          "lonLat": [
-            96.44,
-            18.49
-          ],
-          "pop": 34800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Old Pyu-Mon market town"
-        },
-        {
-          "id": "oktwin",
-          "name": "Oktwin",
-          "lonLat": [
-            96.43,
-            18.78
-          ],
-          "pop": 31300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "yedashe",
-          "name": "Yedashe",
-          "lonLat": [
-            96.3,
-            19
-          ],
-          "pop": 20900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        96.43,
+        18.94
       ],
-      "landmarks": []
+      "pop": 139200,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

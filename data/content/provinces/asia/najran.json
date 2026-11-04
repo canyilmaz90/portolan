@@ -9,105 +9,24 @@
       "id": "najran",
       "name": "Najran",
       "terrain": "desert",
-      "capital": "najran",
-      "towns": [
+      "seat": [
+        44.13,
+        17.49
+      ],
+      "pop": 25400,
+      "slots": 7,
+      "resources": [
         {
-          "id": "najran",
-          "name": "Najran",
-          "lonLat": [
-            44.13,
-            17.49
-          ],
-          "pop": 16600,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Oasis, with a famed Christian history, and leather and swords"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "ukhdud",
-          "name": "Al-Ukhdud",
-          "lonLat": [
-            44.18,
-            17.55
-          ],
-          "pop": 3300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Ancient walled city ruins; martyred Christians remembered"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "sharurah",
-          "name": "Sharurah",
-          "lonLat": [
-            47.11,
-            17.48
-          ],
-          "pop": 2200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "yadamah",
-          "name": "Yadamah",
-          "lonLat": [
-            44.35,
-            17.43
-          ],
-          "pop": 2200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "badr-janub",
-          "name": "Badr al-Janub",
-          "lonLat": [
-            44.15,
-            17.82
-          ],
-          "pop": 1100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ]
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [

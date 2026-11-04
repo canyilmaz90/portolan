@@ -3,127 +3,34 @@
   "id": "northern-isles",
   "name": "Northern Isles",
   "holder": "scotland",
-  "capital": "kirkwall",
+  "capital": "orkney",
   "counties": [
     {
       "id": "orkney",
       "name": "Orkney",
       "terrain": "plains",
-      "capital": "kirkwall",
-      "towns": [
+      "seat": [
+        -2.96,
+        58.98
+      ],
+      "pop": 18500,
+      "slots": 9,
+      "port": [
+        -3.315,
+        59.13
+      ],
+      "resources": [
         {
-          "id": "birsay",
-          "name": "Birsay",
-          "lonLat": [
-            -3.315,
-            59.13
-          ],
-          "pop": 5300,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Earl Thorfinn's seat and minster"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "kirkwall",
-          "name": "Kirkwall",
-          "lonLat": [
-            -2.96,
-            58.98
-          ],
-          "pop": 4600,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Kirkjuvágr, Earl Sigurd's islands"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "stromness",
-          "name": "Stromness",
-          "lonLat": [
-            -3.3,
-            58.96
-          ],
-          "pop": 3100,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "West Mainland harbour"
-        },
-        {
-          "id": "orphir",
-          "name": "Orphir",
-          "lonLat": [
-            -3.15,
-            58.93
-          ],
-          "pop": 3100,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Earl's hall on Scapa Flow"
-        },
-        {
-          "id": "st-margarets-hope",
-          "name": "St Margaret's Hope",
-          "lonLat": [
-            -2.95,
-            58.83
-          ],
-          "pop": 2400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "South Ronaldsay"
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -153,103 +60,32 @@
       "id": "shetland",
       "name": "Shetland",
       "terrain": "hills",
-      "capital": "lerwick",
-      "towns": [
+      "seat": [
+        -1.15,
+        60.15
+      ],
+      "pop": 11600,
+      "slots": 7,
+      "port": [
+        -1.15,
+        60.15
+      ],
+      "resources": [
         {
-          "id": "lerwick",
-          "name": "Lerwick",
-          "lonLat": [
-            -1.15,
-            60.15
-          ],
-          "pop": 3900,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Shetland's sheltered sound"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "jarlshof",
-          "name": "Jarlshof",
-          "lonLat": [
-            -1.285,
-            59.87
-          ],
-          "pop": 3100,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Norse farmstead on Sumburgh Head"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "scalloway",
-          "name": "Scalloway",
-          "lonLat": [
-            -1.27,
-            60.145
-          ],
-          "pop": 3100,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Law-thing centre of Shetland"
+          "id": "wool",
+          "richness": 2
         },
         {
-          "id": "baltasound",
-          "name": "Baltasound",
-          "lonLat": [
-            -0.85,
-            60.75
-          ],
-          "pop": 1500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Unst, northernmost Norse settlement"
+          "id": "grain",
+          "richness": 2
         }
       ],
       "landmarks": [

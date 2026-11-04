@@ -3,611 +3,162 @@
   "id": "yorkshire",
   "name": "Yorkshire",
   "holder": "england",
-  "capital": "ripon",
+  "capital": "north-riding",
   "counties": [
     {
       "id": "east-riding",
       "name": "East Riding",
       "terrain": "plains",
-      "capital": "beverley",
-      "towns": [
-        {
-          "id": "beverley",
-          "name": "Beverley",
-          "lonLat": [
-            -0.43,
-            53.84
-          ],
-          "pop": 12100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "St John of Beverley's minster"
-        },
-        {
-          "id": "driffield",
-          "name": "Driffield",
-          "lonLat": [
-            -0.44,
-            54
-          ],
-          "pop": 10100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Wolds"
-        },
-        {
-          "id": "bridlington",
-          "name": "Bridlington",
-          "lonLat": [
-            -0.19,
-            54.08
-          ],
-          "pop": 8100,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Flamborough Head coast"
-        },
-        {
-          "id": "goole",
-          "name": "Goole",
-          "lonLat": [
-            -0.87,
-            53.7
-          ],
-          "pop": 8100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Humber head"
-        },
-        {
-          "id": "howden",
-          "name": "Howden",
-          "lonLat": [
-            -0.87,
-            53.74
-          ],
-          "pop": 8100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Ouse banks"
-        },
-        {
-          "id": "hull",
-          "name": "Kingston upon Hull",
-          "lonLat": [
-            -0.34,
-            53.74
-          ],
-          "pop": 6100,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Humber port in the making"
-        }
+      "seat": [
+        -0.43,
+        53.84
       ],
-      "landmarks": []
+      "pop": 52600,
+      "slots": 9,
+      "port": [
+        -0.19,
+        54.08
+      ],
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "north-riding",
       "name": "North Riding",
       "terrain": "hills",
-      "capital": "ripon",
-      "towns": [
-        {
-          "id": "ripon",
-          "name": "Ripon",
-          "lonLat": [
-            -1.52,
-            54.14
-          ],
-          "pop": 12100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Wilfrid's minster"
-        },
-        {
-          "id": "northallerton",
-          "name": "Northallerton",
-          "lonLat": [
-            -1.43,
-            54.34
-          ],
-          "pop": 10100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Vale of Mowbray"
-        },
-        {
-          "id": "whitby",
-          "name": "Whitby",
-          "lonLat": [
-            -0.61,
-            54.49
-          ],
-          "pop": 8100,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Streoneshalh, the abbey of Hild"
-        },
-        {
-          "id": "scarborough",
-          "name": "Scarborough",
-          "lonLat": [
-            -0.4,
-            54.28
-          ],
-          "pop": 8100,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Norse raiders' harbour"
-        },
-        {
-          "id": "richmond",
-          "name": "Richmond",
-          "lonLat": [
-            -1.74,
-            54.4
-          ],
-          "pop": 8100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Swaledale"
-        },
-        {
-          "id": "pickering",
-          "name": "Pickering",
-          "lonLat": [
-            -0.78,
-            54.25
-          ],
-          "pop": 8100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Vale of Pickering"
-        },
-        {
-          "id": "middlesbrough",
-          "name": "Middlesbrough",
-          "lonLat": [
-            -1.23,
-            54.57
-          ],
-          "pop": 5800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Tees estuary with ironstone hills near"
-        }
+      "seat": [
+        -1.52,
+        54.14
       ],
-      "landmarks": []
+      "pop": 60400,
+      "slots": 10,
+      "port": [
+        -0.61,
+        54.49
+      ],
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "south-yorkshire",
       "name": "South Yorkshire",
       "terrain": "hills",
-      "capital": "sheffield",
-      "towns": [
-        {
-          "id": "sheffield",
-          "name": "Sheffield",
-          "lonLat": [
-            -1.47,
-            53.38
-          ],
-          "pop": 10100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Sheaf and Don, Sheaf valley smiths"
-        },
-        {
-          "id": "doncaster",
-          "name": "Doncaster",
-          "lonLat": [
-            -1.13,
-            53.52
-          ],
-          "pop": 10100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Danum, Roman fort on the Don"
-        },
-        {
-          "id": "rotherham",
-          "name": "Rotherham",
-          "lonLat": [
-            -1.36,
-            53.43
-          ],
-          "pop": 8100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 2
-            }
-          ],
-          "note": "Don valley"
-        },
-        {
-          "id": "barnsley",
-          "name": "Barnsley",
-          "lonLat": [
-            -1.48,
-            53.55
-          ],
-          "pop": 8100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Dearne valley"
-        },
-        {
-          "id": "conisbrough",
-          "name": "Conisbrough",
-          "lonLat": [
-            -1.23,
-            53.48
-          ],
-          "pop": 6100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Don gorge"
-        }
+      "seat": [
+        -1.47,
+        53.38
       ],
-      "landmarks": []
+      "pop": 42500,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "iron",
+          "richness": 3
+        },
+        {
+          "id": "coal",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "west-riding",
       "name": "West Riding",
       "terrain": "hills",
-      "capital": "leeds",
-      "towns": [
-        {
-          "id": "leeds",
-          "name": "Leeds",
-          "lonLat": [
-            -1.55,
-            53.8
-          ],
-          "pop": 12100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Loidis, Anglo-Saxon kingdom's heartland"
-        },
-        {
-          "id": "wakefield",
-          "name": "Wakefield",
-          "lonLat": [
-            -1.5,
-            53.68
-          ],
-          "pop": 12100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Calder valley"
-        },
-        {
-          "id": "bradford",
-          "name": "Bradford",
-          "lonLat": [
-            -1.75,
-            53.8
-          ],
-          "pop": 8100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 2
-            }
-          ],
-          "note": "Pennine valley"
-        },
-        {
-          "id": "pontefract",
-          "name": "Pontefract",
-          "lonLat": [
-            -1.31,
-            53.69
-          ],
-          "pop": 8100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Ancient liquorice garden"
-        },
-        {
-          "id": "halifax",
-          "name": "Halifax",
-          "lonLat": [
-            -1.86,
-            53.72
-          ],
-          "pop": 7300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Calder wool country"
-        },
-        {
-          "id": "huddersfield",
-          "name": "Huddersfield",
-          "lonLat": [
-            -1.78,
-            53.65
-          ],
-          "pop": 6100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Colne valley"
-        }
+      "seat": [
+        -1.55,
+        53.8
       ],
-      "landmarks": []
+      "pop": 53800,
+      "slots": 9,
+      "resources": [
+        {
+          "id": "wool",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "coal",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "york",
       "name": "York",
       "terrain": "hills",
-      "capital": "york",
-      "towns": [
+      "seat": [
+        -1.08,
+        53.96
+      ],
+      "pop": 22200,
+      "slots": 6,
+      "resources": [
         {
-          "id": "york",
-          "name": "York",
-          "lonLat": [
-            -1.08,
-            53.96
-          ],
-          "pop": 22200,
-          "slots": 8,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Jorvik, the Viking capital of the north"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "wool",
+          "richness": 2
         }
       ],
       "landmarks": [

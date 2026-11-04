@@ -3,407 +3,108 @@
   "id": "cuba",
   "name": "Cuba",
   "holder": null,
-  "capital": "holguin-cuba",
+  "capital": "santiago-de-cuba",
   "counties": [
     {
       "id": "bahamas",
       "name": "Bahamas",
       "terrain": "plains",
-      "capital": "nassau-bahamas",
-      "towns": [
-        {
-          "id": "nassau-bahamas",
-          "name": "Nassau",
-          "lonLat": [
-            -77.35,
-            25.06
-          ],
-          "pop": 6900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Lucayan villages on New Providence"
-        },
-        {
-          "id": "san-salvador-bahamas",
-          "name": "San Salvador",
-          "lonLat": [
-            -74.5,
-            24.05
-          ],
-          "pop": 5700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Guanahani, the Lucayan island of first contact"
-        },
-        {
-          "id": "freeport-bahamas",
-          "name": "Freeport",
-          "lonLat": [
-            -78.7,
-            26.53
-          ],
-          "pop": 3400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Grand Bahama Lucayans"
-        },
-        {
-          "id": "george-town-exuma",
-          "name": "George Town",
-          "lonLat": [
-            -75.79,
-            23.52
-          ],
-          "pop": 3400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Exuma sound people"
-        },
-        {
-          "id": "marsh-harbour",
-          "name": "Marsh Harbour",
-          "lonLat": [
-            -77.06,
-            26.53
-          ],
-          "pop": 2300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Abaco Lucayan villages"
-        },
-        {
-          "id": "matthew-town",
-          "name": "Matthew Town",
-          "lonLat": [
-            -73.67,
-            20.94
-          ],
-          "pop": 2300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Inagua salt ponds"
-        }
+      "seat": [
+        -77.35,
+        25.06
       ],
-      "landmarks": []
+      "pop": 24000,
+      "slots": 7,
+      "port": [
+        -77.35,
+        25.06
+      ],
+      "resources": [
+        {
+          "id": "salt",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "camaguey",
       "name": "Camagüey",
       "terrain": "plains",
-      "capital": "camaguey-city",
-      "towns": [
-        {
-          "id": "camaguey-city",
-          "name": "Camagüey",
-          "lonLat": [
-            -77.92,
-            21.38
-          ],
-          "pop": 13800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 1
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Savannah villages of the Taíno"
-        },
-        {
-          "id": "las-tunas",
-          "name": "Las Tunas",
-          "lonLat": [
-            -76.95,
-            20.96
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Prickly-pear plains"
-        },
-        {
-          "id": "nuevitas-cuba",
-          "name": "Nuevitas",
-          "lonLat": [
-            -77.26,
-            21.55
-          ],
-          "pop": 8000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Wide bay on the north coast"
-        },
-        {
-          "id": "santa-cruz-del-sur",
-          "name": "Santa Cruz del Sur",
-          "lonLat": [
-            -77.99,
-            20.72
-          ],
-          "pop": 6900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Coastal people of the south"
-        },
-        {
-          "id": "florida-cuba",
-          "name": "Florida",
-          "lonLat": [
-            -78.2,
-            21.52
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Inland savanna"
-        }
+      "seat": [
+        -77.92,
+        21.38
       ],
-      "landmarks": []
+      "pop": 43600,
+      "slots": 7,
+      "port": [
+        -77.26,
+        21.55
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "maize",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "central-cuba",
       "name": "Central Cuba",
       "terrain": "hills",
-      "capital": "santa-clara-cuba",
-      "towns": [
+      "seat": [
+        -79.97,
+        22.41
+      ],
+      "pop": 71300,
+      "slots": 9,
+      "port": [
+        -80.45,
+        22.15
+      ],
+      "resources": [
         {
-          "id": "santa-clara-cuba",
-          "name": "Santa Clara",
-          "lonLat": [
-            -79.97,
-            22.41
-          ],
-          "pop": 11500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "sugar",
-              "richness": 1
-            }
-          ],
-          "note": "Taíno villages on the central plains"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "cienfuegos-cuba",
-          "name": "Cienfuegos",
-          "lonLat": [
-            -80.45,
-            22.15
-          ],
-          "pop": 11500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 1
-            }
-          ],
-          "note": "Jagua Bay, great natural harbor"
+          "id": "maize",
+          "richness": 2
         },
         {
-          "id": "trinidad-cuba",
-          "name": "Trinidad",
-          "lonLat": [
-            -79.99,
-            21.755
-          ],
-          "pop": 11500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "sugar",
-              "richness": 1
-            }
-          ],
-          "note": "Taíno villages at the foot of the Escambray"
+          "id": "sugar",
+          "richness": 1
         },
         {
-          "id": "sancti-spiritus",
-          "name": "Sancti Spíritus",
-          "lonLat": [
-            -79.44,
-            21.93
-          ],
-          "pop": 11500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Plains of the Yayabo river"
+          "id": "livestock",
+          "richness": 1
         },
         {
-          "id": "sagua-la-grande",
-          "name": "Sagua la Grande",
-          "lonLat": [
-            -80.07,
-            22.81
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Marshy north coast"
+          "id": "fruit",
+          "richness": 1
         },
         {
-          "id": "ciego-de-avila",
-          "name": "Ciego de Ávila",
-          "lonLat": [
-            -78.76,
-            21.85
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 1
-            }
-          ],
-          "note": "Pineapple plains"
-        },
-        {
-          "id": "moron-cuba",
-          "name": "Morón",
-          "lonLat": [
-            -78.63,
-            22.11
-          ],
-          "pop": 6900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Lagoons of the north coast"
+          "id": "salt",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -423,138 +124,36 @@
       "id": "havana",
       "name": "Havana",
       "terrain": "plains",
-      "capital": "havana-cuba",
-      "towns": [
+      "seat": [
+        -82.37,
+        23.14
+      ],
+      "pop": 70100,
+      "slots": 8,
+      "port": [
+        -82.37,
+        23.14
+      ],
+      "resources": [
         {
-          "id": "havana-cuba",
-          "name": "Havana",
-          "lonLat": [
-            -82.37,
-            23.14
-          ],
-          "pop": 18400,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "tobacco",
-              "richness": 1
-            }
-          ],
-          "note": "Taíno villages around Carenas Bay"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "matanzas-cuba",
-          "name": "Matanzas",
-          "lonLat": [
-            -81.58,
-            23.05
-          ],
-          "pop": 13800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Taíno bay of Yumurí"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "guines-cuba",
-          "name": "Güines",
-          "lonLat": [
-            -82.03,
-            22.84
-          ],
-          "pop": 13800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "tobacco",
-              "richness": 1
-            }
-          ],
-          "note": "Fertile Havana plains"
+          "id": "salt",
+          "richness": 2
         },
         {
-          "id": "cardenas-cuba",
-          "name": "Cárdenas",
-          "lonLat": [
-            -81.2,
-            23.04
-          ],
-          "pop": 11500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Salt flats and fishing coast"
+          "id": "tobacco",
+          "richness": 1
         },
         {
-          "id": "varadero-cuba",
-          "name": "Varadero",
-          "lonLat": [
-            -81.25,
-            23.155
-          ],
-          "pop": 6900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Peninsula of beaches and salt flats"
-        },
-        {
-          "id": "playa-larga",
-          "name": "Playa Larga",
-          "lonLat": [
-            -81.2,
-            22.35
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Zapata swamp coast"
+          "id": "timber",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -574,109 +173,32 @@
       "id": "pinar-del-rio",
       "name": "Pinar del Río",
       "terrain": "hills",
-      "capital": "pinar-del-rio-cuba",
-      "towns": [
+      "seat": [
+        -83.7,
+        22.42
+      ],
+      "pop": 35500,
+      "slots": 7,
+      "port": [
+        -83.16,
+        22.9
+      ],
+      "resources": [
         {
-          "id": "pinar-del-rio-cuba",
-          "name": "Pinar del Río",
-          "lonLat": [
-            -83.7,
-            22.42
-          ],
-          "pop": 11500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "tobacco",
-              "richness": 1
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Guanahatabey caves and Taíno farms"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "vinales-cuba",
-          "name": "Viñales",
-          "lonLat": [
-            -83.71,
-            22.62
-          ],
-          "pop": 6900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "tobacco",
-              "richness": 2
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Karst valley with the famous limestone hills"
+          "id": "tobacco",
+          "richness": 2
         },
         {
-          "id": "san-cristobal-cuba",
-          "name": "San Cristóbal",
-          "lonLat": [
-            -83.05,
-            22.72
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Hills and bays on the north coast"
+          "id": "timber",
+          "richness": 2
         },
         {
-          "id": "bahia-honda",
-          "name": "Bahía Honda",
-          "lonLat": [
-            -83.16,
-            22.9
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Natural harbor of the north coast"
-        },
-        {
-          "id": "guane-cuba",
-          "name": "Guane",
-          "lonLat": [
-            -84.1,
-            22.2
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "tobacco",
-              "richness": 1
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Southwest lowlands"
+          "id": "maize",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -696,234 +218,48 @@
       "id": "santiago-de-cuba",
       "name": "Santiago de Cuba",
       "terrain": "mountains",
-      "capital": "holguin-cuba",
-      "towns": [
+      "seat": [
+        -76.26,
+        20.89
+      ],
+      "pop": 152900,
+      "slots": 11,
+      "port": [
+        -75.83,
+        20.02
+      ],
+      "resources": [
         {
-          "id": "holguin-cuba",
-          "name": "Holguín",
-          "lonLat": [
-            -76.26,
-            20.89
-          ],
-          "pop": 18400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 1
-            }
-          ],
-          "note": "Taíno uplands and archaeological hills"
+          "id": "copper",
+          "richness": 4
         },
         {
-          "id": "santiago-de-cuba-city",
-          "name": "Santiago de Cuba",
-          "lonLat": [
-            -75.83,
-            20.02
-          ],
-          "pop": 25300,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "copper",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Taíno bay of Santiago, protected port"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "bayamo-cuba",
-          "name": "Bayamo",
-          "lonLat": [
-            -76.65,
-            20.38
-          ],
-          "pop": 18400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 1
-            }
-          ],
-          "note": "Cauto River plains of the Taíno"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "banes-cuba",
-          "name": "Banes",
-          "lonLat": [
-            -75.72,
-            20.96
-          ],
-          "pop": 20700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Taíno cacicazgo and the Chorro de Maíta cemetery"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "guantanamo-cuba",
-          "name": "Guantánamo",
-          "lonLat": [
-            -75.21,
-            20.14
-          ],
-          "pop": 13800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Guantánamo valley farms"
+          "id": "iron",
+          "richness": 3
         },
         {
-          "id": "gibara-cuba",
-          "name": "Gibara",
-          "lonLat": [
-            -76.13,
-            21.11
-          ],
-          "pop": 11500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Bay that Columbus entered in 1492"
+          "id": "timber",
+          "richness": 2
         },
         {
-          "id": "manzanillo-cuba",
-          "name": "Manzanillo",
-          "lonLat": [
-            -77.12,
-            20.34
-          ],
-          "pop": 17200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Gulf of Guacanayabo fishers"
+          "id": "salt",
+          "richness": 2
         },
         {
-          "id": "baracoa-cuba",
-          "name": "Baracoa",
-          "lonLat": [
-            -74.5,
-            20.35
-          ],
-          "pop": 11500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "cocoa",
-              "richness": 2
-            }
-          ],
-          "note": "Rain-forest coast of the Taíno"
-        },
-        {
-          "id": "mayari",
-          "name": "Mayarí",
-          "lonLat": [
-            -75.65,
-            20.66
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 3
-            }
-          ],
-          "note": "Nipe bay hills, red lateritic iron and nickel"
-        },
-        {
-          "id": "moa-cuba",
-          "name": "Moa",
-          "lonLat": [
-            -74.95,
-            20.66
-          ],
-          "pop": 6900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Nickel cobalt lateritic soils, still unmined"
+          "id": "cocoa",
+          "richness": 2
         }
       ],
       "landmarks": [

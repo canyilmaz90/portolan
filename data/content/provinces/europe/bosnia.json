@@ -3,304 +3,96 @@
   "id": "bosnia",
   "name": "Bosnia",
   "holder": "ottomans",
-  "capital": "zenica",
+  "capital": "travnik",
   "counties": [
     {
       "id": "knin",
       "name": "Knin",
       "terrain": "hills",
-      "capital": "knin-seat",
-      "towns": [
-        {
-          "id": "knin-seat",
-          "name": "Knin",
-          "lonLat": [
-            16.02,
-            44.32
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        16.02,
+        44.32
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "posavina",
       "name": "Posavina",
       "terrain": "plains",
-      "capital": "brcko",
-      "towns": [
-        {
-          "id": "brcko",
-          "name": "Brčko",
-          "lonLat": [
-            18.81,
-            44.87
-          ],
-          "pop": 12800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Sava crossing"
-        },
-        {
-          "id": "bijeljina",
-          "name": "Bijeljina",
-          "lonLat": [
-            19.22,
-            44.76
-          ],
-          "pop": 12800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Semberija plain"
-        },
-        {
-          "id": "brod",
-          "name": "Brod",
-          "lonLat": [
-            17.99,
-            45.14
-          ],
-          "pop": 9700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Sava crossing"
-        },
-        {
-          "id": "gradacac",
-          "name": "Gradačac",
-          "lonLat": [
-            18.43,
-            44.92
-          ],
-          "pop": 9700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Spreča plain"
-        }
+      "seat": [
+        18.81,
+        44.87
       ],
-      "landmarks": []
+      "pop": 45000,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "sarajevo",
       "name": "Sarajevo",
       "terrain": "mountains",
-      "capital": "sarajevo",
-      "towns": [
-        {
-          "id": "sarajevo",
-          "name": "Sarajevo",
-          "lonLat": [
-            18.41,
-            43.86
-          ],
-          "pop": 18800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Vrhbosna, a Slavic župa seat in the Miljacka valley"
-        },
-        {
-          "id": "rogatica",
-          "name": "Rogatica",
-          "lonLat": [
-            19,
-            43.8
-          ],
-          "pop": 9700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Upland pasture"
-        },
-        {
-          "id": "konjic",
-          "name": "Konjic",
-          "lonLat": [
-            18.045,
-            43.695
-          ],
-          "pop": 9700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Neretva gorge"
-        }
+      "seat": [
+        18.41,
+        43.86
       ],
-      "landmarks": []
+      "pop": 38200,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "travnik",
       "name": "Travnik",
       "terrain": "mountains",
-      "capital": "zenica",
-      "towns": [
+      "seat": [
+        17.91,
+        44.2
+      ],
+      "pop": 63800,
+      "slots": 7,
+      "resources": [
         {
-          "id": "zenica",
-          "name": "Zenica",
-          "lonLat": [
-            17.91,
-            44.2
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Bosna valley"
+          "id": "iron",
+          "richness": 3
         },
         {
-          "id": "visoko",
-          "name": "Visoko",
-          "lonLat": [
-            18.18,
-            43.99
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Bosnian heartland; Pyramid-hill Visočica"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "travnik",
-          "name": "Travnik",
-          "lonLat": [
-            17.67,
-            44.23
-          ],
-          "pop": 12800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Lašva valley"
+          "id": "coal",
+          "richness": 3
         },
         {
-          "id": "kakanj",
-          "name": "Kakanj",
-          "lonLat": [
-            18.12,
-            44.13
-          ],
-          "pop": 9700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Coal beds in the Bosna valley"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "bugojno",
-          "name": "Bugojno",
-          "lonLat": [
-            17.45,
-            44.06
-          ],
-          "pop": 9700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Vrbas headwaters"
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -320,115 +112,38 @@
       "id": "tuzla",
       "name": "Tuzla",
       "terrain": "hills",
-      "capital": "tuzla",
-      "towns": [
-        {
-          "id": "tuzla",
-          "name": "Tuzla",
-          "lonLat": [
-            18.68,
-            44.54
-          ],
-          "pop": 18800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Soli, the salt town"
-        },
-        {
-          "id": "srebrenica",
-          "name": "Srebrenica",
-          "lonLat": [
-            19.3,
-            44.11
-          ],
-          "pop": 12800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "silver",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Silver mines of the Drina"
-        },
-        {
-          "id": "doboj",
-          "name": "Doboj",
-          "lonLat": [
-            18.095,
-            44.73
-          ],
-          "pop": 12800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 1
-            }
-          ],
-          "note": "Bosna crossing; fortress of Doboj"
-        },
-        {
-          "id": "zvornik",
-          "name": "Zvornik",
-          "lonLat": [
-            19.1,
-            44.38
-          ],
-          "pop": 9700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 1
-            },
-            {
-              "id": "silver",
-              "richness": 1
-            }
-          ],
-          "note": "Drina crossing"
-        },
-        {
-          "id": "gracanica",
-          "name": "Gračanica",
-          "lonLat": [
-            18.3,
-            44.7
-          ],
-          "pop": 9700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Spreča valley"
-        }
+      "seat": [
+        18.68,
+        44.54
       ],
-      "landmarks": []
+      "pop": 63800,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "salt",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "silver",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 1
+        },
+        {
+          "id": "livestock",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

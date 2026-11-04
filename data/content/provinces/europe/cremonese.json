@@ -9,247 +9,109 @@
       "id": "cremona",
       "name": "Cremona",
       "terrain": "plains",
-      "capital": "cremona",
-      "towns": [
+      "seat": [
+        10.02,
+        45.13
+      ],
+      "pop": 72000,
+      "slots": 5,
+      "resources": [
         {
-          "id": "cremona",
-          "name": "Cremona",
-          "lonLat": [
-            10.02,
-            45.13
-          ],
-          "pop": 56500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 3
-            }
-          ],
-          "note": "Po river city"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "casalmaggiore",
-          "name": "Casalmaggiore",
-          "lonLat": [
-            10.43,
-            44.99
-          ],
-          "pop": 15500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Po crossing"
+          "id": "flax",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "massa-carrara",
       "name": "Massa-Carrara",
       "terrain": "mountains",
-      "capital": "carrara",
-      "towns": [
+      "seat": [
+        10.1,
+        44.08
+      ],
+      "pop": 30900,
+      "slots": 5,
+      "resources": [
         {
-          "id": "carrara",
-          "name": "Carrara",
-          "lonLat": [
-            10.1,
-            44.08
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "marble",
-              "richness": 5
-            },
-            {
-              "id": "stone",
-              "richness": 3
-            }
-          ],
-          "note": "Apuan marble quarries"
+          "id": "marble",
+          "richness": 5
         },
         {
-          "id": "massa-tuscany",
-          "name": "Massa",
-          "lonLat": [
-            10.14,
-            44.03
-          ],
-          "pop": 13900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 3
-            },
-            {
-              "id": "marble",
-              "richness": 3
-            }
-          ],
-          "note": "Malaspina lordship"
+          "id": "stone",
+          "richness": 3
+        },
+        {
+          "id": "olive-oil",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "parma",
       "name": "Parma",
       "terrain": "hills",
-      "capital": "parma",
-      "towns": [
-        {
-          "id": "parma",
-          "name": "Parma",
-          "lonLat": [
-            10.33,
-            44.8
-          ],
-          "pop": 50300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Lombard and Carolingian city"
-        },
-        {
-          "id": "fidenza",
-          "name": "Fidenza",
-          "lonLat": [
-            10.06,
-            44.87
-          ],
-          "pop": 18600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Borgo San Donnino, pilgrim hub"
-        },
-        {
-          "id": "fornovo",
-          "name": "Fornovo",
-          "lonLat": [
-            10.1,
-            44.69
-          ],
-          "pop": 9300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Taro pass"
-        },
-        {
-          "id": "salsomaggiore",
-          "name": "Salsomaggiore",
-          "lonLat": [
-            9.98,
-            44.82
-          ],
-          "pop": 7700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Salt springs"
-        }
+      "seat": [
+        10.33,
+        44.8
       ],
-      "landmarks": []
+      "pop": 85900,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "salt",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "piacenza",
       "name": "Piacenza",
       "terrain": "hills",
-      "capital": "piacenza",
-      "towns": [
+      "seat": [
+        9.7,
+        45.05
+      ],
+      "pop": 78200,
+      "slots": 6,
+      "resources": [
         {
-          "id": "piacenza",
-          "name": "Piacenza",
-          "lonLat": [
-            9.7,
-            45.05
-          ],
-          "pop": 62700,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Via Emilia and Po crossing"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "bobbio",
-          "name": "Bobbio",
-          "lonLat": [
-            9.39,
-            44.77
-          ],
-          "pop": 15500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Columban abbey in the Trebbia valley"
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

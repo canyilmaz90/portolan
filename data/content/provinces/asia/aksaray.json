@@ -9,91 +9,28 @@
       "id": "aksaray",
       "name": "Aksaray",
       "terrain": "steppe",
-      "capital": "aksaray",
-      "towns": [
+      "seat": [
+        34.03,
+        38.37
+      ],
+      "pop": 53300,
+      "slots": 6,
+      "resources": [
         {
-          "id": "aksaray",
-          "name": "Aksaray",
-          "lonLat": [
-            34.03,
-            38.37
-          ],
-          "pop": 23400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Archelais, on the Melendiz river"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "guzelyurt",
-          "name": "Güzelyurt",
-          "lonLat": [
-            34.35,
-            38.28
-          ],
-          "pop": 12900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Gelveri, with rock churches in the Ihlara gorge"
+          "id": "salt",
+          "richness": 3
         },
         {
-          "id": "eskil",
-          "name": "Eskil",
-          "lonLat": [
-            33.41,
-            38.4
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Lake Tuz salt"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "sultanhani",
-          "name": "Sultanhanı",
-          "lonLat": [
-            33.55,
-            38.25
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "A Silk Road stop"
+          "id": "fruit",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -113,40 +50,20 @@
       "id": "kochisar",
       "name": "Koçhisar",
       "terrain": "steppe",
-      "capital": "sereflikochisar",
-      "towns": [
+      "seat": [
+        33.54,
+        38.94
+      ],
+      "pop": 11200,
+      "slots": 4,
+      "resources": [
         {
-          "id": "sereflikochisar",
-          "name": "Şereflikoçhisar",
-          "lonLat": [
-            33.54,
-            38.94
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Salt from Lake Tuz"
+          "id": "salt",
+          "richness": 3
         },
         {
-          "id": "cihanbeyli-seat",
-          "name": "Cihanbeyli",
-          "lonLat": [
-            32.96,
-            38.78
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
+          "id": "livestock",
+          "richness": 2
         }
       ]
     }

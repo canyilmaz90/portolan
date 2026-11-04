@@ -1,10 +1,9 @@
 //! Content: the world of 1 January 1483 and the rules, compiled at build time from `data/content/` (crates/content)
 //! into one file the sim loads without validating. Never saved; state refers to it by id.
 //!
-//! Nations hold counties; a county is made of towns (cities, towns and villages with the land around them), whose
-//! people pay tax and whose land holds resources. A nation groups its counties into provinces, which it can
-//! reorganize in the game; content gives the provinces as they were in 1483. Each list is sorted by its string id,
-//! and an entity's id is its index in that list.
+//! Nations hold counties, the smallest piece of the world: each has its seat, its people, who pay tax, and its land's
+//! resources. A nation groups its counties into provinces, which it can reorganize in the game; content gives the
+//! provinces as they were in 1483. Each list is sorted by its string id, and an entity's id is its index in that list.
 //!
 //! Money is in hundredths and coordinates in millionths of a degree: content holds no floats, so nothing the sim
 //! computes from it depends on floating point.
@@ -12,7 +11,7 @@
 use serde::{Deserialize, Serialize};
 
 use crate::hash;
-use crate::ids::{BuildingId, CountyId, LandmarkId, NationId, ProvinceId, ResourceId, TownId, UnitId};
+use crate::ids::{BuildingId, CountyId, LandmarkId, NationId, ProvinceId, ResourceId, UnitId};
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Content {
@@ -23,10 +22,9 @@ pub struct Content {
     pub nations: Vec<Nation>,
     pub provinces: Vec<Province>,
     pub counties: Vec<County>,
-    pub towns: Vec<Town>,
     pub landmarks: Vec<Landmark>,
-    /// Worked out at load, never stored: for each town, the buildings its place allows (its port, its resources, the
-    /// age, a county's or province's building only in a county's capital), whatever is built there.
+    /// Worked out at load, never stored: for each county, the buildings its land allows (its harbor, its resources,
+    /// the age), whatever is built there; a province's building also needs the province's capital (counties.rs).
     #[serde(skip)]
     pub buildable: Vec<Vec<BuildingId>>,
 }
@@ -75,11 +73,11 @@ pub struct Rules {
     pub starting_stock: Vec<(ResourceId, u32)>,
     /// Monthly tax per 1000 people.
     pub tax_per_1000_pop: i64,
-    /// Food a town eats each month, per building slot (its size).
+    /// Food a county eats each month, per building slot (its size).
     pub food_per_slot: u32,
     /// Percent of the cost returned when a construction is cancelled.
     pub cancel_refund_pct: u32,
-    /// Whether towns start with what such a place had built, or with nothing.
+    /// Whether counties start with what such a place had built, or with nothing.
     pub starting_buildings: bool,
     /// Percent of a subject's tax it pays its overlord each month.
     pub tribute_pct: i64,
@@ -99,22 +97,24 @@ pub struct Rules {
     pub siege_days: u32,
     /// Years after a peace before the same nations may fight again.
     pub truce_years: u32,
-    /// How a town's people change each month, in basis points: growth at peace and fed, plus more for each building;
-    /// losses under siege, under occupation and in hunger.
-    pub town_growth_bp: i64,
+    /// How a county's people change each month, in basis points: growth at peace and fed, plus more for each
+    /// building; losses under siege, under occupation and in hunger.
+    pub growth_bp: i64,
     pub building_growth_bp: i64,
     pub siege_loss_bp: i64,
     pub occupation_loss_bp: i64,
     pub hunger_loss_bp: i64,
-    /// A town gains a building slot for each this many people it grows beyond its size in 1483, up to `max_new_slots`.
+    /// A county gains a building slot for each this many people it grows beyond its size in 1483, up to
+    /// `max_new_slots`.
     pub pop_per_slot: u32,
     pub max_new_slots: u32,
-    /// A walled town's garrison at full strength: men for each level of its walls, plus basis points of its people.
+    /// A walled county's garrison at full strength: men for each level of its walls, plus basis points of its people.
     pub garrison_per_wall: u32,
     pub garrison_pop_bp: i64,
-    /// Percent each level of a county seat's walls adds to the days of its siege.
+    /// Percent each level of a county's walls adds to the days of its siege.
     pub wall_siege_pct: u32,
-    /// Months of its towns' food a nation keeps in stock; needs beyond that many months of food sell at a quarter of their value.
+    /// Months of its counties' food a nation keeps in stock; needs beyond that many months of food sell at a quarter of
+    /// their value.
     pub stock_months: i64,
 }
 
@@ -133,10 +133,9 @@ pub struct Resource {
     pub icon: String,
 }
 
-/// Where a building may go: any town; its county's capital, one per county; its province's capital, one per province.
+/// Where a building may go: any county, one of each per county; or its province's capital county, one per province.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum BuildingScope {
-    Town,
     County,
     Province,
 }
@@ -147,7 +146,7 @@ pub struct Building {
     pub name: String,
     pub icon: Option<String>,
     pub scope: BuildingScope,
-    /// Only at a port.
+    /// Only in a county with a harbor.
     pub port: bool,
     pub era: Era,
     pub cost: i64,
@@ -156,21 +155,21 @@ pub struct Building {
     pub build_days: u32,
     /// Paid monthly.
     pub upkeep: i64,
-    /// Earned monthly for each 10,000 people of its town.
+    /// Earned monthly for each 10,000 people of its county.
     pub income: i64,
-    /// Monthly output per point of the town's richness in that resource.
+    /// Monthly output per point of the county's richness in that resource.
     pub produces: Option<(ResourceId, u32)>,
-    /// Raises its town's output of these resources by `pct` percent.
+    /// Raises its county's output of these resources by `pct` percent.
     pub boosts: Option<Boost>,
-    /// Raises the tax of every town in its county or province (by its scope) by this percentage.
+    /// Raises the tax of its county, or of every county in its province (by its scope), by this percentage.
     pub tax_pct: u32,
-    /// Raises the manpower of every town in its county or province (by its scope) by this percentage.
+    /// Raises the manpower of its county, or of every county in its province (by its scope), by this percentage.
     pub manpower_pct: u32,
-    /// The level of walls it gives its town (1 to 3); walls take no slot.
+    /// The level of walls it gives its county (1 to 3); walls take no slot.
     pub fort: u32,
-    /// A building its town must have first.
+    /// A building its county must have first.
     pub needs: Option<BuildingId>,
-    /// Which towns have it when the game starts.
+    /// Which counties have it when the game starts.
     pub start: Option<StartRule>,
 }
 
@@ -180,9 +179,9 @@ pub struct Boost {
     pub pct: u32,
 }
 
-/// Towns of `pop` people or more that lead their nation, province or county (if `capital` says), and, for a
-/// producer, whose resource is at least `richness`, take such buildings by `rank`, lowest first and one per rank,
-/// until half their slots are built. Walls go by `pop` or `capital`, either, and take the strongest that fits.
+/// Counties of `pop` people or more that lead their nation or province (if `capital` says), and, for a producer,
+/// whose resource is at least `richness`, take such buildings by `rank`, lowest first and one per rank, until half
+/// their slots are built. Walls go by `pop` or `capital`, either, and take the strongest that fits.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct StartRule {
     pub rank: u32,
@@ -195,7 +194,6 @@ pub struct StartRule {
 pub enum Capital {
     Nation,
     Province,
-    County,
 }
 
 /// A kind of regiment.
@@ -219,7 +217,7 @@ pub struct Unit {
     pub speed_pct: u32,
     /// Blunts horse charging it.
     pub anti_horse: bool,
-    /// A building the training town must have.
+    /// A building the training county must have.
     pub building: Option<BuildingId>,
     pub materials: Vec<(ResourceId, u32)>,
     /// What some nations call it.
@@ -280,30 +278,47 @@ pub struct Province {
     pub name: String,
     /// Who held it in 1483; `None` where no state did.
     pub holder: Option<NationId>,
-    /// The county that led it: its capital town leads the province.
+    /// The county that led it.
     pub capital: CountyId,
     /// In content order.
     pub counties: Vec<CountyId>,
 }
 
+/// The smallest piece of the world: conquered on its own, with its people, resources and (in the state) buildings.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct County {
     pub id: String,
+    /// Its seat's name today (İzmir, not Smyrna).
     pub name: String,
     /// The province it was in in 1483.
     pub province: ProvinceId,
     pub terrain: Terrain,
-    /// Its first town, which leads it.
-    pub capital: TownId,
-    /// In content order, the capital first.
-    pub towns: Vec<TownId>,
+    /// Where its seat stands: longitude and latitude in millionths of a degree.
+    pub seat: [i32; 2],
+    /// Its harbor, if it has one on the sea.
+    pub port: Option<[i32; 2]>,
+    /// Its people in 1483.
+    pub pop: u32,
+    /// Building capacity in 1483.
+    pub slots: u32,
+    /// Each resource with its richness, 1 to 5, the richest first.
+    pub resources: Vec<(ResourceId, u32)>,
     pub landmarks: Vec<LandmarkId>,
     /// Who lived there, where no state held it.
     pub people: Option<String>,
-    /// The people of its towns.
-    pub pop: u32,
     /// The counties an army can march to from here, in id order.
     pub links: Vec<Link>,
+}
+
+impl County {
+    /// Its richness in a resource, 0 if it has none.
+    pub fn richness(&self, resource: ResourceId) -> u32 {
+        self.resources.iter().find(|&&(r, _)| r == resource).map_or(0, |&(_, n)| n)
+    }
+
+    pub fn has(&self, resource: ResourceId) -> bool {
+        self.richness(resource) > 0
+    }
 }
 
 /// A way from one county to another: across their border, or over a strait.
@@ -313,25 +328,6 @@ pub struct Link {
     /// Between the two counties' middles.
     pub km: u32,
     pub strait: bool,
-}
-
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Town {
-    pub id: String,
-    /// Its name today (İzmir, not Smyrna).
-    pub name: String,
-    pub county: CountyId,
-    /// Longitude and latitude in millionths of a degree.
-    pub lon_lat: [i32; 2],
-    /// The people of the place and its land.
-    pub pop: u32,
-    /// Building capacity.
-    pub slots: u32,
-    /// On the sea, with a harbor's worth of coast.
-    pub port: bool,
-    /// Each resource with its richness, 1 to 5.
-    pub resources: Vec<(ResourceId, u32)>,
-    pub note: Option<String>,
 }
 
 /// A named place worth seeing: Hagia Sophia, Mount Ararat.
@@ -376,22 +372,19 @@ impl Content {
         let body =
             bytes.strip_prefix(MAGIC).ok_or_else(|| ContentError("not a content file of this version".into()))?;
         let mut content: Content = postcard::from_bytes(body).map_err(|e| ContentError(e.to_string()))?;
-        content.buildable = (0..content.towns.len()).map(|t| content.buildable_in(TownId::new(t))).collect();
+        content.buildable = (0..content.counties.len()).map(|c| content.buildable_in(CountyId::new(c))).collect();
         Ok(World { content, hash: hash::fnv1a(bytes) })
     }
 
-    fn buildable_in(&self, town: TownId) -> Vec<BuildingId> {
-        let t = &self.towns[town.index()];
-        let has = |r: ResourceId| t.resources.iter().any(|&(x, _)| x == r);
-        let seat = self.counties[t.county.index()].capital == town;
+    fn buildable_in(&self, county: CountyId) -> Vec<BuildingId> {
+        let c = &self.counties[county.index()];
         BuildingId::all(self.buildings.len())
             .filter(|b| {
                 let b = &self.buildings[b.index()];
-                (b.scope == BuildingScope::Town || seat)
-                    && (!b.port || t.port)
-                    && b.era <= crate::towns::ERA
-                    && b.produces.is_none_or(|(r, _)| self.resources[r.index()].era <= crate::towns::ERA && has(r))
-                    && b.boosts.as_ref().is_none_or(|boost| boost.resources.iter().any(|&r| has(r)))
+                (!b.port || c.port.is_some())
+                    && b.era <= crate::counties::ERA
+                    && b.produces.is_none_or(|(r, _)| self.resources[r.index()].era <= crate::counties::ERA && c.has(r))
+                    && b.boosts.as_ref().is_none_or(|boost| boost.resources.iter().any(|&r| c.has(r)))
             })
             .collect()
     }
@@ -406,10 +399,6 @@ impl Content {
 
     pub fn county(&self, id: &str) -> Option<CountyId> {
         find(&self.counties, id, |c| &c.id).map(CountyId::new)
-    }
-
-    pub fn town(&self, id: &str) -> Option<TownId> {
-        find(&self.towns, id, |t| &t.id).map(TownId::new)
     }
 
     pub fn resource(&self, id: &str) -> Option<ResourceId> {

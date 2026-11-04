@@ -9,54 +9,26 @@
       "id": "lagos",
       "name": "Lagos",
       "terrain": "forest",
-      "capital": "lagos",
-      "towns": [
+      "seat": [
+        3.39,
+        6.445
+      ],
+      "pop": 38300,
+      "slots": 5,
+      "port": [
+        3.39,
+        6.445
+      ],
+      "resources": [
         {
-          "id": "lagos",
-          "name": "Lagos",
-          "lonLat": [
-            3.39,
-            6.445
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Eko, a lagoon-island fishing and salt settlement"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "badagry",
-          "name": "Badagry",
-          "lonLat": [
-            2.88,
-            6.43
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Gberefu"
+          "id": "salt",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

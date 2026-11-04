@@ -3,141 +3,42 @@
   "id": "kedah",
   "name": "Kedah",
   "holder": "kedah",
-  "capital": "alor-setar",
+  "capital": "kedah",
   "counties": [
     {
       "id": "kedah",
       "name": "Kedah",
       "terrain": "plains",
-      "capital": "alor-setar",
-      "towns": [
+      "seat": [
+        100.37,
+        6.12
+      ],
+      "pop": 88400,
+      "slots": 9,
+      "port": [
+        100.35,
+        5.6
+      ],
+      "resources": [
         {
-          "id": "alor-setar",
-          "name": "Alor Setar",
-          "lonLat": [
-            100.37,
-            6.12
-          ],
-          "pop": 25500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 5
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Kedah's rice bowl"
+          "id": "rice",
+          "richness": 5
         },
         {
-          "id": "sungai-petani",
-          "name": "Sungai Petani",
-          "lonLat": [
-            100.49,
-            5.65
-          ],
-          "pop": 20400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 4
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Bujang Valley iron smelters"
+          "id": "iron",
+          "richness": 4
         },
         {
-          "id": "kuala-muda",
-          "name": "Kuala Muda",
-          "lonLat": [
-            100.35,
-            5.6
-          ],
-          "pop": 17000,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "tin",
-              "richness": 2
-            }
-          ],
-          "note": "Kedah's port, Kataha, in the Srivijayan orbit"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "kulim",
-          "name": "Kulim",
-          "lonLat": [
-            100.56,
-            5.37
-          ],
-          "pop": 10200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "tin",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Southeastern Kedah"
+          "id": "tin",
+          "richness": 3
         },
         {
-          "id": "kuah-langkawi",
-          "name": "Langkawi",
-          "lonLat": [
-            99.85,
-            6.32
-          ],
-          "pop": 8500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Island port"
-        },
-        {
-          "id": "baling",
-          "name": "Baling",
-          "lonLat": [
-            100.92,
-            5.68
-          ],
-          "pop": 6800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "tin",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Hill country"
+          "id": "timber",
+          "richness": 3
         }
       ],
       "landmarks": [

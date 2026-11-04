@@ -9,133 +9,72 @@
       "id": "rewa",
       "name": "Rewa",
       "terrain": "plateau",
-      "capital": "rewa",
-      "towns": [
+      "seat": [
+        81.3,
+        24.53
+      ],
+      "pop": 264000,
+      "slots": 5,
+      "resources": [
         {
-          "id": "rewa",
-          "name": "Rewa",
-          "lonLat": [
-            81.3,
-            24.53
-          ],
-          "pop": 132000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Kalachuri plateau fields"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "satna",
-          "name": "Satna",
-          "lonLat": [
-            80.83,
-            24.6
-          ],
-          "pop": 132000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 3
-            }
-          ],
-          "note": "Limestone country"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "shahdol",
       "name": "Shahdol",
       "terrain": "plateau",
-      "capital": "shahdol",
-      "towns": [
+      "seat": [
+        81.36,
+        23.3
+      ],
+      "pop": 193600,
+      "slots": 5,
+      "resources": [
         {
-          "id": "shahdol",
-          "name": "Shahdol",
-          "lonLat": [
-            81.36,
-            23.3
-          ],
-          "pop": 105600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 2
-            }
-          ],
-          "note": "Gond forest tract"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "bandhavgarh",
-          "name": "Bandhavgarh",
-          "lonLat": [
-            80.95,
-            23.72
-          ],
-          "pop": 88000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Hilltop fort in sal jungle"
+          "id": "coal",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "sidhi",
       "name": "Sidhi",
       "terrain": "plateau",
-      "capital": "singrauli",
-      "towns": [
-        {
-          "id": "singrauli",
-          "name": "Singrauli",
-          "lonLat": [
-            82.68,
-            24.2
-          ],
-          "pop": 52800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 5
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Forest over vast coal seams"
-        }
+      "seat": [
+        82.68,
+        24.2
       ],
-      "landmarks": []
+      "pop": 52800,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "coal",
+          "richness": 5
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

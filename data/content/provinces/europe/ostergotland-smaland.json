@@ -3,360 +3,129 @@
   "id": "ostergotland-smaland",
   "name": "Östergötland and Småland",
   "holder": "sweden",
-  "capital": "linkoping",
+  "capital": "ostergotland",
   "counties": [
     {
       "id": "jonkoping",
       "name": "Jönköping",
       "terrain": "forest",
-      "capital": "eksjo",
-      "towns": [
-        {
-          "id": "eksjo",
-          "name": "Eksjö",
-          "lonLat": [
-            14.97,
-            57.67
-          ],
-          "pop": 10500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Småland highlands"
-        },
-        {
-          "id": "jonkoping",
-          "name": "Jönköping",
-          "lonLat": [
-            14.16,
-            57.78
-          ],
-          "pop": 9000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Southern tip of Lake Vättern"
-        },
-        {
-          "id": "varnamo",
-          "name": "Värnamo",
-          "lonLat": [
-            14.04,
-            57.19
-          ],
-          "pop": 9000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Lagan upper valley"
-        }
+      "seat": [
+        14.97,
+        57.67
       ],
-      "landmarks": []
+      "pop": 28500,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "kalmar",
       "name": "Kalmar",
       "terrain": "forest",
-      "capital": "kalmar",
-      "towns": [
-        {
-          "id": "kalmar",
-          "name": "Kalmar",
-          "lonLat": [
-            16.36,
-            56.66
-          ],
-          "pop": 10500,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Strait with a strong harbour"
-        },
-        {
-          "id": "borgholm",
-          "name": "Borgholm",
-          "lonLat": [
-            16.65,
-            56.88
-          ],
-          "pop": 9000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Öland's limestone plains"
-        },
-        {
-          "id": "vastervik",
-          "name": "Västervik",
-          "lonLat": [
-            16.64,
-            57.765
-          ],
-          "pop": 7400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 1
-            }
-          ],
-          "note": "Baltic coast"
-        },
-        {
-          "id": "eketorp",
-          "name": "Eketorp",
-          "lonLat": [
-            16.49,
-            56.28
-          ],
-          "pop": 6000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Öland's ring fort on Alvaret"
-        }
+      "seat": [
+        16.36,
+        56.66
       ],
-      "landmarks": []
+      "pop": 32900,
+      "slots": 7,
+      "port": [
+        16.36,
+        56.66
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "kronoberg",
       "name": "Kronoberg",
       "terrain": "forest",
-      "capital": "vaxjo",
-      "towns": [
-        {
-          "id": "vaxjo",
-          "name": "Växjö",
-          "lonLat": [
-            14.81,
-            56.88
-          ],
-          "pop": 10500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 1
-            }
-          ],
-          "note": "Småland's Kronoberg lake plain, St Sigfrid's mission"
-        }
+      "seat": [
+        14.81,
+        56.88
       ],
-      "landmarks": []
+      "pop": 10500,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "ostergotland",
       "name": "Östergötland",
       "terrain": "plains",
-      "capital": "linkoping",
-      "towns": [
+      "seat": [
+        15.62,
+        58.41
+      ],
+      "pop": 77500,
+      "slots": 9,
+      "port": [
+        16.19,
+        58.59
+      ],
+      "resources": [
         {
-          "id": "linkoping",
-          "name": "Linköping",
-          "lonLat": [
-            15.62,
-            58.41
-          ],
-          "pop": 16400,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Bishopric by about 1100, Östergötland's centre"
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "vadstena",
-          "name": "Vadstena",
-          "lonLat": [
-            14.89,
-            58.45
-          ],
-          "pop": 13400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Lake Vättern shore, royal estate"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "mjolby",
-          "name": "Mjölby",
-          "lonLat": [
-            15.13,
-            58.33
-          ],
-          "pop": 13400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Östgöta plain"
-        },
-        {
-          "id": "norrkoping",
-          "name": "Norrköping",
-          "lonLat": [
-            16.19,
-            58.59
-          ],
-          "pop": 11900,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Motala ström's falls"
-        },
-        {
-          "id": "motala",
-          "name": "Motala",
-          "lonLat": [
-            15.04,
-            58.54
-          ],
-          "pop": 11900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Vättern's eastern shore"
-        },
-        {
-          "id": "soderkoping",
-          "name": "Söderköping",
-          "lonLat": [
-            16.32,
-            58.48
-          ],
-          "pop": 10500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Baltic outlet of Göta kanal"
+          "id": "fish",
+          "richness": 3
         }
       ],
       "landmarks": [

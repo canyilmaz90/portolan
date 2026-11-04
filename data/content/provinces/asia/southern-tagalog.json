@@ -9,115 +9,28 @@
       "id": "batangas",
       "name": "Batangas",
       "terrain": "plains",
-      "capital": "batangas",
-      "towns": [
+      "seat": [
+        121.06,
+        13.76
+      ],
+      "pop": 206900,
+      "slots": 9,
+      "port": [
+        121.06,
+        13.76
+      ],
+      "resources": [
         {
-          "id": "batangas",
-          "name": "Batangas",
-          "lonLat": [
-            121.06,
-            13.76
-          ],
-          "pop": 59400,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Balayan Bay, a harbor open to Chinese traders"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "calamba",
-          "name": "Calamba",
-          "lonLat": [
-            121.17,
-            14.21
-          ],
-          "pop": 42400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Laguna de Bay's south shore"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "taal",
-          "name": "Taal",
-          "lonLat": [
-            120.92,
-            13.88
-          ],
-          "pop": 37300,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Lakeshore settlements around the volcano"
-        },
-        {
-          "id": "santa-cruz-laguna",
-          "name": "Santa Cruz",
-          "lonLat": [
-            121.41,
-            14.28
-          ],
-          "pop": 33900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Laguna de Bay's east side"
-        },
-        {
-          "id": "cavite",
-          "name": "Cavite",
-          "lonLat": [
-            120.9,
-            14.46
-          ],
-          "pop": 33900,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Bay of Manila's southern anchorage"
+          "id": "salt",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -137,116 +50,32 @@
       "id": "mindoro",
       "name": "Mindoro",
       "terrain": "mountains",
-      "capital": "calapan",
-      "towns": [
+      "seat": [
+        121.18,
+        13.41
+      ],
+      "pop": 71400,
+      "slots": 8,
+      "port": [
+        121.18,
+        13.41
+      ],
+      "resources": [
         {
-          "id": "calapan",
-          "name": "Calapan",
-          "lonLat": [
-            121.18,
-            13.41
-          ],
-          "pop": 20400,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Northern Mindoro, Mangyan and traders"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "puerto-galera",
-          "name": "Puerto Galera",
-          "lonLat": [
-            120.95,
-            13.5
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "A sheltered harbor facing Batangas"
+          "id": "rice",
+          "richness": 2
         },
         {
-          "id": "san-jose-mindoro",
-          "name": "San Jose",
-          "lonLat": [
-            121.07,
-            12.35
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Southern Mindoro's plain"
+          "id": "timber",
+          "richness": 2
         },
         {
-          "id": "roxas-mindoro",
-          "name": "Roxas",
-          "lonLat": [
-            121.52,
-            12.59
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Eastern Mindoro, Chinese trade at Ma-i"
-        },
-        {
-          "id": "mamburao",
-          "name": "Mamburao",
-          "lonLat": [
-            120.6,
-            13.22
-          ],
-          "pop": 10200,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Western Mindoro coast"
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -266,53 +95,30 @@
       "id": "quezon",
       "name": "Quezon",
       "terrain": "plains",
-      "capital": "tayabas",
-      "towns": [
+      "seat": [
+        121.59,
+        14.02
+      ],
+      "pop": 56100,
+      "slots": 5,
+      "port": [
+        121.62,
+        13.93
+      ],
+      "resources": [
         {
-          "id": "tayabas",
-          "name": "Tayabas",
-          "lonLat": [
-            121.59,
-            14.02
-          ],
-          "pop": 30600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Quezon's foothills"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "lucena-luzon",
-          "name": "Lucena",
-          "lonLat": [
-            121.62,
-            13.93
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Tayabas Bay port"
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

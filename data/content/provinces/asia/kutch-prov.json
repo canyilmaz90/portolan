@@ -3,99 +3,38 @@
   "id": "kutch-prov",
   "name": "Kutch",
   "holder": "gujarat",
-  "capital": "bhuj",
+  "capital": "kutch",
   "counties": [
     {
       "id": "kutch",
       "name": "Kutch",
       "terrain": "desert",
-      "capital": "bhuj",
-      "towns": [
+      "seat": [
+        69.67,
+        23.25
+      ],
+      "pop": 396000,
+      "slots": 7,
+      "port": [
+        69.35,
+        22.83
+      ],
+      "resources": [
         {
-          "id": "mandvi",
-          "name": "Mandvi",
-          "lonLat": [
-            69.35,
-            22.83
-          ],
-          "pop": 132000,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Sailing harbor trading to Arabia"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "bhuj",
-          "name": "Bhuj",
-          "lonLat": [
-            69.67,
-            23.25
-          ],
-          "pop": 105600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Jadeja Samma kingdom of the desert"
+          "id": "salt",
+          "richness": 3
         },
         {
-          "id": "anjar-kutch",
-          "name": "Anjar",
-          "lonLat": [
-            70.03,
-            23.11
-          ],
-          "pop": 88000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Ajayapura, Ahir town"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "lakhpat",
-          "name": "Lakhpat",
-          "lonLat": [
-            68.77,
-            23.82
-          ],
-          "pop": 70400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Harbor on the Rann's edge"
+          "id": "grain",
+          "richness": 1
         }
       ],
       "landmarks": [

@@ -9,73 +9,46 @@
       "id": "karst",
       "name": "Karst",
       "terrain": "hills",
-      "capital": "karst-seat",
-      "towns": [
-        {
-          "id": "karst-seat",
-          "name": "Karst",
-          "lonLat": [
-            13.99,
-            45.64
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        13.99,
+        45.64
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "nova-gorica",
       "name": "Nova Gorica",
       "terrain": "hills",
-      "capital": "nova-gorica",
-      "towns": [
-        {
-          "id": "nova-gorica",
-          "name": "Nova Gorica",
-          "lonLat": [
-            13.65,
-            45.96
-          ],
-          "pop": 18800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Gorizia lands"
-        }
+      "seat": [
+        13.65,
+        45.96
       ],
-      "landmarks": []
+      "pop": 18800,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "vipava",
       "name": "Vipava",
       "terrain": "hills",
-      "capital": "vipava-seat",
-      "towns": [
-        {
-          "id": "vipava-seat",
-          "name": "Vipava",
-          "lonLat": [
-            13.97,
-            45.97
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        13.97,
+        45.97
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

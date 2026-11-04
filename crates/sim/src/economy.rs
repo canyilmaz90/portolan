@@ -1,19 +1,18 @@
-//! The economy, from the towns up: each town of a county a nation holds and controls pays tax and gives manpower by
-//! its people, raised by its county's and province's buildings (a city hall, barracks). Its buildings earn and cost
-//! money, and produce by the town's richness in their resource, raised by those that boost it (a mill): coin is minted
-//! into the treasury, trade goods sell at their value, needs go into the nation's stock. Towns eat food from the
-//! stock (their slots times `food_per_slot`); what they lack makes them hungry. Needs beyond `stock_months` of food
-//! sell at a quarter of their value. A subject pays a share of its tax to its overlord; regiments cost their upkeep. Markets come
-//! later (M7).
+//! The economy, from the counties up: each county a nation holds and controls pays tax and gives manpower by its
+//! people, raised by its own and its province's buildings (a city hall, barracks, a university). Its buildings earn and
+//! cost money, and produce by the county's richness in their resource, raised by those that boost it (a mill): coin is
+//! minted into the treasury, trade goods sell at their value, needs go into the nation's stock. Counties eat food from
+//! the stock (their slots times `food_per_slot`); what they lack makes them hungry. Needs beyond `stock_months` of food
+//! sell at a quarter of their value. A subject pays a share of its tax to its overlord; regiments cost their upkeep.
+//! Markets come later (M7).
 
 use serde::{Deserialize, Serialize};
 
 use crate::content::{BuildingScope, Content, ResourceKind};
 use crate::event::Event;
 use crate::fx;
-use crate::ids::{NationId, ResourceId, TownId};
+use crate::ids::{CountyId, NationId, ResourceId};
 use crate::state::State;
-use crate::towns;
 
 /// A month's tax from `pop` people, in hundredths.
 pub fn tax_of_pop(content: &Content, pop: i64) -> i64 {
@@ -54,7 +53,7 @@ impl Budget {
     }
 }
 
-/// A nation's month: its budget, the needs its towns make, the food they eat, and the men they can give at most.
+/// A nation's month: its budget, the needs its counties make, the food they eat, and the men they can give at most.
 #[derive(Clone, Debug, Default)]
 pub struct Ledger {
     pub budget: Budget,
@@ -64,11 +63,11 @@ pub struct Ledger {
     pub manpower_cap: i64,
 }
 
-/// The percent by which a county's and province's buildings raise its towns' tax and manpower.
-fn bonuses(content: &Content, state: &State, county: usize) -> (i64, i64) {
+/// The percent by which a county's own buildings and its province's raise its tax and manpower.
+fn bonuses(content: &Content, state: &State, county: CountyId) -> (i64, i64) {
     let (mut tax, mut men) = (0i64, 0i64);
-    let mut add = |seat: TownId, scope: BuildingScope| {
-        for b in &state.towns[seat.index()].buildings {
+    let mut add = |home: CountyId, scope: BuildingScope| {
+        for b in &state.counties[home.index()].buildings {
             let b = &content.buildings[b.index()];
             if b.scope == scope {
                 tax += b.tax_pct as i64;
@@ -76,20 +75,20 @@ fn bonuses(content: &Content, state: &State, county: usize) -> (i64, i64) {
             }
         }
     };
-    add(towns::seat(content, crate::ids::CountyId::new(county)), BuildingScope::County);
-    if let Some(p) = state.province(state.counties[county].province) {
-        add(towns::seat(content, p.capital), BuildingScope::Province);
+    add(county, BuildingScope::County);
+    if let Some(p) = state.province(state.counties[county.index()].province) {
+        add(p.capital, BuildingScope::Province);
     }
     (tax, men)
 }
 
-/// Calls `each` with what each of a town's buildings makes of its resource every month.
-pub fn for_each_output(content: &Content, state: &State, town: TownId, mut each: impl FnMut(ResourceId, i64)) {
-    let t = &content.towns[town.index()];
-    let built = &state.towns[town.index()].buildings;
+/// Calls `each` with what each of a county's buildings makes of its resource every month.
+pub fn for_each_output(content: &Content, state: &State, county: CountyId, mut each: impl FnMut(ResourceId, i64)) {
+    let c = &content.counties[county.index()];
+    let built = &state.counties[county.index()].buildings;
     for b in built {
         let Some((resource, per)) = content.buildings[b.index()].produces else { continue };
-        let richness = t.resources.iter().find(|&&(r, _)| r == resource).map_or(0, |&(_, n)| n);
+        let richness = c.richness(resource);
         let boost: u32 = built
             .iter()
             .filter_map(|x| content.buildings[x.index()].boosts.as_ref())
@@ -100,10 +99,10 @@ pub fn for_each_output(content: &Content, state: &State, town: TownId, mut each:
     }
 }
 
-/// What a town's buildings make of each resource every month.
-pub fn output(content: &Content, state: &State, town: TownId) -> Vec<(ResourceId, i64)> {
+/// What a county's buildings make of each resource every month.
+pub fn output(content: &Content, state: &State, county: CountyId) -> Vec<(ResourceId, i64)> {
     let mut out = Vec::new();
-    for_each_output(content, state, town, |r, n| out.push((r, n)));
+    for_each_output(content, state, county, |r, n| out.push((r, n)));
     out
 }
 
@@ -115,30 +114,29 @@ pub fn ledgers(content: &Content, state: &State) -> Vec<Ledger> {
         (0..n).map(|_| Ledger { made: vec![0; content.resources.len()], ..Ledger::default() }).collect();
     for (c, county) in state.counties.iter().enumerate() {
         let (Some(holder), None) = (county.holder, county.occupier) else { continue };
-        let (tax_pct, men_pct) = bonuses(content, state, c);
+        let id = CountyId::new(c);
+        let (tax_pct, men_pct) = bonuses(content, state, id);
         let ledger = &mut out[holder.index()];
-        for &town in &content.counties[c].towns {
-            let pop = state.towns[town.index()].pop as i64;
-            ledger.budget.tax += fx::of_pct(tax_of_pop(content, pop), 100 + tax_pct);
-            ledger.manpower_cap += fx::of_pct(manpower_of_pop(content, pop), 100 + men_pct);
-            ledger.appetite += (content.towns[town.index()].slots * rules.food_per_slot) as i64;
-            for b in &state.towns[town.index()].buildings {
-                let b = &content.buildings[b.index()];
-                ledger.budget.income += fx::mul_div(b.income, pop, 10_000);
-                ledger.budget.buildings += b.upkeep;
-            }
-            for_each_output(content, state, town, |resource, amount| {
-                let r = &content.resources[resource.index()];
-                match r.kind {
-                    ResourceKind::Coin => ledger.budget.minted += amount * r.value,
-                    ResourceKind::Trade => ledger.budget.sold += amount * r.value,
-                    ResourceKind::Need => ledger.made[resource.index()] += amount,
-                }
-            });
+        let pop = county.pop as i64;
+        ledger.budget.tax += fx::of_pct(tax_of_pop(content, pop), 100 + tax_pct);
+        ledger.manpower_cap += fx::of_pct(manpower_of_pop(content, pop), 100 + men_pct);
+        ledger.appetite += (content.counties[c].slots * rules.food_per_slot) as i64;
+        for b in &county.buildings {
+            let b = &content.buildings[b.index()];
+            ledger.budget.income += fx::mul_div(b.income, pop, 10_000);
+            ledger.budget.buildings += b.upkeep;
         }
+        for_each_output(content, state, id, |resource, amount| {
+            let r = &content.resources[resource.index()];
+            match r.kind {
+                ResourceKind::Coin => ledger.budget.minted += amount * r.value,
+                ResourceKind::Trade => ledger.budget.sold += amount * r.value,
+                ResourceKind::Need => ledger.made[resource.index()] += amount,
+            }
+        });
     }
     for (i, nation) in state.nations.iter().enumerate() {
-        // Needs beyond what it keeps sell at a quarter of their value, after the towns have eaten.
+        // Needs beyond what it keeps sell at a quarter of their value, after the counties have eaten.
         let ledger = &mut out[i];
         let keep = ledger.appetite * rules.stock_months;
         let mut hungry = ledger.appetite;
@@ -177,7 +175,7 @@ pub fn manpower_caps(content: &Content, state: &State) -> Vec<i64> {
     ledgers(content, state).into_iter().map(|l| l.manpower_cap).collect()
 }
 
-/// Monthly: each nation's budget goes into its treasury, its needs into its stock (its towns eat, and what's beyond
+/// Monthly: each nation's budget goes into its treasury, its needs into its stock (its counties eat, and what's beyond
 /// what it keeps is sold), and its manpower refills toward its cap.
 pub fn monthly(content: &Content, state: &mut State, _events: &mut Vec<Event>) {
     let rules = &content.rules;
@@ -225,7 +223,7 @@ mod tests {
         let (alba, cora) = (tiny_id::nation(&world, "alba"), tiny_id::nation(&world, "cora"));
         let budgets = budgets(content, &state);
         // Cora's one county pays 700 a month, a fifth of it to Alba, and its regiments cost nothing. Its 100 grain
-        // feed its town (3 a month) and keep a year's worth (36): the other 61 sell at a quarter of their 20. Alba's three
+        // feed its county (3 a month) and keep a year's worth (36): the other 61 sell at a quarter of their 20. Alba's three
         // pay 2,100, its two regiments cost 1,000, and its grain is all kept.
         assert_eq!(budgets[cora.index()], Budget { tax: 700, tribute_out: 140, sold: 305, ..Budget::default() });
         assert_eq!(budgets[alba.index()], Budget { tax: 2_100, tribute_in: 140, upkeep: 1_000, ..Budget::default() });

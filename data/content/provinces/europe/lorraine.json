@@ -9,412 +9,159 @@
       "id": "briey",
       "name": "Briey",
       "terrain": "plains",
-      "capital": "longwy",
-      "towns": [
+      "seat": [
+        5.76,
+        49.52
+      ],
+      "pop": 43800,
+      "slots": 5,
+      "resources": [
         {
-          "id": "longwy",
-          "name": "Longwy",
-          "lonLat": [
-            5.76,
-            49.52
-          ],
-          "pop": 21900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Lorraine's iron-ore basin, for centuries unused"
+          "id": "iron",
+          "richness": 4
         },
         {
-          "id": "briey",
-          "name": "Briey",
-          "lonLat": [
-            5.94,
-            49.25
-          ],
-          "pop": 21900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Iron field that will fuel an industrial age"
+          "id": "timber",
+          "richness": 1
+        },
+        {
+          "id": "grain",
+          "richness": 1
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "epinal",
       "name": "Épinal",
       "terrain": "mountains",
-      "capital": "epinal",
-      "towns": [
-        {
-          "id": "epinal",
-          "name": "Épinal",
-          "lonLat": [
-            6.45,
-            48.17
-          ],
-          "pop": 29600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Moselle fortress of the bishops of Metz"
-        },
-        {
-          "id": "remiremont",
-          "name": "Remiremont",
-          "lonLat": [
-            6.59,
-            48.02
-          ],
-          "pop": 21900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Noblewomen's abbey of the Moselle"
-        },
-        {
-          "id": "neufchateau",
-          "name": "Neufchâteau",
-          "lonLat": [
-            5.69,
-            48.36
-          ],
-          "pop": 21900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Meuse headwaters"
-        },
-        {
-          "id": "plombieres",
-          "name": "Plombières",
-          "lonLat": [
-            6.45,
-            47.96
-          ],
-          "pop": 15300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 1
-            }
-          ],
-          "note": "Thermal springs in the forest"
-        }
+      "seat": [
+        6.45,
+        48.17
       ],
-      "landmarks": []
+      "pop": 88700,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "metz",
       "name": "Metz",
       "terrain": "hills",
-      "capital": "metz",
-      "towns": [
+      "seat": [
+        6.18,
+        49.12
+      ],
+      "pop": 163200,
+      "slots": 6,
+      "resources": [
         {
-          "id": "metz",
-          "name": "Metz",
-          "lonLat": [
-            6.18,
-            49.12
-          ],
-          "pop": 133600,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Rich bishopric, a major Lotharingian city"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "thionville",
-          "name": "Thionville",
-          "lonLat": [
-            6.17,
-            49.36
-          ],
-          "pop": 29600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Carolingian palace on the Moselle"
+          "id": "wine",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "nancy",
       "name": "Nancy",
       "terrain": "plains",
-      "capital": "nancy",
-      "towns": [
-        {
-          "id": "toul",
-          "name": "Toul",
-          "lonLat": [
-            5.89,
-            48.68
-          ],
-          "pop": 52600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Cathedral city, an imperial bishopric"
-        },
-        {
-          "id": "pont-a-mousson",
-          "name": "Pont-à-Mousson",
-          "lonLat": [
-            6.05,
-            48.9
-          ],
-          "pop": 29600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Moselle crossing"
-        },
-        {
-          "id": "nancy",
-          "name": "Nancy",
-          "lonLat": [
-            6.18,
-            48.69
-          ],
-          "pop": 21900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Small Lorraine ducal village, soon to be a city"
-        },
-        {
-          "id": "luneville",
-          "name": "Lunéville",
-          "lonLat": [
-            6.5,
-            48.59
-          ],
-          "pop": 21900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Salt country of the Meurthe"
-        }
+      "seat": [
+        6.18,
+        48.69
       ],
-      "landmarks": []
+      "pop": 126000,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "saint-die",
       "name": "Saint-Dié",
       "terrain": "mountains",
-      "capital": "saint-die",
-      "towns": [
-        {
-          "id": "saint-die",
-          "name": "Saint-Dié",
-          "lonLat": [
-            6.95,
-            48.29
-          ],
-          "pop": 21900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Monastery in the Meurthe valley"
-        }
+      "seat": [
+        6.95,
+        48.29
       ],
-      "landmarks": []
+      "pop": 21900,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "sarreguemines",
       "name": "Sarreguemines",
       "terrain": "hills",
-      "capital": "saint-avold",
-      "towns": [
-        {
-          "id": "saint-avold",
-          "name": "Saint-Avold",
-          "lonLat": [
-            6.7,
-            49.1
-          ],
-          "pop": 21900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Abbey town above a coal basin"
-        },
-        {
-          "id": "sarreguemines",
-          "name": "Sarreguemines",
-          "lonLat": [
-            7.07,
-            49.11
-          ],
-          "pop": 21900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Saar frontier town"
-        },
-        {
-          "id": "dieuze",
-          "name": "Dieuze",
-          "lonLat": [
-            6.72,
-            48.81
-          ],
-          "pop": 21900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "The salt springs of the Seille"
-        },
-        {
-          "id": "sarrebourg",
-          "name": "Sarrebourg",
-          "lonLat": [
-            7.05,
-            48.74
-          ],
-          "pop": 21900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Western gate of the Vosges"
-        }
+      "seat": [
+        6.7,
+        49.1
       ],
-      "landmarks": []
+      "pop": 87600,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "salt",
+          "richness": 4
+        },
+        {
+          "id": "coal",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

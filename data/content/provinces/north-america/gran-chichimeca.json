@@ -3,339 +3,108 @@
   "id": "gran-chichimeca",
   "name": "Gran Chichimeca",
   "holder": null,
-  "capital": "ciudad-victoria",
+  "capital": "tamaulipas",
   "counties": [
     {
       "id": "nuevo-leon",
       "name": "Nuevo León",
       "terrain": "steppe",
-      "capital": "monterrey-mexico",
-      "towns": [
-        {
-          "id": "monterrey-mexico",
-          "name": "Monterrey",
-          "lonLat": [
-            -100.31,
-            25.67
-          ],
-          "pop": 18400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Hunter-gatherer springs below the Sierra Madre"
-        },
-        {
-          "id": "linares-mexico",
-          "name": "Linares",
-          "lonLat": [
-            -99.57,
-            24.86
-          ],
-          "pop": 11500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Orchard foothills"
-        },
-        {
-          "id": "sabinas-hidalgo",
-          "name": "Sabinas Hidalgo",
-          "lonLat": [
-            -100.18,
-            26.5
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "coal",
-              "richness": 1
-            }
-          ],
-          "note": "Northern plains and springs"
-        },
-        {
-          "id": "galeana",
-          "name": "Galeana",
-          "lonLat": [
-            -100.07,
-            24.82
-          ],
-          "pop": 6900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Mountain meadows"
-        },
-        {
-          "id": "cerralvo",
-          "name": "Cerralvo",
-          "lonLat": [
-            -99.62,
-            26.09
-          ],
-          "pop": 6900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Northern bands of the Chichimeca"
-        }
+      "seat": [
+        -100.31,
+        25.67
       ],
-      "landmarks": []
+      "pop": 52900,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "coal",
+          "richness": 1
+        },
+        {
+          "id": "timber",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "san-luis-potosi",
       "name": "San Luis Potosí",
       "terrain": "plateau",
-      "capital": "san-luis-potosi-mexico",
-      "towns": [
-        {
-          "id": "san-luis-potosi-mexico",
-          "name": "San Luis Potosí",
-          "lonLat": [
-            -100.98,
-            22.15
-          ],
-          "pop": 27500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Guachichil highlands, with metals in the hills"
-        },
-        {
-          "id": "matehuala",
-          "name": "Matehuala",
-          "lonLat": [
-            -100.65,
-            23.65
-          ],
-          "pop": 13800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Guachichil desert grasslands"
-        },
-        {
-          "id": "charcas",
-          "name": "Charcas",
-          "lonLat": [
-            -101.12,
-            23.13
-          ],
-          "pop": 6900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "silver",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Dry highland plains"
-        },
-        {
-          "id": "real-de-catorce",
-          "name": "Real de Catorce",
-          "lonLat": [
-            -100.89,
-            23.69
-          ],
-          "pop": 4600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "silver",
-              "richness": 4
-            },
-            {
-              "id": "stone",
-              "richness": 1
-            }
-          ],
-          "note": "High desert peaks, Wixárika pilgrimage place; silver beneath"
-        }
+      "seat": [
+        -100.98,
+        22.15
       ],
-      "landmarks": []
+      "pop": 52800,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "silver",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "gold",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "tamaulipas",
       "name": "Tamaulipas",
       "terrain": "plains",
-      "capital": "ciudad-victoria",
-      "towns": [
+      "seat": [
+        -99.14,
+        23.74
+      ],
+      "pop": 56300,
+      "slots": 8,
+      "port": [
+        -97.735,
+        23.79
+      ],
+      "resources": [
         {
-          "id": "altamira",
-          "name": "Altamira",
-          "lonLat": [
-            -97.93,
-            22.39
-          ],
-          "pop": 18400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "petroleum",
-              "richness": 4
-            }
-          ],
-          "note": "Huastec lagoon trade, oil seeps along the coast"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "ciudad-victoria",
-          "name": "Ciudad Victoria",
-          "lonLat": [
-            -99.14,
-            23.74
-          ],
-          "pop": 13800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Sierra Madre foothills of the Huastec north"
+          "id": "petroleum",
+          "richness": 4
         },
         {
-          "id": "reynosa-tamaulipas",
-          "name": "Reynosa",
-          "lonLat": [
-            -98.3,
-            26.08
-          ],
-          "pop": 6900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "petroleum",
-              "richness": 1
-            }
-          ],
-          "note": "Rio Grande brush country"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "matamoros-tamaulipas",
-          "name": "Matamoros",
-          "lonLat": [
-            -97.5,
-            25.87
-          ],
-          "pop": 6900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Rio Grande mouth, coastal bands"
+          "id": "grain",
+          "richness": 1
         },
         {
-          "id": "nuevo-laredo",
-          "name": "Nuevo Laredo",
-          "lonLat": [
-            -99.51,
-            27.48
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "River crossing of the northern plains"
-        },
-        {
-          "id": "la-pesca",
-          "name": "La Pesca",
-          "lonLat": [
-            -97.735,
-            23.79
-          ],
-          "pop": 4600,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            }
-          ],
-          "note": "Lagoon fishers"
+          "id": "salt",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -355,129 +124,40 @@
       "id": "zacatecas",
       "name": "Zacatecas",
       "terrain": "plateau",
-      "capital": "zacatecas-mexico",
-      "towns": [
+      "seat": [
+        -102.57,
+        22.77
+      ],
+      "pop": 50500,
+      "slots": 8,
+      "resources": [
         {
-          "id": "alta-vista",
-          "name": "Alta Vista",
-          "lonLat": [
-            -103.88,
-            23.47
-          ],
-          "pop": 18400,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "gems",
-              "richness": 3
-            }
-          ],
-          "note": "Chalchihuites culture's ceremonial centre and turquoise mines"
+          "id": "silver",
+          "richness": 3
         },
         {
-          "id": "zacatecas-mexico",
-          "name": "Zacatecas",
-          "lonLat": [
-            -102.57,
-            22.77
-          ],
-          "pop": 9200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "silver",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Zacateco mountains, silver still hidden"
+          "id": "stone",
+          "richness": 3
         },
         {
-          "id": "fresnillo",
-          "name": "Fresnillo",
-          "lonLat": [
-            -102.87,
-            23.18
-          ],
-          "pop": 6900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "silver",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Dry plains with rich veins below"
+          "id": "gems",
+          "richness": 3
         },
         {
-          "id": "jerez-zacatecas",
-          "name": "Jerez",
-          "lonLat": [
-            -102.99,
-            22.65
-          ],
-          "pop": 6900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Valley of the Jerez river"
+          "id": "copper",
+          "richness": 3
         },
         {
-          "id": "sombrerete",
-          "name": "Sombrerete",
-          "lonLat": [
-            -103.64,
-            23.63
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "silver",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Foothills of the Sierra Madre"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "concepcion-del-oro",
-          "name": "Concepción del Oro",
-          "lonLat": [
-            -101.42,
-            24.63
-          ],
-          "pop": 3400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 3
-            }
-          ],
-          "note": "Copper hills"
+          "id": "maize",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 1
         }
       ],
       "landmarks": [

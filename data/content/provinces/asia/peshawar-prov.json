@@ -9,184 +9,61 @@
       "id": "khyber",
       "name": "Khyber",
       "terrain": "mountains",
-      "capital": "kohat",
-      "towns": [
-        {
-          "id": "kohat",
-          "name": "Kohat",
-          "lonLat": [
-            71.415,
-            33.645
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Salt hills at the pass to the Indus plain"
-        },
-        {
-          "id": "bajaur",
-          "name": "Khar",
-          "lonLat": [
-            71.5,
-            34.69
-          ],
-          "pop": 158400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Bajaur valleys under Afghan tribes"
-        },
-        {
-          "id": "landi-kotal",
-          "name": "Landi Kotal",
-          "lonLat": [
-            71.15,
-            34.1
-          ],
-          "pop": 132000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Top of the Khyber Pass"
-        }
+      "seat": [
+        71.415,
+        33.645
       ],
-      "landmarks": []
+      "pop": 510400,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "peshawar",
       "name": "Peshawar",
       "terrain": "plains",
-      "capital": "peshawar",
-      "towns": [
+      "seat": [
+        71.58,
+        34.01
+      ],
+      "pop": 1478400,
+      "slots": 9,
+      "resources": [
         {
-          "id": "peshawar",
-          "name": "Peshawar",
-          "lonLat": [
-            71.58,
-            34.01
-          ],
-          "pop": 528000,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Purushapura, the Kushan capital, now a Ghaznavid frontier city"
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "hund",
-          "name": "Hund",
-          "lonLat": [
-            72.2,
-            34
-          ],
-          "pop": 308000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Waihind, the Hindu Shahi capital on the Indus"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "charsadda",
-          "name": "Charsadda",
-          "lonLat": [
-            71.74,
-            34.15
-          ],
-          "pop": 264000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            }
-          ],
-          "note": "Pushkalavati, the old lotus city"
+          "id": "flax",
+          "richness": 2
         },
         {
-          "id": "mardan",
-          "name": "Mardan",
-          "lonLat": [
-            72.04,
-            34.2
-          ],
-          "pop": 220000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Plain below the Buddhist hill monasteries"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "nowshera",
-          "name": "Nowshera",
-          "lonLat": [
-            71.98,
-            34.02
-          ],
-          "pop": 158400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Kabul river crossing"
+          "id": "fish",
+          "richness": 1
         }
       ],
       "landmarks": [

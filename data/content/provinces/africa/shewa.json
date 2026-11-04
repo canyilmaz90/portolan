@@ -3,170 +3,53 @@
   "id": "shewa",
   "name": "Shewa",
   "holder": "ethiopia",
-  "capital": "addis-ababa",
+  "capital": "shewa",
   "counties": [
     {
       "id": "shewa",
       "name": "Shewa",
       "terrain": "plateau",
-      "capital": "addis-ababa",
-      "towns": [
-        {
-          "id": "adama",
-          "name": "Adama",
-          "lonLat": [
-            39.27,
-            8.54
-          ],
-          "pop": 63800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Rift valley edge"
-        },
-        {
-          "id": "addis-ababa",
-          "name": "Addis Ababa",
-          "lonLat": [
-            38.75,
-            9.03
-          ],
-          "pop": 53200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Finfinne, hot springs on the Entoto slopes"
-        },
-        {
-          "id": "shambu",
-          "name": "Shambu",
-          "lonLat": [
-            37.1,
-            9.57
-          ],
-          "pop": 53200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "debre-zeit",
-          "name": "Debre Zeit",
-          "lonLat": [
-            38.99,
-            8.74
-          ],
-          "pop": 42500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Crater lake country"
-        }
+      "seat": [
+        38.75,
+        9.03
       ],
-      "landmarks": []
+      "pop": 212700,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "west-shewa",
       "name": "West Shewa",
       "terrain": "plateau",
-      "capital": "ambo",
-      "towns": [
-        {
-          "id": "ambo",
-          "name": "Ambo",
-          "lonLat": [
-            37.85,
-            8.98
-          ],
-          "pop": 63800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Springs of the western Shewa plateau"
-        },
-        {
-          "id": "ankober-shewa",
-          "name": "Ankober",
-          "lonLat": [
-            38.62,
-            8.91
-          ],
-          "pop": 53200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Highland fortress, later Shewa's capital"
-        },
-        {
-          "id": "debre-berhan-shewa",
-          "name": "Debre Berhan",
-          "lonLat": [
-            38.5,
-            9.06
-          ],
-          "pop": 42500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        37.85,
+        8.98
       ],
-      "landmarks": []
+      "pop": 159500,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

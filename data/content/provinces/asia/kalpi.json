@@ -3,100 +3,44 @@
   "id": "kalpi",
   "name": "Kalpi",
   "holder": "delhi",
-  "capital": "mahoba",
+  "capital": "banda",
   "counties": [
     {
       "id": "banda",
       "name": "Banda",
       "terrain": "plains",
-      "capital": "mahoba",
-      "towns": [
-        {
-          "id": "mahoba",
-          "name": "Mahoba",
-          "lonLat": [
-            79.87,
-            25.29
-          ],
-          "pop": 264000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Mahotsavnagar, early Chandela capital"
-        },
-        {
-          "id": "kalinjar",
-          "name": "Kalinjar",
-          "lonLat": [
-            80.48,
-            25.02
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "gems",
-              "richness": 1
-            }
-          ],
-          "note": "Chandela fortress of impregnable renown"
-        },
-        {
-          "id": "banda",
-          "name": "Banda",
-          "lonLat": [
-            80.34,
-            25.48
-          ],
-          "pop": 158400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "gems",
-              "richness": 2
-            }
-          ],
-          "note": "Ken river gem trade"
-        }
+      "seat": [
+        79.87,
+        25.29
       ],
-      "landmarks": []
+      "pop": 642400,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "stone",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "gems",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "kalpi",
       "name": "Kalpi",
       "terrain": "plains",
-      "capital": "kalpi-seat",
-      "towns": [
-        {
-          "id": "kalpi-seat",
-          "name": "Kalpi",
-          "lonLat": [
-            79.34,
-            26.08
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        79.34,
+        26.08
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

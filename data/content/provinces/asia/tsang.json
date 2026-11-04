@@ -9,196 +9,32 @@
       "id": "shigatse",
       "name": "Shigatse",
       "terrain": "plateau",
-      "capital": "shigatse",
-      "towns": [
+      "seat": [
+        88.88,
+        29.27
+      ],
+      "pop": 229900,
+      "slots": 10,
+      "resources": [
         {
-          "id": "shigatse",
-          "name": "Shigatse",
-          "lonLat": [
-            88.88,
-            29.27
-          ],
-          "pop": 50400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Tsang's main town at the Yarlung and Nyang confluence"
+          "id": "livestock",
+          "richness": 4
         },
         {
-          "id": "gyantse",
-          "name": "Gyantse",
-          "lonLat": [
-            89.6,
-            28.92
-          ],
-          "pop": 50400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 3
-            }
-          ],
-          "note": "Nyang valley fields on the Sikkim trade road"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "lhatse",
-          "name": "Lhatse",
-          "lonLat": [
-            87.63,
-            29.08
-          ],
-          "pop": 36300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "High barley fields on the upper Yarlung"
+          "id": "wool",
+          "richness": 3
         },
         {
-          "id": "tingri",
-          "name": "Tingri",
-          "lonLat": [
-            87.12,
-            28.66
-          ],
-          "pop": 20200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Plains below the world's highest peaks"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "yadong",
-          "name": "Yadong",
-          "lonLat": [
-            88.91,
-            27.49
-          ],
-          "pop": 20200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Chumbi valley between Sikkim and Bhutan"
-        },
-        {
-          "id": "kyirong",
-          "name": "Kyirong",
-          "lonLat": [
-            85.285,
-            28.275
-          ],
-          "pop": 16100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Pass to Nepal for salt and grain"
-        },
-        {
-          "id": "nyalam",
-          "name": "Nyalam",
-          "lonLat": [
-            85.97,
-            28.18
-          ],
-          "pop": 16100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Himalayan gorge on the Kathmandu route"
-        },
-        {
-          "id": "saga-tibet",
-          "name": "Saga",
-          "lonLat": [
-            85.23,
-            29.33
-          ],
-          "pop": 12100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Salt pans and pastures"
-        },
-        {
-          "id": "coqen",
-          "name": "Coqên",
-          "lonLat": [
-            85.26,
-            31
-          ],
-          "pop": 8100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Herders around Tangra Yumco"
+          "id": "salt",
+          "richness": 2
         }
       ],
       "landmarks": [

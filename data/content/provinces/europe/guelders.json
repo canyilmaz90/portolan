@@ -9,184 +9,61 @@
       "id": "arnhem",
       "name": "Arnhem",
       "terrain": "plains",
-      "capital": "arnhem",
-      "towns": [
-        {
-          "id": "arnhem",
-          "name": "Arnhem",
-          "lonLat": [
-            5.91,
-            51.98
-          ],
-          "pop": 18800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Rhine town"
-        },
-        {
-          "id": "apeldoorn",
-          "name": "Apeldoorn",
-          "lonLat": [
-            5.97,
-            52.21
-          ],
-          "pop": 12800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Veluwe royal hunting grounds"
-        },
-        {
-          "id": "doesburg",
-          "name": "Doesburg",
-          "lonLat": [
-            6.14,
-            51.96
-          ],
-          "pop": 10100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "IJssel crossing"
-        },
-        {
-          "id": "wageningen",
-          "name": "Wageningen",
-          "lonLat": [
-            5.66,
-            51.97
-          ],
-          "pop": 10100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Rhine bank"
-        },
-        {
-          "id": "harderwijk",
-          "name": "Harderwijk",
-          "lonLat": [
-            5.62,
-            52.35
-          ],
-          "pop": 10100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Zuiderzee harbor"
-        }
+      "seat": [
+        5.91,
+        51.98
       ],
-      "landmarks": []
+      "pop": 61900,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "maastricht",
       "name": "Maastricht",
       "terrain": "hills",
-      "capital": "maastricht",
-      "towns": [
+      "seat": [
+        5.69,
+        50.85
+      ],
+      "pop": 63500,
+      "slots": 6,
+      "resources": [
         {
-          "id": "maastricht",
-          "name": "Maastricht",
-          "lonLat": [
-            5.69,
-            50.85
-          ],
-          "pop": 37900,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Bridge over the Maas, bishopric of Saint Servatius"
+          "id": "coal",
+          "richness": 5
         },
         {
-          "id": "sittard",
-          "name": "Sittard",
-          "lonLat": [
-            5.865,
-            51
-          ],
-          "pop": 12800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Wooded highlands"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "heerlen",
-          "name": "Heerlen",
-          "lonLat": [
-            5.98,
-            50.89
-          ],
-          "pop": 12800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 5
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Roman Coriovallum over coalfields"
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -206,133 +83,68 @@
       "id": "nijmegen",
       "name": "Nijmegen",
       "terrain": "plains",
-      "capital": "nijmegen",
-      "towns": [
+      "seat": [
+        5.85,
+        51.84
+      ],
+      "pop": 75800,
+      "slots": 6,
+      "resources": [
         {
-          "id": "nijmegen",
-          "name": "Nijmegen",
-          "lonLat": [
-            5.85,
-            51.84
-          ],
-          "pop": 37900,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Noviomagus, Waal crossing and Ottonian palace"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "tiel",
-          "name": "Tiel",
-          "lonLat": [
-            5.43,
-            51.89
-          ],
-          "pop": 37900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Rhine merchant town"
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "roermond",
       "name": "Roermond",
       "terrain": "hills",
-      "capital": "roermond",
-      "towns": [
+      "seat": [
+        5.99,
+        51.19
+      ],
+      "pop": 33800,
+      "slots": 5,
+      "resources": [
         {
-          "id": "roermond",
-          "name": "Roermond",
-          "lonLat": [
-            5.99,
-            51.19
-          ],
-          "pop": 18800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Roer and Maas confluence"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "venlo",
-          "name": "Venlo",
-          "lonLat": [
-            6.17,
-            51.37
-          ],
-          "pop": 15000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Maas market"
+          "id": "fish",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "zutphen",
       "name": "Zutphen",
       "terrain": "plains",
-      "capital": "zutphen",
-      "towns": [
-        {
-          "id": "zutphen",
-          "name": "Zutphen",
-          "lonLat": [
-            6.2,
-            52.14
-          ],
-          "pop": 25200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "IJssel town"
-        }
+      "seat": [
+        6.2,
+        52.14
       ],
-      "landmarks": []
+      "pop": 25200,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

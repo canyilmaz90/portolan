@@ -3,134 +3,80 @@
   "id": "bali",
   "name": "Bali",
   "holder": "gelgel",
-  "capital": "ubud",
+  "capital": "klungkung",
   "counties": [
     {
       "id": "badung",
       "name": "Badung",
       "terrain": "plains",
-      "capital": "denpasar",
-      "towns": [
+      "seat": [
+        115.22,
+        -8.65
+      ],
+      "pop": 118800,
+      "slots": 5,
+      "resources": [
         {
-          "id": "denpasar",
-          "name": "Denpasar",
-          "lonLat": [
-            115.22,
-            -8.65
-          ],
-          "pop": 67900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Rice terraces of the south"
+          "id": "rice",
+          "richness": 4
         },
         {
-          "id": "tabanan",
-          "name": "Tabanan",
-          "lonLat": [
-            115.12,
-            -8.54
-          ],
-          "pop": 50900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Granary of the west"
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "buleleng",
       "name": "Buleleng",
       "terrain": "plains",
-      "capital": "singaraja",
-      "towns": [
-        {
-          "id": "singaraja",
-          "name": "Singaraja",
-          "lonLat": [
-            115.095,
-            -8.115
-          ],
-          "pop": 50900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "port": true,
-          "note": "North coast harbor"
-        }
+      "seat": [
+        115.095,
+        -8.115
       ],
-      "landmarks": []
+      "pop": 50900,
+      "slots": 3,
+      "port": [
+        115.095,
+        -8.115
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "klungkung",
       "name": "Klungkung",
       "terrain": "plains",
-      "capital": "ubud",
-      "towns": [
+      "seat": [
+        115.26,
+        -8.51
+      ],
+      "pop": 118800,
+      "slots": 5,
+      "port": [
+        115.4,
+        -8.53
+      ],
+      "resources": [
         {
-          "id": "ubud",
-          "name": "Ubud",
-          "lonLat": [
-            115.26,
-            -8.51
-          ],
-          "pop": 67900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            }
-          ],
-          "note": "Hill villages of the Pejeng kings"
+          "id": "rice",
+          "richness": 4
         },
         {
-          "id": "klungkung",
-          "name": "Klungkung",
-          "lonLat": [
-            115.4,
-            -8.53
-          ],
-          "pop": 50900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "port": true,
-          "note": "Eastern kingdom's coast"
+          "id": "fish",
+          "richness": 2
         }
       ],
       "landmarks": [

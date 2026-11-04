@@ -3,169 +3,71 @@
   "id": "kirat",
   "name": "Kirat",
   "holder": null,
-  "capital": "dharan",
+  "capital": "sagarmatha",
   "counties": [
     {
       "id": "janakpur",
       "name": "Janakpur",
       "terrain": "plains",
-      "capital": "janakpur",
-      "towns": [
+      "seat": [
+        85.93,
+        26.73
+      ],
+      "pop": 308000,
+      "slots": 5,
+      "resources": [
         {
-          "id": "janakpur",
-          "name": "Janakpur",
-          "lonLat": [
-            85.93,
-            26.73
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Mithila's sacred town, Sita's birthplace"
+          "id": "rice",
+          "richness": 4
         },
         {
-          "id": "sindhuli",
-          "name": "Sindhuli",
-          "lonLat": [
-            85.97,
-            27.26
-          ],
-          "pop": 88000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Mahabharat range fort road"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 1
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "sagarmatha",
       "name": "Sagarmatha",
       "terrain": "mountains",
-      "capital": "dharan",
-      "towns": [
+      "seat": [
+        87.28,
+        26.81
+      ],
+      "pop": 580800,
+      "slots": 8,
+      "resources": [
         {
-          "id": "biratnagar",
-          "name": "Biratnagar",
-          "lonLat": [
-            87.28,
-            26.45
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Koshi plain"
+          "id": "rice",
+          "richness": 4
         },
         {
-          "id": "dhankuta",
-          "name": "Dhankuta",
-          "lonLat": [
-            87.34,
-            26.98
-          ],
-          "pop": 123200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Kirat hills market"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "dharan",
-          "name": "Dharan",
-          "lonLat": [
-            87.28,
-            26.81
-          ],
-          "pop": 105600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Foothills of the Sunsari"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "okhaldhunga",
-          "name": "Okhaldhunga",
-          "lonLat": [
-            86.5,
-            27.31
-          ],
-          "pop": 105600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Middle hills of the Kirat"
+          "id": "fruit",
+          "richness": 2
         },
         {
-          "id": "namche-bazaar",
-          "name": "Namche Bazaar",
-          "lonLat": [
-            86.71,
-            27.81
-          ],
-          "pop": 26400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "wool",
-              "richness": 1
-            }
-          ],
-          "note": "Sherpa trade route to Tibet"
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "wool",
+          "richness": 1
         }
       ],
       "landmarks": [

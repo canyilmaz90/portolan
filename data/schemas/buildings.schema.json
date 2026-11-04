@@ -49,7 +49,7 @@
       "type": "object",
       "properties": {
         "boosts": {
-          "description": "Raises its town's output of these resources by this percentage; the town must have one of them.",
+          "description": "Raises its county's output of these resources by this percentage; the county must have one of them.",
           "anyOf": [
             {
               "$ref": "#/$defs/Boosts"
@@ -73,7 +73,7 @@
           "$ref": "#/$defs/Era"
         },
         "fort": {
-          "description": "The level of walls it gives its town, 1 to 3; walls take no slot.",
+          "description": "The level of walls it gives its county, 1 to 3; walls take no slot.",
           "type": "integer",
           "format": "uint32",
           "default": 0,
@@ -90,13 +90,13 @@
           "type": "string"
         },
         "income": {
-          "description": "Earned monthly for each 10,000 people of its town.",
+          "description": "Earned monthly for each 10,000 people of its county.",
           "type": "integer",
           "format": "int64",
           "default": 0
         },
         "manpowerPct": {
-          "description": "Raises the manpower of every town in its county or province (by its scope) by this percentage.",
+          "description": "Raises the manpower of its county, or of every county in its province (by its scope), by this percentage.",
           "type": "integer",
           "format": "uint32",
           "default": 0,
@@ -113,7 +113,7 @@
           "type": "string"
         },
         "needs": {
-          "description": "A building its town must have first.",
+          "description": "A building its county must have first.",
           "type": [
             "string",
             "null"
@@ -125,7 +125,7 @@
           "default": false
         },
         "produces": {
-          "description": "Monthly output: perRichness times the town's richness in that resource, which it must have.",
+          "description": "Monthly output: perRichness times the county's richness in that resource, which it must have.",
           "anyOf": [
             {
               "$ref": "#/$defs/Produces"
@@ -139,7 +139,7 @@
           "$ref": "#/$defs/Scope"
         },
         "start": {
-          "description": "Which towns have it when the game starts: those of `pop` people or more that lead their nation, province or\ncounty (if `capital` says), and, for a producer, whose resource is at least `richness`. A town takes such\nbuildings by `rank`, lowest first and one per rank, until half its slots are built (rounded up, always leaving\none free). Walls go by `pop` or `capital`, either, and a town takes the strongest that fits.",
+          "description": "Which counties have it when the game starts: those of `pop` people or more that lead their nation or province\n(if `capital` says), and, for a producer, whose resource is at least `richness`. A county takes such buildings\nby `rank`, lowest first and one per rank, until half its slots are built (rounded up, always leaving one free).\nWalls go by `pop` or `capital`, either, and a county takes the strongest that fits.",
           "anyOf": [
             {
               "$ref": "#/$defs/Start"
@@ -150,7 +150,7 @@
           ]
         },
         "taxPct": {
-          "description": "Raises the tax of every town in its county or province (by its scope) by this percentage.",
+          "description": "Raises the tax of its county, or of every county in its province (by its scope), by this percentage.",
           "type": "integer",
           "format": "uint32",
           "default": 0,
@@ -175,8 +175,7 @@
       "type": "string",
       "enum": [
         "nation",
-        "province",
-        "county"
+        "province"
       ]
     },
     "Era": {
@@ -210,10 +209,9 @@
       ]
     },
     "Scope": {
-      "description": "Where a building may go: any town; its county's capital, one per county; its province's capital, one per province.",
+      "description": "Where a building may go: any county, one of each per county; or its province's capital county, one per province.",
       "type": "string",
       "enum": [
-        "town",
         "county",
         "province"
       ]

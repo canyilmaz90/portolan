@@ -3,76 +3,38 @@
   "id": "echizen",
   "name": "Echizen",
   "holder": "asakura",
-  "capital": "fukui",
+  "capital": "echizen",
   "counties": [
     {
       "id": "echizen",
       "name": "Echizen",
       "terrain": "hills",
-      "capital": "fukui",
-      "towns": [
+      "seat": [
+        136.22,
+        36.07
+      ],
+      "pop": 391700,
+      "slots": 7,
+      "port": [
+        136.06,
+        35.65
+      ],
+      "resources": [
         {
-          "id": "fukui",
-          "name": "Fukui",
-          "lonLat": [
-            136.22,
-            36.07
-          ],
-          "pop": 152300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            }
-          ],
-          "note": "Echizen's provincial plain"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "tsuruga",
-          "name": "Tsuruga",
-          "lonLat": [
-            136.06,
-            35.65
-          ],
-          "pop": 130600,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Kehi, the Sea of Japan's gateway to Heian"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "takefu",
-          "name": "Takefu",
-          "lonLat": [
-            136.17,
-            35.9
-          ],
-          "pop": 108800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            }
-          ]
+          "id": "silk",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -92,32 +54,26 @@
       "id": "wakasa",
       "name": "Wakasa",
       "terrain": "hills",
-      "capital": "obama",
-      "towns": [
-        {
-          "id": "obama",
-          "name": "Obama",
-          "lonLat": [
-            135.74,
-            35.5
-          ],
-          "pop": 87000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Wakasa, the salt-and-seafood tribute coast"
-        }
+      "seat": [
+        135.74,
+        35.5
       ],
-      "landmarks": []
+      "pop": 87000,
+      "slots": 3,
+      "port": [
+        135.74,
+        35.5
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

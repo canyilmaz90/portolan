@@ -3,278 +3,111 @@
   "id": "limousin",
   "name": "Limousin",
   "holder": "france",
-  "capital": "tulle",
+  "capital": "brive",
   "counties": [
     {
       "id": "brive",
       "name": "Brive",
       "terrain": "hills",
-      "capital": "tulle",
-      "towns": [
-        {
-          "id": "brive-la-gaillarde",
-          "name": "Brive-la-Gaillarde",
-          "lonLat": [
-            1.53,
-            45.16
-          ],
-          "pop": 50400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Vézère crossing"
-        },
-        {
-          "id": "tulle",
-          "name": "Tulle",
-          "lonLat": [
-            1.77,
-            45.27
-          ],
-          "pop": 29600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Abbey of Saint Martin"
-        },
-        {
-          "id": "uzerche",
-          "name": "Uzerche",
-          "lonLat": [
-            1.57,
-            45.43
-          ],
-          "pop": 25200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Rock-top town"
-        },
-        {
-          "id": "beaulieu",
-          "name": "Beaulieu",
-          "lonLat": [
-            1.84,
-            44.98
-          ],
-          "pop": 20800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Abbey on the Dordogne"
-        },
-        {
-          "id": "turenne",
-          "name": "Turenne",
-          "lonLat": [
-            1.58,
-            45.05
-          ],
-          "pop": 16400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Vicomté fortress"
-        }
+      "seat": [
+        1.77,
+        45.27
       ],
-      "landmarks": []
+      "pop": 142400,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "limoges",
       "name": "Limoges",
       "terrain": "hills",
-      "capital": "limoges",
-      "towns": [
-        {
-          "id": "limoges",
-          "name": "Limoges",
-          "lonLat": [
-            1.26,
-            45.83
-          ],
-          "pop": 75600,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Abbey of Saint Martial and enamel workshops"
-        },
-        {
-          "id": "saint-yrieix",
-          "name": "Saint-Yrieix",
-          "lonLat": [
-            1.2,
-            45.51
-          ],
-          "pop": 20800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 3
-            }
-          ],
-          "note": "Kaolin hills, iron"
-        },
-        {
-          "id": "bellac",
-          "name": "Bellac",
-          "lonLat": [
-            1.05,
-            46.12
-          ],
-          "pop": 16400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Vincou valley"
-        },
-        {
-          "id": "eymoutiers",
-          "name": "Eymoutiers",
-          "lonLat": [
-            1.74,
-            45.74
-          ],
-          "pop": 12000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Plateau de Millevaches"
-        }
+      "seat": [
+        1.26,
+        45.83
       ],
-      "landmarks": []
+      "pop": 124800,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 4
+        },
+        {
+          "id": "stone",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "rochechouart",
       "name": "Rochechouart",
       "terrain": "hills",
-      "capital": "saint-junien",
-      "towns": [
-        {
-          "id": "saint-junien",
-          "name": "Saint-Junien",
-          "lonLat": [
-            0.9,
-            45.89
-          ],
-          "pop": 25200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Vienne valley"
-        }
+      "seat": [
+        0.9,
+        45.89
       ],
-      "landmarks": []
+      "pop": 25200,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "ussel",
       "name": "Ussel",
       "terrain": "hills",
-      "capital": "ussel",
-      "towns": [
-        {
-          "id": "ussel",
-          "name": "Ussel",
-          "lonLat": [
-            2.31,
-            45.55
-          ],
-          "pop": 20800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Plateau stronghold"
-        }
+      "seat": [
+        2.31,
+        45.55
       ],
-      "landmarks": []
+      "pop": 20800,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 4
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

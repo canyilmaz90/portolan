@@ -9,120 +9,63 @@
       "id": "chichas",
       "name": "Chichas",
       "terrain": "mountains",
-      "capital": "tupiza",
-      "towns": [
-        {
-          "id": "tupiza",
-          "name": "Tupiza",
-          "lonLat": [
-            -65.72,
-            -21.45
-          ],
-          "pop": 6300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "silver",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -65.72,
+        -21.45
       ],
-      "landmarks": []
+      "pop": 6300,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "silver",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "cochabamba",
       "name": "Cochabamba",
       "terrain": "hills",
-      "capital": "cochabamba",
-      "towns": [
-        {
-          "id": "cochabamba",
-          "name": "Cochabamba",
-          "lonLat": [
-            -66.16,
-            -17.39
-          ],
-          "pop": 31600,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 5
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "The breadbasket of the Andes, Tiwanaku maize colonies"
-        },
-        {
-          "id": "quillacollo",
-          "name": "Quillacollo",
-          "lonLat": [
-            -66.28,
-            -17.4
-          ],
-          "pop": 15800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 4
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "punata",
-          "name": "Punata",
-          "lonLat": [
-            -65.83,
-            -17.55
-          ],
-          "pop": 14200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -66.16,
+        -17.39
       ],
-      "landmarks": []
+      "pop": 61600,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "maize",
+          "richness": 5
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "lipez",
       "name": "Lípez",
       "terrain": "mountains",
-      "capital": "lipez-seat",
-      "towns": [
-        {
-          "id": "lipez-seat",
-          "name": "Lípez",
-          "lonLat": [
-            -67.27,
-            -21.42
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        -67.27,
+        -21.42
       ],
+      "pop": 2000,
+      "slots": 3,
+      "resources": [],
       "landmarks": [
         {
           "id": "salar-de-uyuni",
@@ -140,253 +83,100 @@
       "id": "potosi",
       "name": "Potosí",
       "terrain": "mountains",
-      "capital": "potosi",
-      "towns": [
-        {
-          "id": "potosi",
-          "name": "Potosí",
-          "lonLat": [
-            -65.75,
-            -19.58
-          ],
-          "pop": 6300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "silver",
-              "richness": 5
-            },
-            {
-              "id": "tin",
-              "richness": 3
-            }
-          ],
-          "note": "Cerro Rico, the silver mountain not yet mined"
-        },
-        {
-          "id": "uyuni",
-          "name": "Uyuni",
-          "lonLat": [
-            -66.83,
-            -20.46
-          ],
-          "pop": 4700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 5
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Edge of the great salt flat"
-        },
-        {
-          "id": "llallagua",
-          "name": "Llallagua",
-          "lonLat": [
-            -66.62,
-            -18.42
-          ],
-          "pop": 4700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "tin",
-              "richness": 5
-            },
-            {
-              "id": "silver",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -65.75,
+        -19.58
       ],
-      "landmarks": []
+      "pop": 15700,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "silver",
+          "richness": 5
+        },
+        {
+          "id": "tin",
+          "richness": 5
+        },
+        {
+          "id": "salt",
+          "richness": 5
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "sucre",
       "name": "Sucre",
       "terrain": "mountains",
-      "capital": "sucre",
-      "towns": [
-        {
-          "id": "sucre",
-          "name": "Sucre",
-          "lonLat": [
-            -65.26,
-            -19.03
-          ],
-          "pop": 15800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Yampara valley, later Charcas"
-        },
-        {
-          "id": "tarabuco",
-          "name": "Tarabuco",
-          "lonLat": [
-            -64.92,
-            -19.18
-          ],
-          "pop": 9500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "camargo-bolivia",
-          "name": "Camargo",
-          "lonLat": [
-            -65.21,
-            -20.64
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        -65.26,
+        -19.03
       ],
-      "landmarks": []
+      "pop": 33200,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "maize",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "tarija",
       "name": "Tarija",
       "terrain": "hills",
-      "capital": "tarija",
-      "towns": [
-        {
-          "id": "tarija",
-          "name": "Tarija",
-          "lonLat": [
-            -64.73,
-            -21.53
-          ],
-          "pop": 9500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Warm valley of vines and wheat"
-        },
-        {
-          "id": "bermejo",
-          "name": "Bermejo",
-          "lonLat": [
-            -64.31,
-            -22.74
-          ],
-          "pop": 4700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "villa-montes",
-          "name": "Villa Montes",
-          "lonLat": [
-            -63.48,
-            -21.26
-          ],
-          "pop": 4700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "yacuiba",
-          "name": "Yacuiba",
-          "lonLat": [
-            -63.69,
-            -22.01
-          ],
-          "pop": 4700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "petroleum",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Oil and gas under the Chaco foothills"
-        },
-        {
-          "id": "entre-rios-bolivia",
-          "name": "Entre Ríos",
-          "lonLat": [
-            -64.18,
-            -21.52
-          ],
-          "pop": 3200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "petroleum",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -64.73,
+        -21.53
       ],
-      "landmarks": []
+      "pop": 26800,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "petroleum",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

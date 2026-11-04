@@ -3,97 +3,30 @@
   "id": "tripura-prov",
   "name": "Tripura",
   "holder": null,
-  "capital": "agartala",
+  "capital": "tripura",
   "counties": [
     {
       "id": "tripura",
       "name": "Tripura",
       "terrain": "hills",
-      "capital": "agartala",
-      "towns": [
+      "seat": [
+        91.28,
+        23.83
+      ],
+      "pop": 299200,
+      "slots": 7,
+      "resources": [
         {
-          "id": "agartala",
-          "name": "Agartala",
-          "lonLat": [
-            91.28,
-            23.83
-          ],
-          "pop": 88000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Tripuri lowland, later a capital"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "udaipur-tripura",
-          "name": "Udaipur",
-          "lonLat": [
-            91.49,
-            23.53
-          ],
-          "pop": 70400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Rangamati, old Tripuri capital"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "dharmanagar",
-          "name": "Dharmanagar",
-          "lonLat": [
-            92.17,
-            24.38
-          ],
-          "pop": 70400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Northern Tripura plains"
-        },
-        {
-          "id": "belonia",
-          "name": "Belonia",
-          "lonLat": [
-            91.45,
-            23.25
-          ],
-          "pop": 70400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Southern frontier with Bengal"
+          "id": "cotton",
+          "richness": 2
         }
       ],
       "landmarks": [

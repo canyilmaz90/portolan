@@ -3,59 +3,32 @@
   "id": "kolathunadu-prov",
   "name": "Kolathunadu",
   "holder": "vijayanagara",
-  "capital": "kannur",
+  "capital": "kolathunadu",
   "counties": [
     {
       "id": "kolathunadu",
       "name": "Kolathunadu",
       "terrain": "hills",
-      "capital": "kannur",
-      "towns": [
+      "seat": [
+        75.37,
+        11.87
+      ],
+      "pop": 352000,
+      "slots": 5,
+      "port": [
+        75.37,
+        11.87
+      ],
+      "resources": [
         {
-          "id": "kannur",
-          "name": "Kannur",
-          "lonLat": [
-            75.37,
-            11.87
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "spices",
-              "richness": 3
-            }
-          ],
-          "note": "Cannanore, pepper and horses"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "kasaragod",
-          "name": "Kasaragod",
-          "lonLat": [
-            74.99,
-            12.5
-          ],
-          "pop": 132000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "spices",
-              "richness": 2
-            }
-          ]
+          "id": "spices",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

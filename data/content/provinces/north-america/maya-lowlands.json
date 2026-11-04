@@ -3,130 +3,57 @@
   "id": "maya-lowlands",
   "name": "Maya Lowlands",
   "holder": null,
-  "capital": "calakmul",
+  "capital": "cehache",
   "counties": [
     {
       "id": "cehache",
       "name": "Cehache",
       "terrain": "jungle",
-      "capital": "calakmul",
-      "towns": [
-        {
-          "id": "calakmul",
-          "name": "Calakmul",
-          "lonLat": [
-            -89.81,
-            18.1
-          ],
-          "pop": 22900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Great Classic city, shrunken after the collapse"
-        },
-        {
-          "id": "xpujil",
-          "name": "Xpujil",
-          "lonLat": [
-            -89.4,
-            18.5
-          ],
-          "pop": 18400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Río Bec towers of the central Yucatán"
-        },
-        {
-          "id": "escarcega",
-          "name": "Escárcega",
-          "lonLat": [
-            -90.74,
-            18.61
-          ],
-          "pop": 11500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            },
-            {
-              "id": "rubber",
-              "richness": 1
-            }
-          ],
-          "note": "Jungle of mahogany and rubber"
-        }
+      "seat": [
+        -89.81,
+        18.1
       ],
-      "landmarks": []
+      "pop": 52800,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 4
+        },
+        {
+          "id": "maize",
+          "richness": 2
+        },
+        {
+          "id": "rubber",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "pasion",
       "name": "Pasión",
       "terrain": "jungle",
-      "capital": "ceibal-guatemala",
-      "towns": [
+      "seat": [
+        -90.06,
+        16.51
+      ],
+      "pop": 41300,
+      "slots": 5,
+      "resources": [
         {
-          "id": "ceibal-guatemala",
-          "name": "Ceibal",
-          "lonLat": [
-            -90.06,
-            16.51
-          ],
-          "pop": 22900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Usumacinta river city in its last splendors"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "piedras-negras-guatemala",
-          "name": "Piedras Negras",
-          "lonLat": [
-            -91.26,
-            17.17
-          ],
-          "pop": 18400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "cocoa",
-              "richness": 1
-            }
-          ],
-          "note": "Usumacinta Maya city of sculpted thrones"
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "cocoa",
+          "richness": 1
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

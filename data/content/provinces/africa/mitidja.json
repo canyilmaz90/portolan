@@ -3,122 +3,38 @@
   "id": "mitidja",
   "name": "Algiers and the Mitidja",
   "holder": "tlemcen",
-  "capital": "algiers-algeria",
+  "capital": "algiers",
   "counties": [
     {
       "id": "algiers",
       "name": "Algiers",
       "terrain": "hills",
-      "capital": "algiers-algeria",
-      "towns": [
+      "seat": [
+        3.06,
+        36.77
+      ],
+      "pop": 85800,
+      "slots": 8,
+      "port": [
+        3.06,
+        36.77
+      ],
+      "resources": [
         {
-          "id": "algiers-algeria",
-          "name": "Algiers",
-          "lonLat": [
-            3.06,
-            36.77
-          ],
-          "pop": 24800,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Jazair Bani Mazghanna, a small Zirid port town"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "blida",
-          "name": "Blida",
-          "lonLat": [
-            2.83,
-            36.47
-          ],
-          "pop": 18600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Gardens under the Atlas"
+          "id": "fish",
+          "richness": 2
         },
         {
-          "id": "tipaza",
-          "name": "Tipaza",
-          "lonLat": [
-            2.44,
-            36.59
-          ],
-          "pop": 15000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Ruined Roman Tipasa on the sea"
+          "id": "olive-oil",
+          "richness": 2
         },
         {
-          "id": "cherchell",
-          "name": "Cherchell",
-          "lonLat": [
-            2.19,
-            36.6
-          ],
-          "pop": 15000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Roman Caesarea, once a Mauretanian capital"
-        },
-        {
-          "id": "boumerdes",
-          "name": "Boumerdès",
-          "lonLat": [
-            3.48,
-            36.76
-          ],
-          "pop": 12400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Coastal farms east of Algiers"
+          "id": "grain",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -138,167 +54,59 @@
       "id": "chlef",
       "name": "Chlef",
       "terrain": "plains",
-      "capital": "chlef",
-      "towns": [
-        {
-          "id": "chlef",
-          "name": "Chlef",
-          "lonLat": [
-            1.33,
-            36.16
-          ],
-          "pop": 24800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Roman Castellum Tingitanum, in the Chelif plain"
-        },
-        {
-          "id": "ain-defla",
-          "name": "Aïn Defla",
-          "lonLat": [
-            2.22,
-            36.26
-          ],
-          "pop": 18600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "The upper Chelif valley"
-        },
-        {
-          "id": "miliana",
-          "name": "Miliana",
-          "lonLat": [
-            2.22,
-            36.3
-          ],
-          "pop": 18600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Mountain town above the Chelif"
-        },
-        {
-          "id": "tenes",
-          "name": "Ténès",
-          "lonLat": [
-            1.31,
-            36.51
-          ],
-          "pop": 15000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Andalusi-founded port town"
-        }
+      "seat": [
+        1.33,
+        36.16
       ],
-      "landmarks": []
+      "pop": 77000,
+      "slots": 7,
+      "port": [
+        1.31,
+        36.51
+      ],
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "cotton",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "medea",
       "name": "Médéa",
       "terrain": "plateau",
-      "capital": "medea-algeria",
-      "towns": [
-        {
-          "id": "medea-algeria",
-          "name": "Médéa",
-          "lonLat": [
-            2.75,
-            36.26
-          ],
-          "pop": 24800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Lamdiya, founded by the Zirids in the 10th century"
-        },
-        {
-          "id": "berrouaghia",
-          "name": "Berrouaghia",
-          "lonLat": [
-            2.91,
-            36.12
-          ],
-          "pop": 12400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Upland pastures"
-        },
-        {
-          "id": "ksar-el-boukhari",
-          "name": "Ksar el Boukhari",
-          "lonLat": [
-            2.75,
-            35.88
-          ],
-          "pop": 12400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Steppe edge"
-        }
+      "seat": [
+        2.75,
+        36.26
       ],
-      "landmarks": []
+      "pop": 49600,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

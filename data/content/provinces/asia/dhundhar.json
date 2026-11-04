@@ -9,66 +9,24 @@
       "id": "jaipur",
       "name": "Jaipur",
       "terrain": "plains",
-      "capital": "jaipur",
-      "towns": [
+      "seat": [
+        75.79,
+        26.91
+      ],
+      "pop": 528000,
+      "slots": 7,
+      "resources": [
         {
-          "id": "jaipur",
-          "name": "Jaipur",
-          "lonLat": [
-            75.79,
-            26.91
-          ],
-          "pop": 176000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Dhundhar, land of the Kachwaha at Amer"
+          "id": "salt",
+          "richness": 5
         },
         {
-          "id": "amer",
-          "name": "Amer",
-          "lonLat": [
-            75.85,
-            26.99
-          ],
-          "pop": 176000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Hill fort and Meena capital"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "sambhar",
-          "name": "Sambhar",
-          "lonLat": [
-            75.19,
-            26.91
-          ],
-          "pop": 176000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 5
-            }
-          ],
-          "note": "Lakeside Chauhan capital and salt works"
+          "id": "stone",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -88,52 +46,34 @@
       "id": "ranthambore",
       "name": "Ranthambore",
       "terrain": "plains",
-      "capital": "ranthambore",
-      "towns": [
-        {
-          "id": "ranthambore",
-          "name": "Ranthambore",
-          "lonLat": [
-            76.46,
-            26.02
-          ],
-          "pop": 158400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Ranastambhapura fort, Chauhan stronghold"
-        }
+      "seat": [
+        76.46,
+        26.02
       ],
-      "landmarks": []
+      "pop": 158400,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "shekhawati",
       "name": "Shekhawati",
       "terrain": "plains",
-      "capital": "shekhawati-seat",
-      "towns": [
-        {
-          "id": "shekhawati-seat",
-          "name": "Shekhawati",
-          "lonLat": [
-            75.4,
-            27.84
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        75.4,
+        27.84
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

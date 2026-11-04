@@ -3,109 +3,57 @@
   "id": "andaman-coast",
   "name": "Andaman Coast",
   "holder": "ayutthaya",
-  "capital": "phuket",
+  "capital": "phang-nga",
   "counties": [
     {
       "id": "krabi",
       "name": "Krabi",
       "terrain": "jungle",
-      "capital": "krabi",
-      "towns": [
-        {
-          "id": "krabi",
-          "name": "Krabi",
-          "lonLat": [
-            98.91,
-            8.07
-          ],
-          "pop": 13900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        98.91,
+        8.07
       ],
-      "landmarks": []
+      "pop": 13900,
+      "slots": 3,
+      "port": [
+        98.91,
+        8.07
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "phang-nga",
       "name": "Phang Nga",
       "terrain": "jungle",
-      "capital": "phuket",
-      "towns": [
-        {
-          "id": "takua-pa",
-          "name": "Takua Pa",
-          "lonLat": [
-            98.4,
-            8.87
-          ],
-          "pop": 34800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "tin",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Takkola, ancient cross-peninsula port"
-        },
-        {
-          "id": "phuket",
-          "name": "Phuket",
-          "lonLat": [
-            98.39,
-            7.88
-          ],
-          "pop": 17400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "tin",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Junkceylon, tin island"
-        },
-        {
-          "id": "phang-nga",
-          "name": "Phang Nga",
-          "lonLat": [
-            98.53,
-            8.45
-          ],
-          "pop": 13900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "tin",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        98.39,
+        7.88
       ],
-      "landmarks": []
+      "pop": 66100,
+      "slots": 6,
+      "port": [
+        98.39,
+        7.88
+      ],
+      "resources": [
+        {
+          "id": "tin",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

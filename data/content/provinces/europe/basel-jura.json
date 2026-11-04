@@ -3,121 +3,68 @@
   "id": "basel-jura",
   "name": "Basel, Jura and Neuchâtel",
   "holder": "hre",
-  "capital": "basel",
+  "capital": "basel-city",
   "counties": [
     {
       "id": "basel-city",
       "name": "Basel",
       "terrain": "hills",
-      "capital": "basel",
-      "towns": [
+      "seat": [
+        7.59,
+        47.56
+      ],
+      "pop": 67700,
+      "slots": 6,
+      "resources": [
         {
-          "id": "basel",
-          "name": "Basel",
-          "lonLat": [
-            7.59,
-            47.56
-          ],
-          "pop": 47000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Rhine bishop's city"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "liestal",
-          "name": "Liestal",
-          "lonLat": [
-            7.73,
-            47.48
-          ],
-          "pop": 20700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Ergolz valley"
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "wine",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "delemont",
       "name": "Delémont",
       "terrain": "hills",
-      "capital": "delemont-seat",
-      "towns": [
-        {
-          "id": "delemont-seat",
-          "name": "Delémont",
-          "lonLat": [
-            7.29,
-            47.32
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        7.29,
+        47.32
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "neuchatel",
       "name": "Neuchâtel",
       "terrain": "hills",
-      "capital": "neuchatel-seat",
-      "towns": [
-        {
-          "id": "neuchatel-seat",
-          "name": "Neuchâtel",
-          "lonLat": [
-            6.82,
-            47.03
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        6.82,
+        47.03
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "porrentruy",
       "name": "Porrentruy",
       "terrain": "hills",
-      "capital": "porrentruy-seat",
-      "towns": [
-        {
-          "id": "porrentruy-seat",
-          "name": "Porrentruy",
-          "lonLat": [
-            7.11,
-            47.4
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        7.11,
+        47.4
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

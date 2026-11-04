@@ -9,261 +9,99 @@
       "id": "baquba",
       "name": "Baquba",
       "terrain": "plains",
-      "capital": "baqubah",
-      "towns": [
-        {
-          "id": "baqubah",
-          "name": "Baqubah",
-          "lonLat": [
-            44.64,
-            33.75
-          ],
-          "pop": 33100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Orange and date groves"
-        },
-        {
-          "id": "khalis",
-          "name": "Khalis",
-          "lonLat": [
-            44.53,
-            33.85
-          ],
-          "pop": 22100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Canal farmland of the Diyala"
-        },
-        {
-          "id": "muqdadiyah",
-          "name": "Muqdadiyah",
-          "lonLat": [
-            44.93,
-            33.98
-          ],
-          "pop": 16600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        44.64,
+        33.75
       ],
-      "landmarks": []
+      "pop": 71800,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "khanaqin",
       "name": "Khanaqin",
       "terrain": "plains",
-      "capital": "khanaqin",
-      "towns": [
+      "seat": [
+        45.38,
+        34.35
+      ],
+      "pop": 30900,
+      "slots": 4,
+      "resources": [
         {
-          "id": "khanaqin",
-          "name": "Khanaqin",
-          "lonLat": [
-            45.38,
-            34.35
-          ],
-          "pop": 22100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "petroleum",
-              "richness": 2
-            }
-          ],
-          "note": "Trade gate to Persia"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "qasr-shirin",
-          "name": "Qasr-e Shirin",
-          "lonLat": [
-            45.59,
-            34.565
-          ],
-          "pop": 8800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Frontier fort on the Khorasan road"
+          "id": "petroleum",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "samarra",
       "name": "Samarra",
       "terrain": "plains",
-      "capital": "balad",
-      "towns": [
+      "seat": [
+        44.15,
+        34.02
+      ],
+      "pop": 27600,
+      "slots": 4,
+      "resources": [
         {
-          "id": "balad",
-          "name": "Balad",
-          "lonLat": [
-            44.15,
-            34.02
-          ],
-          "pop": 16600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "dujail",
-          "name": "Dujail",
-          "lonLat": [
-            44.23,
-            33.84
-          ],
-          "pop": 11000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "fruit",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "tikrit",
       "name": "Tikrit",
       "terrain": "plains",
-      "capital": "tikrit",
-      "towns": [
+      "seat": [
+        43.68,
+        34.6
+      ],
+      "pop": 115900,
+      "slots": 8,
+      "resources": [
         {
-          "id": "samarra",
-          "name": "Samarra",
-          "lonLat": [
-            43.87,
-            34.2
-          ],
-          "pop": 66300,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Abbasid capital of 836 to 892, now past its prime"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "tikrit",
-          "name": "Tikrit",
-          "lonLat": [
-            43.68,
-            34.6
-          ],
-          "pop": 27600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Fortress town on the Tigris"
+          "id": "petroleum",
+          "richness": 3
         },
         {
-          "id": "baiji",
-          "name": "Baiji",
-          "lonLat": [
-            43.49,
-            34.93
-          ],
-          "pop": 11000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "petroleum",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "fish",
+          "richness": 2
         },
         {
-          "id": "tuz-khurmatu-mesopotamia",
-          "name": "Tuz Khurmatu",
-          "lonLat": [
-            44.64,
-            34.88
-          ],
-          "pop": 11000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Salt springs on the road to Kirkuk"
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
         }
       ],
       "landmarks": [

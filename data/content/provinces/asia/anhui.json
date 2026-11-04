@@ -9,194 +9,36 @@
       "id": "anqing",
       "name": "Anqing",
       "terrain": "hills",
-      "capital": "anqing",
-      "towns": [
+      "seat": [
+        117.05,
+        30.53
+      ],
+      "pop": 1566800,
+      "slots": 11,
+      "resources": [
         {
-          "id": "anqing",
-          "name": "Anqing",
-          "lonLat": [
-            117.05,
-            30.53
-          ],
-          "pop": 304600,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Shu prefecture on the Yangtze"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "lu-an",
-          "name": "Lu'an",
-          "lonLat": [
-            116.52,
-            31.74
-          ],
-          "pop": 217600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "tea",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Luzhou's Dabie foothills, famed for tea"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "chizhou",
-          "name": "Chizhou",
-          "lonLat": [
-            117.49,
-            30.66
-          ],
-          "pop": 174100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "silver",
-              "richness": 3
-            },
-            {
-              "id": "tea",
-              "richness": 2
-            }
-          ],
-          "note": "Silver mines near the Yangtze"
+          "id": "tea",
+          "richness": 3
         },
         {
-          "id": "tongling",
-          "name": "Tongling",
-          "lonLat": [
-            117.93,
-            31.02
-          ],
-          "pop": 174100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Old copper-mining city"
+          "id": "silver",
+          "richness": 3
         },
         {
-          "id": "tongcheng",
-          "name": "Tongcheng",
-          "lonLat": [
-            116.95,
-            31.04
-          ],
-          "pop": 174100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "tea",
-              "richness": 2
-            }
-          ]
+          "id": "copper",
+          "richness": 3
         },
         {
-          "id": "qianshan",
-          "name": "Qianshan",
-          "lonLat": [
-            116.58,
-            30.65
-          ],
-          "pop": 152300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "tea",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Tianzhu mountain forest"
-        },
-        {
-          "id": "susong",
-          "name": "Susong",
-          "lonLat": [
-            116.13,
-            30.54
-          ],
-          "pop": 130600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Lake Longgan country"
-        },
-        {
-          "id": "yuexi",
-          "name": "Yuexi",
-          "lonLat": [
-            116.35,
-            30.82
-          ],
-          "pop": 130600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "tea",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "huoshan",
-          "name": "Huoshan",
-          "lonLat": [
-            116.33,
-            31.4
-          ],
-          "pop": 108800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "tea",
-              "richness": 3
-            }
-          ],
-          "note": "Tea hills of the Dabie"
+          "id": "timber",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -216,467 +58,123 @@
       "id": "bengbu",
       "name": "Bengbu",
       "terrain": "plains",
-      "capital": "bengbu",
-      "towns": [
-        {
-          "id": "shouxian",
-          "name": "Shouxian",
-          "lonLat": [
-            116.78,
-            32.58
-          ],
-          "pop": 261100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Shouchun, key Huai fortress on Lake Anfeng"
-        },
-        {
-          "id": "huainan",
-          "name": "Huainan",
-          "lonLat": [
-            116.99,
-            32.63
-          ],
-          "pop": 174100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Coalfield for later"
-        },
-        {
-          "id": "dingyuan",
-          "name": "Dingyuan",
-          "lonLat": [
-            117.745,
-            32.485
-          ],
-          "pop": 152300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "fengyang",
-          "name": "Fengyang",
-          "lonLat": [
-            117.56,
-            32.87
-          ],
-          "pop": 152300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Linhuai, to become the Ming founder's home"
-        },
-        {
-          "id": "guzhen",
-          "name": "Guzhen",
-          "lonLat": [
-            117.32,
-            33.315
-          ],
-          "pop": 152300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "huaiyuan",
-          "name": "Huaiyuan",
-          "lonLat": [
-            117.19,
-            32.96
-          ],
-          "pop": 130600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "bengbu",
-          "name": "Bengbu",
-          "lonLat": [
-            117.39,
-            32.92
-          ],
-          "pop": 43500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Pearl-gathering village on the Huai"
-        }
+      "seat": [
+        117.39,
+        32.92
       ],
-      "landmarks": []
+      "pop": 1066200,
+      "slots": 9,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "coal",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "flax",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "fuyang",
       "name": "Fuyang",
       "terrain": "plains",
-      "capital": "fuyang",
-      "towns": [
-        {
-          "id": "bozhou",
-          "name": "Bozhou",
-          "lonLat": [
-            115.78,
-            33.86
-          ],
-          "pop": 304600,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            }
-          ],
-          "note": "Bo, Cao Cao's home and medicine centre"
-        },
-        {
-          "id": "fuyang",
-          "name": "Fuyang",
-          "lonLat": [
-            115.81,
-            32.89
-          ],
-          "pop": 304600,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Ying prefecture"
-        },
-        {
-          "id": "taihe",
-          "name": "Taihe",
-          "lonLat": [
-            115.62,
-            33.16
-          ],
-          "pop": 195800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            }
-          ],
-          "note": "Ying river town"
-        },
-        {
-          "id": "linquan",
-          "name": "Linquan",
-          "lonLat": [
-            115.26,
-            33.06
-          ],
-          "pop": 174100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "yingshang",
-          "name": "Yingshang",
-          "lonLat": [
-            116.26,
-            32.63
-          ],
-          "pop": 174100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "guoyang",
-          "name": "Guoyang",
-          "lonLat": [
-            116.335,
-            33.51
-          ],
-          "pop": 174100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "jieshou",
-          "name": "Jieshou",
-          "lonLat": [
-            115.35,
-            33.27
-          ],
-          "pop": 152300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        115.81,
+        32.89
       ],
-      "landmarks": []
+      "pop": 1479600,
+      "slots": 10,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "silk",
+          "richness": 2
+        },
+        {
+          "id": "flax",
+          "richness": 2
+        },
+        {
+          "id": "cotton",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "hefei",
       "name": "Hefei",
       "terrain": "plains",
-      "capital": "hefei",
-      "towns": [
+      "seat": [
+        117.28,
+        31.86
+      ],
+      "pop": 435200,
+      "slots": 6,
+      "resources": [
         {
-          "id": "hefei",
-          "name": "Hefei",
-          "lonLat": [
-            117.28,
-            31.86
-          ],
-          "pop": 261100,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Luzhou, between the Huai and the Yangtze"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "chaohu",
-          "name": "Chaohu",
-          "lonLat": [
-            117.84,
-            31.615
-          ],
-          "pop": 174100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Lake Chao shore"
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "huangshan",
       "name": "Huangshan",
       "terrain": "mountains",
-      "capital": "huangshan",
-      "towns": [
+      "seat": [
+        118.34,
+        29.71
+      ],
+      "pop": 718000,
+      "slots": 8,
+      "resources": [
         {
-          "id": "huangshan",
-          "name": "Huangshan",
-          "lonLat": [
-            118.34,
-            29.71
-          ],
-          "pop": 195800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "tea",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Huizhou/She prefecture"
+          "id": "tea",
+          "richness": 3
         },
         {
-          "id": "she-county",
-          "name": "She County",
-          "lonLat": [
-            118.43,
-            29.87
-          ],
-          "pop": 195800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Ink stone and paper of Huizhou"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "xiuning",
-          "name": "Xiuning",
-          "lonLat": [
-            118.19,
-            29.79
-          ],
-          "pop": 130600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Merchants' homeland in the making"
-        },
-        {
-          "id": "qimen",
-          "name": "Qimen",
-          "lonLat": [
-            117.72,
-            29.86
-          ],
-          "pop": 108800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "tea",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Mountain tea"
-        },
-        {
-          "id": "jixi",
-          "name": "Jixi",
-          "lonLat": [
-            118.88,
-            30.065
-          ],
-          "pop": 87000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "tea",
-              "richness": 2
-            }
-          ]
+          "id": "stone",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -696,184 +194,71 @@
       "id": "suzhou-anhui",
       "name": "Suzhou",
       "terrain": "plains",
-      "capital": "suzhou-anhui",
-      "towns": [
-        {
-          "id": "suzhou-anhui",
-          "name": "Suzhou",
-          "lonLat": [
-            116.97,
-            33.64
-          ],
-          "pop": 239400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            }
-          ],
-          "note": "Su prefecture on the Canal's Sui river"
-        },
-        {
-          "id": "xiaoxian",
-          "name": "Xiaoxian",
-          "lonLat": [
-            116.95,
-            34.18
-          ],
-          "pop": 174100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "dangshan",
-          "name": "Dangshan",
-          "lonLat": [
-            116.34,
-            34.43
-          ],
-          "pop": 152300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "huaibei",
-          "name": "Huaibei",
-          "lonLat": [
-            116.8,
-            33.96
-          ],
-          "pop": 130600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Coal beneath the plain"
-        }
+      "seat": [
+        116.97,
+        33.64
       ],
-      "landmarks": []
+      "pop": 696400,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "coal",
+          "richness": 3
+        },
+        {
+          "id": "flax",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "wuhu",
       "name": "Wuhu",
       "terrain": "plains",
-      "capital": "wuhu",
-      "towns": [
-        {
-          "id": "wuhu",
-          "name": "Wuhu",
-          "lonLat": [
-            118.38,
-            31.34
-          ],
-          "pop": 304600,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Yangtze rice port"
-        },
-        {
-          "id": "xuancheng",
-          "name": "Xuancheng",
-          "lonLat": [
-            118.76,
-            30.95
-          ],
-          "pop": 304600,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            }
-          ],
-          "note": "Xuan prefecture, ink and paper"
-        },
-        {
-          "id": "dangtu",
-          "name": "Dangtu",
-          "lonLat": [
-            118.5,
-            31.55
-          ],
-          "pop": 174100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 3
-            }
-          ],
-          "note": "Iron mines"
-        },
-        {
-          "id": "ningguo",
-          "name": "Ningguo",
-          "lonLat": [
-            118.98,
-            30.63
-          ],
-          "pop": 130600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "tea",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        118.38,
+        31.34
       ],
-      "landmarks": []
+      "pop": 913900,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "silk",
+          "richness": 2
+        },
+        {
+          "id": "tea",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

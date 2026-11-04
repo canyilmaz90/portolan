@@ -9,867 +9,353 @@
       "id": "alencon",
       "name": "Alençon",
       "terrain": "hills",
-      "capital": "alencon",
-      "towns": [
-        {
-          "id": "sees",
-          "name": "Sées",
-          "lonLat": [
-            0.17,
-            48.61
-          ],
-          "pop": 32200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Bishopric"
-        },
-        {
-          "id": "alencon",
-          "name": "Alençon",
-          "lonLat": [
-            0.09,
-            48.43
-          ],
-          "pop": 24100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "mortagne",
-          "name": "Mortagne",
-          "lonLat": [
-            0.55,
-            48.52
-          ],
-          "pop": 16000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "horses",
-              "richness": 5
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Perche"
-        },
-        {
-          "id": "laigle",
-          "name": "L'Aigle",
-          "lonLat": [
-            0.63,
-            48.76
-          ],
-          "pop": 12900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        0.09,
+        48.43
       ],
-      "landmarks": []
+      "pop": 85200,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "horses",
+          "richness": 5
+        },
+        {
+          "id": "iron",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "argentan",
       "name": "Argentan",
       "terrain": "hills",
-      "capital": "argentan",
-      "towns": [
-        {
-          "id": "argentan",
-          "name": "Argentan",
-          "lonLat": [
-            -0.02,
-            48.75
-          ],
-          "pop": 24100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "horses",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "domfront",
-          "name": "Domfront",
-          "lonLat": [
-            -0.65,
-            48.59
-          ],
-          "pop": 19300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "flers",
-          "name": "Flers",
-          "lonLat": [
-            -0.57,
-            48.75
-          ],
-          "pop": 8100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        -0.02,
+        48.75
       ],
-      "landmarks": []
+      "pop": 51500,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "horses",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "avranches",
       "name": "Avranches",
       "terrain": "hills",
-      "capital": "avranches",
-      "towns": [
-        {
-          "id": "avranches",
-          "name": "Avranches",
-          "lonLat": [
-            -1.36,
-            48.69
-          ],
-          "pop": 32200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "mont-saint-michel",
-          "name": "Mont-Saint-Michel",
-          "lonLat": [
-            -1.51,
-            48.635
-          ],
-          "pop": 24100,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Monastery on the tidal island"
-        },
-        {
-          "id": "granville",
-          "name": "Granville",
-          "lonLat": [
-            -1.6,
-            48.845
-          ],
-          "pop": 8100,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        -1.36,
+        48.69
       ],
-      "landmarks": []
+      "pop": 64400,
+      "slots": 6,
+      "port": [
+        -1.36,
+        48.69
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "bernay",
       "name": "Bernay",
       "terrain": "plains",
-      "capital": "bernay",
-      "towns": [
+      "seat": [
+        0.6,
+        49.09
+      ],
+      "pop": 48200,
+      "slots": 5,
+      "resources": [
         {
-          "id": "bernay",
-          "name": "Bernay",
-          "lonLat": [
-            0.6,
-            49.09
-          ],
-          "pop": 24100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "pont-audemer",
-          "name": "Pont-Audemer",
-          "lonLat": [
-            0.51,
-            49.35
-          ],
-          "pop": 24100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "caen",
       "name": "Caen",
       "terrain": "plains",
-      "capital": "caen",
-      "towns": [
-        {
-          "id": "caen",
-          "name": "Caen",
-          "lonLat": [
-            -0.37,
-            49.18
-          ],
-          "pop": 48200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "stone",
-              "richness": 4
-            }
-          ]
-        },
-        {
-          "id": "falaise",
-          "name": "Falaise",
-          "lonLat": [
-            -0.2,
-            48.9
-          ],
-          "pop": 24100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "William's birthplace"
-        },
-        {
-          "id": "bayeux",
-          "name": "Bayeux",
-          "lonLat": [
-            -0.7,
-            49.28
-          ],
-          "pop": 14200,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Bishopric"
-        },
-        {
-          "id": "port-en-bessin",
-          "name": "Port-en-Bessin",
-          "lonLat": [
-            -0.75,
-            49.35
-          ],
-          "pop": 12900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            }
-          ]
-        },
-        {
-          "id": "vire",
-          "name": "Vire",
-          "lonLat": [
-            -0.89,
-            48.84
-          ],
-          "pop": 12900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        -0.37,
+        49.18
       ],
-      "landmarks": []
+      "pop": 112300,
+      "slots": 8,
+      "port": [
+        -0.75,
+        49.35
+      ],
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "stone",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "cherbourg",
       "name": "Cherbourg",
       "terrain": "hills",
-      "capital": "valognes",
-      "towns": [
-        {
-          "id": "valognes",
-          "name": "Valognes",
-          "lonLat": [
-            -1.47,
-            49.51
-          ],
-          "pop": 32200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "cherbourg",
-          "name": "Cherbourg",
-          "lonLat": [
-            -1.62,
-            49.64
-          ],
-          "pop": 24100,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "barfleur",
-          "name": "Barfleur",
-          "lonLat": [
-            -1.26,
-            49.67
-          ],
-          "pop": 24100,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            }
-          ]
-        }
+      "seat": [
+        -1.47,
+        49.51
       ],
-      "landmarks": []
+      "pop": 80400,
+      "slots": 6,
+      "port": [
+        -1.62,
+        49.64
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "dieppe",
       "name": "Dieppe",
       "terrain": "plains",
-      "capital": "eu",
-      "towns": [
+      "seat": [
+        1.415,
+        50.045
+      ],
+      "pop": 72300,
+      "slots": 5,
+      "port": [
+        1.415,
+        50.045
+      ],
+      "resources": [
         {
-          "id": "eu",
-          "name": "Eu",
-          "lonLat": [
-            1.415,
-            50.045
-          ],
-          "pop": 40100,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ]
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "dieppe",
-          "name": "Dieppe",
-          "lonLat": [
-            1.08,
-            49.93
-          ],
-          "pop": 32200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            }
-          ]
+          "id": "grain",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "evreux",
       "name": "Évreux",
       "terrain": "plains",
-      "capital": "evreux",
-      "towns": [
-        {
-          "id": "evreux",
-          "name": "Évreux",
-          "lonLat": [
-            1.15,
-            49.02
-          ],
-          "pop": 48200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "les-andelys",
-          "name": "Les Andelys",
-          "lonLat": [
-            1.41,
-            49.24
-          ],
-          "pop": 24100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "louviers",
-          "name": "Louviers",
-          "lonLat": [
-            1.17,
-            49.21
-          ],
-          "pop": 19300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "vernon",
-          "name": "Vernon",
-          "lonLat": [
-            1.49,
-            49.09
-          ],
-          "pop": 19300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "verneuil",
-          "name": "Verneuil",
-          "lonLat": [
-            0.93,
-            48.74
-          ],
-          "pop": 16000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        1.15,
+        49.02
       ],
-      "landmarks": []
+      "pop": 126900,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "le-havre",
       "name": "Le Havre",
       "terrain": "plains",
-      "capital": "fecamp",
-      "towns": [
+      "seat": [
+        0.37,
+        49.76
+      ],
+      "pop": 56300,
+      "slots": 5,
+      "port": [
+        0.37,
+        49.76
+      ],
+      "resources": [
         {
-          "id": "fecamp",
-          "name": "Fécamp",
-          "lonLat": [
-            0.37,
-            49.76
-          ],
-          "pop": 48200,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Ducal abbey"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "le-havre",
-          "name": "Le Havre",
-          "lonLat": [
-            0.115,
-            49.49
-          ],
-          "pop": 8100,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ]
+          "id": "salt",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "lisieux",
       "name": "Lisieux",
       "terrain": "plains",
-      "capital": "lisieux",
-      "towns": [
-        {
-          "id": "lisieux",
-          "name": "Lisieux",
-          "lonLat": [
-            0.23,
-            49.15
-          ],
-          "pop": 56300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Bishopric"
-        },
-        {
-          "id": "honfleur",
-          "name": "Honfleur",
-          "lonLat": [
-            0.23,
-            49.42
-          ],
-          "pop": 19300,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "cabourg",
-          "name": "Cabourg",
-          "lonLat": [
-            -0.12,
-            49.29
-          ],
-          "pop": 12900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        0.23,
+        49.15
       ],
-      "landmarks": []
+      "pop": 88500,
+      "slots": 6,
+      "port": [
+        0.23,
+        49.42
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "rouen",
       "name": "Rouen",
       "terrain": "plains",
-      "capital": "rouen",
-      "towns": [
-        {
-          "id": "rouen",
-          "name": "Rouen",
-          "lonLat": [
-            1.1,
-            49.44
-          ],
-          "pop": 42700,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 3
-            }
-          ],
-          "note": "Capital of the dukes of Normandy"
-        },
-        {
-          "id": "jumieges",
-          "name": "Jumièges",
-          "lonLat": [
-            0.82,
-            49.43
-          ],
-          "pop": 32200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Abbey"
-        },
-        {
-          "id": "saint-wandrille",
-          "name": "Saint-Wandrille",
-          "lonLat": [
-            0.76,
-            49.52
-          ],
-          "pop": 24100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "caudebec",
-          "name": "Caudebec",
-          "lonLat": [
-            0.73,
-            49.52
-          ],
-          "pop": 12900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        1.1,
+        49.44
       ],
-      "landmarks": []
+      "pop": 111900,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "saint-lo",
       "name": "Saint-Lô",
       "terrain": "hills",
-      "capital": "coutances",
-      "towns": [
+      "seat": [
+        -1.44,
+        49.05
+      ],
+      "pop": 88500,
+      "slots": 5,
+      "resources": [
         {
-          "id": "coutances",
-          "name": "Coutances",
-          "lonLat": [
-            -1.44,
-            49.05
-          ],
-          "pop": 56300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Bishopric"
+          "id": "livestock",
+          "richness": 4
         },
         {
-          "id": "saint-lo",
-          "name": "Saint-Lô",
-          "lonLat": [
-            -1.09,
-            49.12
-          ],
-          "pop": 32200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 4
-            }
-          ]
+          "id": "grain",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

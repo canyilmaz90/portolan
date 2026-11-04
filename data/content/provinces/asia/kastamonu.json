@@ -9,48 +9,24 @@
       "id": "kastamonu",
       "name": "Kastamonu",
       "terrain": "mountains",
-      "capital": "kastamonu",
-      "towns": [
+      "seat": [
+        33.78,
+        41.38
+      ],
+      "pop": 27100,
+      "slots": 5,
+      "resources": [
         {
-          "id": "kastamonu",
-          "name": "Kastamonu",
-          "lonLat": [
-            33.78,
-            41.38
-          ],
-          "pop": 21100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Kastamon, home of the Komnenos family"
+          "id": "timber",
+          "richness": 2
         },
         {
-          "id": "arac",
-          "name": "Araç",
-          "lonLat": [
-            33.33,
-            41.24
-          ],
-          "pop": 6000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -70,28 +46,24 @@
       "id": "cide",
       "name": "Cide",
       "terrain": "mountains",
-      "capital": "cide",
-      "towns": [
+      "seat": [
+        33,
+        41.89
+      ],
+      "pop": 6000,
+      "slots": 3,
+      "port": [
+        33,
+        41.89
+      ],
+      "resources": [
         {
-          "id": "cide",
-          "name": "Cide",
-          "lonLat": [
-            33,
-            41.89
-          ],
-          "pop": 6000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
       ]
     },
@@ -99,69 +71,24 @@
       "id": "borlu",
       "name": "Taraklı Borlu",
       "terrain": "mountains",
-      "capital": "safranbolu",
-      "towns": [
+      "seat": [
+        32.69,
+        41.25
+      ],
+      "pop": 23400,
+      "slots": 5,
+      "resources": [
         {
-          "id": "safranbolu",
-          "name": "Safranbolu",
-          "lonLat": [
-            32.69,
-            41.25
-          ],
-          "pop": 11400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Theodoroupolis, a market town in a gorge"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "karabuk",
-          "name": "Karabük",
-          "lonLat": [
-            32.62,
-            41.2
-          ],
-          "pop": 6000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "A hamlet; iron lies in the hills"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "yenice",
-          "name": "Yenice",
-          "lonLat": [
-            32.33,
-            41.2
-          ],
-          "pop": 6000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 1
-            }
-          ]
+          "id": "iron",
+          "richness": 2
         }
       ]
     },
@@ -169,28 +96,20 @@
       "id": "taskopru",
       "name": "Taşköprü",
       "terrain": "mountains",
-      "capital": "taskopru",
-      "towns": [
+      "seat": [
+        34.21,
+        41.51
+      ],
+      "pop": 11400,
+      "slots": 3,
+      "resources": [
         {
-          "id": "taskopru",
-          "name": "Taşköprü",
-          "lonLat": [
-            34.21,
-            41.51
-          ],
-          "pop": 11400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Pompeiopolis"
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -210,28 +129,20 @@
       "id": "tosya",
       "name": "Tosya",
       "terrain": "mountains",
-      "capital": "tosya",
-      "towns": [
+      "seat": [
+        34.04,
+        41.01
+      ],
+      "pop": 11400,
+      "slots": 3,
+      "resources": [
         {
-          "id": "tosya",
-          "name": "Tosya",
-          "lonLat": [
-            34.04,
-            41.01
-          ],
-          "pop": 11400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Rice and grain valley"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
         }
       ]
     },
@@ -239,29 +150,24 @@
       "id": "inebolu",
       "name": "İnebolu",
       "terrain": "mountains",
-      "capital": "inebolu",
-      "towns": [
+      "seat": [
+        33.76,
+        41.98
+      ],
+      "pop": 9200,
+      "slots": 3,
+      "port": [
+        33.76,
+        41.98
+      ],
+      "resources": [
         {
-          "id": "inebolu",
-          "name": "İnebolu",
-          "lonLat": [
-            33.76,
-            41.98
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Ionopolis, a Black Sea harbor"
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
       ]
     }

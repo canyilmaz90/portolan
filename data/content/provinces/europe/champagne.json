@@ -9,523 +9,226 @@
       "id": "bar-sur-aube",
       "name": "Bar-sur-Aube",
       "terrain": "plains",
-      "capital": "bar-sur-aube",
-      "towns": [
-        {
-          "id": "bar-sur-aube",
-          "name": "Bar-sur-Aube",
-          "lonLat": [
-            4.71,
-            48.23
-          ],
-          "pop": 38300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Future fair-town of Champagne"
-        },
-        {
-          "id": "brienne",
-          "name": "Brienne",
-          "lonLat": [
-            4.53,
-            48.39
-          ],
-          "pop": 19700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Count's castle"
-        },
-        {
-          "id": "clairvaux",
-          "name": "Clairvaux",
-          "lonLat": [
-            4.79,
-            48.15
-          ],
-          "pop": 7700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Valley later home of a great Cistercian abbey"
-        }
+      "seat": [
+        4.71,
+        48.23
       ],
-      "landmarks": []
+      "pop": 65700,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "chalons",
       "name": "Châlons",
       "terrain": "plains",
-      "capital": "chalons-en-champagne",
-      "towns": [
-        {
-          "id": "chalons-en-champagne",
-          "name": "Châlons-en-Champagne",
-          "lonLat": [
-            4.37,
-            48.96
-          ],
-          "pop": 69000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Châlons-sur-Marne, bishop's city"
-        },
-        {
-          "id": "vitry-le-francois",
-          "name": "Vitry-le-François",
-          "lonLat": [
-            4.58,
-            48.73
-          ],
-          "pop": 23000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Marne plains"
-        },
-        {
-          "id": "sainte-menehould",
-          "name": "Sainte-Menehould",
-          "lonLat": [
-            4.9,
-            49.09
-          ],
-          "pop": 23000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Argonne forest edge"
-        }
+      "seat": [
+        4.37,
+        48.96
       ],
-      "landmarks": []
+      "pop": 115000,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "charleville",
       "name": "Charleville",
       "terrain": "forest",
-      "capital": "charleville",
-      "towns": [
-        {
-          "id": "sedan",
-          "name": "Sedan",
-          "lonLat": [
-            4.94,
-            49.7
-          ],
-          "pop": 23000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Meuse crossing and early fortress"
-        },
-        {
-          "id": "mouzon",
-          "name": "Mouzon",
-          "lonLat": [
-            5.07,
-            49.6
-          ],
-          "pop": 23000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Meuse market town"
-        },
-        {
-          "id": "charleville",
-          "name": "Charleville",
-          "lonLat": [
-            4.72,
-            49.77
-          ],
-          "pop": 12000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Meuse valley, not yet founded as a town"
-        }
+      "seat": [
+        4.72,
+        49.77
       ],
-      "landmarks": []
+      "pop": 58000,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "chaumont",
       "name": "Chaumont",
       "terrain": "hills",
-      "capital": "chaumont",
-      "towns": [
+      "seat": [
+        5.14,
+        48.11
+      ],
+      "pop": 84400,
+      "slots": 6,
+      "resources": [
         {
-          "id": "langres",
-          "name": "Langres",
-          "lonLat": [
-            5.34,
-            47.86
-          ],
-          "pop": 53700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Bishopric on its hill, knifemakers"
+          "id": "iron",
+          "richness": 3
         },
         {
-          "id": "chaumont",
-          "name": "Chaumont",
-          "lonLat": [
-            5.14,
-            48.11
-          ],
-          "pop": 30700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Count's castle on the Marne"
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "reims",
       "name": "Reims",
       "terrain": "plains",
-      "capital": "reims",
-      "towns": [
+      "seat": [
+        4.03,
+        49.26
+      ],
+      "pop": 184000,
+      "slots": 6,
+      "resources": [
         {
-          "id": "reims",
-          "name": "Reims",
-          "lonLat": [
-            4.03,
-            49.26
-          ],
-          "pop": 153300,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Coronation city of the French kings"
+          "id": "wine",
+          "richness": 3
         },
         {
-          "id": "epernay",
-          "name": "Épernay",
-          "lonLat": [
-            3.96,
-            49.04
-          ],
-          "pop": 30700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Wine hills on the Marne"
+          "id": "grain",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "rethel",
       "name": "Rethel",
       "terrain": "forest",
-      "capital": "rethel",
-      "towns": [
+      "seat": [
+        4.37,
+        49.52
+      ],
+      "pop": 53700,
+      "slots": 5,
+      "resources": [
         {
-          "id": "rethel",
-          "name": "Rethel",
-          "lonLat": [
-            4.37,
-            49.52
-          ],
-          "pop": 30700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "County seat on the Aisne"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "vouziers",
-          "name": "Vouziers",
-          "lonLat": [
-            4.7,
-            49.4
-          ],
-          "pop": 23000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Argonne village"
+          "id": "livestock",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "saint-dizier",
       "name": "Saint-Dizier",
       "terrain": "hills",
-      "capital": "saint-dizier",
-      "towns": [
-        {
-          "id": "saint-dizier",
-          "name": "Saint-Dizier",
-          "lonLat": [
-            4.95,
-            48.64
-          ],
-          "pop": 30700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Marne ironworks"
-        },
-        {
-          "id": "joinville",
-          "name": "Joinville",
-          "lonLat": [
-            5.14,
-            48.44
-          ],
-          "pop": 23000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 3
-            }
-          ],
-          "note": "Seat of the Joinville lords"
-        },
-        {
-          "id": "montier-en-der",
-          "name": "Montier-en-Der",
-          "lonLat": [
-            4.77,
-            48.48
-          ],
-          "pop": 15300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Abbey amid the Der forest"
-        }
+      "seat": [
+        4.95,
+        48.64
       ],
-      "landmarks": []
+      "pop": 69000,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "iron",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "sezanne",
       "name": "Sézanne",
       "terrain": "plains",
-      "capital": "sezanne",
-      "towns": [
-        {
-          "id": "sezanne",
-          "name": "Sézanne",
-          "lonLat": [
-            3.72,
-            48.72
-          ],
-          "pop": 23000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 1
-            }
-          ],
-          "note": "Fair-town of the southern Marne"
-        }
+      "seat": [
+        3.72,
+        48.72
       ],
-      "landmarks": []
+      "pop": 23000,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "troyes",
       "name": "Troyes",
       "terrain": "plains",
-      "capital": "troyes",
-      "towns": [
+      "seat": [
+        4.08,
+        48.3
+      ],
+      "pop": 115000,
+      "slots": 6,
+      "resources": [
         {
-          "id": "troyes",
-          "name": "Troyes",
-          "lonLat": [
-            4.08,
-            48.3
-          ],
-          "pop": 92000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Count of Champagne's capital, soon of great fairs"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "nogent-sur-seine",
-          "name": "Nogent-sur-Seine",
-          "lonLat": [
-            3.5,
-            48.49
-          ],
-          "pop": 23000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Seine meadows"
+          "id": "wool",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 1
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

@@ -9,73 +9,30 @@
       "id": "hami",
       "name": "Hami",
       "terrain": "desert",
-      "capital": "hami",
-      "towns": [
-        {
-          "id": "hami",
-          "name": "Hami",
-          "lonLat": [
-            93.51,
-            42.82
-          ],
-          "pop": 80700,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 5
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Kumul, melon land and oasis route"
-        },
-        {
-          "id": "barkol",
-          "name": "Barkol",
-          "lonLat": [
-            93,
-            43.6
-          ],
-          "pop": 20200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 3
-            }
-          ],
-          "note": "Pastures north of the Tianshan"
-        },
-        {
-          "id": "yiwu",
-          "name": "Yiwu",
-          "lonLat": [
-            94.7,
-            43.25
-          ],
-          "pop": 20200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Eastern Tianshan oasis"
-        }
+      "seat": [
+        93.51,
+        42.82
       ],
-      "landmarks": []
+      "pop": 121100,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "fruit",
+          "richness": 5
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "horses",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

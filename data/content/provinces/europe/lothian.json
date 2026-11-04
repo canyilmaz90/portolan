@@ -3,289 +3,73 @@
   "id": "lothian",
   "name": "Lothian and the Borders",
   "holder": "scotland",
-  "capital": "edinburgh",
+  "capital": "lothian",
   "counties": [
     {
       "id": "borders",
       "name": "Borders",
       "terrain": "hills",
-      "capital": "melrose",
-      "towns": [
-        {
-          "id": "melrose",
-          "name": "Melrose",
-          "lonLat": [
-            -2.72,
-            55.6
-          ],
-          "pop": 8300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Old Melrose monastery of St Cuthbert's youth"
-        },
-        {
-          "id": "kelso",
-          "name": "Kelso",
-          "lonLat": [
-            -2.43,
-            55.6
-          ],
-          "pop": 6700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Tweed meets Teviot"
-        },
-        {
-          "id": "jedburgh",
-          "name": "Jedburgh",
-          "lonLat": [
-            -2.55,
-            55.48
-          ],
-          "pop": 6700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 3
-            }
-          ],
-          "note": "Jed Water valley"
-        },
-        {
-          "id": "peebles",
-          "name": "Peebles",
-          "lonLat": [
-            -3.19,
-            55.65
-          ],
-          "pop": 5000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Upper Tweed"
-        },
-        {
-          "id": "hawick",
-          "name": "Hawick",
-          "lonLat": [
-            -2.78,
-            55.42
-          ],
-          "pop": 5000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Teviot valley"
-        },
-        {
-          "id": "coldingham",
-          "name": "Coldingham",
-          "lonLat": [
-            -2.15,
-            55.9
-          ],
-          "pop": 5000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "St Ebba's monastery by the sea"
-        }
+      "seat": [
+        -2.72,
+        55.6
       ],
-      "landmarks": []
+      "pop": 36700,
+      "slots": 9,
+      "port": [
+        -2.15,
+        55.9
+      ],
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "lothian",
       "name": "Lothian",
       "terrain": "plains",
-      "capital": "edinburgh",
-      "towns": [
-        {
-          "id": "haddington",
-          "name": "Haddington",
-          "lonLat": [
-            -2.78,
-            55.96
-          ],
-          "pop": 9900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "East Lothian's grainlands"
-        },
-        {
-          "id": "edinburgh",
-          "name": "Edinburgh",
-          "lonLat": [
-            -3.19,
-            55.95
-          ],
-          "pop": 8300,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Din Eidyn, held by the Scots since 954"
-        },
-        {
-          "id": "dunbar",
-          "name": "Dunbar",
-          "lonLat": [
-            -2.52,
-            56
-          ],
-          "pop": 6700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 4
-            }
-          ],
-          "note": "Fortified shore of the Forth"
-        },
-        {
-          "id": "linlithgow",
-          "name": "Linlithgow",
-          "lonLat": [
-            -3.6,
-            55.98
-          ],
-          "pop": 6700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 2
-            }
-          ],
-          "note": "Loch and royal manor"
-        },
-        {
-          "id": "musselburgh",
-          "name": "Musselburgh",
-          "lonLat": [
-            -3.05,
-            55.94
-          ],
-          "pop": 6700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Esk mouth"
-        },
-        {
-          "id": "dalkeith",
-          "name": "Dalkeith",
-          "lonLat": [
-            -3.07,
-            55.89
-          ],
-          "pop": 5900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 2
-            }
-          ],
-          "note": "Midlothian coalfields"
-        }
+      "seat": [
+        -3.19,
+        55.95
       ],
-      "landmarks": []
+      "pop": 44200,
+      "slots": 9,
+      "port": [
+        -3.19,
+        55.95
+      ],
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "coal",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

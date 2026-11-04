@@ -3,302 +3,144 @@
   "id": "western-hungary",
   "name": "Western Hungary",
   "holder": "hungary",
-  "capital": "eisenstadt",
+  "capital": "neusiedl",
   "counties": [
     {
       "id": "bruck-leitha",
       "name": "Bruck an der Leitha",
       "terrain": "plains",
-      "capital": "hainburg",
-      "towns": [
-        {
-          "id": "hainburg",
-          "name": "Hainburg",
-          "lonLat": [
-            16.94,
-            48.15
-          ],
-          "pop": 30100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Hungarian border gate"
-        }
+      "seat": [
+        16.94,
+        48.15
       ],
-      "landmarks": []
+      "pop": 30100,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "feldbach",
       "name": "Feldbach",
       "terrain": "plains",
-      "capital": "feldbach-seat",
-      "towns": [
-        {
-          "id": "feldbach-seat",
-          "name": "Feldbach",
-          "lonLat": [
-            15.84,
-            46.88
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        15.84,
+        46.88
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "hartberg",
       "name": "Hartberg",
       "terrain": "mountains",
-      "capital": "furstenfeld",
-      "towns": [
-        {
-          "id": "furstenfeld",
-          "name": "Fürstenfeld",
-          "lonLat": [
-            16.08,
-            47.04
-          ],
-          "pop": 24400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Eastern border"
-        }
+      "seat": [
+        16.08,
+        47.04
       ],
-      "landmarks": []
+      "pop": 24400,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "mistelbach",
       "name": "Mistelbach",
       "terrain": "plains",
-      "capital": "mistelbach-seat",
-      "towns": [
-        {
-          "id": "mistelbach-seat",
-          "name": "Mistelbach",
-          "lonLat": [
-            16.66,
-            48.56
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        16.66,
+        48.56
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "murska-sobota",
       "name": "Murska Sobota",
       "terrain": "plains",
-      "capital": "murska-sobota",
-      "towns": [
+      "seat": [
+        16.16,
+        46.66
+      ],
+      "pop": 41300,
+      "slots": 4,
+      "resources": [
         {
-          "id": "murska-sobota",
-          "name": "Murska Sobota",
-          "lonLat": [
-            16.16,
-            46.66
-          ],
-          "pop": 22500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "lendava",
-          "name": "Lendava",
-          "lonLat": [
-            16.46,
-            46.56
-          ],
-          "pop": 18800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "wine",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "neusiedl",
       "name": "Neusiedl",
       "terrain": "plains",
-      "capital": "eisenstadt",
-      "towns": [
-        {
-          "id": "eisenstadt",
-          "name": "Eisenstadt",
-          "lonLat": [
-            16.52,
-            47.85
-          ],
-          "pop": 18800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Western Hungarian border country"
-        },
-        {
-          "id": "neusiedl-am-see",
-          "name": "Neusiedl am See",
-          "lonLat": [
-            16.84,
-            47.95
-          ],
-          "pop": 18800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Steppe lake with reedbeds"
-        },
-        {
-          "id": "mattersburg",
-          "name": "Mattersburg",
-          "lonLat": [
-            16.4,
-            47.74
-          ],
-          "pop": 18800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Rosalia foothills"
-        },
-        {
-          "id": "rust",
-          "name": "Rust",
-          "lonLat": [
-            16.67,
-            47.8
-          ],
-          "pop": 11300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Lakeside vines"
-        }
+      "seat": [
+        16.52,
+        47.85
       ],
-      "landmarks": []
+      "pop": 67700,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "wine",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "oberwart",
       "name": "Oberwart",
       "terrain": "plains",
-      "capital": "oberwart",
-      "towns": [
+      "seat": [
+        16.2,
+        47.29
+      ],
+      "pop": 37600,
+      "slots": 5,
+      "resources": [
         {
-          "id": "oberwart",
-          "name": "Oberwart",
-          "lonLat": [
-            16.2,
-            47.29
-          ],
-          "pop": 18800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Frontier settlements of the Hungarian border guards"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "gussing",
-          "name": "Güssing",
-          "lonLat": [
-            16.32,
-            47.06
-          ],
-          "pop": 18800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Frontier castle on a volcanic cone"
+          "id": "livestock",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

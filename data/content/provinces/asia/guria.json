@@ -3,77 +3,38 @@
   "id": "guria",
   "name": "Guria",
   "holder": "guria",
-  "capital": "batumi",
+  "capital": "guria",
   "counties": [
     {
       "id": "guria",
       "name": "Guria",
       "terrain": "mountains",
-      "capital": "batumi",
-      "towns": [
+      "seat": [
+        41.64,
+        41.64
+      ],
+      "pop": 28500,
+      "slots": 6,
+      "port": [
+        41.64,
+        41.64
+      ],
+      "resources": [
         {
-          "id": "batumi",
-          "name": "Batumi",
-          "lonLat": [
-            41.64,
-            41.64
-          ],
-          "pop": 11400,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Batis, a small harbor on the Black Sea"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "khelvachauri",
-          "name": "Khelvachauri",
-          "lonLat": [
-            41.6,
-            41.58
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ]
+          "id": "fish",
+          "richness": 2
         },
         {
-          "id": "kobuleti",
-          "name": "Kobuleti",
-          "lonLat": [
-            41.78,
-            41.82
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Tea-less groves and fishing shore"
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 1
         }
       ],
       "landmarks": [

@@ -9,92 +9,68 @@
       "id": "male",
       "name": "Malé Atolls",
       "terrain": "plains",
-      "capital": "male",
-      "towns": [
-        {
-          "id": "male",
-          "name": "Malé",
-          "lonLat": [
-            73.51,
-            4.18
-          ],
-          "pop": 70400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "pearls",
-              "richness": 1
-            }
-          ],
-          "note": "Seat of the Dhivehi kings; Buddhist until the 1100s"
-        }
+      "seat": [
+        73.51,
+        4.18
       ],
-      "landmarks": []
+      "pop": 70400,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "pearls",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "northern-atolls",
       "name": "Northern Atolls",
       "terrain": "plains",
-      "capital": "funadhoo",
-      "towns": [
-        {
-          "id": "funadhoo",
-          "name": "Funadhoo",
-          "lonLat": [
-            73.11,
-            6.46
-          ],
-          "pop": 26400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Shaviyani, northern atolls"
-        }
+      "seat": [
+        73.11,
+        6.46
       ],
-      "landmarks": []
+      "pop": 26400,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "southern-atolls",
       "name": "Southern Atolls",
       "terrain": "plains",
-      "capital": "thinadhoo",
-      "towns": [
-        {
-          "id": "thinadhoo",
-          "name": "Thinadhoo",
-          "lonLat": [
-            72.99,
-            0.52
-          ],
-          "pop": 26400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Southern atolls"
-        }
+      "seat": [
+        72.99,
+        0.52
       ],
-      "landmarks": []
+      "pop": 26400,
+      "slots": 3,
+      "port": [
+        72.99,
+        0.52
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

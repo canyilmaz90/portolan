@@ -3,279 +3,83 @@
   "id": "venezuela",
   "name": "Venezuela",
   "holder": null,
-  "capital": "valencia-venezuela",
+  "capital": "carabobo",
   "counties": [
     {
       "id": "anzoategui",
       "name": "Anzoátegui",
       "terrain": "plains",
-      "capital": "barcelona-venezuela",
-      "towns": [
-        {
-          "id": "barcelona-venezuela",
-          "name": "Barcelona",
-          "lonLat": [
-            -64.7,
-            10.13
-          ],
-          "pop": 23700,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Cumanagoto lands by the Neverí river"
-        },
-        {
-          "id": "puerto-la-cruz-venezuela",
-          "name": "Puerto La Cruz",
-          "lonLat": [
-            -64.63,
-            10.21
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Sheltered bay of the Cumanagoto"
-        },
-        {
-          "id": "clarines-venezuela",
-          "name": "Clarines",
-          "lonLat": [
-            -65.17,
-            9.95
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cocoa",
-              "richness": 2
-            }
-          ],
-          "note": "Foothill farms"
-        },
-        {
-          "id": "anaco-venezuela",
-          "name": "Anaco",
-          "lonLat": [
-            -64.46,
-            9.43
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "petroleum",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Savanna over rich oil fields"
-        },
-        {
-          "id": "el-tigre-venezuela",
-          "name": "El Tigre",
-          "lonLat": [
-            -64.25,
-            8.89
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "petroleum",
-              "richness": 5
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "The oil-rich Mesa de Guanipa"
-        },
-        {
-          "id": "pariaguan",
-          "name": "Pariaguán",
-          "lonLat": [
-            -64.7,
-            8.85
-          ],
-          "pop": 9500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Llanos fringe toward the Orinoco"
-        }
+      "seat": [
+        -64.7,
+        10.13
       ],
-      "landmarks": []
+      "pop": 90200,
+      "slots": 9,
+      "port": [
+        -64.7,
+        10.13
+      ],
+      "resources": [
+        {
+          "id": "petroleum",
+          "richness": 5
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "cocoa",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "carabobo",
       "name": "Carabobo",
       "terrain": "plains",
-      "capital": "valencia-venezuela",
-      "towns": [
+      "seat": [
+        -67.99,
+        10.16
+      ],
+      "pop": 151900,
+      "slots": 9,
+      "port": [
+        -68.2,
+        10.49
+      ],
+      "resources": [
         {
-          "id": "valencia-venezuela",
-          "name": "Valencia",
-          "lonLat": [
-            -67.99,
-            10.16
-          ],
-          "pop": 47500,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Valencioid villages on Lake Valencia"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "maracay-venezuela",
-          "name": "Maracay",
-          "lonLat": [
-            -67.6,
-            10.25
-          ],
-          "pop": 39500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Lake Valencia's eastern shore"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "san-felipe-venezuela",
-          "name": "San Felipe",
-          "lonLat": [
-            -68.74,
-            10.34
-          ],
-          "pop": 23700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Yaracuy valley farms"
+          "id": "salt",
+          "richness": 3
         },
         {
-          "id": "moron-venezuela",
-          "name": "Morón",
-          "lonLat": [
-            -68.2,
-            10.49
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Salt flats at the edge of the Falcón coast"
+          "id": "cocoa",
+          "richness": 3
         },
         {
-          "id": "puerto-cabello",
-          "name": "Puerto Cabello",
-          "lonLat": [
-            -68.01,
-            10.47
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Sheltered bay of the Caquetío coast"
-        },
-        {
-          "id": "ocumare-de-la-costa",
-          "name": "Ocumare de la Costa",
-          "lonLat": [
-            -67.77,
-            10.47
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "cocoa",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Bay of cacao groves"
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -295,596 +99,180 @@
       "id": "caracas",
       "name": "Caracas",
       "terrain": "mountains",
-      "capital": "caracas-venezuela",
-      "towns": [
-        {
-          "id": "caracas-venezuela",
-          "name": "Caracas",
-          "lonLat": [
-            -66.9,
-            10.5
-          ],
-          "pop": 23700,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Valley of the Caracas and Toromaina peoples"
-        },
-        {
-          "id": "ocumare-del-tuy",
-          "name": "Ocumare del Tuy",
-          "lonLat": [
-            -66.78,
-            10.12
-          ],
-          "pop": 23700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cocoa",
-              "richness": 2
-            }
-          ],
-          "note": "Tuy valley farms"
-        },
-        {
-          "id": "la-guaira",
-          "name": "La Guaira",
-          "lonLat": [
-            -66.93,
-            10.6
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Coast below the Ávila range"
-        },
-        {
-          "id": "los-teques",
-          "name": "Los Teques",
-          "lonLat": [
-            -67.04,
-            10.34
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "gold",
-              "richness": 1
-            }
-          ],
-          "note": "Teque lands in the coastal range"
-        },
-        {
-          "id": "guatire",
-          "name": "Guatire",
-          "lonLat": [
-            -66.54,
-            10.47
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Fertile valley east of Caracas"
-        },
-        {
-          "id": "higuerote",
-          "name": "Higuerote",
-          "lonLat": [
-            -66.105,
-            10.48
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "cocoa",
-              "richness": 2
-            }
-          ],
-          "note": "Fishers and cacao growers of Barlovento"
-        }
+      "seat": [
+        -66.9,
+        10.5
       ],
-      "landmarks": []
+      "pop": 107500,
+      "slots": 9,
+      "port": [
+        -66.93,
+        10.6
+      ],
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "cocoa",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "gold",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "delta-amacuro",
       "name": "Delta Amacuro",
       "terrain": "marsh",
-      "capital": "tucupita-venezuela",
-      "towns": [
-        {
-          "id": "tucupita-venezuela",
-          "name": "Tucupita",
-          "lonLat": [
-            -62.05,
-            9.06
-          ],
-          "pop": 15800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "maize",
-              "richness": 1
-            }
-          ],
-          "note": "Warao canoe people of the Orinoco delta"
-        },
-        {
-          "id": "pedernales-venezuela",
-          "name": "Pedernales",
-          "lonLat": [
-            -62.23,
-            9.97
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Delta mouths facing the Atlantic"
-        },
-        {
-          "id": "curiapo",
-          "name": "Curiapo",
-          "lonLat": [
-            -61.5,
-            8.555
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Warao stilt settlements"
-        },
-        {
-          "id": "zacupana",
-          "name": "Zacupana",
-          "lonLat": [
-            -61.7,
-            9
-          ],
-          "pop": 9500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Palm forest and river channels"
-        }
+      "seat": [
+        -62.05,
+        9.06
       ],
-      "landmarks": []
+      "pop": 50700,
+      "slots": 7,
+      "port": [
+        -62.23,
+        9.97
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "maize",
+          "richness": 1
+        },
+        {
+          "id": "salt",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "falcon",
       "name": "Falcón",
       "terrain": "desert",
-      "capital": "coro-venezuela",
-      "towns": [
-        {
-          "id": "coro-venezuela",
-          "name": "Coro",
-          "lonLat": [
-            -69.7,
-            11.43
-          ],
-          "pop": 15800,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Caquetío town by the Paraguaná isthmus"
-        },
-        {
-          "id": "punto-fijo",
-          "name": "Punto Fijo",
-          "lonLat": [
-            -70.2,
-            11.7
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Paraguaná peninsula's fishers"
-        },
-        {
-          "id": "churuguara",
-          "name": "Churuguara",
-          "lonLat": [
-            -69.505,
-            10.7
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Sierra de San Luis uplands"
-        },
-        {
-          "id": "tucacas",
-          "name": "Tucacas",
-          "lonLat": [
-            -68.33,
-            10.8
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "pearls",
-              "richness": 1
-            }
-          ],
-          "note": "Mangrove shore of the Morrocoy coast"
-        },
-        {
-          "id": "dabajuro",
-          "name": "Dabajuro",
-          "lonLat": [
-            -70.67,
-            11.02
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Dry plain toward the Guajira"
-        },
-        {
-          "id": "chichiriviche",
-          "name": "Chichiriviche",
-          "lonLat": [
-            -68.28,
-            10.93
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Salt lagoons and mangroves"
-        }
+      "seat": [
+        -69.7,
+        11.43
       ],
-      "landmarks": []
+      "pop": 85500,
+      "slots": 9,
+      "port": [
+        -69.7,
+        11.43
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "pearls",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "lara",
       "name": "Lara",
       "terrain": "hills",
-      "capital": "barquisimeto",
-      "towns": [
-        {
-          "id": "barquisimeto",
-          "name": "Barquisimeto",
-          "lonLat": [
-            -69.32,
-            10.07
-          ],
-          "pop": 23700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Gayón and Jirajara lands of the Lara hills"
-        },
-        {
-          "id": "el-tocuyo-venezuela",
-          "name": "El Tocuyo",
-          "lonLat": [
-            -69.79,
-            9.79
-          ],
-          "pop": 23700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Tocuyo river valley"
-        },
-        {
-          "id": "quibor",
-          "name": "Quíbor",
-          "lonLat": [
-            -69.62,
-            9.92
-          ],
-          "pop": 23700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Quíbor depression, with its irrigated farms"
-        },
-        {
-          "id": "carora-venezuela",
-          "name": "Carora",
-          "lonLat": [
-            -70.08,
-            10.18
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Dry valleys of goat herders"
-        },
-        {
-          "id": "siquisique",
-          "name": "Siquisique",
-          "lonLat": [
-            -69.7,
-            10.55
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Dry hills and old salt trails"
-        }
+      "seat": [
+        -69.32,
+        10.07
       ],
-      "landmarks": []
+      "pop": 99600,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "monagas",
       "name": "Monagas",
       "terrain": "plains",
-      "capital": "maturin-venezuela",
-      "towns": [
+      "seat": [
+        -63.18,
+        9.75
+      ],
+      "pop": 80700,
+      "slots": 8,
+      "resources": [
         {
-          "id": "maturin-venezuela",
-          "name": "Maturín",
-          "lonLat": [
-            -63.18,
-            9.75
-          ],
-          "pop": 23700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Plains of the Chaima and Kariña"
+          "id": "petroleum",
+          "richness": 4
         },
         {
-          "id": "caripito",
-          "name": "Caripito",
-          "lonLat": [
-            -63.1,
-            10.13
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Forest toward Paria"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "caripe-venezuela",
-          "name": "Caripe",
-          "lonLat": [
-            -63.5,
-            10.17
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Highlands above the Guácharo cave"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "punta-de-mata",
-          "name": "Punta de Mata",
-          "lonLat": [
-            -63.63,
-            9.7
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "petroleum",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Plains with tar springs"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "temblador",
-          "name": "Temblador",
-          "lonLat": [
-            -62.7,
-            8.99
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "petroleum",
-              "richness": 3
-            }
-          ],
-          "note": "Savanna near the Orinoco delta"
+          "id": "maize",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -904,141 +292,42 @@
       "id": "sucre-venezuela",
       "name": "Sucre",
       "terrain": "hills",
-      "capital": "cumana-venezuela",
-      "towns": [
-        {
-          "id": "cumana-venezuela",
-          "name": "Cumaná",
-          "lonLat": [
-            -64.18,
-            10.46
-          ],
-          "pop": 23700,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Cumanagoto lands by the Manzanares"
-        },
-        {
-          "id": "carupano",
-          "name": "Carúpano",
-          "lonLat": [
-            -63.25,
-            10.67
-          ],
-          "pop": 19000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "cocoa",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Cacao groves on the Paria coast"
-        },
-        {
-          "id": "cariaco-venezuela",
-          "name": "Cariaco",
-          "lonLat": [
-            -63.55,
-            10.49
-          ],
-          "pop": 19000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Gulf of Cariaco farms"
-        },
-        {
-          "id": "guiria-venezuela",
-          "name": "Güiria",
-          "lonLat": [
-            -62.3,
-            10.57
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Tip of the Paria peninsula, near Trinidad"
-        },
-        {
-          "id": "araya-venezuela",
-          "name": "Araya",
-          "lonLat": [
-            -64.25,
-            10.57
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 5
-            },
-            {
-              "id": "pearls",
-              "richness": 2
-            }
-          ],
-          "note": "Araya peninsula, whose great salt pan drew sailors"
-        },
-        {
-          "id": "rio-caribe",
-          "name": "Río Caribe",
-          "lonLat": [
-            -63.12,
-            10.7
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "cocoa",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Paria coast of Kariña and Chaima fishers"
-        }
+      "seat": [
+        -64.18,
+        10.46
       ],
-      "landmarks": []
+      "pop": 102900,
+      "slots": 9,
+      "port": [
+        -64.18,
+        10.46
+      ],
+      "resources": [
+        {
+          "id": "salt",
+          "richness": 5
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "cocoa",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "pearls",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

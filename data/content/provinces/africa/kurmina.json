@@ -3,121 +3,34 @@
   "id": "kurmina",
   "name": "Timbuktu and Djenné",
   "holder": "songhai",
-  "capital": "djenne",
+  "capital": "mopti",
   "counties": [
     {
       "id": "mopti",
       "name": "Mopti",
       "terrain": "marsh",
-      "capital": "djenne",
-      "towns": [
+      "seat": [
+        -4.55,
+        13.91
+      ],
+      "pop": 89700,
+      "slots": 8,
+      "resources": [
         {
-          "id": "djenne",
-          "name": "Djenné",
-          "lonLat": [
-            -4.55,
-            13.91
-          ],
-          "pop": 44900,
-          "slots": 7,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Djenné-Djenno's heir, a market in the inland delta"
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "mopti",
-          "name": "Mopti",
-          "lonLat": [
-            -4.19,
-            14.49
-          ],
-          "pop": 14400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Confluence of the Niger and Bani"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "bandiagara",
-          "name": "Bandiagara",
-          "lonLat": [
-            -3.61,
-            14.35
-          ],
-          "pop": 14400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Cliffs of Tellem and Dogon"
+          "id": "livestock",
+          "richness": 4
         },
         {
-          "id": "douentza",
-          "name": "Douentza",
-          "lonLat": [
-            -2.95,
-            15
-          ],
-          "pop": 8800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "hombori",
-          "name": "Hombori",
-          "lonLat": [
-            -1.68,
-            15.28
-          ],
-          "pop": 7200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Great stone hills"
+          "id": "iron",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -147,67 +60,26 @@
       "id": "timbuktu",
       "name": "Timbuktu",
       "terrain": "desert",
-      "capital": "goundam",
-      "towns": [
-        {
-          "id": "goundam",
-          "name": "Goundam",
-          "lonLat": [
-            -3.67,
-            16.41
-          ],
-          "pop": 14400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Lake Faguibine's shore"
-        },
-        {
-          "id": "lere",
-          "name": "Léré",
-          "lonLat": [
-            -4.85,
-            15.65
-          ],
-          "pop": 10800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "ber",
-          "name": "Ber",
-          "lonLat": [
-            -3.74,
-            16.92
-          ],
-          "pop": 4600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        -3.67,
+        16.41
       ],
-      "landmarks": []
+      "pop": 29800,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

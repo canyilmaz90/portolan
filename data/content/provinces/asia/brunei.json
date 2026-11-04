@@ -3,198 +3,73 @@
   "id": "brunei",
   "name": "Brunei",
   "holder": "brunei",
-  "capital": "bandar-seri-begawan",
+  "capital": "brunei",
   "counties": [
     {
       "id": "brunei",
       "name": "Brunei",
       "terrain": "jungle",
-      "capital": "bandar-seri-begawan",
-      "towns": [
-        {
-          "id": "bandar-seri-begawan",
-          "name": "Bandar Seri Begawan",
-          "lonLat": [
-            114.94,
-            4.89
-          ],
-          "pop": 33900,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Poni, the Brunei River's water settlement, known to Chinese records"
-        },
-        {
-          "id": "kota-batu",
-          "name": "Kota Batu",
-          "lonLat": [
-            114.96,
-            4.9
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Old capital downstream"
-        },
-        {
-          "id": "tutong",
-          "name": "Tutong",
-          "lonLat": [
-            114.65,
-            4.8
-          ],
-          "pop": 10200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Tutong coast"
-        },
-        {
-          "id": "kuala-belait",
-          "name": "Kuala Belait",
-          "lonLat": [
-            114.19,
-            4.58
-          ],
-          "pop": 8500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "petroleum",
-              "richness": 3
-            }
-          ],
-          "note": "Seria oil field to come"
-        },
-        {
-          "id": "bangar",
-          "name": "Bangar",
-          "lonLat": [
-            115.07,
-            4.71
-          ],
-          "pop": 5100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Temburong forest"
-        }
+      "seat": [
+        114.94,
+        4.89
       ],
-      "landmarks": []
+      "pop": 71300,
+      "slots": 8,
+      "port": [
+        114.94,
+        4.89
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "petroleum",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "papar",
       "name": "Papar and Beaufort",
       "terrain": "mountains",
-      "capital": "papar",
-      "towns": [
-        {
-          "id": "papar",
-          "name": "Papar",
-          "lonLat": [
-            115.93,
-            5.73
-          ],
-          "pop": 8500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Papar river"
-        },
-        {
-          "id": "keningau",
-          "name": "Keningau",
-          "lonLat": [
-            116.16,
-            5.34
-          ],
-          "pop": 8500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Interior plain"
-        },
-        {
-          "id": "beaufort",
-          "name": "Beaufort",
-          "lonLat": [
-            115.74,
-            5.35
-          ],
-          "pop": 6800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Padas river"
-        }
+      "seat": [
+        115.93,
+        5.73
       ],
-      "landmarks": []
+      "pop": 23800,
+      "slots": 6,
+      "port": [
+        115.93,
+        5.73
+      ],
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

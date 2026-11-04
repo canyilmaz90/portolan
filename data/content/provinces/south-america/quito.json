@@ -3,97 +3,42 @@
   "id": "quito",
   "name": "Quito",
   "holder": "inca",
-  "capital": "riobamba-ecuador",
+  "capital": "chimborazo",
   "counties": [
     {
       "id": "chimborazo",
       "name": "Chimborazo",
       "terrain": "mountains",
-      "capital": "riobamba-ecuador",
-      "towns": [
+      "seat": [
+        -78.65,
+        -1.67
+      ],
+      "pop": 166100,
+      "slots": 7,
+      "resources": [
         {
-          "id": "riobamba-ecuador",
-          "name": "Riobamba",
-          "lonLat": [
-            -78.65,
-            -1.67
-          ],
-          "pop": 63300,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "Puruhá heartland under Chimborazo"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "guaranda-ecuador",
-          "name": "Guaranda",
-          "lonLat": [
-            -79,
-            -1.59
-          ],
-          "pop": 47500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Chimbo highlands with salt springs"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "alausi",
-          "name": "Alausí",
-          "lonLat": [
-            -78.84,
-            -2.2
-          ],
-          "pop": 39500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Puruhá southern highlands"
+          "id": "salt",
+          "richness": 3
         },
         {
-          "id": "banos-ecuador",
-          "name": "Baños",
-          "lonLat": [
-            -78.455,
-            -1.455
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "sugar",
-              "richness": 1
-            }
-          ],
-          "note": "Pastaza gorge farms"
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 2
+        },
+        {
+          "id": "sugar",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -113,151 +58,74 @@
       "id": "cotopaxi",
       "name": "Cotopaxi",
       "terrain": "mountains",
-      "capital": "ambato-ecuador",
-      "towns": [
+      "seat": [
+        -78.655,
+        -1.135
+      ],
+      "pop": 102900,
+      "slots": 6,
+      "resources": [
         {
-          "id": "ambato-ecuador",
-          "name": "Ambato",
-          "lonLat": [
-            -78.655,
-            -1.135
-          ],
-          "pop": 55400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Panzaleo and Puruhá fruit valleys"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "latacunga",
-          "name": "Latacunga",
-          "lonLat": [
-            -78.62,
-            -0.93
-          ],
-          "pop": 47500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Panzaleo lands in the Andean valley"
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "napo",
       "name": "Napo",
       "terrain": "mountains",
-      "capital": "tena-ecuador",
-      "towns": [
+      "seat": [
+        -77.81,
+        -0.99
+      ],
+      "pop": 17400,
+      "slots": 5,
+      "resources": [
         {
-          "id": "tena-ecuador",
-          "name": "Tena",
-          "lonLat": [
-            -77.81,
-            -0.99
-          ],
-          "pop": 9500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Quichua (Kichwa) forest on the Napo"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "archidona-ecuador",
-          "name": "Archidona",
-          "lonLat": [
-            -77.8,
-            -0.91
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Napo valley farms and old trails"
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "maize",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "quito",
       "name": "Quito",
       "terrain": "mountains",
-      "capital": "quito",
-      "towns": [
+      "seat": [
+        -78.51,
+        -0.22
+      ],
+      "pop": 94900,
+      "slots": 6,
+      "resources": [
         {
-          "id": "quito",
-          "name": "Quito",
-          "lonLat": [
-            -78.51,
-            -0.22
-          ],
-          "pop": 63300,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Quitu-Cara lands in a high Andean valley"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "cayambe-ecuador",
-          "name": "Cayambe",
-          "lonLat": [
-            -78.14,
-            0.05
-          ],
-          "pop": 31600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Cara highlands under Cayambe volcano"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -277,22 +145,13 @@
       "id": "tungurahua",
       "name": "Tungurahua",
       "terrain": "mountains",
-      "capital": "tungurahua-seat",
-      "towns": [
-        {
-          "id": "tungurahua-seat",
-          "name": "Tungurahua",
-          "lonLat": [
-            -78.5,
-            -1.28
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        -78.5,
+        -1.28
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

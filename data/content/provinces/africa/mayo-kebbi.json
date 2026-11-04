@@ -3,58 +3,28 @@
   "id": "mayo-kebbi",
   "name": "Mayo-Kebbi",
   "holder": "bornu",
-  "capital": "bongor",
+  "capital": "mayo-kebbi",
   "counties": [
     {
       "id": "mayo-kebbi",
       "name": "Mayo-Kebbi",
       "terrain": "plains",
-      "capital": "bongor",
-      "towns": [
+      "seat": [
+        15.37,
+        10.28
+      ],
+      "pop": 68000,
+      "slots": 5,
+      "resources": [
         {
-          "id": "bongor",
-          "name": "Bongor",
-          "lonLat": [
-            15.37,
-            10.28
-          ],
-          "pop": 42500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Logone floodplain"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "lere-ubangi-shari",
-          "name": "Léré",
-          "lonLat": [
-            14.22,
-            9.66
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Lakeside by the Mayo-Kebbi lakes"
+          "id": "grain",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

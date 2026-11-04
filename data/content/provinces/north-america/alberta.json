@@ -3,579 +3,120 @@
   "id": "alberta",
   "name": "Alberta",
   "holder": null,
-  "capital": "edmonton-alberta",
+  "capital": "edmonton",
   "counties": [
     {
       "id": "edmonton",
       "name": "Edmonton",
       "terrain": "plains",
-      "capital": "edmonton-alberta",
-      "towns": [
-        {
-          "id": "edmonton-alberta",
-          "name": "Edmonton",
-          "lonLat": [
-            -113.49,
-            53.55
-          ],
-          "pop": 4600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Amiskwaciy, Cree and Blackfoot meeting place on the North Saskatchewan"
-        },
-        {
-          "id": "camrose-alberta",
-          "name": "Camrose",
-          "lonLat": [
-            -112.83,
-            53.02
-          ],
-          "pop": 2800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "wetaskiwin-alberta",
-          "name": "Wetaskiwin",
-          "lonLat": [
-            -113.37,
-            52.97
-          ],
-          "pop": 2800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Hills of peace between Cree and Blackfoot"
-        },
-        {
-          "id": "red-deer-alberta",
-          "name": "Red Deer",
-          "lonLat": [
-            -113.825,
-            52.255
-          ],
-          "pop": 2800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Waskasoo, 'elk river' crossing"
-        },
-        {
-          "id": "drumheller-alberta",
-          "name": "Drumheller",
-          "lonLat": [
-            -112.71,
-            51.46
-          ],
-          "pop": 2300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Badlands of the Red Deer River"
-        },
-        {
-          "id": "jasper-alberta",
-          "name": "Jasper",
-          "lonLat": [
-            -118.08,
-            52.87
-          ],
-          "pop": 1800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Yellowhead Pass, a route across the Rockies"
-        },
-        {
-          "id": "lloydminster-alberta",
-          "name": "Lloydminster",
-          "lonLat": [
-            -110,
-            53.28
-          ],
-          "pop": 1800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Parkland bison grounds"
-        },
-        {
-          "id": "leduc-alberta",
-          "name": "Leduc",
-          "lonLat": [
-            -113.55,
-            53.27
-          ],
-          "pop": 1400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "petroleum",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Oil seeps of the central plains"
-        },
-        {
-          "id": "banff-alberta",
-          "name": "Banff",
-          "lonLat": [
-            -115.57,
-            51.18
-          ],
-          "pop": 1400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Stoney Nakoda hot springs"
-        },
-        {
-          "id": "canmore-alberta",
-          "name": "Canmore",
-          "lonLat": [
-            -115.36,
-            51.09
-          ],
-          "pop": 1100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -113.49,
+        53.55
       ],
-      "landmarks": []
+      "pop": 22800,
+      "slots": 9,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "furs",
+          "richness": 3
+        },
+        {
+          "id": "coal",
+          "richness": 3
+        },
+        {
+          "id": "petroleum",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "northern-alberta",
       "name": "Northern Alberta",
       "terrain": "plains",
-      "capital": "peace-river-alberta",
-      "towns": [
-        {
-          "id": "grande-prairie-alberta",
-          "name": "Grande Prairie",
-          "lonLat": [
-            -118.8,
-            55.17
-          ],
-          "pop": 3400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Prairie lands of the Beaver"
-        },
-        {
-          "id": "lac-la-biche",
-          "name": "Lac La Biche",
-          "lonLat": [
-            -111.97,
-            54.77
-          ],
-          "pop": 2300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "peace-river-alberta",
-          "name": "Peace River",
-          "lonLat": [
-            -117.29,
-            56.23
-          ],
-          "pop": 2300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            }
-          ],
-          "note": "Beaver and Cree at the Peace and Smoky confluence"
-        },
-        {
-          "id": "fort-chipewyan",
-          "name": "Fort Chipewyan",
-          "lonLat": [
-            -111.15,
-            58.72
-          ],
-          "pop": 2300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            }
-          ],
-          "note": "Delta of the Peace and Athabasca, rich in geese and fish"
-        },
-        {
-          "id": "slave-lake",
-          "name": "Slave Lake",
-          "lonLat": [
-            -114.77,
-            55.28
-          ],
-          "pop": 1800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            }
-          ],
-          "note": "Cree and Dene fishing the lesser Slave Lake"
-        },
-        {
-          "id": "fort-mcmurray",
-          "name": "Fort McMurray",
-          "lonLat": [
-            -111.38,
-            56.73
-          ],
-          "pop": 2700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "petroleum",
-              "richness": 5
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            }
-          ],
-          "note": "Where the Athabasca's tar seeps; Cree and Dene gummed canoes with it"
-        },
-        {
-          "id": "cold-lake-alberta",
-          "name": "Cold Lake",
-          "lonLat": [
-            -110.18,
-            54.46
-          ],
-          "pop": 1600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "petroleum",
-              "richness": 2
-            }
-          ],
-          "note": "Cree fishing station"
-        },
-        {
-          "id": "fort-vermilion",
-          "name": "Fort Vermilion",
-          "lonLat": [
-            -116,
-            58.38
-          ],
-          "pop": 2700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Beaver and Slavey on the Peace"
-        },
-        {
-          "id": "fairview-alberta",
-          "name": "Fairview",
-          "lonLat": [
-            -118.39,
-            56.07
-          ],
-          "pop": 1400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "athabasca-alberta",
-          "name": "Athabasca",
-          "lonLat": [
-            -113.29,
-            54.72
-          ],
-          "pop": 1100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Portage on the river to the Athabasca"
-        }
+      "seat": [
+        -117.29,
+        56.23
       ],
-      "landmarks": []
+      "pop": 21600,
+      "slots": 10,
+      "resources": [
+        {
+          "id": "petroleum",
+          "richness": 5
+        },
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "furs",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "southern-alberta",
       "name": "Southern Alberta",
       "terrain": "plains",
-      "capital": "calgary-alberta",
-      "towns": [
+      "seat": [
+        -114.07,
+        51.05
+      ],
+      "pop": 19600,
+      "slots": 8,
+      "resources": [
         {
-          "id": "calgary-alberta",
-          "name": "Calgary",
-          "lonLat": [
-            -114.07,
-            51.05
-          ],
-          "pop": 5700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Mohkinstsis, the Bow and Elbow confluence, Blackfoot and Tsuut'ina land"
+          "id": "livestock",
+          "richness": 4
         },
         {
-          "id": "lethbridge-alberta",
-          "name": "Lethbridge",
-          "lonLat": [
-            -112.84,
-            49.69
-          ],
-          "pop": 4600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "coal",
-              "richness": 3
-            }
-          ],
-          "note": "Blackfoot bison hunters on the Oldman River"
+          "id": "coal",
+          "richness": 3
         },
         {
-          "id": "medicine-hat-alberta",
-          "name": "Medicine Hat",
-          "lonLat": [
-            -110.68,
-            50.04
-          ],
-          "pop": 3400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "petroleum",
-              "richness": 2
-            }
-          ],
-          "note": "Gas and bison on the South Saskatchewan"
+          "id": "fish",
+          "richness": 2
         },
         {
-          "id": "cardston-alberta",
-          "name": "Cardston",
-          "lonLat": [
-            -113.3,
-            49.2
-          ],
-          "pop": 2300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ]
+          "id": "petroleum",
+          "richness": 2
         },
         {
-          "id": "cochrane-alberta",
-          "name": "Cochrane",
-          "lonLat": [
-            -114.47,
-            51.19
-          ],
-          "pop": 1800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 1
-            }
-          ]
+          "id": "grain",
+          "richness": 1
         },
         {
-          "id": "pincher-creek",
-          "name": "Pincher Creek",
-          "lonLat": [
-            -113.945,
-            49.49
-          ],
-          "pop": 1800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 1
-            }
-          ],
-          "note": "Foothills where chinook winds keep the grass open"
+          "id": "horses",
+          "richness": 1
         }
       ],
       "landmarks": [

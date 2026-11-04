@@ -3,139 +3,100 @@
   "id": "south-island",
   "name": "South Island",
   "holder": null,
-  "capital": "christchurch-new-zealand",
+  "capital": "canterbury",
   "counties": [
     {
       "id": "canterbury",
       "name": "Canterbury",
       "terrain": "plains",
-      "capital": "christchurch-new-zealand",
-      "towns": [
-        {
-          "id": "christchurch-new-zealand",
-          "name": "Christchurch",
-          "lonLat": [
-            172.64,
-            -43.53
-          ],
-          "pop": 100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Not yet settled"
-        }
+      "seat": [
+        172.64,
+        -43.53
       ],
-      "landmarks": []
+      "pop": 100,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "otago",
       "name": "Otago",
       "terrain": "hills",
-      "capital": "dunedin-new-zealand",
-      "towns": [
-        {
-          "id": "dunedin-new-zealand",
-          "name": "Dunedin",
-          "lonLat": [
-            170.5,
-            -45.87
-          ],
-          "pop": 100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "port": true,
-          "note": "Not yet settled"
-        }
+      "seat": [
+        170.5,
+        -45.87
       ],
-      "landmarks": []
+      "pop": 100,
+      "slots": 3,
+      "port": [
+        170.5,
+        -45.87
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "southland",
       "name": "Southland",
       "terrain": "hills",
-      "capital": "invercargill-new-zealand",
-      "towns": [
-        {
-          "id": "invercargill-new-zealand",
-          "name": "Invercargill",
-          "lonLat": [
-            168.35,
-            -46.41
-          ],
-          "pop": 100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Not yet settled"
-        }
+      "seat": [
+        168.35,
+        -46.41
       ],
-      "landmarks": []
+      "pop": 100,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "top-of-the-south",
       "name": "Top of the South",
       "terrain": "hills",
-      "capital": "nelson-new-zealand",
-      "towns": [
-        {
-          "id": "nelson-new-zealand",
-          "name": "Nelson",
-          "lonLat": [
-            173.28,
-            -41.27
-          ],
-          "pop": 100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "port": true,
-          "note": "Not yet settled"
-        }
+      "seat": [
+        173.28,
+        -41.27
       ],
-      "landmarks": []
+      "pop": 100,
+      "slots": 3,
+      "port": [
+        173.28,
+        -41.27
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "west-coast",
       "name": "West Coast",
       "terrain": "forest",
-      "capital": "greymouth-new-zealand",
-      "towns": [
-        {
-          "id": "greymouth-new-zealand",
-          "name": "Greymouth",
-          "lonLat": [
-            171.225,
-            -42.455
-          ],
-          "pop": 100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Not yet settled"
-        }
+      "seat": [
+        171.225,
+        -42.455
       ],
-      "landmarks": []
+      "pop": 100,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

@@ -9,117 +9,67 @@
       "id": "dillingen",
       "name": "Dillingen",
       "terrain": "mountains",
-      "capital": "dillingen",
-      "towns": [
+      "seat": [
+        10.49,
+        48.57
+      ],
+      "pop": 51800,
+      "slots": 4,
+      "resources": [
         {
-          "id": "dillingen",
-          "name": "Dillingen",
-          "lonLat": [
-            10.49,
-            48.57
-          ],
-          "pop": 25900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            }
-          ]
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "donauworth",
-          "name": "Donauwörth",
-          "lonLat": [
-            10.63,
-            48.575
-          ],
-          "pop": 25900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
+          "id": "fish",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "donauworth",
       "name": "Donauwörth",
       "terrain": "plains",
-      "capital": "donauworth-seat",
-      "towns": [
-        {
-          "id": "donauworth-seat",
-          "name": "Donauwörth",
-          "lonLat": [
-            10.81,
-            48.78
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        10.81,
+        48.78
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "eichstatt",
       "name": "Eichstätt",
       "terrain": "plains",
-      "capital": "eichstatt-seat",
-      "towns": [
-        {
-          "id": "eichstatt-seat",
-          "name": "Eichstätt",
-          "lonLat": [
-            11.25,
-            48.89
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        11.25,
+        48.89
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "ingolstadt",
       "name": "Ingolstadt",
       "terrain": "hills",
-      "capital": "ingolstadt",
-      "towns": [
-        {
-          "id": "ingolstadt",
-          "name": "Ingolstadt",
-          "lonLat": [
-            11.42,
-            48.76
-          ],
-          "pop": 32700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        11.42,
+        48.76
       ],
-      "landmarks": []
+      "pop": 32700,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

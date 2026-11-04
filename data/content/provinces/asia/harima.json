@@ -3,38 +3,32 @@
   "id": "harima",
   "name": "Harima",
   "holder": "akamatsu",
-  "capital": "himeji",
+  "capital": "harima",
   "counties": [
     {
       "id": "harima",
       "name": "Harima",
       "terrain": "hills",
-      "capital": "himeji",
-      "towns": [
-        {
-          "id": "himeji",
-          "name": "Himeji",
-          "lonLat": [
-            134.69,
-            34.82
-          ],
-          "pop": 130600,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Harima's province plain and coast"
-        }
+      "seat": [
+        134.69,
+        34.82
       ],
-      "landmarks": []
+      "pop": 130600,
+      "slots": 4,
+      "port": [
+        134.69,
+        34.82
+      ],
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

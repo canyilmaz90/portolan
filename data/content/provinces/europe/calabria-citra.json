@@ -9,140 +9,57 @@
       "id": "castrovillari",
       "name": "Castrovillari",
       "terrain": "mountains",
-      "capital": "cassano",
-      "towns": [
+      "seat": [
+        16.32,
+        39.78
+      ],
+      "pop": 38700,
+      "slots": 4,
+      "resources": [
         {
-          "id": "cassano",
-          "name": "Cassano allo Ionio",
-          "lonLat": [
-            16.32,
-            39.78
-          ],
-          "pop": 20900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Sibaritis"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "san-marco",
-          "name": "San Marco Argentano",
-          "lonLat": [
-            16.12,
-            39.56
-          ],
-          "pop": 17800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Crati"
+          "id": "olive-oil",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "cosenza",
       "name": "Cosenza",
       "terrain": "mountains",
-      "capital": "cosenza",
-      "towns": [
+      "seat": [
+        16.25,
+        39.3
+      ],
+      "pop": 116100,
+      "slots": 6,
+      "port": [
+        16.075,
+        39.13
+      ],
+      "resources": [
         {
-          "id": "cosenza",
-          "name": "Cosenza",
-          "lonLat": [
-            16.25,
-            39.3
-          ],
-          "pop": 56500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Consentia, Sila foothills"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "amantea",
-          "name": "Amantea",
-          "lonLat": [
-            16.075,
-            39.13
-          ],
-          "pop": 20900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "silk",
-              "richness": 1
-            }
-          ],
-          "note": "Muslim emirate base in the 9th century"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "bisignano",
-          "name": "Bisignano",
-          "lonLat": [
-            16.29,
-            39.51
-          ],
-          "pop": 20900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "silk",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Crati valley"
+          "id": "fruit",
+          "richness": 2
         },
         {
-          "id": "paola",
-          "name": "Paola",
-          "lonLat": [
-            16.04,
-            39.36
-          ],
-          "pop": 17800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Tyrrhenian port"
+          "id": "silk",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -162,52 +79,30 @@
       "id": "rossano",
       "name": "Rossano",
       "terrain": "mountains",
-      "capital": "rossano",
-      "towns": [
+      "seat": [
+        16.63,
+        39.58
+      ],
+      "pop": 88200,
+      "slots": 5,
+      "resources": [
         {
-          "id": "rossano",
-          "name": "Rossano",
-          "lonLat": [
-            16.63,
-            39.58
-          ],
-          "pop": 70400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            }
-          ],
-          "note": "Byzantine Rossano, home of St Nilus"
+          "id": "olive-oil",
+          "richness": 3
         },
         {
-          "id": "longobucco",
-          "name": "Longobucco",
-          "lonLat": [
-            16.61,
-            39.45
-          ],
-          "pop": 17800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "silver",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Argentaria, silver mines"
+          "id": "silver",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "silk",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

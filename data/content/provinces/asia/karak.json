@@ -9,48 +9,20 @@
       "id": "amman",
       "name": "Amman",
       "terrain": "plateau",
-      "capital": "amman",
-      "towns": [
+      "seat": [
+        35.93,
+        31.95
+      ],
+      "pop": 14300,
+      "slots": 5,
+      "resources": [
         {
-          "id": "amman",
-          "name": "Amman",
-          "lonLat": [
-            35.93,
-            31.95
-          ],
-          "pop": 11000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Philadelphia and Rabbath Ammon, Jund Dimashq"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "zarqa",
-          "name": "Zarqa",
-          "lonLat": [
-            36.125,
-            31.97
-          ],
-          "pop": 3300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -70,141 +42,57 @@
       "id": "aqaba",
       "name": "Aqaba",
       "terrain": "desert",
-      "capital": "aqaba",
-      "towns": [
-        {
-          "id": "aqaba",
-          "name": "Aqaba",
-          "lonLat": [
-            35,
-            29.53
-          ],
-          "pop": 8800,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "copper",
-              "richness": 2
-            }
-          ],
-          "note": "Ayla, the Red Sea port of the Hajj"
-        },
-        {
-          "id": "quweira",
-          "name": "Quweira",
-          "lonLat": [
-            35.31,
-            29.69
-          ],
-          "pop": 1100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "wadi-rum",
-          "name": "Wadi Rum",
-          "lonLat": [
-            35.42,
-            29.57
-          ],
-          "pop": 1100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "copper",
-              "richness": 2
-            }
-          ],
-          "note": "Red sandstone desert valley"
-        },
-        {
-          "id": "rahma",
-          "name": "Rahma",
-          "lonLat": [
-            35.36,
-            29.75
-          ],
-          "pop": 600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 1
-            },
-            {
-              "id": "copper",
-              "richness": 1
-            }
-          ]
-        }
+      "seat": [
+        35,
+        29.53
       ],
-      "landmarks": []
+      "pop": 11600,
+      "slots": 6,
+      "port": [
+        35,
+        29.53
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "copper",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "balqa",
       "name": "Balqa",
       "terrain": "plateau",
-      "capital": "salt",
-      "towns": [
+      "seat": [
+        35.73,
+        32.04
+      ],
+      "pop": 14300,
+      "slots": 4,
+      "resources": [
         {
-          "id": "salt",
-          "name": "Salt",
-          "lonLat": [
-            35.73,
-            32.04
-          ],
-          "pop": 8800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Hill town of vines and figs"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "madaba",
-          "name": "Madaba",
-          "lonLat": [
-            35.79,
-            31.72
-          ],
-          "pop": 5500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "The mosaic town"
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -224,107 +112,32 @@
       "id": "karak",
       "name": "Karak",
       "terrain": "plateau",
-      "capital": "karak",
-      "towns": [
+      "seat": [
+        35.7,
+        31.18
+      ],
+      "pop": 22000,
+      "slots": 7,
+      "resources": [
         {
-          "id": "karak",
-          "name": "Karak",
-          "lonLat": [
-            35.7,
-            31.18
-          ],
-          "pop": 8800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Kerak, Moab's old fortress town"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "tafilah",
-          "name": "Tafilah",
-          "lonLat": [
-            35.6,
-            30.84
-          ],
-          "pop": 4400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "mutah",
-          "name": "Mu'ta",
-          "lonLat": [
-            35.7,
-            31.08
-          ],
-          "pop": 3300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Site of the 629 battle with Byzantium"
+          "id": "sugar",
+          "richness": 3
         },
         {
-          "id": "safi-transjordan",
-          "name": "Safi",
-          "lonLat": [
-            35.46,
-            31.04
-          ],
-          "pop": 3300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "sugar",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Zoar, cane gardens by the Dead Sea"
+          "id": "wine",
+          "richness": 2
         },
         {
-          "id": "dhiban",
-          "name": "Dhiban",
-          "lonLat": [
-            35.76,
-            31.415
-          ],
-          "pop": 2200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Moab's old capital Dibon"
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -344,48 +157,28 @@
       "id": "shawbak",
       "name": "Shawbak",
       "terrain": "desert",
-      "capital": "petra",
-      "towns": [
+      "seat": [
+        35.44,
+        30.33
+      ],
+      "pop": 5500,
+      "slots": 4,
+      "resources": [
         {
-          "id": "petra",
-          "name": "Petra",
-          "lonLat": [
-            35.44,
-            30.33
-          ],
-          "pop": 3300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Rose-red Nabatean capital, a few families today"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "shobak",
-          "name": "Shobak",
-          "lonLat": [
-            35.53,
-            30.53
-          ],
-          "pop": 2200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
         }
       ],
       "landmarks": [

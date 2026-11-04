@@ -3,141 +3,38 @@
   "id": "nicaragua",
   "name": "Nicaragua",
   "holder": null,
-  "capital": "matagalpa",
+  "capital": "segovias",
   "counties": [
     {
       "id": "atlantico-norte",
       "name": "Atlántico Norte",
       "terrain": "jungle",
-      "capital": "puerto-cabezas",
-      "towns": [
+      "seat": [
+        -83.38,
+        14.04
+      ],
+      "pop": 40200,
+      "slots": 7,
+      "port": [
+        -83.38,
+        14.04
+      ],
+      "resources": [
         {
-          "id": "puerto-cabezas",
-          "name": "Puerto Cabezas",
-          "lonLat": [
-            -83.38,
-            14.04
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Bilwi, Miskito coast"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "waspam",
-          "name": "Waspam",
-          "lonLat": [
-            -83.97,
-            14.74
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rubber",
-              "richness": 2
-            }
-          ],
-          "note": "Río Coco villages"
+          "id": "gold",
+          "richness": 4
         },
         {
-          "id": "siuna",
-          "name": "Siuna",
-          "lonLat": [
-            -84.77,
-            13.73
-          ],
-          "pop": 6900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Gold-bearing rainforest"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "rosita-nicaragua",
-          "name": "Rosita",
-          "lonLat": [
-            -84.4,
-            13.89
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Rainforest foothills"
-        },
-        {
-          "id": "bonanza-nicaragua",
-          "name": "Bonanza",
-          "lonLat": [
-            -84.58,
-            13.96
-          ],
-          "pop": 4600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Mining hills"
-        },
-        {
-          "id": "prinzapolka",
-          "name": "Prinzapolka",
-          "lonLat": [
-            -83.58,
-            13.41
-          ],
-          "pop": 4600,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "River mouth"
+          "id": "rubber",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -157,365 +54,98 @@
       "id": "atlantico-sur",
       "name": "Atlántico Sur",
       "terrain": "jungle",
-      "capital": "bluefields",
-      "towns": [
-        {
-          "id": "bluefields",
-          "name": "Bluefields",
-          "lonLat": [
-            -83.76,
-            12.01
-          ],
-          "pop": 11500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Rama-Kriol coast"
-        },
-        {
-          "id": "el-rama",
-          "name": "El Rama",
-          "lonLat": [
-            -84.25,
-            12.16
-          ],
-          "pop": 6900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Escondido river port"
-        },
-        {
-          "id": "laguna-de-perlas",
-          "name": "Laguna de Perlas",
-          "lonLat": [
-            -83.68,
-            12.34
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "pearls",
-              "richness": 2
-            }
-          ],
-          "note": "Pearl Lagoon"
-        },
-        {
-          "id": "nueva-guinea-nicaragua",
-          "name": "Nueva Guinea",
-          "lonLat": [
-            -84.45,
-            11.69
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Interior jungle"
-        }
+      "seat": [
+        -83.76,
+        12.01
       ],
-      "landmarks": []
+      "pop": 29800,
+      "slots": 6,
+      "port": [
+        -83.76,
+        12.01
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "maize",
+          "richness": 3
+        },
+        {
+          "id": "pearls",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "chontales",
       "name": "Chontales",
       "terrain": "hills",
-      "capital": "juigalpa",
-      "towns": [
-        {
-          "id": "juigalpa",
-          "name": "Juigalpa",
-          "lonLat": [
-            -85.37,
-            12.1
-          ],
-          "pop": 29800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Chontal lands east of the lake"
-        },
-        {
-          "id": "boaco",
-          "name": "Boaco",
-          "lonLat": [
-            -85.66,
-            12.47
-          ],
-          "pop": 22900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Highland ridges"
-        },
-        {
-          "id": "acoyapa",
-          "name": "Acoyapa",
-          "lonLat": [
-            -85.17,
-            11.97
-          ],
-          "pop": 18400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Cattle plains and gold hills"
-        },
-        {
-          "id": "camoapa",
-          "name": "Camoapa",
-          "lonLat": [
-            -85.51,
-            12.38
-          ],
-          "pop": 14900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Pastures beyond the ridge"
-        },
-        {
-          "id": "santo-tomas-nicaragua",
-          "name": "Santo Tomás",
-          "lonLat": [
-            -85.08,
-            12.07
-          ],
-          "pop": 11500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Hills of Chontales"
-        }
+      "seat": [
+        -85.37,
+        12.1
       ],
-      "landmarks": []
+      "pop": 97500,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "gold",
+          "richness": 3
+        },
+        {
+          "id": "maize",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "leon-nicaragua",
       "name": "León",
       "terrain": "plains",
-      "capital": "leon-nicaragua",
-      "towns": [
+      "seat": [
+        -86.88,
+        12.44
+      ],
+      "pop": 228300,
+      "slots": 10,
+      "port": [
+        -87.18,
+        12.49
+      ],
+      "resources": [
         {
-          "id": "leon-nicaragua",
-          "name": "León",
-          "lonLat": [
-            -86.88,
-            12.44
-          ],
-          "pop": 59700,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "cocoa",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "Chorotega-Nicarao plain"
+          "id": "cocoa",
+          "richness": 4
         },
         {
-          "id": "chinandega",
-          "name": "Chinandega",
-          "lonLat": [
-            -87.13,
-            12.63
-          ],
-          "pop": 59700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "cocoa",
-              "richness": 4
-            },
-            {
-              "id": "cotton",
-              "richness": 3
-            }
-          ],
-          "note": "Cacao and cotton plain"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "subtiava",
-          "name": "Subtiava",
-          "lonLat": [
-            -86.9,
-            12.43
-          ],
-          "pop": 29800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 3
-            }
-          ],
-          "note": "Maribio-Subtiaba center"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "el-viejo-nicaragua",
-          "name": "El Viejo",
-          "lonLat": [
-            -87.17,
-            12.66
-          ],
-          "pop": 29800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 3
-            }
-          ],
-          "note": "Cosigüina plain"
+          "id": "cotton",
+          "richness": 3
         },
         {
-          "id": "nagarote",
-          "name": "Nagarote",
-          "lonLat": [
-            -86.57,
-            12.26
-          ],
-          "pop": 22900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "cocoa",
-              "richness": 2
-            }
-          ],
-          "note": "Lake Managua shore"
-        },
-        {
-          "id": "corinto-nicaragua",
-          "name": "Corinto",
-          "lonLat": [
-            -87.18,
-            12.49
-          ],
-          "pop": 14900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Pacific harbor"
-        },
-        {
-          "id": "poneloya",
-          "name": "Poneloya",
-          "lonLat": [
-            -87.035,
-            12.37
-          ],
-          "pop": 11500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Coastal beaches"
+          "id": "salt",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -535,133 +165,28 @@
       "id": "managua",
       "name": "Managua",
       "terrain": "plains",
-      "capital": "managua",
-      "towns": [
+      "seat": [
+        -86.25,
+        12.13
+      ],
+      "pop": 268400,
+      "slots": 10,
+      "resources": [
         {
-          "id": "masaya",
-          "name": "Masaya",
-          "lonLat": [
-            -86.09,
-            11.97
-          ],
-          "pop": 66500,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Nindirí and Nicarao heartland"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "granada-nicaragua",
-          "name": "Granada",
-          "lonLat": [
-            -85.96,
-            11.93
-          ],
-          "pop": 52800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "cocoa",
-              "richness": 3
-            }
-          ],
-          "note": "Xalteva, Lake Nicaragua's west shore"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "diriamba",
-          "name": "Diriamba",
-          "lonLat": [
-            -86.24,
-            11.86
-          ],
-          "pop": 52800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "cocoa",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "Chorotega chief Diriangén's lands"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "managua",
-          "name": "Managua",
-          "lonLat": [
-            -86.25,
-            12.13
-          ],
-          "pop": 36700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "Lake shore of Tiscapa"
-        },
-        {
-          "id": "jinotepe",
-          "name": "Jinotepe",
-          "lonLat": [
-            -86.2,
-            11.85
-          ],
-          "pop": 36700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "cocoa",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Plateau"
-        },
-        {
-          "id": "tipitapa",
-          "name": "Tipitapa",
-          "lonLat": [
-            -86.1,
-            12.19
-          ],
-          "pop": 22900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "River between the lakes"
+          "id": "cocoa",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -691,134 +216,40 @@
       "id": "rivas",
       "name": "Rivas",
       "terrain": "plains",
-      "capital": "rivas",
-      "towns": [
+      "seat": [
+        -85.83,
+        11.44
+      ],
+      "pop": 119400,
+      "slots": 8,
+      "port": [
+        -85.87,
+        11.25
+      ],
+      "resources": [
         {
-          "id": "rivas",
-          "name": "Rivas",
-          "lonLat": [
-            -85.83,
-            11.44
-          ],
-          "pop": 52800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "cocoa",
-              "richness": 4
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "Nicarao heartland between lake and sea"
+          "id": "cocoa",
+          "richness": 4
         },
         {
-          "id": "moyogalpa",
-          "name": "Moyogalpa",
-          "lonLat": [
-            -85.7,
-            11.54
-          ],
-          "pop": 18400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Ometepe, Chorotega-Nicarao island"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "altagracia-nicaragua",
-          "name": "Altagracia",
-          "lonLat": [
-            -85.56,
-            11.62
-          ],
-          "pop": 14900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 3
-            }
-          ],
-          "note": "Island petroglyph lands"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "tola-nicaragua",
-          "name": "Tola",
-          "lonLat": [
-            -86,
-            11.43
-          ],
-          "pop": 14900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Coastal plain"
+          "id": "stone",
+          "richness": 3
         },
         {
-          "id": "san-juan-del-sur",
-          "name": "San Juan del Sur",
-          "lonLat": [
-            -85.87,
-            11.25
-          ],
-          "pop": 11500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Pacific harbor"
+          "id": "salt",
+          "richness": 3
         },
         {
-          "id": "san-carlos-nicaragua",
-          "name": "San Carlos",
-          "lonLat": [
-            -84.78,
-            11.12
-          ],
-          "pop": 6900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Source of the San Juan River"
+          "id": "timber",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -838,225 +269,48 @@
       "id": "segovias",
       "name": "Segovias",
       "terrain": "mountains",
-      "capital": "matagalpa",
-      "towns": [
+      "seat": [
+        -85.92,
+        12.93
+      ],
+      "pop": 290000,
+      "slots": 11,
+      "resources": [
         {
-          "id": "matagalpa",
-          "name": "Matagalpa",
-          "lonLat": [
-            -85.92,
-            12.93
-          ],
-          "pop": 44700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "coffee",
-              "richness": 4
-            }
-          ],
-          "note": "Matagalpa-Chorotega highland"
+          "id": "coffee",
+          "richness": 4
         },
         {
-          "id": "jinotega",
-          "name": "Jinotega",
-          "lonLat": [
-            -86,
-            13.09
-          ],
-          "pop": 36700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "coffee",
-              "richness": 3
-            }
-          ],
-          "note": "Misty valley"
+          "id": "tobacco",
+          "richness": 4
         },
         {
-          "id": "esteli",
-          "name": "Estelí",
-          "lonLat": [
-            -86.35,
-            13.09
-          ],
-          "pop": 36700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "tobacco",
-              "richness": 4
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "Highland valley"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "sebaco",
-          "name": "Sébaco",
-          "lonLat": [
-            -86.09,
-            12.85
-          ],
-          "pop": 29800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Fertile valley corridor"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "ocotal",
-          "name": "Ocotal",
-          "lonLat": [
-            -86.48,
-            13.63
-          ],
-          "pop": 29800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Pine uplands"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "somoto",
-          "name": "Somoto",
-          "lonLat": [
-            -86.58,
-            13.48
-          ],
-          "pop": 29800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Highland trade towns"
+          "id": "gold",
+          "richness": 3
         },
         {
-          "id": "condega",
-          "name": "Condega",
-          "lonLat": [
-            -86.4,
-            13.35
-          ],
-          "pop": 22900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Pottery towns"
+          "id": "cotton",
+          "richness": 2
         },
         {
-          "id": "palacaguina",
-          "name": "Palacagüina",
-          "lonLat": [
-            -86.43,
-            13.45
-          ],
-          "pop": 22900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Pasture ridges"
+          "id": "stone",
+          "richness": 2
         },
         {
-          "id": "muy-muy",
-          "name": "Muy Muy",
-          "lonLat": [
-            -85.62,
-            12.77
-          ],
-          "pop": 21800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 3
-            }
-          ],
-          "note": "Eastern ridges"
-        },
-        {
-          "id": "jalapa-nicaragua",
-          "name": "Jalapa",
-          "lonLat": [
-            -86.13,
-            13.92
-          ],
-          "pop": 14900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Valley close to the Honduran border"
+          "id": "salt",
+          "richness": 1
         }
       ],
       "landmarks": [

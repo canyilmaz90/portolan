@@ -3,76 +3,42 @@
   "id": "daulatabad",
   "name": "Daulatabad",
   "holder": "bahmanis",
-  "capital": "paithan",
+  "capital": "aurangabad",
   "counties": [
     {
       "id": "ahmednagar",
       "name": "Ahmednagar",
       "terrain": "plains",
-      "capital": "ahmednagar-seat",
-      "towns": [
-        {
-          "id": "ahmednagar-seat",
-          "name": "Ahmednagar",
-          "lonLat": [
-            74.7,
-            19.37
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        74.7,
+        19.37
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "aurangabad",
       "name": "Aurangabad",
       "terrain": "plateau",
-      "capital": "paithan",
-      "towns": [
+      "seat": [
+        75.38,
+        19.48
+      ],
+      "pop": 616000,
+      "slots": 6,
+      "resources": [
         {
-          "id": "paithan",
-          "name": "Paithan",
-          "lonLat": [
-            75.38,
-            19.48
-          ],
-          "pop": 396000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "cotton",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            }
-          ],
-          "note": "Pratishthana, ancient weavers' city"
+          "id": "cotton",
+          "richness": 3
         },
         {
-          "id": "aurangabad",
-          "name": "Aurangabad",
-          "lonLat": [
-            75.4,
-            19.81
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "cotton",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Khadki town below the Ellora caves"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "silk",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -102,87 +68,62 @@
       "id": "bid",
       "name": "Bid",
       "terrain": "plateau",
-      "capital": "beed",
-      "towns": [
-        {
-          "id": "beed",
-          "name": "Beed",
-          "lonLat": [
-            75.76,
-            18.99
-          ],
-          "pop": 176000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        75.76,
+        18.99
       ],
-      "landmarks": []
+      "pop": 176000,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "nashik",
       "name": "Nashik",
       "terrain": "plateau",
-      "capital": "nashik",
-      "towns": [
-        {
-          "id": "nashik",
-          "name": "Nashik",
-          "lonLat": [
-            73.79,
-            20
-          ],
-          "pop": 352000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Pilgrim city on the Godavari"
-        }
+      "seat": [
+        73.79,
+        20
       ],
-      "landmarks": []
+      "pop": 352000,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "pune",
       "name": "Pune",
       "terrain": "plateau",
-      "capital": "pune",
-      "towns": [
+      "seat": [
+        73.9,
+        18.52
+      ],
+      "pop": 352000,
+      "slots": 4,
+      "resources": [
         {
-          "id": "pune",
-          "name": "Pune",
-          "lonLat": [
-            73.9,
-            18.52
-          ],
-          "pop": 352000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Punyakawadi, Rashtrakuta-era hamlet becoming a town"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [

@@ -3,126 +3,57 @@
   "id": "brunswick-wolfenbuttel",
   "name": "Brunswick-Wolfenbüttel",
   "holder": "hre",
-  "capital": "brunswick",
+  "capital": "wolfenbuttel",
   "counties": [
     {
       "id": "goslar",
       "name": "Goslar",
       "terrain": "hills",
-      "capital": "goslar",
-      "towns": [
-        {
-          "id": "goslar",
-          "name": "Goslar",
-          "lonLat": [
-            10.43,
-            51.91
-          ],
-          "pop": 24400,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "silver",
-              "richness": 5
-            },
-            {
-              "id": "iron",
-              "richness": 3
-            }
-          ],
-          "note": "Imperial palace, Rammelsberg silver"
-        }
+      "seat": [
+        10.43,
+        51.91
       ],
-      "landmarks": []
+      "pop": 24400,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "silver",
+          "richness": 5
+        },
+        {
+          "id": "iron",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "wolfenbuttel",
       "name": "Wolfenbüttel",
       "terrain": "hills",
-      "capital": "brunswick",
-      "towns": [
-        {
-          "id": "brunswick",
-          "name": "Brunswick",
-          "lonLat": [
-            10.52,
-            52.27
-          ],
-          "pop": 47000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Dankwarderode of the Brunones"
-        },
-        {
-          "id": "helmstedt",
-          "name": "Helmstedt",
-          "lonLat": [
-            11.01,
-            52.23
-          ],
-          "pop": 28200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 3
-            }
-          ],
-          "note": "Ludger's abbey"
-        },
-        {
-          "id": "wolfenbuttel",
-          "name": "Wolfenbüttel",
-          "lonLat": [
-            10.53,
-            52.16
-          ],
-          "pop": 18800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Oker"
-        },
-        {
-          "id": "hornburg",
-          "name": "Hornburg",
-          "lonLat": [
-            10.62,
-            52.02
-          ],
-          "pop": 15000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            }
-          ],
-          "note": "Border"
-        }
+      "seat": [
+        10.52,
+        52.27
       ],
-      "landmarks": []
+      "pop": 109000,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "coal",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

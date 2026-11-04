@@ -3,464 +3,100 @@
   "id": "queensland",
   "name": "Queensland",
   "holder": null,
-  "capital": "cairns-australia",
+  "capital": "far-north-queensland",
   "counties": [
     {
       "id": "central-queensland",
       "name": "Central Queensland",
       "terrain": "hills",
-      "capital": "rockhampton-australia",
-      "towns": [
-        {
-          "id": "rockhampton-australia",
-          "name": "Rockhampton",
-          "lonLat": [
-            150.51,
-            -23.38
-          ],
-          "pop": 4200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Darumbal people of the Fitzroy"
-        },
-        {
-          "id": "gladstone-australia",
-          "name": "Gladstone",
-          "lonLat": [
-            151.26,
-            -23.85
-          ],
-          "pop": 3400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 2
-            }
-          ],
-          "port": true,
-          "note": "Harbor and coal country"
-        },
-        {
-          "id": "emerald-australia",
-          "name": "Emerald",
-          "lonLat": [
-            148.16,
-            -23.52
-          ],
-          "pop": 3100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "coal",
-              "richness": 3
-            }
-          ],
-          "note": "Open brigalow plains"
-        },
-        {
-          "id": "biloela-australia",
-          "name": "Biloela",
-          "lonLat": [
-            150.5,
-            -24.4
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Callide valley"
-        },
-        {
-          "id": "blackwater-australia",
-          "name": "Blackwater",
-          "lonLat": [
-            148.88,
-            -23.58
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 1
-            },
-            {
-              "id": "coal",
-              "richness": 4
-            }
-          ],
-          "note": "Bowen Basin"
-        }
+      "seat": [
+        150.51,
+        -23.38
       ],
-      "landmarks": []
+      "pop": 14700,
+      "slots": 7,
+      "port": [
+        151.26,
+        -23.85
+      ],
+      "resources": [
+        {
+          "id": "coal",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "channel-country",
       "name": "Channel Country",
       "terrain": "desert",
-      "capital": "longreach-australia",
-      "towns": [
-        {
-          "id": "longreach-australia",
-          "name": "Longreach",
-          "lonLat": [
-            144.25,
-            -23.44
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Thomson river"
-        },
-        {
-          "id": "winton-australia",
-          "name": "Winton",
-          "lonLat": [
-            143.04,
-            -22.39
-          ],
-          "pop": 1700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Mitchell grass plains"
-        },
-        {
-          "id": "birdsville-australia",
-          "name": "Birdsville",
-          "lonLat": [
-            139.35,
-            -25.9
-          ],
-          "pop": 1400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 1
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Diamantina floodplain"
-        },
-        {
-          "id": "boulia-australia",
-          "name": "Boulia",
-          "lonLat": [
-            139.9,
-            -22.91
-          ],
-          "pop": 1400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Pitta Pitta country"
-        },
-        {
-          "id": "windorah-australia",
-          "name": "Windorah",
-          "lonLat": [
-            142.65,
-            -25.42
-          ],
-          "pop": 1400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 1
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Where the channels meet"
-        },
-        {
-          "id": "quilpie-australia",
-          "name": "Quilpie",
-          "lonLat": [
-            144.27,
-            -26.62
-          ],
-          "pop": 1400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 1
-            },
-            {
-              "id": "gems",
-              "richness": 1
-            }
-          ],
-          "note": "Opal fields"
-        }
+      "seat": [
+        144.25,
+        -23.44
       ],
-      "landmarks": []
+      "pop": 9300,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 1
+        },
+        {
+          "id": "gems",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "far-north-queensland",
       "name": "Far North Queensland",
       "terrain": "jungle",
-      "capital": "cairns-australia",
-      "towns": [
+      "seat": [
+        145.765,
+        -16.9
+      ],
+      "pop": 29500,
+      "slots": 10,
+      "port": [
+        145.765,
+        -16.9
+      ],
+      "resources": [
         {
-          "id": "cairns-australia",
-          "name": "Cairns",
-          "lonLat": [
-            145.765,
-            -16.9
-          ],
-          "pop": 5100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "port": true,
-          "note": "Yidinji and Yirrganydji rainforest people"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "atherton-australia",
-          "name": "Atherton",
-          "lonLat": [
-            145.48,
-            -17.27
-          ],
-          "pop": 4200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Tableland rainforest"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "innisfail-australia",
-          "name": "Innisfail",
-          "lonLat": [
-            146.03,
-            -17.52
-          ],
-          "pop": 4200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "port": true,
-          "note": "Coast of the Mamu"
+          "id": "bauxite",
+          "richness": 3
         },
         {
-          "id": "port-douglas-australia",
-          "name": "Port Douglas",
-          "lonLat": [
-            145.46,
-            -16.48
-          ],
-          "pop": 3400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "port": true,
-          "note": "Kuku Yalanji coast"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "weipa-australia",
-          "name": "Weipa",
-          "lonLat": [
-            141.875,
-            -12.67
-          ],
-          "pop": 2500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "bauxite",
-              "richness": 3
-            }
-          ],
-          "port": true,
-          "note": "Red cliffs and rivers"
+          "id": "tin",
+          "richness": 1
         },
         {
-          "id": "mareeba-australia",
-          "name": "Mareeba",
-          "lonLat": [
-            145.43,
-            -17
-          ],
-          "pop": 2500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "tin",
-              "richness": 1
-            }
-          ],
-          "note": "Dry tableland edge"
-        },
-        {
-          "id": "cooktown-australia",
-          "name": "Cooktown",
-          "lonLat": [
-            145.25,
-            -15.47
-          ],
-          "pop": 2500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "port": true,
-          "note": "Guugu Yimithirr coast"
-        },
-        {
-          "id": "bamaga-australia",
-          "name": "Bamaga",
-          "lonLat": [
-            142.4,
-            -10.9
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Torres Strait islanders and Aboriginal peoples meet"
-        },
-        {
-          "id": "lockhart-river-australia",
-          "name": "Lockhart River",
-          "lonLat": [
-            143.3,
-            -12.78
-          ],
-          "pop": 1700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "port": true,
-          "note": "Eastern coast"
-        },
-        {
-          "id": "coen-australia",
-          "name": "Coen",
-          "lonLat": [
-            143.2,
-            -13.95
-          ],
-          "pop": 1400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "gold",
-              "richness": 1
-            }
-          ],
-          "note": "Central peninsula"
+          "id": "gold",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -490,117 +126,36 @@
       "id": "gulf-country",
       "name": "Gulf Country",
       "terrain": "steppe",
-      "capital": "normanton-australia",
-      "towns": [
+      "seat": [
+        141.08,
+        -17.67
+      ],
+      "pop": 8500,
+      "slots": 6,
+      "port": [
+        140.83,
+        -17.49
+      ],
+      "resources": [
         {
-          "id": "normanton-australia",
-          "name": "Normanton",
-          "lonLat": [
-            141.08,
-            -17.67
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Gulf plains"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "karumba-australia",
-          "name": "Karumba",
-          "lonLat": [
-            140.83,
-            -17.49
-          ],
-          "pop": 1700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "port": true,
-          "note": "Gulf coast"
+          "id": "copper",
+          "richness": 3
         },
         {
-          "id": "burketown-australia",
-          "name": "Burketown",
-          "lonLat": [
-            139.5,
-            -17.74
-          ],
-          "pop": 1700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Albert river"
+          "id": "silver",
+          "richness": 2
         },
         {
-          "id": "mount-isa-australia",
-          "name": "Mount Isa",
-          "lonLat": [
-            139.49,
-            -20.73
-          ],
-          "pop": 1700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 1
-            },
-            {
-              "id": "copper",
-              "richness": 3
-            },
-            {
-              "id": "silver",
-              "richness": 2
-            }
-          ],
-          "note": "Kalkadoon ranges, rich in unseen metals"
+          "id": "livestock",
+          "richness": 1
         },
         {
-          "id": "doomadgee-australia",
-          "name": "Doomadgee",
-          "lonLat": [
-            138.83,
-            -17.94
-          ],
-          "pop": 1400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Gangalidda country"
+          "id": "salt",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -620,251 +175,69 @@
       "id": "north-queensland",
       "name": "North Queensland",
       "terrain": "plains",
-      "capital": "townsville-australia",
-      "towns": [
-        {
-          "id": "townsville-australia",
-          "name": "Townsville",
-          "lonLat": [
-            146.82,
-            -19.26
-          ],
-          "pop": 4200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "port": true,
-          "note": "Bindal and Wulgurukaba coast"
-        },
-        {
-          "id": "bowen-australia",
-          "name": "Bowen",
-          "lonLat": [
-            148.24,
-            -20.01
-          ],
-          "pop": 3400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "port": true,
-          "note": "Juru coast"
-        },
-        {
-          "id": "ingham-australia",
-          "name": "Ingham",
-          "lonLat": [
-            146.15,
-            -18.65
-          ],
-          "pop": 3400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Wet coast of the Warrgamay"
-        },
-        {
-          "id": "mackay-australia",
-          "name": "Mackay",
-          "lonLat": [
-            149.19,
-            -21.14
-          ],
-          "pop": 3400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "port": true,
-          "note": "Yuibera country"
-        },
-        {
-          "id": "charters-towers-australia",
-          "name": "Charters Towers",
-          "lonLat": [
-            146.26,
-            -20.08
-          ],
-          "pop": 2500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Inland hills"
-        }
+      "seat": [
+        146.82,
+        -19.26
       ],
-      "landmarks": []
+      "pop": 16900,
+      "slots": 7,
+      "port": [
+        146.82,
+        -19.26
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "gold",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "south-east-queensland",
       "name": "South East Queensland",
       "terrain": "plains",
-      "capital": "brisbane-australia",
-      "towns": [
+      "seat": [
+        153.02,
+        -27.47
+      ],
+      "pop": 27900,
+      "slots": 9,
+      "port": [
+        153.4,
+        -27.97
+      ],
+      "resources": [
         {
-          "id": "brisbane-australia",
-          "name": "Brisbane",
-          "lonLat": [
-            153.02,
-            -27.47
-          ],
-          "pop": 6800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Turrbal and Jagera people of the river"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "southport-australia",
-          "name": "Southport",
-          "lonLat": [
-            153.4,
-            -27.97
-          ],
-          "pop": 5100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "port": true,
-          "note": "Yugambeh coast"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "toowoomba-australia",
-          "name": "Toowoomba",
-          "lonLat": [
-            151.95,
-            -27.56
-          ],
-          "pop": 4200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Darling Downs"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "bundaberg-australia",
-          "name": "Bundaberg",
-          "lonLat": [
-            152.35,
-            -24.87
-          ],
-          "pop": 4200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Gooreng Gooreng coast"
+          "id": "grain",
+          "richness": 1
         },
         {
-          "id": "gympie-australia",
-          "name": "Gympie",
-          "lonLat": [
-            152.67,
-            -26.19
-          ],
-          "pop": 4200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 1
-            }
-          ],
-          "note": "Kabi Kabi country"
-        },
-        {
-          "id": "warwick-australia",
-          "name": "Warwick",
-          "lonLat": [
-            152,
-            -28.22
-          ],
-          "pop": 3400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Darling Downs south"
+          "id": "gold",
+          "richness": 1
         }
       ],
       "landmarks": [

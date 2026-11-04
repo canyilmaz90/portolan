@@ -9,103 +9,59 @@
       "id": "banja-luka",
       "name": "Banja Luka",
       "terrain": "hills",
-      "capital": "banja-luka",
-      "towns": [
+      "seat": [
+        17.19,
+        44.77
+      ],
+      "pop": 25500,
+      "slots": 5,
+      "resources": [
         {
-          "id": "banja-luka",
-          "name": "Banja Luka",
-          "lonLat": [
-            17.19,
-            44.77
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Vrbas lowland, Donji Kraji"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "prijedor",
-          "name": "Prijedor",
-          "lonLat": [
-            16.71,
-            44.98
-          ],
-          "pop": 9700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Sana valley"
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "jajce",
       "name": "Jajce",
       "terrain": "mountains",
-      "capital": "jajce",
-      "towns": [
-        {
-          "id": "jajce",
-          "name": "Jajce",
-          "lonLat": [
-            17.27,
-            44.34
-          ],
-          "pop": 12800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Pliva and Vrbas confluence"
-        }
+      "seat": [
+        17.27,
+        44.34
       ],
-      "landmarks": []
+      "pop": 12800,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "sipovo",
       "name": "Šipovo",
       "terrain": "hills",
-      "capital": "sipovo-seat",
-      "towns": [
-        {
-          "id": "sipovo-seat",
-          "name": "Šipovo",
-          "lonLat": [
-            17.66,
-            44.53
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        17.66,
+        44.53
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

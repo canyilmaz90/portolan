@@ -3,78 +3,38 @@
   "id": "constantine",
   "name": "Constantine",
   "holder": "hafsids",
-  "capital": "constantine-algeria",
+  "capital": "constantine",
   "counties": [
     {
       "id": "annaba",
       "name": "Annaba",
       "terrain": "hills",
-      "capital": "annaba-algeria",
-      "towns": [
+      "seat": [
+        7.77,
+        36.9
+      ],
+      "pop": 94900,
+      "slots": 6,
+      "port": [
+        7.77,
+        36.9
+      ],
+      "resources": [
         {
-          "id": "annaba-algeria",
-          "name": "Annaba",
-          "lonLat": [
-            7.77,
-            36.9
-          ],
-          "pop": 55200,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 3
-            }
-          ],
-          "note": "Bona, beside ruined Hippo Regius"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "el-hadjar",
-          "name": "El Hadjar",
-          "lonLat": [
-            7.74,
-            36.82
-          ],
-          "pop": 22200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Iron-rich hills by the Seybouse"
+          "id": "iron",
+          "richness": 3
         },
         {
-          "id": "el-kala",
-          "name": "El Kala",
-          "lonLat": [
-            8.44,
-            36.9
-          ],
-          "pop": 17500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Lakes and cork forest"
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -94,178 +54,80 @@
       "id": "constantine",
       "name": "Constantine",
       "terrain": "hills",
-      "capital": "constantine-algeria",
-      "towns": [
+      "seat": [
+        6.61,
+        36.37
+      ],
+      "pop": 117100,
+      "slots": 6,
+      "resources": [
         {
-          "id": "constantine-algeria",
-          "name": "Constantine",
-          "lonLat": [
-            6.61,
-            36.37
-          ],
-          "pop": 77400,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Qusantina, on its rock above the Rhumel"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "mila",
-          "name": "Mila",
-          "lonLat": [
-            6.26,
-            36.45
-          ],
-          "pop": 39700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Early Arab garrison town"
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "guelma",
       "name": "Guelma",
       "terrain": "hills",
-      "capital": "guelma",
-      "towns": [
+      "seat": [
+        7.43,
+        36.46
+      ],
+      "pop": 77400,
+      "slots": 5,
+      "resources": [
         {
-          "id": "guelma",
-          "name": "Guelma",
-          "lonLat": [
-            7.43,
-            36.46
-          ],
-          "pop": 44400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Calama, wheat plains of the Seybouse"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "souk-ahras",
-          "name": "Souk Ahras",
-          "lonLat": [
-            7.95,
-            36.29
-          ],
-          "pop": 33000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Thagaste, St Augustine's birthplace"
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "skikda",
       "name": "Skikda",
       "terrain": "hills",
-      "capital": "jijel",
-      "towns": [
-        {
-          "id": "jijel",
-          "name": "Jijel",
-          "lonLat": [
-            5.77,
-            36.82
-          ],
-          "pop": 33000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Port under the Kabyle mountains"
-        },
-        {
-          "id": "skikda",
-          "name": "Skikda",
-          "lonLat": [
-            6.91,
-            36.88
-          ],
-          "pop": 22200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Ancient Rusicade"
-        },
-        {
-          "id": "collo",
-          "name": "Collo",
-          "lonLat": [
-            6.56,
-            37
-          ],
-          "pop": 17500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Forests on the Cap de Fer"
-        }
+      "seat": [
+        5.77,
+        36.82
       ],
-      "landmarks": []
+      "pop": 72700,
+      "slots": 6,
+      "port": [
+        5.77,
+        36.82
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

@@ -3,213 +3,79 @@
   "id": "batak-lands",
   "name": "Batak Lands",
   "holder": null,
-  "capital": "parapat",
+  "capital": "toba",
   "counties": [
     {
       "id": "nias",
       "name": "Nias",
       "terrain": "plains",
-      "capital": "nias-seat",
-      "towns": [
-        {
-          "id": "nias-seat",
-          "name": "Nias",
-          "lonLat": [
-            97.64,
-            1.04
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        97.64,
+        1.04
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "tapanuli",
       "name": "Tapanuli",
       "terrain": "mountains",
-      "capital": "padangsidimpuan",
-      "towns": [
-        {
-          "id": "barus",
-          "name": "Barus",
-          "lonLat": [
-            98.4,
-            2.005
-          ],
-          "pop": 25500,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "spices",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Fansur, port for camphor and benzoin sold to the Arabs, Persians, and Indians"
-        },
-        {
-          "id": "padangsidimpuan",
-          "name": "Padangsidimpuan",
-          "lonLat": [
-            99.27,
-            1.38
-          ],
-          "pop": 20400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Angkola"
-        },
-        {
-          "id": "sibolga",
-          "name": "Sibolga",
-          "lonLat": [
-            98.78,
-            1.74
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Tapian Nauli bay"
-        }
+      "seat": [
+        99.27,
+        1.38
       ],
-      "landmarks": []
+      "pop": 59500,
+      "slots": 7,
+      "port": [
+        98.4,
+        2.005
+      ],
+      "resources": [
+        {
+          "id": "spices",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "gold",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "toba",
       "name": "Toba",
       "terrain": "mountains",
-      "capital": "parapat",
-      "towns": [
+      "seat": [
+        98.93,
+        2.67
+      ],
+      "pop": 112200,
+      "slots": 8,
+      "resources": [
         {
-          "id": "parapat",
-          "name": "Parapat",
-          "lonLat": [
-            98.93,
-            2.67
-          ],
-          "pop": 25500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Lake Toba, the Batak homeland"
+          "id": "rice",
+          "richness": 4
         },
         {
-          "id": "balige",
-          "name": "Balige",
-          "lonLat": [
-            99.07,
-            2.33
-          ],
-          "pop": 25500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Toba lakeside"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "kabanjahe",
-          "name": "Kabanjahe",
-          "lonLat": [
-            98.49,
-            3.1
-          ],
-          "pop": 20400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Karo plateau"
-        },
-        {
-          "id": "pangururan",
-          "name": "Pangururan",
-          "lonLat": [
-            98.69,
-            2.6
-          ],
-          "pop": 20400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Samosir island"
-        },
-        {
-          "id": "tarutung",
-          "name": "Tarutung",
-          "lonLat": [
-            98.97,
-            2.02
-          ],
-          "pop": 20400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Silindung valley"
+          "id": "livestock",
+          "richness": 3
         }
       ],
       "landmarks": [

@@ -9,98 +9,34 @@
       "id": "tidore",
       "name": "Tidore",
       "terrain": "jungle",
-      "capital": "tidore",
-      "towns": [
-        {
-          "id": "tidore",
-          "name": "Tidore",
-          "lonLat": [
-            127.4,
-            0.69
-          ],
-          "pop": 17000,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "spices",
-              "richness": 5
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Clove island"
-        },
-        {
-          "id": "sofifi",
-          "name": "Sofifi",
-          "lonLat": [
-            127.63,
-            0.74
-          ],
-          "pop": 8500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "spices",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Halmahera shore"
-        },
-        {
-          "id": "maba",
-          "name": "Maba",
-          "lonLat": [
-            128.28,
-            0.7
-          ],
-          "pop": 5100,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Maba"
-        },
-        {
-          "id": "weda",
-          "name": "Weda",
-          "lonLat": [
-            127.925,
-            0.455
-          ],
-          "pop": 5100,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Weda Bay"
-        }
+      "seat": [
+        127.4,
+        0.69
       ],
-      "landmarks": []
+      "pop": 35700,
+      "slots": 7,
+      "port": [
+        127.4,
+        0.69
+      ],
+      "resources": [
+        {
+          "id": "spices",
+          "richness": 5
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

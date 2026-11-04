@@ -3,97 +3,42 @@
   "id": "khasi-hills",
   "name": "Meghalaya Hills",
   "holder": null,
-  "capital": "shillong",
+  "capital": "meghalaya",
   "counties": [
     {
       "id": "meghalaya",
       "name": "Meghalaya",
       "terrain": "plateau",
-      "capital": "shillong",
-      "towns": [
+      "seat": [
+        91.88,
+        25.57
+      ],
+      "pop": 352000,
+      "slots": 7,
+      "resources": [
         {
-          "id": "shillong",
-          "name": "Shillong",
-          "lonLat": [
-            91.88,
-            25.57
-          ],
-          "pop": 105600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Khasi villages of the Ri Bhoi plateau"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "cherrapunji",
-          "name": "Cherrapunji",
-          "lonLat": [
-            91.7,
-            25.3
-          ],
-          "pop": 88000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Sohra, rainiest hills with limestone and coal"
+          "id": "coal",
+          "richness": 3
         },
         {
-          "id": "tura-garo",
-          "name": "Tura",
-          "lonLat": [
-            90.2,
-            25.52
-          ],
-          "pop": 88000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Garo hills towns"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "jowai",
-          "name": "Jowai",
-          "lonLat": [
-            92.2,
-            25.43
-          ],
-          "pop": 70400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Jaintia hills market"
+          "id": "rice",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
         }
       ],
       "landmarks": [

@@ -9,441 +9,193 @@
       "id": "brest-france",
       "name": "Brest",
       "terrain": "hills",
-      "capital": "morlaix",
-      "towns": [
-        {
-          "id": "morlaix",
-          "name": "Morlaix",
-          "lonLat": [
-            -3.83,
-            48.58
-          ],
-          "pop": 37200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "flax",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Trade in linen on a deep inlet"
-        },
-        {
-          "id": "brest-brittany",
-          "name": "Brest",
-          "lonLat": [
-            -4.49,
-            48.39
-          ],
-          "pop": 28500,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Roman fort and sheltered roadstead"
-        },
-        {
-          "id": "landerneau",
-          "name": "Landerneau",
-          "lonLat": [
-            -4.25,
-            48.45
-          ],
-          "pop": 23000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "flax",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Elorn crossing"
-        }
+      "seat": [
+        -3.83,
+        48.58
       ],
-      "landmarks": []
+      "pop": 88700,
+      "slots": 6,
+      "port": [
+        -3.83,
+        48.58
+      ],
+      "resources": [
+        {
+          "id": "flax",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "lorient",
       "name": "Lorient",
       "terrain": "plains",
-      "capital": "pontivy",
-      "towns": [
+      "seat": [
+        -2.97,
+        48.07
+      ],
+      "pop": 47100,
+      "slots": 5,
+      "port": [
+        -3.37,
+        47.75
+      ],
+      "resources": [
         {
-          "id": "pontivy",
-          "name": "Pontivy",
-          "lonLat": [
-            -2.97,
-            48.07
-          ],
-          "pop": 28500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Blavet valley"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "lorient-plain",
-          "name": "Lorient plain",
-          "lonLat": [
-            -3.37,
-            47.75
-          ],
-          "pop": 18600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Blavet estuary"
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "quimper",
       "name": "Quimper",
       "terrain": "hills",
-      "capital": "quimper",
-      "towns": [
-        {
-          "id": "quimper",
-          "name": "Quimper",
-          "lonLat": [
-            -4.1,
-            47.99
-          ],
-          "pop": 47100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Cornouaille bishopric at two rivers"
-        },
-        {
-          "id": "douarnenez",
-          "name": "Douarnenez",
-          "lonLat": [
-            -4.33,
-            48.09
-          ],
-          "pop": 28500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Sardine coast"
-        },
-        {
-          "id": "locmaria",
-          "name": "Locmaria",
-          "lonLat": [
-            -4.09,
-            47.99
-          ],
-          "pop": 18600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Odet priory suburb"
-        }
+      "seat": [
+        -4.1,
+        47.99
       ],
-      "landmarks": []
+      "pop": 94200,
+      "slots": 6,
+      "port": [
+        -4.33,
+        48.09
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "saint-brieuc",
       "name": "Saint-Brieuc",
       "terrain": "hills",
-      "capital": "saint-brieuc",
-      "towns": [
+      "seat": [
+        -2.76,
+        48.51
+      ],
+      "pop": 94200,
+      "slots": 6,
+      "port": [
+        -2.76,
+        48.51
+      ],
+      "resources": [
         {
-          "id": "saint-brieuc",
-          "name": "Saint-Brieuc",
-          "lonLat": [
-            -2.76,
-            48.51
-          ],
-          "pop": 47100,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Bishop's town near the bay"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "dinan",
-          "name": "Dinan",
-          "lonLat": [
-            -2.04,
-            48.45
-          ],
-          "pop": 47100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            }
-          ],
-          "note": "Fortified bluff above the Rance"
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "flax",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "treguier",
       "name": "Trégor",
       "terrain": "hills",
-      "capital": "lannion",
-      "towns": [
-        {
-          "id": "lannion",
-          "name": "Lannion",
-          "lonLat": [
-            -3.46,
-            48.73
-          ],
-          "pop": 37200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "flax",
-              "richness": 3
-            }
-          ],
-          "note": "Trégor's port and linen"
-        },
-        {
-          "id": "treguier",
-          "name": "Tréguier",
-          "lonLat": [
-            -3.23,
-            48.79
-          ],
-          "pop": 37200,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Cathedral town of Saint Tugdual"
-        },
-        {
-          "id": "guingamp",
-          "name": "Guingamp",
-          "lonLat": [
-            -3.15,
-            48.56
-          ],
-          "pop": 28500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Goëlo counts' seat"
-        },
-        {
-          "id": "paimpol",
-          "name": "Paimpol",
-          "lonLat": [
-            -3.05,
-            48.78
-          ],
-          "pop": 23000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Fishermen of the Pen-Hent coast"
-        }
+      "seat": [
+        -3.46,
+        48.73
       ],
-      "landmarks": []
+      "pop": 125900,
+      "slots": 7,
+      "port": [
+        -3.46,
+        48.73
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "flax",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "vannes",
       "name": "Vannes",
       "terrain": "plains",
-      "capital": "vannes",
-      "towns": [
+      "seat": [
+        -2.76,
+        47.66
+      ],
+      "pop": 130300,
+      "slots": 7,
+      "port": [
+        -2.76,
+        47.66
+      ],
+      "resources": [
         {
-          "id": "vannes",
-          "name": "Vannes",
-          "lonLat": [
-            -2.76,
-            47.66
-          ],
-          "pop": 55800,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Venetes' old capital"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "auray",
-          "name": "Auray",
-          "lonLat": [
-            -2.99,
-            47.67
-          ],
-          "pop": 28500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Gulf of Morbihan harbor"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "josselin",
-          "name": "Josselin",
-          "lonLat": [
-            -2.55,
-            47.96
-          ],
-          "pop": 23000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Oust valley castle"
+          "id": "salt",
+          "richness": 3
         },
         {
-          "id": "rhuys",
-          "name": "Rhuys",
-          "lonLat": [
-            -2.78,
-            47.52
-          ],
-          "pop": 23000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Peninsula with Saint-Gildas abbey"
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [

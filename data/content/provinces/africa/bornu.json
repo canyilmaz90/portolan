@@ -3,323 +3,98 @@
   "id": "bornu",
   "name": "Bornu",
   "holder": "bornu",
-  "capital": "damaturu",
+  "capital": "yobe",
   "counties": [
     {
       "id": "borno",
       "name": "Borno",
       "terrain": "plains",
-      "capital": "maiduguri",
-      "towns": [
-        {
-          "id": "maiduguri",
-          "name": "Maiduguri",
-          "lonLat": [
-            13.16,
-            11.83
-          ],
-          "pop": 30900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Yerwa, a Kanuri village"
-        },
-        {
-          "id": "dikwa",
-          "name": "Dikwa",
-          "lonLat": [
-            13.92,
-            12.04
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "bama",
-          "name": "Bama",
-          "lonLat": [
-            13.69,
-            11.52
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "gwoza",
-          "name": "Gwoza",
-          "lonLat": [
-            13.69,
-            11.04
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Iron-working hill peoples of the Mandara"
-        },
-        {
-          "id": "monguno",
-          "name": "Monguno",
-          "lonLat": [
-            13.61,
-            12.67
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ]
-        }
+      "seat": [
+        13.16,
+        11.83
       ],
-      "landmarks": []
+      "pop": 123700,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "diffa",
       "name": "Diffa",
       "terrain": "steppe",
-      "capital": "diffa",
-      "towns": [
-        {
-          "id": "diffa",
-          "name": "Diffa",
-          "lonLat": [
-            12.61,
-            13.32
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "maine-soroa",
-          "name": "Mainé-Soroa",
-          "lonLat": [
-            12,
-            13.23
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "nguigmi",
-          "name": "N'Guigmi",
-          "lonLat": [
-            13.11,
-            14.25
-          ],
-          "pop": 15500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Lake Chad's northwest shore"
-        },
-        {
-          "id": "bosso",
-          "name": "Bosso",
-          "lonLat": [
-            13.6,
-            13.705
-          ],
-          "pop": 10300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Natron and fish on the Komadugu delta"
-        }
+      "seat": [
+        12.61,
+        13.32
       ],
-      "landmarks": []
+      "pop": 72200,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "yobe",
       "name": "Yobe",
       "terrain": "plains",
-      "capital": "damaturu",
-      "towns": [
-        {
-          "id": "potiskum",
-          "name": "Potiskum",
-          "lonLat": [
-            11.07,
-            11.71
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "geidam",
-          "name": "Geidam",
-          "lonLat": [
-            11.93,
-            12.9
-          ],
-          "pop": 30900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Near Ngazargamu, the later capital of Bornu"
-        },
-        {
-          "id": "nguru",
-          "name": "Nguru",
-          "lonLat": [
-            10.45,
-            12.88
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "gashua",
-          "name": "Gashua",
-          "lonLat": [
-            11.04,
-            12.87
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "damaturu",
-          "name": "Damaturu",
-          "lonLat": [
-            11.96,
-            11.75
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        11.96,
+        11.75
       ],
-      "landmarks": []
+      "pop": 134000,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

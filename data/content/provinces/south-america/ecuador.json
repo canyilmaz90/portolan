@@ -3,328 +3,120 @@
   "id": "ecuador",
   "name": "Ecuadorian Coast",
   "holder": "inca",
-  "capital": "portoviejo",
+  "capital": "manabi",
   "counties": [
     {
       "id": "babahoyo",
       "name": "Babahoyo",
       "terrain": "plains",
-      "capital": "babahoyo",
-      "towns": [
+      "seat": [
+        -79.53,
+        -1.8
+      ],
+      "pop": 55300,
+      "slots": 5,
+      "resources": [
         {
-          "id": "babahoyo",
-          "name": "Babahoyo",
-          "lonLat": [
-            -79.53,
-            -1.8
-          ],
-          "pop": 39500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cocoa",
-              "richness": 3
-            }
-          ],
-          "note": "Babahoyo river plain"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "santo-domingo-ecuador",
-          "name": "Santo Domingo",
-          "lonLat": [
-            -79.17,
-            -0.25
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "cocoa",
-              "richness": 2
-            }
-          ],
-          "note": "Tsáchila forest on the western slope"
+          "id": "cocoa",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "balzar",
       "name": "Balzar",
       "terrain": "plains",
-      "capital": "balzar-seat",
-      "towns": [
-        {
-          "id": "balzar-seat",
-          "name": "Balzar",
-          "lonLat": [
-            -80.04,
-            -1.57
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        -80.04,
+        -1.57
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "esmeraldas",
       "name": "Esmeraldas",
       "terrain": "jungle",
-      "capital": "esmeraldas-ecuador",
-      "towns": [
-        {
-          "id": "esmeraldas-ecuador",
-          "name": "Esmeraldas",
-          "lonLat": [
-            -79.66,
-            0.96
-          ],
-          "pop": 23700,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Coast of Afro-Indigenous traders, the Esmeraldas culture"
-        },
-        {
-          "id": "atacames-ecuador",
-          "name": "Atacames",
-          "lonLat": [
-            -79.84,
-            0.87
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "pearls",
-              "richness": 1
-            }
-          ],
-          "note": "Beach of the Atacames people"
-        },
-        {
-          "id": "quininde",
-          "name": "Quinindé",
-          "lonLat": [
-            -79.47,
-            0.32
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "cocoa",
-              "richness": 2
-            }
-          ],
-          "note": "Rainforest hills"
-        },
-        {
-          "id": "muisne-ecuador",
-          "name": "Muisne",
-          "lonLat": [
-            -80.02,
-            0.6
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Island shore of fishers"
-        }
+      "seat": [
+        -79.66,
+        0.96
       ],
-      "landmarks": []
+      "pop": 68000,
+      "slots": 7,
+      "port": [
+        -79.66,
+        0.96
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "cocoa",
+          "richness": 2
+        },
+        {
+          "id": "pearls",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "manabi",
       "name": "Manabí",
       "terrain": "hills",
-      "capital": "portoviejo",
-      "towns": [
+      "seat": [
+        -80.45,
+        -1.05
+      ],
+      "pop": 221400,
+      "slots": 10,
+      "port": [
+        -80.71,
+        -0.96
+      ],
+      "resources": [
         {
-          "id": "portoviejo",
-          "name": "Portoviejo",
-          "lonLat": [
-            -80.45,
-            -1.05
-          ],
-          "pop": 63300,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 3
-            }
-          ],
-          "note": "Manteño heartland"
+          "id": "pearls",
+          "richness": 4
         },
         {
-          "id": "manta-ecuador",
-          "name": "Manta",
-          "lonLat": [
-            -80.71,
-            -0.96
-          ],
-          "pop": 55400,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "pearls",
-              "richness": 3
-            }
-          ],
-          "note": "Manteño port, trading Spondylus shells"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "montecristi-ecuador",
-          "name": "Montecristi",
-          "lonLat": [
-            -80.66,
-            -1.05
-          ],
-          "pop": 31600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Manteño hills and weaving"
+          "id": "cotton",
+          "richness": 3
         },
         {
-          "id": "chone-ecuador",
-          "name": "Chone",
-          "lonLat": [
-            -80.1,
-            -0.69
-          ],
-          "pop": 23700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "River valley farms"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "jama-ecuador",
-          "name": "Jama",
-          "lonLat": [
-            -80.27,
-            -0.2
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 1
-            }
-          ],
-          "note": "Northern coast"
+          "id": "timber",
+          "richness": 2
         },
         {
-          "id": "bahia-de-caraquez",
-          "name": "Bahía de Caráquez",
-          "lonLat": [
-            -80.43,
-            -0.605
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "River mouth city of the Manteño"
+          "id": "salt",
+          "richness": 2
         },
         {
-          "id": "puerto-lopez-ecuador",
-          "name": "Puerto López",
-          "lonLat": [
-            -80.81,
-            -1.56
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "pearls",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Spondylus shell divers at Machalilla"
+          "id": "gold",
+          "richness": 1
         }
       ],
       "landmarks": [

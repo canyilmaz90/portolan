@@ -3,123 +3,42 @@
   "id": "zanzibar",
   "name": "Zanzibar",
   "holder": null,
-  "capital": "zanzibar-town",
+  "capital": "unguja",
   "counties": [
     {
       "id": "unguja",
       "name": "Unguja and Pemba",
       "terrain": "plains",
-      "capital": "zanzibar-town",
-      "towns": [
+      "seat": [
+        39.19,
+        -6.16
+      ],
+      "pop": 78700,
+      "slots": 8,
+      "port": [
+        39.275,
+        -6.27
+      ],
+      "resources": [
         {
-          "id": "unguja-ukuu",
-          "name": "Unguja Ukuu",
-          "lonLat": [
-            39.275,
-            -6.27
-          ],
-          "pop": 19100,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "ivory",
-              "richness": 2
-            }
-          ],
-          "note": "Old island entrepot, trading since the first millennium"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "chake-chake",
-          "name": "Chake Chake",
-          "lonLat": [
-            39.765,
-            -5.245
-          ],
-          "pop": 19100,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Pemba clove-less farms"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "mkoani",
-          "name": "Mkoani",
-          "lonLat": [
-            39.65,
-            -5.36
-          ],
-          "pop": 14900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Pemba's southern landing"
+          "id": "ivory",
+          "richness": 2
         },
         {
-          "id": "zanzibar-town",
-          "name": "Zanzibar Town",
-          "lonLat": [
-            39.19,
-            -6.16
-          ],
-          "pop": 12800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Fishing settlement, not yet a city"
+          "id": "rice",
+          "richness": 2
         },
         {
-          "id": "tumbatu",
-          "name": "Tumbatu",
-          "lonLat": [
-            39.265,
-            -5.86
-          ],
-          "pop": 12800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Island of the Hadimu"
+          "id": "salt",
+          "richness": 2
         }
       ],
       "landmarks": [

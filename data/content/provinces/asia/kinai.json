@@ -3,86 +3,55 @@
   "id": "kinai",
   "name": "Kinai",
   "holder": "japan",
-  "capital": "heian",
+  "capital": "yamashiro",
   "counties": [
     {
       "id": "tango",
       "name": "Tango",
       "terrain": "plains",
-      "capital": "maizuru",
-      "towns": [
-        {
-          "id": "maizuru",
-          "name": "Maizuru",
-          "lonLat": [
-            135.38,
-            35.47
-          ],
-          "pop": 65300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Tango and Tajima's northern harbor"
-        }
+      "seat": [
+        135.38,
+        35.47
       ],
-      "landmarks": []
+      "pop": 65300,
+      "slots": 3,
+      "port": [
+        135.38,
+        35.47
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "yamashiro",
       "name": "Yamashiro",
       "terrain": "plains",
-      "capital": "heian",
-      "towns": [
+      "seat": [
+        135.77,
+        35.01
+      ],
+      "pop": 957400,
+      "slots": 7,
+      "resources": [
         {
-          "id": "heian",
-          "name": "Kyoto",
-          "lonLat": [
-            135.77,
-            35.01
-          ],
-          "pop": 870400,
-          "slots": 11,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 3
-            }
-          ],
-          "note": "Heian-kyō, the imperial capital"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "uji",
-          "name": "Uji",
-          "lonLat": [
-            135.81,
-            34.89
-          ],
-          "pop": 87000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "tea",
-              "richness": 2
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Villa of the Fujiwara regents; Byodo-in built 1053"
+          "id": "silk",
+          "richness": 3
+        },
+        {
+          "id": "tea",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -112,69 +81,24 @@
       "id": "yamato",
       "name": "Yamato",
       "terrain": "plains",
-      "capital": "nara-japan",
-      "towns": [
+      "seat": [
+        135.83,
+        34.69
+      ],
+      "pop": 326400,
+      "slots": 6,
+      "resources": [
         {
-          "id": "nara-japan",
-          "name": "Nara",
-          "lonLat": [
-            135.83,
-            34.69
-          ],
-          "pop": 174100,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "marble",
-              "richness": 1
-            }
-          ],
-          "note": "Heijō-kyō, former capital, great Buddhist monasteries"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "kashihara",
-          "name": "Kashihara",
-          "lonLat": [
-            135.79,
-            34.51
-          ],
-          "pop": 87000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Old imperial seat of Yamato"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "ikoma",
-          "name": "Ikoma",
-          "lonLat": [
-            135.7,
-            34.69
-          ],
-          "pop": 65300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ]
+          "id": "marble",
+          "richness": 1
         }
       ],
       "landmarks": [

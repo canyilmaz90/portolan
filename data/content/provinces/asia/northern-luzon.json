@@ -3,170 +3,67 @@
   "id": "northern-luzon",
   "name": "Northern Luzon",
   "holder": null,
-  "capital": "vigan",
+  "capital": "ilocos",
   "counties": [
     {
       "id": "cagayan",
       "name": "Cagayan",
       "terrain": "plains",
-      "capital": "tuguegarao",
-      "towns": [
+      "seat": [
+        121.73,
+        17.61
+      ],
+      "pop": 67900,
+      "slots": 6,
+      "port": [
+        121.64,
+        18.36
+      ],
+      "resources": [
         {
-          "id": "tuguegarao",
-          "name": "Tuguegarao",
-          "lonLat": [
-            121.73,
-            17.61
-          ],
-          "pop": 42400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Largest city of the Cagayan Valley"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "aparri",
-          "name": "Aparri",
-          "lonLat": [
-            121.64,
-            18.36
-          ],
-          "pop": 25500,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "River mouth port on Luzon's north, trading with Taiwan and Japan"
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "cordillera",
       "name": "Cordillera",
       "terrain": "mountains",
-      "capital": "bontoc",
-      "towns": [
+      "seat": [
+        120.97,
+        17.09
+      ],
+      "pop": 139200,
+      "slots": 8,
+      "resources": [
         {
-          "id": "banaue",
-          "name": "Banaue",
-          "lonLat": [
-            121.06,
-            16.92
-          ],
-          "pop": 42400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Ifugao rice terraces carved into the mountainsides"
+          "id": "rice",
+          "richness": 4
         },
         {
-          "id": "bontoc",
-          "name": "Bontoc",
-          "lonLat": [
-            120.97,
-            17.09
-          ],
-          "pop": 33900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Mountain terrace villages and gold"
+          "id": "gold",
+          "richness": 3
         },
         {
-          "id": "lagawe",
-          "name": "Lagawe",
-          "lonLat": [
-            121.12,
-            16.8
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Ifugao highland valley"
+          "id": "timber",
+          "richness": 2
         },
         {
-          "id": "tabuk",
-          "name": "Tabuk",
-          "lonLat": [
-            121.45,
-            17.41
-          ],
-          "pop": 20400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Kalinga headhunters' valley"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "baguio",
-          "name": "Baguio",
-          "lonLat": [
-            120.59,
-            16.41
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "copper",
-              "richness": 2
-            }
-          ],
-          "note": "Benguet's mines of gold and copper, worked by the Ibaloi"
+          "id": "copper",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -186,244 +83,100 @@
       "id": "ilocos",
       "name": "Ilocos",
       "terrain": "plains",
-      "capital": "vigan",
-      "towns": [
-        {
-          "id": "vigan",
-          "name": "Vigan",
-          "lonLat": [
-            120.39,
-            17.57
-          ],
-          "pop": 59400,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Bantay, a coastal Ilocano trading port"
-        },
-        {
-          "id": "laoag",
-          "name": "Laoag",
-          "lonLat": [
-            120.59,
-            18.2
-          ],
-          "pop": 42400,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Northern Ilocos, the plain of the Padsan River"
-        },
-        {
-          "id": "san-fernando-la-union",
-          "name": "San Fernando",
-          "lonLat": [
-            120.32,
-            16.62
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 1
-            }
-          ],
-          "note": "Bay trade with Cordillera gold"
-        },
-        {
-          "id": "candon",
-          "name": "Candon",
-          "lonLat": [
-            120.45,
-            17.2
-          ],
-          "pop": 20400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Ilocos Sur's weavers"
-        }
+      "seat": [
+        120.39,
+        17.57
       ],
-      "landmarks": []
+      "pop": 147700,
+      "slots": 8,
+      "port": [
+        120.39,
+        17.57
+      ],
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "cotton",
+          "richness": 2
+        },
+        {
+          "id": "gold",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "isabela",
       "name": "Isabela",
       "terrain": "plains",
-      "capital": "ilagan",
-      "towns": [
-        {
-          "id": "ilagan",
-          "name": "Ilagan",
-          "lonLat": [
-            121.89,
-            17.15
-          ],
-          "pop": 30600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Isabela's plains and forests"
-        },
-        {
-          "id": "santiago",
-          "name": "Santiago",
-          "lonLat": [
-            121.55,
-            16.69
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Middle of the valley"
-        },
-        {
-          "id": "bayombong",
-          "name": "Bayombong",
-          "lonLat": [
-            121.15,
-            16.48
-          ],
-          "pop": 20400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Upper valley's Ibaloi and Gaddang"
-        },
-        {
-          "id": "palanan",
-          "name": "Palanan",
-          "lonLat": [
-            122.43,
-            17.05
-          ],
-          "pop": 10200,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Isolated Pacific coast of Isabela"
-        }
+      "seat": [
+        121.89,
+        17.15
       ],
-      "landmarks": []
+      "pop": 86700,
+      "slots": 7,
+      "port": [
+        122.43,
+        17.05
+      ],
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "pangasinan",
       "name": "Pangasinan",
       "terrain": "plains",
-      "capital": "dagupan",
-      "towns": [
+      "seat": [
+        120.34,
+        16.04
+      ],
+      "pop": 84800,
+      "slots": 5,
+      "port": [
+        120.34,
+        16.04
+      ],
+      "resources": [
         {
-          "id": "dagupan",
-          "name": "Dagupan",
-          "lonLat": [
-            120.34,
-            16.04
-          ],
-          "pop": 50900,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Pangasinan's salt beds, a trade port with Chinese junks"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "lingayen",
-          "name": "Lingayen",
-          "lonLat": [
-            120.23,
-            16.02
-          ],
-          "pop": 33900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Wide gulf and rice plain"
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

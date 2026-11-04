@@ -9,102 +9,59 @@
       "id": "hai-duong",
       "name": "Hải Dương",
       "terrain": "plains",
-      "capital": "hai-duong",
-      "towns": [
-        {
-          "id": "hai-duong",
-          "name": "Hải Dương",
-          "lonLat": [
-            106.31,
-            20.94
-          ],
-          "pop": 86900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Rice-land of the Red River delta"
-        },
-        {
-          "id": "hai-phong",
-          "name": "Hải Phòng",
-          "lonLat": [
-            106.69,
-            20.86
-          ],
-          "pop": 43500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Fishing mouths of the Cấm"
-        },
-        {
-          "id": "chi-linh",
-          "name": "Chí Linh",
-          "lonLat": [
-            106.39,
-            21.12
-          ],
-          "pop": 34800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        106.31,
+        20.94
       ],
-      "landmarks": []
+      "pop": 165200,
+      "slots": 6,
+      "port": [
+        106.69,
+        20.86
+      ],
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "hung-yen",
       "name": "Hưng Yên",
       "terrain": "plains",
-      "capital": "hung-yen",
-      "towns": [
-        {
-          "id": "hung-yen",
-          "name": "Hưng Yên",
-          "lonLat": [
-            106.06,
-            20.65
-          ],
-          "pop": 78200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        106.06,
+        20.65
       ],
-      "landmarks": []
+      "pop": 78200,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 4
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

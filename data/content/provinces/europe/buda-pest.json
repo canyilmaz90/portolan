@@ -9,121 +9,55 @@
       "id": "budapest",
       "name": "Buda",
       "terrain": "plains",
-      "capital": "budapest",
-      "towns": [
-        {
-          "id": "budapest",
-          "name": "Budapest",
-          "lonLat": [
-            19.04,
-            47.5
-          ],
-          "pop": 51000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Pest and Buda, Danube crossing; Aquincum's ruins"
-        }
+      "seat": [
+        19.04,
+        47.5
       ],
-      "landmarks": []
+      "pop": 51000,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "pest",
       "name": "Pest",
       "terrain": "plains",
-      "capital": "vac",
-      "towns": [
-        {
-          "id": "vac",
-          "name": "Vác",
-          "lonLat": [
-            19.13,
-            47.78
-          ],
-          "pop": 34000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Bishopric founded by Stephen"
-        },
-        {
-          "id": "cegled",
-          "name": "Cegléd",
-          "lonLat": [
-            19.8,
-            47.17
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "godollo",
-          "name": "Gödöllő",
-          "lonLat": [
-            19.35,
-            47.6
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "szentendre",
-          "name": "Szentendre",
-          "lonLat": [
-            19.07,
-            47.67
-          ],
-          "pop": 17000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        19.13,
+        47.78
       ],
-      "landmarks": []
+      "pop": 97800,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

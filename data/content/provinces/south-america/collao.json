@@ -3,205 +3,87 @@
   "id": "collao",
   "name": "Collao",
   "holder": "inca",
-  "capital": "tiwanaku",
+  "capital": "la-paz",
   "counties": [
     {
       "id": "azangaro",
       "name": "Azángaro",
       "terrain": "plateau",
-      "capital": "pucara",
-      "towns": [
+      "seat": [
+        -70.37,
+        -15.04
+      ],
+      "pop": 26900,
+      "slots": 5,
+      "resources": [
         {
-          "id": "pucara",
-          "name": "Pucará",
-          "lonLat": [
-            -70.37,
-            -15.04
-          ],
-          "pop": 14200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Pucara ceremonial center, much earlier than Tiwanaku"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "azangaro",
-          "name": "Azángaro",
-          "lonLat": [
-            -70.2,
-            -14.91
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 3
-            }
-          ]
+          "id": "wool",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "carabaya",
       "name": "Carabaya",
       "terrain": "mountains",
-      "capital": "carabaya-seat",
-      "towns": [
-        {
-          "id": "carabaya-seat",
-          "name": "Carabaya",
-          "lonLat": [
-            -69.76,
-            -13.86
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        -69.76,
+        -13.86
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "la-paz",
       "name": "La Paz",
       "terrain": "plateau",
-      "capital": "tiwanaku",
-      "towns": [
+      "seat": [
+        -68.67,
+        -16.55
+      ],
+      "pop": 90200,
+      "slots": 9,
+      "resources": [
         {
-          "id": "tiwanaku",
-          "name": "Tiwanaku",
-          "lonLat": [
-            -68.67,
-            -16.55
-          ],
-          "pop": 28500,
-          "slots": 7,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 3
-            }
-          ],
-          "note": "The great highland capital, at its height and starting to wane"
+          "id": "copper",
+          "richness": 4
         },
         {
-          "id": "achacachi",
-          "name": "Achacachi",
-          "lonLat": [
-            -68.69,
-            -16.05
-          ],
-          "pop": 19000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Raised-field farming by the lake"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "viacha",
-          "name": "Viacha",
-          "lonLat": [
-            -68.3,
-            -16.65
-          ],
-          "pop": 14200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ]
+          "id": "stone",
+          "richness": 3
         },
         {
-          "id": "la-paz",
-          "name": "La Paz",
-          "lonLat": [
-            -68.15,
-            -16.5
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "gold",
-              "richness": 1
-            }
-          ],
-          "note": "Chuquiago, in a canyon of gold-washing streams"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "copacabana-bolivia",
-          "name": "Copacabana",
-          "lonLat": [
-            -69.09,
-            -16.17
-          ],
-          "pop": 11100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Sacred shore of Lake Titicaca"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "corocoro",
-          "name": "Corocoro",
-          "lonLat": [
-            -68.45,
-            -17.19
-          ],
-          "pop": 4700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 4
-            }
-          ],
-          "note": "Native copper"
+          "id": "wool",
+          "richness": 2
+        },
+        {
+          "id": "maize",
+          "richness": 2
+        },
+        {
+          "id": "gold",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -231,110 +113,44 @@
       "id": "larecaja",
       "name": "Larecaja",
       "terrain": "mountains",
-      "capital": "larecaja-seat",
-      "towns": [
-        {
-          "id": "larecaja-seat",
-          "name": "Larecaja",
-          "lonLat": [
-            -68.63,
-            -15.43
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        -68.63,
+        -15.43
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "oruro",
       "name": "Oruro",
       "terrain": "plateau",
-      "capital": "oruro",
-      "towns": [
+      "seat": [
+        -67.11,
+        -17.97
+      ],
+      "pop": 23800,
+      "slots": 6,
+      "resources": [
         {
-          "id": "oruro",
-          "name": "Oruro",
-          "lonLat": [
-            -67.11,
-            -17.97
-          ],
-          "pop": 11100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "tin",
-              "richness": 1
-            }
-          ],
-          "note": "Altiplano herders, tin beneath"
+          "id": "tin",
+          "richness": 4
         },
         {
-          "id": "challapata",
-          "name": "Challapata",
-          "lonLat": [
-            -66.77,
-            -18.9
-          ],
-          "pop": 6300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ]
+          "id": "salt",
+          "richness": 4
         },
         {
-          "id": "huanuni",
-          "name": "Huanuni",
-          "lonLat": [
-            -66.84,
-            -18.28
-          ],
-          "pop": 3200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "tin",
-              "richness": 4
-            },
-            {
-              "id": "silver",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "coipasa",
-          "name": "Coipasa",
-          "lonLat": [
-            -68.1,
-            -19.4
-          ],
-          "pop": 3200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Salt flats on the Altiplano"
+          "id": "wool",
+          "richness": 2
+        },
+        {
+          "id": "silver",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -354,68 +170,28 @@
       "id": "puno",
       "name": "Puno",
       "terrain": "plateau",
-      "capital": "puno",
-      "towns": [
+      "seat": [
+        -70.02,
+        -15.84
+      ],
+      "pop": 49000,
+      "slots": 7,
+      "resources": [
         {
-          "id": "juliaca",
-          "name": "Juliaca",
-          "lonLat": [
-            -70.14,
-            -15.5
-          ],
-          "pop": 19000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 3
-            }
-          ]
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "puno",
-          "name": "Puno",
-          "lonLat": [
-            -70.02,
-            -15.84
-          ],
-          "pop": 15800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Lake Titicaca shore"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "ilave",
-          "name": "Ilave",
-          "lonLat": [
-            -69.64,
-            -16.08
-          ],
-          "pop": 14200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -435,31 +211,22 @@
       "id": "yungas",
       "name": "Yungas",
       "terrain": "plateau",
-      "capital": "coroico",
-      "towns": [
-        {
-          "id": "coroico",
-          "name": "Coroico",
-          "lonLat": [
-            -67.73,
-            -16.19
-          ],
-          "pop": 4700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Yungas valleys of coca and fruit"
-        }
+      "seat": [
+        -67.73,
+        -16.19
       ],
-      "landmarks": []
+      "pop": 4700,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

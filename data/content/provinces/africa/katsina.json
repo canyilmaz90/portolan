@@ -9,133 +9,38 @@
       "id": "katsina",
       "name": "Katsina",
       "terrain": "plains",
-      "capital": "katsina",
-      "towns": [
-        {
-          "id": "katsina",
-          "name": "Katsina",
-          "lonLat": [
-            7.6,
-            12.99
-          ],
-          "pop": 46400,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Hausa city of the northern savanna"
-        },
-        {
-          "id": "daura",
-          "name": "Daura",
-          "lonLat": [
-            8.32,
-            13.03
-          ],
-          "pop": 41300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Legendary origin of the Hausa"
-        },
-        {
-          "id": "funtua",
-          "name": "Funtua",
-          "lonLat": [
-            7.31,
-            11.52
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "cotton",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "malumfashi",
-          "name": "Malumfashi",
-          "lonLat": [
-            7.62,
-            11.79
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "dutsin-ma",
-          "name": "Dutsin-Ma",
-          "lonLat": [
-            7.49,
-            12.45
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        7.6,
+        12.99
       ],
-      "landmarks": []
+      "pop": 170200,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "cotton",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "maradi",
       "name": "Maradi",
       "terrain": "plains",
-      "capital": "maradi-seat",
-      "towns": [
-        {
-          "id": "maradi-seat",
-          "name": "Maradi",
-          "lonLat": [
-            7.38,
-            13.89
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        7.38,
+        13.89
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

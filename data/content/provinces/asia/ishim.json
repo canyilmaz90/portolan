@@ -9,61 +9,43 @@
       "id": "bulayevo",
       "name": "Bulayevo",
       "terrain": "steppe",
-      "capital": "bulayevo",
-      "towns": [
-        {
-          "id": "bulayevo",
-          "name": "Bulayevo",
-          "lonLat": [
-            70.45,
-            54.9
-          ],
-          "pop": 6300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Northern grass steppe"
-        }
+      "seat": [
+        70.45,
+        54.9
       ],
-      "landmarks": []
+      "pop": 6300,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "petropavl",
       "name": "Petropavl",
       "terrain": "steppe",
-      "capital": "petropavl",
-      "towns": [
-        {
-          "id": "petropavl",
-          "name": "Petropavl",
-          "lonLat": [
-            69.15,
-            54.87
-          ],
-          "pop": 8700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Ishim steppe camps"
-        }
+      "seat": [
+        69.15,
+        54.87
       ],
-      "landmarks": []
+      "pop": 8700,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

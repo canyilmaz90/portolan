@@ -9,196 +9,92 @@
       "id": "bagrationovsk",
       "name": "Bagrationovsk",
       "terrain": "plains",
-      "capital": "bagrationovsk-seat",
-      "towns": [
-        {
-          "id": "bagrationovsk-seat",
-          "name": "Bagrationovsk",
-          "lonLat": [
-            21.05,
-            54.56
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        21.05,
+        54.56
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "chernyakhovsk",
       "name": "Chernyakhovsk",
       "terrain": "plains",
-      "capital": "sovetsk",
-      "towns": [
+      "seat": [
+        21.88,
+        55.08
+      ],
+      "pop": 28800,
+      "slots": 4,
+      "resources": [
         {
-          "id": "sovetsk",
-          "name": "Sovetsk",
-          "lonLat": [
-            21.88,
-            55.08
-          ],
-          "pop": 14400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Tilsit land on the Neman"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "chernyakhovsk",
-          "name": "Chernyakhovsk",
-          "lonLat": [
-            21.8,
-            54.63
-          ],
-          "pop": 14400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "kaliningrad",
       "name": "Kaliningrad",
       "terrain": "plains",
-      "capital": "kaliningrad",
-      "towns": [
+      "seat": [
+        20.51,
+        54.71
+      ],
+      "pop": 31200,
+      "slots": 5,
+      "port": [
+        19.9,
+        54.65
+      ],
+      "resources": [
         {
-          "id": "kaliningrad",
-          "name": "Kaliningrad",
-          "lonLat": [
-            20.51,
-            54.71
-          ],
-          "pop": 19200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "amber",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Twangste, a Prussian hillfort that became Königsberg"
+          "id": "amber",
+          "richness": 3
         },
         {
-          "id": "baltiysk",
-          "name": "Baltiysk",
-          "lonLat": [
-            19.9,
-            54.65
-          ],
-          "pop": 12000,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "amber",
-              "richness": 2
-            }
-          ],
-          "note": "Fishing village on the Vistula Spit"
+          "id": "fish",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "memel",
       "name": "Memel",
       "terrain": "plains",
-      "capital": "klaipeda",
-      "towns": [
-        {
-          "id": "klaipeda",
-          "name": "Klaipėda",
-          "lonLat": [
-            21.13,
-            55.7
-          ],
-          "pop": 18000,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "amber",
-              "richness": 3
-            }
-          ],
-          "note": "Memel, Curonian coast; Skalvian/Curonian marches"
-        },
-        {
-          "id": "gargzdai",
-          "name": "Gargždai",
-          "lonLat": [
-            21.4,
-            55.71
-          ],
-          "pop": 18000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "silute",
-          "name": "Šilutė",
-          "lonLat": [
-            21.47,
-            55.35
-          ],
-          "pop": 15100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Nemunas delta"
-        }
+      "seat": [
+        21.13,
+        55.7
       ],
-      "landmarks": []
+      "pop": 51100,
+      "slots": 6,
+      "port": [
+        21.13,
+        55.7
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "amber",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

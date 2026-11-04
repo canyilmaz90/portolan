@@ -3,147 +3,55 @@
   "id": "bijapur",
   "name": "Bijapur",
   "holder": "bahmanis",
-  "capital": "bijapur",
+  "capital": "bijapur-karnataka",
   "counties": [
     {
       "id": "belgaum",
       "name": "Belgaum",
       "terrain": "plateau",
-      "capital": "belgaum",
-      "towns": [
-        {
-          "id": "belgaum",
-          "name": "Belgaum",
-          "lonLat": [
-            74.5,
-            15.85
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 1
-            }
-          ],
-          "note": "Venugrama, Kadamba and Rashtrakuta country"
-        },
-        {
-          "id": "saundatti",
-          "name": "Saundatti",
-          "lonLat": [
-            75.1,
-            15.77
-          ],
-          "pop": 158400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Rashtrakuta-Ratta capital"
-        },
-        {
-          "id": "gokak",
-          "name": "Gokak",
-          "lonLat": [
-            74.82,
-            16.17
-          ],
-          "pop": 132000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        74.5,
+        15.85
       ],
-      "landmarks": []
+      "pop": 510400,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "cotton",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "bijapur-karnataka",
       "name": "Bijapur",
       "terrain": "plateau",
-      "capital": "bijapur",
-      "towns": [
+      "seat": [
+        75.71,
+        16.83
+      ],
+      "pop": 660000,
+      "slots": 7,
+      "resources": [
         {
-          "id": "badami",
-          "name": "Badami",
-          "lonLat": [
-            75.68,
-            15.92
-          ],
-          "pop": 264000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 3
-            }
-          ],
-          "note": "Vatapi, old Chalukya capital"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "bijapur",
-          "name": "Bijapur",
-          "lonLat": [
-            75.71,
-            16.83
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Vijayapura, a later Deccan sultanate seat"
+          "id": "stone",
+          "richness": 3
         },
         {
-          "id": "aihole",
-          "name": "Aihole",
-          "lonLat": [
-            75.88,
-            15.97
-          ],
-          "pop": 176000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Ancient workshop of Hindu temple styles"
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -163,118 +71,85 @@
       "id": "kolhapur",
       "name": "Kolhapur",
       "terrain": "plateau",
-      "capital": "kolhapur",
-      "towns": [
-        {
-          "id": "kolhapur",
-          "name": "Kolhapur",
-          "lonLat": [
-            74.24,
-            16.7
-          ],
-          "pop": 528000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "sugar",
-              "richness": 2
-            }
-          ],
-          "note": "Shrine city of Mahalakshmi"
-        }
+      "seat": [
+        74.24,
+        16.7
       ],
-      "landmarks": []
+      "pop": 528000,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "sugar",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "osmanabad",
       "name": "Osmanabad",
       "terrain": "plateau",
-      "capital": "latur",
-      "towns": [
-        {
-          "id": "latur",
-          "name": "Latur",
-          "lonLat": [
-            76.58,
-            18.4
-          ],
-          "pop": 176000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        76.58,
+        18.4
       ],
-      "landmarks": []
+      "pop": 176000,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "satara",
       "name": "Satara",
       "terrain": "plateau",
-      "capital": "satara",
-      "towns": [
-        {
-          "id": "satara",
-          "name": "Satara",
-          "lonLat": [
-            74,
-            17.69
-          ],
-          "pop": 264000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        74,
+        17.69
       ],
-      "landmarks": []
+      "pop": 264000,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "solapur",
       "name": "Solapur",
       "terrain": "plateau",
-      "capital": "solapur",
-      "towns": [
-        {
-          "id": "solapur",
-          "name": "Solapur",
-          "lonLat": [
-            75.91,
-            17.67
-          ],
-          "pop": 308000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        75.91,
+        17.67
       ],
-      "landmarks": []
+      "pop": 308000,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "cotton",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

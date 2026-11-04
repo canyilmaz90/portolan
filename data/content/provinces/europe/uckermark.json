@@ -3,216 +3,86 @@
   "id": "uckermark",
   "name": "Uckermark and Barnim",
   "holder": "hre",
-  "capital": "prenzlau",
+  "capital": "uckermark",
   "counties": [
     {
       "id": "barnim",
       "name": "Barnim",
       "terrain": "marsh",
-      "capital": "bernau",
-      "towns": [
-        {
-          "id": "bernau",
-          "name": "Bernau",
-          "lonLat": [
-            13.68,
-            52.62
-          ],
-          "pop": 7100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        13.68,
+        52.62
       ],
-      "landmarks": []
+      "pop": 7100,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "oderland",
       "name": "Märkisch-Oderland",
       "terrain": "marsh",
-      "capital": "kustrin",
-      "towns": [
-        {
-          "id": "kustrin",
-          "name": "Küstrin",
-          "lonLat": [
-            14.635,
-            52.58
-          ],
-          "pop": 8600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Warta mouth"
-        },
-        {
-          "id": "eberswalde",
-          "name": "Eberswalde",
-          "lonLat": [
-            13.94,
-            52.745
-          ],
-          "pop": 8600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Finow"
-        },
-        {
-          "id": "muncheberg",
-          "name": "Müncheberg",
-          "lonLat": [
-            14.14,
-            52.51
-          ],
-          "pop": 7100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "seelow",
-          "name": "Seelow",
-          "lonLat": [
-            14.38,
-            52.52
-          ],
-          "pop": 7100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Oderbruch"
-        }
+      "seat": [
+        14.635,
+        52.58
       ],
-      "landmarks": []
+      "pop": 31400,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "uckermark",
       "name": "Uckermark",
       "terrain": "forest",
-      "capital": "prenzlau",
-      "towns": [
-        {
-          "id": "prenzlau",
-          "name": "Prenzlau",
-          "lonLat": [
-            13.87,
-            53.32
-          ],
-          "pop": 21800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Lake fort"
-        },
-        {
-          "id": "angermunde",
-          "name": "Angermünde",
-          "lonLat": [
-            14,
-            53.02
-          ],
-          "pop": 11600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "templin",
-          "name": "Templin",
-          "lonLat": [
-            13.5,
-            53.12
-          ],
-          "pop": 11600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Lakes"
-        },
-        {
-          "id": "schwedt",
-          "name": "Schwedt",
-          "lonLat": [
-            14.28,
-            53.06
-          ],
-          "pop": 11600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Oder"
-        }
+      "seat": [
+        13.87,
+        53.32
       ],
-      "landmarks": []
+      "pop": 56600,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

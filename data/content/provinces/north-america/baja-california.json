@@ -3,142 +3,42 @@
   "id": "baja-california",
   "name": "Baja California",
   "holder": null,
-  "capital": "tijuana-mexico",
+  "capital": "baja-california",
   "counties": [
     {
       "id": "baja-california",
       "name": "Baja California",
       "terrain": "desert",
-      "capital": "tijuana-mexico",
-      "towns": [
+      "seat": [
+        -117.04,
+        32.51
+      ],
+      "pop": 30900,
+      "slots": 8,
+      "port": [
+        -116.62,
+        31.87
+      ],
+      "resources": [
         {
-          "id": "tijuana-mexico",
-          "name": "Tijuana",
-          "lonLat": [
-            -117.04,
-            32.51
-          ],
-          "pop": 6900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Kumeyaay camps near the border hills"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "ensenada-mexico",
-          "name": "Ensenada",
-          "lonLat": [
-            -116.62,
-            31.87
-          ],
-          "pop": 6900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Kumeyaay and Pai coastal gatherers"
+          "id": "livestock",
+          "richness": 1
         },
         {
-          "id": "mexicali-mexico",
-          "name": "Mexicali",
-          "lonLat": [
-            -115.47,
-            32.655
-          ],
-          "pop": 5700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 1
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Cucapá delta people on the Colorado"
+          "id": "salt",
+          "richness": 1
         },
         {
-          "id": "tecate-mexico",
-          "name": "Tecate",
-          "lonLat": [
-            -116.63,
-            32.565
-          ],
-          "pop": 4600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 1
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Mountains of the Kumeyaay"
+          "id": "grain",
+          "richness": 1
         },
         {
-          "id": "san-felipe-baja",
-          "name": "San Felipe",
-          "lonLat": [
-            -114.84,
-            31.03
-          ],
-          "pop": 3400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Gulf coast fishing camps"
-        },
-        {
-          "id": "san-quintin-mexico",
-          "name": "San Quintín",
-          "lonLat": [
-            -115.98,
-            30.56
-          ],
-          "pop": 3400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Bay with shell mounds"
+          "id": "timber",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -158,230 +58,69 @@
       "id": "la-paz-baja",
       "name": "La Paz",
       "terrain": "desert",
-      "capital": "la-paz-mexico",
-      "towns": [
-        {
-          "id": "la-paz-mexico",
-          "name": "La Paz",
-          "lonLat": [
-            -110.31,
-            24.14
-          ],
-          "pop": 5700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "pearls",
-              "richness": 3
-            }
-          ],
-          "note": "Pericú shell pickers, rich in pearl oysters"
-        },
-        {
-          "id": "san-jose-del-cabo-mexico",
-          "name": "San José del Cabo",
-          "lonLat": [
-            -109.69,
-            23.06
-          ],
-          "pop": 3400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Pericú oasis at an estuary"
-        },
-        {
-          "id": "todos-santos-mexico",
-          "name": "Todos Santos",
-          "lonLat": [
-            -110.22,
-            23.45
-          ],
-          "pop": 3400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Oasis on the Pacific side"
-        },
-        {
-          "id": "ciudad-constitucion-mexico",
-          "name": "Ciudad Constitución",
-          "lonLat": [
-            -111.67,
-            25.03
-          ],
-          "pop": 3400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 1
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Magdalena Plain, Guaycura grounds"
-        },
-        {
-          "id": "cabo-san-lucas-mexico",
-          "name": "Cabo San Lucas",
-          "lonLat": [
-            -109.91,
-            22.89
-          ],
-          "pop": 2800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Land's End, where the peninsula meets two seas"
-        }
+      "seat": [
+        -110.31,
+        24.14
       ],
-      "landmarks": []
+      "pop": 18700,
+      "slots": 7,
+      "port": [
+        -110.31,
+        24.14
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "pearls",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "mulege",
       "name": "Mulegé",
       "terrain": "desert",
-      "capital": "mulege-mexico",
-      "towns": [
+      "seat": [
+        -112,
+        26.89
+      ],
+      "pop": 20000,
+      "slots": 7,
+      "port": [
+        -112,
+        26.89
+      ],
+      "resources": [
         {
-          "id": "san-ignacio-baja",
-          "name": "San Ignacio",
-          "lonLat": [
-            -112.9,
-            27.29
-          ],
-          "pop": 5700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Palm oasis of the Cochimí"
+          "id": "salt",
+          "richness": 4
         },
         {
-          "id": "mulege-mexico",
-          "name": "Mulegé",
-          "lonLat": [
-            -112,
-            26.89
-          ],
-          "pop": 4600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Oasis on the river at the Gulf of California"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "loreto-baja",
-          "name": "Loreto",
-          "lonLat": [
-            -111.34,
-            26.01
-          ],
-          "pop": 4600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 1
-            }
-          ],
-          "note": "Cochimí and Monqui fishers on the gulf coast"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "santa-rosalia-mexico",
-          "name": "Santa Rosalía",
-          "lonLat": [
-            -112.27,
-            27.34
-          ],
-          "pop": 2800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Copper-stained hills above the gulf"
+          "id": "copper",
+          "richness": 3
         },
         {
-          "id": "guerrero-negro-mexico",
-          "name": "Guerrero Negro",
-          "lonLat": [
-            -114.06,
-            27.97
-          ],
-          "pop": 2300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Ojo de Liebre lagoon where grey whales breed"
+          "id": "livestock",
+          "richness": 1
         }
       ],
       "landmarks": [

@@ -9,108 +9,24 @@
       "id": "barguzin",
       "name": "Barguzin",
       "terrain": "mountains",
-      "capital": "barguzin",
-      "towns": [
+      "seat": [
+        110,
+        53.62
+      ],
+      "pop": 31300,
+      "slots": 7,
+      "resources": [
         {
-          "id": "barguzin",
-          "name": "Barguzin",
-          "lonLat": [
-            110,
-            53.62
-          ],
-          "pop": 10100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            }
-          ],
-          "note": "Kurykan valley under the Barguzin range"
+          "id": "fish",
+          "richness": 5
         },
         {
-          "id": "kurumkan",
-          "name": "Kurumkan",
-          "lonLat": [
-            110.3,
-            54.3
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Upper Barguzin herders"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "ust-barguzin",
-          "name": "Ust-Barguzin",
-          "lonLat": [
-            109,
-            53.43
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 5
-            }
-          ],
-          "note": "Omul fishing villages on Baikal"
-        },
-        {
-          "id": "severobaikalsk",
-          "name": "Severobaikalsk",
-          "lonLat": [
-            109.33,
-            55.63
-          ],
-          "pop": 5000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            }
-          ],
-          "note": "North Baikal shore"
-        },
-        {
-          "id": "baunt",
-          "name": "Baunt",
-          "lonLat": [
-            113,
-            55
-          ],
-          "pop": 4000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Barguzin-Vitim uplands"
+          "id": "furs",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -130,213 +46,73 @@
       "id": "bratsk",
       "name": "Bratsk",
       "terrain": "forest",
-      "capital": "bratsk",
-      "towns": [
-        {
-          "id": "bratsk",
-          "name": "Bratsk",
-          "lonLat": [
-            101,
-            56.15
-          ],
-          "pop": 7100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Angara rapids"
-        },
-        {
-          "id": "ust-ilimsk",
-          "name": "Ust-Ilimsk",
-          "lonLat": [
-            102.6,
-            58
-          ],
-          "pop": 5000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Angara taiga"
-        },
-        {
-          "id": "zheleznogorsk-ilimsky",
-          "name": "Zheleznogorsk-Ilimsky",
-          "lonLat": [
-            104.1,
-            56.58
-          ],
-          "pop": 4000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 5
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Rich iron ore, unknown yet"
-        }
+      "seat": [
+        101,
+        56.15
       ],
-      "landmarks": []
+      "pop": 16100,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "iron",
+          "richness": 5
+        },
+        {
+          "id": "furs",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "irkutsk",
       "name": "Irkutsk",
       "terrain": "hills",
-      "capital": "irkutsk",
-      "towns": [
+      "seat": [
+        104.28,
+        52.29
+      ],
+      "pop": 43500,
+      "slots": 9,
+      "resources": [
         {
-          "id": "irkutsk",
-          "name": "Irkutsk",
-          "lonLat": [
-            104.28,
-            52.29
-          ],
-          "pop": 10100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Where the Irkut flows into the Angara"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "angarsk",
-          "name": "Angarsk",
-          "lonLat": [
-            103.9,
-            52.54
-          ],
-          "pop": 7100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Angara steppe"
+          "id": "salt",
+          "richness": 4
         },
         {
-          "id": "usolye-sibirskoye",
-          "name": "Usolye-Sibirskoye",
-          "lonLat": [
-            103.64,
-            52.75
-          ],
-          "pop": 7100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Salt springs on the Angara"
+          "id": "coal",
+          "richness": 4
         },
         {
-          "id": "cheremkhovo",
-          "name": "Cheremkhovo",
-          "lonLat": [
-            103.07,
-            53.16
-          ],
-          "pop": 7100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Coal measures, unknown yet"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "olkhon",
-          "name": "Olkhon",
-          "lonLat": [
-            107.3,
-            53
-          ],
-          "pop": 7100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Island of shamans on Baikal"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "slyudyanka",
-          "name": "Slyudyanka",
-          "lonLat": [
-            103.7,
-            51.65
-          ],
-          "pop": 5000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gems",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "South Baikal marble and mica"
+          "id": "gems",
+          "richness": 3
+        },
+        {
+          "id": "furs",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -356,275 +132,67 @@
       "id": "nizhneudinsk",
       "name": "Nizhneudinsk",
       "terrain": "mountains",
-      "capital": "nizhneudinsk",
-      "towns": [
-        {
-          "id": "nizhneudinsk",
-          "name": "Nizhneudinsk",
-          "lonLat": [
-            99.03,
-            54.9
-          ],
-          "pop": 7100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Uda valley, Kyrgyz and Samoyed country"
-        },
-        {
-          "id": "tulun",
-          "name": "Tulun",
-          "lonLat": [
-            100.6,
-            54.56
-          ],
-          "pop": 7100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Iya river steppe"
-        },
-        {
-          "id": "taishet",
-          "name": "Taishet",
-          "lonLat": [
-            97.98,
-            55.94
-          ],
-          "pop": 5000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Sayan taiga"
-        },
-        {
-          "id": "alzamay",
-          "name": "Alzamay",
-          "lonLat": [
-            98.67,
-            55.55
-          ],
-          "pop": 5000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Birchen forests"
-        },
-        {
-          "id": "zima",
-          "name": "Zima",
-          "lonLat": [
-            102.05,
-            53.92
-          ],
-          "pop": 5000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Oka river steppe"
-        },
-        {
-          "id": "tofalaria",
-          "name": "Tofalaria",
-          "lonLat": [
-            98.6,
-            53.7
-          ],
-          "pop": 3000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Tofalar reindeer herders of the Sayans"
-        }
+      "seat": [
+        99.03,
+        54.9
       ],
-      "landmarks": []
+      "pop": 32200,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "furs",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "ulan-ude",
       "name": "Ulan-Ude",
       "terrain": "steppe",
-      "capital": "ulan-ude",
-      "towns": [
-        {
-          "id": "ulan-ude",
-          "name": "Ulan-Ude",
-          "lonLat": [
-            107.6,
-            51.83
-          ],
-          "pop": 10100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Selenga valley, Kurykans and Mongol Merkits"
-        },
-        {
-          "id": "kyakhta",
-          "name": "Kyakhta",
-          "lonLat": [
-            106.45,
-            50.35
-          ],
-          "pop": 7100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Steppe border with Mongolia"
-        },
-        {
-          "id": "khorinsk",
-          "name": "Khorinsk",
-          "lonLat": [
-            109.8,
-            52.17
-          ],
-          "pop": 7100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Khori Buryat steppe"
-        },
-        {
-          "id": "gusinoozyorsk",
-          "name": "Gusinoozyorsk",
-          "lonLat": [
-            106.3,
-            51.1
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Lake Gusinoe coal, unknown yet"
-        },
-        {
-          "id": "kyren",
-          "name": "Kyren",
-          "lonLat": [
-            102.1,
-            51.7
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Tunka valley"
-        },
-        {
-          "id": "zakamensk",
-          "name": "Zakamensk",
-          "lonLat": [
-            103.3,
-            50.37
-          ],
-          "pop": 5000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Dzhida valley"
-        }
+      "seat": [
+        107.6,
+        51.83
       ],
-      "landmarks": []
+      "pop": 41500,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "coal",
+          "richness": 3
+        },
+        {
+          "id": "horses",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

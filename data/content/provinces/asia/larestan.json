@@ -3,28 +3,19 @@
   "id": "larestan",
   "name": "Larestan",
   "holder": "aq-qoyunlu",
-  "capital": "bastak-seat",
+  "capital": "bastak",
   "counties": [
     {
       "id": "bastak",
       "name": "Bastak",
       "terrain": "mountains",
-      "capital": "bastak-seat",
-      "towns": [
-        {
-          "id": "bastak-seat",
-          "name": "Bastak",
-          "lonLat": [
-            54.39,
-            27.21
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        54.39,
+        27.21
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

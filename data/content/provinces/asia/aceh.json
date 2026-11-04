@@ -3,140 +3,84 @@
   "id": "aceh",
   "name": "Aceh",
   "holder": null,
-  "capital": "banda-aceh",
+  "capital": "aceh-besar",
   "counties": [
     {
       "id": "aceh-besar",
       "name": "Aceh Besar",
       "terrain": "mountains",
-      "capital": "banda-aceh",
-      "towns": [
+      "seat": [
+        95.32,
+        5.55
+      ],
+      "pop": 40800,
+      "slots": 6,
+      "port": [
+        95.32,
+        5.55
+      ],
+      "resources": [
         {
-          "id": "banda-aceh",
-          "name": "Banda Aceh",
-          "lonLat": [
-            95.32,
-            5.55
-          ],
-          "pop": 25500,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "spices",
-              "richness": 2
-            }
-          ],
-          "note": "Lamuri, the northern tip of Sumatra, first landfall for ships from India"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "sigli",
-          "name": "Sigli",
-          "lonLat": [
-            95.96,
-            5.38
-          ],
-          "pop": 15300,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Pidie coast"
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "spices",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "gayo",
       "name": "Gayo",
       "terrain": "mountains",
-      "capital": "takengon",
-      "towns": [
-        {
-          "id": "takengon",
-          "name": "Takengon",
-          "lonLat": [
-            96.85,
-            4.63
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Gayo highland"
-        }
+      "seat": [
+        96.85,
+        4.63
       ],
-      "landmarks": []
+      "pop": 13600,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "west-aceh",
       "name": "West Aceh",
       "terrain": "mountains",
-      "capital": "meulaboh",
-      "towns": [
+      "seat": [
+        96.13,
+        4.14
+      ],
+      "pop": 18700,
+      "slots": 5,
+      "port": [
+        96.13,
+        4.14
+      ],
+      "resources": [
         {
-          "id": "meulaboh",
-          "name": "Meulaboh",
-          "lonLat": [
-            96.13,
-            4.14
-          ],
-          "pop": 10200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "West coast, pepper and gold"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "singkil",
-          "name": "Singkil",
-          "lonLat": [
-            97.8,
-            2.28
-          ],
-          "pop": 8500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Barus coast"
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "gold",
+          "richness": 2
         }
       ],
       "landmarks": [

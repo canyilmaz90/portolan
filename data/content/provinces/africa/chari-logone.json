@@ -3,187 +3,73 @@
   "id": "chari-logone",
   "name": "Chari and Logone",
   "holder": null,
-  "capital": "sarh",
+  "capital": "moyen-chari",
   "counties": [
     {
       "id": "logone",
       "name": "Logone",
       "terrain": "plains",
-      "capital": "logone-seat",
-      "towns": [
-        {
-          "id": "logone-seat",
-          "name": "Logone",
-          "lonLat": [
-            16.2,
-            8.46
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        16.2,
+        8.46
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "moyen-chari",
       "name": "Moyen-Chari",
       "terrain": "plains",
-      "capital": "sarh",
-      "towns": [
-        {
-          "id": "sarh",
-          "name": "Sarh",
-          "lonLat": [
-            18.39,
-            9.15
-          ],
-          "pop": 42500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Chari riverside"
-        },
-        {
-          "id": "koumra",
-          "name": "Koumra",
-          "lonLat": [
-            17.55,
-            8.91
-          ],
-          "pop": 42500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "moissala",
-          "name": "Moissala",
-          "lonLat": [
-            17.77,
-            8.34
-          ],
-          "pop": 31900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "kyabe",
-          "name": "Kyabé",
-          "lonLat": [
-            18.95,
-            9.45
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        18.39,
+        9.15
       ],
-      "landmarks": []
+      "pop": 142400,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "cotton",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "tandjile",
       "name": "Tandjilé",
       "terrain": "plains",
-      "capital": "pala",
-      "towns": [
-        {
-          "id": "pala",
-          "name": "Pala",
-          "lonLat": [
-            14.9,
-            9.37
-          ],
-          "pop": 31900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "kelo",
-          "name": "Kélo",
-          "lonLat": [
-            15.8,
-            9.31
-          ],
-          "pop": 31900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "lai",
-          "name": "Laï",
-          "lonLat": [
-            16.3,
-            9.4
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 1
-            }
-          ]
-        }
+      "seat": [
+        14.9,
+        9.37
       ],
-      "landmarks": []
+      "pop": 89300,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "cotton",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

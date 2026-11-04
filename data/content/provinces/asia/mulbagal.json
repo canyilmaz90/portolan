@@ -9,79 +9,45 @@
       "id": "bangalore",
       "name": "Bangalore",
       "terrain": "plateau",
-      "capital": "bengaluru",
-      "towns": [
-        {
-          "id": "bengaluru",
-          "name": "Bengaluru",
-          "lonLat": [
-            77.59,
-            12.97
-          ],
-          "pop": 176000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Benga-ooru, Ganga and Chola country"
-        }
+      "seat": [
+        77.59,
+        12.97
       ],
-      "landmarks": []
+      "pop": 176000,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "kolar",
       "name": "Kolar",
       "terrain": "plateau",
-      "capital": "kolar",
-      "towns": [
+      "seat": [
+        78.13,
+        13.14
+      ],
+      "pop": 352000,
+      "slots": 5,
+      "resources": [
         {
-          "id": "kolar",
-          "name": "Kolar",
-          "lonLat": [
-            78.13,
-            13.14
-          ],
-          "pop": 264000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Kolar, whose reefs were worked for gold"
+          "id": "gold",
+          "richness": 3
         },
         {
-          "id": "nandi",
-          "name": "Nandi Hills",
-          "lonLat": [
-            77.68,
-            13.37
-          ],
-          "pop": 88000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Nandi Durga"
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -101,30 +67,22 @@
       "id": "tumkur",
       "name": "Tumkur",
       "terrain": "plateau",
-      "capital": "tumakuru",
-      "towns": [
-        {
-          "id": "tumakuru",
-          "name": "Tumakuru",
-          "lonLat": [
-            77.1,
-            13.34
-          ],
-          "pop": 176000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        77.1,
+        13.34
       ],
-      "landmarks": []
+      "pop": 176000,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

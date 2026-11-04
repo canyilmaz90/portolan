@@ -9,179 +9,65 @@
       "id": "leiria",
       "name": "Leiria",
       "terrain": "plains",
-      "capital": "leiria",
-      "towns": [
-        {
-          "id": "obidos",
-          "name": "Óbidos",
-          "lonLat": [
-            -9.16,
-            39.36
-          ],
-          "pop": 9500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Muslim fortress near the coast"
-        },
-        {
-          "id": "leiria",
-          "name": "Leiria",
-          "lonLat": [
-            -8.81,
-            39.74
-          ],
-          "pop": 7600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Lis valley, resettled in 1135"
-        },
-        {
-          "id": "peniche",
-          "name": "Peniche",
-          "lonLat": [
-            -9.38,
-            39.36
-          ],
-          "pop": 7600,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Peninsula"
-        },
-        {
-          "id": "pombal",
-          "name": "Pombal",
-          "lonLat": [
-            -8.63,
-            39.92
-          ],
-          "pop": 7600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Frontier"
-        },
-        {
-          "id": "nazare",
-          "name": "Nazaré",
-          "lonLat": [
-            -9.07,
-            39.6
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Fishing coast"
-        },
-        {
-          "id": "marinha-grande",
-          "name": "Marinha Grande",
-          "lonLat": [
-            -8.93,
-            39.75
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            }
-          ],
-          "note": "Coastal pinewoods"
-        }
+      "seat": [
+        -8.81,
+        39.74
       ],
-      "landmarks": []
+      "pop": 43700,
+      "slots": 7,
+      "port": [
+        -9.38,
+        39.36
+      ],
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "lisbon",
       "name": "Lisbon",
       "terrain": "plains",
-      "capital": "lisbon",
-      "towns": [
+      "seat": [
+        -9.14,
+        38.72
+      ],
+      "pop": 53300,
+      "slots": 6,
+      "port": [
+        -9.14,
+        38.72
+      ],
+      "resources": [
         {
-          "id": "lisbon",
-          "name": "Lisbon",
-          "lonLat": [
-            -9.14,
-            38.72
-          ],
-          "pop": 41900,
-          "slots": 7,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Al-Ushbuna, great port of the Tagus"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "sintra",
-          "name": "Sintra",
-          "lonLat": [
-            -9.38,
-            38.8
-          ],
-          "pop": 11400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Shantara"
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -201,206 +87,71 @@
       "id": "santarem",
       "name": "Santarém",
       "terrain": "plains",
-      "capital": "santarem",
-      "towns": [
-        {
-          "id": "santarem",
-          "name": "Santarém",
-          "lonLat": [
-            -8.69,
-            39.24
-          ],
-          "pop": 30500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 1
-            }
-          ],
-          "note": "Shantarin, Tagus fortress"
-        },
-        {
-          "id": "abrantes",
-          "name": "Abrantes",
-          "lonLat": [
-            -8.2,
-            39.46
-          ],
-          "pop": 11400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Tagus"
-        },
-        {
-          "id": "torres-novas",
-          "name": "Torres Novas",
-          "lonLat": [
-            -8.54,
-            39.48
-          ],
-          "pop": 11400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Almonda"
-        },
-        {
-          "id": "tomar",
-          "name": "Tomar",
-          "lonLat": [
-            -8.41,
-            39.6
-          ],
-          "pop": 7600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            }
-          ],
-          "note": "Nabância"
-        },
-        {
-          "id": "ourem",
-          "name": "Ourém",
-          "lonLat": [
-            -8.58,
-            39.66
-          ],
-          "pop": 7600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Hill town"
-        }
+      "seat": [
+        -8.69,
+        39.24
       ],
-      "landmarks": []
+      "pop": 68500,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "olive-oil",
+          "richness": 2
+        },
+        {
+          "id": "flax",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "wine",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "setubal",
       "name": "Setúbal",
       "terrain": "plains",
-      "capital": "alcacer",
-      "towns": [
-        {
-          "id": "alcacer",
-          "name": "Alcácer do Sal",
-          "lonLat": [
-            -8.51,
-            38.37
-          ],
-          "pop": 19100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 4
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Qasr Abi Danis, naval yard on the Sado"
-        },
-        {
-          "id": "setubal",
-          "name": "Setúbal",
-          "lonLat": [
-            -8.89,
-            38.52
-          ],
-          "pop": 15300,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Shetubal"
-        },
-        {
-          "id": "palmela",
-          "name": "Palmela",
-          "lonLat": [
-            -8.9,
-            38.57
-          ],
-          "pop": 7600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Fortress"
-        },
-        {
-          "id": "sesimbra",
-          "name": "Sesimbra",
-          "lonLat": [
-            -9.1,
-            38.44
-          ],
-          "pop": 7600,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Fishing village"
-        }
+      "seat": [
+        -8.51,
+        38.37
       ],
-      "landmarks": []
+      "pop": 49600,
+      "slots": 6,
+      "port": [
+        -8.89,
+        38.52
+      ],
+      "resources": [
+        {
+          "id": "salt",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 2
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

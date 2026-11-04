@@ -3,28 +3,19 @@
   "id": "south-atlantic-islands",
   "name": "South Atlantic Islands",
   "holder": null,
-  "capital": "south-atlantic-islands-seat",
+  "capital": "south-atlantic-islands",
   "counties": [
     {
       "id": "south-atlantic-islands",
       "name": "South Atlantic Islands",
       "terrain": "hills",
-      "capital": "south-atlantic-islands-seat",
-      "towns": [
-        {
-          "id": "south-atlantic-islands-seat",
-          "name": "South Atlantic Islands",
-          "lonLat": [
-            -5.72,
-            -15.95
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        -5.72,
+        -15.95
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

@@ -9,193 +9,114 @@
       "id": "alessandria",
       "name": "Alessandria",
       "terrain": "hills",
-      "capital": "tortona",
-      "towns": [
+      "seat": [
+        8.87,
+        44.9
+      ],
+      "pop": 36300,
+      "slots": 5,
+      "resources": [
         {
-          "id": "tortona",
-          "name": "Tortona",
-          "lonLat": [
-            8.87,
-            44.9
-          ],
-          "pop": 22400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Via Postumia"
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "alessandria",
-          "name": "Alessandria",
-          "lonLat": [
-            8.62,
-            44.91
-          ],
-          "pop": 13900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Bormida lowland, before the city"
+          "id": "wine",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 1
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "lomellina",
       "name": "Lomellina",
       "terrain": "plains",
-      "capital": "lomello",
-      "towns": [
-        {
-          "id": "lomello",
-          "name": "Lomello",
-          "lonLat": [
-            8.76,
-            45.12
-          ],
-          "pop": 15500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Lomellina rice-lands"
-        }
+      "seat": [
+        8.76,
+        45.12
       ],
-      "landmarks": []
+      "pop": 15500,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "novara",
       "name": "Novara",
       "terrain": "plains",
-      "capital": "novara",
-      "towns": [
+      "seat": [
+        8.62,
+        45.45
+      ],
+      "pop": 53400,
+      "slots": 5,
+      "resources": [
         {
-          "id": "novara",
-          "name": "Novara",
-          "lonLat": [
-            8.62,
-            45.45
-          ],
-          "pop": 39500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Padania's rice-to-be plain"
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "arona",
-          "name": "Arona",
-          "lonLat": [
-            8.56,
-            45.76
-          ],
-          "pop": 13900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Lago Maggiore south shore"
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "ossola",
       "name": "Ossola",
       "terrain": "plains",
-      "capital": "verbania",
-      "towns": [
-        {
-          "id": "verbania",
-          "name": "Verbania",
-          "lonLat": [
-            8.55,
-            45.92
-          ],
-          "pop": 13900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 3
-            }
-          ],
-          "note": "Lago Maggiore shore"
-        }
+      "seat": [
+        8.55,
+        45.92
       ],
-      "landmarks": []
+      "pop": 13900,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "pavia",
       "name": "Pavia",
       "terrain": "plains",
-      "capital": "pavia",
-      "towns": [
-        {
-          "id": "pavia",
-          "name": "Pavia",
-          "lonLat": [
-            9.16,
-            45.19
-          ],
-          "pop": 93600,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Lombard and Ottonian capital of the kingdom"
-        }
+      "seat": [
+        9.16,
+        45.19
       ],
-      "landmarks": []
+      "pop": 93600,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

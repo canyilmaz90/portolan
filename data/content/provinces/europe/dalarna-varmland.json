@@ -3,332 +3,112 @@
   "id": "dalarna-varmland",
   "name": "Dalarna and Värmland",
   "holder": "sweden",
-  "capital": "karlstad",
+  "capital": "varmland",
   "counties": [
     {
       "id": "falun",
       "name": "Falun",
       "terrain": "forest",
-      "capital": "falun",
-      "towns": [
-        {
-          "id": "leksand",
-          "name": "Leksand",
-          "lonLat": [
-            14.99,
-            60.73
-          ],
-          "pop": 9400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Siljan's eastern shore"
-        },
-        {
-          "id": "falun",
-          "name": "Falun",
-          "lonLat": [
-            15.63,
-            60.61
-          ],
-          "pop": 8300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 4
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Stora Kopparberget, copper mine of Sweden"
-        },
-        {
-          "id": "borlange",
-          "name": "Borlänge",
-          "lonLat": [
-            15.43,
-            60.49
-          ],
-          "pop": 6400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Dalälven valley"
-        }
+      "seat": [
+        15.63,
+        60.61
       ],
-      "landmarks": []
+      "pop": 24100,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "copper",
+          "richness": 4
+        },
+        {
+          "id": "iron",
+          "richness": 4
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "mora",
       "name": "Mora",
       "terrain": "forest",
-      "capital": "mora-svealand",
-      "towns": [
-        {
-          "id": "mora-svealand",
-          "name": "Mora",
-          "lonLat": [
-            14.54,
-            61
-          ],
-          "pop": 8300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Siljan's northern shore, the Dalarna moot"
-        },
-        {
-          "id": "rattvik",
-          "name": "Rättvik",
-          "lonLat": [
-            15.12,
-            60.88
-          ],
-          "pop": 8300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Siljan's shore with church boats"
-        },
-        {
-          "id": "alvdalen",
-          "name": "Älvdalen",
-          "lonLat": [
-            14.04,
-            61.23
-          ],
-          "pop": 5300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Upper Dalälven valley"
-        }
+      "seat": [
+        14.54,
+        61
       ],
-      "landmarks": []
+      "pop": 21900,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "furs",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "varmland",
       "name": "Värmland",
       "terrain": "forest",
-      "capital": "karlstad",
-      "towns": [
+      "seat": [
+        13.5,
+        59.4
+      ],
+      "pop": 46500,
+      "slots": 9,
+      "resources": [
         {
-          "id": "arvika",
-          "name": "Arvika",
-          "lonLat": [
-            12.59,
-            59.66
-          ],
-          "pop": 8300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Western Värmland farms"
+          "id": "iron",
+          "richness": 4
         },
         {
-          "id": "karlstad",
-          "name": "Karlstad",
-          "lonLat": [
-            13.5,
-            59.4
-          ],
-          "pop": 7400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Klarälven's delta on Lake Vänern"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "sunne",
-          "name": "Sunne",
-          "lonLat": [
-            13.14,
-            59.84
-          ],
-          "pop": 7400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Fryken lakes valley"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "kristinehamn",
-          "name": "Kristinehamn",
-          "lonLat": [
-            14.1,
-            59.31
-          ],
-          "pop": 6400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 3
-            }
-          ],
-          "note": "Vänern shore"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "filipstad",
-          "name": "Filipstad",
-          "lonLat": [
-            14.17,
-            59.71
-          ],
-          "pop": 6400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Bergslagen iron lands"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "torsby",
-          "name": "Torsby",
-          "lonLat": [
-            13,
-            60.14
-          ],
-          "pop": 5300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Northern forests"
-        },
-        {
-          "id": "saffle",
-          "name": "Säffle",
-          "lonLat": [
-            12.92,
-            59.13
-          ],
-          "pop": 5300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Vänern and Dalsland coast"
+          "id": "furs",
+          "richness": 2
         }
       ],
       "landmarks": [

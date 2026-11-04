@@ -3,162 +3,50 @@
   "id": "banjar",
   "name": "Banjar",
   "holder": "banjar",
-  "capital": "banjarmasin",
+  "capital": "south-kalimantan",
   "counties": [
     {
       "id": "south-kalimantan",
       "name": "South Kalimantan",
       "terrain": "plains",
-      "capital": "banjarmasin",
-      "towns": [
+      "seat": [
+        114.59,
+        -3.32
+      ],
+      "pop": 103700,
+      "slots": 10,
+      "port": [
+        114.59,
+        -3.32
+      ],
+      "resources": [
         {
-          "id": "banjarmasin",
-          "name": "Banjarmasin",
-          "lonLat": [
-            114.59,
-            -3.32
-          ],
-          "pop": 25500,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Banjar, floating river markets"
+          "id": "rice",
+          "richness": 4
         },
         {
-          "id": "amuntai",
-          "name": "Amuntai",
-          "lonLat": [
-            115.25,
-            -2.42
-          ],
-          "pop": 20400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Negara Dipa"
+          "id": "gems",
+          "richness": 4
         },
         {
-          "id": "martapura",
-          "name": "Martapura",
-          "lonLat": [
-            114.85,
-            -3.42
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gems",
-              "richness": 4
-            },
-            {
-              "id": "gold",
-              "richness": 3
-            }
-          ],
-          "note": "Diamond fields of Cempaka"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "barabai",
-          "name": "Barabai",
-          "lonLat": [
-            115.38,
-            -2.58
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Hulu Sungai"
+          "id": "gold",
+          "richness": 3
         },
         {
-          "id": "kandangan",
-          "name": "Kandangan",
-          "lonLat": [
-            115.27,
-            -2.77
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 2
-            }
-          ],
-          "note": "Hulu Sungai"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "kotabaru",
-          "name": "Kotabaru",
-          "lonLat": [
-            116.215,
-            -3.26
-          ],
-          "pop": 8500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 3
-            }
-          ],
-          "note": "Laut island"
+          "id": "coal",
+          "richness": 3
         },
         {
-          "id": "pelaihari",
-          "name": "Pelaihari",
-          "lonLat": [
-            114.77,
-            -3.8
-          ],
-          "pop": 8500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Tanah Laut"
+          "id": "iron",
+          "richness": 2
         }
       ],
       "landmarks": [

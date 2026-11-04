@@ -9,133 +9,32 @@
       "id": "bumthang",
       "name": "Bumthang",
       "terrain": "mountains",
-      "capital": "jakar",
-      "towns": [
+      "seat": [
+        90.75,
+        27.55
+      ],
+      "pop": 184800,
+      "slots": 7,
+      "resources": [
         {
-          "id": "jakar",
-          "name": "Jakar",
-          "lonLat": [
-            90.75,
-            27.55
-          ],
-          "pop": 44000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Bumthang, valley of Padmasambhava's teachings"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "sarpang",
-          "name": "Sarpang",
-          "lonLat": [
-            90.27,
-            26.86
-          ],
-          "pop": 35200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Duar plains foothills"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "ura",
-          "name": "Ura",
-          "lonLat": [
-            90.87,
-            27.45
-          ],
-          "pop": 26400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 1
-            }
-          ],
-          "note": "Highest farming valley"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "tang",
-          "name": "Tang",
-          "lonLat": [
-            90.88,
-            27.6
-          ],
-          "pop": 26400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Pastoral valley under the Black Mountains"
+          "id": "rice",
+          "richness": 2
         },
         {
-          "id": "dagana-bhutan",
-          "name": "Dagana",
-          "lonLat": [
-            89.89,
-            27.03
-          ],
-          "pop": 26400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Southwestern forest hills"
-        },
-        {
-          "id": "gelephu",
-          "name": "Gelephu",
-          "lonLat": [
-            90.49,
-            26.87
-          ],
-          "pop": 26400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Southern forest fringe"
+          "id": "wool",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -155,49 +54,24 @@
       "id": "paro",
       "name": "Paro",
       "terrain": "mountains",
-      "capital": "paro",
-      "towns": [
+      "seat": [
+        89.42,
+        27.43
+      ],
+      "pop": 88000,
+      "slots": 4,
+      "resources": [
         {
-          "id": "paro",
-          "name": "Paro",
-          "lonLat": [
-            89.42,
-            27.43
-          ],
-          "pop": 52800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Wide valley, early Buddhist temples"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "haa",
-          "name": "Haa",
-          "lonLat": [
-            89.28,
-            27.39
-          ],
-          "pop": 35200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Cold valley on the Tibet road"
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -217,229 +91,67 @@
       "id": "thimphu",
       "name": "Thimphu",
       "terrain": "mountains",
-      "capital": "thimphu",
-      "towns": [
-        {
-          "id": "punakha",
-          "name": "Punakha",
-          "lonLat": [
-            89.86,
-            27.59
-          ],
-          "pop": 61600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Low warm valley of the Mo and Pho rivers"
-        },
-        {
-          "id": "thimphu",
-          "name": "Thimphu",
-          "lonLat": [
-            89.64,
-            27.47
-          ],
-          "pop": 52800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Valley hamlets before the Drukpa lamas"
-        },
-        {
-          "id": "wangdue",
-          "name": "Wangdue",
-          "lonLat": [
-            89.9,
-            27.49
-          ],
-          "pop": 44000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Yak and cattle valley"
-        },
-        {
-          "id": "gasa",
-          "name": "Gasa",
-          "lonLat": [
-            89.73,
-            27.92
-          ],
-          "pop": 17600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Northern hot spring valley"
-        }
+      "seat": [
+        89.64,
+        27.47
       ],
-      "landmarks": []
+      "pop": 176000,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "trashigang",
       "name": "Trashigang",
       "terrain": "mountains",
-      "capital": "trashigang",
-      "towns": [
-        {
-          "id": "trashigang",
-          "name": "Trashigang",
-          "lonLat": [
-            91.75,
-            27.33
-          ],
-          "pop": 52800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Eastern valley market toward Arunachal"
-        },
-        {
-          "id": "mongar",
-          "name": "Mongar",
-          "lonLat": [
-            91.24,
-            27.27
-          ],
-          "pop": 44000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Eastern hill farms"
-        },
-        {
-          "id": "samdrup-jongkhar",
-          "name": "Samdrup Jongkhar",
-          "lonLat": [
-            91.51,
-            26.81
-          ],
-          "pop": 35200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Foothill gateway to Assam"
-        },
-        {
-          "id": "pemagatshel",
-          "name": "Pemagatshel",
-          "lonLat": [
-            91.35,
-            27.04
-          ],
-          "pop": 26400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Southeastern hill farms"
-        },
-        {
-          "id": "lhuentse",
-          "name": "Lhuentse",
-          "lonLat": [
-            91.17,
-            27.67
-          ],
-          "pop": 26400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Kurtoe weavers"
-        },
-        {
-          "id": "trashiyangtse",
-          "name": "Trashiyangtse",
-          "lonLat": [
-            91.5,
-            27.6
-          ],
-          "pop": 26400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Eastern borderland valley"
-        }
+      "seat": [
+        91.75,
+        27.33
       ],
-      "landmarks": []
+      "pop": 211200,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "rice",
+          "richness": 2
+        },
+        {
+          "id": "wool",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

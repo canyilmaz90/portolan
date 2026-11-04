@@ -9,160 +9,87 @@
       "id": "barisal",
       "name": "Barisal",
       "terrain": "marsh",
-      "capital": "barisal",
-      "towns": [
-        {
-          "id": "barisal",
-          "name": "Barisal",
-          "lonLat": [
-            90.37,
-            22.7
-          ],
-          "pop": 193600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Chandradwip, Buddhist king of Harikela"
-        }
+      "seat": [
+        90.37,
+        22.7
       ],
-      "landmarks": []
+      "pop": 193600,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "faridpur",
       "name": "Faridpur",
       "terrain": "plains",
-      "capital": "faridpur",
-      "towns": [
-        {
-          "id": "faridpur",
-          "name": "Faridpur",
-          "lonLat": [
-            89.84,
-            23.6
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Padma lowland"
-        }
+      "seat": [
+        89.84,
+        23.6
       ],
-      "landmarks": []
+      "pop": 220000,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "jessore",
       "name": "Jessore",
       "terrain": "marsh",
-      "capital": "jessore",
-      "towns": [
-        {
-          "id": "jessore",
-          "name": "Jessore",
-          "lonLat": [
-            89.21,
-            23.17
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "sugar",
-              "richness": 2
-            }
-          ],
-          "note": "Samatata fields"
-        }
+      "seat": [
+        89.21,
+        23.17
       ],
-      "landmarks": []
+      "pop": 220000,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 4
+        },
+        {
+          "id": "sugar",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "khulna",
       "name": "Khulna",
       "terrain": "marsh",
-      "capital": "khulna",
-      "towns": [
+      "seat": [
+        89.55,
+        22.82
+      ],
+      "pop": 325600,
+      "slots": 6,
+      "resources": [
         {
-          "id": "satkhira",
-          "name": "Satkhira",
-          "lonLat": [
-            89.07,
-            22.71
-          ],
-          "pop": 132000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Sundarbans border"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "khulna",
-          "name": "Khulna",
-          "lonLat": [
-            89.55,
-            22.82
-          ],
-          "pop": 105600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Delta rice and fish"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "bagerhat",
-          "name": "Bagerhat",
-          "lonLat": [
-            89.79,
-            22.66
-          ],
-          "pop": 88000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Mangrove edge"
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [

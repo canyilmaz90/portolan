@@ -12,7 +12,7 @@
       "default": null
     },
     "capital": {
-      "description": "The town that leads the province; it leads its county too.",
+      "description": "The county that leads the province.",
       "type": "string"
     },
     "counties": {
@@ -44,13 +44,9 @@
   ],
   "$defs": {
     "County": {
-      "description": "What nations hold: a county is conquered on its own, and belongs to one of its holder's provinces. The same id as\non the map, where it's a subregion.",
+      "description": "The smallest piece of the world: a county is conquered on its own, holds its people, resources and buildings, and\nbelongs to one of its holder's provinces. The same id as on the map, where it's a subregion.",
       "type": "object",
       "properties": {
-        "capital": {
-          "description": "The town that leads it.",
-          "type": "string"
-        },
         "id": {
           "type": "string"
         },
@@ -61,6 +57,7 @@
           }
         },
         "name": {
+          "description": "Its seat's name today (İzmir, not Smyrna).",
           "type": "string"
         },
         "people": {
@@ -70,15 +67,49 @@
             "null"
           ]
         },
-        "terrain": {
-          "$ref": "#/$defs/Terrain"
+        "pop": {
+          "description": "Its people in 1483.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
         },
-        "towns": {
-          "description": "1 to 10.",
+        "port": {
+          "description": "Its harbor, [lon, lat], if it has one on the sea.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "number",
+            "format": "double"
+          },
+          "maxItems": 2,
+          "minItems": 2
+        },
+        "resources": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/Town"
+            "$ref": "#/$defs/Richness"
           }
+        },
+        "seat": {
+          "description": "Where its seat stands, [lon, lat]: its walls, its settlement on the map.",
+          "type": "array",
+          "items": {
+            "type": "number",
+            "format": "double"
+          },
+          "maxItems": 2,
+          "minItems": 2
+        },
+        "slots": {
+          "description": "Building capacity, 1 to 12.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "terrain": {
+          "$ref": "#/$defs/Terrain"
         }
       },
       "additionalProperties": false,
@@ -86,8 +117,9 @@
         "id",
         "name",
         "terrain",
-        "capital",
-        "towns"
+        "seat",
+        "pop",
+        "slots"
       ]
     },
     "Landmark": {
@@ -166,66 +198,6 @@
         "jungle",
         "marsh",
         "tundra"
-      ]
-    },
-    "Town": {
-      "description": "A place in a county: a city, town or village with the land around it. Its people pay tax and its land holds\nresources.",
-      "type": "object",
-      "properties": {
-        "id": {
-          "type": "string"
-        },
-        "lonLat": {
-          "type": "array",
-          "items": {
-            "type": "number",
-            "format": "double"
-          },
-          "maxItems": 2,
-          "minItems": 2
-        },
-        "name": {
-          "description": "Its name today (İzmir, not Smyrna).",
-          "type": "string"
-        },
-        "note": {
-          "description": "What it was or is known for: \"Smyrna, the Aegean's great port\".",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "pop": {
-          "description": "The people of the place and its land.",
-          "type": "integer",
-          "format": "uint32",
-          "minimum": 0
-        },
-        "port": {
-          "description": "On the sea, with a harbor's worth of coast.",
-          "type": "boolean",
-          "default": false
-        },
-        "resources": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/Richness"
-          }
-        },
-        "slots": {
-          "description": "Building capacity, 1 to 12.",
-          "type": "integer",
-          "format": "uint32",
-          "minimum": 0
-        }
-      },
-      "additionalProperties": false,
-      "required": [
-        "id",
-        "name",
-        "lonLat",
-        "pop",
-        "slots"
       ]
     }
   }

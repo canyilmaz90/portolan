@@ -9,151 +9,74 @@
       "id": "aktobe",
       "name": "Aktobe",
       "terrain": "steppe",
-      "capital": "aktobe",
-      "towns": [
-        {
-          "id": "aktobe",
-          "name": "Aktobe",
-          "lonLat": [
-            57.17,
-            50.28
-          ],
-          "pop": 15700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Or river steppes on the Kipchak migration routes"
-        },
-        {
-          "id": "alga",
-          "name": "Alga",
-          "lonLat": [
-            57.33,
-            49.9
-          ],
-          "pop": 7700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "copper",
-              "richness": 1
-            }
-          ],
-          "note": "Camps along the Ilek"
-        },
-        {
-          "id": "martuk",
-          "name": "Martuk",
-          "lonLat": [
-            56.5,
-            50.75
-          ],
-          "pop": 7700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Northern steppe grazing"
-        }
+      "seat": [
+        57.17,
+        50.28
       ],
-      "landmarks": []
+      "pop": 31100,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "horses",
+          "richness": 2
+        },
+        {
+          "id": "copper",
+          "richness": 1
+        },
+        {
+          "id": "grain",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "akzhaik",
       "name": "Akzhaik",
       "terrain": "steppe",
-      "capital": "taskala",
-      "towns": [
-        {
-          "id": "taskala",
-          "name": "Taskala",
-          "lonLat": [
-            50.77,
-            50.42
-          ],
-          "pop": 7700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Ural meadow steppe"
-        }
+      "seat": [
+        50.77,
+        50.42
       ],
-      "landmarks": []
+      "pop": 7700,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "atyrau",
       "name": "Atyrau",
       "terrain": "desert",
-      "capital": "atyrau",
-      "towns": [
+      "seat": [
+        51.92,
+        47.12
+      ],
+      "pop": 18500,
+      "slots": 4,
+      "resources": [
         {
-          "id": "atyrau",
-          "name": "Atyrau",
-          "lonLat": [
-            51.92,
-            47.12
-          ],
-          "pop": 10800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Ural river delta camps at the Caspian, Saraichik region"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "inderbor",
-          "name": "Inderbor",
-          "lonLat": [
-            51.77,
-            48.57
-          ],
-          "pop": 7700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Salt dome country around Inder"
+          "id": "salt",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -173,144 +96,65 @@
       "id": "ilek",
       "name": "Ilek",
       "terrain": "plains",
-      "capital": "ilek-seat",
-      "towns": [
-        {
-          "id": "ilek-seat",
-          "name": "Ilek",
-          "lonLat": [
-            55.15,
-            50.17
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        55.15,
+        50.17
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "kzylkoga",
       "name": "Kzylkoga",
       "terrain": "desert",
-      "capital": "makat",
-      "towns": [
-        {
-          "id": "makat",
-          "name": "Makat",
-          "lonLat": [
-            53.32,
-            47.65
-          ],
-          "pop": 7700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "petroleum",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Oil-bearing plain"
-        }
+      "seat": [
+        53.32,
+        47.65
       ],
-      "landmarks": []
+      "pop": 7700,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "petroleum",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "mangystau",
       "name": "Mangystau",
       "terrain": "desert",
-      "capital": "aktau",
-      "towns": [
+      "seat": [
+        51.15,
+        43.65
+      ],
+      "pop": 29000,
+      "slots": 6,
+      "port": [
+        51.15,
+        43.65
+      ],
+      "resources": [
         {
-          "id": "aktau",
-          "name": "Aktau",
-          "lonLat": [
-            51.15,
-            43.65
-          ],
-          "pop": 7700,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "petroleum",
-              "richness": 3
-            }
-          ],
-          "note": "Eastern Caspian shore, Mangyshlak harbour"
+          "id": "petroleum",
+          "richness": 4
         },
         {
-          "id": "zhanaozen",
-          "name": "Zhanaozen",
-          "lonLat": [
-            52.8,
-            43.35
-          ],
-          "pop": 7700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "petroleum",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Mangyshlak oil plateau"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "beyneu",
-          "name": "Beyneu",
-          "lonLat": [
-            55.2,
-            45.32
-          ],
-          "pop": 7700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Ustyurt route camps"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "fort-shevchenko",
-          "name": "Fort-Shevchenko",
-          "lonLat": [
-            51.3,
-            44.5
-          ],
-          "pop": 5900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Caspian shore, with salt inlets"
+          "id": "salt",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -330,31 +174,22 @@
       "id": "syrym",
       "name": "Syrym",
       "terrain": "steppe",
-      "capital": "aksai",
-      "towns": [
-        {
-          "id": "aksai",
-          "name": "Aksai",
-          "lonLat": [
-            52.98,
-            51.17
-          ],
-          "pop": 7700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Ural plains herds"
-        }
+      "seat": [
+        52.98,
+        51.17
       ],
-      "landmarks": []
+      "pop": 7700,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "horses",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

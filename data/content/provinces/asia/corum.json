@@ -9,27 +9,20 @@
       "id": "corum",
       "name": "Çorum",
       "terrain": "plateau",
-      "capital": "corum",
-      "towns": [
+      "seat": [
+        34.95,
+        40.55
+      ],
+      "pop": 18000,
+      "slots": 4,
+      "resources": [
         {
-          "id": "corum",
-          "name": "Çorum",
-          "lonLat": [
-            34.95,
-            40.55
-          ],
-          "pop": 18000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ]
     },
@@ -37,47 +30,20 @@
       "id": "huseyinabad",
       "name": "Hüseyinabad",
       "terrain": "plateau",
-      "capital": "sungurlu",
-      "towns": [
+      "seat": [
+        34.37,
+        40.17
+      ],
+      "pop": 22700,
+      "slots": 5,
+      "resources": [
         {
-          "id": "sungurlu",
-          "name": "Sungurlu",
-          "lonLat": [
-            34.37,
-            40.17
-          ],
-          "pop": 12000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "alaca",
-          "name": "Alaca",
-          "lonLat": [
-            34.84,
-            40.17
-          ],
-          "pop": 10700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -107,27 +73,20 @@
       "id": "iskilip",
       "name": "İskilip",
       "terrain": "plateau",
-      "capital": "iskilip",
-      "towns": [
+      "seat": [
+        34.47,
+        40.74
+      ],
+      "pop": 9200,
+      "slots": 3,
+      "resources": [
         {
-          "id": "iskilip",
-          "name": "İskilip",
-          "lonLat": [
-            34.47,
-            40.74
-          ],
-          "pop": 9200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "wool",
+          "richness": 2
         }
       ]
     }

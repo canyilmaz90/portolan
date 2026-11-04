@@ -3,147 +3,59 @@
   "id": "cantabria",
   "name": "Cantabria",
   "holder": "castile",
-  "capital": "santander",
+  "capital": "santander-spain",
   "counties": [
     {
       "id": "liebana",
       "name": "Liébana",
       "terrain": "mountains",
-      "capital": "reinosa",
-      "towns": [
+      "seat": [
+        -4.14,
+        43
+      ],
+      "pop": 24200,
+      "slots": 4,
+      "resources": [
         {
-          "id": "reinosa",
-          "name": "Reinosa",
-          "lonLat": [
-            -4.14,
-            43
-          ],
-          "pop": 12100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Upper Ebro"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "potes",
-          "name": "Potes",
-          "lonLat": [
-            -4.62,
-            43.15
-          ],
-          "pop": 12100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Liébana, the Beatus's valley"
+          "id": "timber",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "santander-spain",
       "name": "Santander",
       "terrain": "mountains",
-      "capital": "santander",
-      "towns": [
+      "seat": [
+        -3.815,
+        43.465
+      ],
+      "pop": 73700,
+      "slots": 6,
+      "port": [
+        -3.815,
+        43.465
+      ],
+      "resources": [
         {
-          "id": "santander",
-          "name": "Santander",
-          "lonLat": [
-            -3.815,
-            43.465
-          ],
-          "pop": 23500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 1
-            }
-          ],
-          "note": "Portus Victoriae, Cantabrian seaport"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "santillana",
-          "name": "Santillana del Mar",
-          "lonLat": [
-            -4.11,
-            43.39
-          ],
-          "pop": 17800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Collegiate church of St Juliana"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "laredo",
-          "name": "Laredo",
-          "lonLat": [
-            -3.41,
-            43.41
-          ],
-          "pop": 17800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Whaling and fishing"
+          "id": "iron",
+          "richness": 2
         },
         {
-          "id": "castro-urdiales",
-          "name": "Castro Urdiales",
-          "lonLat": [
-            -3.22,
-            43.38
-          ],
-          "pop": 14600,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Flaviobriga"
+          "id": "grain",
+          "richness": 2
         }
       ],
       "landmarks": [

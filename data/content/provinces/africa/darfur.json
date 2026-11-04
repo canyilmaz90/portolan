@@ -9,282 +9,74 @@
       "id": "east-darfur",
       "name": "East Darfur",
       "terrain": "steppe",
-      "capital": "ed-daein",
-      "towns": [
+      "seat": [
+        26.13,
+        11.46
+      ],
+      "pop": 51500,
+      "slots": 5,
+      "resources": [
         {
-          "id": "ed-daein",
-          "name": "Ed Daein",
-          "lonLat": [
-            26.13,
-            11.46
-          ],
-          "pop": 30900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Rizeigat cattle and camel country"
+          "id": "livestock",
+          "richness": 4
         },
         {
-          "id": "adila",
-          "name": "Adila",
-          "lonLat": [
-            26.6,
-            11.5
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "grain",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "el-fasher",
       "name": "El Fasher",
       "terrain": "plateau",
-      "capital": "el-fasher",
-      "towns": [
-        {
-          "id": "el-fasher",
-          "name": "El Fasher",
-          "lonLat": [
-            25.35,
-            13.63
-          ],
-          "pop": 41300,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Fur country, later the sultans' seat"
-        },
-        {
-          "id": "kebkabiya",
-          "name": "Kebkabiya",
-          "lonLat": [
-            24.72,
-            13.59
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "mellit",
-          "name": "Mellit",
-          "lonLat": [
-            25.55,
-            14.12
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "tawila",
-          "name": "Tawila",
-          "lonLat": [
-            24.53,
-            13.38
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        25.35,
+        13.63
       ],
-      "landmarks": []
+      "pop": 108300,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "jebel-marra",
       "name": "Jebel Marra",
       "terrain": "plains",
-      "capital": "zalingei",
-      "towns": [
+      "seat": [
+        23.47,
+        12.91
+      ],
+      "pop": 170100,
+      "slots": 9,
+      "resources": [
         {
-          "id": "zalingei",
-          "name": "Zalingei",
-          "lonLat": [
-            23.47,
-            12.91
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Fertile Jebel Marra slopes"
+          "id": "copper",
+          "richness": 5
         },
         {
-          "id": "nyala",
-          "name": "Nyala",
-          "lonLat": [
-            24.88,
-            12.05
-          ],
-          "pop": 30900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Baggara cattle and farm country"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "nertiti",
-          "name": "Nertiti",
-          "lonLat": [
-            23.18,
-            12.98
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "golo",
-          "name": "Golo",
-          "lonLat": [
-            24.1,
-            12.67
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "buram",
-          "name": "Buram",
-          "lonLat": [
-            25.17,
-            10.85
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "kas",
-          "name": "Kass",
-          "lonLat": [
-            24.28,
-            12.5
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "hofrat-en-nahas",
-          "name": "Hofrat en-Nahas",
-          "lonLat": [
-            24.5,
-            9.8
-          ],
-          "pop": 15500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 5
-            }
-          ],
-          "note": "Copper mines that fed the Sahel"
+          "id": "livestock",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -304,166 +96,68 @@
       "id": "kutum",
       "name": "Kutum",
       "terrain": "hills",
-      "capital": "kutum",
-      "towns": [
+      "seat": [
+        24.67,
+        14.2
+      ],
+      "pop": 36100,
+      "slots": 4,
+      "resources": [
         {
-          "id": "kutum",
-          "name": "Kutum",
-          "lonLat": [
-            24.67,
-            14.2
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "karnoi",
-          "name": "Karnoi",
-          "lonLat": [
-            24,
-            15.4
-          ],
-          "pop": 10300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ]
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 1
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "malha",
       "name": "Malha",
       "terrain": "desert",
-      "capital": "malha",
-      "towns": [
+      "seat": [
+        26.175,
+        15.115
+      ],
+      "pop": 16500,
+      "slots": 4,
+      "resources": [
         {
-          "id": "malha",
-          "name": "Malha",
-          "lonLat": [
-            26.175,
-            15.115
-          ],
-          "pop": 10300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Desert oasis and Meidob hills"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "jebel-meidob",
-          "name": "Jebel Meidob",
-          "lonLat": [
-            26.5,
-            15.2
-          ],
-          "pop": 6200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "salt",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "west-darfur",
       "name": "West Darfur",
       "terrain": "plains",
-      "capital": "el-geneina",
-      "towns": [
-        {
-          "id": "el-geneina",
-          "name": "El Geneina",
-          "lonLat": [
-            22.45,
-            13.45
-          ],
-          "pop": 30900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Masalit country on the Wadi Kaja"
-        },
-        {
-          "id": "kulbus",
-          "name": "Kulbus",
-          "lonLat": [
-            22.75,
-            14
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "habila",
-          "name": "Habila",
-          "lonLat": [
-            22.375,
-            12.645
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        22.45,
+        13.45
       ],
-      "landmarks": []
+      "pop": 72100,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

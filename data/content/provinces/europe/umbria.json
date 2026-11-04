@@ -9,146 +9,93 @@
       "id": "orvieto",
       "name": "Orvieto",
       "terrain": "mountains",
-      "capital": "orvieto",
-      "towns": [
-        {
-          "id": "orvieto",
-          "name": "Orvieto",
-          "lonLat": [
-            12.11,
-            42.72
-          ],
-          "pop": 22400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "On its tuff crag, Roman Urbs Vetus"
-        }
+      "seat": [
+        12.11,
+        42.72
       ],
-      "landmarks": []
+      "pop": 22400,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "perugia",
       "name": "Perugia",
       "terrain": "mountains",
-      "capital": "perugia",
-      "towns": [
+      "seat": [
+        12.39,
+        43.11
+      ],
+      "pop": 48000,
+      "slots": 4,
+      "resources": [
         {
-          "id": "perugia",
-          "name": "Perugia",
-          "lonLat": [
-            12.39,
-            43.11
-          ],
-          "pop": 29400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Etruscan hill city above the Tiber"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "assisi",
-          "name": "Assisi",
-          "lonLat": [
-            12.62,
-            43.07
-          ],
-          "pop": 18600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Hill town below Monte Subasio"
+          "id": "wine",
+          "richness": 2
+        },
+        {
+          "id": "olive-oil",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "spoleto",
       "name": "Spoleto",
       "terrain": "mountains",
-      "capital": "spoleto",
-      "towns": [
-        {
-          "id": "spoleto",
-          "name": "Spoleto",
-          "lonLat": [
-            12.74,
-            42.74
-          ],
-          "pop": 33300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 1
-            }
-          ],
-          "note": "Seat of a Lombard duchy, now papal"
-        }
+      "seat": [
+        12.74,
+        42.74
       ],
-      "landmarks": []
+      "pop": 33300,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "terni",
       "name": "Terni",
       "terrain": "mountains",
-      "capital": "terni",
-      "towns": [
-        {
-          "id": "terni",
-          "name": "Terni",
-          "lonLat": [
-            12.64,
-            42.56
-          ],
-          "pop": 18600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Interamna, by the falls of the Velino"
-        }
+      "seat": [
+        12.64,
+        42.56
       ],
-      "landmarks": []
+      "pop": 18600,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

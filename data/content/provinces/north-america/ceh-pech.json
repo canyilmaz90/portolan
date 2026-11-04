@@ -3,59 +3,40 @@
   "id": "ceh-pech",
   "name": "Ceh Pech",
   "holder": "ceh-pech",
-  "capital": "merida-mexico",
+  "capital": "ceh-pech",
   "counties": [
     {
       "id": "ceh-pech",
       "name": "Ceh Pech",
       "terrain": "plains",
-      "capital": "merida-mexico",
-      "towns": [
+      "seat": [
+        -89.62,
+        20.97
+      ],
+      "pop": 84900,
+      "slots": 6,
+      "port": [
+        -89.66,
+        21.28
+      ],
+      "resources": [
         {
-          "id": "merida-mexico",
-          "name": "Mérida",
-          "lonLat": [
-            -89.62,
-            20.97
-          ],
-          "pop": 57400,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "cotton",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "T'hó, Maya city"
+          "id": "cotton",
+          "richness": 3
         },
         {
-          "id": "progreso-yucatan",
-          "name": "Progreso",
-          "lonLat": [
-            -89.66,
-            21.28
-          ],
-          "pop": 27500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Maya salt coast"
+          "id": "maize",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

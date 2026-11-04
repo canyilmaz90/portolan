@@ -3,513 +3,211 @@
   "id": "manding",
   "name": "Manding",
   "holder": "mali",
-  "capital": "niani",
+  "capital": "siguiri",
   "counties": [
     {
       "id": "bougouni",
       "name": "Bougouni",
       "terrain": "plains",
-      "capital": "bougouni",
-      "towns": [
+      "seat": [
+        -7.48,
+        11.42
+      ],
+      "pop": 67000,
+      "slots": 5,
+      "resources": [
         {
-          "id": "bougouni",
-          "name": "Bougouni",
-          "lonLat": [
-            -7.48,
-            11.42
-          ],
-          "pop": 36100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ]
+          "id": "gold",
+          "richness": 4
         },
         {
-          "id": "yanfolila",
-          "name": "Yanfolila",
-          "lonLat": [
-            -8.14,
-            11.18
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Wassoulou gold"
+          "id": "grain",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "dinguiraye",
       "name": "Dinguiraye",
       "terrain": "plateau",
-      "capital": "dinguiraye",
-      "towns": [
-        {
-          "id": "dinguiraye",
-          "name": "Dinguiraye",
-          "lonLat": [
-            -10.72,
-            11.3
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -10.72,
+        11.3
       ],
-      "landmarks": []
+      "pop": 25800,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "gold",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "faranah",
       "name": "Faranah",
       "terrain": "plateau",
-      "capital": "faranah",
-      "towns": [
+      "seat": [
+        -10.75,
+        10.04
+      ],
+      "pop": 46400,
+      "slots": 5,
+      "resources": [
         {
-          "id": "faranah",
-          "name": "Faranah",
-          "lonLat": [
-            -10.75,
-            10.04
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 1
-            }
-          ],
-          "note": "Near the Niger's source"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "dabola",
-          "name": "Dabola",
-          "lonLat": [
-            -11.11,
-            10.75
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "gold",
+          "richness": 1
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "kankan",
       "name": "Kankan",
       "terrain": "plains",
-      "capital": "kankan",
-      "towns": [
-        {
-          "id": "kankan",
-          "name": "Kankan",
-          "lonLat": [
-            -9.31,
-            10.38
-          ],
-          "pop": 41300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "River town of the Malinke"
-        }
+      "seat": [
+        -9.31,
+        10.38
       ],
-      "landmarks": []
+      "pop": 41300,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "gold",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "koulikoro",
       "name": "Koulikoro",
       "terrain": "plains",
-      "capital": "bamako",
-      "towns": [
-        {
-          "id": "kangaba",
-          "name": "Kangaba",
-          "lonLat": [
-            -8.41,
-            11.94
-          ],
-          "pop": 41300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Mande heartland, seat of the Keita clan"
-        },
-        {
-          "id": "banamba",
-          "name": "Banamba",
-          "lonLat": [
-            -7.45,
-            13.55
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "koulikoro",
-          "name": "Koulikoro",
-          "lonLat": [
-            -7.56,
-            12.86
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "bamako",
-          "name": "Bamako",
-          "lonLat": [
-            -8,
-            12.65
-          ],
-          "pop": 20600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Niger riverside Mande village"
-        },
-        {
-          "id": "kati",
-          "name": "Kati",
-          "lonLat": [
-            -8.07,
-            12.74
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "nara",
-          "name": "Nara",
-          "lonLat": [
-            -7.28,
-            15.17
-          ],
-          "pop": 15500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ]
-        }
+      "seat": [
+        -8,
+        12.65
       ],
-      "landmarks": []
+      "pop": 154700,
+      "slots": 9,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 3
+        },
+        {
+          "id": "gold",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "kouroussa",
       "name": "Kouroussa",
       "terrain": "plains",
-      "capital": "kouroussa",
-      "towns": [
-        {
-          "id": "kouroussa",
-          "name": "Kouroussa",
-          "lonLat": [
-            -9.89,
-            10.65
-          ],
-          "pop": 36100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -9.89,
+        10.65
       ],
-      "landmarks": []
+      "pop": 36100,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "segou",
       "name": "Ségou",
       "terrain": "plains",
-      "capital": "segou",
-      "towns": [
-        {
-          "id": "segou",
-          "name": "Ségou",
-          "lonLat": [
-            -6.27,
-            13.43
-          ],
-          "pop": 46400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Bambara lands on the Niger"
-        },
-        {
-          "id": "san",
-          "name": "San",
-          "lonLat": [
-            -4.9,
-            13.3
-          ],
-          "pop": 41300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "macina",
-          "name": "Macina",
-          "lonLat": [
-            -5.35,
-            13.95
-          ],
-          "pop": 41300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Inner delta pastures"
-        },
-        {
-          "id": "bla",
-          "name": "Bla",
-          "lonLat": [
-            -5.76,
-            12.95
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "markala",
-          "name": "Markala",
-          "lonLat": [
-            -6.07,
-            13.68
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -6.27,
+        13.43
       ],
-      "landmarks": []
+      "pop": 185700,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "cotton",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "siguiri",
       "name": "Siguiri",
       "terrain": "plains",
-      "capital": "niani",
-      "towns": [
-        {
-          "id": "niani",
-          "name": "Niani",
-          "lonLat": [
-            -8.8,
-            11.55
-          ],
-          "pop": 41300,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Trading town on the Sankarani, later the Mali capital"
-        },
-        {
-          "id": "siguiri",
-          "name": "Siguiri",
-          "lonLat": [
-            -9.17,
-            11.42
-          ],
-          "pop": 36100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Bure and Niger gold"
-        },
-        {
-          "id": "bure",
-          "name": "Bure",
-          "lonLat": [
-            -9.14,
-            11.07
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 5
-            }
-          ],
-          "note": "The great Bure goldfield"
-        }
+      "seat": [
+        -8.8,
+        11.55
       ],
-      "landmarks": []
+      "pop": 98000,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "gold",
+          "richness": 5
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

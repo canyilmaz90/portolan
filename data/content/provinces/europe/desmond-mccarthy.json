@@ -9,51 +9,24 @@
       "id": "carbery",
       "name": "Carbery",
       "terrain": "hills",
-      "capital": "skibbereen",
-      "towns": [
+      "seat": [
+        -9.27,
+        51.55
+      ],
+      "pop": 10300,
+      "slots": 4,
+      "port": [
+        -9.27,
+        51.55
+      ],
+      "resources": [
         {
-          "id": "skibbereen",
-          "name": "Skibbereen",
-          "lonLat": [
-            -9.27,
-            51.55
-          ],
-          "pop": 5600,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Roaringwater coast"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "bantry",
-          "name": "Bantry",
-          "lonLat": [
-            -9.45,
-            51.68
-          ],
-          "pop": 4700,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Fjord-like bay of the south-west"
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -73,50 +46,28 @@
       "id": "killarney",
       "name": "Killarney",
       "terrain": "mountains",
-      "capital": "killarney",
-      "towns": [
+      "seat": [
+        -9.51,
+        52.06
+      ],
+      "pop": 11000,
+      "slots": 4,
+      "port": [
+        -10.22,
+        51.94
+      ],
+      "resources": [
         {
-          "id": "killarney",
-          "name": "Killarney",
-          "lonLat": [
-            -9.51,
-            52.06
-          ],
-          "pop": 7100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Lakeside monasteries under the mountains"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "cahersiveen",
-          "name": "Cahersiveen",
-          "lonLat": [
-            -10.22,
-            51.94
-          ],
-          "pop": 3900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Valentia Sound coast"
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [

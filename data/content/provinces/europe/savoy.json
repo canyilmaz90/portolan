@@ -9,142 +9,57 @@
       "id": "annecy",
       "name": "Annecy",
       "terrain": "mountains",
-      "capital": "annecy",
-      "towns": [
-        {
-          "id": "annecy",
-          "name": "Annecy",
-          "lonLat": [
-            6.13,
-            45.9
-          ],
-          "pop": 18600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Lake town"
-        }
+      "seat": [
+        6.13,
+        45.9
       ],
-      "landmarks": []
+      "pop": 18600,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "chablais",
       "name": "Chablais",
       "terrain": "mountains",
-      "capital": "thonon",
-      "towns": [
+      "seat": [
+        6.48,
+        46.37
+      ],
+      "pop": 55900,
+      "slots": 7,
+      "resources": [
         {
-          "id": "thonon",
-          "name": "Thonon",
-          "lonLat": [
-            6.48,
-            46.37
-          ],
-          "pop": 18600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Chablais, Lake Geneva shore"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "annemasse",
-          "name": "Annemasse",
-          "lonLat": [
-            6.24,
-            46.19
-          ],
-          "pop": 14200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Genevois borderland"
+          "id": "livestock",
+          "richness": 4
         },
         {
-          "id": "cluses",
-          "name": "Cluses",
-          "lonLat": [
-            6.58,
-            46.06
-          ],
-          "pop": 11000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Arve valley"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "abondance",
-          "name": "Abondance",
-          "lonLat": [
-            6.72,
-            46.28
-          ],
-          "pop": 8800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Abbey and cheese valley"
+          "id": "iron",
+          "richness": 3
         },
         {
-          "id": "chamonix",
-          "name": "Chamonix",
-          "lonLat": [
-            6.87,
-            45.92
-          ],
-          "pop": 3300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Prieuré de Chamonix"
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -164,176 +79,86 @@
       "id": "chambery",
       "name": "Chambéry",
       "terrain": "mountains",
-      "capital": "chambery",
-      "towns": [
-        {
-          "id": "chambery",
-          "name": "Chambéry",
-          "lonLat": [
-            5.92,
-            45.57
-          ],
-          "pop": 26300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 1
-            }
-          ],
-          "note": "Lordship seat of the Humbertian counts"
-        },
-        {
-          "id": "aix",
-          "name": "Aix",
-          "lonLat": [
-            5.91,
-            45.69
-          ],
-          "pop": 15300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Lake Bourget"
-        },
-        {
-          "id": "aiguebelle",
-          "name": "Aiguebelle",
-          "lonLat": [
-            6.31,
-            45.54
-          ],
-          "pop": 11000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Maurienne ironworks"
-        }
+      "seat": [
+        5.92,
+        45.57
       ],
-      "landmarks": []
+      "pop": 52600,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "wine",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "maurienne",
       "name": "Maurienne",
       "terrain": "mountains",
-      "capital": "saint-jean-de-maurienne",
-      "towns": [
-        {
-          "id": "saint-jean-de-maurienne",
-          "name": "Saint-Jean-de-Maurienne",
-          "lonLat": [
-            6.35,
-            45.28
-          ],
-          "pop": 14200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Maurienne bishopric"
-        }
+      "seat": [
+        6.35,
+        45.28
       ],
-      "landmarks": []
+      "pop": 14200,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "tarentaise",
       "name": "Tarentaise",
       "terrain": "mountains",
-      "capital": "moutiers",
-      "towns": [
+      "seat": [
+        6.53,
+        45.49
+      ],
+      "pop": 29700,
+      "slots": 6,
+      "resources": [
         {
-          "id": "moutiers",
-          "name": "Moûtiers",
-          "lonLat": [
-            6.53,
-            45.49
-          ],
-          "pop": 11000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Tarentaise archbishopric"
+          "id": "salt",
+          "richness": 3
         },
         {
-          "id": "albertville",
-          "name": "Albertville",
-          "lonLat": [
-            6.39,
-            45.68
-          ],
-          "pop": 11000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Isère and Arly valley"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "bourg-saint-maurice",
-          "name": "Bourg-Saint-Maurice",
-          "lonLat": [
-            6.77,
-            45.62
-          ],
-          "pop": 7700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Tarentaise pass road"
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [

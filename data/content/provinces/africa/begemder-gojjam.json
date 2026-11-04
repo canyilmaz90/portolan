@@ -3,94 +3,30 @@
   "id": "begemder-gojjam",
   "name": "Begemder and Gojjam",
   "holder": "ethiopia",
-  "capital": "debre-berhan",
+  "capital": "north-shewa",
   "counties": [
     {
       "id": "gojjam",
       "name": "Gojjam",
       "terrain": "plateau",
-      "capital": "debre-markos",
-      "towns": [
+      "seat": [
+        37.72,
+        10.33
+      ],
+      "pop": 196000,
+      "slots": 8,
+      "resources": [
         {
-          "id": "debre-markos",
-          "name": "Debre Markos",
-          "lonLat": [
-            37.72,
-            10.33
-          ],
-          "pop": 61900,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Gojjam's highland breadbasket"
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "finote-selam",
-          "name": "Finote Selam",
-          "lonLat": [
-            37.27,
-            10.7
-          ],
-          "pop": 51600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "dembecha",
-          "name": "Dembecha",
-          "lonLat": [
-            37.5,
-            10.53
-          ],
-          "pop": 51600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "injibara",
-          "name": "Injibara",
-          "lonLat": [
-            36.93,
-            10.98
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -110,129 +46,24 @@
       "id": "gondar",
       "name": "Gondar",
       "terrain": "plateau",
-      "capital": "gondar",
-      "towns": [
+      "seat": [
+        37.47,
+        12.6
+      ],
+      "pop": 180500,
+      "slots": 9,
+      "resources": [
         {
-          "id": "gondar",
-          "name": "Gondar",
-          "lonLat": [
-            37.47,
-            12.6
-          ],
-          "pop": 51600,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Later the imperial capital"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "dabat",
-          "name": "Dabat",
-          "lonLat": [
-            37.76,
-            12.98
-          ],
-          "pop": 41300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "debark",
-          "name": "Debark",
-          "lonLat": [
-            37.9,
-            13.15
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "bahir-dar",
-          "name": "Bahir Dar",
-          "lonLat": [
-            37.39,
-            11.6
-          ],
-          "pop": 25800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "At Lake Tana's outflow"
-        },
-        {
-          "id": "gorgora",
-          "name": "Gorgora",
-          "lonLat": [
-            37.3,
-            12.2
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "metema",
-          "name": "Metema",
-          "lonLat": [
-            36.35,
-            12.96
-          ],
-          "pop": 10300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "fish",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -262,272 +93,80 @@
       "id": "metekel",
       "name": "Metekel",
       "terrain": "hills",
-      "capital": "pawe",
-      "towns": [
+      "seat": [
+        36.4,
+        11.3
+      ],
+      "pop": 31000,
+      "slots": 4,
+      "resources": [
         {
-          "id": "pawe",
-          "name": "Pawe",
-          "lonLat": [
-            36.4,
-            11.3
-          ],
-          "pop": 15500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 2
         },
         {
-          "id": "gilgel-beles",
-          "name": "Gilgel Beles",
-          "lonLat": [
-            36.35,
-            10.675
-          ],
-          "pop": 15500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "north-shewa",
       "name": "North Shewa",
       "terrain": "plateau",
-      "capital": "debre-berhan",
-      "towns": [
-        {
-          "id": "fiche",
-          "name": "Fiche",
-          "lonLat": [
-            38.81,
-            9.83
-          ],
-          "pop": 51600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "debre-berhan",
-          "name": "Debre Berhan",
-          "lonLat": [
-            39.53,
-            9.68
-          ],
-          "pop": 41300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 3
-            }
-          ],
-          "note": "Highland sheep and barley"
-        },
-        {
-          "id": "ankober",
-          "name": "Ankober",
-          "lonLat": [
-            39.72,
-            9.58
-          ],
-          "pop": 41300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Escarpment town of Shewa"
-        },
-        {
-          "id": "shewa-robit",
-          "name": "Shewa Robit",
-          "lonLat": [
-            39.9,
-            10
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "mehal-meda",
-          "name": "Mehal Meda",
-          "lonLat": [
-            39.66,
-            10.32
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        39.53,
+        9.68
       ],
-      "landmarks": []
+      "pop": 196000,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "wool",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "wollo",
       "name": "Wollo",
       "terrain": "plateau",
-      "capital": "lalibela",
-      "towns": [
-        {
-          "id": "dessie",
-          "name": "Dessie",
-          "lonLat": [
-            39.63,
-            11.13
-          ],
-          "pop": 41300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "lalibela",
-          "name": "Lalibela",
-          "lonLat": [
-            39.04,
-            12.03
-          ],
-          "pop": 36100,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 3
-            }
-          ],
-          "note": "Roha, a mountain town of Agaw lords and Christian monasteries"
-        },
-        {
-          "id": "woldia",
-          "name": "Woldia",
-          "lonLat": [
-            39.6,
-            11.83
-          ],
-          "pop": 36100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "kobo",
-          "name": "Kobo",
-          "lonLat": [
-            39.63,
-            12.15
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "haik",
-          "name": "Hayq",
-          "lonLat": [
-            39.68,
-            11.32
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Lake Hayq and its monastery"
-        }
+      "seat": [
+        39.04,
+        12.03
       ],
-      "landmarks": []
+      "pop": 175300,
+      "slots": 9,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

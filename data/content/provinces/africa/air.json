@@ -3,190 +3,57 @@
   "id": "air",
   "name": "Aïr",
   "holder": "air",
-  "capital": "agadez",
+  "capital": "air",
   "counties": [
     {
       "id": "air",
       "name": "Aïr",
       "terrain": "mountains",
-      "capital": "agadez",
-      "towns": [
-        {
-          "id": "agadez",
-          "name": "Agadez",
-          "lonLat": [
-            7.99,
-            16.97
-          ],
-          "pop": 13900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Caravan crossroads of the Aïr, soon a sultanate"
-        },
-        {
-          "id": "assode",
-          "name": "Assodé",
-          "lonLat": [
-            7.9,
-            17.7
-          ],
-          "pop": 8300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Old stone capital of the Aïr"
-        },
-        {
-          "id": "timia",
-          "name": "Timia",
-          "lonLat": [
-            8.77,
-            18.05
-          ],
-          "pop": 4100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Garden oasis in the Aïr mountains"
-        },
-        {
-          "id": "iferouane",
-          "name": "Iferouane",
-          "lonLat": [
-            8.4,
-            19.08
-          ],
-          "pop": 2100,
-          "slots": 1,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "arlit",
-          "name": "Arlit",
-          "lonLat": [
-            7.39,
-            18.74
-          ],
-          "pop": 1500,
-          "slots": 1,
-          "resources": [
-            {
-              "id": "uranium",
-              "richness": 5
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Uranium in the desert, hidden until the atomic age"
-        }
+      "seat": [
+        7.99,
+        16.97
       ],
-      "landmarks": []
+      "pop": 29900,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "uranium",
+          "richness": 5
+        },
+        {
+          "id": "fruit",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "tenere",
       "name": "Ténéré",
       "terrain": "desert",
-      "capital": "bilma",
-      "towns": [
-        {
-          "id": "bilma",
-          "name": "Bilma",
-          "lonLat": [
-            12.92,
-            18.69
-          ],
-          "pop": 7200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 5
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Kawar oasis, salt works that supply the Sahel"
-        },
-        {
-          "id": "dirkou",
-          "name": "Dirkou",
-          "lonLat": [
-            12.88,
-            18.98
-          ],
-          "pop": 3600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "fachi",
-          "name": "Fachi",
-          "lonLat": [
-            11.58,
-            18.11
-          ],
-          "pop": 2600,
-          "slots": 1,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 5
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        12.92,
+        18.69
       ],
-      "landmarks": []
+      "pop": 13400,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "salt",
+          "richness": 5
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

@@ -3,54 +3,34 @@
   "id": "harput",
   "name": "Harput",
   "holder": "aq-qoyunlu",
-  "capital": "elazig",
+  "capital": "harput",
   "counties": [
     {
       "id": "harput",
       "name": "Harput",
       "terrain": "mountains",
-      "capital": "elazig",
-      "towns": [
+      "seat": [
+        39.22,
+        38.67
+      ],
+      "pop": 39400,
+      "slots": 5,
+      "resources": [
         {
-          "id": "elazig",
-          "name": "Elazığ",
-          "lonLat": [
-            39.22,
-            38.67
-          ],
-          "pop": 30600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Harput, the Armenian fortress of Kharberd"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "sivrice",
-          "name": "Sivrice",
-          "lonLat": [
-            39.31,
-            38.45
-          ],
-          "pop": 8800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -70,47 +50,24 @@
       "id": "palu-harput",
       "name": "Palu",
       "terrain": "mountains",
-      "capital": "palu",
-      "towns": [
+      "seat": [
+        39.93,
+        38.69
+      ],
+      "pop": 19800,
+      "slots": 4,
+      "resources": [
         {
-          "id": "palu",
-          "name": "Palu",
-          "lonLat": [
-            39.93,
-            38.69
-          ],
-          "pop": 11000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ]
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "genc",
-          "name": "Genç",
-          "lonLat": [
-            40.56,
-            38.75
-          ],
-          "pop": 8800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 1
         }
       ]
     }

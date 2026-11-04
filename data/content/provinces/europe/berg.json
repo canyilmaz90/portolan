@@ -3,109 +3,61 @@
   "id": "berg",
   "name": "Berg",
   "holder": "hre",
-  "capital": "kaiserswerth",
+  "capital": "dusseldorf",
   "counties": [
     {
       "id": "dusseldorf",
       "name": "Düsseldorf",
       "terrain": "plains",
-      "capital": "kaiserswerth",
-      "towns": [
+      "seat": [
+        6.74,
+        51.3
+      ],
+      "pop": 51400,
+      "slots": 4,
+      "resources": [
         {
-          "id": "kaiserswerth",
-          "name": "Kaiserswerth",
-          "lonLat": [
-            6.74,
-            51.3
-          ],
-          "pop": 39400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Imperial island"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "dusseldorf",
-          "name": "Düsseldorf",
-          "lonLat": [
-            6.78,
-            51.23
-          ],
-          "pop": 12000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Dussel mouth"
+          "id": "grain",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "oberberg",
       "name": "Oberberg",
       "terrain": "hills",
-      "capital": "siegburg",
-      "towns": [
-        {
-          "id": "siegburg",
-          "name": "Siegburg",
-          "lonLat": [
-            7.21,
-            50.8
-          ],
-          "pop": 23700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 3
-            }
-          ],
-          "note": "Michaelsberg abbey"
-        }
+      "seat": [
+        7.21,
+        50.8
       ],
-      "landmarks": []
+      "pop": 23700,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "wuppertal",
       "name": "Wuppertal",
       "terrain": "plains",
-      "capital": "wuppertal-seat",
-      "towns": [
-        {
-          "id": "wuppertal-seat",
-          "name": "Wuppertal",
-          "lonLat": [
-            7.15,
-            51.16
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        7.15,
+        51.16
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

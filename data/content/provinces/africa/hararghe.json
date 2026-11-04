@@ -9,206 +9,76 @@
       "id": "harar",
       "name": "Harar",
       "terrain": "hills",
-      "capital": "harar",
-      "towns": [
-        {
-          "id": "harar",
-          "name": "Harar",
-          "lonLat": [
-            42.12,
-            9.31
-          ],
-          "pop": 85100,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "coffee",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Harar, walled Muslim trading city of the east"
-        }
+      "seat": [
+        42.12,
+        9.31
       ],
-      "landmarks": []
+      "pop": 85100,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "coffee",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "hararghe",
       "name": "Hararghe",
       "terrain": "hills",
-      "capital": "chiro",
-      "towns": [
-        {
-          "id": "chiro",
-          "name": "Chiro",
-          "lonLat": [
-            40.87,
-            9.08
-          ],
-          "pop": 53200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "coffee",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "babile",
-          "name": "Babile",
-          "lonLat": [
-            42.32,
-            9.22
-          ],
-          "pop": 42500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "gelemso",
-          "name": "Gelemso",
-          "lonLat": [
-            40.52,
-            8.8
-          ],
-          "pop": 42500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "haramaya",
-          "name": "Haramaya",
-          "lonLat": [
-            42,
-            9.4
-          ],
-          "pop": 42500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "dire-dawa",
-          "name": "Dire Dawa",
-          "lonLat": [
-            41.87,
-            9.485
-          ],
-          "pop": 31900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        40.87,
+        9.08
       ],
-      "landmarks": []
+      "pop": 212600,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "coffee",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "jijiga",
       "name": "Jijiga",
       "terrain": "steppe",
-      "capital": "jijiga",
-      "towns": [
-        {
-          "id": "jijiga",
-          "name": "Jijiga",
-          "lonLat": [
-            42.8,
-            9.35
-          ],
-          "pop": 42500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Somali pastoralists of the Haud"
-        },
-        {
-          "id": "shinile",
-          "name": "Shinile",
-          "lonLat": [
-            41.85,
-            10.16
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "kebri-beyah",
-          "name": "Kebri Beyah",
-          "lonLat": [
-            43.17,
-            9.12
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        42.8,
+        9.35
       ],
-      "landmarks": []
+      "pop": 85100,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

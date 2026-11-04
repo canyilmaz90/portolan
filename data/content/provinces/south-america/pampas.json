@@ -9,790 +9,171 @@
       "id": "bahia-blanca",
       "name": "Bahía Blanca",
       "terrain": "steppe",
-      "capital": "bahia-blanca",
-      "towns": [
-        {
-          "id": "bahia-blanca",
-          "name": "Bahía Blanca",
-          "lonLat": [
-            -62.27,
-            -38.72
-          ],
-          "pop": 2400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "trenque-lauquen",
-          "name": "Trenque Lauquen",
-          "lonLat": [
-            -62.73,
-            -35.97
-          ],
-          "pop": 2400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "tres-arroyos",
-          "name": "Tres Arroyos",
-          "lonLat": [
-            -60.28,
-            -38.37
-          ],
-          "pop": 1600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "tornquist",
-          "name": "Tornquist",
-          "lonLat": [
-            -62.22,
-            -38.1
-          ],
-          "pop": 1600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 1
-            }
-          ],
-          "note": "Ventania hills"
-        },
-        {
-          "id": "coronel-suarez",
-          "name": "Coronel Suárez",
-          "lonLat": [
-            -61.93,
-            -37.46
-          ],
-          "pop": 1600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "necochea",
-          "name": "Necochea",
-          "lonLat": [
-            -58.74,
-            -38.55
-          ],
-          "pop": 1600,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "ingeniero-white",
-          "name": "Ingeniero White",
-          "lonLat": [
-            -62.27,
-            -38.78
-          ],
-          "pop": 1300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "carmen-de-patagones",
-          "name": "Carmen de Patagones",
-          "lonLat": [
-            -62.98,
-            -40.8
-          ],
-          "pop": 1300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -62.27,
+        -38.72
       ],
-      "landmarks": []
+      "pop": 13800,
+      "slots": 8,
+      "port": [
+        -58.74,
+        -38.55
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "buenos-aires",
       "name": "Buenos Aires",
       "terrain": "plains",
-      "capital": "buenos-aires",
-      "towns": [
-        {
-          "id": "buenos-aires",
-          "name": "Buenos Aires",
-          "lonLat": [
-            -58.38,
-            -34.6
-          ],
-          "pop": 4000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Querandí hunters on the Río de la Plata"
-        },
-        {
-          "id": "lujan",
-          "name": "Luján",
-          "lonLat": [
-            -59.12,
-            -34.57
-          ],
-          "pop": 2400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "chascomus",
-          "name": "Chascomús",
-          "lonLat": [
-            -58,
-            -35.57
-          ],
-          "pop": 2400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "azul",
-          "name": "Azul",
-          "lonLat": [
-            -59.86,
-            -36.78
-          ],
-          "pop": 2400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "mar-del-plata",
-          "name": "Mar del Plata",
-          "lonLat": [
-            -57.55,
-            -38
-          ],
-          "pop": 2400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "tandil",
-          "name": "Tandil",
-          "lonLat": [
-            -59.13,
-            -37.32
-          ],
-          "pop": 2400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "pehuajo",
-          "name": "Pehuajó",
-          "lonLat": [
-            -61.9,
-            -35.81
-          ],
-          "pop": 2400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "nueve-de-julio",
-          "name": "9 de Julio",
-          "lonLat": [
-            -60.89,
-            -35.44
-          ],
-          "pop": 4000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "magdalena-argentina",
-          "name": "Magdalena",
-          "lonLat": [
-            -57.52,
-            -35.08
-          ],
-          "pop": 1600,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "balcarce",
-          "name": "Balcarce",
-          "lonLat": [
-            -58.3,
-            -37.84
-          ],
-          "pop": 1600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -58.38,
+        -34.6
       ],
-      "landmarks": []
+      "pop": 25600,
+      "slots": 9,
+      "port": [
+        -57.55,
+        -38
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "cordoba-argentina",
       "name": "Córdoba",
       "terrain": "plains",
-      "capital": "cordoba-argentina",
-      "towns": [
-        {
-          "id": "cordoba-argentina",
-          "name": "Córdoba",
-          "lonLat": [
-            -64.18,
-            -31.42
-          ],
-          "pop": 12700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Comechingón stone and pit-house villages"
-        },
-        {
-          "id": "villa-dolores",
-          "name": "Villa Dolores",
-          "lonLat": [
-            -65.19,
-            -31.95
-          ],
-          "pop": 6300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "cruz-del-eje",
-          "name": "Cruz del Eje",
-          "lonLat": [
-            -64.81,
-            -30.73
-          ],
-          "pop": 4700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "rio-cuarto",
-          "name": "Río Cuarto",
-          "lonLat": [
-            -64.35,
-            -33.12
-          ],
-          "pop": 4700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "miramar-argentina",
-          "name": "Miramar",
-          "lonLat": [
-            -62.67,
-            -30.91
-          ],
-          "pop": 2400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "On the salt lake Mar Chiquita"
-        }
+      "seat": [
+        -64.18,
+        -31.42
       ],
-      "landmarks": []
+      "pop": 30800,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "salt",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "entre-rios",
       "name": "Entre Ríos",
       "terrain": "plains",
-      "capital": "parana-argentina",
-      "towns": [
-        {
-          "id": "parana-argentina",
-          "name": "Paraná",
-          "lonLat": [
-            -60.52,
-            -31.73
-          ],
-          "pop": 4000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Charrúa and Guaraní between the rivers"
-        },
-        {
-          "id": "concordia-argentina",
-          "name": "Concordia",
-          "lonLat": [
-            -58.02,
-            -31.39
-          ],
-          "pop": 4000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "gualeguaychu",
-          "name": "Gualeguaychú",
-          "lonLat": [
-            -58.52,
-            -33.01
-          ],
-          "pop": 3200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "concepcion-del-uruguay",
-          "name": "Concepción del Uruguay",
-          "lonLat": [
-            -58.24,
-            -32.48
-          ],
-          "pop": 3200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "victoria-argentina",
-          "name": "Victoria",
-          "lonLat": [
-            -60.16,
-            -32.62
-          ],
-          "pop": 2400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -60.52,
+        -31.73
       ],
-      "landmarks": []
+      "pop": 16800,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "la-pampa",
       "name": "La Pampa",
       "terrain": "steppe",
-      "capital": "santa-rosa-argentina",
-      "towns": [
-        {
-          "id": "santa-rosa-argentina",
-          "name": "Santa Rosa",
-          "lonLat": [
-            -64.29,
-            -36.62
-          ],
-          "pop": 2400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Ranquel steppe"
-        },
-        {
-          "id": "general-pico",
-          "name": "General Pico",
-          "lonLat": [
-            -63.76,
-            -35.66
-          ],
-          "pop": 1600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "veinticinco-de-mayo",
-          "name": "25 de Mayo",
-          "lonLat": [
-            -67.7,
-            -37.8
-          ],
-          "pop": 1300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "victorica",
-          "name": "Victorica",
-          "lonLat": [
-            -65.44,
-            -36.21
-          ],
-          "pop": 1300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -64.29,
+        -36.62
       ],
-      "landmarks": []
+      "pop": 6600,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "santa-fe",
       "name": "Santa Fe",
       "terrain": "plains",
-      "capital": "santa-fe-argentina",
-      "towns": [
-        {
-          "id": "santa-fe-argentina",
-          "name": "Santa Fe",
-          "lonLat": [
-            -60.7,
-            -31.63
-          ],
-          "pop": 5500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Colastiné and Calchaquí fishers and farmers"
-        },
-        {
-          "id": "rosario-argentina",
-          "name": "Rosario",
-          "lonLat": [
-            -60.65,
-            -32.95
-          ],
-          "pop": 4000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "rafaela",
-          "name": "Rafaela",
-          "lonLat": [
-            -61.49,
-            -31.25
-          ],
-          "pop": 3200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "reconquista",
-          "name": "Reconquista",
-          "lonLat": [
-            -59.65,
-            -29.14
-          ],
-          "pop": 3200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "venado-tuerto",
-          "name": "Venado Tuerto",
-          "lonLat": [
-            -61.97,
-            -33.74
-          ],
-          "pop": 2400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -60.7,
+        -31.63
       ],
-      "landmarks": []
+      "pop": 18300,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

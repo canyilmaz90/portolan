@@ -3,109 +3,61 @@
   "id": "hyuga",
   "name": "Hyūga",
   "holder": "shimazu",
-  "capital": "miyazaki",
+  "capital": "hyuga",
   "counties": [
     {
       "id": "hyuga",
       "name": "Hyūga",
       "terrain": "hills",
-      "capital": "miyazaki",
-      "towns": [
-        {
-          "id": "miyazaki",
-          "name": "Miyazaki",
-          "lonLat": [
-            131.42,
-            31.91
-          ],
-          "pop": 108800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Hyuga, the mythic land of the gods' descent"
-        },
-        {
-          "id": "miyakonojo",
-          "name": "Miyakonojo",
-          "lonLat": [
-            131.07,
-            31.72
-          ],
-          "pop": 87000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "saito",
-          "name": "Saito",
-          "lonLat": [
-            131.4,
-            32.1
-          ],
-          "pop": 65300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "horses",
-              "richness": 2
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Saitobaru tombs"
-        }
+      "seat": [
+        131.42,
+        31.91
       ],
-      "landmarks": []
+      "pop": 261100,
+      "slots": 6,
+      "port": [
+        131.42,
+        31.91
+      ],
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "horses",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "nobeoka",
       "name": "Nobeoka",
       "terrain": "hills",
-      "capital": "nobeoka",
-      "towns": [
-        {
-          "id": "nobeoka",
-          "name": "Nobeoka",
-          "lonLat": [
-            131.66,
-            32.58
-          ],
-          "pop": 65300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        131.66,
+        32.58
       ],
-      "landmarks": []
+      "pop": 65300,
+      "slots": 3,
+      "port": [
+        131.66,
+        32.58
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

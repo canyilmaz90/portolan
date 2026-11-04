@@ -3,211 +3,79 @@
   "id": "central-albania",
   "name": "Central Albania",
   "holder": "ottomans",
-  "capital": "fier",
+  "capital": "myzeqe",
   "counties": [
     {
       "id": "elbasan",
       "name": "Elbasan",
       "terrain": "mountains",
-      "capital": "elbasan",
-      "towns": [
-        {
-          "id": "elbasan",
-          "name": "Elbasan",
-          "lonLat": [
-            20.08,
-            41.11
-          ],
-          "pop": 15200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Scampa on the Via Egnatia"
-        },
-        {
-          "id": "librazhd",
-          "name": "Librazhd",
-          "lonLat": [
-            20.32,
-            41.18
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Shkumbin headwaters"
-        },
-        {
-          "id": "peqin",
-          "name": "Peqin",
-          "lonLat": [
-            19.75,
-            41.05
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Shkumbin plain"
-        },
-        {
-          "id": "gramsh",
-          "name": "Gramsh",
-          "lonLat": [
-            20.18,
-            40.87
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Devoll uplands"
-        }
+      "seat": [
+        20.08,
+        41.11
       ],
-      "landmarks": []
+      "pop": 29900,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "myzeqe",
       "name": "Myzeqe",
       "terrain": "plains",
-      "capital": "fier",
-      "towns": [
+      "seat": [
+        19.56,
+        40.72
+      ],
+      "pop": 46200,
+      "slots": 7,
+      "resources": [
         {
-          "id": "berat",
-          "name": "Berat",
-          "lonLat": [
-            19.95,
-            40.7
-          ],
-          "pop": 18200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Pulcheria, later Belgrade, fortress above the Osum"
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "fier",
-          "name": "Fier",
-          "lonLat": [
-            19.56,
-            40.72
-          ],
-          "pop": 9100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Myzeqe's plain, Apollonia's neighbor"
+          "id": "wine",
+          "richness": 3
         },
         {
-          "id": "lushnje",
-          "name": "Lushnjë",
-          "lonLat": [
-            19.7,
-            40.94
-          ],
-          "pop": 9100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Kuçovë route"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "divjaka",
-          "name": "Divjaka",
-          "lonLat": [
-            19.52,
-            40.99
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Karavasta lagoon"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "patos",
-          "name": "Patos",
-          "lonLat": [
-            19.62,
-            40.68
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "petroleum",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Tar seeps of Albania"
+          "id": "olive-oil",
+          "richness": 2
+        },
+        {
+          "id": "wool",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "petroleum",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -227,73 +95,34 @@
       "id": "tirana",
       "name": "Tiranë",
       "terrain": "plains",
-      "capital": "tirana",
-      "towns": [
-        {
-          "id": "tirana",
-          "name": "Tirana",
-          "lonLat": [
-            19.82,
-            41.33
-          ],
-          "pop": 12200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Hills of Tirana"
-        },
-        {
-          "id": "kruje",
-          "name": "Krujë",
-          "lonLat": [
-            19.79,
-            41.51
-          ],
-          "pop": 9100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Mountain fortress and Arbanon stronghold"
-        },
-        {
-          "id": "kavaje",
-          "name": "Kavajë",
-          "lonLat": [
-            19.56,
-            41.18
-          ],
-          "pop": 7900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 1
-            }
-          ],
-          "note": "Coastal plain"
-        }
+      "seat": [
+        19.82,
+        41.33
       ],
-      "landmarks": []
+      "pop": 29200,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "olive-oil",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

@@ -9,100 +9,47 @@
       "id": "bokeo",
       "name": "Bokeo",
       "terrain": "mountains",
-      "capital": "huay-xai",
-      "towns": [
-        {
-          "id": "huay-xai",
-          "name": "Huay Xai",
-          "lonLat": [
-            100.42,
-            20.28
-          ],
-          "pop": 17400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        100.42,
+        20.28
       ],
-      "landmarks": []
+      "pop": 17400,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "luang-namtha",
       "name": "Luang Namtha",
       "terrain": "mountains",
-      "capital": "luang-namtha",
-      "towns": [
-        {
-          "id": "luang-namtha",
-          "name": "Luang Namtha",
-          "lonLat": [
-            101.4,
-            20.95
-          ],
-          "pop": 26100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Highland valleys of Tai Lue and Khmu"
-        },
-        {
-          "id": "muang-sing",
-          "name": "Muang Sing",
-          "lonLat": [
-            101.14,
-            21.19
-          ],
-          "pop": 20900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "muang-long",
-          "name": "Muang Long",
-          "lonLat": [
-            101.55,
-            21.06
-          ],
-          "pop": 13900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ]
-        }
+      "seat": [
+        101.4,
+        20.95
       ],
-      "landmarks": []
+      "pop": 60900,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

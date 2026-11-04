@@ -9,161 +9,109 @@
       "id": "havlickuv-brod",
       "name": "Havlíčkův Brod",
       "terrain": "plains",
-      "capital": "havlickuv-brod-seat",
-      "towns": [
-        {
-          "id": "havlickuv-brod-seat",
-          "name": "Havlíčkův Brod",
-          "lonLat": [
-            15.59,
-            49.65
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        15.59,
+        49.65
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "hradec-kralove",
       "name": "Hradec Králové",
       "terrain": "plains",
-      "capital": "hradec-kralove",
-      "towns": [
-        {
-          "id": "hradec-kralove",
-          "name": "Hradec Králové",
-          "lonLat": [
-            15.83,
-            50.21
-          ],
-          "pop": 30100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Hradec at the Elbe's meeting with the Orlice"
-        }
+      "seat": [
+        15.83,
+        50.21
       ],
-      "landmarks": []
+      "pop": 30100,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "jihlava",
       "name": "Jihlava",
       "terrain": "hills",
-      "capital": "jihlava",
-      "towns": [
-        {
-          "id": "jihlava",
-          "name": "Jihlava",
-          "lonLat": [
-            15.59,
-            49.4
-          ],
-          "pop": 60100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "silver",
-              "richness": 2
-            }
-          ],
-          "note": "Border forest, later a silver town"
-        }
+      "seat": [
+        15.59,
+        49.4
       ],
-      "landmarks": []
+      "pop": 60100,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "silver",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "litomysl",
       "name": "Litomyšl",
       "terrain": "plains",
-      "capital": "litomysl-seat",
-      "towns": [
-        {
-          "id": "litomysl-seat",
-          "name": "Litomyšl",
-          "lonLat": [
-            16.55,
-            49.98
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        16.55,
+        49.98
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "pardubice",
       "name": "Pardubice",
       "terrain": "plains",
-      "capital": "pardubice",
-      "towns": [
-        {
-          "id": "pardubice",
-          "name": "Pardubice",
-          "lonLat": [
-            15.77,
-            50.03
-          ],
-          "pop": 22500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        15.77,
+        50.03
       ],
-      "landmarks": []
+      "pop": 22500,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "trutnov",
       "name": "Trutnov",
       "terrain": "plains",
-      "capital": "trutnov",
-      "towns": [
-        {
-          "id": "trutnov",
-          "name": "Trutnov",
-          "lonLat": [
-            15.91,
-            50.57
-          ],
-          "pop": 11300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        15.91,
+        50.57
       ],
-      "landmarks": []
+      "pop": 11300,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "flax",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

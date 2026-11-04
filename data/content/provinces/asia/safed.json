@@ -3,97 +3,38 @@
   "id": "safed",
   "name": "Safed",
   "holder": "mamluks",
-  "capital": "ramla",
+  "capital": "sharon",
   "counties": [
     {
       "id": "galilee",
       "name": "Galilee",
       "terrain": "hills",
-      "capital": "tiberias",
-      "towns": [
+      "seat": [
+        35.53,
+        32.79
+      ],
+      "pop": 50800,
+      "slots": 7,
+      "port": [
+        35.07,
+        32.93
+      ],
+      "resources": [
         {
-          "id": "acre",
-          "name": "Acre",
-          "lonLat": [
-            35.07,
-            32.93
-          ],
-          "pop": 22100,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Akko, the fortified port of the Galilean coast"
+          "id": "fish",
+          "richness": 2
         },
         {
-          "id": "tiberias",
-          "name": "Tiberias",
-          "lonLat": [
-            35.53,
-            32.79
-          ],
-          "pop": 16600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Seat of the Jewish academies and of Palestine's jund"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "safed",
-          "name": "Safed",
-          "lonLat": [
-            35.5,
-            32.96
-          ],
-          "pop": 6600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "cotton",
+          "richness": 2
         },
         {
-          "id": "nazareth",
-          "name": "Nazareth",
-          "lonLat": [
-            35.3,
-            32.7
-          ],
-          "pop": 5500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "The village of Jesus, a place of pilgrimage"
+          "id": "olive-oil",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -113,118 +54,34 @@
       "id": "sharon",
       "name": "Sharon",
       "terrain": "plains",
-      "capital": "ramla",
-      "towns": [
-        {
-          "id": "ramla",
-          "name": "Ramla",
-          "lonLat": [
-            34.87,
-            31.93
-          ],
-          "pop": 27600,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Capital of Filastin, founded by the Umayyads"
-        },
-        {
-          "id": "jaffa",
-          "name": "Jaffa",
-          "lonLat": [
-            34.75,
-            32.05
-          ],
-          "pop": 11000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Yafa, port for Jerusalem's pilgrims"
-        },
-        {
-          "id": "lydda",
-          "name": "Lydda",
-          "lonLat": [
-            34.89,
-            31.95
-          ],
-          "pop": 11000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Lod, tomb of St George"
-        },
-        {
-          "id": "caesarea",
-          "name": "Caesarea",
-          "lonLat": [
-            34.89,
-            32.405
-          ],
-          "pop": 8800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Herod's port, now a fortified shell"
-        },
-        {
-          "id": "arsuf",
-          "name": "Arsuf",
-          "lonLat": [
-            34.82,
-            32.21
-          ],
-          "pop": 3300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "A small fortified harbour"
-        }
+      "seat": [
+        34.87,
+        31.93
       ],
-      "landmarks": []
+      "pop": 61700,
+      "slots": 8,
+      "port": [
+        34.75,
+        32.05
+      ],
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "olive-oil",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

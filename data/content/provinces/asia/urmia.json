@@ -9,157 +9,61 @@
       "id": "khoy",
       "name": "Khoy",
       "terrain": "plateau",
-      "capital": "khoy",
-      "towns": [
+      "seat": [
+        44.95,
+        38.55
+      ],
+      "pop": 89500,
+      "slots": 6,
+      "resources": [
         {
-          "id": "khoy",
-          "name": "Khoy",
-          "lonLat": [
-            44.95,
-            38.55
-          ],
-          "pop": 49700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "salmas",
-          "name": "Salmas",
-          "lonLat": [
-            44.77,
-            38.2
-          ],
-          "pop": 39800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "mahabad",
       "name": "Mahabad",
       "terrain": "plateau",
-      "capital": "mahabad",
-      "towns": [
+      "seat": [
+        45.72,
+        36.76
+      ],
+      "pop": 129200,
+      "slots": 7,
+      "resources": [
         {
-          "id": "mahabad",
-          "name": "Mahabad",
-          "lonLat": [
-            45.72,
-            36.76
-          ],
-          "pop": 33100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "miandoab",
-          "name": "Miandoab",
-          "lonLat": [
-            46.1,
-            36.97
-          ],
-          "pop": 29800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "piranshahr",
-          "name": "Piranshahr",
-          "lonLat": [
-            45.14,
-            36.7
-          ],
-          "pop": 23200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
+          "id": "fish",
+          "richness": 2
         },
         {
-          "id": "naqadeh",
-          "name": "Naqadeh",
-          "lonLat": [
-            45.39,
-            36.96
-          ],
-          "pop": 23200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 2
         },
         {
-          "id": "takab",
-          "name": "Takab",
-          "lonLat": [
-            47.11,
-            36.4
-          ],
-          "pop": 19900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "silver",
-              "richness": 2
-            }
-          ],
-          "note": "Near the old fire-temple of Shiz"
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "silver",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -179,64 +83,47 @@
       "id": "maku",
       "name": "Maku",
       "terrain": "plateau",
-      "capital": "maku",
-      "towns": [
-        {
-          "id": "maku",
-          "name": "Maku",
-          "lonLat": [
-            44.52,
-            39.3
-          ],
-          "pop": 19900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        44.52,
+        39.3
       ],
-      "landmarks": []
+      "pop": 19900,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "urmia",
       "name": "Urmia",
       "terrain": "plateau",
-      "capital": "urmia",
-      "towns": [
-        {
-          "id": "urmia",
-          "name": "Urmia",
-          "lonLat": [
-            45.07,
-            37.55
-          ],
-          "pop": 99400,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Urmia, on the lake called Chichast"
-        }
+      "seat": [
+        45.07,
+        37.55
       ],
-      "landmarks": []
+      "pop": 99400,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

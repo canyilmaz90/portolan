@@ -3,70 +3,30 @@
   "id": "wadai",
   "name": "Wadai",
   "holder": null,
-  "capital": "abeche",
+  "capital": "ouaddai",
   "counties": [
     {
       "id": "batha",
       "name": "Batha",
       "terrain": "steppe",
-      "capital": "ati",
-      "towns": [
+      "seat": [
+        18.34,
+        13.21
+      ],
+      "pop": 67000,
+      "slots": 6,
+      "resources": [
         {
-          "id": "ati",
-          "name": "Ati",
-          "lonLat": [
-            18.34,
-            13.21
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 4
         },
         {
-          "id": "oum-hadjer",
-          "name": "Oum Hadjer",
-          "lonLat": [
-            19.7,
-            13.3
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            }
-          ]
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "yao",
-          "name": "Yao",
-          "lonLat": [
-            17.5,
-            12.78
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Lake Fitri's Kuka capital"
+          "id": "grain",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -86,182 +46,51 @@
       "id": "ouaddai",
       "name": "Ouaddaï",
       "terrain": "plateau",
-      "capital": "abeche",
-      "towns": [
-        {
-          "id": "ouara",
-          "name": "Ouara",
-          "lonLat": [
-            20.64,
-            13.07
-          ],
-          "pop": 30900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Old Maba capital of Wadai"
-        },
-        {
-          "id": "abeche",
-          "name": "Abéché",
-          "lonLat": [
-            20.83,
-            13.83
-          ],
-          "pop": 25800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Wadai's later capital"
-        },
-        {
-          "id": "adre",
-          "name": "Adré",
-          "lonLat": [
-            22.2,
-            13.47
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "am-dam",
-          "name": "Am Dam",
-          "lonLat": [
-            20.48,
-            12.76
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "goz-beida",
-          "name": "Goz Beïda",
-          "lonLat": [
-            21.42,
-            12.22
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        20.83,
+        13.83
       ],
-      "landmarks": []
+      "pop": 118500,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "wadi-fira",
       "name": "Wadi Fira",
       "terrain": "steppe",
-      "capital": "biltine",
-      "towns": [
-        {
-          "id": "biltine",
-          "name": "Biltine",
-          "lonLat": [
-            20.92,
-            14.53
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "gereda",
-          "name": "Guéréda",
-          "lonLat": [
-            22.1,
-            14.5
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Tama people"
-        },
-        {
-          "id": "iriba",
-          "name": "Iriba",
-          "lonLat": [
-            22.25,
-            15.1
-          ],
-          "pop": 15500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ]
-        }
+      "seat": [
+        20.92,
+        14.53
       ],
-      "landmarks": []
+      "pop": 61900,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

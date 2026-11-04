@@ -3,139 +3,42 @@
   "id": "east-midlands",
   "name": "East Midlands",
   "holder": "england",
-  "capital": "nottingham",
+  "capital": "nottinghamshire",
   "counties": [
     {
       "id": "derbyshire",
       "name": "Derbyshire",
       "terrain": "mountains",
-      "capital": "derby",
-      "towns": [
+      "seat": [
+        -1.48,
+        52.92
+      ],
+      "pop": 67000,
+      "slots": 8,
+      "resources": [
         {
-          "id": "derby",
-          "name": "Derby",
-          "lonLat": [
-            -1.48,
-            52.92
-          ],
-          "pop": 21200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Danish burh of the Five Boroughs"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "repton",
-          "name": "Repton",
-          "lonLat": [
-            -1.55,
-            52.84
-          ],
-          "pop": 17600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Royal burial church of Mercia"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "bakewell",
-          "name": "Bakewell",
-          "lonLat": [
-            -1.68,
-            53.21
-          ],
-          "pop": 8400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "silver",
-              "richness": 2
-            }
-          ],
-          "note": "Peak market town"
+          "id": "stone",
+          "richness": 3
         },
         {
-          "id": "matlock",
-          "name": "Matlock",
-          "lonLat": [
-            -1.55,
-            53.14
-          ],
-          "pop": 7100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 2
-            },
-            {
-              "id": "silver",
-              "richness": 2
-            }
-          ],
-          "note": "Peak lead mining hills"
+          "id": "coal",
+          "richness": 3
         },
         {
-          "id": "chesterfield",
-          "name": "Chesterfield",
-          "lonLat": [
-            -1.42,
-            53.24
-          ],
-          "pop": 7100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Roman fort in the northern hills"
+          "id": "silver",
+          "richness": 2
         },
         {
-          "id": "buxton",
-          "name": "Buxton",
-          "lonLat": [
-            -1.91,
-            53.26
-          ],
-          "pop": 5600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 3
-            }
-          ],
-          "note": "Spa among the high moors"
+          "id": "iron",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -155,341 +58,90 @@
       "id": "kesteven",
       "name": "Kesteven and Holland",
       "terrain": "plains",
-      "capital": "stamford",
-      "towns": [
-        {
-          "id": "stamford",
-          "name": "Stamford",
-          "lonLat": [
-            -0.48,
-            52.65
-          ],
-          "pop": 24700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Danish burh and pottery town"
-        },
-        {
-          "id": "boston",
-          "name": "Boston",
-          "lonLat": [
-            -0.03,
-            52.98
-          ],
-          "pop": 10700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Saltmarsh coast trade of the Wash"
-        },
-        {
-          "id": "grantham",
-          "name": "Grantham",
-          "lonLat": [
-            -0.64,
-            52.91
-          ],
-          "pop": 10700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Great North Road settlement"
-        },
-        {
-          "id": "spalding",
-          "name": "Spalding",
-          "lonLat": [
-            -0.15,
-            52.79
-          ],
-          "pop": 7100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Fen edge"
-        },
-        {
-          "id": "crowland",
-          "name": "Crowland",
-          "lonLat": [
-            -0.16,
-            52.68
-          ],
-          "pop": 7100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Fenland abbey"
-        }
+      "seat": [
+        -0.48,
+        52.65
       ],
-      "landmarks": []
+      "pop": 60300,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "wool",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "leicestershire",
       "name": "Leicestershire",
       "terrain": "plains",
-      "capital": "leicester",
-      "towns": [
-        {
-          "id": "leicester",
-          "name": "Leicester",
-          "lonLat": [
-            -1.13,
-            52.64
-          ],
-          "pop": 28300,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Ligeraceaster, Danish burh of the Five Boroughs"
-        },
-        {
-          "id": "loughborough",
-          "name": "Loughborough",
-          "lonLat": [
-            -1.2,
-            52.77
-          ],
-          "pop": 8400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Soar valley market"
-        },
-        {
-          "id": "melton-mowbray",
-          "name": "Melton Mowbray",
-          "lonLat": [
-            -0.89,
-            52.76
-          ],
-          "pop": 7100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Wreake valley farms"
-        },
-        {
-          "id": "market-harborough",
-          "name": "Market Harborough",
-          "lonLat": [
-            -0.92,
-            52.48
-          ],
-          "pop": 5600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 3
-            }
-          ],
-          "note": "Welland valley"
-        },
-        {
-          "id": "hinckley",
-          "name": "Hinckley",
-          "lonLat": [
-            -1.37,
-            52.54
-          ],
-          "pop": 5600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Farmland"
-        },
-        {
-          "id": "lutterworth",
-          "name": "Lutterworth",
-          "lonLat": [
-            -1.2,
-            52.46
-          ],
-          "pop": 5600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Swift valley"
-        }
+      "seat": [
+        -1.13,
+        52.64
       ],
-      "landmarks": []
+      "pop": 60600,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "lindsey",
       "name": "Lindsey",
       "terrain": "plains",
-      "capital": "lincoln",
-      "towns": [
+      "seat": [
+        -0.54,
+        53.23
+      ],
+      "pop": 39300,
+      "slots": 7,
+      "port": [
+        -0.08,
+        53.57
+      ],
+      "resources": [
         {
-          "id": "lincoln",
-          "name": "Lincoln",
-          "lonLat": [
-            -0.54,
-            53.23
-          ],
-          "pop": 15400,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Lindcolne, Danish burh and wealthiest town of the Danelaw"
+          "id": "wool",
+          "richness": 3
         },
         {
-          "id": "louth",
-          "name": "Louth",
-          "lonLat": [
-            -0.01,
-            53.37
-          ],
-          "pop": 8400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Wolds market"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "grimsby",
-          "name": "Grimsby",
-          "lonLat": [
-            -0.08,
-            53.57
-          ],
-          "pop": 8400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Humber estuary fishing"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "gainsborough",
-          "name": "Gainsborough",
-          "lonLat": [
-            -0.77,
-            53.4
-          ],
-          "pop": 7100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Trent port where Sweyn Forkbeard died"
+          "id": "salt",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -509,150 +161,44 @@
       "id": "northamptonshire",
       "name": "Northamptonshire",
       "terrain": "plains",
-      "capital": "northamptonshire-seat",
-      "towns": [
-        {
-          "id": "northamptonshire-seat",
-          "name": "Northamptonshire",
-          "lonLat": [
-            -0.96,
-            52.26
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        -0.96,
+        52.26
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "nottinghamshire",
       "name": "Nottinghamshire",
       "terrain": "plains",
-      "capital": "nottingham",
-      "towns": [
+      "seat": [
+        -1.15,
+        52.95
+      ],
+      "pop": 76200,
+      "slots": 9,
+      "resources": [
         {
-          "id": "nottingham",
-          "name": "Nottingham",
-          "lonLat": [
-            -1.15,
-            52.95
-          ],
-          "pop": 28300,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Snotingaham, Danish burh of the Five Boroughs"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "newark",
-          "name": "Newark",
-          "lonLat": [
-            -0.81,
-            53.08
-          ],
-          "pop": 17600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Trent crossing on the Fosse Way"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "southwell",
-          "name": "Southwell",
-          "lonLat": [
-            -0.95,
-            53.07
-          ],
-          "pop": 10700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Minster church"
+          "id": "coal",
+          "richness": 3
         },
         {
-          "id": "mansfield",
-          "name": "Mansfield",
-          "lonLat": [
-            -1.2,
-            53.14
-          ],
-          "pop": 8400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 3
-            }
-          ],
-          "note": "Sherwood royal forest edge"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "worksop",
-          "name": "Worksop",
-          "lonLat": [
-            -1.12,
-            53.3
-          ],
-          "pop": 5600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Forest settlement"
-        },
-        {
-          "id": "bingham",
-          "name": "Bingham",
-          "lonLat": [
-            -0.95,
-            52.95
-          ],
-          "pop": 5600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Vale of Belvoir"
+          "id": "fish",
+          "richness": 2
         }
       ],
       "landmarks": [

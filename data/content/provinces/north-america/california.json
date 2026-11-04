@@ -3,232 +3,34 @@
   "id": "california",
   "name": "California",
   "holder": null,
-  "capital": "fresno-california",
+  "capital": "central-valley",
   "counties": [
     {
       "id": "bay-area",
       "name": "Bay Area and Central Coast",
       "terrain": "plains",
-      "capital": "san-francisco-california",
-      "towns": [
+      "seat": [
+        -122.42,
+        37.77
+      ],
+      "pop": 125300,
+      "slots": 12,
+      "port": [
+        -119.7,
+        34.42
+      ],
+      "resources": [
         {
-          "id": "santa-barbara-california",
-          "name": "Santa Barbara",
-          "lonLat": [
-            -119.7,
-            34.42
-          ],
-          "pop": 18400,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 5
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Chumash Syuxtun village, plank canoe makers"
+          "id": "fish",
+          "richness": 5
         },
         {
-          "id": "san-jose-california",
-          "name": "San Jose",
-          "lonLat": [
-            -121.89,
-            37.34
-          ],
-          "pop": 13800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Tamyen Ohlone of Santa Clara Valley"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "santa-rosa-california",
-          "name": "Santa Rosa",
-          "lonLat": [
-            -122.71,
-            38.44
-          ],
-          "pop": 13800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Pomo and Miwok"
-        },
-        {
-          "id": "stockton-california",
-          "name": "Stockton",
-          "lonLat": [
-            -121.29,
-            37.96
-          ],
-          "pop": 13800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Yokuts and Miwok delta settlements"
-        },
-        {
-          "id": "san-francisco-california",
-          "name": "San Francisco",
-          "lonLat": [
-            -122.42,
-            37.77
-          ],
-          "pop": 11500,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 5
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Ramaytush Ohlone shell middens by the bay"
-        },
-        {
-          "id": "oakland-california",
-          "name": "Oakland",
-          "lonLat": [
-            -122.27,
-            37.8
-          ],
-          "pop": 11500,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 5
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Huchiun Ohlone at the East Bay shellmound"
-        },
-        {
-          "id": "monterey-california",
-          "name": "Monterey",
-          "lonLat": [
-            -121.89,
-            36.6
-          ],
-          "pop": 16100,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 5
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Esselen and Rumsen Ohlone"
-        },
-        {
-          "id": "santa-cruz-california",
-          "name": "Santa Cruz",
-          "lonLat": [
-            -122.03,
-            36.97
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 5
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Awaswas Ohlone"
-        },
-        {
-          "id": "san-luis-obispo",
-          "name": "San Luis Obispo",
-          "lonLat": [
-            -120.66,
-            35.28
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Chumash villages"
-        },
-        {
-          "id": "fairfield-california",
-          "name": "Fairfield",
-          "lonLat": [
-            -122.04,
-            38.25
-          ],
-          "pop": 8000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Suisun Patwin"
+          "id": "grain",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -258,233 +60,36 @@
       "id": "central-valley",
       "name": "Central Valley",
       "terrain": "plains",
-      "capital": "fresno-california",
-      "towns": [
+      "seat": [
+        -119.79,
+        36.74
+      ],
+      "pop": 129800,
+      "slots": 12,
+      "resources": [
         {
-          "id": "fresno-california",
-          "name": "Fresno",
-          "lonLat": [
-            -119.79,
-            36.74
-          ],
-          "pop": 16100,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Yokuts of the central valley"
+          "id": "fish",
+          "richness": 5
         },
         {
-          "id": "sacramento-california",
-          "name": "Sacramento",
-          "lonLat": [
-            -121.49,
-            38.58
-          ],
-          "pop": 20700,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 5
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 1
-            }
-          ],
-          "note": "Nisenan and Patwin villages by the river confluence"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "visalia-california",
-          "name": "Visalia",
-          "lonLat": [
-            -119.29,
-            36.33
-          ],
-          "pop": 13800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Yokuts villages"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "chico-california",
-          "name": "Chico",
-          "lonLat": [
-            -121.84,
-            39.73
-          ],
-          "pop": 11500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Maidu acorn gatherers on Big Chico Creek"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "marysville-california",
-          "name": "Marysville",
-          "lonLat": [
-            -121.59,
-            39.15
-          ],
-          "pop": 14900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Maidu at the Feather and Yuba"
+          "id": "furs",
+          "richness": 2
         },
         {
-          "id": "lakeport-california",
-          "name": "Lakeport",
-          "lonLat": [
-            -122.92,
-            39.04
-          ],
-          "pop": 11500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Pomo of Clear Lake"
-        },
-        {
-          "id": "merced-california",
-          "name": "Merced",
-          "lonLat": [
-            -120.48,
-            37.3
-          ],
-          "pop": 16100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Northern Yokuts"
-        },
-        {
-          "id": "hanford-california",
-          "name": "Hanford",
-          "lonLat": [
-            -119.65,
-            36.33
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Tachi Yokuts, Tulare Lake"
-        },
-        {
-          "id": "napa-california",
-          "name": "Napa",
-          "lonLat": [
-            -122.29,
-            38.3
-          ],
-          "pop": 8000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Wappo and Patwin"
-        },
-        {
-          "id": "porterville-california",
-          "name": "Porterville",
-          "lonLat": [
-            -119.02,
-            36.07
-          ],
-          "pop": 8000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Foothill Yokuts"
+          "id": "gold",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -534,226 +139,36 @@
       "id": "north-coast-california",
       "name": "North Coast",
       "terrain": "forest",
-      "capital": "eureka-california",
-      "towns": [
+      "seat": [
+        -124.16,
+        40.8
+      ],
+      "pop": 81500,
+      "slots": 11,
+      "port": [
+        -124.16,
+        40.8
+      ],
+      "resources": [
         {
-          "id": "eureka-california",
-          "name": "Eureka",
-          "lonLat": [
-            -124.16,
-            40.8
-          ],
-          "pop": 13800,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 5
-            },
-            {
-              "id": "timber",
-              "richness": 4
-            }
-          ],
-          "note": "Wiyot bay and coastal villages"
+          "id": "fish",
+          "richness": 5
         },
         {
-          "id": "ukiah-california",
-          "name": "Ukiah",
-          "lonLat": [
-            -123.21,
-            39.15
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Pomo acorn valley"
+          "id": "timber",
+          "richness": 4
         },
         {
-          "id": "arcata-california",
-          "name": "Arcata",
-          "lonLat": [
-            -124.08,
-            40.87
-          ],
-          "pop": 8000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 5
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Wiyot village"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "klamath-california",
-          "name": "Klamath",
-          "lonLat": [
-            -124.04,
-            41.52
-          ],
-          "pop": 8000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 5
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Yurok villages at the river mouth"
+          "id": "furs",
+          "richness": 2
         },
         {
-          "id": "redding-california",
-          "name": "Redding",
-          "lonLat": [
-            -122.24,
-            40.465
-          ],
-          "pop": 6900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Wintu salmon fishers"
-        },
-        {
-          "id": "red-bluff",
-          "name": "Red Bluff",
-          "lonLat": [
-            -122.24,
-            40.18
-          ],
-          "pop": 6900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Yana and Wintu villages"
-        },
-        {
-          "id": "crescent-city",
-          "name": "Crescent City",
-          "lonLat": [
-            -124.2,
-            41.76
-          ],
-          "pop": 6900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 5
-            },
-            {
-              "id": "timber",
-              "richness": 4
-            }
-          ],
-          "note": "Tolowa villages"
-        },
-        {
-          "id": "fort-bragg",
-          "name": "Fort Bragg",
-          "lonLat": [
-            -123.8,
-            39.45
-          ],
-          "pop": 6900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 5
-            },
-            {
-              "id": "timber",
-              "richness": 4
-            }
-          ],
-          "note": "Pomo coast"
-        },
-        {
-          "id": "weaverville-california",
-          "name": "Weaverville",
-          "lonLat": [
-            -122.94,
-            40.73
-          ],
-          "pop": 10300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Trinity River Hupa"
-        },
-        {
-          "id": "susanville-california",
-          "name": "Susanville",
-          "lonLat": [
-            -120.65,
-            40.42
-          ],
-          "pop": 4600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Maidu and Paiute"
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -783,279 +198,69 @@
       "id": "sierra-nevada",
       "name": "Sierra Nevada",
       "terrain": "mountains",
-      "capital": "sonora-california",
-      "towns": [
+      "seat": [
+        -120.38,
+        37.98
+      ],
+      "pop": 9200,
+      "slots": 4,
+      "resources": [
         {
-          "id": "sonora-california",
-          "name": "Sonora",
-          "lonLat": [
-            -120.38,
-            37.98
-          ],
-          "pop": 6900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Central Sierra Miwok"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "mammoth-lakes",
-          "name": "Mammoth Lakes",
-          "lonLat": [
-            -118.97,
-            37.65
-          ],
-          "pop": 2300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Obsidian trade"
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 3
+        },
+        {
+          "id": "furs",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "southern-california",
       "name": "Southern California",
       "terrain": "desert",
-      "capital": "los-angeles-california",
-      "towns": [
+      "seat": [
+        -118.24,
+        34.05
+      ],
+      "pop": 119400,
+      "slots": 12,
+      "port": [
+        -119.31,
+        34.285
+      ],
+      "resources": [
         {
-          "id": "los-angeles-california",
-          "name": "Los Angeles",
-          "lonLat": [
-            -118.24,
-            34.05
-          ],
-          "pop": 18400,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Tongva village of Yaanga"
+          "id": "fish",
+          "richness": 5
         },
         {
-          "id": "ventura-california",
-          "name": "Ventura",
-          "lonLat": [
-            -119.31,
-            34.285
-          ],
-          "pop": 13800,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 5
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Chumash Shisholop village"
+          "id": "maize",
+          "richness": 4
         },
         {
-          "id": "bakersfield-california",
-          "name": "Bakersfield",
-          "lonLat": [
-            -119.02,
-            35.37
-          ],
-          "pop": 13800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "petroleum",
-              "richness": 2
-            }
-          ],
-          "note": "Tulamni and Yokuts of Tulare Lake"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "san-diego-california",
-          "name": "San Diego",
-          "lonLat": [
-            -117.16,
-            32.72
-          ],
-          "pop": 13800,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 5
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Kumeyaay on the bay"
+          "id": "stone",
+          "richness": 3
         },
         {
-          "id": "riverside-california",
-          "name": "Riverside",
-          "lonLat": [
-            -117.4,
-            33.95
-          ],
-          "pop": 20600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 3
-            }
-          ],
-          "note": "Cahuilla and Luiseño villages"
+          "id": "petroleum",
+          "richness": 2
         },
         {
-          "id": "irvine-california",
-          "name": "Irvine",
-          "lonLat": [
-            -117.8,
-            33.68
-          ],
-          "pop": 11500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Acjachemen coast"
-        },
-        {
-          "id": "needles-california",
-          "name": "Needles",
-          "lonLat": [
-            -114.61,
-            34.85
-          ],
-          "pop": 8000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Mojave river farmers on the Colorado"
-        },
-        {
-          "id": "santa-catalina",
-          "name": "Avalon",
-          "lonLat": [
-            -118.33,
-            33.34
-          ],
-          "pop": 6900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 5
-            },
-            {
-              "id": "stone",
-              "richness": 3
-            }
-          ],
-          "note": "Tongva island of Pimu, soapstone quarries"
-        },
-        {
-          "id": "yuma-arizona",
-          "name": "Yuma",
-          "lonLat": [
-            -114.62,
-            32.74
-          ],
-          "pop": 6900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Quechan irrigated farmers"
-        },
-        {
-          "id": "bishop-california",
-          "name": "Bishop",
-          "lonLat": [
-            -118.4,
-            37.36
-          ],
-          "pop": 5700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Owens Valley Paiute, irrigated plant fields"
+          "id": "salt",
+          "richness": 2
         }
       ],
       "landmarks": [

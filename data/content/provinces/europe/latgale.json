@@ -9,131 +9,72 @@
       "id": "daugavpils",
       "name": "Daugavpils",
       "terrain": "plains",
-      "capital": "daugavpils",
-      "towns": [
-        {
-          "id": "daugavpils",
-          "name": "Daugavpils",
-          "lonLat": [
-            26.52,
-            55.87
-          ],
-          "pop": 14400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Dünaburg, on the Daugava; Selonian/Latgalian"
-        },
-        {
-          "id": "kraslava",
-          "name": "Krāslava",
-          "lonLat": [
-            27.17,
-            55.9
-          ],
-          "pop": 9600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "ilukste",
-          "name": "Ilūkste",
-          "lonLat": [
-            26.3,
-            55.98
-          ],
-          "pop": 9600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        26.52,
+        55.87
       ],
-      "landmarks": []
+      "pop": 33600,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "flax",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "ludza",
       "name": "Ludza",
       "terrain": "plains",
-      "capital": "ludza",
-      "towns": [
-        {
-          "id": "ludza",
-          "name": "Ludza",
-          "lonLat": [
-            27.72,
-            56.55
-          ],
-          "pop": 16800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 3
-            }
-          ],
-          "note": "Ludza, Latgalian"
-        }
+      "seat": [
+        27.72,
+        56.55
       ],
-      "landmarks": []
+      "pop": 16800,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "flax",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "rezekne",
       "name": "Rēzekne",
       "terrain": "plains",
-      "capital": "rezekne",
-      "towns": [
-        {
-          "id": "rezekne",
-          "name": "Rēzekne",
-          "lonLat": [
-            27.33,
-            56.51
-          ],
-          "pop": 19200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 3
-            }
-          ],
-          "note": "Latgalian castle mound on the Rēzekne river"
-        }
+      "seat": [
+        27.33,
+        56.51
       ],
-      "landmarks": []
+      "pop": 19200,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "flax",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

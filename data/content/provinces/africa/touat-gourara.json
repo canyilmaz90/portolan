@@ -3,309 +3,78 @@
   "id": "touat-gourara",
   "name": "Touat and Gourara",
   "holder": null,
-  "capital": "tamentit",
+  "capital": "touat",
   "counties": [
     {
       "id": "gourara",
       "name": "Gourara",
       "terrain": "desert",
-      "capital": "timimoun",
-      "towns": [
-        {
-          "id": "timimoun",
-          "name": "Timimoun",
-          "lonLat": [
-            0.24,
-            29.26
-          ],
-          "pop": 10800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Red qsar of the Gourara"
-        },
-        {
-          "id": "charouine",
-          "name": "Charouine",
-          "lonLat": [
-            -0.26,
-            29.02
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "aougrout",
-          "name": "Aougrout",
-          "lonLat": [
-            0.41,
-            29.63
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "ouled-said",
-          "name": "Ouled Saïd",
-          "lonLat": [
-            0.15,
-            29.4
-          ],
-          "pop": 4600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "talmine",
-          "name": "Talmine",
-          "lonLat": [
-            0.09,
-            28.53
-          ],
-          "pop": 3600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        0.24,
+        29.26
       ],
-      "landmarks": []
+      "pop": 30400,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "fruit",
+          "richness": 4
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "tanezrouft",
       "name": "Tanezrouft",
       "terrain": "desert",
-      "capital": "bordj-badji-mokhtar",
-      "towns": [
-        {
-          "id": "bordj-badji-mokhtar",
-          "name": "Bordj Badji Mokhtar",
-          "lonLat": [
-            0.95,
-            21.33
-          ],
-          "pop": 500,
-          "slots": 1,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Barren plain with caravan wells"
-        },
-        {
-          "id": "tin-zaouatine",
-          "name": "Tin Zaouatine",
-          "lonLat": [
-            2.98,
-            19.97
-          ],
-          "pop": 500,
-          "slots": 1,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 1
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Salt and wells on the caravan road"
-        },
-        {
-          "id": "timiaouine",
-          "name": "Timiaouine",
-          "lonLat": [
-            1.82,
-            20.42
-          ],
-          "pop": 500,
-          "slots": 1,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ]
-        }
+      "seat": [
+        0.95,
+        21.33
       ],
-      "landmarks": []
+      "pop": 1500,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 1
+        },
+        {
+          "id": "salt",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "touat",
       "name": "Touat",
       "terrain": "desert",
-      "capital": "tamentit",
-      "towns": [
-        {
-          "id": "tamentit",
-          "name": "Tamentit",
-          "lonLat": [
-            -0.27,
-            27.67
-          ],
-          "pop": 14400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Capital of the Touat oases and a Saharan gold-trade stop"
-        },
-        {
-          "id": "adrar-algeria",
-          "name": "Adrar",
-          "lonLat": [
-            -0.29,
-            27.87
-          ],
-          "pop": 7200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Palm oasis"
-        },
-        {
-          "id": "reggane",
-          "name": "Reggane",
-          "lonLat": [
-            0.17,
-            26.72
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Oasis at the edge of the Tanezrouft"
-        },
-        {
-          "id": "bouda",
-          "name": "Bouda",
-          "lonLat": [
-            -0.44,
-            27.83
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "aoulef",
-          "name": "Aoulef",
-          "lonLat": [
-            1.08,
-            26.97
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "timmi",
-          "name": "Timmi",
-          "lonLat": [
-            -0.25,
-            27.84
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Qsar of the Touat"
-        }
+      "seat": [
+        -0.27,
+        27.67
       ],
-      "landmarks": []
+      "pop": 44400,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "fruit",
+          "richness": 4
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

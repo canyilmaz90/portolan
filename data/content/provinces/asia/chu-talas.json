@@ -3,215 +3,63 @@
   "id": "chu-talas",
   "name": "Chu and Talas",
   "holder": "kazakh",
-  "capital": "taraz",
+  "capital": "zhambyl",
   "counties": [
     {
       "id": "balkhash-shore",
       "name": "Balkhash Shore",
       "terrain": "desert",
-      "capital": "karoy",
-      "towns": [
-        {
-          "id": "kapchagay",
-          "name": "Kapchagay",
-          "lonLat": [
-            77.07,
-            43.87
-          ],
-          "pop": 9400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Ili crossing"
-        },
-        {
-          "id": "sary-ishikotrau",
-          "name": "Sary-Ishikotrau",
-          "lonLat": [
-            75,
-            45.9
-          ],
-          "pop": 5600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Southern Balkhash shore"
-        },
-        {
-          "id": "karoy",
-          "name": "Karoy",
-          "lonLat": [
-            75.4,
-            45.7
-          ],
-          "pop": 5600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Sand ridges by the lake"
-        },
-        {
-          "id": "ili-delta",
-          "name": "Ili Delta",
-          "lonLat": [
-            76,
-            45.3
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Reed pastures of the Ili delta"
-        },
-        {
-          "id": "tasaral",
-          "name": "Tasaral",
-          "lonLat": [
-            74.9,
-            46.3
-          ],
-          "pop": 3800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Lake shore camps"
-        }
+      "seat": [
+        75.4,
+        45.7
       ],
-      "landmarks": []
+      "pop": 29300,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "chuy",
       "name": "Chuy",
       "terrain": "plains",
-      "capital": "balasagun",
-      "towns": [
+      "seat": [
+        75.25,
+        42.75
+      ],
+      "pop": 68500,
+      "slots": 8,
+      "resources": [
         {
-          "id": "balasagun",
-          "name": "Balasagun",
-          "lonLat": [
-            75.25,
-            42.75
-          ],
-          "pop": 39900,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "silk",
-              "richness": 1
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Qarakhanid capital in the Chu valley, Burana"
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "bishkek",
-          "name": "Bishkek",
-          "lonLat": [
-            74.6,
-            42.87
-          ],
-          "pop": 11500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Chu valley farmland"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "tokmok",
-          "name": "Tokmok",
-          "lonLat": [
-            75.3,
-            42.83
-          ],
-          "pop": 9400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Chu town near Suyab"
+          "id": "silk",
+          "richness": 2
         },
         {
-          "id": "suyab",
-          "name": "Suyab",
-          "lonLat": [
-            75.2,
-            42.8
-          ],
-          "pop": 7700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            }
-          ],
-          "note": "Ruined Sogdian-Turk city"
+          "id": "horses",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -231,125 +79,73 @@
       "id": "moiynkum",
       "name": "Moiynkum",
       "terrain": "plains",
-      "capital": "moiynkum-seat",
-      "towns": [
-        {
-          "id": "moiynkum-seat",
-          "name": "Moiynkum",
-          "lonLat": [
-            72.51,
-            44.95
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        72.51,
+        44.95
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "shu",
       "name": "Shu",
       "terrain": "steppe",
-      "capital": "merki",
-      "towns": [
+      "seat": [
+        73.17,
+        43.17
+      ],
+      "pop": 17100,
+      "slots": 5,
+      "resources": [
         {
-          "id": "merki",
-          "name": "Merki",
-          "lonLat": [
-            73.17,
-            43.17
-          ],
-          "pop": 11500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Merke, Silk Road station"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "kulan",
-          "name": "Kulan",
-          "lonLat": [
-            72.8,
-            43.3
-          ],
-          "pop": 5600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Steppe grazing"
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "horses",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "talas",
       "name": "Talas",
       "terrain": "mountains",
-      "capital": "talas-seat",
-      "towns": [
-        {
-          "id": "talas-seat",
-          "name": "Talas",
-          "lonLat": [
-            71.8,
-            42.49
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        71.8,
+        42.49
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "zhambyl",
       "name": "Zhambyl",
       "terrain": "steppe",
-      "capital": "taraz",
-      "towns": [
+      "seat": [
+        71.38,
+        42.9
+      ],
+      "pop": 39900,
+      "slots": 5,
+      "resources": [
         {
-          "id": "taraz",
-          "name": "Taraz",
-          "lonLat": [
-            71.38,
-            42.9
-          ],
-          "pop": 39900,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Talas, a major Silk Road city of Tarbagatay"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "silk",
+          "richness": 2
+        },
+        {
+          "id": "cotton",
+          "richness": 2
         }
       ],
       "landmarks": [

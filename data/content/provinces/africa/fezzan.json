@@ -3,243 +3,80 @@
   "id": "fezzan",
   "name": "Fezzan",
   "holder": null,
-  "capital": "mizdah",
+  "capital": "nefusa",
   "counties": [
     {
       "id": "awjila",
       "name": "Awjila",
       "terrain": "desert",
-      "capital": "awjila",
-      "towns": [
-        {
-          "id": "awjila",
-          "name": "Awjila",
-          "lonLat": [
-            21.29,
-            29.12
-          ],
-          "pop": 13900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Oasis on the road from Cairo to Fezzan"
-        },
-        {
-          "id": "jalu",
-          "name": "Jalu",
-          "lonLat": [
-            21.55,
-            29.03
-          ],
-          "pop": 8800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "jikharra",
-          "name": "Jikharra",
-          "lonLat": [
-            21.6,
-            29.28
-          ],
-          "pop": 5200,
-          "slots": 1,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "maradah",
-          "name": "Maradah",
-          "lonLat": [
-            19.21,
-            29.175
-          ],
-          "pop": 3600,
-          "slots": 1,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        21.29,
+        29.12
       ],
-      "landmarks": []
+      "pop": 31500,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "fruit",
+          "richness": 4
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "ghadames",
       "name": "Ghadames",
       "terrain": "desert",
-      "capital": "ghadames",
-      "towns": [
-        {
-          "id": "ghadames",
-          "name": "Ghadames",
-          "lonLat": [
-            9.5,
-            30.13
-          ],
-          "pop": 16000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Cydamus, the pearl of the desert"
-        },
-        {
-          "id": "nalut",
-          "name": "Nalut",
-          "lonLat": [
-            10.98,
-            31.87
-          ],
-          "pop": 16000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Hilltop granary of the Nafusa"
-        },
-        {
-          "id": "derj",
-          "name": "Derj",
-          "lonLat": [
-            10.45,
-            30.17
-          ],
-          "pop": 9800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "sinawan",
-          "name": "Sinawan",
-          "lonLat": [
-            10.53,
-            31.02
-          ],
-          "pop": 9800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        9.5,
+        30.13
       ],
-      "landmarks": []
+      "pop": 51600,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "olive-oil",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "ghat",
       "name": "Ghat",
       "terrain": "desert",
-      "capital": "ghat",
-      "towns": [
+      "seat": [
+        10.17,
+        25
+      ],
+      "pop": 8700,
+      "slots": 4,
+      "resources": [
         {
-          "id": "ghat",
-          "name": "Ghat",
-          "lonLat": [
-            10.17,
-            25
-          ],
-          "pop": 6200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Tuareg oasis at the Algerian border"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "barakat",
-          "name": "Barakat",
-          "lonLat": [
-            10.1,
-            24.95
-          ],
-          "pop": 1500,
-          "slots": 1,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "tin-tarabin",
-          "name": "Tin Tarabin",
-          "lonLat": [
-            10.025,
-            25.2
-          ],
-          "pop": 1000,
-          "slots": 1,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -259,406 +96,124 @@
       "id": "jufra",
       "name": "Jufra",
       "terrain": "desert",
-      "capital": "hun",
-      "towns": [
-        {
-          "id": "hun",
-          "name": "Hun",
-          "lonLat": [
-            15.95,
-            29.12
-          ],
-          "pop": 7700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Palm oasis of the Jufra"
-        },
-        {
-          "id": "sokna",
-          "name": "Sokna",
-          "lonLat": [
-            15.74,
-            29.06
-          ],
-          "pop": 6200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "waddan",
-          "name": "Waddan",
-          "lonLat": [
-            16.14,
-            29.16
-          ],
-          "pop": 6200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Waddan, a halt on the road from Zawila to Egypt"
-        },
-        {
-          "id": "zella",
-          "name": "Zella",
-          "lonLat": [
-            17.6,
-            28.55
-          ],
-          "pop": 2100,
-          "slots": 1,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        15.95,
+        29.12
       ],
-      "landmarks": []
+      "pop": 22200,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "fruit",
+          "richness": 4
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "kufra",
       "name": "Kufra",
       "terrain": "desert",
-      "capital": "kufra",
-      "towns": [
-        {
-          "id": "kufra",
-          "name": "Kufra",
-          "lonLat": [
-            23.31,
-            24.19
-          ],
-          "pop": 2100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Remote Tebu oasis"
-        },
-        {
-          "id": "tazirbu",
-          "name": "Tazirbu",
-          "lonLat": [
-            23.28,
-            25.73
-          ],
-          "pop": 1500,
-          "slots": 1,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "jawf",
-          "name": "Al Jawf",
-          "lonLat": [
-            23.1,
-            24.2
-          ],
-          "pop": 1500,
-          "slots": 1,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ]
-        }
+      "seat": [
+        23.31,
+        24.19
       ],
-      "landmarks": []
+      "pop": 5100,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "murzuq",
       "name": "Murzuq",
       "terrain": "desert",
-      "capital": "murzuq",
-      "towns": [
-        {
-          "id": "zawila",
-          "name": "Zawila",
-          "lonLat": [
-            15.1,
-            26.13
-          ],
-          "pop": 9800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Zuwila, Ibadi caravan town to Chad"
-        },
-        {
-          "id": "murzuq",
-          "name": "Murzuq",
-          "lonLat": [
-            13.92,
-            25.92
-          ],
-          "pop": 7700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Oasis town; the Fezzan caravans' southern halt"
-        },
-        {
-          "id": "traghen",
-          "name": "Traghen",
-          "lonLat": [
-            14.5,
-            25.9
-          ],
-          "pop": 3100,
-          "slots": 1,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        13.92,
+        25.92
       ],
-      "landmarks": []
+      "pop": 20600,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "nefusa",
       "name": "Jebel Nefusa",
       "terrain": "plateau",
-      "capital": "mizdah",
-      "towns": [
-        {
-          "id": "yefren",
-          "name": "Yefren",
-          "lonLat": [
-            12.53,
-            32.06
-          ],
-          "pop": 23700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Nafusa Berber capital"
-        },
-        {
-          "id": "mizdah",
-          "name": "Mizdah",
-          "lonLat": [
-            13,
-            31.44
-          ],
-          "pop": 16000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Ibadi hill town"
-        },
-        {
-          "id": "jadu",
-          "name": "Jadu",
-          "lonLat": [
-            12,
-            31.95
-          ],
-          "pop": 16000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Ibadi stronghold of the Jabal Nafusa"
-        }
+      "seat": [
+        13,
+        31.44
       ],
-      "landmarks": []
+      "pop": 55700,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "olive-oil",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "sabha",
       "name": "Sabha",
       "terrain": "desert",
-      "capital": "sabha-libya",
-      "towns": [
+      "seat": [
+        14.43,
+        27.04
+      ],
+      "pop": 33000,
+      "slots": 7,
+      "resources": [
         {
-          "id": "jarma",
-          "name": "Jarma",
-          "lonLat": [
-            13.58,
-            26.5
-          ],
-          "pop": 11900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Germa, former Garamantian capital, in decline"
+          "id": "fruit",
+          "richness": 4
         },
         {
-          "id": "sabha-libya",
-          "name": "Sabha",
-          "lonLat": [
-            14.43,
-            27.04
-          ],
-          "pop": 7700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Fezzan's oasis centre in the Wadi al-Hayaa"
+          "id": "salt",
+          "richness": 3
         },
         {
-          "id": "ubari",
-          "name": "Ubari",
-          "lonLat": [
-            12.78,
-            26.59
-          ],
-          "pop": 6200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Oasis chain with Lake Gabron"
-        },
-        {
-          "id": "tamenhint",
-          "name": "Tamenhint",
-          "lonLat": [
-            14.35,
-            26.88
-          ],
-          "pop": 4100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "ghorda",
-          "name": "Ghurda",
-          "lonLat": [
-            14.55,
-            27.15
-          ],
-          "pop": 3100,
-          "slots": 1,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -678,87 +233,26 @@
       "id": "wadi-ash-shati",
       "name": "Wadi ash Shati",
       "terrain": "desert",
-      "capital": "brak",
-      "towns": [
-        {
-          "id": "brak",
-          "name": "Brak",
-          "lonLat": [
-            14.27,
-            27.54
-          ],
-          "pop": 6200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Oasis town of the Wadi ash Shati"
-        },
-        {
-          "id": "idri",
-          "name": "Idri",
-          "lonLat": [
-            14.5,
-            27.55
-          ],
-          "pop": 4100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "ashkidah",
-          "name": "Ashkidah",
-          "lonLat": [
-            14.6,
-            27.45
-          ],
-          "pop": 3100,
-          "slots": 1,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "ghariyat",
-          "name": "Ghariyat",
-          "lonLat": [
-            13.8,
-            28.07
-          ],
-          "pop": 1500,
-          "slots": 1,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ]
-        }
+      "seat": [
+        14.27,
+        27.54
       ],
-      "landmarks": []
+      "pop": 14900,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "fruit",
+          "richness": 4
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

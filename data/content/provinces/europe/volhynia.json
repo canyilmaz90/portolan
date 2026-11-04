@@ -3,305 +3,145 @@
   "id": "volhynia",
   "name": "Volhynia",
   "holder": "lithuania",
-  "capital": "volodymyr",
+  "capital": "kovel",
   "counties": [
     {
       "id": "iziaslav",
       "name": "Iziaslav",
       "terrain": "plains",
-      "capital": "iziaslav",
-      "towns": [
+      "seat": [
+        26.82,
+        50.12
+      ],
+      "pop": 36500,
+      "slots": 4,
+      "resources": [
         {
-          "id": "iziaslav",
-          "name": "Iziaslav",
-          "lonLat": [
-            26.82,
-            50.12
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "shepetivka",
-          "name": "Shepetivka",
-          "lonLat": [
-            27.06,
-            50.18
-          ],
-          "pop": 15200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "kovel",
       "name": "Kovel",
       "terrain": "marsh",
-      "capital": "volodymyr",
-      "towns": [
-        {
-          "id": "volodymyr",
-          "name": "Volodymyr",
-          "lonLat": [
-            24.32,
-            50.85
-          ],
-          "pop": 36500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Vladimir-Volynsky, founded by Vladimir the Great"
-        },
-        {
-          "id": "kovel",
-          "name": "Kovel",
-          "lonLat": [
-            24.71,
-            51.22
-          ],
-          "pop": 14600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "liuboml",
-          "name": "Liuboml",
-          "lonLat": [
-            24.04,
-            51.22
-          ],
-          "pop": 14600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        24.32,
+        50.85
       ],
-      "landmarks": []
+      "pop": 65700,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "kremenets",
       "name": "Kremenets",
       "terrain": "plains",
-      "capital": "kremenets",
-      "towns": [
-        {
-          "id": "kremenets",
-          "name": "Kremenets",
-          "lonLat": [
-            25.72,
-            50.1
-          ],
-          "pop": 19400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Hill fortress"
-        }
+      "seat": [
+        25.72,
+        50.1
       ],
-      "landmarks": []
+      "pop": 19400,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "lutsk",
       "name": "Lutsk",
       "terrain": "marsh",
-      "capital": "lutsk",
-      "towns": [
-        {
-          "id": "lutsk",
-          "name": "Lutsk",
-          "lonLat": [
-            25.34,
-            50.75
-          ],
-          "pop": 24300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Luchesk on the Styr"
-        }
+      "seat": [
+        25.34,
+        50.75
       ],
-      "landmarks": []
+      "pop": 24300,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "rivne",
       "name": "Rivne",
       "terrain": "marsh",
-      "capital": "rivne",
-      "towns": [
-        {
-          "id": "rivne",
-          "name": "Rivne",
-          "lonLat": [
-            26.25,
-            50.62
-          ],
-          "pop": 19400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "dubno",
-          "name": "Dubno",
-          "lonLat": [
-            25.74,
-            50.4
-          ],
-          "pop": 19400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "ostroh",
-          "name": "Ostroh",
-          "lonLat": [
-            26.51,
-            50.33
-          ],
-          "pop": 19400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        26.25,
+        50.62
       ],
-      "landmarks": []
+      "pop": 58200,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "sarny",
       "name": "Sarny",
       "terrain": "marsh",
-      "capital": "korets",
-      "towns": [
+      "seat": [
+        27.17,
+        50.62
+      ],
+      "pop": 21900,
+      "slots": 4,
+      "resources": [
         {
-          "id": "korets",
-          "name": "Korets",
-          "lonLat": [
-            27.17,
-            50.62
-          ],
-          "pop": 12200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "sarny",
-          "name": "Sarny",
-          "lonLat": [
-            26.6,
-            51.34
-          ],
-          "pop": 9700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Polissian forest and marsh"
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

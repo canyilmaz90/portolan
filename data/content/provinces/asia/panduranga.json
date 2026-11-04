@@ -3,77 +3,46 @@
   "id": "panduranga",
   "name": "Panduranga",
   "holder": "champa",
-  "capital": "phan-rang",
+  "capital": "ninh-thuan",
   "counties": [
     {
       "id": "binh-thuan",
       "name": "Bình Thuận",
       "terrain": "hills",
-      "capital": "binh-thuan-seat",
-      "towns": [
-        {
-          "id": "binh-thuan-seat",
-          "name": "Bình Thuận",
-          "lonLat": [
-            107.81,
-            11.1
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        107.81,
+        11.1
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "khanh-hoa",
       "name": "Khánh Hòa",
       "terrain": "hills",
-      "capital": "nha-trang",
-      "towns": [
+      "seat": [
+        109.2,
+        12.24
+      ],
+      "pop": 74800,
+      "slots": 6,
+      "port": [
+        109.2,
+        12.24
+      ],
+      "resources": [
         {
-          "id": "nha-trang",
-          "name": "Nha Trang",
-          "lonLat": [
-            109.2,
-            12.24
-          ],
-          "pop": 60900,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Kauthara, home of Po Nagar"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "cam-ranh",
-          "name": "Cam Ranh",
-          "lonLat": [
-            109.15,
-            11.91
-          ],
-          "pop": 13900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ]
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -93,36 +62,30 @@
       "id": "ninh-thuan",
       "name": "Ninh Thuận",
       "terrain": "hills",
-      "capital": "phan-rang",
-      "towns": [
-        {
-          "id": "phan-rang",
-          "name": "Phan Rang",
-          "lonLat": [
-            108.99,
-            11.56
-          ],
-          "pop": 52200,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Panduranga, Champa's south"
-        }
+      "seat": [
+        108.99,
+        11.56
       ],
-      "landmarks": []
+      "pop": 52200,
+      "slots": 4,
+      "port": [
+        108.99,
+        11.56
+      ],
+      "resources": [
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

@@ -3,140 +3,90 @@
   "id": "owari",
   "name": "Owari",
   "holder": "shiba",
-  "capital": "atsuta",
+  "capital": "owari",
   "counties": [
     {
       "id": "higashi-mikawa",
       "name": "Higashi-Mikawa",
       "terrain": "plains",
-      "capital": "toyohashi",
-      "towns": [
-        {
-          "id": "toyohashi",
-          "name": "Toyohashi",
-          "lonLat": [
-            137.39,
-            34.77
-          ],
-          "pop": 108800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Mikawa's coast"
-        }
+      "seat": [
+        137.39,
+        34.77
       ],
-      "landmarks": []
+      "pop": 108800,
+      "slots": 3,
+      "port": [
+        137.39,
+        34.77
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "mikawa",
       "name": "Mikawa",
       "terrain": "plains",
-      "capital": "okazaki",
-      "towns": [
-        {
-          "id": "okazaki",
-          "name": "Okazaki",
-          "lonLat": [
-            137.17,
-            34.95
-          ],
-          "pop": 108800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Mikawa"
-        }
+      "seat": [
+        137.17,
+        34.95
       ],
-      "landmarks": []
+      "pop": 108800,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "horses",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "owari",
       "name": "Owari",
       "terrain": "plains",
-      "capital": "atsuta",
-      "towns": [
-        {
-          "id": "atsuta",
-          "name": "Atsuta",
-          "lonLat": [
-            136.91,
-            35.13
-          ],
-          "pop": 130600,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Shrine of the Kusanagi sword, the future Nagoya"
-        },
-        {
-          "id": "inuyama",
-          "name": "Inuyama",
-          "lonLat": [
-            136.94,
-            35.38
-          ],
-          "pop": 87000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "seto",
-          "name": "Seto",
-          "lonLat": [
-            137.09,
-            35.22
-          ],
-          "pop": 65300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 1
-            }
-          ],
-          "note": "Pottery clay of Owari"
-        }
+      "seat": [
+        136.91,
+        35.13
       ],
-      "landmarks": []
+      "pop": 282900,
+      "slots": 6,
+      "port": [
+        136.91,
+        35.13
+      ],
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "coal",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

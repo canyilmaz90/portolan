@@ -9,75 +9,40 @@
       "id": "almeria",
       "name": "Almería",
       "terrain": "hills",
-      "capital": "almeria",
-      "towns": [
+      "seat": [
+        -2.46,
+        36.84
+      ],
+      "pop": 109300,
+      "slots": 7,
+      "port": [
+        -2.46,
+        36.84
+      ],
+      "resources": [
         {
-          "id": "almeria",
-          "name": "Almería",
-          "lonLat": [
-            -2.46,
-            36.84
-          ],
-          "pop": 59700,
-          "slots": 8,
-          "port": true,
-          "resources": [
-            {
-              "id": "silk",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Al-Mariyya, the mirror of the sea, silk and shipyards"
+          "id": "silk",
+          "richness": 4
         },
         {
-          "id": "pechina",
-          "name": "Pechina",
-          "lonLat": [
-            -2.45,
-            36.93
-          ],
-          "pop": 29900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 2
-            },
-            {
-              "id": "silver",
-              "richness": 1
-            }
-          ],
-          "note": "Bajjana, the old Moorish republic"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "nijar",
-          "name": "Níjar",
-          "lonLat": [
-            -2.21,
-            36.97
-          ],
-          "pop": 19700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Cabo de Gata saltpans"
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "silver",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -97,105 +62,67 @@
       "id": "berja",
       "name": "Berja",
       "terrain": "hills",
-      "capital": "berja",
-      "towns": [
+      "seat": [
+        -2.95,
+        36.85
+      ],
+      "pop": 54700,
+      "slots": 4,
+      "port": [
+        -3.02,
+        36.75
+      ],
+      "resources": [
         {
-          "id": "berja",
-          "name": "Berja",
-          "lonLat": [
-            -2.95,
-            36.85
-          ],
-          "pop": 29900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "silk",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Barja"
+          "id": "silk",
+          "richness": 3
         },
         {
-          "id": "adra",
-          "name": "Adra",
-          "lonLat": [
-            -3.02,
-            36.75
-          ],
-          "pop": 24800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "sugar",
-              "richness": 1
-            }
-          ],
-          "note": "Abdara"
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "sugar",
+          "richness": 1
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "vera",
       "name": "Vera",
       "terrain": "hills",
-      "capital": "vera",
-      "towns": [
+      "seat": [
+        -1.87,
+        37.25
+      ],
+      "pop": 49600,
+      "slots": 4,
+      "port": [
+        -1.87,
+        37.25
+      ],
+      "resources": [
         {
-          "id": "vera",
-          "name": "Vera",
-          "lonLat": [
-            -1.87,
-            37.25
-          ],
-          "pop": 29900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Bayra"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "velez-blanco",
-          "name": "Vélez-Blanco",
-          "lonLat": [
-            -2.1,
-            37.69
-          ],
-          "pop": 19700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Highlands"
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 1
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

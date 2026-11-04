@@ -3,49 +3,31 @@
   "id": "neumark",
   "name": "Neumark",
   "holder": "hre",
-  "capital": "choszczno-seat",
+  "capital": "choszczno",
   "counties": [
     {
       "id": "choszczno",
       "name": "Choszczno",
       "terrain": "plains",
-      "capital": "choszczno-seat",
-      "towns": [
-        {
-          "id": "choszczno-seat",
-          "name": "Choszczno",
-          "lonLat": [
-            15.69,
-            53.22
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        15.69,
+        53.22
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "gorzow",
       "name": "Gorzów",
       "terrain": "plains",
-      "capital": "gorzow-seat",
-      "towns": [
-        {
-          "id": "gorzow-seat",
-          "name": "Gorzów",
-          "lonLat": [
-            14.97,
-            52.46
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        14.97,
+        52.46
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

@@ -9,91 +9,36 @@
       "id": "aluksne",
       "name": "Alūksne",
       "terrain": "plains",
-      "capital": "aluksne-seat",
-      "towns": [
-        {
-          "id": "aluksne-seat",
-          "name": "Alūksne",
-          "lonLat": [
-            27.15,
-            57.4
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        27.15,
+        57.4
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "cesis",
       "name": "Cēsis",
       "terrain": "hills",
-      "capital": "cesis",
-      "towns": [
+      "seat": [
+        25.27,
+        57.31
+      ],
+      "pop": 36000,
+      "slots": 6,
+      "resources": [
         {
-          "id": "cesis",
-          "name": "Cēsis",
-          "lonLat": [
-            25.27,
-            57.31
-          ],
-          "pop": 16800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Cēsis, Latgallian and Livonian border"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "sigulda",
-          "name": "Sigulda",
-          "lonLat": [
-            24.98,
-            57.155
-          ],
-          "pop": 12000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Gauja's valley and caves, Livonian Switzerland"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "araisi",
-          "name": "Araiši",
-          "lonLat": [
-            25.3,
-            57.3
-          ],
-          "pop": 7200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Lake dwellings"
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -113,204 +58,109 @@
       "id": "parnu",
       "name": "Pärnu",
       "terrain": "plains",
-      "capital": "parnu",
-      "towns": [
+      "seat": [
+        24.5,
+        58.38
+      ],
+      "pop": 31200,
+      "slots": 5,
+      "port": [
+        24.5,
+        58.38
+      ],
+      "resources": [
         {
-          "id": "parnu",
-          "name": "Pärnu",
-          "lonLat": [
-            24.5,
-            58.38
-          ],
-          "pop": 19200,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Pernau, harbor of the Sakala-Ugandi border"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "tori",
-          "name": "Tori",
-          "lonLat": [
-            24.8,
-            58.46
-          ],
-          "pop": 12000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Tori, famous for horses"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "horses",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "sigulda",
       "name": "Sigulda",
       "terrain": "plains",
-      "capital": "sigulda-seat",
-      "towns": [
-        {
-          "id": "sigulda-seat",
-          "name": "Sigulda",
-          "lonLat": [
-            24.71,
-            57.01
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        24.71,
+        57.01
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "valga",
       "name": "Valga",
       "terrain": "plains",
-      "capital": "valga",
-      "towns": [
-        {
-          "id": "valga",
-          "name": "Valga",
-          "lonLat": [
-            26.05,
-            57.78
-          ],
-          "pop": 16800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        26.05,
+        57.78
       ],
-      "landmarks": []
+      "pop": 16800,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "valmiera",
       "name": "Valmiera",
       "terrain": "plains",
-      "capital": "valmiera",
-      "towns": [
-        {
-          "id": "valmiera",
-          "name": "Valmiera",
-          "lonLat": [
-            25.43,
-            57.54
-          ],
-          "pop": 14400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 3
-            }
-          ],
-          "note": "Gauja's farms"
-        }
+      "seat": [
+        25.43,
+        57.54
       ],
-      "landmarks": []
+      "pop": 14400,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "flax",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "viljandi",
       "name": "Viljandi",
       "terrain": "plains",
-      "capital": "viljandi",
-      "towns": [
-        {
-          "id": "viljandi",
-          "name": "Viljandi",
-          "lonLat": [
-            25.6,
-            58.36
-          ],
-          "pop": 28700,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Viljandi, stronghold of Sakala"
-        },
-        {
-          "id": "karksi",
-          "name": "Karksi",
-          "lonLat": [
-            25.57,
-            58.1
-          ],
-          "pop": 12000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Mulgi"
-        },
-        {
-          "id": "suure-jaani",
-          "name": "Suure-Jaani",
-          "lonLat": [
-            25.5,
-            58.55
-          ],
-          "pop": 9600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        25.6,
+        58.36
       ],
-      "landmarks": []
+      "pop": 50300,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

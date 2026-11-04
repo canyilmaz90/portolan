@@ -9,316 +9,110 @@
       "id": "dezhou",
       "name": "Dezhou",
       "terrain": "plains",
-      "capital": "dezhou",
-      "towns": [
-        {
-          "id": "dezhou",
-          "name": "Dezhou",
-          "lonLat": [
-            116.3,
-            37.44
-          ],
-          "pop": 217600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "De prefecture on the Grand Canal"
-        },
-        {
-          "id": "binzhou",
-          "name": "Binzhou",
-          "lonLat": [
-            118.02,
-            37.38
-          ],
-          "pop": 174100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Salt-boiling lands near the Yellow River mouth"
-        },
-        {
-          "id": "dongying",
-          "name": "Dongying",
-          "lonLat": [
-            118.9,
-            37.55
-          ],
-          "pop": 43500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Marshy Yellow River delta, salt coast"
-        }
+      "seat": [
+        116.3,
+        37.44
       ],
-      "landmarks": []
+      "pop": 435200,
+      "slots": 6,
+      "port": [
+        118.9,
+        37.55
+      ],
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "cotton",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "heze",
       "name": "Heze",
       "terrain": "plains",
-      "capital": "heze",
-      "towns": [
-        {
-          "id": "heze",
-          "name": "Heze",
-          "lonLat": [
-            115.48,
-            35.23
-          ],
-          "pop": 261100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 3
-            }
-          ],
-          "note": "Cao prefecture, silk country and Yellow River crossing"
-        },
-        {
-          "id": "liaocheng",
-          "name": "Liaocheng",
-          "lonLat": [
-            115.98,
-            36.46
-          ],
-          "pop": 195800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            }
-          ],
-          "note": "Canal-side prefecture"
-        },
-        {
-          "id": "dingtao",
-          "name": "Dingtao",
-          "lonLat": [
-            115.57,
-            35.07
-          ],
-          "pop": 174100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "silk",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Ancient Tao, a famed merchant crossroads"
-        },
-        {
-          "id": "juye",
-          "name": "Juye",
-          "lonLat": [
-            116.025,
-            35.37
-          ],
-          "pop": 152300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Marshes of Liangshan lake"
-        },
-        {
-          "id": "puxian",
-          "name": "Puyang-Fan",
-          "lonLat": [
-            115.51,
-            35.71
-          ],
-          "pop": 152300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "shan-county",
-          "name": "Shanxian",
-          "lonLat": [
-            116.08,
-            34.8
-          ],
-          "pop": 152300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        115.48,
+        35.23
       ],
-      "landmarks": []
+      "pop": 1087900,
+      "slots": 9,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "silk",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "flax",
+          "richness": 2
+        },
+        {
+          "id": "cotton",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "jinan",
       "name": "Jinan",
       "terrain": "plains",
-      "capital": "jinan",
-      "towns": [
+      "seat": [
+        117,
+        36.67
+      ],
+      "pop": 1109700,
+      "slots": 9,
+      "resources": [
         {
-          "id": "jinan",
-          "name": "Jinan",
-          "lonLat": [
-            117,
-            36.67
-          ],
-          "pop": 435200,
-          "slots": 7,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            }
-          ],
-          "note": "Qi prefecture, springs city on the Yellow River plain"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "zhangqiu",
-          "name": "Zhangqiu",
-          "lonLat": [
-            117.53,
-            36.71
-          ],
-          "pop": 195800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ]
+          "id": "iron",
+          "richness": 3
         },
         {
-          "id": "taian",
-          "name": "Tai'an",
-          "lonLat": [
-            117.12,
-            36.2
-          ],
-          "pop": 195800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Below sacred Mount Tai"
+          "id": "stone",
+          "richness": 3
         },
         {
-          "id": "yucheng",
-          "name": "Yucheng",
-          "lonLat": [
-            116.57,
-            37.005
-          ],
-          "pop": 152300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ]
+          "id": "silk",
+          "richness": 2
         },
         {
-          "id": "laiwu",
-          "name": "Laiwu",
-          "lonLat": [
-            117.67,
-            36.21
-          ],
-          "pop": 130600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 2
-            }
-          ],
-          "note": "Famed iron foundries"
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "cotton",
+          "richness": 2
+        },
+        {
+          "id": "coal",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -338,110 +132,28 @@
       "id": "jining",
       "name": "Jining",
       "terrain": "plains",
-      "capital": "jining-shandong",
-      "towns": [
+      "seat": [
+        116.58,
+        35.41
+      ],
+      "pop": 935700,
+      "slots": 8,
+      "resources": [
         {
-          "id": "qufu",
-          "name": "Qufu",
-          "lonLat": [
-            117,
-            35.59
-          ],
-          "pop": 261100,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            }
-          ],
-          "note": "Confucius's hometown, Yanzhou"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "jining-shandong",
-          "name": "Jining",
-          "lonLat": [
-            116.58,
-            35.41
-          ],
-          "pop": 217600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Ren, on the Grand Canal and marsh of Liangshan"
+          "id": "coal",
+          "richness": 3
         },
         {
-          "id": "tengzhou",
-          "name": "Tengzhou",
-          "lonLat": [
-            117.17,
-            35.08
-          ],
-          "pop": 174100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ]
+          "id": "fish",
+          "richness": 2
         },
         {
-          "id": "zoucheng",
-          "name": "Zoucheng",
-          "lonLat": [
-            116.97,
-            35.4
-          ],
-          "pop": 152300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Birthplace of Mencius"
-        },
-        {
-          "id": "jiaxiang",
-          "name": "Jiaxiang",
-          "lonLat": [
-            116.34,
-            35.41
-          ],
-          "pop": 130600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
+          "id": "silk",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -461,394 +173,159 @@
       "id": "linyi",
       "name": "Linyi",
       "terrain": "hills",
-      "capital": "linyi",
-      "towns": [
-        {
-          "id": "linyi",
-          "name": "Linyi",
-          "lonLat": [
-            118.34,
-            35.1
-          ],
-          "pop": 195800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            }
-          ],
-          "note": "Yizhou, the Langya region"
-        },
-        {
-          "id": "tancheng",
-          "name": "Tancheng",
-          "lonLat": [
-            118.35,
-            34.61
-          ],
-          "pop": 174100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "junan",
-          "name": "Junan",
-          "lonLat": [
-            119.17,
-            35.17
-          ],
-          "pop": 152300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "mengyin",
-          "name": "Mengyin",
-          "lonLat": [
-            117.94,
-            35.71
-          ],
-          "pop": 130600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Mengshan hills"
-        },
-        {
-          "id": "rizhao",
-          "name": "Rizhao",
-          "lonLat": [
-            119.53,
-            35.42
-          ],
-          "pop": 108800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Coast of the Yellow Sea"
-        }
+      "seat": [
+        118.34,
+        35.1
       ],
-      "landmarks": []
+      "pop": 761600,
+      "slots": 8,
+      "port": [
+        119.53,
+        35.42
+      ],
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "silk",
+          "richness": 2
+        },
+        {
+          "id": "flax",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "qingdao",
       "name": "Qingdao",
       "terrain": "hills",
-      "capital": "qingdao",
-      "towns": [
-        {
-          "id": "jiaozhou",
-          "name": "Jiaozhou",
-          "lonLat": [
-            120.1,
-            36.28
-          ],
-          "pop": 304600,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Mizhou, the Song's chief port for Korea and Japan trade"
-        },
-        {
-          "id": "laixi",
-          "name": "Laixi",
-          "lonLat": [
-            120.52,
-            36.87
-          ],
-          "pop": 130600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "laoshan",
-          "name": "Laoshan",
-          "lonLat": [
-            120.62,
-            36.17
-          ],
-          "pop": 87000,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Daoist mountain on the sea"
-        },
-        {
-          "id": "qingdao",
-          "name": "Qingdao",
-          "lonLat": [
-            120.3,
-            36.07
-          ],
-          "pop": 34800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Jiaoao, a fishing village"
-        }
+      "seat": [
+        120.3,
+        36.07
       ],
-      "landmarks": []
+      "pop": 557000,
+      "slots": 7,
+      "port": [
+        120.1,
+        36.28
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "weifang",
       "name": "Weifang",
       "terrain": "hills",
-      "capital": "weifang",
-      "towns": [
-        {
-          "id": "weifang",
-          "name": "Weifang",
-          "lonLat": [
-            119.1,
-            36.7
-          ],
-          "pop": 261100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Wei prefecture, kite-makers town"
-        },
-        {
-          "id": "laizhou",
-          "name": "Laizhou",
-          "lonLat": [
-            119.93,
-            37.18
-          ],
-          "pop": 217600,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Lai prefecture"
-        },
-        {
-          "id": "pingdu",
-          "name": "Pingdu",
-          "lonLat": [
-            119.95,
-            36.78
-          ],
-          "pop": 217600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "gaomi",
-          "name": "Gaomi",
-          "lonLat": [
-            119.75,
-            36.38
-          ],
-          "pop": 174100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        119.1,
+        36.7
       ],
-      "landmarks": []
+      "pop": 870400,
+      "slots": 8,
+      "port": [
+        119.93,
+        37.18
+      ],
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "flax",
+          "richness": 2
+        },
+        {
+          "id": "silk",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "yantai",
       "name": "Yantai",
       "terrain": "hills",
-      "capital": "penglai",
-      "towns": [
+      "seat": [
+        120.76,
+        37.81
+      ],
+      "pop": 522300,
+      "slots": 7,
+      "port": [
+        120.76,
+        37.81
+      ],
+      "resources": [
         {
-          "id": "penglai",
-          "name": "Penglai",
-          "lonLat": [
-            120.76,
-            37.81
-          ],
-          "pop": 217600,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Dengzhou, port for Korea and Liaodong crossing"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "zhaoyuan",
-          "name": "Zhaoyuan",
-          "lonLat": [
-            120.4,
-            37.36
-          ],
-          "pop": 174100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Gold of Jiaodong"
+          "id": "gold",
+          "richness": 3
         },
         {
-          "id": "yantai",
-          "name": "Yantai",
-          "lonLat": [
-            121.4,
-            37.54
-          ],
-          "pop": 65300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Fishing coast, later a treaty port"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "weihai",
-          "name": "Weihai",
-          "lonLat": [
-            122.12,
-            37.51
-          ],
-          "pop": 65300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "pearls",
-              "richness": 1
-            }
-          ],
-          "note": "Rocky east tip"
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "pearls",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -868,31 +345,22 @@
       "id": "zibo",
       "name": "Zibo",
       "terrain": "plains",
-      "capital": "zibo",
-      "towns": [
-        {
-          "id": "zibo",
-          "name": "Zibo",
-          "lonLat": [
-            118.05,
-            36.81
-          ],
-          "pop": 304600,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 3
-            }
-          ],
-          "note": "Zichuan, old Qi capital Linzi's land"
-        }
+      "seat": [
+        118.05,
+        36.81
       ],
-      "landmarks": []
+      "pop": 304600,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

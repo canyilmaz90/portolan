@@ -9,133 +9,32 @@
       "id": "aba",
       "name": "Aba",
       "terrain": "plateau",
-      "capital": "barkam",
-      "towns": [
+      "seat": [
+        102.22,
+        31.9
+      ],
+      "pop": 78700,
+      "slots": 8,
+      "resources": [
         {
-          "id": "songpan",
-          "name": "Songpan",
-          "lonLat": [
-            103.6,
-            32.65
-          ],
-          "pop": 20200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "horses",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Songzhou, frontier horse-market on the Min"
+          "id": "livestock",
+          "richness": 4
         },
         {
-          "id": "zoige",
-          "name": "Zoigê",
-          "lonLat": [
-            102.97,
-            33.58
-          ],
-          "pop": 16100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "horses",
-              "richness": 3
-            }
-          ],
-          "note": "Great grassland and marsh"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "barkam",
-          "name": "Barkam",
-          "lonLat": [
-            102.22,
-            31.9
-          ],
-          "pop": 14100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Tibetan and Qiang pastures of the upper Dadu"
+          "id": "horses",
+          "richness": 3
         },
         {
-          "id": "jinchuan",
-          "name": "Jinchuan",
-          "lonLat": [
-            102.07,
-            31.48
-          ],
-          "pop": 12100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Gyelrong highlands on the Dadu"
+          "id": "wool",
+          "richness": 2
         },
         {
-          "id": "aba-county",
-          "name": "Aba",
-          "lonLat": [
-            101.7,
-            32.9
-          ],
-          "pop": 10100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "furs",
-              "richness": 1
-            }
-          ],
-          "note": "Monasteries and herders on the Amdo edge"
-        },
-        {
-          "id": "hongyuan",
-          "name": "Hongyuan",
-          "lonLat": [
-            102.55,
-            32.8
-          ],
-          "pop": 6100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Grassland of the upper Yellow River"
+          "id": "furs",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -155,91 +54,24 @@
       "id": "chengdu",
       "name": "Chengdu",
       "terrain": "plains",
-      "capital": "chengdu",
-      "towns": [
+      "seat": [
+        104.07,
+        30.67
+      ],
+      "pop": 948000,
+      "slots": 10,
+      "resources": [
         {
-          "id": "chengdu",
-          "name": "Chengdu",
-          "lonLat": [
-            104.07,
-            30.67
-          ],
-          "pop": 363100,
-          "slots": 9,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 5
-            },
-            {
-              "id": "silk",
-              "richness": 5
-            }
-          ],
-          "note": "Jinguancheng, whose merchants issued the first paper money"
+          "id": "rice",
+          "richness": 5
         },
         {
-          "id": "deyang",
-          "name": "Deyang",
-          "lonLat": [
-            104.4,
-            31.13
-          ],
-          "pop": 221900,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "silk",
-              "richness": 3
-            }
-          ],
-          "note": "Hanzhou, fields along the Mian"
+          "id": "silk",
+          "richness": 5
         },
         {
-          "id": "dujiangyan",
-          "name": "Dujiangyan",
-          "lonLat": [
-            103.62,
-            31
-          ],
-          "pop": 181500,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 5
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Li Bing's weir, which waters the Chengdu plain"
-        },
-        {
-          "id": "pengzhou",
-          "name": "Pengzhou",
-          "lonLat": [
-            103.96,
-            30.99
-          ],
-          "pop": 181500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "silk",
-              "richness": 3
-            }
-          ],
-          "note": "Rich granary north of the capital"
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -259,307 +91,103 @@
       "id": "dazhou",
       "name": "Dazhou",
       "terrain": "plains",
-      "capital": "dazhou",
-      "towns": [
+      "seat": [
+        107.5,
+        31.21
+      ],
+      "pop": 383300,
+      "slots": 5,
+      "resources": [
         {
-          "id": "dazhou",
-          "name": "Dazhou",
-          "lonLat": [
-            107.5,
-            31.21
-          ],
-          "pop": 221900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 3
-            }
-          ],
-          "note": "Daozhou, iron and grain in the Daba foothills"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "bazhong",
-          "name": "Bazhong",
-          "lonLat": [
-            106.75,
-            31.86
-          ],
-          "pop": 161400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Bazhou, Daba Mountains valleys"
+          "id": "iron",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "garze",
       "name": "Garze",
       "terrain": "plateau",
-      "capital": "garze-town",
-      "towns": [
-        {
-          "id": "garze-town",
-          "name": "Garzê",
-          "lonLat": [
-            99.99,
-            31.62
-          ],
-          "pop": 14100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Pastures of the upper Yalong"
-        },
-        {
-          "id": "derge",
-          "name": "Dêgê",
-          "lonLat": [
-            98.58,
-            31.81
-          ],
-          "pop": 12100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Valleys of the Jinsha and the Kham"
-        },
-        {
-          "id": "litang",
-          "name": "Litang",
-          "lonLat": [
-            100.27,
-            29.99
-          ],
-          "pop": 10100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "horses",
-              "richness": 3
-            }
-          ],
-          "note": "High grasslands and horse breeders"
-        },
-        {
-          "id": "batang",
-          "name": "Batang",
-          "lonLat": [
-            99.11,
-            30
-          ],
-          "pop": 10100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Tibetan farmers by the Jinsha"
-        },
-        {
-          "id": "luhuo",
-          "name": "Luhuo",
-          "lonLat": [
-            100.67,
-            31.39
-          ],
-          "pop": 10100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Pastures and gold washings"
-        },
-        {
-          "id": "daocheng",
-          "name": "Daocheng",
-          "lonLat": [
-            100.3,
-            29.04
-          ],
-          "pop": 8100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Wooded highland valleys"
-        }
+      "seat": [
+        99.99,
+        31.62
       ],
-      "landmarks": []
+      "pop": 64600,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 4
+        },
+        {
+          "id": "horses",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "gold",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "guangyuan",
       "name": "Guangyuan",
       "terrain": "plains",
-      "capital": "guangyuan",
-      "towns": [
-        {
-          "id": "guangyuan",
-          "name": "Guangyuan",
-          "lonLat": [
-            105.84,
-            32.44
-          ],
-          "pop": 201700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Lizhou, a Shu road gateway on the Jialing"
-        }
+      "seat": [
+        105.84,
+        32.44
       ],
-      "landmarks": []
+      "pop": 201700,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "leshan",
       "name": "Leshan",
       "terrain": "plains",
-      "capital": "leshan",
-      "towns": [
+      "seat": [
+        103.77,
+        29.61
+      ],
+      "pop": 655500,
+      "slots": 8,
+      "resources": [
         {
-          "id": "leshan",
-          "name": "Leshan",
-          "lonLat": [
-            103.77,
-            29.61
-          ],
-          "pop": 201700,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Jiazhou, at the meeting of the Min and Dadu"
+          "id": "rice",
+          "richness": 4
         },
         {
-          "id": "meishan",
-          "name": "Meishan",
-          "lonLat": [
-            103.85,
-            30.05
-          ],
-          "pop": 181500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Meizhou, the birthplace of Su Shi's family"
+          "id": "salt",
+          "richness": 3
         },
         {
-          "id": "rongxian",
-          "name": "Rongxian",
-          "lonLat": [
-            104.42,
-            29.45
-          ],
-          "pop": 141200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Bamboo and brine on the Rong"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "jianwei",
-          "name": "Jianwei",
-          "lonLat": [
-            103.95,
-            29.38
-          ],
-          "pop": 131100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Brine and fields of the Min"
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -589,163 +217,57 @@
       "id": "luzhou",
       "name": "Luzhou",
       "terrain": "hills",
-      "capital": "luzhou",
-      "towns": [
+      "seat": [
+        105.44,
+        28.87
+      ],
+      "pop": 463900,
+      "slots": 6,
+      "resources": [
         {
-          "id": "luzhou",
-          "name": "Luzhou",
-          "lonLat": [
-            105.44,
-            28.87
-          ],
-          "pop": 242000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 4
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Luzhou, wine and salt on the Yangtze"
+          "id": "wine",
+          "richness": 4
         },
         {
-          "id": "neijiang",
-          "name": "Neijiang",
-          "lonLat": [
-            105.06,
-            29.58
-          ],
-          "pop": 221900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "sugar",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 4
-            }
-          ],
-          "note": "Zizhou, sugar-cane and rice"
+          "id": "rice",
+          "richness": 4
+        },
+        {
+          "id": "sugar",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "mianyang",
       "name": "Mianyang",
       "terrain": "plains",
-      "capital": "mianyang",
-      "towns": [
+      "seat": [
+        104.68,
+        31.47
+      ],
+      "pop": 706000,
+      "slots": 8,
+      "resources": [
         {
-          "id": "mianyang",
-          "name": "Mianyang",
-          "lonLat": [
-            104.68,
-            31.47
-          ],
-          "pop": 221900,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "silk",
-              "richness": 4
-            }
-          ],
-          "note": "Mianzhou, Fucheng basin with ample rice"
+          "id": "rice",
+          "richness": 4
         },
         {
-          "id": "jiangyou",
-          "name": "Jiangyou",
-          "lonLat": [
-            104.74,
-            31.78
-          ],
-          "pop": 161400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            }
-          ],
-          "note": "Birthplace of the poet Li Bai"
+          "id": "silk",
+          "richness": 4
         },
         {
-          "id": "zitong",
-          "name": "Zitong",
-          "lonLat": [
-            105.16,
-            31.64
-          ],
-          "pop": 141200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Wenchang's temple town in the hills"
+          "id": "timber",
+          "richness": 4
         },
         {
-          "id": "jiange",
-          "name": "Jiange",
-          "lonLat": [
-            105.53,
-            32.2
-          ],
-          "pop": 121000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Sword Pass on the Shu road"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "pingwu",
-          "name": "Pingwu",
-          "lonLat": [
-            104.53,
-            32.41
-          ],
-          "pop": 60500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Qiang and Baima valleys"
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -775,226 +297,65 @@
       "id": "nanchong",
       "name": "Nanchong",
       "terrain": "plains",
-      "capital": "nanchong",
-      "towns": [
-        {
-          "id": "nanchong",
-          "name": "Nanchong",
-          "lonLat": [
-            106.11,
-            30.8
-          ],
-          "pop": 282400,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "silk",
-              "richness": 4
-            },
-            {
-              "id": "rice",
-              "richness": 4
-            }
-          ],
-          "note": "Xuzhou, silk city on the Jialing"
-        },
-        {
-          "id": "langzhong",
-          "name": "Langzhong",
-          "lonLat": [
-            105.97,
-            31.55
-          ],
-          "pop": 242000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "silk",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Baoning, old Ba city on the Jialing"
-        },
-        {
-          "id": "guangan",
-          "name": "Guang'an",
-          "lonLat": [
-            106.63,
-            30.46
-          ],
-          "pop": 221900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Fields on the Qu River"
-        },
-        {
-          "id": "suining",
-          "name": "Suining",
-          "lonLat": [
-            105.59,
-            30.53
-          ],
-          "pop": 181500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "sugar",
-              "richness": 2
-            }
-          ],
-          "note": "Suizhou, rice and sugar-cane country"
-        }
+      "seat": [
+        106.11,
+        30.8
       ],
-      "landmarks": []
+      "pop": 927800,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "silk",
+          "richness": 4
+        },
+        {
+          "id": "rice",
+          "richness": 4
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "sugar",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "xichang",
       "name": "Xichang",
       "terrain": "mountains",
-      "capital": "xichang",
-      "towns": [
+      "seat": [
+        102.26,
+        27.89
+      ],
+      "pop": 221900,
+      "slots": 8,
+      "resources": [
         {
-          "id": "xichang",
-          "name": "Xichang",
-          "lonLat": [
-            102.26,
-            27.89
-          ],
-          "pop": 70600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Jianchang valley, under Dali's southern frontier"
+          "id": "iron",
+          "richness": 5
         },
         {
-          "id": "huili",
-          "name": "Huili",
-          "lonLat": [
-            102.25,
-            26.65
-          ],
-          "pop": 50400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Huilichuan, copper and lead"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "mianning",
-          "name": "Mianning",
-          "lonLat": [
-            102.17,
-            28.55
-          ],
-          "pop": 30300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Yi highlands on the Anning"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "yanyuan",
-          "name": "Yanyuan",
-          "lonLat": [
-            101.51,
-            27.42
-          ],
-          "pop": 30300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Salt wells and Naxi horse herders"
+          "id": "copper",
+          "richness": 3
         },
         {
-          "id": "dechang",
-          "name": "Dechang",
-          "lonLat": [
-            102.18,
-            27.4
-          ],
-          "pop": 24200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Valley of the Anning River"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "panzhihua",
-          "name": "Panzhihua",
-          "lonLat": [
-            101.72,
-            26.58
-          ],
-          "pop": 16100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 5
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Titanium-rich iron ore under the Jinsha gorge"
+          "id": "salt",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -1014,91 +375,36 @@
       "id": "yaan",
       "name": "Ya'an",
       "terrain": "plains",
-      "capital": "kangding",
-      "towns": [
+      "seat": [
+        101.96,
+        30.05
+      ],
+      "pop": 419500,
+      "slots": 8,
+      "resources": [
         {
-          "id": "qionglai",
-          "name": "Qionglai",
-          "lonLat": [
-            103.46,
-            30.41
-          ],
-          "pop": 201700,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Qiongzhou, iron, salt wells and fine pottery"
+          "id": "tea",
+          "richness": 5
         },
         {
-          "id": "yaan",
-          "name": "Ya'an",
-          "lonLat": [
-            103,
-            29.99
-          ],
-          "pop": 151300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "tea",
-              "richness": 5
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Yazhou tea for Tibetan horses"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "hanyuan",
-          "name": "Hanyuan",
-          "lonLat": [
-            102.68,
-            29.35
-          ],
-          "pop": 50400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Dadu valley Yi and Han farmers"
+          "id": "iron",
+          "richness": 3
         },
         {
-          "id": "kangding",
-          "name": "Kangding",
-          "lonLat": [
-            101.96,
-            30.05
-          ],
-          "pop": 16100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Dartsedo, where tea is traded for Tibetan horses"
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -1118,49 +424,24 @@
       "id": "yibin",
       "name": "Yibin",
       "terrain": "hills",
-      "capital": "yibin",
-      "towns": [
+      "seat": [
+        104.64,
+        28.77
+      ],
+      "pop": 403400,
+      "slots": 6,
+      "resources": [
         {
-          "id": "yibin",
-          "name": "Yibin",
-          "lonLat": [
-            104.64,
-            28.77
-          ],
-          "pop": 221900,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "wine",
-              "richness": 3
-            }
-          ],
-          "note": "Xuzhou, where the Min meets the Jinsha"
+          "id": "salt",
+          "richness": 5
         },
         {
-          "id": "zigong",
-          "name": "Zigong",
-          "lonLat": [
-            104.78,
-            29.34
-          ],
-          "pop": 181500,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 5
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Ziliujing's deep brine wells, the salt of Sichuan"
+          "id": "rice",
+          "richness": 4
+        },
+        {
+          "id": "wine",
+          "richness": 3
         }
       ],
       "landmarks": [

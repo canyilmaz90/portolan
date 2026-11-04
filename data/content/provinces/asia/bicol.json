@@ -3,57 +3,30 @@
   "id": "bicol",
   "name": "Bicol",
   "holder": null,
-  "capital": "naga",
+  "capital": "camarines",
   "counties": [
     {
       "id": "albay",
       "name": "Albay",
       "terrain": "plains",
-      "capital": "legazpi",
-      "towns": [
+      "seat": [
+        123.74,
+        13.14
+      ],
+      "pop": 64500,
+      "slots": 5,
+      "port": [
+        123.74,
+        13.14
+      ],
+      "resources": [
         {
-          "id": "legazpi",
-          "name": "Legazpi",
-          "lonLat": [
-            123.74,
-            13.14
-          ],
-          "pop": 33900,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Albay Gulf, under Mayon"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "sorsogon",
-          "name": "Sorsogon",
-          "lonLat": [
-            123.99,
-            12.97
-          ],
-          "pop": 30600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Bay of Sorsogon"
+          "id": "rice",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -73,74 +46,30 @@
       "id": "camarines",
       "name": "Camarines",
       "terrain": "plains",
-      "capital": "naga",
-      "towns": [
-        {
-          "id": "naga",
-          "name": "Naga",
-          "lonLat": [
-            123.19,
-            13.62
-          ],
-          "pop": 50900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Ibalong, up the Bicol River"
-        },
-        {
-          "id": "iriga",
-          "name": "Iriga",
-          "lonLat": [
-            123.41,
-            13.42
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Lake Buhi basin"
-        },
-        {
-          "id": "virac",
-          "name": "Virac",
-          "lonLat": [
-            124.23,
-            13.59
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Catanduanes, the Pacific island"
-        }
+      "seat": [
+        123.19,
+        13.62
       ],
-      "landmarks": []
+      "pop": 90000,
+      "slots": 6,
+      "port": [
+        124.23,
+        13.59
+      ],
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

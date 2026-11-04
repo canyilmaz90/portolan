@@ -9,111 +9,32 @@
       "id": "balkh",
       "name": "Balkh",
       "terrain": "plains",
-      "capital": "balkh",
-      "towns": [
+      "seat": [
+        66.9,
+        36.76
+      ],
+      "pop": 113300,
+      "slots": 9,
+      "resources": [
         {
-          "id": "balkh",
-          "name": "Balkh",
-          "lonLat": [
-            66.9,
-            36.76
-          ],
-          "pop": 62900,
-          "slots": 8,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Bactra, the Mother of Cities, a great centre of learning"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "khulm",
-          "name": "Khulm",
-          "lonLat": [
-            67.69,
-            36.7
-          ],
-          "pop": 17500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Khulm, melons and a bazaar on the road to Samangan"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "sholgara",
-          "name": "Sholgara",
-          "lonLat": [
-            66.83,
-            36.35
-          ],
-          "pop": 14000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Canal-fed fields south of Balkh"
+          "id": "cotton",
+          "richness": 2
         },
         {
-          "id": "chimtal",
-          "name": "Chimtal",
-          "lonLat": [
-            66.97,
-            36.78
-          ],
-          "pop": 10500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            }
-          ],
-          "note": "Villages on the Balkh canals"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "dehdadi",
-          "name": "Dehdadi",
-          "lonLat": [
-            67,
-            36.6
-          ],
-          "pop": 8400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "flax",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -133,220 +54,65 @@
       "id": "faryab",
       "name": "Faryab",
       "terrain": "steppe",
-      "capital": "maymana",
-      "towns": [
-        {
-          "id": "maymana",
-          "name": "Maymana",
-          "lonLat": [
-            64.78,
-            35.92
-          ],
-          "pop": 24500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Yahudiyya, a market town of the Turkmen steppe"
-        },
-        {
-          "id": "andkhoy",
-          "name": "Andkhoy",
-          "lonLat": [
-            65.12,
-            36.95
-          ],
-          "pop": 21000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Andkhud, a caravan town on the Oxus steppe"
-        },
-        {
-          "id": "daulatabad",
-          "name": "Daulatabad",
-          "lonLat": [
-            64.92,
-            36.42
-          ],
-          "pop": 10500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "qaysar",
-          "name": "Qaysar",
-          "lonLat": [
-            64.38,
-            35.52
-          ],
-          "pop": 8400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "almar",
-          "name": "Almar",
-          "lonLat": [
-            64.35,
-            35.78
-          ],
-          "pop": 7000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        64.78,
+        35.92
       ],
-      "landmarks": []
+      "pop": 71400,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "wool",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "jowzjan",
       "name": "Jowzjan",
       "terrain": "steppe",
-      "capital": "sheberghan",
-      "towns": [
+      "seat": [
+        65.75,
+        36.66
+      ],
+      "pop": 73500,
+      "slots": 8,
+      "resources": [
         {
-          "id": "sheberghan",
-          "name": "Sheberghan",
-          "lonLat": [
-            65.75,
-            36.66
-          ],
-          "pop": 31500,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "petroleum",
-              "richness": 2
-            }
-          ],
-          "note": "Shubarghan, a walled oasis town of the Juzjan"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "aqcha",
-          "name": "Aqcha",
-          "lonLat": [
-            66.19,
-            36.92
-          ],
-          "pop": 17500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Melon gardens and Turkmen herds"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "mingajik",
-          "name": "Mingajik",
-          "lonLat": [
-            65.77,
-            37.02
-          ],
-          "pop": 10500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "khwaja-du-koh",
-          "name": "Khwaja Du Koh",
-          "lonLat": [
-            65.37,
-            36.97
-          ],
-          "pop": 7000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ]
+          "id": "petroleum",
+          "richness": 2
         },
         {
-          "id": "qarqin",
-          "name": "Qarqin",
-          "lonLat": [
-            65.58,
-            37.305
-          ],
-          "pop": 7000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
+          "id": "wool",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -366,110 +132,40 @@
       "id": "samangan",
       "name": "Samangan",
       "terrain": "mountains",
-      "capital": "aybak",
-      "towns": [
+      "seat": [
+        68.02,
+        36.26
+      ],
+      "pop": 58800,
+      "slots": 7,
+      "resources": [
         {
-          "id": "aybak",
-          "name": "Aybak",
-          "lonLat": [
-            68.02,
-            36.26
-          ],
-          "pop": 21000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Samangan, a town at the foot of the Hindu Kush"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "dara-i-suf",
-          "name": "Dara-i-Suf",
-          "lonLat": [
-            67.92,
-            35.62
-          ],
-          "pop": 10500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ]
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "khuram",
-          "name": "Khuram",
-          "lonLat": [
-            68,
-            35.95
-          ],
-          "pop": 10500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Valley villages and orchards of Khuram and Sarbagh"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "ruyi-du-ab",
-          "name": "Ruyi Du Ab",
-          "lonLat": [
-            67.62,
-            36
-          ],
-          "pop": 8400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "coal",
+          "richness": 3
         },
         {
-          "id": "hazrat-sultan",
-          "name": "Hazrat Sultan",
-          "lonLat": [
-            68.07,
-            36.33
-          ],
-          "pop": 8400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Coal under the hills, of no use for centuries yet"
+          "id": "stone",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -489,112 +185,34 @@
       "id": "sar-e-pol",
       "name": "Sar-e Pol",
       "terrain": "hills",
-      "capital": "sar-e-pol",
-      "towns": [
-        {
-          "id": "sar-e-pol",
-          "name": "Sar-e Pol",
-          "lonLat": [
-            65.93,
-            36.22
-          ],
-          "pop": 21000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Sar-i Pul, on the river of the same name"
-        },
-        {
-          "id": "sayyad",
-          "name": "Sayyad",
-          "lonLat": [
-            66.2,
-            35.75
-          ],
-          "pop": 10500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "sangcharak",
-          "name": "Sangcharak",
-          "lonLat": [
-            65.485,
-            35.65
-          ],
-          "pop": 8400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Salt and stone from the southern hills"
-        },
-        {
-          "id": "gosfandi",
-          "name": "Gosfandi",
-          "lonLat": [
-            66.62,
-            35.935
-          ],
-          "pop": 8400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "kohistanat",
-          "name": "Kohistanat",
-          "lonLat": [
-            66.79,
-            35.36
-          ],
-          "pop": 7000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        65.93,
+        36.22
       ],
-      "landmarks": []
+      "pop": 55300,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

@@ -10,13 +10,13 @@ use std::sync::{Arc, mpsc};
 use godot::prelude::*;
 use portolan_sim::calendar;
 use portolan_sim::command::Command;
-use portolan_sim::content::{Content, World};
+use portolan_sim::content::{BuildingScope, Content, World};
 use portolan_sim::event::Event;
 use portolan_sim::fx;
-use portolan_sim::ids::{ArmyId, BuildingId, CountyId, NationId, ProvinceId, ResourceId, TownId, UnitId, WarId};
+use portolan_sim::ids::{ArmyId, BuildingId, CountyId, NationId, ProvinceId, ResourceId, UnitId, WarId};
 use portolan_sim::session::Session;
 use portolan_sim::state::Side;
-use portolan_sim::{claims, economy, military, towns, war};
+use portolan_sim::{claims, counties, economy, military, war};
 use runner::{Field, Politics, Request, Runner};
 
 struct Portolan;
@@ -395,8 +395,8 @@ impl SimHost {
     }
 
     /// A county as of the last poll: {id, name, holder, occupier, siege ({by, days, need}, or empty), province,
-    /// terrain, people (who lives there, where no state holds it), pop, towns ([{number, name, pop (in 1483), port}],
-    /// the leading town first), landmarks}; empty if there's no such county.
+    /// terrain, people (who lives there, where no state holds it), pop, port (whether it has a harbor), landmarks};
+    /// empty if there's no such county.
     #[func]
     fn county(&self, c: i32) -> VarDictionary {
         let Some(world) = &self.world else { return VarDictionary::new() };
@@ -406,20 +406,6 @@ impl SimHost {
         else {
             return VarDictionary::new();
         };
-        let towns: Array<VarDictionary> = county
-            .towns
-            .iter()
-            .map(|t| {
-                let town = &world.content.towns[t.index()];
-                vdict! {
-                    "number" => &number(t.0).to_variant(),
-                    "name" => &town.name.to_variant(),
-                    "pop" => &(town.pop as i64).to_variant(),
-                    "port" => &town.port.to_variant(),
-                }
-            })
-            .collect();
-        let pop: i64 = county.towns.iter().map(|t| world.content.towns[t.index()].pop as i64).sum();
         let landmarks: PackedStringArray =
             county.landmarks.iter().map(|l| GString::from(&world.content.landmarks[l.index()].name)).collect();
         let siege = self.field.sieges.iter().find(|s| s.0.index() == c as usize - 1);
@@ -435,108 +421,53 @@ impl SimHost {
             "province" => &number(state.province.0).to_variant(),
             "terrain" => &format!("{:?}", county.terrain).to_lowercase().to_variant(),
             "people" => &county.people.clone().unwrap_or_default().to_variant(),
-            "pop" => &pop.to_variant(),
-            "towns" => &towns.to_variant(),
+            "pop" => &(state.pop as i64).to_variant(),
+            "port" => &county.port.is_some().to_variant(),
             "landmarks" => &landmarks.to_variant(),
         }
     }
 
-    /// A town as it stands now, asked of the sim: {number, name, county, pop, pop_1483, slots, used (slots taken),
-    /// port, walls (0 to 3), garrison, garrison_cap, buildings ([{name, icon}]), building ({name, days, total}, or
-    /// empty), resources ([{name, icon, richness}]), output ([{name, icon, amount}] a month), options ([{building
-    /// (its number), name, icon, cost, days, walls (1 for walls), problem ("" if `player` may build it now)}], what the
-    /// place allows)}; empty if there's no such town.
+    /// A county as it stands now, asked of the sim, for its province's panel: {number, name, pop, pop_1483, slots,
+    /// used (slots taken), port, walls (0 to 3), garrison, garrison_cap, buildings ([{name, icon, level, province (true
+    /// for a province's building)}]), building ({name, days, total}, or empty), training ({name, count, days, total},
+    /// or empty), resources ([{name, icon, richness}]), output ([{name, icon, amount}] a month), options ([{building
+    /// (its number), name, icon, cost, days, walls (1 for walls), problem ("" if `player` may build it now)}], what its
+    /// land allows), units ([{unit, name, icon, cost, upkeep, days, problem}]), train_limit}; empty if there's no such
+    /// county.
     #[func]
-    fn town(&self, t: i32, player: i32) -> VarDictionary {
-        let Some(world) = self.world.clone() else { return VarDictionary::new() };
-        let Some(id) = u32::try_from(t - 1).ok().map(TownId).filter(|id| id.index() < world.content.towns.len()) else {
-            return VarDictionary::new();
-        };
-        let issuer = nation_of(player);
-        let Some(view) = self.inspect(move |session| TownView::of(session, id, issuer)) else {
-            return VarDictionary::new();
-        };
-        let content = &world.content;
-        let town = &content.towns[id.index()];
-        let named = |list: &[(String, String, i64)], key: &str| -> Array<VarDictionary> {
-            list.iter()
-                .map(|(name, icon, n)| vdict! { "name" => &name.to_variant(), "icon" => &icon.to_variant(), key => &n.to_variant() })
-                .collect()
-        };
-        let building = view.building.as_ref().map_or_else(VarDictionary::new, |(name, days, total)| {
-            vdict! { "name" => &name.to_variant(), "days" => &days.to_variant(), "total" => &total.to_variant() }
-        });
-        let options: Array<VarDictionary> = view
-            .options
-            .iter()
-            .map(|o| {
-                let b = &content.buildings[o.0.index()];
-                vdict! {
-                    "building" => &number(o.0.0).to_variant(),
-                    "name" => &b.name.to_variant(),
-                    "icon" => &icon_of(content, b).to_variant(),
-                    "cost" => &b.cost.to_variant(),
-                    "days" => &(b.build_days as i64).to_variant(),
-                    "walls" => &i64::from(b.fort > 0).to_variant(),
-                    "problem" => &o.1.to_variant(),
-                }
-            })
-            .collect();
-        let training = view.training.as_ref().map_or_else(VarDictionary::new, |(unit, count, days, total)| {
-            let u = &content.units[unit.index()];
-            let name = issuer.map_or(u.name.as_str(), |n| u.name_for(n));
-            vdict! {
-                "name" => &name.to_variant(), "count" => &count.to_variant(),
-                "days" => &days.to_variant(), "total" => &total.to_variant(),
-            }
-        });
-        let units: Array<VarDictionary> = view
-            .units
-            .iter()
-            .map(|(unit, problem)| {
-                let u = &content.units[unit.index()];
-                vdict! {
-                    "unit" => &number(unit.0).to_variant(),
-                    "name" => &issuer.map_or(u.name.as_str(), |n| u.name_for(n)).to_variant(),
-                    "icon" => &u.icon.to_variant(),
-                    "cost" => &u.cost.to_variant(),
-                    "upkeep" => &u.upkeep.to_variant(),
-                    "days" => &(u.train_days as i64).to_variant(),
-                    "problem" => &problem.to_variant(),
-                }
-            })
-            .collect();
-        vdict! {
-            "number" => &t.to_variant(),
-            "training" => &training.to_variant(),
-            "units" => &units.to_variant(),
-            "train_limit" => &view.train_limit.to_variant(),
-            "name" => &town.name.to_variant(),
-            "county" => &number(town.county.0).to_variant(),
-            "pop" => &view.pop.to_variant(),
-            "pop_1483" => &(town.pop as i64).to_variant(),
-            "slots" => &view.slots.to_variant(),
-            "used" => &view.used.to_variant(),
-            "port" => &town.port.to_variant(),
-            "walls" => &view.walls.to_variant(),
-            "garrison" => &view.garrison.to_variant(),
-            "garrison_cap" => &view.garrison_cap.to_variant(),
-            "buildings" => &named(&view.buildings, "level").to_variant(),
-            "building" => &building.to_variant(),
-            "resources" => &named(&view.resources, "richness").to_variant(),
-            "output" => &named(&view.output, "amount").to_variant(),
-            "options" => &options.to_variant(),
-        }
+    fn county_view(&self, c: i32, player: i32) -> VarDictionary {
+        self.county_views(PackedInt32Array::from(&[c][..]), player).get(0).unwrap_or_default()
     }
 
-    /// Each town's people and walls now, asked of the sim, in the content's order: {pop, walls}.
+    /// `county_view` for each of several counties (a province's), asked of the sim at once.
     #[func]
-    fn town_sizes(&self) -> VarDictionary {
+    fn county_views(&self, counties: PackedInt32Array, player: i32) -> Array<VarDictionary> {
+        let Some(world) = self.world.clone() else { return Array::new() };
+        let n = world.content.counties.len();
+        let ids: Vec<CountyId> = counties
+            .as_slice()
+            .iter()
+            .filter_map(|&c| u32::try_from(c - 1).ok().map(CountyId))
+            .filter(|id| id.index() < n)
+            .collect();
+        let issuer = nation_of(player);
+        let asked = ids.clone();
+        let Some(views) = self
+            .inspect(move |session| asked.iter().map(|&id| CountyView::of(session, id, issuer)).collect::<Vec<_>>())
+        else {
+            return Array::new();
+        };
+        ids.iter().zip(&views).map(|(&id, view)| county_dict(&world.content, id, view, issuer)).collect()
+    }
+
+    /// Each county's people and walls now, asked of the sim, in the content's order: {pop, walls}.
+    #[func]
+    fn county_sizes(&self) -> VarDictionary {
         let Some(answer) = self.inspect(|session| {
             let (content, state) = (&session.world().content, session.state());
-            let pop: Vec<i32> = state.towns.iter().map(|t| t.pop as i32).collect();
+            let pop: Vec<i32> = state.counties.iter().map(|c| c.pop as i32).collect();
             let walls: Vec<i32> =
-                (0..state.towns.len()).map(|t| towns::walls(content, state, TownId(t as u32)) as i32).collect();
+                (0..state.counties.len()).map(|c| counties::walls(content, state, CountyId(c as u32)) as i32).collect();
             (pop, walls)
         }) else {
             return VarDictionary::new();
@@ -547,19 +478,19 @@ impl SimHost {
         }
     }
 
-    /// Every town's chief resource (the richest; 0 for none), and the resources by number: {town ([resource number]),
-    /// names, icons, kinds ("need", "coin" or "trade")}.
+    /// Every county's chief resource (the richest; 0 for none), and the resources by number: {county ([resource
+    /// number]), names, icons, kinds ("need", "coin" or "trade")}.
     #[func]
     fn resources(&self) -> VarDictionary {
         let Some(world) = &self.world else { return VarDictionary::new() };
         let content = &world.content;
         let chief: PackedInt32Array = content
-            .towns
+            .counties
             .iter()
-            .map(|t| {
-                t.resources
+            .map(|c| {
+                c.resources
                     .iter()
-                    .filter(|(r, _)| content.resources[r.index()].era <= towns::ERA)
+                    .filter(|(r, _)| content.resources[r.index()].era <= counties::ERA)
                     .max_by_key(|&&(r, n)| (n, content.resources[r.index()].value, std::cmp::Reverse(r)))
                     .map_or(0, |&(r, _)| number(r.0))
             })
@@ -569,30 +500,30 @@ impl SimHost {
         let kinds: PackedStringArray =
             content.resources.iter().map(|r| GString::from(&format!("{:?}", r.kind).to_lowercase())).collect();
         vdict! {
-            "town" => &chief.to_variant(),
+            "county" => &chief.to_variant(),
             "names" => &names.to_variant(),
             "icons" => &icons.to_variant(),
             "kinds" => &kinds.to_variant(),
         }
     }
 
-    /// Every town, in the content's order: {names, county (its number), lon_lat (degrees), pop, port (1 for a port)}.
+    /// Where each county stands, in the content's order: {names, seat (lon, lat in degrees), port (its harbor; NAN
+    /// for none), pop (in 1483)}.
     #[func]
-    fn towns(&self) -> VarDictionary {
+    fn seats(&self) -> VarDictionary {
         let Some(world) = &self.world else { return VarDictionary::new() };
-        let towns = &world.content.towns;
-        let names: PackedStringArray = towns.iter().map(|t| GString::from(&t.name)).collect();
-        let county: PackedInt32Array = towns.iter().map(|t| number(t.county.0)).collect();
-        let lon_lat: PackedVector2Array =
-            towns.iter().map(|t| Vector2::new(t.lon_lat[0] as f32 / 1e6, t.lon_lat[1] as f32 / 1e6)).collect();
-        let pop: PackedInt32Array = towns.iter().map(|t| t.pop as i32).collect();
-        let port: PackedInt32Array = towns.iter().map(|t| i32::from(t.port)).collect();
+        let counties = &world.content.counties;
+        let degrees = |p: [i32; 2]| Vector2::new(p[0] as f32 / 1e6, p[1] as f32 / 1e6);
+        let names: PackedStringArray = counties.iter().map(|c| GString::from(&c.name)).collect();
+        let seat: PackedVector2Array = counties.iter().map(|c| degrees(c.seat)).collect();
+        let port: PackedVector2Array =
+            counties.iter().map(|c| c.port.map_or(Vector2::new(f32::NAN, f32::NAN), degrees)).collect();
+        let pop: PackedInt32Array = counties.iter().map(|c| c.pop as i32).collect();
         vdict! {
             "names" => &names.to_variant(),
-            "county" => &county.to_variant(),
-            "lon_lat" => &lon_lat.to_variant(),
-            "pop" => &pop.to_variant(),
+            "seat" => &seat.to_variant(),
             "port" => &port.to_variant(),
+            "pop" => &pop.to_variant(),
         }
     }
 
@@ -860,16 +791,14 @@ impl SimHost {
             Event::ClaimMade { nation, county: c } if mine(nation) => {
                 Some(format!("Your claim on {} is ready", county(c)))
             }
-            Event::Trained { nation, town, unit, count } if mine(nation) => Some(format!(
+            Event::Trained { nation, county: c, unit, count } if mine(nation) => Some(format!(
                 "{count} {} trained in {}",
                 world.content.units[unit.index()].name_for(*nation).to_lowercase(),
-                world.content.towns[town.index()].name
+                county(c)
             )),
-            Event::BuildingDone { nation, town, building } if mine(nation) => Some(format!(
-                "{} built in {}",
-                world.content.buildings[building.index()].name,
-                world.content.towns[town.index()].name
-            )),
+            Event::BuildingDone { nation, county: c, building } if mine(nation) => {
+                Some(format!("{} built in {}", world.content.buildings[building.index()].name, county(c)))
+            }
             Event::AccessGranted { host, guest } if mine(host) || mine(guest) => {
                 Some(format!("{} lets {}'s armies cross its land", name(host), name(guest)))
             }
@@ -888,20 +817,20 @@ impl SimHost {
     }
 }
 
-/// A town as the sim sees it now, gathered on the sim thread.
-struct TownView {
+/// A county as the sim sees it now, gathered on the sim thread.
+struct CountyView {
     pop: i64,
     slots: i64,
     used: i64,
     walls: i64,
     garrison: i64,
     garrison_cap: i64,
-    /// Name, icon and a number: walls' level, resources' richness, output's amount.
-    buildings: Vec<(String, String, i64)>,
+    buildings: Vec<BuildingId>,
     building: Option<(String, i64, i64)>,
+    /// Name, icon and a number: resources' richness, output's amount.
     resources: Vec<(String, String, i64)>,
     output: Vec<(String, String, i64)>,
-    /// What the place allows, with why the player can't build it now ("" if they can).
+    /// What its land allows, with why the player can't build it now ("" if they can).
     options: Vec<(BuildingId, String)>,
     /// What it's training: the unit, regiments, days left and in all.
     training: Option<(UnitId, i64, i64, i64)>,
@@ -910,51 +839,47 @@ struct TownView {
     train_limit: i64,
 }
 
-impl TownView {
-    fn of(session: &Session, town: TownId, issuer: Option<NationId>) -> Self {
+impl CountyView {
+    fn of(session: &Session, county: CountyId, issuer: Option<NationId>) -> Self {
         let (content, state) = (&session.world().content, session.state());
-        let t = &state.towns[town.index()];
-        let place = &content.towns[town.index()];
-        let building = |b: &BuildingId| {
-            let b = &content.buildings[b.index()];
-            (b.name.clone(), icon_of(content, b), i64::from(b.fort))
-        };
+        let c = &state.counties[county.index()];
+        let place = &content.counties[county.index()];
         let resource = |r: ResourceId, n: i64| {
             let r = &content.resources[r.index()];
             (r.name.clone(), r.icon.clone(), n)
         };
-        let options = content.buildable[town.index()]
+        let options = content.buildable[county.index()]
             .iter()
-            .filter(|&&b| !t.buildings.contains(&b))
+            .filter(|&&b| !c.buildings.contains(&b))
             .map(|&b| {
                 let problem = match issuer {
-                    Some(n) => towns::build_problem(content, state, n, town, b).err().unwrap_or_default(),
+                    Some(n) => counties::build_problem(content, state, n, county, b).err().unwrap_or_default(),
                     None => "you are watching".into(),
                 };
                 (b, problem)
             })
             .collect();
         Self {
-            pop: t.pop as i64,
-            slots: towns::slots(content, state, town) as i64,
-            used: towns::slots_used(content, state, town) as i64,
-            walls: towns::walls(content, state, town) as i64,
-            garrison: t.garrison as i64,
-            garrison_cap: towns::garrison_cap(content, state, town) as i64,
-            buildings: t.buildings.iter().map(building).collect(),
-            building: t.construction.map(|c| {
-                let b = &content.buildings[c.building.index()];
-                (b.name.clone(), c.done.saturating_sub(state.day) as i64, b.build_days as i64)
+            pop: c.pop as i64,
+            slots: counties::slots(content, state, county) as i64,
+            used: counties::slots_used(content, state, county) as i64,
+            walls: counties::walls(content, state, county) as i64,
+            garrison: c.garrison as i64,
+            garrison_cap: counties::garrison_cap(content, state, county) as i64,
+            buildings: c.buildings.clone(),
+            building: c.construction.map(|x| {
+                let b = &content.buildings[x.building.index()];
+                (b.name.clone(), x.done.saturating_sub(state.day) as i64, b.build_days as i64)
             }),
             resources: place
                 .resources
                 .iter()
-                .filter(|(r, _)| content.resources[r.index()].era <= towns::ERA)
+                .filter(|(r, _)| content.resources[r.index()].era <= counties::ERA)
                 .map(|&(r, n)| resource(r, n as i64))
                 .collect(),
-            output: economy::output(content, state, town).into_iter().map(|(r, n)| resource(r, n)).collect(),
+            output: economy::output(content, state, county).into_iter().map(|(r, n)| resource(r, n)).collect(),
             options,
-            training: t.training.map(|x| {
+            training: c.training.map(|x| {
                 let days = content.units[x.unit.index()].train_days as i64;
                 (x.unit, x.count as i64, x.done.saturating_sub(state.day) as i64, days)
             }),
@@ -962,13 +887,15 @@ impl TownView {
                 .map(|u| {
                     let unit = UnitId(u as u32);
                     let problem = match issuer {
-                        Some(n) => towns::train_problem(content, state, n, town, unit, 1).err().unwrap_or_default(),
+                        Some(n) => {
+                            counties::train_problem(content, state, n, county, unit, 1).err().unwrap_or_default()
+                        }
                         None => "you are watching".into(),
                     };
                     (unit, problem)
                 })
                 .collect(),
-            train_limit: towns::training_limit(state, town) as i64,
+            train_limit: counties::training_limit(state, county) as i64,
         }
     }
 }
@@ -976,6 +903,92 @@ impl TownView {
 /// A building's symbol: its own, or its resource's.
 fn icon_of(content: &Content, b: &portolan_sim::content::Building) -> String {
     b.icon.clone().or_else(|| b.produces.map(|(r, _)| content.resources[r.index()].icon.clone())).unwrap_or_default()
+}
+
+/// A county's view as GDScript reads it (`SimHost.county_view`).
+fn county_dict(content: &Content, id: CountyId, view: &CountyView, issuer: Option<NationId>) -> VarDictionary {
+    let county = &content.counties[id.index()];
+    let named = |list: &[(String, String, i64)], key: &str| -> Array<VarDictionary> {
+        list.iter()
+            .map(|(name, icon, n)| vdict! { "name" => &name.to_variant(), "icon" => &icon.to_variant(), key => &n.to_variant() })
+            .collect()
+    };
+    let buildings: Array<VarDictionary> = view
+        .buildings
+        .iter()
+        .map(|&b| {
+            let b = &content.buildings[b.index()];
+            vdict! {
+                "name" => &b.name.to_variant(),
+                "icon" => &icon_of(content, b).to_variant(),
+                "level" => &i64::from(b.fort).to_variant(),
+                "province" => &(b.scope == BuildingScope::Province).to_variant(),
+            }
+        })
+        .collect();
+    let building = view.building.as_ref().map_or_else(VarDictionary::new, |(name, days, total)| {
+        vdict! { "name" => &name.to_variant(), "days" => &days.to_variant(), "total" => &total.to_variant() }
+    });
+    let options: Array<VarDictionary> = view
+        .options
+        .iter()
+        .map(|o| {
+            let b = &content.buildings[o.0.index()];
+            vdict! {
+                "building" => &number(o.0.0).to_variant(),
+                "name" => &b.name.to_variant(),
+                "icon" => &icon_of(content, b).to_variant(),
+                "cost" => &b.cost.to_variant(),
+                "days" => &(b.build_days as i64).to_variant(),
+                "walls" => &i64::from(b.fort > 0).to_variant(),
+                "problem" => &o.1.to_variant(),
+            }
+        })
+        .collect();
+    let training = view.training.as_ref().map_or_else(VarDictionary::new, |(unit, count, days, total)| {
+        let u = &content.units[unit.index()];
+        let name = issuer.map_or(u.name.as_str(), |n| u.name_for(n));
+        vdict! {
+            "name" => &name.to_variant(), "count" => &count.to_variant(),
+            "days" => &days.to_variant(), "total" => &total.to_variant(),
+        }
+    });
+    let units: Array<VarDictionary> = view
+        .units
+        .iter()
+        .map(|(unit, problem)| {
+            let u = &content.units[unit.index()];
+            vdict! {
+                "unit" => &number(unit.0).to_variant(),
+                "name" => &issuer.map_or(u.name.as_str(), |n| u.name_for(n)).to_variant(),
+                "icon" => &u.icon.to_variant(),
+                "cost" => &u.cost.to_variant(),
+                "upkeep" => &u.upkeep.to_variant(),
+                "days" => &(u.train_days as i64).to_variant(),
+                "problem" => &problem.to_variant(),
+            }
+        })
+        .collect();
+    vdict! {
+        "number" => &number(id.0).to_variant(),
+        "name" => &county.name.to_variant(),
+        "pop" => &view.pop.to_variant(),
+        "pop_1483" => &(county.pop as i64).to_variant(),
+        "slots" => &view.slots.to_variant(),
+        "used" => &view.used.to_variant(),
+        "port" => &county.port.is_some().to_variant(),
+        "walls" => &view.walls.to_variant(),
+        "garrison" => &view.garrison.to_variant(),
+        "garrison_cap" => &view.garrison_cap.to_variant(),
+        "buildings" => &buildings.to_variant(),
+        "building" => &building.to_variant(),
+        "training" => &training.to_variant(),
+        "resources" => &named(&view.resources, "richness").to_variant(),
+        "output" => &named(&view.output, "amount").to_variant(),
+        "options" => &options.to_variant(),
+        "units" => &units.to_variant(),
+        "train_limit" => &view.train_limit.to_variant(),
+    }
 }
 
 /// GDScript's number for an id's index: one more.
@@ -1007,7 +1020,7 @@ fn command_of(d: &VarDictionary) -> Result<Command, String> {
     match text("type")?.as_str() {
         "debug_conquer" => Ok(Command::DebugConquer { count: u32::try_from(int("count")?).unwrap_or(0) }),
         "train" => {
-            Ok(Command::Train { town: id("town").map(TownId)?, unit: id("unit").map(UnitId)?, count: count("count")? })
+            Ok(Command::Train { county: county("county")?, unit: id("unit").map(UnitId)?, count: count("count")? })
         }
         "move_army" => Ok(Command::MoveArmy { army: army("army")?, to: county("to")? }),
         "split_army" => Ok(Command::SplitArmy { army: army("army")? }),
@@ -1020,8 +1033,8 @@ fn command_of(d: &VarDictionary) -> Result<Command, String> {
         "fabricate_claim" => Ok(Command::FabricateClaim { county: county("county")? }),
         "propose_alliance" => Ok(Command::ProposeAlliance { with: nation("with")? }),
         "break_alliance" => Ok(Command::BreakAlliance { with: nation("with")? }),
-        "build" => Ok(Command::Build { town: id("town").map(TownId)?, building: id("building").map(BuildingId)? }),
-        "cancel_build" => Ok(Command::CancelBuild { town: id("town").map(TownId)? }),
+        "build" => Ok(Command::Build { county: county("county")?, building: id("building").map(BuildingId)? }),
+        "cancel_build" => Ok(Command::CancelBuild { county: county("county")? }),
         "request_access" => Ok(Command::RequestAccess { from: nation("from")? }),
         "cancel_access" => Ok(Command::CancelAccess { with: nation("with")? }),
         "make_peace" => {

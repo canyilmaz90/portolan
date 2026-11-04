@@ -3,100 +3,32 @@
   "id": "chin-hills",
   "name": "Chin Hills",
   "holder": null,
-  "capital": "hakha",
+  "capital": "chin",
   "counties": [
     {
       "id": "chin",
       "name": "Chin",
       "terrain": "mountains",
-      "capital": "hakha",
-      "towns": [
-        {
-          "id": "hakha",
-          "name": "Hakha",
-          "lonLat": [
-            93.61,
-            22.65
-          ],
-          "pop": 7000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Chin hills capital"
-        },
-        {
-          "id": "falam",
-          "name": "Falam",
-          "lonLat": [
-            93.68,
-            22.91
-          ],
-          "pop": 7000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Northern Chin hill villages"
-        },
-        {
-          "id": "paletwa",
-          "name": "Paletwa",
-          "lonLat": [
-            92.85,
-            21.3
-          ],
-          "pop": 7000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 1
-            }
-          ],
-          "note": "Kaladan river upstream"
-        },
-        {
-          "id": "mindat",
-          "name": "Mindat",
-          "lonLat": [
-            93.97,
-            21.37
-          ],
-          "pop": 5200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Southern Chin forests"
-        }
+      "seat": [
+        93.61,
+        22.65
       ],
-      "landmarks": []
+      "pop": 26200,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "rice",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

@@ -9,135 +9,36 @@
       "id": "agrigento",
       "name": "Agrigento",
       "terrain": "hills",
-      "capital": "agrigento",
-      "towns": [
+      "seat": [
+        13.58,
+        37.31
+      ],
+      "pop": 267000,
+      "slots": 8,
+      "port": [
+        13.08,
+        37.51
+      ],
+      "resources": [
         {
-          "id": "agrigento",
-          "name": "Agrigento",
-          "lonLat": [
-            13.58,
-            37.31
-          ],
-          "pop": 102900,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Kerkent, ancient Akragas"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "sciacca",
-          "name": "Sciacca",
-          "lonLat": [
-            13.08,
-            37.51
-          ],
-          "pop": 51100,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Sheikh, port of the south coast"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "licata",
-          "name": "Licata",
-          "lonLat": [
-            13.94,
-            37.1
-          ],
-          "pop": 31000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Grain port"
+          "id": "salt",
+          "richness": 3
         },
         {
-          "id": "canicatti",
-          "name": "Canicattì",
-          "lonLat": [
-            13.85,
-            37.36
-          ],
-          "pop": 31000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Interior"
+          "id": "olive-oil",
+          "richness": 2
         },
         {
-          "id": "racalmuto",
-          "name": "Racalmuto",
-          "lonLat": [
-            13.73,
-            37.41
-          ],
-          "pop": 25500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Rock salt"
-        },
-        {
-          "id": "menfi",
-          "name": "Menfi",
-          "lonLat": [
-            12.97,
-            37.6
-          ],
-          "pop": 25500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 1
-            }
-          ],
-          "note": "Menfi"
+          "id": "wine",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -157,356 +58,135 @@
       "id": "caltanissetta",
       "name": "Caltanissetta",
       "terrain": "plateau",
-      "capital": "caltanissetta",
-      "towns": [
-        {
-          "id": "caltanissetta",
-          "name": "Caltanissetta",
-          "lonLat": [
-            14.06,
-            37.49
-          ],
-          "pop": 41000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Qalat an-Nisa"
-        },
-        {
-          "id": "gela",
-          "name": "Gela",
-          "lonLat": [
-            14.25,
-            37.07
-          ],
-          "pop": 31000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Gela's plain"
-        },
-        {
-          "id": "mazzarino",
-          "name": "Mazzarino",
-          "lonLat": [
-            14.21,
-            37.3
-          ],
-          "pop": 25500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            }
-          ],
-          "note": "Granary"
-        }
+      "seat": [
+        14.06,
+        37.49
       ],
-      "landmarks": []
+      "pop": 97500,
+      "slots": 6,
+      "port": [
+        14.25,
+        37.07
+      ],
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "madonie",
       "name": "Madonie",
       "terrain": "hills",
-      "capital": "cefalu",
-      "towns": [
-        {
-          "id": "cefalu",
-          "name": "Cefalù",
-          "lonLat": [
-            14.02,
-            38.04
-          ],
-          "pop": 31000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Gafludi"
-        },
-        {
-          "id": "termini",
-          "name": "Termini Imerese",
-          "lonLat": [
-            13.7,
-            37.98
-          ],
-          "pop": 31000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Thermae"
-        },
-        {
-          "id": "caccamo",
-          "name": "Caccamo",
-          "lonLat": [
-            13.66,
-            37.93
-          ],
-          "pop": 25500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 1
-            }
-          ],
-          "note": "Qaqbun"
-        }
+      "seat": [
+        14.02,
+        38.04
       ],
-      "landmarks": []
+      "pop": 87500,
+      "slots": 6,
+      "port": [
+        14.02,
+        38.04
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "olive-oil",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "palermo",
       "name": "Palermo",
       "terrain": "hills",
-      "capital": "palermo",
-      "towns": [
-        {
-          "id": "palermo",
-          "name": "Palermo",
-          "lonLat": [
-            13.36,
-            38.12
-          ],
-          "pop": 246800,
-          "slots": 11,
-          "port": true,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "sugar",
-              "richness": 2
-            }
-          ],
-          "note": "Balarm, capital of the Kalbid emirate, with hundreds of mosques"
-        },
-        {
-          "id": "corleone",
-          "name": "Corleone",
-          "lonLat": [
-            13.3,
-            37.81
-          ],
-          "pop": 41000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Qurliyun"
-        },
-        {
-          "id": "partinico",
-          "name": "Partinico",
-          "lonLat": [
-            13.12,
-            38.04
-          ],
-          "pop": 31000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Gulf of Castellammare"
-        }
+      "seat": [
+        13.36,
+        38.12
       ],
-      "landmarks": []
+      "pop": 318800,
+      "slots": 8,
+      "port": [
+        13.36,
+        38.12
+      ],
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "sugar",
+          "richness": 2
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "trapani",
       "name": "Trapani",
       "terrain": "plains",
-      "capital": "trapani",
-      "towns": [
+      "seat": [
+        12.51,
+        38.02
+      ],
+      "pop": 226800,
+      "slots": 9,
+      "port": [
+        12.51,
+        38.02
+      ],
+      "resources": [
         {
-          "id": "trapani",
-          "name": "Trapani",
-          "lonLat": [
-            12.51,
-            38.02
-          ],
-          "pop": 51100,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Salt pans and tunny fisheries"
+          "id": "salt",
+          "richness": 4
         },
         {
-          "id": "marsala",
-          "name": "Marsala",
-          "lonLat": [
-            12.44,
-            37.8
-          ],
-          "pop": 51100,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Marsa Allah, harbor of God"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "mazara",
-          "name": "Mazara del Vallo",
-          "lonLat": [
-            12.59,
-            37.65
-          ],
-          "pop": 37100,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Mazar, Arab landing in 827"
+          "id": "wine",
+          "richness": 3
         },
         {
-          "id": "alcamo",
-          "name": "Alcamo",
-          "lonLat": [
-            12.96,
-            37.98
-          ],
-          "pop": 31000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Manzil Alqamah"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "castelvetrano",
-          "name": "Castelvetrano",
-          "lonLat": [
-            12.79,
-            37.68
-          ],
-          "pop": 31000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Selinunte's hinterland"
+          "id": "olive-oil",
+          "richness": 3
         },
         {
-          "id": "erice",
-          "name": "Erice",
-          "lonLat": [
-            12.59,
-            38.04
-          ],
-          "pop": 25500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 1
-            }
-          ],
-          "note": "Mount Eryx"
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [

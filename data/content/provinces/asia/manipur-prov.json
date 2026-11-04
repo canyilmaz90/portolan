@@ -3,118 +3,30 @@
   "id": "manipur-prov",
   "name": "Manipur",
   "holder": null,
-  "capital": "imphal",
+  "capital": "manipur",
   "counties": [
     {
       "id": "manipur",
       "name": "Manipur",
       "terrain": "hills",
-      "capital": "imphal",
-      "towns": [
+      "seat": [
+        93.94,
+        24.82
+      ],
+      "pop": 668800,
+      "slots": 8,
+      "resources": [
         {
-          "id": "imphal",
-          "name": "Imphal",
-          "lonLat": [
-            93.94,
-            24.82
-          ],
-          "pop": 308000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Kangleipak, the Meitei kingdom in a valley of lakes"
+          "id": "rice",
+          "richness": 4
         },
         {
-          "id": "moirang",
-          "name": "Moirang",
-          "lonLat": [
-            93.78,
-            24.5
-          ],
-          "pop": 132000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Old Meitei principality on Loktak"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "thoubal",
-          "name": "Thoubal",
-          "lonLat": [
-            94.02,
-            24.64
-          ],
-          "pop": 132000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Central valley farms"
-        },
-        {
-          "id": "ukhrul",
-          "name": "Ukhrul",
-          "lonLat": [
-            94.36,
-            25.12
-          ],
-          "pop": 52800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 1
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Tangkhul Naga hills"
-        },
-        {
-          "id": "churachandpur",
-          "name": "Churachandpur",
-          "lonLat": [
-            93.67,
-            24.33
-          ],
-          "pop": 44000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "rice",
-              "richness": 1
-            }
-          ],
-          "note": "Southwestern hill clans"
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [

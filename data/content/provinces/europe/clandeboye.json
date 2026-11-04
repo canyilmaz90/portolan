@@ -3,172 +3,38 @@
   "id": "clandeboye",
   "name": "Clandeboye and the Glens",
   "holder": "tir-eoghain",
-  "capital": "belfast",
+  "capital": "antrim",
   "counties": [
     {
       "id": "antrim",
       "name": "Antrim",
       "terrain": "hills",
-      "capital": "belfast",
-      "towns": [
+      "seat": [
+        -5.93,
+        54.6
+      ],
+      "pop": 38400,
+      "slots": 10,
+      "port": [
+        -5.81,
+        54.72
+      ],
+      "resources": [
         {
-          "id": "ballymena",
-          "name": "Ballymena",
-          "lonLat": [
-            -6.28,
-            54.86
-          ],
-          "pop": 8900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Braid valley"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "lisburn",
-          "name": "Lisburn",
-          "lonLat": [
-            -6.04,
-            54.51
-          ],
-          "pop": 6400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "flax",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Lagan valley"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "carrickfergus",
-          "name": "Carrickfergus",
-          "lonLat": [
-            -5.81,
-            54.72
-          ],
-          "pop": 5000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Belfast Lough"
+          "id": "flax",
+          "richness": 3
         },
         {
-          "id": "antrim",
-          "name": "Antrim",
-          "lonLat": [
-            -6.22,
-            54.72
-          ],
-          "pop": 5000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Round tower by Lough Neagh"
-        },
-        {
-          "id": "larne",
-          "name": "Larne",
-          "lonLat": [
-            -5.82,
-            54.85
-          ],
-          "pop": 4600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Gateway to Scotland"
-        },
-        {
-          "id": "ballycastle",
-          "name": "Ballycastle",
-          "lonLat": [
-            -6.24,
-            55.2
-          ],
-          "pop": 4600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Causeway coast"
-        },
-        {
-          "id": "belfast",
-          "name": "Belfast",
-          "lonLat": [
-            -5.93,
-            54.6
-          ],
-          "pop": 3900,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            }
-          ],
-          "note": "Béal Feirste, the river-mouth ford"
+          "id": "livestock",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -188,126 +54,34 @@
       "id": "down",
       "name": "Down",
       "terrain": "hills",
-      "capital": "downpatrick",
-      "towns": [
-        {
-          "id": "downpatrick",
-          "name": "Downpatrick",
-          "lonLat": [
-            -5.72,
-            54.33
-          ],
-          "pop": 8900,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Dún Pádraig, burial place of St Patrick"
-        },
-        {
-          "id": "bangor",
-          "name": "Bangor",
-          "lonLat": [
-            -5.67,
-            54.66
-          ],
-          "pop": 7700,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Monastery of St Comgall"
-        },
-        {
-          "id": "newtownards",
-          "name": "Newtownards",
-          "lonLat": [
-            -5.69,
-            54.59
-          ],
-          "pop": 6400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Strangford Lough"
-        },
-        {
-          "id": "banbridge",
-          "name": "Banbridge",
-          "lonLat": [
-            -6.27,
-            54.35
-          ],
-          "pop": 6400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "flax",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Bann upper valley"
-        },
-        {
-          "id": "nendrum",
-          "name": "Nendrum",
-          "lonLat": [
-            -5.57,
-            54.425
-          ],
-          "pop": 5000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Monastic island in Strangford Lough"
-        }
+      "seat": [
+        -5.72,
+        54.33
       ],
-      "landmarks": []
+      "pop": 34400,
+      "slots": 8,
+      "port": [
+        -5.67,
+        54.66
+      ],
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "flax",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

@@ -9,109 +9,32 @@
       "id": "nakhchivan",
       "name": "Nakhchivan",
       "terrain": "mountains",
-      "capital": "nakhchivan",
-      "towns": [
+      "seat": [
+        45.41,
+        39.21
+      ],
+      "pop": 97900,
+      "slots": 8,
+      "resources": [
         {
-          "id": "nakhchivan",
-          "name": "Nakhchivan",
-          "lonLat": [
-            45.41,
-            39.21
-          ],
-          "pop": 39500,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Naxuana, a trading town on the Araxes road"
+          "id": "salt",
+          "richness": 3
         },
         {
-          "id": "julfa",
-          "name": "Julfa",
-          "lonLat": [
-            45.63,
-            38.96
-          ],
-          "pop": 18900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "silk",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Jugha, a rich merchant town by the Araxes"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "ordubad",
-          "name": "Ordubad",
-          "lonLat": [
-            46.02,
-            38.91
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            }
-          ]
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "sharur",
-          "name": "Sharur",
-          "lonLat": [
-            44.98,
-            39.55
-          ],
-          "pop": 14200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "shahbuz",
-          "name": "Shahbuz",
-          "lonLat": [
-            45.57,
-            39.41
-          ],
-          "pop": 9500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
+          "id": "silk",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -141,108 +64,40 @@
       "id": "syunik",
       "name": "Syunik",
       "terrain": "mountains",
-      "capital": "kapan",
-      "towns": [
+      "seat": [
+        46.405,
+        39.205
+      ],
+      "pop": 58300,
+      "slots": 7,
+      "resources": [
         {
-          "id": "kapan",
-          "name": "Kapan",
-          "lonLat": [
-            46.405,
-            39.205
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Kapan, capital of the kingdom of Syunik-Baghk"
+          "id": "copper",
+          "richness": 4
         },
         {
-          "id": "goris",
-          "name": "Goris",
-          "lonLat": [
-            46.34,
-            39.51
-          ],
-          "pop": 12600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "sisian",
-          "name": "Sisian",
-          "lonLat": [
-            46.03,
-            39.52
-          ],
-          "pop": 12600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "meghri",
-          "name": "Meghri",
-          "lonLat": [
-            46.24,
-            38.9
-          ],
-          "pop": 11000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 2
         },
         {
-          "id": "kajaran",
-          "name": "Kajaran",
-          "lonLat": [
-            46.15,
-            39.15
-          ],
-          "pop": 6300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 4
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -272,30 +127,22 @@
       "id": "vayots-dzor",
       "name": "Vayots Dzor",
       "terrain": "mountains",
-      "capital": "vayk",
-      "towns": [
-        {
-          "id": "vayk",
-          "name": "Vayk",
-          "lonLat": [
-            45.46,
-            39.69
-          ],
-          "pop": 9500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        45.46,
+        39.69
       ],
-      "landmarks": []
+      "pop": 9500,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

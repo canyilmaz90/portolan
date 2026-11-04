@@ -3,141 +3,42 @@
   "id": "west-wales",
   "name": "West Wales",
   "holder": "england",
-  "capital": "carmarthen",
+  "capital": "carmarthenshire",
   "counties": [
     {
       "id": "carmarthenshire",
       "name": "Carmarthenshire",
       "terrain": "hills",
-      "capital": "carmarthen",
-      "towns": [
+      "seat": [
+        -4.31,
+        51.86
+      ],
+      "pop": 41300,
+      "slots": 8,
+      "port": [
+        -4.3,
+        51.74
+      ],
+      "resources": [
         {
-          "id": "carmarthen",
-          "name": "Carmarthen",
-          "lonLat": [
-            -4.31,
-            51.86
-          ],
-          "pop": 11100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Caerfyrddin, Roman Moridunum, a market town on the Tywi"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "llandeilo",
-          "name": "Llandeilo",
-          "lonLat": [
-            -3.99,
-            51.89
-          ],
-          "pop": 7400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Church of Saint Teilo in the Tywi valley"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "dinefwr",
-          "name": "Dinefwr",
-          "lonLat": [
-            -3.99,
-            51.88
-          ],
-          "pop": 7400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Seat of the princes of Deheubarth"
+          "id": "coal",
+          "richness": 3
         },
         {
-          "id": "llandovery",
-          "name": "Llandovery",
-          "lonLat": [
-            -3.8,
-            51.99
-          ],
-          "pop": 5500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Llanymddyfri, upper Tywi cattle country"
+          "id": "timber",
+          "richness": 2
         },
         {
-          "id": "kidwelly",
-          "name": "Kidwelly",
-          "lonLat": [
-            -4.3,
-            51.74
-          ],
-          "pop": 5500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Cydweli, an estuary landing"
-        },
-        {
-          "id": "llanelli",
-          "name": "Llanelli",
-          "lonLat": [
-            -4.17,
-            51.68
-          ],
-          "pop": 4400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "coal",
-              "richness": 3
-            }
-          ],
-          "note": "Burry Inlet shore, with coal beneath"
+          "id": "fish",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -157,135 +58,36 @@
       "id": "ceredigion",
       "name": "Ceredigion",
       "terrain": "hills",
-      "capital": "aberystwyth",
-      "towns": [
+      "seat": [
+        -4.08,
+        52.41
+      ],
+      "pop": 29500,
+      "slots": 8,
+      "port": [
+        -4.66,
+        52.08
+      ],
+      "resources": [
         {
-          "id": "llanbadarn-fawr",
-          "name": "Llanbadarn Fawr",
-          "lonLat": [
-            -4.07,
-            52.4
-          ],
-          "pop": 9200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Great minster of the kings of Ceredigion"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "cardigan",
-          "name": "Cardigan",
-          "lonLat": [
-            -4.66,
-            52.08
-          ],
-          "pop": 5500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Aberteifi at the Teifi mouth"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "aberystwyth",
-          "name": "Aberystwyth",
-          "lonLat": [
-            -4.08,
-            52.41
-          ],
-          "pop": 4400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Mouth of the Ystwyth"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "lampeter",
-          "name": "Lampeter",
-          "lonLat": [
-            -4.08,
-            52.11
-          ],
-          "pop": 3700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Llanbedr Pont Steffan"
+          "id": "wool",
+          "richness": 3
         },
         {
-          "id": "strata-florida",
-          "name": "Strata Florida",
-          "lonLat": [
-            -3.84,
-            52.29
-          ],
-          "pop": 3700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 3
-            },
-            {
-              "id": "silver",
-              "richness": 1
-            }
-          ],
-          "note": "Hills of old lead and silver mines"
-        },
-        {
-          "id": "tregaron",
-          "name": "Tregaron",
-          "lonLat": [
-            -3.93,
-            52.22
-          ],
-          "pop": 3000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Upland cattle moors"
+          "id": "silver",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -305,133 +107,32 @@
       "id": "pembrokeshire",
       "name": "Pembrokeshire",
       "terrain": "hills",
-      "capital": "saint-davids",
-      "towns": [
+      "seat": [
+        -5.27,
+        51.88
+      ],
+      "pop": 34300,
+      "slots": 8,
+      "port": [
+        -5.27,
+        51.88
+      ],
+      "resources": [
         {
-          "id": "saint-davids",
-          "name": "Saint Davids",
-          "lonLat": [
-            -5.27,
-            51.88
-          ],
-          "pop": 11100,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Tyddewi, Saint David's cathedral city and pilgrim site"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "haverfordwest",
-          "name": "Haverfordwest",
-          "lonLat": [
-            -4.97,
-            51.8
-          ],
-          "pop": 5500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Hwlffordd at the Cleddau"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "tenby",
-          "name": "Tenby",
-          "lonLat": [
-            -4.7,
-            51.67
-          ],
-          "pop": 5500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Dinbych-y-pysgod, little fortress of fish"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "pembroke",
-          "name": "Pembroke",
-          "lonLat": [
-            -4.92,
-            51.68
-          ],
-          "pop": 5500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Penfro on the great haven"
-        },
-        {
-          "id": "fishguard",
-          "name": "Fishguard",
-          "lonLat": [
-            -4.98,
-            52
-          ],
-          "pop": 3700,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Abergwaun bay"
-        },
-        {
-          "id": "newport-pembrokeshire",
-          "name": "Newport",
-          "lonLat": [
-            -4.84,
-            52.015
-          ],
-          "pop": 3000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Trefdraeth below the Preseli hills"
+          "id": "stone",
+          "richness": 2
         }
       ],
       "landmarks": [

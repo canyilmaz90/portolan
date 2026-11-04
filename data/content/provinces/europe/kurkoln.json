@@ -3,126 +3,91 @@
   "id": "kurkoln",
   "name": "Electorate of Cologne",
   "holder": "hre",
-  "capital": "cologne",
+  "capital": "cologne-city",
   "counties": [
     {
       "id": "bonn",
       "name": "Bonn",
       "terrain": "hills",
-      "capital": "bonn",
-      "towns": [
-        {
-          "id": "bonn",
-          "name": "Bonn",
-          "lonLat": [
-            7.1,
-            50.73
-          ],
-          "pop": 49600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Roman fort and minster"
-        }
+      "seat": [
+        7.1,
+        50.73
       ],
-      "landmarks": []
+      "pop": 49600,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "cologne-city",
       "name": "Cologne",
       "terrain": "hills",
-      "capital": "cologne",
-      "towns": [
-        {
-          "id": "cologne",
-          "name": "Cologne",
-          "lonLat": [
-            6.96,
-            50.94
-          ],
-          "pop": 97700,
-          "slots": 7,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 3
-            }
-          ],
-          "note": "Köln, the greatest city of Germany"
-        }
+      "seat": [
+        6.96,
+        50.94
       ],
-      "landmarks": []
+      "pop": 97700,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "neuss",
       "name": "Neuss",
       "terrain": "plains",
-      "capital": "neuss",
-      "towns": [
-        {
-          "id": "neuss",
-          "name": "Neuss",
-          "lonLat": [
-            6.69,
-            51.2
-          ],
-          "pop": 49600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Roman fort Novaesium"
-        }
+      "seat": [
+        6.69,
+        51.2
       ],
-      "landmarks": []
+      "pop": 49600,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "vest-recklinghausen",
       "name": "Vest Recklinghausen",
       "terrain": "hills",
-      "capital": "recklinghausen",
-      "towns": [
-        {
-          "id": "recklinghausen",
-          "name": "Recklinghausen",
-          "lonLat": [
-            7.2,
-            51.61
-          ],
-          "pop": 15800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 4
-            }
-          ]
-        }
+      "seat": [
+        7.2,
+        51.61
       ],
-      "landmarks": []
+      "pop": 15800,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "coal",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

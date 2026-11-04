@@ -9,262 +9,93 @@
       "id": "cherkasy",
       "name": "Cherkasy",
       "terrain": "plains",
-      "capital": "cherkasy",
-      "towns": [
-        {
-          "id": "kaniv",
-          "name": "Kaniv",
-          "lonLat": [
-            31.47,
-            49.75
-          ],
-          "pop": 32800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Rus river town above the rapids"
-        },
-        {
-          "id": "korsun",
-          "name": "Korsun",
-          "lonLat": [
-            31.26,
-            49.42
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Rus fortress on the Ros"
-        },
-        {
-          "id": "cherkasy",
-          "name": "Cherkasy",
-          "lonLat": [
-            32.06,
-            49.44
-          ],
-          "pop": 21900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Dnieper steppe edge"
-        },
-        {
-          "id": "chyhyryn",
-          "name": "Chyhyryn",
-          "lonLat": [
-            32.66,
-            49.08
-          ],
-          "pop": 14600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "smila",
-          "name": "Smila",
-          "lonLat": [
-            31.88,
-            49.22
-          ],
-          "pop": 14600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        32.06,
+        49.44
       ],
-      "landmarks": []
+      "pop": 109400,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "kropyvnytskyi",
       "name": "Kropyvnytskyi",
       "terrain": "steppe",
-      "capital": "kropyvnytskyi",
-      "towns": [
-        {
-          "id": "kropyvnytskyi",
-          "name": "Kropyvnytskyi",
-          "lonLat": [
-            32.26,
-            48.51
-          ],
-          "pop": 7300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Wild steppe"
-        },
-        {
-          "id": "novoukrainka",
-          "name": "Novoukrainka",
-          "lonLat": [
-            31.52,
-            48.31
-          ],
-          "pop": 7300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "znamianka",
-          "name": "Znamianka",
-          "lonLat": [
-            32.67,
-            48.71
-          ],
-          "pop": 7300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        32.26,
+        48.51
       ],
-      "landmarks": []
+      "pop": 21900,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "lubny",
       "name": "Lubny",
       "terrain": "plains",
-      "capital": "lubny",
-      "towns": [
+      "seat": [
+        33,
+        50.02
+      ],
+      "pop": 43700,
+      "slots": 5,
+      "resources": [
         {
-          "id": "lubny",
-          "name": "Lubny",
-          "lonLat": [
-            33,
-            50.02
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Sula frontier town"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "myrhorod",
-          "name": "Myrhorod",
-          "lonLat": [
-            33.6,
-            49.97
-          ],
-          "pop": 18200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "oleksandriia",
       "name": "Oleksandriia",
       "terrain": "steppe",
-      "capital": "oleksandriia",
-      "towns": [
-        {
-          "id": "oleksandriia",
-          "name": "Oleksandriia",
-          "lonLat": [
-            33.11,
-            48.67
-          ],
-          "pop": 7300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        33.11,
+        48.67
       ],
-      "landmarks": []
+      "pop": 7300,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

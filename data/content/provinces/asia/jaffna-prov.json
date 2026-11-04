@@ -9,68 +9,24 @@
       "id": "anuradhapura",
       "name": "Anuradhapura",
       "terrain": "plains",
-      "capital": "anuradhapura",
-      "towns": [
+      "seat": [
+        80.41,
+        8.34
+      ],
+      "pop": 616000,
+      "slots": 7,
+      "resources": [
         {
-          "id": "anuradhapura",
-          "name": "Anuradhapura",
-          "lonLat": [
-            80.41,
-            8.34
-          ],
-          "pop": 440000,
-          "slots": 7,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Ancient capital, sacked by the Cholas in 993"
+          "id": "rice",
+          "richness": 4
         },
         {
-          "id": "vavuniya",
-          "name": "Vavuniya",
-          "lonLat": [
-            80.465,
-            8.685
-          ],
-          "pop": 88000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "dambulla",
-          "name": "Dambulla",
-          "lonLat": [
-            80.63,
-            7.885
-          ],
-          "pop": 88000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ]
+          "id": "stone",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -100,126 +56,55 @@
       "id": "jaffna",
       "name": "Jaffna",
       "terrain": "plains",
-      "capital": "jaffna",
-      "towns": [
-        {
-          "id": "jaffna",
-          "name": "Jaffna",
-          "lonLat": [
-            80.015,
-            9.665
-          ],
-          "pop": 264000,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Yapa-patuna, Tamil northern kingdom's seat"
-        },
-        {
-          "id": "kankesanthurai",
-          "name": "Kankesanthurai",
-          "lonLat": [
-            80.04,
-            9.815
-          ],
-          "pop": 88000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "point-pedro",
-          "name": "Point Pedro",
-          "lonLat": [
-            80.23,
-            9.82
-          ],
-          "pop": 70400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        80.015,
+        9.665
       ],
-      "landmarks": []
+      "pop": 422400,
+      "slots": 6,
+      "port": [
+        80.015,
+        9.665
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "vanni",
       "name": "Vanni",
       "terrain": "plains",
-      "capital": "mantai",
-      "towns": [
+      "seat": [
+        79.975,
+        8.97
+      ],
+      "pop": 352000,
+      "slots": 5,
+      "port": [
+        79.975,
+        8.97
+      ],
+      "resources": [
         {
-          "id": "mantai",
-          "name": "Mantai",
-          "lonLat": [
-            79.975,
-            8.97
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "pearls",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Mahatittha, the great pre-Chola entrepôt"
+          "id": "pearls",
+          "richness": 4
         },
         {
-          "id": "mannar",
-          "name": "Mannar",
-          "lonLat": [
-            79.905,
-            8.98
-          ],
-          "pop": 132000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "pearls",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ]
+          "id": "fish",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

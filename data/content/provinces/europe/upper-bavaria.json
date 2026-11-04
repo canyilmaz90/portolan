@@ -9,225 +9,137 @@
       "id": "dachau",
       "name": "Dachau",
       "terrain": "plains",
-      "capital": "dachau-seat",
-      "towns": [
-        {
-          "id": "dachau-seat",
-          "name": "Dachau",
-          "lonLat": [
-            11.32,
-            48.29
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        11.32,
+        48.29
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "freising",
       "name": "Freising",
       "terrain": "hills",
-      "capital": "freising",
-      "towns": [
-        {
-          "id": "freising",
-          "name": "Freising",
-          "lonLat": [
-            11.74,
-            48.4
-          ],
-          "pop": 113800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Bishopric"
-        }
+      "seat": [
+        11.74,
+        48.4
       ],
-      "landmarks": []
+      "pop": 113800,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "landsberg",
       "name": "Landsberg",
       "terrain": "plains",
-      "capital": "landsberg-seat",
-      "towns": [
-        {
-          "id": "landsberg-seat",
-          "name": "Landsberg",
-          "lonLat": [
-            11.05,
-            47.9
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        11.05,
+        47.9
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "munich",
       "name": "Munich",
       "terrain": "hills",
-      "capital": "munich",
-      "towns": [
-        {
-          "id": "munich",
-          "name": "Munich",
-          "lonLat": [
-            11.58,
-            48.14
-          ],
-          "pop": 25900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Salt road village"
-        }
+      "seat": [
+        11.58,
+        48.14
       ],
-      "landmarks": []
+      "pop": 25900,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "pfaffenhofen",
       "name": "Pfaffenhofen",
       "terrain": "plains",
-      "capital": "pfaffenhofen-seat",
-      "towns": [
-        {
-          "id": "pfaffenhofen-seat",
-          "name": "Pfaffenhofen",
-          "lonLat": [
-            11.04,
-            48.44
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        11.04,
+        48.44
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "rosenheim",
       "name": "Rosenheim",
       "terrain": "hills",
-      "capital": "rosenheim",
-      "towns": [
-        {
-          "id": "rosenheim",
-          "name": "Rosenheim",
-          "lonLat": [
-            12.13,
-            47.86
-          ],
-          "pop": 16200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        12.13,
+        47.86
       ],
-      "landmarks": []
+      "pop": 16200,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "tolz",
       "name": "Bad Tölz",
       "terrain": "hills",
-      "capital": "tegernsee",
-      "towns": [
+      "seat": [
+        11.76,
+        47.71
+      ],
+      "pop": 74700,
+      "slots": 4,
+      "resources": [
         {
-          "id": "tegernsee",
-          "name": "Tegernsee",
-          "lonLat": [
-            11.76,
-            47.71
-          ],
-          "pop": 48800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Abbey"
+          "id": "timber",
+          "richness": 4
         },
         {
-          "id": "wolfratshausen",
-          "name": "Wolfratshausen",
-          "lonLat": [
-            11.43,
-            47.91
-          ],
-          "pop": 25900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Alpine foothill moors"
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "werdenfels",
       "name": "Werdenfels",
       "terrain": "plateau",
-      "capital": "werdenfels-seat",
-      "towns": [
-        {
-          "id": "werdenfels-seat",
-          "name": "Werdenfels",
-          "lonLat": [
-            11.1,
-            47.54
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        11.1,
+        47.54
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

@@ -9,61 +9,43 @@
       "id": "cuneo",
       "name": "Cuneo",
       "terrain": "mountains",
-      "capital": "cuneo",
-      "towns": [
-        {
-          "id": "cuneo",
-          "name": "Cuneo",
-          "lonLat": [
-            7.54,
-            44.39
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Cuneo, founded 1198"
-        }
+      "seat": [
+        7.54,
+        44.39
       ],
-      "landmarks": []
+      "pop": 17000,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "mondovi",
       "name": "Mondovi",
       "terrain": "mountains",
-      "capital": "mondovi",
-      "towns": [
-        {
-          "id": "mondovi",
-          "name": "Mondovì",
-          "lonLat": [
-            7.82,
-            44.39
-          ],
-          "pop": 19300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Pedemontine hill town"
-        }
+      "seat": [
+        7.82,
+        44.39
       ],
-      "landmarks": []
+      "pop": 19300,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

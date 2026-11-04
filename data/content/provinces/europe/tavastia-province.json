@@ -3,151 +3,86 @@
   "id": "tavastia-province",
   "name": "Tavastia",
   "holder": "sweden",
-  "capital": "hameenlinna",
+  "capital": "tavastia",
   "counties": [
     {
       "id": "paijat-hame",
       "name": "Päijät-Häme",
       "terrain": "plains",
-      "capital": "lahti",
-      "towns": [
-        {
-          "id": "lahti",
-          "name": "Lahti",
-          "lonLat": [
-            25.66,
-            60.98
-          ],
-          "pop": 3300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Vesijärvi shores"
-        }
+      "seat": [
+        25.66,
+        60.98
       ],
-      "landmarks": []
+      "pop": 3300,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "furs",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "pirkanmaa",
       "name": "Pirkanmaa",
       "terrain": "plains",
-      "capital": "tampere",
-      "towns": [
+      "seat": [
+        23.76,
+        61.5
+      ],
+      "pop": 6600,
+      "slots": 5,
+      "resources": [
         {
-          "id": "tampere",
-          "name": "Tampere",
-          "lonLat": [
-            23.76,
-            61.5
-          ],
-          "pop": 3300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Between the lakes Näsijärvi and Pyhäjärvi"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "sastamala",
-          "name": "Sastamala",
-          "lonLat": [
-            22.91,
-            61.34
-          ],
-          "pop": 3300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Karkku's farm villages"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "furs",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "tavastia",
       "name": "Tavastia",
       "terrain": "plains",
-      "capital": "hameenlinna",
-      "towns": [
+      "seat": [
+        24.46,
+        60.99
+      ],
+      "pop": 9000,
+      "slots": 5,
+      "resources": [
         {
-          "id": "hameenlinna",
-          "name": "Hämeenlinna",
-          "lonLat": [
-            24.46,
-            60.99
-          ],
-          "pop": 5700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Häme's Vanajavesi shores"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "forssa",
-          "name": "Forssa",
-          "lonLat": [
-            23.62,
-            60.81
-          ],
-          "pop": 3300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Loimijoki valley"
+          "id": "furs",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

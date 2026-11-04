@@ -3,281 +3,104 @@
   "id": "viken",
   "name": "Viken",
   "holder": "denmark",
-  "capital": "tonsberg",
+  "capital": "vestfold",
   "counties": [
     {
       "id": "akershus",
       "name": "Akershus",
       "terrain": "plains",
-      "capital": "oslo",
-      "towns": [
-        {
-          "id": "as",
-          "name": "Ås",
-          "lonLat": [
-            10.8,
-            59.67
-          ],
-          "pop": 7400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Follo's farms"
-        },
-        {
-          "id": "eidsvoll",
-          "name": "Eidsvoll",
-          "lonLat": [
-            11.26,
-            60.33
-          ],
-          "pop": 7400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Heidsævi's thing site"
-        },
-        {
-          "id": "oslo",
-          "name": "Oslo",
-          "lonLat": [
-            10.75,
-            59.91
-          ],
-          "pop": 4500,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Founded about 1049 by Harald Hardrada; farms of Opslo"
-        }
+      "seat": [
+        10.75,
+        59.91
       ],
-      "landmarks": []
+      "pop": 19300,
+      "slots": 7,
+      "port": [
+        10.75,
+        59.91
+      ],
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "bohuslan",
       "name": "Bohuslän",
       "terrain": "plains",
-      "capital": "kungalv",
-      "towns": [
+      "seat": [
+        11.97,
+        57.87
+      ],
+      "pop": 18000,
+      "slots": 6,
+      "port": [
+        11.94,
+        58.35
+      ],
+      "resources": [
         {
-          "id": "kungalv",
-          "name": "Kungälv",
-          "lonLat": [
-            11.97,
-            57.87
-          ],
-          "pop": 9000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Kungahälla, trading town on the Nordre älv"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "uddevalla",
-          "name": "Uddevalla",
-          "lonLat": [
-            11.94,
-            58.35
-          ],
-          "pop": 9000,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Bohuslän fjord"
+          "id": "grain",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "buskerud",
       "name": "Buskerud",
       "terrain": "forest",
-      "capital": "drammen",
-      "towns": [
+      "seat": [
+        10.2,
+        59.74
+      ],
+      "pop": 23600,
+      "slots": 8,
+      "port": [
+        10.2,
+        59.74
+      ],
+      "resources": [
         {
-          "id": "drammen",
-          "name": "Drammen",
-          "lonLat": [
-            10.2,
-            59.74
-          ],
-          "pop": 6000,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Drammenselva's mouth"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "honefoss",
-          "name": "Hønefoss",
-          "lonLat": [
-            10.26,
-            60.17
-          ],
-          "pop": 6000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Ringerike, the kings' heartland"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "kongsberg",
-          "name": "Kongsberg",
-          "lonLat": [
-            9.65,
-            59.67
-          ],
-          "pop": 3700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "silver",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Mountain valley, with silver found centuries later"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "gol",
-          "name": "Gol",
-          "lonLat": [
-            8.94,
-            60.69
-          ],
-          "pop": 3700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Hallingdal, rich in cattle"
+          "id": "silver",
+          "richness": 2
         },
         {
-          "id": "hol",
-          "name": "Hol",
-          "lonLat": [
-            8.3,
-            60.62
-          ],
-          "pop": 2300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Upper Hallingdal"
+          "id": "furs",
+          "richness": 2
         },
         {
-          "id": "geilo",
-          "name": "Geilo",
-          "lonLat": [
-            8.2,
-            60.53
-          ],
-          "pop": 1900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Mountain pastures"
+          "id": "fish",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -297,80 +120,28 @@
       "id": "ostfold",
       "name": "Østfold",
       "terrain": "plains",
-      "capital": "sarpsborg",
-      "towns": [
+      "seat": [
+        11.11,
+        59.28
+      ],
+      "pop": 17900,
+      "slots": 7,
+      "port": [
+        10.95,
+        59.21
+      ],
+      "resources": [
         {
-          "id": "sarpsborg",
-          "name": "Sarpsborg",
-          "lonLat": [
-            11.11,
-            59.28
-          ],
-          "pop": 7400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Borg, Olaf Haraldsson's shrine"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "fredrikstad",
-          "name": "Fredrikstad",
-          "lonLat": [
-            10.95,
-            59.21
-          ],
-          "pop": 6000,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Glomma's mouth, Borg's farm country"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "halden",
-          "name": "Halden",
-          "lonLat": [
-            11.39,
-            59.12
-          ],
-          "pop": 4500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Border fjord toward Sweden"
+          "id": "fish",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -390,103 +161,32 @@
       "id": "vestfold",
       "name": "Vestfold",
       "terrain": "hills",
-      "capital": "tonsberg",
-      "towns": [
+      "seat": [
+        10.41,
+        59.27
+      ],
+      "pop": 26200,
+      "slots": 8,
+      "port": [
+        10.41,
+        59.27
+      ],
+      "resources": [
         {
-          "id": "tonsberg",
-          "name": "Tønsberg",
-          "lonLat": [
-            10.41,
-            59.27
-          ],
-          "pop": 9000,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Norway's oldest town, king's seat"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "borre",
-          "name": "Borre",
-          "lonLat": [
-            10.45,
-            59.38
-          ],
-          "pop": 6000,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Royal burial mounds of the Ynglings"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "sandefjord",
-          "name": "Sandefjord",
-          "lonLat": [
-            10.22,
-            59.13
-          ],
-          "pop": 6000,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Gokstad farm and its ship"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "kaupang",
-          "name": "Kaupang",
-          "lonLat": [
-            10.07,
-            59.05
-          ],
-          "pop": 5200,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Skiringssal, the great Viking Age trading place"
+          "id": "iron",
+          "richness": 2
         }
       ],
       "landmarks": [

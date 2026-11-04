@@ -3,308 +3,119 @@
   "id": "ostrobothnia-province",
   "name": "Ostrobothnia",
   "holder": "sweden",
-  "capital": "vaasa",
+  "capital": "ostrobothnia",
   "counties": [
     {
       "id": "kemi",
       "name": "Kemi",
       "terrain": "forest",
-      "capital": "tornio",
-      "towns": [
+      "seat": [
+        24.155,
+        65.85
+      ],
+      "pop": 4500,
+      "slots": 5,
+      "port": [
+        24.155,
+        65.85
+      ],
+      "resources": [
         {
-          "id": "tornio",
-          "name": "Tornio",
-          "lonLat": [
-            24.155,
-            65.85
-          ],
-          "pop": 2500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            }
-          ],
-          "note": "Torne river mouth, Birkarl trade"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "kemi",
-          "name": "Kemi",
-          "lonLat": [
-            24.56,
-            65.74
-          ],
-          "pop": 2000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Kemijoki's mouth"
+          "id": "furs",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "ostrobothnia",
       "name": "Ostrobothnia",
       "terrain": "plains",
-      "capital": "vaasa",
-      "towns": [
-        {
-          "id": "vaasa",
-          "name": "Vaasa",
-          "lonLat": [
-            21.62,
-            63.1
-          ],
-          "pop": 3300,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Gulf of Bothnia coast, Mustasaari"
-        },
-        {
-          "id": "kokkola",
-          "name": "Kokkola",
-          "lonLat": [
-            23.13,
-            63.84
-          ],
-          "pop": 3300,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Central Ostrobothnia's coast"
-        },
-        {
-          "id": "pietarsaari",
-          "name": "Pietarsaari",
-          "lonLat": [
-            22.7,
-            63.67
-          ],
-          "pop": 2500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Jakobstad shore"
-        },
-        {
-          "id": "kristiinankaupunki",
-          "name": "Kristiinankaupunki",
-          "lonLat": [
-            21.38,
-            62.27
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Coastal Swedish-speaking settlements"
-        }
+      "seat": [
+        21.62,
+        63.1
       ],
-      "landmarks": []
+      "pop": 11100,
+      "slots": 7,
+      "port": [
+        21.62,
+        63.1
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "oulu",
       "name": "Oulu",
       "terrain": "forest",
-      "capital": "oulu",
-      "towns": [
-        {
-          "id": "oulu",
-          "name": "Oulu",
-          "lonLat": [
-            25.47,
-            65.01
-          ],
-          "pop": 3300,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            }
-          ],
-          "note": "Oulujoki mouth, salmon and fur trade with Birkarls"
-        },
-        {
-          "id": "ylivieska",
-          "name": "Ylivieska",
-          "lonLat": [
-            24.54,
-            64.08
-          ],
-          "pop": 2500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Kalajoki valley farms"
-        },
-        {
-          "id": "raahe",
-          "name": "Raahe",
-          "lonLat": [
-            24.48,
-            64.68
-          ],
-          "pop": 2000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Coast of Bothnian Bay"
-        },
-        {
-          "id": "ii",
-          "name": "Ii",
-          "lonLat": [
-            25.37,
-            65.32
-          ],
-          "pop": 1600,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "furs",
-              "richness": 1
-            }
-          ],
-          "note": "Iijoki river salmon"
-        }
+      "seat": [
+        25.47,
+        65.01
       ],
-      "landmarks": []
+      "pop": 9400,
+      "slots": 7,
+      "port": [
+        25.47,
+        65.01
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "furs",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "southern-ostrobothnia",
       "name": "Southern Ostrobothnia",
       "terrain": "plains",
-      "capital": "seinajoki",
-      "towns": [
+      "seat": [
+        22.84,
+        62.79
+      ],
+      "pop": 8200,
+      "slots": 5,
+      "resources": [
         {
-          "id": "seinajoki",
-          "name": "Seinäjoki",
-          "lonLat": [
-            22.84,
-            62.79
-          ],
-          "pop": 4900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Southern Ostrobothnia's plain"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "lapua",
-          "name": "Lapua",
-          "lonLat": [
-            23,
-            62.97
-          ],
-          "pop": 3300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Lapuanjoki's farms"
+          "id": "livestock",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

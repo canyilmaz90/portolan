@@ -9,86 +9,59 @@
       "id": "bokey-orda",
       "name": "Bokey Orda",
       "terrain": "steppe",
-      "capital": "zhanibek",
-      "towns": [
-        {
-          "id": "zhanibek",
-          "name": "Zhanibek",
-          "lonLat": [
-            46.85,
-            49.4
-          ],
-          "pop": 7700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Lower Volga steppe"
-        }
+      "seat": [
+        46.85,
+        49.4
       ],
-      "landmarks": []
+      "pop": 7700,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "kurmangazy",
       "name": "Kurmangazy",
       "terrain": "plains",
-      "capital": "kurmangazy-seat",
-      "towns": [
-        {
-          "id": "kurmangazy-seat",
-          "name": "Kurmangazy",
-          "lonLat": [
-            49.09,
-            47.55
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        49.09,
+        47.55
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "oral",
       "name": "Oral",
       "terrain": "steppe",
-      "capital": "oral",
-      "towns": [
-        {
-          "id": "oral",
-          "name": "Oral",
-          "lonLat": [
-            51.37,
-            51.23
-          ],
-          "pop": 10800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Yaik/Ural river meadow"
-        }
+      "seat": [
+        51.37,
+        51.23
       ],
-      "landmarks": []
+      "pop": 10800,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

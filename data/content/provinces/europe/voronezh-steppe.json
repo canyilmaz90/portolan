@@ -9,275 +9,122 @@
       "id": "belgorod",
       "name": "Belgorod",
       "terrain": "plains",
-      "capital": "belgorod",
-      "towns": [
-        {
-          "id": "belgorod",
-          "name": "Belgorod",
-          "lonLat": [
-            36.6,
-            50.6
-          ],
-          "pop": 19200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Belgorod on the Donets"
-        },
-        {
-          "id": "valuyki",
-          "name": "Valuyki",
-          "lonLat": [
-            38.1,
-            50.21
-          ],
-          "pop": 14400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "korocha",
-          "name": "Korocha",
-          "lonLat": [
-            37.2,
-            50.82
-          ],
-          "pop": 12000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        36.6,
+        50.6
       ],
-      "landmarks": []
+      "pop": 45600,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "oboyan",
       "name": "Oboyan",
       "terrain": "plains",
-      "capital": "oboyan",
-      "towns": [
-        {
-          "id": "oboyan",
-          "name": "Oboyan",
-          "lonLat": [
-            36.28,
-            51.21
-          ],
-          "pop": 14400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        36.28,
+        51.21
       ],
-      "landmarks": []
+      "pop": 14400,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "ostrogozhsk",
       "name": "Ostrogozhsk",
       "terrain": "steppe",
-      "capital": "ostrogozhsk",
-      "towns": [
-        {
-          "id": "liski",
-          "name": "Liski",
-          "lonLat": [
-            39.5,
-            51
-          ],
-          "pop": 14400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Don-side; chalk bluffs"
-        },
-        {
-          "id": "ostrogozhsk",
-          "name": "Ostrogozhsk",
-          "lonLat": [
-            39.05,
-            50.87
-          ],
-          "pop": 12000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "pavlovsk",
-          "name": "Pavlovsk",
-          "lonLat": [
-            40.1,
-            50.45
-          ],
-          "pop": 12000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Don chalk and limestone"
-        }
+      "seat": [
+        39.05,
+        50.87
       ],
-      "landmarks": []
+      "pop": 38400,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "stary-oskol",
       "name": "Stary Oskol",
       "terrain": "plains",
-      "capital": "staryi-oskol",
-      "towns": [
-        {
-          "id": "staryi-oskol",
-          "name": "Stary Oskol",
-          "lonLat": [
-            37.85,
-            51.3
-          ],
-          "pop": 14400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Iron ore of the Kursk Magnetic Anomaly"
-        }
+      "seat": [
+        37.85,
+        51.3
       ],
-      "landmarks": []
+      "pop": 14400,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "iron",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "voronezh",
       "name": "Voronezh",
       "terrain": "steppe",
-      "capital": "voronezh",
-      "towns": [
-        {
-          "id": "voronezh",
-          "name": "Voronezh",
-          "lonLat": [
-            39.2,
-            51.67
-          ],
-          "pop": 19200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Don forest-steppe, held by Alans and Slavs"
-        },
-        {
-          "id": "semiluki",
-          "name": "Semiluki",
-          "lonLat": [
-            39,
-            51.7
-          ],
-          "pop": 12000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "ramon",
-          "name": "Ramon",
-          "lonLat": [
-            39.3,
-            51.9
-          ],
-          "pop": 7200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        39.2,
+        51.67
       ],
-      "landmarks": []
+      "pop": 38400,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

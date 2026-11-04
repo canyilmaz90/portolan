@@ -3,193 +3,69 @@
   "id": "pashtun-hills",
   "name": "Pashtun Hills",
   "holder": null,
-  "capital": "miranshah",
+  "capital": "waziristan",
   "counties": [
     {
       "id": "kohat",
       "name": "Kohat",
       "terrain": "plains",
-      "capital": "bannu",
-      "towns": [
-        {
-          "id": "bannu",
-          "name": "Bannu",
-          "lonLat": [
-            70.6,
-            32.99
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 1
-            }
-          ],
-          "note": "Irrigated basin on the Kurram river"
-        },
-        {
-          "id": "lakki-marwat",
-          "name": "Lakki Marwat",
-          "lonLat": [
-            70.91,
-            32.61
-          ],
-          "pop": 132000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Dry plains between the Kurram and Indus"
-        },
-        {
-          "id": "karak-kohat",
-          "name": "Karak",
-          "lonLat": [
-            71.09,
-            33.12
-          ],
-          "pop": 105600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Salt and rock-salt hills"
-        }
+      "seat": [
+        70.6,
+        32.99
       ],
-      "landmarks": []
+      "pop": 457600,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        },
+        {
+          "id": "horses",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "waziristan",
       "name": "Waziristan",
       "terrain": "mountains",
-      "capital": "miranshah",
-      "towns": [
-        {
-          "id": "parachinar",
-          "name": "Parachinar",
-          "lonLat": [
-            70.1,
-            33.9
-          ],
-          "pop": 105600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Kurram valley toward Kabul"
-        },
-        {
-          "id": "miranshah",
-          "name": "Miranshah",
-          "lonLat": [
-            70.07,
-            32.99
-          ],
-          "pop": 105600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Tochi valley herders"
-        },
-        {
-          "id": "wana",
-          "name": "Wana",
-          "lonLat": [
-            69.57,
-            32.3
-          ],
-          "pop": 105600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 1
-            }
-          ],
-          "note": "Plain of the Wazir clans"
-        },
-        {
-          "id": "tank",
-          "name": "Tank",
-          "lonLat": [
-            70.31,
-            32.32
-          ],
-          "pop": 88000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Gomal river lowland"
-        },
-        {
-          "id": "razmak",
-          "name": "Razmak",
-          "lonLat": [
-            69.8,
-            32.31
-          ],
-          "pop": 70400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "High pine valleys"
-        }
+      "seat": [
+        70.07,
+        32.99
       ],
-      "landmarks": []
+      "pop": 475200,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

@@ -9,92 +9,68 @@
       "id": "cesena",
       "name": "Cesena",
       "terrain": "plains",
-      "capital": "cesena",
-      "towns": [
-        {
-          "id": "cesena",
-          "name": "Cesena",
-          "lonLat": [
-            12.24,
-            44.14
-          ],
-          "pop": 24800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Savio valley"
-        }
+      "seat": [
+        12.24,
+        44.14
       ],
-      "landmarks": []
+      "pop": 24800,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "forli",
       "name": "Forli",
       "terrain": "plains",
-      "capital": "forli",
-      "towns": [
-        {
-          "id": "forli",
-          "name": "Forlì",
-          "lonLat": [
-            12.04,
-            44.22
-          ],
-          "pop": 31000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Via Emilia"
-        }
+      "seat": [
+        12.04,
+        44.22
       ],
-      "landmarks": []
+      "pop": 31000,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "rimini",
       "name": "Rimini",
       "terrain": "plains",
-      "capital": "rimini",
-      "towns": [
-        {
-          "id": "rimini",
-          "name": "Rimini",
-          "lonLat": [
-            12.57,
-            44.06
-          ],
-          "pop": 44100,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Roman Ariminum, Adriatic port"
-        }
+      "seat": [
+        12.57,
+        44.06
       ],
-      "landmarks": []
+      "pop": 44100,
+      "slots": 4,
+      "port": [
+        12.57,
+        44.06
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

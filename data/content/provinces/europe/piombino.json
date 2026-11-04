@@ -9,32 +9,26 @@
       "id": "piombino",
       "name": "Piombino",
       "terrain": "plains",
-      "capital": "piombino",
-      "towns": [
-        {
-          "id": "piombino",
-          "name": "Piombino",
-          "lonLat": [
-            10.53,
-            42.93
-          ],
-          "pop": 10100,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Island iron ore in the sea"
-        }
+      "seat": [
+        10.53,
+        42.93
       ],
-      "landmarks": []
+      "pop": 10100,
+      "slots": 3,
+      "port": [
+        10.53,
+        42.93
+      ],
+      "resources": [
+        {
+          "id": "iron",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

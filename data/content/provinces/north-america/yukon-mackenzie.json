@@ -3,226 +3,42 @@
   "id": "yukon-mackenzie",
   "name": "Yukon and Mackenzie",
   "holder": null,
-  "capital": "whitehorse",
+  "capital": "yukon",
   "counties": [
     {
       "id": "great-slave",
       "name": "Great Slave",
       "terrain": "forest",
-      "capital": "fort-simpson-nwt",
-      "towns": [
+      "seat": [
+        -121.35,
+        61.86
+      ],
+      "pop": 8800,
+      "slots": 9,
+      "resources": [
         {
-          "id": "fort-simpson-nwt",
-          "name": "Fort Simpson",
-          "lonLat": [
-            -121.35,
-            61.86
-          ],
-          "pop": 1100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            }
-          ],
-          "note": "Liidlii Kue, the Mackenzie and Liard confluence"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "yellowknife",
-          "name": "Yellowknife",
-          "lonLat": [
-            -114.37,
-            62.45
-          ],
-          "pop": 1100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Yellowknives Dene, copper-knife makers"
+          "id": "furs",
+          "richness": 3
         },
         {
-          "id": "fort-resolution",
-          "name": "Fort Resolution",
-          "lonLat": [
-            -113.67,
-            61.17
-          ],
-          "pop": 1100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Deninu Kųę́"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "fort-smith-nwt",
-          "name": "Fort Smith",
-          "lonLat": [
-            -111.89,
-            60.005
-          ],
-          "pop": 1100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            }
-          ],
-          "note": "Chipewyan portage at the Slave rapids"
+          "id": "gold",
+          "richness": 2
         },
         {
-          "id": "behchoko",
-          "name": "Behchokǫ̀",
-          "lonLat": [
-            -116.05,
-            62.8
-          ],
-          "pop": 900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Tłı̨chǫ caribou hunters"
+          "id": "timber",
+          "richness": 2
         },
         {
-          "id": "hay-river-nwt",
-          "name": "Hay River",
-          "lonLat": [
-            -115.8,
-            60.82
-          ],
-          "pop": 900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Great Slave Lake's southern shore"
-        },
-        {
-          "id": "fort-liard",
-          "name": "Fort Liard",
-          "lonLat": [
-            -123.47,
-            60.24
-          ],
-          "pop": 800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Acho Dene Koe"
-        },
-        {
-          "id": "lutselke",
-          "name": "Łutselk'e",
-          "lonLat": [
-            -110.74,
-            62.41
-          ],
-          "pop": 700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "gems",
-              "richness": 1
-            }
-          ],
-          "note": "Caribou crossings of the Barren Lands"
-        },
-        {
-          "id": "wrigley-nwt",
-          "name": "Wrigley",
-          "lonLat": [
-            -123.45,
-            63.23
-          ],
-          "pop": 600,
-          "slots": 1,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "nahanni-butte",
-          "name": "Nahanni Butte",
-          "lonLat": [
-            -123.39,
-            61.03
-          ],
-          "pop": 500,
-          "slots": 1,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Nahanni valley"
+          "id": "gems",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -242,428 +58,77 @@
       "id": "mackenzie-valley",
       "name": "Mackenzie Valley",
       "terrain": "forest",
-      "capital": "inuvik",
-      "towns": [
-        {
-          "id": "inuvik",
-          "name": "Inuvik",
-          "lonLat": [
-            -133.72,
-            68.36
-          ],
-          "pop": 1100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Gwich'in and Inuvialuit meeting ground"
-        },
-        {
-          "id": "tuktoyaktuk",
-          "name": "Tuktoyaktuk",
-          "lonLat": [
-            -133.04,
-            69.45
-          ],
-          "pop": 1100,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "ivory",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Beluga hunters of the Beaufort coast"
-        },
-        {
-          "id": "aklavik",
-          "name": "Aklavik",
-          "lonLat": [
-            -135.01,
-            68.22
-          ],
-          "pop": 900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "fort-good-hope",
-          "name": "Fort Good Hope",
-          "lonLat": [
-            -128.63,
-            66.26
-          ],
-          "pop": 900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            }
-          ],
-          "note": "K'áhbamį́ Túé, Hare and Slavey hunters"
-        },
-        {
-          "id": "delin",
-          "name": "Délı̨nę",
-          "lonLat": [
-            -123.43,
-            65.19
-          ],
-          "pop": 900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Sahtúgot'ı̨nę on Great Bear Lake"
-        },
-        {
-          "id": "fort-mcpherson",
-          "name": "Fort McPherson",
-          "lonLat": [
-            -134.89,
-            67.44
-          ],
-          "pop": 800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            }
-          ],
-          "note": "Teetł'it Gwich'in"
-        },
-        {
-          "id": "norman-wells",
-          "name": "Norman Wells",
-          "lonLat": [
-            -126.83,
-            65.28
-          ],
-          "pop": 800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "petroleum",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Oil seeps on the Mackenzie"
-        },
-        {
-          "id": "tulita-nwt",
-          "name": "Tulita",
-          "lonLat": [
-            -125.58,
-            64.9
-          ],
-          "pop": 700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "paulatuk",
-          "name": "Paulatuk",
-          "lonLat": [
-            -124.07,
-            69.35
-          ],
-          "pop": 500,
-          "slots": 1,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "ivory",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -133.72,
+        68.36
       ],
-      "landmarks": []
+      "pop": 7700,
+      "slots": 8,
+      "port": [
+        -133.04,
+        69.45
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "furs",
+          "richness": 3
+        },
+        {
+          "id": "ivory",
+          "richness": 3
+        },
+        {
+          "id": "petroleum",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "yukon",
       "name": "Yukon",
       "terrain": "mountains",
-      "capital": "whitehorse",
-      "towns": [
+      "seat": [
+        -135.05,
+        60.72
+      ],
+      "pop": 13700,
+      "slots": 9,
+      "resources": [
         {
-          "id": "whitehorse",
-          "name": "Whitehorse",
-          "lonLat": [
-            -135.05,
-            60.72
-          ],
-          "pop": 1800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Tagish and Southern Tutchone fishing camps"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "watson-lake",
-          "name": "Watson Lake",
-          "lonLat": [
-            -128.71,
-            60.06
-          ],
-          "pop": 1400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Kaska hunting grounds"
+          "id": "furs",
+          "richness": 3
         },
         {
-          "id": "dawson-city",
-          "name": "Dawson City",
-          "lonLat": [
-            -139.43,
-            64.06
-          ],
-          "pop": 1400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Tr'ondëk, Hän salmon fishery at the Klondike's mouth"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "carcross",
-          "name": "Carcross",
-          "lonLat": [
-            -134.7,
-            60.17
-          ],
-          "pop": 1100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Caribou crossing"
+          "id": "gold",
+          "richness": 2
         },
         {
-          "id": "teslin",
-          "name": "Teslin",
-          "lonLat": [
-            -132.74,
-            60.17
-          ],
-          "pop": 1800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 1
-            }
-          ],
-          "note": "Tlingit and Inland Tlingit"
+          "id": "silver",
+          "richness": 2
         },
         {
-          "id": "mayo-yukon",
-          "name": "Mayo",
-          "lonLat": [
-            -135.9,
-            63.59
-          ],
-          "pop": 1800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 2
-            },
-            {
-              "id": "silver",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Na-Cho Nyäk Dun"
+          "id": "ivory",
+          "richness": 2
         },
         {
-          "id": "old-crow",
-          "name": "Old Crow",
-          "lonLat": [
-            -139.84,
-            67.57
-          ],
-          "pop": 1800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            },
-            {
-              "id": "ivory",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Vuntut Gwitchin, followers of the Porcupine caribou herd"
-        },
-        {
-          "id": "carmacks-yukon",
-          "name": "Carmacks",
-          "lonLat": [
-            -136.29,
-            62.09
-          ],
-          "pop": 900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Northern Tutchone"
-        },
-        {
-          "id": "haines-junction",
-          "name": "Haines Junction",
-          "lonLat": [
-            -137.51,
-            60.75
-          ],
-          "pop": 900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "pelly-crossing",
-          "name": "Pelly Crossing",
-          "lonLat": [
-            -136.57,
-            62.83
-          ],
-          "pop": 800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "stone",
+          "richness": 1
         }
       ],
       "landmarks": [

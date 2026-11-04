@@ -3,86 +3,59 @@
   "id": "chikuzen",
   "name": "Chikuzen",
   "holder": "ouchi",
-  "capital": "dazaifu",
+  "capital": "chikuzen",
   "counties": [
     {
       "id": "buzen",
       "name": "Buzen",
       "terrain": "plains",
-      "capital": "kokura",
-      "towns": [
-        {
-          "id": "kokura",
-          "name": "Kokura",
-          "lonLat": [
-            130.88,
-            33.88
-          ],
-          "pop": 108800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        130.88,
+        33.88
       ],
-      "landmarks": []
+      "pop": 108800,
+      "slots": 3,
+      "port": [
+        130.88,
+        33.88
+      ],
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "chikuzen",
       "name": "Chikuzen",
       "terrain": "plains",
-      "capital": "dazaifu",
-      "towns": [
+      "seat": [
+        130.52,
+        33.51
+      ],
+      "pop": 435200,
+      "slots": 6,
+      "port": [
+        130.41,
+        33.6
+      ],
+      "resources": [
         {
-          "id": "dazaifu",
-          "name": "Dazaifu",
-          "lonLat": [
-            130.52,
-            33.51
-          ],
-          "pop": 261100,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            }
-          ],
-          "note": "The Far Court, Kyushu's government seat"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "hakata",
-          "name": "Hakata",
-          "lonLat": [
-            130.41,
-            33.6
-          ],
-          "pop": 174100,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 3
-            }
-          ],
-          "note": "Port for trade with Song China and Goryeo"
+          "id": "silk",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
         }
       ],
       "landmarks": [

@@ -3,106 +3,59 @@
   "id": "garhwal-prov",
   "name": "Garhwal",
   "holder": "delhi",
-  "capital": "haridwar",
+  "capital": "dehradun",
   "counties": [
     {
       "id": "dehradun",
       "name": "Dehradun",
       "terrain": "mountains",
-      "capital": "haridwar",
-      "towns": [
+      "seat": [
+        78.16,
+        29.95
+      ],
+      "pop": 325600,
+      "slots": 5,
+      "resources": [
         {
-          "id": "haridwar",
-          "name": "Haridwar",
-          "lonLat": [
-            78.16,
-            29.95
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Gateway where the Ganges leaves the mountains"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "dehradun",
-          "name": "Dehradun",
-          "lonLat": [
-            78.03,
-            30.32
-          ],
-          "pop": 105600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Doon valley"
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 1
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "garhwal",
       "name": "Garhwal",
       "terrain": "mountains",
-      "capital": "srinagar-garhwal",
-      "towns": [
+      "seat": [
+        78.77,
+        30.22
+      ],
+      "pop": 246400,
+      "slots": 5,
+      "resources": [
         {
-          "id": "srinagar-garhwal",
-          "name": "Srinagar",
-          "lonLat": [
-            78.77,
-            30.22
-          ],
-          "pop": 158400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Alaknanda valley, later capital of Garhwal"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "joshimath",
-          "name": "Joshimath",
-          "lonLat": [
-            79.56,
-            30.56
-          ],
-          "pop": 88000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "wool",
-              "richness": 1
-            }
-          ],
-          "note": "Jyotirmath, winter seat of Badrinath"
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "wool",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -132,31 +85,22 @@
       "id": "tehri",
       "name": "Tehri",
       "terrain": "mountains",
-      "capital": "uttarkashi",
-      "towns": [
-        {
-          "id": "uttarkashi",
-          "name": "Uttarkashi",
-          "lonLat": [
-            78.44,
-            30.73
-          ],
-          "pop": 70400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Bhagirathi valley"
-        }
+      "seat": [
+        78.44,
+        30.73
       ],
-      "landmarks": []
+      "pop": 70400,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

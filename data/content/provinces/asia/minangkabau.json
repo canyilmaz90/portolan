@@ -3,236 +3,111 @@
   "id": "minangkabau",
   "name": "Minangkabau",
   "holder": "pagaruyung",
-  "capital": "batusangkar",
+  "capital": "tanah-datar",
   "counties": [
     {
       "id": "agam",
       "name": "Agam",
       "terrain": "mountains",
-      "capital": "bukittinggi",
-      "towns": [
+      "seat": [
+        100.37,
+        -0.31
+      ],
+      "pop": 54300,
+      "slots": 5,
+      "resources": [
         {
-          "id": "bukittinggi",
-          "name": "Bukittinggi",
-          "lonLat": [
-            100.37,
-            -0.31
-          ],
-          "pop": 33900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Minangkabau heartland"
+          "id": "rice",
+          "richness": 4
         },
         {
-          "id": "payakumbuh",
-          "name": "Payakumbuh",
-          "lonLat": [
-            100.63,
-            -0.23
-          ],
-          "pop": 20400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Lima Puluh Kota"
+          "id": "gold",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "pesisir",
       "name": "Pesisir",
       "terrain": "mountains",
-      "capital": "pariaman",
-      "towns": [
-        {
-          "id": "padang",
-          "name": "Padang",
-          "lonLat": [
-            100.35,
-            -0.95
-          ],
-          "pop": 20400,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "spices",
-              "richness": 3
-            }
-          ],
-          "note": "Western port"
-        },
-        {
-          "id": "pariaman",
-          "name": "Pariaman",
-          "lonLat": [
-            100.125,
-            -0.615
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Coast"
-        },
-        {
-          "id": "painan",
-          "name": "Painan",
-          "lonLat": [
-            100.575,
-            -1.35
-          ],
-          "pop": 8500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Pesisir"
-        }
+      "seat": [
+        100.125,
+        -0.615
       ],
-      "landmarks": []
+      "pop": 42500,
+      "slots": 6,
+      "port": [
+        100.35,
+        -0.95
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "spices",
+          "richness": 3
+        },
+        {
+          "id": "gold",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "rokan",
       "name": "Rokan",
       "terrain": "marsh",
-      "capital": "bagansiapiapi",
-      "towns": [
-        {
-          "id": "bagansiapiapi",
-          "name": "Bagansiapiapi",
-          "lonLat": [
-            100.81,
-            2.15
-          ],
-          "pop": 5100,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 5
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Rokan"
-        }
+      "seat": [
+        100.81,
+        2.15
       ],
-      "landmarks": []
+      "pop": 5100,
+      "slots": 3,
+      "port": [
+        100.81,
+        2.15
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 5
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "tanah-datar",
       "name": "Tanah Datar",
       "terrain": "mountains",
-      "capital": "batusangkar",
-      "towns": [
-        {
-          "id": "batusangkar",
-          "name": "Batusangkar",
-          "lonLat": [
-            100.62,
-            -0.45
-          ],
-          "pop": 33900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "gold",
-              "richness": 3
-            }
-          ],
-          "note": "Tanah Datar, Pagaruyung's land"
-        },
-        {
-          "id": "solok",
-          "name": "Solok",
-          "lonLat": [
-            100.66,
-            -0.8
-          ],
-          "pop": 20400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Singkarak"
-        },
-        {
-          "id": "sawahlunto",
-          "name": "Sawahlunto",
-          "lonLat": [
-            100.78,
-            -0.68
-          ],
-          "pop": 8500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Ombilin coal"
-        }
+      "seat": [
+        100.62,
+        -0.45
       ],
-      "landmarks": []
+      "pop": 62800,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 4
+        },
+        {
+          "id": "gold",
+          "richness": 3
+        },
+        {
+          "id": "coal",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

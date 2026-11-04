@@ -3,138 +3,82 @@
   "id": "gabon-coast",
   "name": "Gabon Coast",
   "holder": null,
-  "capital": "libreville",
+  "capital": "estuaire",
   "counties": [
     {
       "id": "estuaire",
       "name": "Estuaire",
       "terrain": "jungle",
-      "capital": "libreville",
-      "towns": [
-        {
-          "id": "libreville",
-          "name": "Libreville",
-          "lonLat": [
-            9.45,
-            0.39
-          ],
-          "pop": 8500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Mpongwe estuary villages"
-        },
-        {
-          "id": "lambarene",
-          "name": "Lambaréné",
-          "lonLat": [
-            10.24,
-            -0.7
-          ],
-          "pop": 6400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Ogooué river island"
-        },
-        {
-          "id": "kango",
-          "name": "Kango",
-          "lonLat": [
-            10.13,
-            0.17
-          ],
-          "pop": 4300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "ivory",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        9.45,
+        0.39
       ],
-      "landmarks": []
+      "pop": 19200,
+      "slots": 6,
+      "port": [
+        9.45,
+        0.39
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "ivory",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "ngounie",
       "name": "Ngounié",
       "terrain": "jungle",
-      "capital": "fougamou",
-      "towns": [
-        {
-          "id": "fougamou",
-          "name": "Fougamou",
-          "lonLat": [
-            10.58,
-            -1.22
-          ],
-          "pop": 4300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        10.58,
+        -1.22
       ],
-      "landmarks": []
+      "pop": 4300,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "ogooue-maritime",
       "name": "Ogooué-Maritime",
       "terrain": "jungle",
-      "capital": "port-gentil",
-      "towns": [
-        {
-          "id": "port-gentil",
-          "name": "Port-Gentil",
-          "lonLat": [
-            8.78,
-            -0.72
-          ],
-          "pop": 4300,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "petroleum",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        8.78,
+        -0.72
       ],
-      "landmarks": []
+      "pop": 4300,
+      "slots": 3,
+      "port": [
+        8.78,
+        -0.72
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "petroleum",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

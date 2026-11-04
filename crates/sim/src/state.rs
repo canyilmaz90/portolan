@@ -18,8 +18,6 @@ pub struct State {
     /// The provinces of 1483, then those made in the game; a province left with no county is gone (`None`).
     pub provinces: Vec<Option<ProvinceState>>,
     pub counties: Vec<CountyState>,
-    /// Every town, by id.
-    pub towns: Vec<TownState>,
     /// Every army in the field, by id.
     pub armies: Vec<Army>,
     pub next_army: u32,
@@ -52,25 +50,13 @@ pub struct NationState {
     pub exhaustion: i64,
     /// Its needs in store (food, timber, stone, iron...), by resource id; other resources are always 0.
     pub stock: Vec<i64>,
-    /// The food its towns lacked last month: while above 0, they go hungry.
+    /// The food its counties lacked last month: while above 0, they go hungry.
     pub hunger: i64,
     /// Its last month in money, and the most men it could call up then (economy.rs); at the start, its first month's.
     pub budget: economy::Budget,
     pub manpower_cap: i64,
     /// The claim its clerks are working on.
     pub fabricating: Option<crate::claims::Fabrication>,
-}
-
-/// A town as it stands: its people, what's built there and being built, and the men holding its walls.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-pub struct TownState {
-    pub pop: u32,
-    /// In the order they were built.
-    pub buildings: Vec<BuildingId>,
-    pub construction: Option<Construction>,
-    pub garrison: u32,
-    /// Regiments being trained, done on day `done`.
-    pub training: Option<Training>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -93,10 +79,12 @@ pub struct Construction {
 pub struct ProvinceState {
     pub holder: Option<NationId>,
     pub name: String,
-    /// The county whose capital town leads the province.
+    /// The county that leads the province.
     pub capital: CountyId,
 }
 
+/// A county as it stands: who holds it and in which province, who occupies or besieges it, its people, what's built
+/// there and being built, the regiments it trains and the men holding its walls (counties.rs).
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct CountyState {
     pub holder: Option<NationId>,
@@ -104,6 +92,13 @@ pub struct CountyState {
     /// The enemy of its holder whose armies took it, until a peace or its holder's side takes it back.
     pub occupier: Option<NationId>,
     pub siege: Option<Siege>,
+    pub pop: u32,
+    /// In the order they were built.
+    pub buildings: Vec<BuildingId>,
+    pub construction: Option<Construction>,
+    /// Regiments being trained, done on day `done`.
+    pub training: Option<Training>,
+    pub garrison: u32,
 }
 
 /// A siege under way: by whom, and the days it has lasted.
@@ -230,6 +225,11 @@ impl State {
                 province: c.province,
                 occupier: None,
                 siege: None,
+                pop: c.pop,
+                buildings: Vec::new(),
+                construction: None,
+                training: None,
+                garrison: 0,
             })
             .collect();
         let mut stock = vec![0i64; content.resources.len()];
@@ -251,18 +251,12 @@ impl State {
                 fabricating: None,
             })
             .collect();
-        let towns = content
-            .towns
-            .iter()
-            .map(|t| TownState { pop: t.pop, buildings: Vec::new(), construction: None, garrison: 0, training: None })
-            .collect();
         let mut state = Self {
             seed,
             day: 0,
             nations,
             provinces,
             counties,
-            towns,
             armies: Vec::new(),
             next_army: 0,
             wars: Vec::new(),
@@ -274,7 +268,7 @@ impl State {
             truces: Vec::new(),
             battles: Vec::new(),
         };
-        crate::towns::start(content, &mut state);
+        crate::counties::start(content, &mut state);
         let ledgers = economy::ledgers(content, &state);
         for (i, nation) in content.nations.iter().enumerate() {
             let tax = ledgers[i].budget.tax;

@@ -9,21 +9,13 @@
       "id": "bhilwara",
       "name": "Bhilwara",
       "terrain": "plains",
-      "capital": "bhilwara-seat",
-      "towns": [
-        {
-          "id": "bhilwara-seat",
-          "name": "Bhilwara",
-          "lonLat": [
-            74.59,
-            25.53
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        74.59,
+        25.53
       ],
+      "pop": 2000,
+      "slots": 3,
+      "resources": [],
       "landmarks": [
         {
           "id": "bijolia-temples",
@@ -41,100 +33,49 @@
       "id": "chittorgarh",
       "name": "Chittorgarh",
       "terrain": "hills",
-      "capital": "chittorgarh",
-      "towns": [
-        {
-          "id": "chittorgarh",
-          "name": "Chittorgarh",
-          "lonLat": [
-            74.64,
-            24.88
-          ],
-          "pop": 264000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Chitrakuta, hill fortress of the Guhilas"
-        }
+      "seat": [
+        74.64,
+        24.88
       ],
-      "landmarks": []
+      "pop": 264000,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "stone",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "udaipur",
       "name": "Udaipur",
       "terrain": "hills",
-      "capital": "udaipur",
-      "towns": [
+      "seat": [
+        73.71,
+        24.6
+      ],
+      "pop": 501600,
+      "slots": 7,
+      "resources": [
         {
-          "id": "udaipur",
-          "name": "Ahar",
-          "lonLat": [
-            73.71,
-            24.6
-          ],
-          "pop": 220000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "silver",
-              "richness": 3
-            }
-          ],
-          "note": "Aghatapura, Guhila capital with silver mines nearby"
+          "id": "silver",
+          "richness": 4
         },
         {
-          "id": "nagda",
-          "name": "Nagda",
-          "lonLat": [
-            73.83,
-            24.72
-          ],
-          "pop": 176000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Nagahrada, early Guhila capital"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "zawar",
-          "name": "Zawar",
-          "lonLat": [
-            73.73,
-            24.35
-          ],
-          "pop": 105600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "silver",
-              "richness": 4
-            },
-            {
-              "id": "copper",
-              "richness": 2
-            }
-          ],
-          "note": "Ancient silver-zinc-lead mines"
+          "id": "stone",
+          "richness": 2
+        },
+        {
+          "id": "copper",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -154,31 +95,22 @@
       "id": "vagad",
       "name": "Vagad",
       "terrain": "hills",
-      "capital": "dungarpur",
-      "towns": [
-        {
-          "id": "dungarpur",
-          "name": "Dungarpur",
-          "lonLat": [
-            73.71,
-            23.84
-          ],
-          "pop": 132000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Vagad hills"
-        }
+      "seat": [
+        73.71,
+        23.84
       ],
-      "landmarks": []
+      "pop": 132000,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

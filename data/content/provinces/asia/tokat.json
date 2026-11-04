@@ -9,48 +9,24 @@
       "id": "tokat",
       "name": "Tokat",
       "terrain": "hills",
-      "capital": "tokat",
-      "towns": [
+      "seat": [
+        36.55,
+        40.31
+      ],
+      "pop": 36600,
+      "slots": 5,
+      "resources": [
         {
-          "id": "tokat",
-          "name": "Tokat",
-          "lonLat": [
-            36.55,
-            40.31
-          ],
-          "pop": 26200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Dokeia, a copper-smelting town"
+          "id": "copper",
+          "richness": 2
         },
         {
-          "id": "turhal",
-          "name": "Turhal",
-          "lonLat": [
-            36.08,
-            40.39
-          ],
-          "pop": 10400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ]
     },
@@ -58,48 +34,20 @@
       "id": "niksar",
       "name": "Niksar",
       "terrain": "hills",
-      "capital": "niksar",
-      "towns": [
+      "seat": [
+        36.97,
+        40.59
+      ],
+      "pop": 31500,
+      "slots": 5,
+      "resources": [
         {
-          "id": "niksar",
-          "name": "Niksar",
-          "lonLat": [
-            36.97,
-            40.59
-          ],
-          "pop": 18900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Neocaesarea"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "erbaa",
-          "name": "Erbaa",
-          "lonLat": [
-            36.57,
-            40.7
-          ],
-          "pop": 12600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "fruit",
+          "richness": 3
         }
       ]
     },
@@ -107,28 +55,20 @@
       "id": "zile",
       "name": "Zile",
       "terrain": "hills",
-      "capital": "zile",
-      "towns": [
+      "seat": [
+        35.89,
+        40.3
+      ],
+      "pop": 15800,
+      "slots": 3,
+      "resources": [
         {
-          "id": "zile",
-          "name": "Zile",
-          "lonLat": [
-            35.89,
-            40.3
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Zela, where Caesar came, saw and conquered"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 2
         }
       ]
     }

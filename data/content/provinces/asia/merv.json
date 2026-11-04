@@ -3,177 +3,67 @@
   "id": "merv",
   "name": "Merv and Abivard",
   "holder": "timurids",
-  "capital": "merv",
+  "capital": "mary",
   "counties": [
     {
       "id": "ashgabat",
       "name": "Ashgabat",
       "terrain": "desert",
-      "capital": "ashgabat",
-      "towns": [
-        {
-          "id": "ashgabat",
-          "name": "Ashgabat",
-          "lonLat": [
-            58.38,
-            37.95
-          ],
-          "pop": 26900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 3
-            }
-          ],
-          "note": "Kopet Dag oases; Nisa and Abiverd nearby"
-        },
-        {
-          "id": "abiverd",
-          "name": "Abiverd",
-          "lonLat": [
-            59.5,
-            37.5
-          ],
-          "pop": 26900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Abiverd/Abivard, steppe-edge oasis"
-        },
-        {
-          "id": "nisa",
-          "name": "Nisa",
-          "lonLat": [
-            58.2,
-            37.98
-          ],
-          "pop": 16100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "horses",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Parthian royal fortress, Akhal-Teke horse centre"
-        }
+      "seat": [
+        58.38,
+        37.95
       ],
-      "landmarks": []
+      "pop": 69900,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "horses",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "mary",
       "name": "Mary",
       "terrain": "desert",
-      "capital": "merv",
-      "towns": [
+      "seat": [
+        62.18,
+        37.67
+      ],
+      "pop": 181100,
+      "slots": 9,
+      "resources": [
         {
-          "id": "merv",
-          "name": "Merv",
-          "lonLat": [
-            62.18,
-            37.67
-          ],
-          "pop": 83900,
-          "slots": 10,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "cotton",
-              "richness": 4
-            },
-            {
-              "id": "silk",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Seljuk capital in the 11th century, one of the world's largest cities"
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "mary",
-          "name": "Mary",
-          "lonLat": [
-            61.83,
-            37.6
-          ],
-          "pop": 54200,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "cotton",
-              "richness": 3
-            }
-          ],
-          "note": "Merv region, with the great Seljuk capital"
+          "id": "cotton",
+          "richness": 4
         },
         {
-          "id": "bayramaly",
-          "name": "Bayramaly",
-          "lonLat": [
-            62.28,
-            37.62
-          ],
-          "pop": 26900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "cotton",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Murgab oasis farms"
+          "id": "silk",
+          "richness": 3
         },
         {
-          "id": "yolotan",
-          "name": "Yolotan",
-          "lonLat": [
-            62.2,
-            37.25
-          ],
-          "pop": 16100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Lower Murgab lands"
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -203,61 +93,43 @@
       "id": "serhetabat",
       "name": "Serhetabat",
       "terrain": "desert",
-      "capital": "tagtabazar",
-      "towns": [
-        {
-          "id": "tagtabazar",
-          "name": "Tagtabazar",
-          "lonLat": [
-            62.92,
-            35.97
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Frontier oasis on the Kushk"
-        }
+      "seat": [
+        62.92,
+        35.97
       ],
-      "landmarks": []
+      "pop": 13600,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "tejen",
       "name": "Tejen",
       "terrain": "desert",
-      "capital": "serakhs",
-      "towns": [
-        {
-          "id": "serakhs",
-          "name": "Serakhs",
-          "lonLat": [
-            61.18,
-            36.53
-          ],
-          "pop": 26900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Sarakhs, frontier town"
-        }
+      "seat": [
+        61.18,
+        36.53
       ],
-      "landmarks": []
+      "pop": 26900,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

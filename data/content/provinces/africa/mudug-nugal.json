@@ -3,98 +3,38 @@
   "id": "mudug-nugal",
   "name": "Mudug and Nugal",
   "holder": "adal",
-  "capital": "bosaso",
+  "capital": "bari-somalia",
   "counties": [
     {
       "id": "bari-somalia",
       "name": "Bari",
       "terrain": "mountains",
-      "capital": "bosaso",
-      "towns": [
+      "seat": [
+        49.18,
+        11.28
+      ],
+      "pop": 51000,
+      "slots": 7,
+      "port": [
+        49.18,
+        11.28
+      ],
+      "resources": [
         {
-          "id": "bosaso",
-          "name": "Bosaso",
-          "lonLat": [
-            49.18,
-            11.28
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "incense",
-              "richness": 3
-            }
-          ],
-          "note": "Gulf of Aden frankincense coast"
+          "id": "incense",
+          "richness": 4
         },
         {
-          "id": "qardho",
-          "name": "Qardho",
-          "lonLat": [
-            49.08,
-            9.5
-          ],
-          "pop": 12800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "incense",
-              "richness": 3
-            }
-          ]
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "alula",
-          "name": "Alula",
-          "lonLat": [
-            50.75,
-            11.97
-          ],
-          "pop": 10600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "incense",
-              "richness": 4
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "hafun",
-          "name": "Hafun",
-          "lonLat": [
-            51,
-            10.43
-          ],
-          "pop": 10600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Opone, ancient spice-trade emporium"
+          "id": "salt",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -114,112 +54,51 @@
       "id": "galkayo",
       "name": "Galkayo",
       "terrain": "steppe",
-      "capital": "galkayo",
-      "towns": [
+      "seat": [
+        47.43,
+        6.77
+      ],
+      "pop": 29800,
+      "slots": 5,
+      "resources": [
         {
-          "id": "dhusamareb",
-          "name": "Dhusamareb",
-          "lonLat": [
-            46.38,
-            5.53
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ]
+          "id": "livestock",
+          "richness": 4
         },
         {
-          "id": "galkayo",
-          "name": "Galkayo",
-          "lonLat": [
-            47.43,
-            6.77
-          ],
-          "pop": 12800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            }
-          ]
+          "id": "grain",
+          "richness": 1
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "nugal",
       "name": "Nugal",
       "terrain": "desert",
-      "capital": "garowe",
-      "towns": [
-        {
-          "id": "garowe",
-          "name": "Garowe",
-          "lonLat": [
-            48.48,
-            8.4
-          ],
-          "pop": 12800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "incense",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "eyl",
-          "name": "Eyl",
-          "lonLat": [
-            49.82,
-            7.98
-          ],
-          "pop": 10600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "burtinle",
-          "name": "Burtinle",
-          "lonLat": [
-            48.27,
-            8.07
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            }
-          ]
-        }
+      "seat": [
+        48.48,
+        8.4
       ],
-      "landmarks": []
+      "pop": 31900,
+      "slots": 6,
+      "port": [
+        49.82,
+        7.98
+      ],
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "incense",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

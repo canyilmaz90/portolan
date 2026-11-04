@@ -3,155 +3,77 @@
   "id": "kuyavia",
   "name": "Kuyavia and Chełmno Land",
   "holder": "poland",
-  "capital": "bydgoszcz",
+  "capital": "inowroclaw",
   "counties": [
     {
       "id": "dobrzyn",
       "name": "Dobrzyń Land",
       "terrain": "plains",
-      "capital": "dobrzyn-seat",
-      "towns": [
-        {
-          "id": "dobrzyn-seat",
-          "name": "Dobrzyń Land",
-          "lonLat": [
-            19.32,
-            52.9
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        19.32,
+        52.9
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "inowroclaw",
       "name": "Inowrocław",
       "terrain": "plains",
-      "capital": "bydgoszcz",
-      "towns": [
-        {
-          "id": "kruszwica",
-          "name": "Kruszwica",
-          "lonLat": [
-            18.33,
-            52.68
-          ],
-          "pop": 35900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Kruszwica by Lake Gopło, legendary seat of the Popiels"
-        },
-        {
-          "id": "bydgoszcz",
-          "name": "Bydgoszcz",
-          "lonLat": [
-            18,
-            53.12
-          ],
-          "pop": 24000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "On the Brda"
-        },
-        {
-          "id": "inowroclaw",
-          "name": "Inowrocław",
-          "lonLat": [
-            18.26,
-            52.8
-          ],
-          "pop": 24000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Salt springs"
-        }
+      "seat": [
+        18,
+        53.12
       ],
-      "landmarks": []
+      "pop": 83900,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "torun",
       "name": "Toruń",
       "terrain": "plains",
-      "capital": "torun-seat",
-      "towns": [
-        {
-          "id": "torun-seat",
-          "name": "Toruń",
-          "lonLat": [
-            18.81,
-            53.23
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        18.81,
+        53.23
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "wloclawek",
       "name": "Włocławek",
       "terrain": "plains",
-      "capital": "wloclawek",
-      "towns": [
-        {
-          "id": "wloclawek",
-          "name": "Włocławek",
-          "lonLat": [
-            19.07,
-            52.65
-          ],
-          "pop": 19200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Vistula landing"
-        }
+      "seat": [
+        19.07,
+        52.65
       ],
-      "landmarks": []
+      "pop": 19200,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

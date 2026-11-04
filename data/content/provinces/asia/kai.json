@@ -3,27 +3,19 @@
   "id": "kai",
   "name": "Kai",
   "holder": "takeda",
-  "capital": "kai-seat",
+  "capital": "kai",
   "counties": [
     {
       "id": "gunnai",
       "name": "Gunnai",
       "terrain": "hills",
-      "capital": "gunnai-seat",
-      "towns": [
-        {
-          "id": "gunnai-seat",
-          "name": "Gunnai",
-          "lonLat": [
-            138.95,
-            35.56
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        138.95,
+        35.56
       ],
+      "pop": 2000,
+      "slots": 3,
+      "resources": [],
       "landmarks": [
         {
           "id": "mount-fuji",
@@ -41,22 +33,13 @@
       "id": "kai",
       "name": "Kai",
       "terrain": "mountains",
-      "capital": "kai-seat",
-      "towns": [
-        {
-          "id": "kai-seat",
-          "name": "Kai",
-          "lonLat": [
-            138.45,
-            35.68
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        138.45,
+        35.68
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

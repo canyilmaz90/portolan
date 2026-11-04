@@ -3,97 +3,32 @@
   "id": "nkore",
   "name": "Nkore",
   "holder": "ankole",
-  "capital": "mbarara",
+  "capital": "ankole",
   "counties": [
     {
       "id": "ankole",
       "name": "Ankole",
       "terrain": "steppe",
-      "capital": "mbarara",
-      "towns": [
-        {
-          "id": "mbarara",
-          "name": "Mbarara",
-          "lonLat": [
-            30.66,
-            -0.61
-          ],
-          "pop": 42500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Long-horned cattle of the Hima"
-        },
-        {
-          "id": "bushenyi",
-          "name": "Bushenyi",
-          "lonLat": [
-            30.19,
-            -0.54
-          ],
-          "pop": 31900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "ntungamo",
-          "name": "Ntungamo",
-          "lonLat": [
-            30.26,
-            -0.88
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "isingiro",
-          "name": "Isingiro",
-          "lonLat": [
-            30.83,
-            -0.83
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ]
-        }
+      "seat": [
+        30.66,
+        -0.61
       ],
-      "landmarks": []
+      "pop": 121200,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

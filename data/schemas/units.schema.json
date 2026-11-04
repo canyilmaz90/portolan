@@ -64,7 +64,7 @@
           "$ref": "#/$defs/Arm"
         },
         "building": {
-          "description": "A building the training town must have.",
+          "description": "A building the training county must have.",
           "type": [
             "string",
             "null"

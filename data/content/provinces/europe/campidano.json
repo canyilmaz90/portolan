@@ -9,76 +9,32 @@
       "id": "cagliari",
       "name": "Cagliari",
       "terrain": "plains",
-      "capital": "cagliari",
-      "towns": [
+      "seat": [
+        9.11,
+        39.22
+      ],
+      "pop": 54200,
+      "slots": 6,
+      "port": [
+        9.11,
+        39.22
+      ],
+      "resources": [
         {
-          "id": "cagliari",
-          "name": "Cagliari",
-          "lonLat": [
-            9.11,
-            39.22
-          ],
-          "pop": 33300,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Santa Igia, capital of the Judicate of Cagliari"
+          "id": "salt",
+          "richness": 3
         },
         {
-          "id": "senorbi",
-          "name": "Senorbì",
-          "lonLat": [
-            9.13,
-            39.54
-          ],
-          "pop": 12400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Trexenta wheat lands"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "pula-sardinia",
-          "name": "Pula",
-          "lonLat": [
-            9.015,
-            38.99
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Nora's survivors"
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -98,238 +54,108 @@
       "id": "medio-campidano",
       "name": "Medio Campidano",
       "terrain": "hills",
-      "capital": "medio-campidano-seat",
-      "towns": [
-        {
-          "id": "medio-campidano-seat",
-          "name": "Medio Campidano",
-          "lonLat": [
-            8.86,
-            39.53
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        8.86,
+        39.53
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "ogliastra",
       "name": "Ogliastra",
       "terrain": "mountains",
-      "capital": "tortoli",
-      "towns": [
+      "seat": [
+        9.65,
+        39.93
+      ],
+      "pop": 17000,
+      "slots": 4,
+      "port": [
+        9.65,
+        39.93
+      ],
+      "resources": [
         {
-          "id": "tortoli",
-          "name": "Tortolì",
-          "lonLat": [
-            9.65,
-            39.93
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Ogliastra"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "lanusei",
-          "name": "Lanusei",
-          "lonLat": [
-            9.54,
-            39.88
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Ogliastra uplands"
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "oristano",
       "name": "Oristano",
       "terrain": "plains",
-      "capital": "oristano",
-      "towns": [
-        {
-          "id": "oristano",
-          "name": "Oristano",
-          "lonLat": [
-            8.59,
-            39.9
-          ],
-          "pop": 16200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Judicate of Arborea"
-        },
-        {
-          "id": "tharros",
-          "name": "Tharros",
-          "lonLat": [
-            8.44,
-            39.88
-          ],
-          "pop": 12400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Port of Arborea, abandoned later"
-        },
-        {
-          "id": "bosa",
-          "name": "Bosa",
-          "lonLat": [
-            8.5,
-            40.3
-          ],
-          "pop": 12400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "On the Temo"
-        },
-        {
-          "id": "abbasanta",
-          "name": "Abbasanta",
-          "lonLat": [
-            8.82,
-            40.12
-          ],
-          "pop": 10100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Plateau"
-        },
-        {
-          "id": "ales-sardinia",
-          "name": "Ales",
-          "lonLat": [
-            8.82,
-            39.77
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Marmilla"
-        }
+      "seat": [
+        8.59,
+        39.9
       ],
-      "landmarks": []
+      "pop": 59600,
+      "slots": 7,
+      "port": [
+        8.44,
+        39.88
+      ],
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "sulcis",
       "name": "Sulcis",
       "terrain": "plains",
-      "capital": "iglesias",
-      "towns": [
+      "seat": [
+        8.54,
+        39.31
+      ],
+      "pop": 22500,
+      "slots": 4,
+      "port": [
+        8.41,
+        39.07
+      ],
+      "resources": [
         {
-          "id": "iglesias",
-          "name": "Iglesias",
-          "lonLat": [
-            8.54,
-            39.31
-          ],
-          "pop": 12400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "silver",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Sulcis mines"
+          "id": "silver",
+          "richness": 3
         },
         {
-          "id": "sant-antioco",
-          "name": "Sant'Antioco",
-          "lonLat": [
-            8.41,
-            39.07
-          ],
-          "pop": 10100,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Sulci"
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

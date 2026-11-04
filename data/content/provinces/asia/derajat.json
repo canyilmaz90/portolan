@@ -9,61 +9,43 @@
       "id": "dera-ghazi-khan",
       "name": "Dera Ghazi Khan",
       "terrain": "plains",
-      "capital": "dera-ghazi-khan",
-      "towns": [
-        {
-          "id": "dera-ghazi-khan",
-          "name": "Dera Ghazi Khan",
-          "lonLat": [
-            70.64,
-            30.05
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Indus bank date country"
-        }
+      "seat": [
+        70.64,
+        30.05
       ],
-      "landmarks": []
+      "pop": 220000,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "dera-ismail-khan",
       "name": "Dera Ismail Khan",
       "terrain": "plains",
-      "capital": "dera-ismail-khan",
-      "towns": [
-        {
-          "id": "dera-ismail-khan",
-          "name": "Dera Ismail Khan",
-          "lonLat": [
-            70.9,
-            31.83
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Indus riverside, Baloch settlement"
-        }
+      "seat": [
+        70.9,
+        31.83
       ],
-      "landmarks": []
+      "pop": 220000,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

@@ -3,198 +3,133 @@
   "id": "upper-franconia",
   "name": "Upper Franconia",
   "holder": "hre",
-  "capital": "kulmbach",
+  "capital": "bayreuth",
   "counties": [
     {
       "id": "bamberg",
       "name": "Bamberg",
       "terrain": "hills",
-      "capital": "bamberg",
-      "towns": [
-        {
-          "id": "bamberg",
-          "name": "Bamberg",
-          "lonLat": [
-            10.89,
-            49.89
-          ],
-          "pop": 34200,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "wine",
-              "richness": 3
-            }
-          ],
-          "note": "Henry II's bishopric"
-        }
+      "seat": [
+        10.89,
+        49.89
       ],
-      "landmarks": []
+      "pop": 34200,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "wine",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "bayreuth",
       "name": "Bayreuth",
       "terrain": "hills",
-      "capital": "kulmbach",
-      "towns": [
+      "seat": [
+        11.45,
+        50.1
+      ],
+      "pop": 48800,
+      "slots": 4,
+      "resources": [
         {
-          "id": "kulmbach",
-          "name": "Kulmbach",
-          "lonLat": [
-            11.45,
-            50.1
-          ],
-          "pop": 25900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
+          "id": "timber",
+          "richness": 4
         },
         {
-          "id": "bayreuth",
-          "name": "Bayreuth",
-          "lonLat": [
-            11.58,
-            49.94
-          ],
-          "pop": 22900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 4
-            }
-          ]
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "coburg",
       "name": "Coburg",
       "terrain": "hills",
-      "capital": "coburg",
-      "towns": [
-        {
-          "id": "coburg",
-          "name": "Coburg",
-          "lonLat": [
-            10.96,
-            50.26
-          ],
-          "pop": 32700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        10.96,
+        50.26
       ],
-      "landmarks": []
+      "pop": 32700,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "forchheim",
       "name": "Forchheim",
       "terrain": "hills",
-      "capital": "lichtenfels",
-      "towns": [
-        {
-          "id": "lichtenfels",
-          "name": "Lichtenfels",
-          "lonLat": [
-            11.06,
-            50.14
-          ],
-          "pop": 22900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "flax",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        11.06,
+        50.14
       ],
-      "landmarks": []
+      "pop": 22900,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "flax",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "hof",
       "name": "Hof",
       "terrain": "hills",
-      "capital": "hof",
-      "towns": [
-        {
-          "id": "hof",
-          "name": "Hof",
-          "lonLat": [
-            11.92,
-            50.31
-          ],
-          "pop": 25900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "flax",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        11.92,
+        50.31
       ],
-      "landmarks": []
+      "pop": 25900,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "flax",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "kronach",
       "name": "Kronach",
       "terrain": "hills",
-      "capital": "kronach",
-      "towns": [
-        {
-          "id": "kronach",
-          "name": "Kronach",
-          "lonLat": [
-            11.32,
-            50.24
-          ],
-          "pop": 25900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            }
-          ]
-        }
+      "seat": [
+        11.32,
+        50.24
       ],
-      "landmarks": []
+      "pop": 25900,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 4
+        }
+      ]
     }
   ]
 }

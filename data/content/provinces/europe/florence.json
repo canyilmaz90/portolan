@@ -9,53 +9,28 @@
       "id": "florence",
       "name": "Florence",
       "terrain": "hills",
-      "capital": "florence",
-      "towns": [
+      "seat": [
+        11.25,
+        43.77
+      ],
+      "pop": 160200,
+      "slots": 6,
+      "resources": [
         {
-          "id": "florence",
-          "name": "Florence",
-          "lonLat": [
-            11.25,
-            43.77
-          ],
-          "pop": 139300,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Florentia, margravial seat on the Arno"
+          "id": "wool",
+          "richness": 3
         },
         {
-          "id": "fiesole",
-          "name": "Fiesole",
-          "lonLat": [
-            11.3,
-            43.81
-          ],
-          "pop": 20900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 3
-            }
-          ],
-          "note": "Etruscan hill town above Florence"
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -75,133 +50,72 @@
       "id": "mugello",
       "name": "Mugello",
       "terrain": "hills",
-      "capital": "borgo-san-lorenzo",
-      "towns": [
-        {
-          "id": "borgo-san-lorenzo",
-          "name": "Borgo San Lorenzo",
-          "lonLat": [
-            11.38,
-            43.96
-          ],
-          "pop": 13900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Mugello"
-        }
+      "seat": [
+        11.38,
+        43.96
       ],
-      "landmarks": []
+      "pop": 13900,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "pistoia",
       "name": "Pistoia",
       "terrain": "hills",
-      "capital": "pistoia",
-      "towns": [
+      "seat": [
+        10.92,
+        43.93
+      ],
+      "pop": 69700,
+      "slots": 5,
+      "resources": [
         {
-          "id": "pistoia",
-          "name": "Pistoia",
-          "lonLat": [
-            10.92,
-            43.93
-          ],
-          "pop": 41800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Bishop's city under the Apennines"
+          "id": "iron",
+          "richness": 3
         },
         {
-          "id": "prato",
-          "name": "Prato",
-          "lonLat": [
-            11.1,
-            43.88
-          ],
-          "pop": 27900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Bisenzio valley"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "valdelsa",
       "name": "Val d'Elsa",
       "terrain": "hills",
-      "capital": "empoli",
-      "towns": [
+      "seat": [
+        10.95,
+        43.72
+      ],
+      "pop": 31000,
+      "slots": 4,
+      "resources": [
         {
-          "id": "empoli",
-          "name": "Empoli",
-          "lonLat": [
-            10.95,
-            43.72
-          ],
-          "pop": 24000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 3
-            }
-          ],
-          "note": "Arno crossing"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "vinci",
-          "name": "Vinci",
-          "lonLat": [
-            10.93,
-            43.78
-          ],
-          "pop": 7000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 3
-            }
-          ],
-          "note": "Hill villages"
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "olive-oil",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

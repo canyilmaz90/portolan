@@ -3,105 +3,57 @@
   "id": "portuguese-atlantic",
   "name": "Atlantic Islands",
   "holder": "portugal",
-  "capital": "faial",
+  "capital": "azores",
   "counties": [
     {
       "id": "azores",
       "name": "Azores",
       "terrain": "hills",
-      "capital": "faial",
-      "towns": [
-        {
-          "id": "faial",
-          "name": "Horta",
-          "lonLat": [
-            -28.635,
-            38.525
-          ],
-          "pop": 100,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Uninhabited volcanic islands, charted by Arab geographers"
-        },
-        {
-          "id": "sao-miguel",
-          "name": "Ponta Delgada",
-          "lonLat": [
-            -25.67,
-            37.745
-          ],
-          "pop": 100,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Uninhabited volcanic island"
-        },
-        {
-          "id": "terceira",
-          "name": "Angra do Heroísmo",
-          "lonLat": [
-            -27.22,
-            38.65
-          ],
-          "pop": 100,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Uninhabited island"
-        }
+      "seat": [
+        -28.635,
+        38.525
       ],
-      "landmarks": []
+      "pop": 300,
+      "slots": 5,
+      "port": [
+        -28.635,
+        38.525
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "madeira",
       "name": "Madeira",
       "terrain": "mountains",
-      "capital": "funchal",
-      "towns": [
-        {
-          "id": "funchal",
-          "name": "Funchal",
-          "lonLat": [
-            -16.91,
-            32.65
-          ],
-          "pop": 100,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            },
-            {
-              "id": "sugar",
-              "richness": 5
-            }
-          ],
-          "note": "Uninhabited island of laurel forest"
-        }
+      "seat": [
+        -16.91,
+        32.65
       ],
-      "landmarks": []
+      "pop": 100,
+      "slots": 3,
+      "port": [
+        -16.91,
+        32.65
+      ],
+      "resources": [
+        {
+          "id": "sugar",
+          "richness": 5
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

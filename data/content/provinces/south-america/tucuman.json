@@ -3,117 +3,46 @@
   "id": "tucuman",
   "name": "Tucumán",
   "holder": "inca",
-  "capital": "san-salvador-de-jujuy",
+  "capital": "jujuy",
   "counties": [
     {
       "id": "catamarca",
       "name": "Catamarca",
       "terrain": "mountains",
-      "capital": "catamarca",
-      "towns": [
+      "seat": [
+        -65.78,
+        -28.47
+      ],
+      "pop": 26800,
+      "slots": 7,
+      "resources": [
         {
-          "id": "santa-maria-argentina",
-          "name": "Santa María",
-          "lonLat": [
-            -66,
-            -26.7
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Santa María culture"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "catamarca",
-          "name": "Catamarca",
-          "lonLat": [
-            -65.78,
-            -28.47
-          ],
-          "pop": 6300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "cotton",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Valley of the Aguada culture"
+          "id": "copper",
+          "richness": 3
         },
         {
-          "id": "belen-argentina",
-          "name": "Belén",
-          "lonLat": [
-            -67.03,
-            -27.65
-          ],
-          "pop": 6300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Copper-working Andean valleys"
+          "id": "stone",
+          "richness": 3
         },
         {
-          "id": "andalgala",
-          "name": "Andalgalá",
-          "lonLat": [
-            -66.32,
-            -27.58
-          ],
-          "pop": 4700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ]
+          "id": "cotton",
+          "richness": 2
         },
         {
-          "id": "antofagasta-de-la-sierra",
-          "name": "Antofagasta de la Sierra",
-          "lonLat": [
-            -67.4,
-            -26.07
-          ],
-          "pop": 1600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Obsidian from the puna"
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "wool",
+          "richness": 2
+        },
+        {
+          "id": "gold",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -133,109 +62,32 @@
       "id": "jujuy",
       "name": "Jujuy",
       "terrain": "mountains",
-      "capital": "san-salvador-de-jujuy",
-      "towns": [
+      "seat": [
+        -65.3,
+        -24.19
+      ],
+      "pop": 31600,
+      "slots": 8,
+      "resources": [
         {
-          "id": "humahuaca",
-          "name": "Humahuaca",
-          "lonLat": [
-            -65.35,
-            -23.2
-          ],
-          "pop": 9500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Quebrada terraces and caravan trade"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "tilcara",
-          "name": "Tilcara",
-          "lonLat": [
-            -65.37,
-            -23.58
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "san-salvador-de-jujuy",
-          "name": "San Salvador de Jujuy",
-          "lonLat": [
-            -65.3,
-            -24.19
-          ],
-          "pop": 6300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Ocloya and Omaguaca valleys"
+          "id": "wool",
+          "richness": 3
         },
         {
-          "id": "abra-pampa",
-          "name": "Abra Pampa",
-          "lonLat": [
-            -65.7,
-            -22.72
-          ],
-          "pop": 4700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "stone",
+          "richness": 2
         },
         {
-          "id": "la-quiaca",
-          "name": "La Quiaca",
-          "lonLat": [
-            -65.6,
-            -22.1
-          ],
-          "pop": 3200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "silver",
-              "richness": 1
-            }
-          ]
+          "id": "silver",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -255,89 +107,40 @@
       "id": "la-rioja-argentina",
       "name": "La Rioja",
       "terrain": "mountains",
-      "capital": "la-rioja-argentina",
-      "towns": [
+      "seat": [
+        -66.86,
+        -29.41
+      ],
+      "pop": 15800,
+      "slots": 6,
+      "resources": [
         {
-          "id": "la-rioja-argentina",
-          "name": "La Rioja",
-          "lonLat": [
-            -66.86,
-            -29.41
-          ],
-          "pop": 4700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Diaguita Aguada valleys"
+          "id": "silver",
+          "richness": 3
         },
         {
-          "id": "chilecito",
-          "name": "Chilecito",
-          "lonLat": [
-            -67.5,
-            -29.16
-          ],
-          "pop": 4700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 2
-            },
-            {
-              "id": "silver",
-              "richness": 3
-            }
-          ],
-          "note": "Famatina's gold and silver"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "chamical",
-          "name": "Chamical",
-          "lonLat": [
-            -66.31,
-            -30.36
-          ],
-          "pop": 3200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ]
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "villa-union",
-          "name": "Villa Unión",
-          "lonLat": [
-            -67.5,
-            -29.31
-          ],
-          "pop": 3200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ]
+          "id": "gold",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -357,222 +160,71 @@
       "id": "salta",
       "name": "Salta",
       "terrain": "mountains",
-      "capital": "salta",
-      "towns": [
-        {
-          "id": "salta",
-          "name": "Salta",
-          "lonLat": [
-            -65.41,
-            -24.79
-          ],
-          "pop": 9500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Lerma valley"
-        },
-        {
-          "id": "cafayate",
-          "name": "Cafayate",
-          "lonLat": [
-            -65.98,
-            -26.07
-          ],
-          "pop": 6300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "metan",
-          "name": "Metán",
-          "lonLat": [
-            -64.97,
-            -25.5
-          ],
-          "pop": 4700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "cachi",
-          "name": "Cachi",
-          "lonLat": [
-            -66.17,
-            -25.12
-          ],
-          "pop": 4700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "san-antonio-de-los-cobres",
-          "name": "San Antonio de los Cobres",
-          "lonLat": [
-            -66.32,
-            -24.22
-          ],
-          "pop": 1600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 4
-            },
-            {
-              "id": "copper",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -65.41,
+        -24.79
       ],
-      "landmarks": []
+      "pop": 26800,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "salt",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "maize",
+          "richness": 2
+        },
+        {
+          "id": "copper",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "tucuman",
       "name": "Tucumán",
       "terrain": "plains",
-      "capital": "san-miguel-de-tucuman",
-      "towns": [
-        {
-          "id": "san-miguel-de-tucuman",
-          "name": "San Miguel de Tucumán",
-          "lonLat": [
-            -65.22,
-            -26.82
-          ],
-          "pop": 9500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Foothill plain of the Tafí and Candelaria cultures"
-        },
-        {
-          "id": "tafi-del-valle",
-          "name": "Tafí del Valle",
-          "lonLat": [
-            -65.68,
-            -26.85
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Menhirs and terraced fields"
-        },
-        {
-          "id": "monteros",
-          "name": "Monteros",
-          "lonLat": [
-            -65.5,
-            -27.17
-          ],
-          "pop": 4700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "concepcion-argentina",
-          "name": "Concepción",
-          "lonLat": [
-            -65.6,
-            -27.34
-          ],
-          "pop": 4700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "aguilares-argentina",
-          "name": "Aguilares",
-          "lonLat": [
-            -65.62,
-            -27.43
-          ],
-          "pop": 3200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -65.22,
+        -26.82
       ],
-      "landmarks": []
+      "pop": 30000,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "maize",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

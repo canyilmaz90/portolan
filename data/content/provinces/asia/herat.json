@@ -9,108 +9,32 @@
       "id": "badghis",
       "name": "Badghis",
       "terrain": "steppe",
-      "capital": "qala-i-naw",
-      "towns": [
+      "seat": [
+        63.13,
+        34.99
+      ],
+      "pop": 42700,
+      "slots": 7,
+      "resources": [
         {
-          "id": "qala-i-naw",
-          "name": "Qala-i-Naw",
-          "lonLat": [
-            63.13,
-            34.99
-          ],
-          "pop": 14000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Bādghīs, pistachio woods and Turkmen pastures"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "bala-murghab",
-          "name": "Bala Murghab",
-          "lonLat": [
-            63.35,
-            35.58
-          ],
-          "pop": 10500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 3
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "ghormach",
-          "name": "Ghormach",
-          "lonLat": [
-            63.89,
-            35.78
-          ],
-          "pop": 7000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "wool",
+          "richness": 3
         },
         {
-          "id": "muqur-badghis",
-          "name": "Muqur Badghis",
-          "lonLat": [
-            63.9,
-            34.8
-          ],
-          "pop": 5600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "jawand",
-          "name": "Jawand",
-          "lonLat": [
-            63.2,
-            34.7
-          ],
-          "pop": 5600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 1
-            }
-          ]
+          "id": "stone",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -130,108 +54,32 @@
       "id": "farah",
       "name": "Farah",
       "terrain": "steppe",
-      "capital": "farah",
-      "towns": [
+      "seat": [
+        62.11,
+        32.37
+      ],
+      "pop": 33600,
+      "slots": 7,
+      "resources": [
         {
-          "id": "farah",
-          "name": "Farah",
-          "lonLat": [
-            62.11,
-            32.37
-          ],
-          "pop": 14000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Farah, with its old citadel on the road to Zaranj"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "anar-dara",
-          "name": "Anar Dara",
-          "lonLat": [
-            61.65,
-            32.75
-          ],
-          "pop": 5600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "purchaman",
-          "name": "Purchaman",
-          "lonLat": [
-            62.05,
-            32.025
-          ],
-          "pop": 5600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "bakwa",
-          "name": "Bakwa",
-          "lonLat": [
-            62.4,
-            32.5
-          ],
-          "pop": 4200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ]
+          "id": "wool",
+          "richness": 2
         },
         {
-          "id": "lash-e-juwayn",
-          "name": "Lash-e Juwayn",
-          "lonLat": [
-            61.65,
-            31.72
-          ],
-          "pop": 4200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ]
+          "id": "fish",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -251,109 +99,32 @@
       "id": "ghor",
       "name": "Ghor",
       "terrain": "mountains",
-      "capital": "chaghcharan",
-      "towns": [
+      "seat": [
+        65.25,
+        34.52
+      ],
+      "pop": 30100,
+      "slots": 7,
+      "resources": [
         {
-          "id": "firuzkoh",
-          "name": "Firuzkoh",
-          "lonLat": [
-            64.52,
-            34.4
-          ],
-          "pop": 10500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "silver",
-              "richness": 2
-            }
-          ],
-          "note": "Fīrūzkūh/Jam, in the Ghurid heartland, rich in iron and silver"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "chaghcharan",
-          "name": "Chaghcharan",
-          "lonLat": [
-            65.25,
-            34.52
-          ],
-          "pop": 7000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Ghur, a land of hill forts and mountain tribes"
+          "id": "iron",
+          "richness": 3
         },
         {
-          "id": "taywara",
-          "name": "Taywara",
-          "lonLat": [
-            63.7,
-            33.6
-          ],
-          "pop": 4200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 1
-            }
-          ]
+          "id": "wool",
+          "richness": 2
         },
         {
-          "id": "shahrak",
-          "name": "Shahrak",
-          "lonLat": [
-            65.25,
-            33.9
-          ],
-          "pop": 4200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ]
+          "id": "silver",
+          "richness": 2
         },
         {
-          "id": "pasaband",
-          "name": "Pasaband",
-          "lonLat": [
-            64.8,
-            33.7
-          ],
-          "pop": 4200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ]
+          "id": "stone",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -373,125 +144,57 @@
       "id": "ghoryan",
       "name": "Ghoryan",
       "terrain": "plains",
-      "capital": "ghoryan",
-      "towns": [
+      "seat": [
+        61.5,
+        34.35
+      ],
+      "pop": 18900,
+      "slots": 4,
+      "resources": [
         {
-          "id": "ghoryan",
-          "name": "Ghoryan",
-          "lonLat": [
-            61.5,
-            34.35
-          ],
-          "pop": 10500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "kohsan",
-          "name": "Kohsan",
-          "lonLat": [
-            61.25,
-            34.65
-          ],
-          "pop": 8400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "herat",
       "name": "Herat",
       "terrain": "plains",
-      "capital": "herat",
-      "towns": [
+      "seat": [
+        62.2,
+        34.35
+      ],
+      "pop": 111900,
+      "slots": 8,
+      "resources": [
         {
-          "id": "herat",
-          "name": "Herat",
-          "lonLat": [
-            62.2,
-            34.35
-          ],
-          "pop": 83900,
-          "slots": 9,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            },
-            {
-              "id": "horses",
-              "richness": 1
-            }
-          ],
-          "note": "Hariw, the pearl of Khorasan on the Hari Rud"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "guzara",
-          "name": "Guzara",
-          "lonLat": [
-            62.12,
-            34.32
-          ],
-          "pop": 17500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ]
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "karukh",
-          "name": "Karukh",
-          "lonLat": [
-            62.58,
-            34.5
-          ],
-          "pop": 10500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "wine",
+          "richness": 2
+        },
+        {
+          "id": "silk",
+          "richness": 2
+        },
+        {
+          "id": "horses",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -521,64 +224,47 @@
       "id": "obeh",
       "name": "Obeh",
       "terrain": "plains",
-      "capital": "obe",
-      "towns": [
-        {
-          "id": "obe",
-          "name": "Obe",
-          "lonLat": [
-            63.1,
-            34.37
-          ],
-          "pop": 10500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        63.1,
+        34.37
       ],
-      "landmarks": []
+      "pop": 10500,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "shindand",
       "name": "Shindand",
       "terrain": "plains",
-      "capital": "shindand",
-      "towns": [
-        {
-          "id": "shindand",
-          "name": "Shindand",
-          "lonLat": [
-            62.15,
-            33.3
-          ],
-          "pop": 14000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 1
-            }
-          ],
-          "note": "Sabzawar, a rich fort town of the south"
-        }
+      "seat": [
+        62.15,
+        33.3
       ],
-      "landmarks": []
+      "pop": 14000,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "horses",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

@@ -9,91 +9,48 @@
       "id": "baden-austria",
       "name": "Baden",
       "terrain": "plains",
-      "capital": "baden-austria-seat",
-      "towns": [
-        {
-          "id": "baden-austria-seat",
-          "name": "Baden",
-          "lonLat": [
-            16.16,
-            48.02
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        16.16,
+        48.02
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "hollabrunn",
       "name": "Hollabrunn",
       "terrain": "plains",
-      "capital": "hollabrunn-seat",
-      "towns": [
-        {
-          "id": "hollabrunn-seat",
-          "name": "Hollabrunn",
-          "lonLat": [
-            16.15,
-            48.54
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        16.15,
+        48.54
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "krems",
       "name": "Krems",
       "terrain": "plains",
-      "capital": "krems",
-      "towns": [
+      "seat": [
+        15.61,
+        48.41
+      ],
+      "pop": 82600,
+      "slots": 5,
+      "resources": [
         {
-          "id": "krems",
-          "name": "Krems",
-          "lonLat": [
-            15.61,
-            48.41
-          ],
-          "pop": 41300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Wachau vineyards and Danube trade"
+          "id": "wine",
+          "richness": 4
         },
         {
-          "id": "tulln",
-          "name": "Tulln",
-          "lonLat": [
-            16.05,
-            48.33
-          ],
-          "pop": 41300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Old Roman Comagena on the Danube"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -113,188 +70,125 @@
       "id": "melk",
       "name": "Melk",
       "terrain": "plains",
-      "capital": "melk",
-      "towns": [
-        {
-          "id": "melk",
-          "name": "Melk",
-          "lonLat": [
-            15.33,
-            48.23
-          ],
-          "pop": 35700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 1
-            }
-          ],
-          "note": "Babenberg seat on its rock above the Danube"
-        }
+      "seat": [
+        15.33,
+        48.23
       ],
-      "landmarks": []
+      "pop": 35700,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "scheibbs",
       "name": "Scheibbs",
       "terrain": "hills",
-      "capital": "scheibbs-seat",
-      "towns": [
-        {
-          "id": "scheibbs-seat",
-          "name": "Scheibbs",
-          "lonLat": [
-            15.13,
-            47.99
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        15.13,
+        47.99
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "st-poelten",
       "name": "Sankt Pölten",
       "terrain": "plains",
-      "capital": "st-poelten-seat",
-      "towns": [
-        {
-          "id": "st-poelten-seat",
-          "name": "Sankt Pölten",
-          "lonLat": [
-            15.66,
-            48.2
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        15.66,
+        48.2
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "vienna",
       "name": "Vienna",
       "terrain": "plains",
-      "capital": "vienna",
-      "towns": [
-        {
-          "id": "vienna",
-          "name": "Vienna",
-          "lonLat": [
-            16.37,
-            48.21
-          ],
-          "pop": 95800,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 3
-            }
-          ],
-          "note": "Wenia, a small Danube town on the march of Austria"
-        }
+      "seat": [
+        16.37,
+        48.21
       ],
-      "landmarks": []
+      "pop": 95800,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "waidhofen-thaya",
       "name": "Waidhofen an der Thaya",
       "terrain": "plains",
-      "capital": "waidhofen-thaya-seat",
-      "towns": [
-        {
-          "id": "waidhofen-thaya-seat",
-          "name": "Waidhofen an der Thaya",
-          "lonLat": [
-            15.09,
-            48.81
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        15.09,
+        48.81
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "wiener-neustadt",
       "name": "Wiener Neustadt",
       "terrain": "plains",
-      "capital": "wiener-neustadt",
-      "towns": [
-        {
-          "id": "wiener-neustadt",
-          "name": "Wiener Neustadt",
-          "lonLat": [
-            16.25,
-            47.81
-          ],
-          "pop": 18800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Southern march plain"
-        }
+      "seat": [
+        16.25,
+        47.81
       ],
-      "landmarks": []
+      "pop": 18800,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "zwettl",
       "name": "Zwettl",
       "terrain": "plains",
-      "capital": "zwettl",
-      "towns": [
-        {
-          "id": "zwettl",
-          "name": "Zwettl",
-          "lonLat": [
-            15.17,
-            48.61
-          ],
-          "pop": 30100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Waldviertel forests"
-        }
+      "seat": [
+        15.17,
+        48.61
       ],
-      "landmarks": []
+      "pop": 30100,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

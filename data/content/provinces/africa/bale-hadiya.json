@@ -3,116 +3,26 @@
   "id": "bale-hadiya",
   "name": "Bale and Hadiya",
   "holder": "adal",
-  "capital": "hawassa",
+  "capital": "sidama",
   "counties": [
     {
       "id": "arsi-bale",
       "name": "Arsi and Bale",
       "terrain": "mountains",
-      "capital": "asella",
-      "towns": [
+      "seat": [
+        39.13,
+        7.95
+      ],
+      "pop": 233900,
+      "slots": 8,
+      "resources": [
         {
-          "id": "shashamane",
-          "name": "Shashamane",
-          "lonLat": [
-            38.6,
-            7.2
-          ],
-          "pop": 63800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "asella",
-          "name": "Asella",
-          "lonLat": [
-            39.13,
-            7.95
-          ],
-          "pop": 53200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Arsi highlands"
-        },
-        {
-          "id": "robe",
-          "name": "Robe",
-          "lonLat": [
-            40,
-            7.12
-          ],
-          "pop": 42500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Bale mountain foothills"
-        },
-        {
-          "id": "sheikh-hussein",
-          "name": "Sheikh Hussein",
-          "lonLat": [
-            40.6,
-            7
-          ],
-          "pop": 42500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Shrine town of the Bale Muslims"
-        },
-        {
-          "id": "dodola",
-          "name": "Dodola",
-          "lonLat": [
-            38.99,
-            6.98
-          ],
-          "pop": 31900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -142,249 +52,59 @@
       "id": "jimma",
       "name": "Jimma",
       "terrain": "hills",
-      "capital": "nekemte",
-      "towns": [
-        {
-          "id": "nekemte",
-          "name": "Nekemte",
-          "lonLat": [
-            36.55,
-            9.09
-          ],
-          "pop": 85100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "coffee",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 1
-            }
-          ],
-          "note": "Oromo-land west of the Blue Nile"
-        },
-        {
-          "id": "jimma",
-          "name": "Jimma",
-          "lonLat": [
-            36.83,
-            7.67
-          ],
-          "pop": 63800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "coffee",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Gibe kingdoms of the south-west"
-        },
-        {
-          "id": "agaro",
-          "name": "Agaro",
-          "lonLat": [
-            36.59,
-            7.85
-          ],
-          "pop": 42500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "coffee",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "limmu-genet",
-          "name": "Limmu Genet",
-          "lonLat": [
-            36.95,
-            8.05
-          ],
-          "pop": 31900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "coffee",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "seka",
-          "name": "Seka",
-          "lonLat": [
-            36.67,
-            7.55
-          ],
-          "pop": 31900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "coffee",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        36.55,
+        9.09
       ],
-      "landmarks": []
+      "pop": 255200,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "coffee",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "gold",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "sidama",
       "name": "Sidama",
       "terrain": "hills",
-      "capital": "hawassa",
-      "towns": [
-        {
-          "id": "soddo",
-          "name": "Soddo",
-          "lonLat": [
-            37.735,
-            6.84
-          ],
-          "pop": 63800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Wolayta farmers"
-        },
-        {
-          "id": "hosaena",
-          "name": "Hosaena",
-          "lonLat": [
-            37.85,
-            7.55
-          ],
-          "pop": 63800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Hadiya"
-        },
-        {
-          "id": "butajira",
-          "name": "Butajira",
-          "lonLat": [
-            38.38,
-            8.12
-          ],
-          "pop": 63800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Gurage and Silt'e"
-        },
-        {
-          "id": "wolkite",
-          "name": "Wolkite",
-          "lonLat": [
-            37.78,
-            8.28
-          ],
-          "pop": 53200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "hawassa",
-          "name": "Hawassa",
-          "lonLat": [
-            38.48,
-            7.05
-          ],
-          "pop": 42500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "coffee",
-              "richness": 3
-            }
-          ],
-          "note": "Sidama on Lake Hawassa"
-        },
-        {
-          "id": "yirgalem",
-          "name": "Yirgalem",
-          "lonLat": [
-            38.4,
-            6.75
-          ],
-          "pop": 42500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "coffee",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        38.48,
+        7.05
       ],
-      "landmarks": []
+      "pop": 329600,
+      "slots": 9,
+      "resources": [
+        {
+          "id": "coffee",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

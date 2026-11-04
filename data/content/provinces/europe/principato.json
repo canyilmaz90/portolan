@@ -9,239 +9,94 @@
       "id": "avellino",
       "name": "Avellino",
       "terrain": "hills",
-      "capital": "avellino",
-      "towns": [
-        {
-          "id": "avellino",
-          "name": "Avellino",
-          "lonLat": [
-            14.79,
-            40.91
-          ],
-          "pop": 44900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Abellinum, Irpinian town"
-        },
-        {
-          "id": "ariano",
-          "name": "Ariano Irpino",
-          "lonLat": [
-            15.09,
-            41.15
-          ],
-          "pop": 27100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Byzantine border"
-        },
-        {
-          "id": "lacedonia",
-          "name": "Lacedonia",
-          "lonLat": [
-            15.43,
-            41.05
-          ],
-          "pop": 17800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "High Irpinia"
-        }
+      "seat": [
+        14.79,
+        40.91
       ],
-      "landmarks": []
+      "pop": 89800,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "cilento",
       "name": "Cilento",
       "terrain": "mountains",
-      "capital": "sala-consilina",
-      "towns": [
-        {
-          "id": "sala-consilina",
-          "name": "Sala Consilina",
-          "lonLat": [
-            15.6,
-            40.39
-          ],
-          "pop": 27100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Vallo di Diano"
-        },
-        {
-          "id": "agropoli",
-          "name": "Agropoli",
-          "lonLat": [
-            15.01,
-            40.35
-          ],
-          "pop": 27100,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Cilento coast"
-        },
-        {
-          "id": "sapri",
-          "name": "Sapri",
-          "lonLat": [
-            15.63,
-            40.07
-          ],
-          "pop": 13200,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Gulf of Policastro"
-        }
+      "seat": [
+        15.6,
+        40.39
       ],
-      "landmarks": []
+      "pop": 67400,
+      "slots": 5,
+      "port": [
+        15.01,
+        40.35
+      ],
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "olive-oil",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "salerno",
       "name": "Salerno",
       "terrain": "mountains",
-      "capital": "salerno",
-      "towns": [
+      "seat": [
+        14.77,
+        40.68
+      ],
+      "pop": 208900,
+      "slots": 7,
+      "port": [
+        14.595,
+        40.635
+      ],
+      "resources": [
         {
-          "id": "amalfi",
-          "name": "Amalfi",
-          "lonLat": [
-            14.595,
-            40.635
-          ],
-          "pop": 107600,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 1
-            },
-            {
-              "id": "silk",
-              "richness": 1
-            }
-          ],
-          "note": "Maritime republic trading with Byzantium and Egypt"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "salerno",
-          "name": "Salerno",
-          "lonLat": [
-            14.77,
-            40.68
-          ],
-          "pop": 51800,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Lombard principality, with Europe's medical school"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "eboli",
-          "name": "Eboli",
-          "lonLat": [
-            15.06,
-            40.62
-          ],
-          "pop": 27100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Sele plain"
+          "id": "fish",
+          "richness": 2
         },
         {
-          "id": "paestum",
-          "name": "Paestum",
-          "lonLat": [
-            15,
-            40.42
-          ],
-          "pop": 22400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Greek Poseidonia, now malarial"
+          "id": "wine",
+          "richness": 2
+        },
+        {
+          "id": "silk",
+          "richness": 1
         }
       ],
       "landmarks": [

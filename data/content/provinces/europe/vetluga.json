@@ -3,76 +3,32 @@
   "id": "vetluga",
   "name": "Vetluga Forests",
   "holder": null,
-  "capital": "nikolsk",
+  "capital": "shakhunya",
   "counties": [
     {
       "id": "shakhunya",
       "name": "Shakhunya",
       "terrain": "forest",
-      "capital": "nikolsk",
-      "towns": [
-        {
-          "id": "nikolsk",
-          "name": "Nikolsk",
-          "lonLat": [
-            45.45,
-            59.53
-          ],
-          "pop": 9600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "urene",
-          "name": "Urene",
-          "lonLat": [
-            46.4,
-            57.45
-          ],
-          "pop": 9100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "shakhunya",
-          "name": "Shakhunya",
-          "lonLat": [
-            46.62,
-            57.67
-          ],
-          "pop": 9100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        45.45,
+        59.53
       ],
-      "landmarks": []
+      "pop": 27800,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "furs",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

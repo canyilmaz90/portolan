@@ -3,91 +3,63 @@
   "id": "majorca",
   "name": "Kingdom of Majorca",
   "holder": "aragon",
-  "capital": "palma",
+  "capital": "mallorca",
   "counties": [
     {
       "id": "ibiza",
       "name": "Ibiza and Formentera",
       "terrain": "hills",
-      "capital": "ibiza",
-      "towns": [
-        {
-          "id": "ibiza",
-          "name": "Ibiza",
-          "lonLat": [
-            1.44,
-            38.91
-          ],
-          "pop": 33700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Yabisa salt-pans"
-        }
+      "seat": [
+        1.44,
+        38.91
       ],
-      "landmarks": []
+      "pop": 33700,
+      "slots": 3,
+      "port": [
+        1.44,
+        38.91
+      ],
+      "resources": [
+        {
+          "id": "salt",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "mallorca",
       "name": "Mallorca",
       "terrain": "hills",
-      "capital": "palma",
-      "towns": [
+      "seat": [
+        2.65,
+        39.57
+      ],
+      "pop": 56600,
+      "slots": 5,
+      "port": [
+        2.65,
+        39.57
+      ],
+      "resources": [
         {
-          "id": "palma",
-          "name": "Palma",
-          "lonLat": [
-            2.65,
-            39.57
-          ],
-          "pop": 29900,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Madina Mayurqa, pirate base and market"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "inca",
-          "name": "Inca",
-          "lonLat": [
-            2.91,
-            39.72
-          ],
-          "pop": 26700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Mallorcan plain"
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "olive-oil",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -107,54 +79,30 @@
       "id": "menorca",
       "name": "Menorca",
       "terrain": "hills",
-      "capital": "mahon",
-      "towns": [
+      "seat": [
+        4.27,
+        39.89
+      ],
+      "pop": 47000,
+      "slots": 5,
+      "port": [
+        4.27,
+        39.89
+      ],
+      "resources": [
         {
-          "id": "mahon",
-          "name": "Mahón",
-          "lonLat": [
-            4.27,
-            39.89
-          ],
-          "pop": 26700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Port Mahon"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "ciutadella",
-          "name": "Ciutadella",
-          "lonLat": [
-            3.84,
-            40
-          ],
-          "pop": 20300,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Madina Minurqa"
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

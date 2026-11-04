@@ -3,194 +3,83 @@
   "id": "lebanon",
   "name": "Lebanon",
   "holder": "mamluks",
-  "capital": "sidon",
+  "capital": "south-lebanon",
   "counties": [
     {
       "id": "mount-lebanon",
       "name": "Mount Lebanon",
       "terrain": "mountains",
-      "capital": "beirut",
-      "towns": [
+      "seat": [
+        35.5,
+        33.89
+      ],
+      "pop": 50800,
+      "slots": 5,
+      "port": [
+        35.5,
+        33.89
+      ],
+      "resources": [
         {
-          "id": "beirut",
-          "name": "Beirut",
-          "lonLat": [
-            35.5,
-            33.89
-          ],
-          "pop": 33100,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            }
-          ],
-          "note": "Bayrut, ancient port of the law school"
+          "id": "fish",
+          "richness": 2
         },
         {
-          "id": "byblos",
-          "name": "Byblos",
-          "lonLat": [
-            35.65,
-            34.12
-          ],
-          "pop": 17700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Jubayl, ancient Gebal, now a modest port"
+          "id": "silk",
+          "richness": 2
+        },
+        {
+          "id": "olive-oil",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "south-lebanon",
       "name": "South Lebanon",
       "terrain": "hills",
-      "capital": "sidon",
-      "towns": [
+      "seat": [
+        35.37,
+        33.56
+      ],
+      "pop": 121400,
+      "slots": 8,
+      "port": [
+        35.195,
+        33.275
+      ],
+      "resources": [
         {
-          "id": "tyre",
-          "name": "Tyre",
-          "lonLat": [
-            35.195,
-            33.275
-          ],
-          "pop": 44200,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "sugar",
-              "richness": 3
-            },
-            {
-              "id": "dyes",
-              "richness": 2
-            }
-          ],
-          "note": "Sur, Phoenician island port and famous for purple dye"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "sidon",
-          "name": "Sidon",
-          "lonLat": [
-            35.37,
-            33.56
-          ],
-          "pop": 33100,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "sugar",
-              "richness": 3
-            }
-          ],
-          "note": "Saida, Phoenician port on the coast road"
+          "id": "sugar",
+          "richness": 3
         },
         {
-          "id": "nabatieh",
-          "name": "Nabatieh",
-          "lonLat": [
-            35.48,
-            33.38
-          ],
-          "pop": 13300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 3
-            },
-            {
-              "id": "tobacco",
-              "richness": 1
-            }
-          ]
+          "id": "olive-oil",
+          "richness": 3
         },
         {
-          "id": "marjayoun",
-          "name": "Marjayoun",
-          "lonLat": [
-            35.59,
-            33.36
-          ],
-          "pop": 11000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "bint-jbeil",
-          "name": "Bint Jbeil",
-          "lonLat": [
-            35.43,
-            33.12
-          ],
-          "pop": 11000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "jezzine",
-          "name": "Jezzine",
-          "lonLat": [
-            35.58,
-            33.54
-          ],
-          "pop": 8800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ]
+          "id": "dyes",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "tobacco",
+          "richness": 1
         }
       ],
       "landmarks": [

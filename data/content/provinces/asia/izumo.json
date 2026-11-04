@@ -9,120 +9,57 @@
       "id": "iwami",
       "name": "Iwami",
       "terrain": "hills",
-      "capital": "hamada",
-      "towns": [
+      "seat": [
+        132.08,
+        34.9
+      ],
+      "pop": 117500,
+      "slots": 4,
+      "port": [
+        132.08,
+        34.9
+      ],
+      "resources": [
         {
-          "id": "hamada",
-          "name": "Hamada",
-          "lonLat": [
-            132.08,
-            34.9
-          ],
-          "pop": 65300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "silver",
-              "richness": 1
-            }
-          ],
-          "note": "Iwami's coast, silver mines unknown for centuries"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "masuda",
-          "name": "Masuda",
-          "lonLat": [
-            131.85,
-            34.68
-          ],
-          "pop": 52200,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "silver",
+          "richness": 1
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "izumo",
       "name": "Izumo",
       "terrain": "hills",
-      "capital": "izumo",
-      "towns": [
+      "seat": [
+        132.68,
+        35.37
+      ],
+      "pop": 295900,
+      "slots": 6,
+      "port": [
+        132.68,
+        35.37
+      ],
+      "resources": [
         {
-          "id": "izumo",
-          "name": "Izumo",
-          "lonLat": [
-            132.68,
-            35.37
-          ],
-          "pop": 152300,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 3
-            }
-          ],
-          "note": "Izumo Grand Shrine and tatara steelmaking"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "matsue",
-          "name": "Matsue",
-          "lonLat": [
-            133.05,
-            35.47
-          ],
-          "pop": 108800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Lake Shinji"
+          "id": "iron",
+          "richness": 3
         },
         {
-          "id": "oki",
-          "name": "Oki",
-          "lonLat": [
-            133.3,
-            36.2
-          ],
-          "pop": 34800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Island of exiles"
+          "id": "fish",
+          "richness": 3
         }
       ],
       "landmarks": [

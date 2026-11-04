@@ -9,291 +9,96 @@
       "id": "arkhangelsk",
       "name": "Arkhangelsk",
       "terrain": "forest",
-      "capital": "arkhangelsk",
-      "towns": [
-        {
-          "id": "kholmogory",
-          "name": "Kholmogory",
-          "lonLat": [
-            41.15,
-            64.22
-          ],
-          "pop": 12500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 1
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Kolmogory on the Dvina, the Pomors' oldest centre"
-        },
-        {
-          "id": "arkhangelsk",
-          "name": "Arkhangelsk",
-          "lonLat": [
-            40.54,
-            64.54
-          ],
-          "pop": 9300,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Founded 1584; the Northern Dvina's delta, Pomor and Chud land"
-        },
-        {
-          "id": "onega",
-          "name": "Onega",
-          "lonLat": [
-            38.1,
-            63.9
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Pomor salt-boilers and fishers at the Onega's mouth"
-        },
-        {
-          "id": "pinega",
-          "name": "Pinega",
-          "lonLat": [
-            43.405,
-            64.7
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Pinega, Novgorod's fur-tribute land"
-        },
-        {
-          "id": "severodvinsk",
-          "name": "Severodvinsk",
-          "lonLat": [
-            39.83,
-            64.56
-          ],
-          "pop": 6200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Sumsky Posad's shore; salt-boiling and timber"
-        }
+      "seat": [
+        40.54,
+        64.54
       ],
-      "landmarks": []
+      "pop": 43800,
+      "slots": 8,
+      "port": [
+        40.54,
+        64.54
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "furs",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "kargopol",
       "name": "Kargopol",
       "terrain": "forest",
-      "capital": "kargopol",
-      "towns": [
-        {
-          "id": "kargopol",
-          "name": "Kargopol",
-          "lonLat": [
-            38.95,
-            61.5
-          ],
-          "pop": 12500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Kargopol on the Onega, a Novgorod fur and flax land"
-        },
-        {
-          "id": "nyandoma",
-          "name": "Nyandoma",
-          "lonLat": [
-            40.2,
-            61.66
-          ],
-          "pop": 6200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "konosha",
-          "name": "Konosha",
-          "lonLat": [
-            40.25,
-            61
-          ],
-          "pop": 6200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "plesetsk",
-          "name": "Plesetsk",
-          "lonLat": [
-            40.3,
-            62.685
-          ],
-          "pop": 4800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        38.95,
+        61.5
       ],
-      "landmarks": []
+      "pop": 29700,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "flax",
+          "richness": 2
+        },
+        {
+          "id": "furs",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "velsk",
       "name": "Velsk",
       "terrain": "forest",
-      "capital": "velsk",
-      "towns": [
-        {
-          "id": "velsk",
-          "name": "Velsk",
-          "lonLat": [
-            42.1,
-            61.07
-          ],
-          "pop": 9300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Velsk on the Vaga, Novgorod's colonised Dvina land"
-        },
-        {
-          "id": "shenkursk",
-          "name": "Shenkursk",
-          "lonLat": [
-            42.9,
-            62.1
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Fertile Vaga valley"
-        },
-        {
-          "id": "verkhnyaya-toyma",
-          "name": "Verkhnyaya Toyma",
-          "lonLat": [
-            44.8,
-            62.25
-          ],
-          "pop": 4800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        42.1,
+        61.07
       ],
-      "landmarks": []
+      "pop": 22000,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "furs",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

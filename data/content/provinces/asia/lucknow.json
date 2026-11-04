@@ -9,100 +9,65 @@
       "id": "fatehpur",
       "name": "Fatehpur",
       "terrain": "plains",
-      "capital": "fatehpur-seat",
-      "towns": [
-        {
-          "id": "fatehpur-seat",
-          "name": "Fatehpur",
-          "lonLat": [
-            80.97,
-            25.85
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        80.97,
+        25.85
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "kheri",
       "name": "Kheri",
       "terrain": "plains",
-      "capital": "kheri-seat",
-      "towns": [
-        {
-          "id": "kheri-seat",
-          "name": "Kheri",
-          "lonLat": [
-            80.69,
-            28.12
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        80.69,
+        28.12
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "rae-bareli",
       "name": "Rae Bareli",
       "terrain": "plains",
-      "capital": "rae-bareli",
-      "towns": [
-        {
-          "id": "rae-bareli",
-          "name": "Rae Bareli",
-          "lonLat": [
-            81.24,
-            26.23
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            }
-          ],
-          "note": "Sai river farmland"
-        }
+      "seat": [
+        81.24,
+        26.23
       ],
-      "landmarks": []
+      "pop": 220000,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "flax",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "sitapur",
       "name": "Sitapur",
       "terrain": "plains",
-      "capital": "sitapur",
-      "towns": [
+      "seat": [
+        80.68,
+        27.57
+      ],
+      "pop": 193600,
+      "slots": 4,
+      "resources": [
         {
-          "id": "sitapur",
-          "name": "Sitapur",
-          "lonLat": [
-            80.68,
-            27.57
-          ],
-          "pop": 193600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Naimisharanya forest region"
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "rice",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -122,31 +87,22 @@
       "id": "unnao",
       "name": "Unnao",
       "terrain": "plains",
-      "capital": "lucknow",
-      "towns": [
-        {
-          "id": "lucknow",
-          "name": "Lucknow",
-          "lonLat": [
-            80.95,
-            26.85
-          ],
-          "pop": 220000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Lakshmanpur on the Gomti, still a small town"
-        }
+      "seat": [
+        80.95,
+        26.85
       ],
-      "landmarks": []
+      "pop": 220000,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

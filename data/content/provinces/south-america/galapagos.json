@@ -3,67 +3,26 @@
   "id": "galapagos",
   "name": "Galápagos",
   "holder": null,
-  "capital": "puerto-villamil",
+  "capital": "galapagos",
   "counties": [
     {
       "id": "galapagos",
       "name": "Galápagos",
       "terrain": "desert",
-      "capital": "puerto-villamil",
-      "towns": [
+      "seat": [
+        -90.97,
+        -0.95
+      ],
+      "pop": 300,
+      "slots": 5,
+      "port": [
+        -90.97,
+        -0.95
+      ],
+      "resources": [
         {
-          "id": "puerto-villamil",
-          "name": "Puerto Villamil",
-          "lonLat": [
-            -90.97,
-            -0.95
-          ],
-          "pop": 100,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Uninhabited volcanic shore, visited at most by passing rafts"
-        },
-        {
-          "id": "puerto-baquerizo-moreno",
-          "name": "Puerto Baquerizo Moreno",
-          "lonLat": [
-            -89.61,
-            -0.9
-          ],
-          "pop": 100,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Uninhabited island with freshwater"
-        },
-        {
-          "id": "puerto-ayora",
-          "name": "Puerto Ayora",
-          "lonLat": [
-            -90.31,
-            -0.74
-          ],
-          "pop": 100,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Uninhabited bay among cacti and tortoises"
+          "id": "fish",
+          "richness": 1
         }
       ],
       "landmarks": [

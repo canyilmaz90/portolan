@@ -9,28 +9,20 @@
       "id": "ankara",
       "name": "Ankara",
       "terrain": "steppe",
-      "capital": "ankara",
-      "towns": [
+      "seat": [
+        32.85,
+        39.93
+      ],
+      "pop": 21100,
+      "slots": 4,
+      "resources": [
         {
-          "id": "ankara",
-          "name": "Ankara",
-          "lonLat": [
-            32.85,
-            39.93
-          ],
-          "pop": 21100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Ancyra, a fortress town on the old military road"
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -50,27 +42,20 @@
       "id": "beypazari",
       "name": "Beypazarı",
       "terrain": "steppe",
-      "capital": "beypazari",
-      "towns": [
+      "seat": [
+        31.92,
+        40.17
+      ],
+      "pop": 9200,
+      "slots": 3,
+      "resources": [
         {
-          "id": "beypazari",
-          "name": "Beypazarı",
-          "lonLat": [
-            31.92,
-            40.17
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ]
     },
@@ -78,28 +63,20 @@
       "id": "haymana",
       "name": "Haymana",
       "terrain": "steppe",
-      "capital": "polatli",
-      "towns": [
+      "seat": [
+        32.15,
+        39.58
+      ],
+      "pop": 15200,
+      "slots": 3,
+      "resources": [
         {
-          "id": "polatli",
-          "name": "Polatlı",
-          "lonLat": [
-            32.15,
-            39.58
-          ],
-          "pop": 15200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Near Gordion, the Phrygian capital"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -119,28 +96,20 @@
       "id": "cubuk",
       "name": "Çubuk",
       "terrain": "steppe",
-      "capital": "kalecik",
-      "towns": [
+      "seat": [
+        33.41,
+        40.1
+      ],
+      "pop": 9200,
+      "slots": 3,
+      "resources": [
         {
-          "id": "kalecik",
-          "name": "Kalecik",
-          "lonLat": [
-            33.41,
-            40.1
-          ],
-          "pop": 9200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Vineyards under a hill fortress"
+          "id": "wine",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
         }
       ]
     }

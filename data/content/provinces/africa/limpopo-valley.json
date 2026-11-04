@@ -3,152 +3,67 @@
   "id": "limpopo-valley",
   "name": "Limpopo Valley",
   "holder": null,
-  "capital": "mapungubwe",
+  "capital": "venda",
   "counties": [
     {
       "id": "polokwane",
       "name": "Polokwane",
       "terrain": "plateau",
-      "capital": "polokwane",
-      "towns": [
-        {
-          "id": "polokwane",
-          "name": "Polokwane",
-          "lonLat": [
-            29.45,
-            -23.9
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Sotho-Tswana farmers"
-        }
+      "seat": [
+        29.45,
+        -23.9
       ],
-      "landmarks": []
+      "pop": 25500,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "venda",
       "name": "Venda",
       "terrain": "plateau",
-      "capital": "mapungubwe",
-      "towns": [
+      "seat": [
+        29.23,
+        -22.19
+      ],
+      "pop": 121200,
+      "slots": 8,
+      "resources": [
         {
-          "id": "mapungubwe",
-          "name": "Mapungubwe",
-          "lonLat": [
-            29.23,
-            -22.19
-          ],
-          "pop": 42500,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "ivory",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Hilltop capital above the Limpopo, gold-working state"
+          "id": "copper",
+          "richness": 4
         },
         {
-          "id": "tzaneen",
-          "name": "Tzaneen",
-          "lonLat": [
-            30.16,
-            -23.83
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Lowveld foothill farms"
+          "id": "gold",
+          "richness": 3
         },
         {
-          "id": "phalaborwa",
-          "name": "Phalaborwa",
-          "lonLat": [
-            31.14,
-            -23.94
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 4
-            },
-            {
-              "id": "iron",
-              "richness": 3
-            }
-          ],
-          "note": "Smelters of the Lulu mountain"
+          "id": "ivory",
+          "richness": 3
         },
         {
-          "id": "thulamela",
-          "name": "Thulamela",
-          "lonLat": [
-            31.2,
-            -22.78
-          ],
-          "pop": 19100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Stone-walled hill town"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "musina",
-          "name": "Musina",
-          "lonLat": [
-            30.04,
-            -22.34
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Copper-bearing hills"
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [

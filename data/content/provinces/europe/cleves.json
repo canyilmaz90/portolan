@@ -9,165 +9,59 @@
       "id": "duisburg",
       "name": "Duisburg",
       "terrain": "hills",
-      "capital": "duisburg",
-      "towns": [
-        {
-          "id": "duisburg",
-          "name": "Duisburg",
-          "lonLat": [
-            6.76,
-            51.43
-          ],
-          "pop": 59400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Rhine harbor, Ruhr mouth"
-        },
-        {
-          "id": "essen",
-          "name": "Essen",
-          "lonLat": [
-            7.01,
-            51.46
-          ],
-          "pop": 49600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 5
-            }
-          ],
-          "note": "Abbey of noblewomen"
-        },
-        {
-          "id": "werden",
-          "name": "Werden",
-          "lonLat": [
-            7,
-            51.39
-          ],
-          "pop": 39400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Liudger's abbey"
-        }
+      "seat": [
+        6.76,
+        51.43
       ],
-      "landmarks": []
+      "pop": 148400,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "coal",
+          "richness": 5
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "kleve",
       "name": "Kleve",
       "terrain": "plains",
-      "capital": "xanten",
-      "towns": [
-        {
-          "id": "xanten",
-          "name": "Xanten",
-          "lonLat": [
-            6.45,
-            51.66
-          ],
-          "pop": 39400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Saint Victor's town"
-        },
-        {
-          "id": "wesel",
-          "name": "Wesel",
-          "lonLat": [
-            6.62,
-            51.66
-          ],
-          "pop": 19900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Lippe mouth"
-        },
-        {
-          "id": "kleve",
-          "name": "Kleve",
-          "lonLat": [
-            6.14,
-            51.79
-          ],
-          "pop": 19900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Hill castle"
-        },
-        {
-          "id": "moers",
-          "name": "Moers",
-          "lonLat": [
-            6.63,
-            51.45
-          ],
-          "pop": 15800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        6.45,
+        51.66
       ],
-      "landmarks": []
+      "pop": 95000,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

@@ -3,160 +3,42 @@
   "id": "ovamboland",
   "name": "Ovamboland",
   "holder": null,
-  "capital": "ondangwa",
+  "capital": "ovambo-west",
   "counties": [
     {
       "id": "ovambo-west",
       "name": "Ovambo West",
       "terrain": "plains",
-      "capital": "ondangwa",
-      "towns": [
+      "seat": [
+        15.97,
+        -17.92
+      ],
+      "pop": 370200,
+      "slots": 10,
+      "resources": [
         {
-          "id": "ondangwa",
-          "name": "Ondangwa",
-          "lonLat": [
-            15.97,
-            -17.92
-          ],
-          "pop": 85100,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Ovambo chiefdoms and their millet fields"
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "oshakati",
-          "name": "Oshakati",
-          "lonLat": [
-            15.7,
-            -17.79
-          ],
-          "pop": 85100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 4
-            }
-          ],
-          "note": "Ovamboland floodplain"
+          "id": "copper",
+          "richness": 4
         },
         {
-          "id": "ongwediva",
-          "name": "Ongwediva",
-          "lonLat": [
-            15.77,
-            -17.78
-          ],
-          "pop": 63800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Oshana villages"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "outapi",
-          "name": "Outapi",
-          "lonLat": [
-            14.77,
-            -17.5
-          ],
-          "pop": 63800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Ovambo farms and iron"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "oshikango",
-          "name": "Oshikango",
-          "lonLat": [
-            15.89,
-            -17.4
-          ],
-          "pop": 53200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Border farms"
+          "id": "salt",
+          "richness": 3
         },
         {
-          "id": "tsumeb",
-          "name": "Tsumeb",
-          "lonLat": [
-            17.72,
-            -19.25
-          ],
-          "pop": 12800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 4
-            },
-            {
-              "id": "tin",
-              "richness": 1
-            }
-          ],
-          "note": "Ancient copper mining on the Otavi"
-        },
-        {
-          "id": "etosha-pan",
-          "name": "Etosha",
-          "lonLat": [
-            16.5,
-            -18.85
-          ],
-          "pop": 6400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Great salt pan edge"
+          "id": "tin",
+          "richness": 1
         }
       ],
       "landmarks": [

@@ -3,151 +3,63 @@
   "id": "sakalava-coast",
   "name": "Sakalava Coast",
   "holder": null,
-  "capital": "morondava",
+  "capital": "menabe",
   "counties": [
     {
       "id": "boina",
       "name": "Boina",
       "terrain": "jungle",
-      "capital": "mahajanga",
-      "towns": [
-        {
-          "id": "mahajanga",
-          "name": "Mahajanga",
-          "lonLat": [
-            46.32,
-            -15.715
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Bay of Bombetoka, trade from the Gulf"
-        }
+      "seat": [
+        46.32,
+        -15.715
       ],
-      "landmarks": []
+      "pop": 17000,
+      "slots": 3,
+      "port": [
+        46.32,
+        -15.715
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "menabe",
       "name": "Menabe",
       "terrain": "plains",
-      "capital": "morondava",
-      "towns": [
+      "seat": [
+        44.28,
+        -20.28
+      ],
+      "pop": 66100,
+      "slots": 7,
+      "port": [
+        44.28,
+        -20.28
+      ],
+      "resources": [
         {
-          "id": "morondava",
-          "name": "Morondava",
-          "lonLat": [
-            44.28,
-            -20.28
-          ],
-          "pop": 14900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Sakalava coast"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "belo-sur-tsiribihina",
-          "name": "Belo sur Tsiribihina",
-          "lonLat": [
-            44.54,
-            -19.7
-          ],
-          "pop": 12800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Tsiribihina river"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "miandrivazo",
-          "name": "Miandrivazo",
-          "lonLat": [
-            45.46,
-            -19.53
-          ],
-          "pop": 12800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "River valley farms"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "mahabo",
-          "name": "Mahabo",
-          "lonLat": [
-            44.68,
-            -20.38
-          ],
-          "pop": 12800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Sakalava pastures"
-        },
-        {
-          "id": "maintirano",
-          "name": "Maintirano",
-          "lonLat": [
-            44.02,
-            -18.06
-          ],
-          "pop": 12800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 1
-            }
-          ],
-          "note": "West coast fishers"
+          "id": "salt",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -167,22 +79,13 @@
       "id": "sofia-madagascar",
       "name": "Sofia",
       "terrain": "mountains",
-      "capital": "sofia-madagascar-seat",
-      "towns": [
-        {
-          "id": "sofia-madagascar-seat",
-          "name": "Sofia",
-          "lonLat": [
-            48.14,
-            -15.55
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        48.14,
+        -15.55
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

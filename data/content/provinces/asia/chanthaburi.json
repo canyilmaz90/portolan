@@ -9,203 +9,105 @@
       "id": "chachoengsao",
       "name": "Chachoengsao",
       "terrain": "plains",
-      "capital": "chachoengsao",
-      "towns": [
-        {
-          "id": "chachoengsao",
-          "name": "Chachoengsao",
-          "lonLat": [
-            101.07,
-            13.69
-          ],
-          "pop": 34800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        101.07,
+        13.69
       ],
-      "landmarks": []
+      "pop": 34800,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "chanthaburi",
       "name": "Chanthaburi",
       "terrain": "hills",
-      "capital": "chanthaburi",
-      "towns": [
-        {
-          "id": "chanthaburi",
-          "name": "Chanthaburi",
-          "lonLat": [
-            102.1,
-            12.61
-          ],
-          "pop": 26100,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "gems",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Chanthaburi, gem and fruit country"
-        },
-        {
-          "id": "trat",
-          "name": "Trat",
-          "lonLat": [
-            102.51,
-            12.24
-          ],
-          "pop": 17400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "khlung",
-          "name": "Khlung",
-          "lonLat": [
-            102.23,
-            12.46
-          ],
-          "pop": 17400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "gems",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        102.1,
+        12.61
       ],
-      "landmarks": []
+      "pop": 60900,
+      "slots": 6,
+      "port": [
+        102.1,
+        12.61
+      ],
+      "resources": [
+        {
+          "id": "gems",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "chon-buri",
       "name": "Chon Buri",
       "terrain": "hills",
-      "capital": "chonburi",
-      "towns": [
+      "seat": [
+        101,
+        13.36
+      ],
+      "pop": 52200,
+      "slots": 5,
+      "port": [
+        101,
+        13.36
+      ],
+      "resources": [
         {
-          "id": "chonburi",
-          "name": "Chonburi",
-          "lonLat": [
-            101,
-            13.36
-          ],
-          "pop": 31300,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ]
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "rayong",
-          "name": "Rayong",
-          "lonLat": [
-            101.28,
-            12.68
-          ],
-          "pop": 20900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "prachin-buri",
       "name": "Prachin Buri",
       "terrain": "plains",
-      "capital": "prachinburi",
-      "towns": [
+      "seat": [
+        101.37,
+        14.05
+      ],
+      "pop": 60900,
+      "slots": 5,
+      "resources": [
         {
-          "id": "prachinburi",
-          "name": "Prachin Buri",
-          "lonLat": [
-            101.37,
-            14.05
-          ],
-          "pop": 34800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Eastern forests toward Angkor"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "sa-kaeo",
-          "name": "Sa Kaeo",
-          "lonLat": [
-            102.07,
-            13.82
-          ],
-          "pop": 26100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
+          "id": "timber",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

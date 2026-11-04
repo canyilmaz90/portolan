@@ -1,5 +1,5 @@
-// Check data/content/ against the map (consistency.ts): provinces and counties as the map draws them, towns and
-// landmarks on their county's land, ports on the sea, banners and colors. crates/content checks the schema and the
+// Check data/content/ against the map (consistency.ts): provinces and counties as the map draws them, seats, harbors
+// and landmarks on their county's land, harbors on the sea, banners and colors. crates/content checks the schema and the
 // references first; `npm run content:check` runs both.
 // Given province files, it checks only those, so agents writing different provinces at once don't fail on each
 // other's unfinished files.
@@ -23,11 +23,11 @@ const content = contentOf(files);
 const meta = JSON.parse(readFileSync(OUT_META, "utf8")) as MapMeta;
 const topo = JSON.parse(readFileSync(OUT_TOPO(DETAIL_LEVELS.at(-1)!.name), "utf8")) as Topology;
 const { errors, warnings } = contentProblems(content, meta, topo, only.length === 0);
-// Resources no town has yet only matter for the whole world.
+// Resources no county has yet only matter for the whole world.
 if (only.length === 0) for (const w of warnings) console.warn(`warning: ${w}`);
 for (const e of errors) console.error(`error: ${e}`);
 console.log(
   `${errors.length === 0 ? "ok" : "FAILED"} against the map: ${content.provinceIds.length} provinces, ${content.countyIds.length} counties, ` +
-    `${content.townIds.length} towns; ${errors.length} errors${only.length === 0 ? `, ${warnings.length} warnings` : ""}`,
+    `${content.countyIds.filter((c) => content.counties[c]!.port).length} harbors; ${errors.length} errors${only.length === 0 ? `, ${warnings.length} warnings` : ""}`,
 );
 process.exit(errors.length === 0 ? 0 : 1);

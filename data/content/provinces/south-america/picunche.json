@@ -3,208 +3,81 @@
   "id": "picunche",
   "name": "Picunche",
   "holder": null,
-  "capital": "talca",
+  "capital": "maule",
   "counties": [
     {
       "id": "maule",
       "name": "Maule",
       "terrain": "hills",
-      "capital": "talca",
-      "towns": [
-        {
-          "id": "talca",
-          "name": "Talca",
-          "lonLat": [
-            -71.66,
-            -35.43
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 1
-            }
-          ],
-          "note": "Picunche farms of the central valley"
-        },
-        {
-          "id": "curico",
-          "name": "Curicó",
-          "lonLat": [
-            -71.24,
-            -34.98
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "linares-chile",
-          "name": "Linares",
-          "lonLat": [
-            -71.6,
-            -35.85
-          ],
-          "pop": 6300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "constitucion-chile",
-          "name": "Constitución",
-          "lonLat": [
-            -72.41,
-            -35.33
-          ],
-          "pop": 4700,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "cauquenes",
-          "name": "Cauquenes",
-          "lonLat": [
-            -72.32,
-            -35.97
-          ],
-          "pop": 4700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -71.66,
+        -35.43
       ],
-      "landmarks": []
+      "pop": 31500,
+      "slots": 7,
+      "port": [
+        -72.41,
+        -35.33
+      ],
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "wine",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "nuble",
       "name": "Ñuble",
       "terrain": "plains",
-      "capital": "chillan",
-      "towns": [
-        {
-          "id": "chillan",
-          "name": "Chillán",
-          "lonLat": [
-            -72.1,
-            -36.61
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "san-carlos-chile",
-          "name": "San Carlos",
-          "lonLat": [
-            -71.96,
-            -36.42
-          ],
-          "pop": 4700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "quirihue",
-          "name": "Quirihue",
-          "lonLat": [
-            -72.54,
-            -36.28
-          ],
-          "pop": 4000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "cobquecura",
-          "name": "Cobquecura",
-          "lonLat": [
-            -72.79,
-            -36.13
-          ],
-          "pop": 3200,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ]
-        }
+      "seat": [
+        -72.1,
+        -36.61
       ],
-      "landmarks": []
+      "pop": 19800,
+      "slots": 6,
+      "port": [
+        -72.79,
+        -36.13
+      ],
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

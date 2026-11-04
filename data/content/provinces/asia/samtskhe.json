@@ -3,95 +3,30 @@
   "id": "samtskhe",
   "name": "Samtskhe",
   "holder": "samtskhe",
-  "capital": "akhaltsikhe",
+  "capital": "samtskhe",
   "counties": [
     {
       "id": "samtskhe",
       "name": "Samtskhe",
       "terrain": "plateau",
-      "capital": "akhaltsikhe",
-      "towns": [
+      "seat": [
+        43,
+        41.64
+      ],
+      "pop": 30700,
+      "slots": 6,
+      "resources": [
         {
-          "id": "akhaltsikhe",
-          "name": "Akhaltsikhe",
-          "lonLat": [
-            43,
-            41.64
-          ],
-          "pop": 13600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Tmogvi lands on the Potskhovi river"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "borjomi",
-          "name": "Borjomi",
-          "lonLat": [
-            43.4,
-            41.84
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Forest gorge of the Mtkvari"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "aspindza",
-          "name": "Aspindza",
-          "lonLat": [
-            43.25,
-            41.57
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "adigeni",
-          "name": "Adigeni",
-          "lonLat": [
-            42.69,
-            41.68
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -111,48 +46,20 @@
       "id": "adjara",
       "name": "Adjara",
       "terrain": "mountains",
-      "capital": "keda",
-      "towns": [
+      "seat": [
+        41.93,
+        41.6
+      ],
+      "pop": 14800,
+      "slots": 4,
+      "resources": [
         {
-          "id": "keda",
-          "name": "Keda",
-          "lonLat": [
-            41.93,
-            41.6
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "khulo",
-          "name": "Khulo",
-          "lonLat": [
-            42.31,
-            41.64
-          ],
-          "pop": 6900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Highland pastures of the Adjara range"
+          "id": "livestock",
+          "richness": 3
         }
       ]
     },
@@ -160,48 +67,24 @@
       "id": "javakheti",
       "name": "Javakheti",
       "terrain": "plateau",
-      "capital": "akhalkalaki",
-      "towns": [
+      "seat": [
+        43.49,
+        41.4
+      ],
+      "pop": 13600,
+      "slots": 4,
+      "resources": [
         {
-          "id": "akhalkalaki",
-          "name": "Akhalkalaki",
-          "lonLat": [
-            43.49,
-            41.4
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "High plateau pastures"
+          "id": "livestock",
+          "richness": 4
         },
         {
-          "id": "ninotsminda",
-          "name": "Ninotsminda",
-          "lonLat": [
-            43.59,
-            41.27
-          ],
-          "pop": 4400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "horses",
+          "richness": 2
         }
       ],
       "landmarks": [

@@ -3,106 +3,55 @@
   "id": "arunachal",
   "name": "Arunachal Hills",
   "holder": null,
-  "capital": "itanagar",
+  "capital": "kameng",
   "counties": [
     {
       "id": "kameng",
       "name": "Kameng",
       "terrain": "mountains",
-      "capital": "itanagar",
-      "towns": [
-        {
-          "id": "ziro",
-          "name": "Ziro",
-          "lonLat": [
-            93.83,
-            27.55
-          ],
-          "pop": 52800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Apatani valley rice terraces"
-        },
-        {
-          "id": "itanagar",
-          "name": "Itanagar",
-          "lonLat": [
-            93.62,
-            27.08
-          ],
-          "pop": 44000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 1
-            }
-          ],
-          "note": "Ita fort, Dafla foothills"
-        },
-        {
-          "id": "tawang",
-          "name": "Tawang",
-          "lonLat": [
-            91.86,
-            27.59
-          ],
-          "pop": 35200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Monpa valley on the Tibet trade path"
-        }
+      "seat": [
+        93.62,
+        27.08
       ],
-      "landmarks": []
+      "pop": 132000,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "wool",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "lohit",
       "name": "Lohit",
       "terrain": "mountains",
-      "capital": "roing",
-      "towns": [
+      "seat": [
+        95.82,
+        28.15
+      ],
+      "pop": 26400,
+      "slots": 3,
+      "resources": [
         {
-          "id": "roing",
-          "name": "Roing",
-          "lonLat": [
-            95.82,
-            28.15
-          ],
-          "pop": 26400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 1
-            }
-          ],
-          "note": "Idu Mishmi country below Bhismaknagar"
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -122,31 +71,22 @@
       "id": "siang",
       "name": "Siang",
       "terrain": "mountains",
-      "capital": "pasighat",
-      "towns": [
-        {
-          "id": "pasighat",
-          "name": "Pasighat",
-          "lonLat": [
-            95.33,
-            28.07
-          ],
-          "pop": 44000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Adi tribal gateway on the Siang"
-        }
+      "seat": [
+        95.33,
+        28.07
       ],
-      "landmarks": []
+      "pop": 44000,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

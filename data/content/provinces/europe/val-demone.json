@@ -9,160 +9,44 @@
       "id": "catania",
       "name": "Catania",
       "terrain": "plains",
-      "capital": "catania",
-      "towns": [
+      "seat": [
+        15.09,
+        37.5
+      ],
+      "pop": 243100,
+      "slots": 9,
+      "port": [
+        15.09,
+        37.5
+      ],
+      "resources": [
         {
-          "id": "paterno",
-          "name": "Paternò",
-          "lonLat": [
-            14.9,
-            37.57
-          ],
-          "pop": 41000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Batarnu"
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "caltagirone",
-          "name": "Caltagirone",
-          "lonLat": [
-            14.51,
-            37.24
-          ],
-          "pop": 41000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Qalat Ghiran, pottery"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "catania",
-          "name": "Catania",
-          "lonLat": [
-            15.09,
-            37.5
-          ],
-          "pop": 37100,
-          "slots": 6,
-          "port": true,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "sugar",
-              "richness": 2
-            }
-          ],
-          "note": "Balad al-Fil, the city of the elephant"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "acireale",
-          "name": "Acireale",
-          "lonLat": [
-            15.17,
-            37.61
-          ],
-          "pop": 31000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Aci coast"
+          "id": "sugar",
+          "richness": 2
         },
         {
-          "id": "adrano",
-          "name": "Adrano",
-          "lonLat": [
-            14.83,
-            37.66
-          ],
-          "pop": 31000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Adranon"
+          "id": "stone",
+          "richness": 2
         },
         {
-          "id": "randazzo",
-          "name": "Randazzo",
-          "lonLat": [
-            14.95,
-            37.88
-          ],
-          "pop": 31000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Etna slopes"
+          "id": "timber",
+          "richness": 2
         },
         {
-          "id": "lentini",
-          "name": "Lentini",
-          "lonLat": [
-            14.87,
-            37.295
-          ],
-          "pop": 31000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Plain of Lentini"
+          "id": "wine",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -182,70 +66,20 @@
       "id": "enna",
       "name": "Enna",
       "terrain": "plateau",
-      "capital": "enna",
-      "towns": [
+      "seat": [
+        14.28,
+        37.57
+      ],
+      "pop": 174900,
+      "slots": 6,
+      "resources": [
         {
-          "id": "enna",
-          "name": "Enna",
-          "lonLat": [
-            14.28,
-            37.57
-          ],
-          "pop": 102900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Qasr Yani, a fortress at the heart of Sicily"
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "piazza-armerina",
-          "name": "Piazza Armerina",
-          "lonLat": [
-            14.37,
-            37.39
-          ],
-          "pop": 41000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Plaza"
-        },
-        {
-          "id": "troina",
-          "name": "Troina",
-          "lonLat": [
-            14.6,
-            37.78
-          ],
-          "pop": 31000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Mountain town"
+          "id": "livestock",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -265,151 +99,77 @@
       "id": "messina",
       "name": "Messina",
       "terrain": "mountains",
-      "capital": "messina",
-      "towns": [
+      "seat": [
+        15.55,
+        38.19
+      ],
+      "pop": 68100,
+      "slots": 6,
+      "port": [
+        15.55,
+        38.19
+      ],
+      "resources": [
         {
-          "id": "messina",
-          "name": "Messina",
-          "lonLat": [
-            15.55,
-            38.19
-          ],
-          "pop": 37100,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "silk",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Mashsin, silk port at the strait"
+          "id": "silk",
+          "richness": 3
         },
         {
-          "id": "milazzo",
-          "name": "Milazzo",
-          "lonLat": [
-            15.24,
-            38.22
-          ],
-          "pop": 31000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Mylai"
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "taormina",
       "name": "Taormina",
       "terrain": "mountains",
-      "capital": "taormina",
-      "towns": [
+      "seat": [
+        15.29,
+        37.85
+      ],
+      "pop": 113800,
+      "slots": 6,
+      "port": [
+        15.29,
+        37.85
+      ],
+      "resources": [
         {
-          "id": "taormina",
-          "name": "Taormina",
-          "lonLat": [
-            15.29,
-            37.85
-          ],
-          "pop": 41000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Mu'izziyya, last Byzantine city to fall in 902"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "patti",
-          "name": "Patti",
-          "lonLat": [
-            14.97,
-            38.14
-          ],
-          "pop": 31000,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Tyndaris"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "lipari",
-          "name": "Lipari",
-          "lonLat": [
-            14.96,
-            38.47
-          ],
-          "pop": 20900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Aeolian island port"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "cesaro",
-          "name": "Cesarò",
-          "lonLat": [
-            14.72,
-            37.85
-          ],
-          "pop": 20900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Nebrodi forests"
+          "id": "wine",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 2
         }
       ],
       "landmarks": [

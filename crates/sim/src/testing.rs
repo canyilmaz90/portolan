@@ -1,5 +1,5 @@
-//! A tiny world for the sim's tests: three nations (Cora a subject of Alba), five provinces and eight counties, one
-//! town each, and land no one holds. The counties lie in a ring, 100 km apart, with Brem's across a strait from
+//! A tiny world for the sim's tests: three nations (Cora a subject of Alba), five provinces and eight counties of
+//! 100,000 people each, and land no one holds. The counties lie in a ring, 100 km apart, with Brem's across a strait from
 //! Alba's, and an island no land reaches:
 //!
 //!   alba-1 - alba-2 - alba-3 ~ brem-1 - brem-2 - wild-1 - cora-1 - alba-1        isle-1
@@ -74,7 +74,7 @@ pub fn tiny() -> World {
             strait_days: 3,
             siege_days: 30,
             truce_years: 5,
-            town_growth_bp: 3,
+            growth_bp: 3,
             building_growth_bp: 1,
             siege_loss_bp: 100,
             occupation_loss_bp: 30,
@@ -100,7 +100,7 @@ pub fn tiny() -> World {
                 id: "farm".into(),
                 name: "Farm".into(),
                 icon: None,
-                scope: BuildingScope::Town,
+                scope: BuildingScope::County,
                 port: false,
                 era: Era::Renaissance,
                 cost: 12_000,
@@ -120,7 +120,7 @@ pub fn tiny() -> World {
                 id: "walls".into(),
                 name: "Walls".into(),
                 icon: Some("stone-wall".into()),
-                scope: BuildingScope::Town,
+                scope: BuildingScope::County,
                 port: false,
                 era: Era::Renaissance,
                 cost: 20_000,
@@ -207,11 +207,13 @@ pub fn tiny() -> World {
                 name: name_of(id),
                 province: province_of(id),
                 terrain: Terrain::Plains,
-                capital: TownId::new(i),
-                towns: vec![TownId::new(i)],
+                seat: [i as i32 * 1_000_000, 45_000_000],
+                port: None,
+                pop: 100_000,
+                slots: 3,
+                resources: vec![(ResourceId(0), 2)],
                 landmarks: vec![],
                 people: None,
-                pop: 100_000,
                 links: {
                     let mut links: Vec<Link> = LINKS
                         .iter()
@@ -225,21 +227,6 @@ pub fn tiny() -> World {
                     links.sort_by_key(|l| l.to);
                     links
                 },
-            })
-            .collect(),
-        towns: county_ids
-            .iter()
-            .enumerate()
-            .map(|(i, &id)| Town {
-                id: id.into(),
-                name: name_of(id),
-                county: CountyId::new(i),
-                lon_lat: [i as i32 * 1_000_000, 45_000_000],
-                pop: 100_000,
-                slots: 3,
-                port: false,
-                resources: vec![(ResourceId(0), 2)],
-                note: None,
             })
             .collect(),
         landmarks: vec![],

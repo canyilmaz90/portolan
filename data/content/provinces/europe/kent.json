@@ -3,160 +3,50 @@
   "id": "kent",
   "name": "Kent and Sussex",
   "holder": "england",
-  "capital": "canterbury",
+  "capital": "kent",
   "counties": [
     {
       "id": "east-sussex",
       "name": "East Sussex",
       "terrain": "hills",
-      "capital": "hastings",
-      "towns": [
+      "seat": [
+        0.58,
+        50.86
+      ],
+      "pop": 45500,
+      "slots": 9,
+      "port": [
+        0.58,
+        50.86
+      ],
+      "resources": [
         {
-          "id": "lewes",
-          "name": "Lewes",
-          "lonLat": [
-            0.01,
-            50.87
-          ],
-          "pop": 13900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Burh at the South Downs gap"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "hastings",
-          "name": "Hastings",
-          "lonLat": [
-            0.58,
-            50.86
-          ],
-          "pop": 11800,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Fishing town on the Weald coast"
+          "id": "wool",
+          "richness": 3
         },
         {
-          "id": "pevensey",
-          "name": "Pevensey",
-          "lonLat": [
-            0.34,
-            50.82
-          ],
-          "pop": 5900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Roman fort and landing"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "rye",
-          "name": "Rye",
-          "lonLat": [
-            0.73,
-            50.95
-          ],
-          "pop": 4000,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Rother port"
+          "id": "salt",
+          "richness": 3
         },
         {
-          "id": "seaford",
-          "name": "Seaford",
-          "lonLat": [
-            0.105,
-            50.77
-          ],
-          "pop": 4000,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Cuckmere haven"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "battle",
-          "name": "Battle",
-          "lonLat": [
-            0.48,
-            50.91
-          ],
-          "pop": 3100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Hill where Harold fell"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "hailsham",
-          "name": "Hailsham",
-          "lonLat": [
-            0.26,
-            50.86
-          ],
-          "pop": 2800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Pevensey Levels farms"
+          "id": "iron",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -176,202 +66,48 @@
       "id": "kent",
       "name": "Kent",
       "terrain": "plains",
-      "capital": "canterbury",
-      "towns": [
+      "seat": [
+        1.08,
+        51.28
+      ],
+      "pop": 80700,
+      "slots": 11,
+      "port": [
+        1.34,
+        51.28
+      ],
+      "resources": [
         {
-          "id": "sandwich",
-          "name": "Sandwich",
-          "lonLat": [
-            1.34,
-            51.28
-          ],
-          "pop": 15800,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Great trading port of the Wantsum"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "canterbury",
-          "name": "Canterbury",
-          "lonLat": [
-            1.08,
-            51.28
-          ],
-          "pop": 15400,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Cantwaraburh, seat of the archbishops and first see of England"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "rochester",
-          "name": "Rochester",
-          "lonLat": [
-            0.5,
-            51.39
-          ],
-          "pop": 11800,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Hrofesceaster, bishopric and Medway crossing"
+          "id": "salt",
+          "richness": 3
         },
         {
-          "id": "dover",
-          "name": "Dover",
-          "lonLat": [
-            1.31,
-            51.13
-          ],
-          "pop": 9900,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Chalk-cliff gateway to the Channel"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "faversham",
-          "name": "Faversham",
-          "lonLat": [
-            0.89,
-            51.31
-          ],
-          "pop": 8000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Royal manor on the creek"
+          "id": "wool",
+          "richness": 2
         },
         {
-          "id": "maidstone",
-          "name": "Maidstone",
-          "lonLat": [
-            0.52,
-            51.27
-          ],
-          "pop": 5900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Medway market"
+          "id": "stone",
+          "richness": 2
         },
         {
-          "id": "thanet",
-          "name": "Thanet",
-          "lonLat": [
-            1.38,
-            51.38
-          ],
-          "pop": 5900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Island of the Wantsum, landing of Augustine"
+          "id": "fruit",
+          "richness": 2
         },
         {
-          "id": "lympne",
-          "name": "Lympne",
-          "lonLat": [
-            1.02,
-            51.07
-          ],
-          "pop": 4000,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Old Roman Saxon Shore fort"
-        },
-        {
-          "id": "tonbridge",
-          "name": "Tonbridge",
-          "lonLat": [
-            0.27,
-            51.19
-          ],
-          "pop": 4000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Weald edge"
+          "id": "iron",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -391,157 +127,42 @@
       "id": "west-sussex",
       "name": "West Sussex",
       "terrain": "plains",
-      "capital": "chichester",
-      "towns": [
-        {
-          "id": "chichester",
-          "name": "Chichester",
-          "lonLat": [
-            -0.78,
-            50.84
-          ],
-          "pop": 13900,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Cisseceaster, Roman and Saxon burh near the harbour"
-        },
-        {
-          "id": "arundel",
-          "name": "Arundel",
-          "lonLat": [
-            -0.55,
-            50.85
-          ],
-          "pop": 5900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Arun valley"
-        },
-        {
-          "id": "bosham",
-          "name": "Bosham",
-          "lonLat": [
-            -0.87,
-            50.84
-          ],
-          "pop": 5900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Harbor where Canute reputedly ruled the waves"
-        },
-        {
-          "id": "selsey",
-          "name": "Selsey",
-          "lonLat": [
-            -0.79,
-            50.735
-          ],
-          "pop": 5900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Old cathedral of the South Saxons"
-        },
-        {
-          "id": "steyning",
-          "name": "Steyning",
-          "lonLat": [
-            -0.33,
-            50.89
-          ],
-          "pop": 5900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 3
-            }
-          ],
-          "note": "Market on the Adur"
-        },
-        {
-          "id": "horsham",
-          "name": "Horsham",
-          "lonLat": [
-            -0.33,
-            51.06
-          ],
-          "pop": 3100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Wealden hills"
-        },
-        {
-          "id": "worthing",
-          "name": "Worthing",
-          "lonLat": [
-            -0.37,
-            50.81
-          ],
-          "pop": 2400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Fishing hamlet"
-        }
+      "seat": [
+        -0.78,
+        50.84
       ],
-      "landmarks": []
+      "pop": 43000,
+      "slots": 9,
+      "port": [
+        -0.78,
+        50.84
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

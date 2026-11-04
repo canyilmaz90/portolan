@@ -3,88 +3,61 @@
   "id": "jebala",
   "name": "Jebala",
   "holder": "morocco",
-  "capital": "larache",
+  "capital": "chefchaouen",
   "counties": [
     {
       "id": "chefchaouen",
       "name": "Chefchaouen",
       "terrain": "hills",
-      "capital": "larache",
-      "towns": [
+      "seat": [
+        -6.15,
+        35.19
+      ],
+      "pop": 27800,
+      "slots": 5,
+      "port": [
+        -6.15,
+        35.19
+      ],
+      "resources": [
         {
-          "id": "larache",
-          "name": "Larache",
-          "lonLat": [
-            -6.15,
-            35.19
-          ],
-          "pop": 13900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Lixus at the Loukkos mouth"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "ouezzane",
-          "name": "Ouezzane",
-          "lonLat": [
-            -5.58,
-            34.82
-          ],
-          "pop": 13900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "olive-oil",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "tetouan",
       "name": "Tétouan",
       "terrain": "hills",
-      "capital": "tetouan",
-      "towns": [
-        {
-          "id": "tetouan",
-          "name": "Tétouan",
-          "lonLat": [
-            -5.37,
-            35.58
-          ],
-          "pop": 16500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 3
-            }
-          ],
-          "note": "Valley of Tamuda"
-        }
+      "seat": [
+        -5.37,
+        35.58
       ],
-      "landmarks": []
+      "pop": 16500,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "olive-oil",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

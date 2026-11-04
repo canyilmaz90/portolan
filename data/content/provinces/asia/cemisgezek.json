@@ -9,49 +9,24 @@
       "id": "cemisgezek",
       "name": "Çemişgezek",
       "terrain": "mountains",
-      "capital": "cemisgezek",
-      "towns": [
+      "seat": [
+        38.91,
+        39.06
+      ],
+      "pop": 15400,
+      "slots": 4,
+      "resources": [
         {
-          "id": "pertek",
-          "name": "Pertek",
-          "lonLat": [
-            39.32,
-            38.86
-          ],
-          "pop": 8800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "A fortress above the Murat"
+          "id": "fruit",
+          "richness": 2
         },
         {
-          "id": "cemisgezek",
-          "name": "Çemişgezek",
-          "lonLat": [
-            38.91,
-            39.06
-          ],
-          "pop": 6600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Tzamisgazak, an Armenian princely seat"
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
       ]
     },
@@ -59,68 +34,24 @@
       "id": "dersim",
       "name": "Dersim",
       "terrain": "mountains",
-      "capital": "tunceli",
-      "towns": [
+      "seat": [
+        39.55,
+        39.11
+      ],
+      "pop": 24200,
+      "slots": 5,
+      "resources": [
         {
-          "id": "tunceli",
-          "name": "Tunceli",
-          "lonLat": [
-            39.55,
-            39.11
-          ],
-          "pop": 8800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Dersim, a mountain refuge of its own peoples"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "hozat",
-          "name": "Hozat",
-          "lonLat": [
-            39.21,
-            39.11
-          ],
-          "pop": 8800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 2
         },
         {
-          "id": "ovacik",
-          "name": "Ovacık",
-          "lonLat": [
-            39.21,
-            39.36
-          ],
-          "pop": 6600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ]
+          "id": "wool",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -140,27 +71,20 @@
       "id": "kigi",
       "name": "Kiğı",
       "terrain": "mountains",
-      "capital": "kigi",
-      "towns": [
+      "seat": [
+        40.35,
+        39.31
+      ],
+      "pop": 4000,
+      "slots": 3,
+      "resources": [
         {
-          "id": "kigi",
-          "name": "Kiğı",
-          "lonLat": [
-            40.35,
-            39.31
-          ],
-          "pop": 4000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
       ]
     },
@@ -168,27 +92,20 @@
       "id": "mazgirt",
       "name": "Mazgirt",
       "terrain": "mountains",
-      "capital": "nazimiye",
-      "towns": [
+      "seat": [
+        39.83,
+        39.18
+      ],
+      "pop": 6600,
+      "slots": 3,
+      "resources": [
         {
-          "id": "nazimiye",
-          "name": "Nazımiye",
-          "lonLat": [
-            39.83,
-            39.18
-          ],
-          "pop": 6600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ]
     },
@@ -196,28 +113,20 @@
       "id": "capakcur",
       "name": "Çapakçur",
       "terrain": "mountains",
-      "capital": "bingol",
-      "towns": [
+      "seat": [
+        40.5,
+        38.88
+      ],
+      "pop": 13300,
+      "slots": 3,
+      "resources": [
         {
-          "id": "bingol",
-          "name": "Bingöl",
-          "lonLat": [
-            40.5,
-            38.88
-          ],
-          "pop": 13300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "A thousand lakes among the Armenian highlands"
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 2
         }
       ]
     }

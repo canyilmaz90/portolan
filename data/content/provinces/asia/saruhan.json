@@ -9,70 +9,36 @@
       "id": "manisa",
       "name": "Manisa",
       "terrain": "plains",
-      "capital": "manisa",
-      "towns": [
+      "seat": [
+        27.43,
+        38.61
+      ],
+      "pop": 60000,
+      "slots": 6,
+      "port": [
+        26.75,
+        38.67
+      ],
+      "resources": [
         {
-          "id": "manisa",
-          "name": "Manisa",
-          "lonLat": [
-            27.43,
-            38.61
-          ],
-          "pop": 34700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Magnesia under Mount Sipylus"
+          "id": "alum",
+          "richness": 4
         },
         {
-          "id": "turgutlu",
-          "name": "Turgutlu",
-          "lonLat": [
-            27.7,
-            38.5
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "foca",
-          "name": "Foça",
-          "lonLat": [
-            26.75,
-            38.67
-          ],
-          "pop": 9500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "alum",
-              "richness": 4
-            }
-          ],
-          "note": "Old Phocaea, over the alum hills"
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "cotton",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
       ]
     },
@@ -80,49 +46,28 @@
       "id": "akhisar",
       "name": "Akhisar",
       "terrain": "plains",
-      "capital": "akhisar",
-      "towns": [
+      "seat": [
+        27.84,
+        38.92
+      ],
+      "pop": 34700,
+      "slots": 4,
+      "resources": [
         {
-          "id": "akhisar",
-          "name": "Akhisar",
-          "lonLat": [
-            27.84,
-            38.92
-          ],
-          "pop": 22100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Thyatira, among olive groves"
+          "id": "olive-oil",
+          "richness": 3
         },
         {
-          "id": "soma",
-          "name": "Soma",
-          "lonLat": [
-            27.61,
-            39.19
-          ],
-          "pop": 12600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "coal",
-              "richness": 3
-            }
-          ],
-          "note": "Coal under the hills, of no use for centuries yet"
+          "id": "coal",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ]
     },
@@ -130,49 +75,28 @@
       "id": "alasehir",
       "name": "Alaşehir",
       "terrain": "plains",
-      "capital": "alasehir",
-      "towns": [
+      "seat": [
+        28.52,
+        38.35
+      ],
+      "pop": 41000,
+      "slots": 5,
+      "resources": [
         {
-          "id": "salihli",
-          "name": "Salihli",
-          "lonLat": [
-            28.14,
-            38.48
-          ],
-          "pop": 22100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 1
-            }
-          ],
-          "note": "Near Sardis, where the Pactolus washed down gold"
+          "id": "wine",
+          "richness": 3
         },
         {
-          "id": "alasehir",
-          "name": "Alaşehir",
-          "lonLat": [
-            28.52,
-            38.35
-          ],
-          "pop": 18900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Philadelphia, among vineyards"
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "gold",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -192,28 +116,20 @@
       "id": "kula",
       "name": "Kula",
       "terrain": "plains",
-      "capital": "kula-lydia",
-      "towns": [
+      "seat": [
+        28.65,
+        38.55
+      ],
+      "pop": 7000,
+      "slots": 3,
+      "resources": [
         {
-          "id": "kula-lydia",
-          "name": "Kula",
-          "lonLat": [
-            28.65,
-            38.55
-          ],
-          "pop": 7000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Weavers' town in the Lydian lava country"
+          "id": "wool",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
         }
       ]
     }

@@ -9,124 +9,55 @@
       "id": "bar-le-duc",
       "name": "Bar-le-Duc",
       "terrain": "hills",
-      "capital": "bar-le-duc",
-      "towns": [
-        {
-          "id": "bar-le-duc",
-          "name": "Bar-le-Duc",
-          "lonLat": [
-            5.16,
-            48.77
-          ],
-          "pop": 44900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Count's town on the Ornain"
-        },
-        {
-          "id": "saint-mihiel",
-          "name": "Saint-Mihiel",
-          "lonLat": [
-            5.54,
-            48.88
-          ],
-          "pop": 29600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Benedictine abbey on the Meuse"
-        },
-        {
-          "id": "commercy",
-          "name": "Commercy",
-          "lonLat": [
-            5.59,
-            48.76
-          ],
-          "pop": 21900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Meuse castle"
-        }
+      "seat": [
+        5.16,
+        48.77
       ],
-      "landmarks": []
+      "pop": 96400,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "verdun",
       "name": "Verdun",
       "terrain": "hills",
-      "capital": "verdun",
-      "towns": [
+      "seat": [
+        5.38,
+        49.16
+      ],
+      "pop": 81000,
+      "slots": 5,
+      "resources": [
         {
-          "id": "verdun",
-          "name": "Verdun",
-          "lonLat": [
-            5.38,
-            49.16
-          ],
-          "pop": 59100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 1
-            }
-          ],
-          "note": "Imperial bishopric and slave market on the Meuse"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "stenay",
-          "name": "Stenay",
-          "lonLat": [
-            5.19,
-            49.49
-          ],
-          "pop": 21900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Lower Meuse borderland"
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "wine",
+          "richness": 1
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

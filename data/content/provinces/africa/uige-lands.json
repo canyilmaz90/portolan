@@ -9,71 +9,34 @@
       "id": "matamba",
       "name": "Matamba",
       "terrain": "hills",
-      "capital": "matamba-seat",
-      "towns": [
-        {
-          "id": "matamba-seat",
-          "name": "Matamba",
-          "lonLat": [
-            18.18,
-            -11.07
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        18.18,
+        -11.07
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "uige",
       "name": "Uíge",
       "terrain": "plateau",
-      "capital": "uige",
-      "towns": [
+      "seat": [
+        15.05,
+        -7.61
+      ],
+      "pop": 53200,
+      "slots": 5,
+      "resources": [
         {
-          "id": "uige",
-          "name": "Uíge",
-          "lonLat": [
-            15.05,
-            -7.61
-          ],
-          "pop": 31900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "negage",
-          "name": "Negage",
-          "lonLat": [
-            15.27,
-            -7.77
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "fruit",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

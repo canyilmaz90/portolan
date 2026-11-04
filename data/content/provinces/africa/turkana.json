@@ -3,87 +3,26 @@
   "id": "turkana",
   "name": "Turkana",
   "holder": null,
-  "capital": "lodwar",
+  "capital": "turkana",
   "counties": [
     {
       "id": "turkana",
       "name": "Turkana",
       "terrain": "desert",
-      "capital": "lodwar",
-      "towns": [
+      "seat": [
+        35.6,
+        3.12
+      ],
+      "pop": 27700,
+      "slots": 6,
+      "resources": [
         {
-          "id": "lodwar",
-          "name": "Lodwar",
-          "lonLat": [
-            35.6,
-            3.12
-          ],
-          "pop": 10600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Turkwel river"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "kakuma",
-          "name": "Kakuma",
-          "lonLat": [
-            34.87,
-            3.72
-          ],
-          "pop": 6400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "kalokol",
-          "name": "Kalokol",
-          "lonLat": [
-            35.85,
-            3.5
-          ],
-          "pop": 6400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Turkana lakeshore"
-        },
-        {
-          "id": "lokitaung",
-          "name": "Lokitaung",
-          "lonLat": [
-            35.77,
-            4.27
-          ],
-          "pop": 4300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         }
       ],
       "landmarks": [

@@ -3,241 +3,74 @@
   "id": "bahr-el-ghazal",
   "name": "Bahr el Ghazal",
   "holder": null,
-  "capital": "kuajok",
+  "capital": "warrap",
   "counties": [
     {
       "id": "northern-bahr-el-ghazal",
       "name": "Northern Bahr el Ghazal",
       "terrain": "plains",
-      "capital": "aweil",
-      "towns": [
-        {
-          "id": "aweil",
-          "name": "Aweil",
-          "lonLat": [
-            27.4,
-            8.77
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Malual Dinka lands"
-        },
-        {
-          "id": "wanyjok",
-          "name": "Wanyjok",
-          "lonLat": [
-            27.9,
-            9
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "nyamlel",
-          "name": "Nyamlel",
-          "lonLat": [
-            26.6,
-            9
-          ],
-          "pop": 20600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        27.4,
+        8.77
       ],
-      "landmarks": []
+      "pop": 67000,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "warrap",
       "name": "Warrap",
       "terrain": "plains",
-      "capital": "kuajok",
-      "towns": [
-        {
-          "id": "gogrial",
-          "name": "Gogrial",
-          "lonLat": [
-            28.1,
-            8.53
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "kuajok",
-          "name": "Kuajok",
-          "lonLat": [
-            28,
-            8.3
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Dinka cattle camps"
-        },
-        {
-          "id": "tonj",
-          "name": "Tonj",
-          "lonLat": [
-            28.67,
-            7.28
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "turalei",
-          "name": "Turalei",
-          "lonLat": [
-            28.2,
-            8.9
-          ],
-          "pop": 15500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        28,
+        8.3
       ],
-      "landmarks": []
+      "pop": 82500,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "western-bahr-el-ghazal",
       "name": "Western Bahr el Ghazal",
       "terrain": "plains",
-      "capital": "wau",
-      "towns": [
-        {
-          "id": "wau",
-          "name": "Wau",
-          "lonLat": [
-            28,
-            7.7
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 1
-            }
-          ],
-          "note": "Jur river iron country"
-        },
-        {
-          "id": "raja",
-          "name": "Raja",
-          "lonLat": [
-            25.68,
-            8.46
-          ],
-          "pop": 10300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "deim-zubeir",
-          "name": "Deim Zubeir",
-          "lonLat": [
-            26.2,
-            7.7
-          ],
-          "pop": 10300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        28,
+        7.7
       ],
-      "landmarks": []
+      "pop": 41200,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

@@ -3,181 +3,88 @@
   "id": "guanche-canaries",
   "name": "Guanche Canaries",
   "holder": null,
-  "capital": "telde",
+  "capital": "gran-canaria",
   "counties": [
     {
       "id": "gran-canaria",
       "name": "Gran Canaria",
       "terrain": "hills",
-      "capital": "telde",
-      "towns": [
-        {
-          "id": "galdar",
-          "name": "Gáldar",
-          "lonLat": [
-            -15.65,
-            28.15
-          ],
-          "pop": 10200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Guanche seat of the Guanartemes of Gran Canaria"
-        },
-        {
-          "id": "telde",
-          "name": "Telde",
-          "lonLat": [
-            -15.42,
-            27.99
-          ],
-          "pop": 10200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Second Guanche kingdom of Gran Canaria"
-        },
-        {
-          "id": "las-palmas",
-          "name": "Las Palmas",
-          "lonLat": [
-            -15.415,
-            28.12
-          ],
-          "pop": 3800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Fishing coast, not yet a city"
-        }
+      "seat": [
+        -15.42,
+        27.99
       ],
-      "landmarks": []
+      "pop": 24200,
+      "slots": 6,
+      "port": [
+        -15.415,
+        28.12
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "la-palma",
       "name": "La Palma",
       "terrain": "mountains",
-      "capital": "la-palma",
-      "towns": [
-        {
-          "id": "la-palma",
-          "name": "Santa Cruz de La Palma",
-          "lonLat": [
-            -17.765,
-            28.68
-          ],
-          "pop": 5100,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Benahoare"
-        }
+      "seat": [
+        -17.765,
+        28.68
       ],
-      "landmarks": []
+      "pop": 5100,
+      "slots": 3,
+      "port": [
+        -17.765,
+        28.68
+      ],
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "tenerife",
       "name": "Tenerife",
       "terrain": "mountains",
-      "capital": "santa-cruz",
-      "towns": [
+      "seat": [
+        -16.25,
+        28.47
+      ],
+      "pop": 13400,
+      "slots": 5,
+      "port": [
+        -16.25,
+        28.47
+      ],
+      "resources": [
         {
-          "id": "taoro",
-          "name": "La Orotava",
-          "lonLat": [
-            -16.52,
-            28.39
-          ],
-          "pop": 6400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Kingdom of Taoro"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "guimar",
-          "name": "Güímar",
-          "lonLat": [
-            -16.41,
-            28.31
-          ],
-          "pop": 3800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Guanche kingdom"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "santa-cruz",
-          "name": "Santa Cruz de Tenerife",
-          "lonLat": [
-            -16.25,
-            28.47
-          ],
-          "pop": 3200,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Anaga coast"
+          "id": "grain",
+          "richness": 2
         }
       ],
       "landmarks": [

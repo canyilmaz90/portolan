@@ -9,68 +9,24 @@
       "id": "harsin",
       "name": "Harsin",
       "terrain": "mountains",
-      "capital": "kangavar",
-      "towns": [
+      "seat": [
+        47.97,
+        34.5
+      ],
+      "pop": 101600,
+      "slots": 6,
+      "resources": [
         {
-          "id": "kangavar",
-          "name": "Kangavar",
-          "lonLat": [
-            47.97,
-            34.5
-          ],
-          "pop": 39800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Konkobar, with an ancient colonnaded terrace"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "harsin",
-          "name": "Harsin",
-          "lonLat": [
-            47.58,
-            34.27
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "sonqor",
-          "name": "Sonqor",
-          "lonLat": [
-            47.6,
-            34.78
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ]
+          "id": "wool",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -90,48 +46,24 @@
       "id": "kermanshah",
       "name": "Kermanshah",
       "terrain": "mountains",
-      "capital": "kermanshah",
-      "towns": [
+      "seat": [
+        47.06,
+        34.31
+      ],
+      "pop": 136900,
+      "slots": 6,
+      "resources": [
         {
-          "id": "kermanshah",
-          "name": "Kermanshah",
-          "lonLat": [
-            47.06,
-            34.31
-          ],
-          "pop": 110400,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Qirmasin, the Hasanwayhid and Kakuyid seat"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "islamabad-e-gharb",
-          "name": "Islamabad-e Gharb",
-          "lonLat": [
-            46.47,
-            34.11
-          ],
-          "pop": 26500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -151,52 +83,26 @@
       "id": "sarpol",
       "name": "Sarpol-e Zahab",
       "terrain": "mountains",
-      "capital": "sarpol-e-zahab",
-      "towns": [
+      "seat": [
+        45.86,
+        34.46
+      ],
+      "pop": 48600,
+      "slots": 4,
+      "resources": [
         {
-          "id": "sarpol-e-zahab",
-          "name": "Sarpol-e Zahab",
-          "lonLat": [
-            45.86,
-            34.46
-          ],
-          "pop": 26500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Holwan, a big town on the Khorasan road"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "qasr-e-shirin",
-          "name": "Qasr-e Shirin",
-          "lonLat": [
-            45.58,
-            34.51
-          ],
-          "pop": 22100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Sasanian palace town on the Baghdad road"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

@@ -9,126 +9,68 @@
       "id": "khust",
       "name": "Khust",
       "terrain": "mountains",
-      "capital": "khust",
-      "towns": [
+      "seat": [
+        23.3,
+        48.18
+      ],
+      "pop": 17000,
+      "slots": 4,
+      "resources": [
         {
-          "id": "khust",
-          "name": "Khust",
-          "lonLat": [
-            23.3,
-            48.18
-          ],
-          "pop": 9700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "salt",
+          "richness": 4
         },
         {
-          "id": "solotvyno",
-          "name": "Solotvyno",
-          "lonLat": [
-            23.87,
-            48.17
-          ],
-          "pop": 7300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 4
-            }
-          ],
-          "note": "Tisza salt mines"
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "mukachevo",
       "name": "Mukachevo",
       "terrain": "mountains",
-      "capital": "mukachevo",
-      "towns": [
+      "seat": [
+        22.72,
+        48.44
+      ],
+      "pop": 29200,
+      "slots": 4,
+      "resources": [
         {
-          "id": "mukachevo",
-          "name": "Mukachevo",
-          "lonLat": [
-            22.72,
-            48.44
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "wine",
+          "richness": 3
         },
         {
-          "id": "berehove",
-          "name": "Berehove",
-          "lonLat": [
-            22.65,
-            48.2
-          ],
-          "pop": 12200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ]
+          "id": "grain",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "uzhhorod",
       "name": "Uzhhorod",
       "terrain": "mountains",
-      "capital": "uzhhorod",
-      "towns": [
-        {
-          "id": "uzhhorod",
-          "name": "Uzhhorod",
-          "lonLat": [
-            22.3,
-            48.62
-          ],
-          "pop": 19400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Ungvár, gateway to the Pannonian plain"
-        }
+      "seat": [
+        22.3,
+        48.62
       ],
-      "landmarks": []
+      "pop": 19400,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

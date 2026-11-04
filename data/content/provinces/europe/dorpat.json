@@ -9,123 +9,63 @@
       "id": "otepaa",
       "name": "Otepää",
       "terrain": "plains",
-      "capital": "otepaa-seat",
-      "towns": [
-        {
-          "id": "otepaa-seat",
-          "name": "Otepää",
-          "lonLat": [
-            26.23,
-            57.99
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        26.23,
+        57.99
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "tartu",
       "name": "Tartu",
       "terrain": "plains",
-      "capital": "tartu",
-      "towns": [
-        {
-          "id": "tartu",
-          "name": "Tartu",
-          "lonLat": [
-            26.72,
-            58.38
-          ],
-          "pop": 28700,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Tarbatu, Ugandi's stronghold"
-        },
-        {
-          "id": "otepaa",
-          "name": "Otepää",
-          "lonLat": [
-            26.555,
-            58.06
-          ],
-          "pop": 24000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Odenpäh, Ugandi fort"
-        },
-        {
-          "id": "polva",
-          "name": "Põlva",
-          "lonLat": [
-            27.07,
-            58.06
-          ],
-          "pop": 12000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        26.72,
+        58.38
       ],
-      "landmarks": []
+      "pop": 64700,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "flax",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "voru",
       "name": "Võru",
       "terrain": "plains",
-      "capital": "voru",
-      "towns": [
-        {
-          "id": "voru",
-          "name": "Võru",
-          "lonLat": [
-            27.02,
-            57.84
-          ],
-          "pop": 16800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Võrumaa"
-        }
+      "seat": [
+        27.02,
+        57.84
       ],
-      "landmarks": []
+      "pop": 16800,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

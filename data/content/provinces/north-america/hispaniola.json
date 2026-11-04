@@ -3,300 +3,87 @@
   "id": "hispaniola",
   "name": "Hispaniola",
   "holder": null,
-  "capital": "port-au-prince",
+  "capital": "sud-haiti",
   "counties": [
     {
       "id": "artibonite",
       "name": "Artibonite",
       "terrain": "plains",
-      "capital": "gonaives",
-      "towns": [
-        {
-          "id": "dessalines",
-          "name": "Dessalines",
-          "lonLat": [
-            -72.54,
-            19.27
-          ],
-          "pop": 20700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Delta fields of the Artibonite"
-        },
-        {
-          "id": "hinche",
-          "name": "Hinche",
-          "lonLat": [
-            -72.01,
-            19.15
-          ],
-          "pop": 20700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Plateau cacicazgo of Maguá"
-        },
-        {
-          "id": "gonaives",
-          "name": "Gonaïves",
-          "lonLat": [
-            -72.69,
-            19.45
-          ],
-          "pop": 16100,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Taíno coast on the bay"
-        },
-        {
-          "id": "saint-marc-haiti",
-          "name": "Saint-Marc",
-          "lonLat": [
-            -72.69,
-            19.11
-          ],
-          "pop": 13800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Bay of the Artibonite delta"
-        },
-        {
-          "id": "verrettes",
-          "name": "Verrettes",
-          "lonLat": [
-            -72.47,
-            19.05
-          ],
-          "pop": 13800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Villages beside the great river"
-        }
+      "seat": [
+        -72.69,
+        19.45
       ],
-      "landmarks": []
+      "pop": 85100,
+      "slots": 8,
+      "port": [
+        -72.69,
+        19.45
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "maize",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "gold",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "cibao",
       "name": "Cibao",
       "terrain": "plains",
-      "capital": "santiago-dominican-republic",
-      "towns": [
+      "seat": [
+        -70.69,
+        19.45
+      ],
+      "pop": 220400,
+      "slots": 11,
+      "port": [
+        -70.69,
+        19.79
+      ],
+      "resources": [
         {
-          "id": "santiago-dominican-republic",
-          "name": "Santiago",
-          "lonLat": [
-            -70.69,
-            19.45
-          ],
-          "pop": 48200,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 3
-            }
-          ],
-          "note": "Heart of the Cibao in the cacicazgo of Maguá"
+          "id": "maize",
+          "richness": 4
         },
         {
-          "id": "la-vega",
-          "name": "La Vega",
-          "lonLat": [
-            -70.53,
-            19.22
-          ],
-          "pop": 41300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 4
-            },
-            {
-              "id": "gold",
-              "richness": 3
-            }
-          ],
-          "note": "Fertile valley of Maguana's rivals"
+          "id": "gold",
+          "richness": 3
         },
         {
-          "id": "san-francisco-de-macoris",
-          "name": "San Francisco de Macorís",
-          "lonLat": [
-            -70.25,
-            19.3
-          ],
-          "pop": 34400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "cocoa",
-              "richness": 2
-            }
-          ],
-          "note": "Eastern Cibao plain"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "moca-dominican-republic",
-          "name": "Moca",
-          "lonLat": [
-            -70.52,
-            19.39
-          ],
-          "pop": 27500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Cibao farmland"
+          "id": "salt",
+          "richness": 3
         },
         {
-          "id": "puerto-plata",
-          "name": "Puerto Plata",
-          "lonLat": [
-            -70.69,
-            19.79
-          ],
-          "pop": 20700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Northern coast Taíno villages"
+          "id": "cocoa",
+          "richness": 2
         },
         {
-          "id": "cotui",
-          "name": "Cotuí",
-          "lonLat": [
-            -70.15,
-            19.05
-          ],
-          "pop": 20700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Gold-bearing hills"
-        },
-        {
-          "id": "monte-cristi-dominican-republic",
-          "name": "Monte Cristi",
-          "lonLat": [
-            -71.65,
-            19.85
-          ],
-          "pop": 13800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Salt flats of the northwest"
-        },
-        {
-          "id": "samana",
-          "name": "Samaná",
-          "lonLat": [
-            -69.34,
-            19.21
-          ],
-          "pop": 13800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Peninsula of the Macorix"
+          "id": "fruit",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -316,135 +103,40 @@
       "id": "enriquillo",
       "name": "Enriquillo",
       "terrain": "plains",
-      "capital": "barahona",
-      "towns": [
+      "seat": [
+        -71.1,
+        18.21
+      ],
+      "pop": 163000,
+      "slots": 9,
+      "port": [
+        -71.1,
+        18.21
+      ],
+      "resources": [
         {
-          "id": "san-juan-de-la-maguana",
-          "name": "San Juan de la Maguana",
-          "lonLat": [
-            -71.23,
-            18.81
-          ],
-          "pop": 62000,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 4
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Maguana, domain of the cacique Caonabo"
+          "id": "maize",
+          "richness": 4
         },
         {
-          "id": "neiba-dominican-republic",
-          "name": "Neiba",
-          "lonLat": [
-            -71.42,
-            18.48
-          ],
-          "pop": 27500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Valley between mountains"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "las-matas",
-          "name": "Las Matas de Farfán",
-          "lonLat": [
-            -71.52,
-            18.87
-          ],
-          "pop": 27500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Western plain"
+          "id": "salt",
+          "richness": 3
         },
         {
-          "id": "barahona",
-          "name": "Barahona",
-          "lonLat": [
-            -71.1,
-            18.21
-          ],
-          "pop": 20700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Bahoruco coast"
+          "id": "gold",
+          "richness": 2
         },
         {
-          "id": "jimani-dominican-republic",
-          "name": "Jimaní",
-          "lonLat": [
-            -71.85,
-            18.49
-          ],
-          "pop": 13800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Shore of the great salt lake"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "pedernales-dominican-republic",
-          "name": "Pedernales",
-          "lonLat": [
-            -71.74,
-            18.04
-          ],
-          "pop": 11500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Southwestern Bahoruco coast"
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -464,671 +156,161 @@
       "id": "higuey",
       "name": "Higüey",
       "terrain": "plains",
-      "capital": "higuey",
-      "towns": [
-        {
-          "id": "higuey",
-          "name": "Higüey",
-          "lonLat": [
-            -68.71,
-            18.62
-          ],
-          "pop": 41300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Higüey, cacicazgo of Cayacoa"
-        },
-        {
-          "id": "la-romana-dominican-republic",
-          "name": "La Romana",
-          "lonLat": [
-            -68.97,
-            18.43
-          ],
-          "pop": 20700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Mouth of the Chavón river"
-        },
-        {
-          "id": "el-seibo-dominican-republic",
-          "name": "El Seibo",
-          "lonLat": [
-            -69.04,
-            18.77
-          ],
-          "pop": 20700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Eastern forests and plains"
-        },
-        {
-          "id": "hato-mayor-dominican-republic",
-          "name": "Hato Mayor",
-          "lonLat": [
-            -69.25,
-            18.76
-          ],
-          "pop": 20700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Plains of the east"
-        },
-        {
-          "id": "punta-cana",
-          "name": "Punta Cana",
-          "lonLat": [
-            -68.4,
-            18.58
-          ],
-          "pop": 11500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Eastern tip coast"
-        },
-        {
-          "id": "miches",
-          "name": "Miches",
-          "lonLat": [
-            -69.05,
-            18.98
-          ],
-          "pop": 11500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Northeast coast under the Cordillera Oriental"
-        }
+      "seat": [
+        -68.71,
+        18.62
       ],
-      "landmarks": []
+      "pop": 126400,
+      "slots": 8,
+      "port": [
+        -68.97,
+        18.43
+      ],
+      "resources": [
+        {
+          "id": "maize",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "nord-haiti",
       "name": "Nord",
       "terrain": "plains",
-      "capital": "cap-haitien",
-      "towns": [
-        {
-          "id": "cap-haitien",
-          "name": "Cap-Haïtien",
-          "lonLat": [
-            -72.21,
-            19.765
-          ],
-          "pop": 34400,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "Marién, domain of the cacique Guacanagarí"
-        },
-        {
-          "id": "limbe-haiti",
-          "name": "Limbé",
-          "lonLat": [
-            -72.42,
-            19.69
-          ],
-          "pop": 20700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Fertile northern valley"
-        },
-        {
-          "id": "ouanaminthe",
-          "name": "Ouanaminthe",
-          "lonLat": [
-            -71.725,
-            19.55
-          ],
-          "pop": 16100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Massacre river plain"
-        },
-        {
-          "id": "trou-du-nord",
-          "name": "Trou-du-Nord",
-          "lonLat": [
-            -72.02,
-            19.58
-          ],
-          "pop": 16100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Northern plain"
-        },
-        {
-          "id": "fort-liberte",
-          "name": "Fort-Liberté",
-          "lonLat": [
-            -71.84,
-            19.66
-          ],
-          "pop": 13800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Large sheltered bay"
-        },
-        {
-          "id": "plaisance-haiti",
-          "name": "Plaisance",
-          "lonLat": [
-            -72.48,
-            19.6
-          ],
-          "pop": 13800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Hill farms"
-        }
+      "seat": [
+        -72.21,
+        19.765
       ],
-      "landmarks": []
+      "pop": 114900,
+      "slots": 9,
+      "port": [
+        -72.21,
+        19.765
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "maize",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "cotton",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "santo-domingo",
       "name": "Santo Domingo",
       "terrain": "plains",
-      "capital": "santo-domingo-dominican-republic",
-      "towns": [
-        {
-          "id": "bonao-dominican-republic",
-          "name": "Bonao",
-          "lonLat": [
-            -70.275,
-            18.79
-          ],
-          "pop": 34400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "Hills of the Cibao's southern edge"
-        },
-        {
-          "id": "santo-domingo-dominican-republic",
-          "name": "Santo Domingo",
-          "lonLat": [
-            -69.93,
-            18.49
-          ],
-          "pop": 27500,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "Coast of the cacicazgo of Higuayagua"
-        },
-        {
-          "id": "san-cristobal-dominican-republic",
-          "name": "San Cristóbal",
-          "lonLat": [
-            -70.11,
-            18.42
-          ],
-          "pop": 27500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Haina river valley"
-        },
-        {
-          "id": "azua-dominican-republic",
-          "name": "Azua",
-          "lonLat": [
-            -70.73,
-            18.45
-          ],
-          "pop": 27500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Dry plain and coast"
-        },
-        {
-          "id": "bani-dominican-republic",
-          "name": "Baní",
-          "lonLat": [
-            -70.33,
-            18.28
-          ],
-          "pop": 20700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Southern plain coast"
-        },
-        {
-          "id": "monte-plata-dominican-republic",
-          "name": "Monte Plata",
-          "lonLat": [
-            -69.88,
-            18.695
-          ],
-          "pop": 20700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Eastern forest"
-        },
-        {
-          "id": "boca-chica-dominican-republic",
-          "name": "Boca Chica",
-          "lonLat": [
-            -69.61,
-            18.46
-          ],
-          "pop": 11500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Reef-sheltered shore"
-        }
+      "seat": [
+        -69.93,
+        18.49
       ],
-      "landmarks": []
+      "pop": 169800,
+      "slots": 9,
+      "port": [
+        -69.93,
+        18.49
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "maize",
+          "richness": 3
+        },
+        {
+          "id": "gold",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "sud-haiti",
       "name": "Sud",
       "terrain": "plains",
-      "capital": "port-au-prince",
-      "towns": [
-        {
-          "id": "leogane",
-          "name": "Léogâne",
-          "lonLat": [
-            -72.63,
-            18.51
-          ],
-          "pop": 41300,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Xaragua, domain of the cacique Behechio"
-        },
-        {
-          "id": "port-au-prince",
-          "name": "Port-au-Prince",
-          "lonLat": [
-            -72.34,
-            18.54
-          ],
-          "pop": 27500,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "Bay of the Cul-de-Sac plain"
-        },
-        {
-          "id": "les-cayes",
-          "name": "Les Cayes",
-          "lonLat": [
-            -73.75,
-            18.2
-          ],
-          "pop": 27500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "Southern plain"
-        },
-        {
-          "id": "croix-des-bouquets",
-          "name": "Croix-des-Bouquets",
-          "lonLat": [
-            -72.22,
-            18.58
-          ],
-          "pop": 20700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Cul-de-Sac plain by the saline lake"
-        },
-        {
-          "id": "jeremie",
-          "name": "Jérémie",
-          "lonLat": [
-            -74.12,
-            18.64
-          ],
-          "pop": 20700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Tiburon peninsula's west"
-        },
-        {
-          "id": "arcahaie",
-          "name": "Arcahaie",
-          "lonLat": [
-            -72.52,
-            18.78
-          ],
-          "pop": 23000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Northern gulf plains"
-        },
-        {
-          "id": "petit-goave",
-          "name": "Petit-Goâve",
-          "lonLat": [
-            -72.87,
-            18.43
-          ],
-          "pop": 13800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Southern gulf coast"
-        },
-        {
-          "id": "aquin",
-          "name": "Aquin",
-          "lonLat": [
-            -73.4,
-            18.28
-          ],
-          "pop": 25300,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Southern bay"
-        },
-        {
-          "id": "miragoane",
-          "name": "Miragoâne",
-          "lonLat": [
-            -73.12,
-            18.355
-          ],
-          "pop": 13800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Lake and gulf coast"
-        },
-        {
-          "id": "jacmel-haiti",
-          "name": "Jacmel",
-          "lonLat": [
-            -72.53,
-            18.23
-          ],
-          "pop": 13800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Rugged southern coast"
-        }
+      "seat": [
+        -72.34,
+        18.54
       ],
-      "landmarks": []
+      "pop": 227400,
+      "slots": 11,
+      "port": [
+        -72.63,
+        18.51
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "maize",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "cotton",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

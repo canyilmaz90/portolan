@@ -3,137 +3,89 @@
   "id": "zeila-djibouti",
   "name": "Zeila and Djibouti",
   "holder": "adal",
-  "capital": "tadjoura",
+  "capital": "tadjourah",
   "counties": [
     {
       "id": "awash",
       "name": "Awash",
       "terrain": "desert",
-      "capital": "gewane",
-      "towns": [
-        {
-          "id": "gewane",
-          "name": "Gewane",
-          "lonLat": [
-            40.65,
-            10.17
-          ],
-          "pop": 15500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        40.65,
+        10.17
       ],
-      "landmarks": []
+      "pop": 15500,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "dikhil",
       "name": "Dikhil",
       "terrain": "desert",
-      "capital": "dikhil",
-      "towns": [
-        {
-          "id": "dikhil",
-          "name": "Dikhil",
-          "lonLat": [
-            42.37,
-            11.1
-          ],
-          "pop": 10300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        42.37,
+        11.1
       ],
-      "landmarks": []
+      "pop": 10300,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "djibouti",
       "name": "Djibouti",
       "terrain": "desert",
-      "capital": "djibouti",
-      "towns": [
-        {
-          "id": "djibouti",
-          "name": "Djibouti",
-          "lonLat": [
-            43.15,
-            11.59
-          ],
-          "pop": 8300,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Fishing shore"
-        }
+      "seat": [
+        43.15,
+        11.59
       ],
-      "landmarks": []
+      "pop": 8300,
+      "slots": 3,
+      "port": [
+        43.15,
+        11.59
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "tadjourah",
       "name": "Tadjourah",
       "terrain": "desert",
-      "capital": "tadjoura",
-      "towns": [
+      "seat": [
+        42.88,
+        11.79
+      ],
+      "pop": 28900,
+      "slots": 5,
+      "port": [
+        42.88,
+        11.79
+      ],
+      "resources": [
         {
-          "id": "tadjoura",
-          "name": "Tadjoura",
-          "lonLat": [
-            42.88,
-            11.79
-          ],
-          "pop": 20600,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Port of the gulf, a caravan outlet for the highlands"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "obock",
-          "name": "Obock",
-          "lonLat": [
-            43.29,
-            11.97
-          ],
-          "pop": 8300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
+          "id": "salt",
+          "richness": 2
         }
       ],
       "landmarks": [

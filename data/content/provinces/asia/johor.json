@@ -3,265 +3,81 @@
   "id": "johor",
   "name": "Johor",
   "holder": "malacca",
-  "capital": "johor-bahru",
+  "capital": "johor-and-singapore",
   "counties": [
     {
       "id": "johor-and-singapore",
       "name": "Johor and Singapore",
       "terrain": "plains",
-      "capital": "johor-bahru",
-      "towns": [
-        {
-          "id": "singapore",
-          "name": "Temasek",
-          "lonLat": [
-            103.85,
-            1.29
-          ],
-          "pop": 20400,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "tin",
-              "richness": 1
-            }
-          ],
-          "note": "Temasek, a Malay port frequented by Chinese traders"
-        },
-        {
-          "id": "johor-bahru",
-          "name": "Johor Bahru",
-          "lonLat": [
-            103.74,
-            1.46
-          ],
-          "pop": 13600,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Straits of Johor"
-        },
-        {
-          "id": "muar",
-          "name": "Muar",
-          "lonLat": [
-            102.57,
-            2.05
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "River port"
-        },
-        {
-          "id": "batu-pahat",
-          "name": "Batu Pahat",
-          "lonLat": [
-            102.93,
-            1.85
-          ],
-          "pop": 10200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Southwest coast"
-        },
-        {
-          "id": "kluang",
-          "name": "Kluang",
-          "lonLat": [
-            103.32,
-            2.03
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Inland forests"
-        },
-        {
-          "id": "segamat",
-          "name": "Segamat",
-          "lonLat": [
-            102.82,
-            2.51
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Johor's gold hills"
-        },
-        {
-          "id": "mersing",
-          "name": "Mersing",
-          "lonLat": [
-            103.84,
-            2.43
-          ],
-          "pop": 6800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "East coast with Tioman"
-        }
+      "seat": [
+        103.74,
+        1.46
       ],
-      "landmarks": []
+      "pop": 81600,
+      "slots": 9,
+      "port": [
+        103.85,
+        1.29
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "gold",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 2
+        },
+        {
+          "id": "tin",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "riau-islands",
       "name": "Riau Islands",
       "terrain": "jungle",
-      "capital": "tanjung-pinang",
-      "towns": [
-        {
-          "id": "tanjung-pinang",
-          "name": "Tanjung Pinang",
-          "lonLat": [
-            104.45,
-            0.92
-          ],
-          "pop": 8500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "bauxite",
-              "richness": 3
-            }
-          ],
-          "note": "Bintan"
-        },
-        {
-          "id": "batam",
-          "name": "Batam",
-          "lonLat": [
-            104.03,
-            1.13
-          ],
-          "pop": 6800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Orang Laut"
-        },
-        {
-          "id": "karimun",
-          "name": "Karimun",
-          "lonLat": [
-            103.4,
-            1
-          ],
-          "pop": 5100,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 3
-            }
-          ],
-          "note": "Granite"
-        },
-        {
-          "id": "daik",
-          "name": "Daik",
-          "lonLat": [
-            104.62,
-            -0.2
-          ],
-          "pop": 4200,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "tin",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Lingga"
-        }
+      "seat": [
+        104.45,
+        0.92
       ],
-      "landmarks": []
+      "pop": 24600,
+      "slots": 6,
+      "port": [
+        104.45,
+        0.92
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "bauxite",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 3
+        },
+        {
+          "id": "tin",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

@@ -9,149 +9,55 @@
       "id": "arezzo",
       "name": "Arezzo",
       "terrain": "hills",
-      "capital": "arezzo",
-      "towns": [
-        {
-          "id": "arezzo",
-          "name": "Arezzo",
-          "lonLat": [
-            11.88,
-            43.46
-          ],
-          "pop": 62700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 1
-            }
-          ],
-          "note": "Etruscan and Roman city, a bishopric"
-        },
-        {
-          "id": "cortona",
-          "name": "Cortona",
-          "lonLat": [
-            12.01,
-            43.28
-          ],
-          "pop": 20900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Etruscan hilltop"
-        },
-        {
-          "id": "montevarchi",
-          "name": "Montevarchi",
-          "lonLat": [
-            11.57,
-            43.52
-          ],
-          "pop": 13900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Valdarno"
-        }
+      "seat": [
+        11.88,
+        43.46
       ],
-      "landmarks": []
+      "pop": 97500,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "casentino",
       "name": "Casentino",
       "terrain": "hills",
-      "capital": "anghiari",
-      "towns": [
-        {
-          "id": "anghiari",
-          "name": "Anghiari",
-          "lonLat": [
-            12.05,
-            43.54
-          ],
-          "pop": 10100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Tiber valley"
-        },
-        {
-          "id": "poppi",
-          "name": "Poppi",
-          "lonLat": [
-            11.76,
-            43.72
-          ],
-          "pop": 10100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Casentino castle"
-        },
-        {
-          "id": "camaldoli",
-          "name": "Camaldoli",
-          "lonLat": [
-            11.82,
-            43.8
-          ],
-          "pop": 5400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Hermitage in the Casentino forest"
-        }
+      "seat": [
+        12.05,
+        43.54
       ],
-      "landmarks": []
+      "pop": 25600,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

@@ -3,34 +3,26 @@
   "id": "karahisar-sarki",
   "name": "Karahisar-ı Şarki",
   "holder": "ottomans",
-  "capital": "sebinkarahisar",
+  "capital": "karahisar-sarki",
   "counties": [
     {
       "id": "karahisar-sarki",
       "name": "Şebinkarahisar",
       "terrain": "mountains",
-      "capital": "sebinkarahisar",
-      "towns": [
+      "seat": [
+        38.42,
+        40.29
+      ],
+      "pop": 9800,
+      "slots": 3,
+      "resources": [
         {
-          "id": "sebinkarahisar",
-          "name": "Şebinkarahisar",
-          "lonLat": [
-            38.42,
-            40.29
-          ],
-          "pop": 9800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "alum",
-              "richness": 4
-            },
-            {
-              "id": "silver",
-              "richness": 1
-            }
-          ],
-          "note": "Koloneia, black castle above alum mines"
+          "id": "alum",
+          "richness": 4
+        },
+        {
+          "id": "silver",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -50,27 +42,20 @@
       "id": "mesudiye",
       "name": "Hamidiye",
       "terrain": "mountains",
-      "capital": "aybasti",
-      "towns": [
+      "seat": [
+        37.8,
+        40.68
+      ],
+      "pop": 8500,
+      "slots": 3,
+      "resources": [
         {
-          "id": "aybasti",
-          "name": "Aybastı",
-          "lonLat": [
-            37.8,
-            40.68
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ]
     },
@@ -78,27 +63,20 @@
       "id": "susehri",
       "name": "Suşehri",
       "terrain": "plateau",
-      "capital": "susehri",
-      "towns": [
+      "seat": [
+        38.2,
+        40.16
+      ],
+      "pop": 10400,
+      "slots": 3,
+      "resources": [
         {
-          "id": "susehri",
-          "name": "Şuşehri",
-          "lonLat": [
-            38.2,
-            40.16
-          ],
-          "pop": 10400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ]
     }

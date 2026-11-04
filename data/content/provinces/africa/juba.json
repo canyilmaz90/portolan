@@ -3,36 +3,28 @@
   "id": "juba",
   "name": "Juba",
   "holder": "ajuran",
-  "capital": "jilib",
+  "capital": "middle-juba",
   "counties": [
     {
       "id": "middle-juba",
       "name": "Middle Juba",
       "terrain": "plains",
-      "capital": "jilib",
-      "towns": [
-        {
-          "id": "jilib",
-          "name": "Jilib",
-          "lonLat": [
-            42.78,
-            0.49
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        42.78,
+        0.49
       ],
-      "landmarks": []
+      "pop": 21300,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

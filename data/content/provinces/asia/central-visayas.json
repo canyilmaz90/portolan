@@ -9,304 +9,83 @@
       "id": "bohol",
       "name": "Bohol",
       "terrain": "plains",
-      "capital": "bohol-seat",
-      "towns": [
-        {
-          "id": "bohol-seat",
-          "name": "Bohol",
-          "lonLat": [
-            124.21,
-            9.83
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        124.21,
+        9.83
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "cebu",
       "name": "Cebu",
       "terrain": "hills",
-      "capital": "cebu",
-      "towns": [
-        {
-          "id": "cebu",
-          "name": "Cebu",
-          "lonLat": [
-            123.89,
-            10.31
-          ],
-          "pop": 59400,
-          "slots": 6,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Sugbu, a Visayan trading port"
-        },
-        {
-          "id": "mandaue",
-          "name": "Mandaue",
-          "lonLat": [
-            123.94,
-            10.36
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Mactan Channel's north shore"
-        },
-        {
-          "id": "carcar",
-          "name": "Carcar",
-          "lonLat": [
-            123.64,
-            10.11
-          ],
-          "pop": 20400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Southern Cebu"
-        },
-        {
-          "id": "danao",
-          "name": "Danao",
-          "lonLat": [
-            124.03,
-            10.52
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "gold",
-              "richness": 1
-            }
-          ],
-          "note": "Cebu's east coast"
-        },
-        {
-          "id": "toledo-visayas",
-          "name": "Toledo",
-          "lonLat": [
-            123.645,
-            10.375
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Western Cebu's mountains"
-        },
-        {
-          "id": "bogo",
-          "name": "Bogo",
-          "lonLat": [
-            124.055,
-            11.025
-          ],
-          "pop": 15300,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Northern tip of Cebu"
-        }
+      "seat": [
+        123.89,
+        10.31
       ],
-      "landmarks": []
+      "pop": 154600,
+      "slots": 9,
+      "port": [
+        123.89,
+        10.31
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "gold",
+          "richness": 2
+        },
+        {
+          "id": "rice",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "copper",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "negros",
       "name": "Negros",
       "terrain": "plains",
-      "capital": "bacolod",
-      "towns": [
-        {
-          "id": "bacolod",
-          "name": "Bacolod",
-          "lonLat": [
-            122.95,
-            10.68
-          ],
-          "pop": 33900,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Negros Occidental's plain"
-        },
-        {
-          "id": "dumaguete",
-          "name": "Dumaguete",
-          "lonLat": [
-            123.31,
-            9.31
-          ],
-          "pop": 25500,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Negros Oriental harbor"
-        },
-        {
-          "id": "silay",
-          "name": "Silay",
-          "lonLat": [
-            122.975,
-            10.8
-          ],
-          "pop": 20400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Northern shore"
-        },
-        {
-          "id": "kabankalan",
-          "name": "Kabankalan",
-          "lonLat": [
-            122.82,
-            9.99
-          ],
-          "pop": 20400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Southwest Negros"
-        },
-        {
-          "id": "bayawan",
-          "name": "Bayawan",
-          "lonLat": [
-            122.8,
-            9.37
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Southern coast"
-        },
-        {
-          "id": "sipalay",
-          "name": "Sipalay",
-          "lonLat": [
-            122.405,
-            9.745
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Southwestern Negros"
-        }
+      "seat": [
+        122.95,
+        10.68
       ],
-      "landmarks": []
+      "pop": 122300,
+      "slots": 9,
+      "port": [
+        122.95,
+        10.68
+      ],
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "copper",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

@@ -9,377 +9,104 @@
       "id": "gabu",
       "name": "Gabú",
       "terrain": "plains",
-      "capital": "gabu",
-      "towns": [
-        {
-          "id": "gabu",
-          "name": "Gabú",
-          "lonLat": [
-            -14.22,
-            12.28
-          ],
-          "pop": 30900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Kaabu, the Mandinka kingdom of the south"
-        },
-        {
-          "id": "kansala",
-          "name": "Kansala",
-          "lonLat": [
-            -14.3,
-            12.35
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Kaabu's capital"
-        },
-        {
-          "id": "bafata",
-          "name": "Bafatá",
-          "lonLat": [
-            -14.67,
-            12.17
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "mansoa",
-          "name": "Mansôa",
-          "lonLat": [
-            -15.31,
-            12.07
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "farim",
-          "name": "Farim",
-          "lonLat": [
-            -15.22,
-            12.49
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "bissora",
-          "name": "Bissorã",
-          "lonLat": [
-            -15.45,
-            12.22
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "sonaco",
-          "name": "Sonaco",
-          "lonLat": [
-            -14,
-            12.4
-          ],
-          "pop": 15500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "bissau",
-          "name": "Bissau",
-          "lonLat": [
-            -15.565,
-            11.91
-          ],
-          "pop": 15500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Papel fishing and rice villages on the Geba estuary"
-        }
+      "seat": [
+        -14.22,
+        12.28
       ],
-      "landmarks": []
+      "pop": 170100,
+      "slots": 10,
+      "port": [
+        -15.565,
+        11.91
+      ],
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "kolda",
       "name": "Kolda",
       "terrain": "plains",
-      "capital": "kolda",
-      "towns": [
-        {
-          "id": "kolda",
-          "name": "Kolda",
-          "lonLat": [
-            -14.95,
-            12.89
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Fulakunda cattle country"
-        },
-        {
-          "id": "velingara",
-          "name": "Vélingara",
-          "lonLat": [
-            -14.11,
-            13.15
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "kounkane",
-          "name": "Kounkané",
-          "lonLat": [
-            -14.05,
-            12.95
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "medina-yoro-foulah",
-          "name": "Médina Yoro Foulah",
-          "lonLat": [
-            -14.7,
-            13.1
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -14.95,
+        12.89
       ],
-      "landmarks": []
+      "pop": 92800,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "sedhiou",
       "name": "Sédhiou",
       "terrain": "plains",
-      "capital": "sedhiou-seat",
-      "towns": [
-        {
-          "id": "sedhiou-seat",
-          "name": "Sédhiou",
-          "lonLat": [
-            -15.58,
-            13.05
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        -15.58,
+        13.05
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "ziguinchor",
       "name": "Ziguinchor",
       "terrain": "marsh",
-      "capital": "ziguinchor",
-      "towns": [
-        {
-          "id": "bignona",
-          "name": "Bignona",
-          "lonLat": [
-            -16.23,
-            12.81
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "oussouye",
-          "name": "Oussouye",
-          "lonLat": [
-            -16.54,
-            12.49
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Seat of the Diola priest-king"
-        },
-        {
-          "id": "ziguinchor",
-          "name": "Ziguinchor",
-          "lonLat": [
-            -16.27,
-            12.56
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Diola paddy lands"
-        },
-        {
-          "id": "cap-skirring",
-          "name": "Cap Skirring",
-          "lonLat": [
-            -16.75,
-            12.39
-          ],
-          "pop": 10300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -16.27,
+        12.56
       ],
-      "landmarks": []
+      "pop": 82500,
+      "slots": 7,
+      "port": [
+        -16.75,
+        12.39
+      ],
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

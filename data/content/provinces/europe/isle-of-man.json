@@ -3,101 +3,34 @@
   "id": "isle-of-man",
   "name": "Isle of Man",
   "holder": "england",
-  "capital": "peel",
+  "capital": "isle-of-man",
   "counties": [
     {
       "id": "isle-of-man",
       "name": "Isle of Man",
       "terrain": "hills",
-      "capital": "peel",
-      "towns": [
+      "seat": [
+        -4.69,
+        54.22
+      ],
+      "pop": 16800,
+      "slots": 7,
+      "port": [
+        -4.69,
+        54.22
+      ],
+      "resources": [
         {
-          "id": "peel",
-          "name": "Peel",
-          "lonLat": [
-            -4.69,
-            54.22
-          ],
-          "pop": 5000,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "St Patrick's Isle and early church, Norse kings' seat"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "castletown",
-          "name": "Castletown",
-          "lonLat": [
-            -4.65,
-            54.07
-          ],
-          "pop": 4400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Southern Manx farms"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "douglas",
-          "name": "Douglas",
-          "lonLat": [
-            -4.48,
-            54.15
-          ],
-          "pop": 3700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "East coast harbour"
-        },
-        {
-          "id": "ramsey-strathclyde",
-          "name": "Ramsey",
-          "lonLat": [
-            -4.38,
-            54.32
-          ],
-          "pop": 3700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Northern plain"
+          "id": "grain",
+          "richness": 2
         }
       ],
       "landmarks": [

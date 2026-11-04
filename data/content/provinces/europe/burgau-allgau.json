@@ -9,181 +9,109 @@
       "id": "augsburg",
       "name": "Augsburg",
       "terrain": "mountains",
-      "capital": "augsburg",
-      "towns": [
-        {
-          "id": "augsburg",
-          "name": "Augsburg",
-          "lonLat": [
-            10.89,
-            48.365
-          ],
-          "pop": 29300,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Roman Augusta Vindelicorum, bishopric"
-        }
+      "seat": [
+        10.89,
+        48.365
       ],
-      "landmarks": []
+      "pop": 29300,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "burgau",
       "name": "Burgau",
       "terrain": "plains",
-      "capital": "burgau-seat",
-      "towns": [
-        {
-          "id": "burgau-seat",
-          "name": "Burgau",
-          "lonLat": [
-            10.4,
-            48.35
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        10.4,
+        48.35
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "kempten",
       "name": "Kempten",
       "terrain": "mountains",
-      "capital": "kempten",
-      "towns": [
+      "seat": [
+        10.32,
+        47.73
+      ],
+      "pop": 104100,
+      "slots": 5,
+      "resources": [
         {
-          "id": "kempten",
-          "name": "Kempten",
-          "lonLat": [
-            10.32,
-            47.73
-          ],
-          "pop": 65000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Abbey"
+          "id": "livestock",
+          "richness": 4
         },
         {
-          "id": "lindau",
-          "name": "Lindau",
-          "lonLat": [
-            9.68,
-            47.55
-          ],
-          "pop": 39100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Lake Constance"
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "memmingen",
       "name": "Memmingen",
       "terrain": "mountains",
-      "capital": "memmingen",
-      "towns": [
+      "seat": [
+        10.18,
+        47.98
+      ],
+      "pop": 58600,
+      "slots": 4,
+      "resources": [
         {
-          "id": "memmingen",
-          "name": "Memmingen",
-          "lonLat": [
-            10.18,
-            47.98
-          ],
-          "pop": 32700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "flax",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ]
+          "id": "flax",
+          "richness": 4
         },
         {
-          "id": "ottobeuren",
-          "name": "Ottobeuren",
-          "lonLat": [
-            10.3,
-            47.94
-          ],
-          "pop": 25900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ]
+          "id": "livestock",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "ostallgau",
       "name": "Ostallgäu",
       "terrain": "mountains",
-      "capital": "fussen",
-      "towns": [
-        {
-          "id": "fussen",
-          "name": "Füssen",
-          "lonLat": [
-            10.7,
-            47.57
-          ],
-          "pop": 32700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        10.7,
+        47.57
       ],
-      "landmarks": []
+      "pop": 32700,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

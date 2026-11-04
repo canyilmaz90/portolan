@@ -9,302 +9,121 @@
       "id": "bazega",
       "name": "Bazéga",
       "terrain": "plains",
-      "capital": "kombissiri",
-      "towns": [
-        {
-          "id": "kombissiri",
-          "name": "Kombissiri",
-          "lonLat": [
-            -1.34,
-            12.07
-          ],
-          "pop": 36100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Early Mossi chiefdom"
-        },
-        {
-          "id": "manga",
-          "name": "Manga",
-          "lonLat": [
-            -1.07,
-            11.66
-          ],
-          "pop": 36100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "po",
-          "name": "Pô",
-          "lonLat": [
-            -1.15,
-            11.17
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -1.34,
+        12.07
       ],
-      "landmarks": []
+      "pop": 103100,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "ganzourgou",
       "name": "Ganzourgou",
       "terrain": "plains",
-      "capital": "ganzourgou-seat",
-      "towns": [
-        {
-          "id": "ganzourgou-seat",
-          "name": "Ganzourgou",
-          "lonLat": [
-            -0.67,
-            12.24
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        -0.67,
+        12.24
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "koudougou",
       "name": "Koudougou",
       "terrain": "plains",
-      "capital": "koudougou",
-      "towns": [
-        {
-          "id": "koudougou",
-          "name": "Koudougou",
-          "lonLat": [
-            -2.37,
-            12.25
-          ],
-          "pop": 46400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        -2.37,
+        12.25
       ],
-      "landmarks": []
+      "pop": 46400,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "cotton",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "ouagadougou",
       "name": "Ouagadougou",
       "terrain": "plains",
-      "capital": "ouagadougou",
-      "towns": [
+      "seat": [
+        -1.52,
+        12.37
+      ],
+      "pop": 92900,
+      "slots": 6,
+      "resources": [
         {
-          "id": "ouagadougou",
-          "name": "Ouagadougou",
-          "lonLat": [
-            -1.52,
-            12.37
-          ],
-          "pop": 51600,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Mossi lands, seat of the future Moogo kings"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "ziniare",
-          "name": "Ziniaré",
-          "lonLat": [
-            -1.3,
-            12.58
-          ],
-          "pop": 41300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "passore",
       "name": "Passoré",
       "terrain": "plains",
-      "capital": "passore-seat",
-      "towns": [
-        {
-          "id": "passore-seat",
-          "name": "Passoré",
-          "lonLat": [
-            -1.59,
-            13.54
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        -1.59,
+        13.54
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "sanmatenga",
       "name": "Sanmatenga",
       "terrain": "steppe",
-      "capital": "kaya",
-      "towns": [
-        {
-          "id": "kaya",
-          "name": "Kaya",
-          "lonLat": [
-            -1.08,
-            13.09
-          ],
-          "pop": 41300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "barsalogho",
-          "name": "Barsalogho",
-          "lonLat": [
-            -1,
-            13.42
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "korsimoro",
-          "name": "Korsimoro",
-          "lonLat": [
-            -1,
-            12.8
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "boulsa",
-          "name": "Boulsa",
-          "lonLat": [
-            -0.57,
-            12.66
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -1.08,
+        13.09
       ],
-      "landmarks": []
+      "pop": 118700,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "tenkodogo",
       "name": "Tenkodogo",
       "terrain": "plains",
-      "capital": "tenkodogo-seat",
-      "towns": [
-        {
-          "id": "tenkodogo-seat",
-          "name": "Tenkodogo",
-          "lonLat": [
-            0.01,
-            11.43
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        0.01,
+        11.43
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

@@ -9,125 +9,55 @@
       "id": "perekop",
       "name": "Perekop",
       "terrain": "steppe",
-      "capital": "dzhankoy",
-      "towns": [
-        {
-          "id": "yevpatoria",
-          "name": "Yevpatoria",
-          "lonLat": [
-            33.24,
-            45.35
-          ],
-          "pop": 14600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Kerkinitis, later Gözleve; its salt lakes lie inland"
-        },
-        {
-          "id": "dzhankoy",
-          "name": "Dzhankoy",
-          "lonLat": [
-            34.4,
-            45.71
-          ],
-          "pop": 6100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Steppe crossroads of the Perekop road"
-        },
-        {
-          "id": "perekop",
-          "name": "Perekop",
-          "lonLat": [
-            33.69,
-            46.11
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Tafrae, the gate of the isthmus"
-        },
-        {
-          "id": "chornomorske",
-          "name": "Chornomorske",
-          "lonLat": [
-            32.7,
-            45.5
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Pasturage and fisheries on the western shore"
-        }
+      "seat": [
+        34.4,
+        45.71
       ],
-      "landmarks": []
+      "pop": 30500,
+      "slots": 7,
+      "port": [
+        32.7,
+        45.5
+      ],
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "simferopol",
       "name": "Simferopol",
       "terrain": "hills",
-      "capital": "simferopol",
-      "towns": [
-        {
-          "id": "simferopol",
-          "name": "Simferopol",
-          "lonLat": [
-            34.1,
-            44.95
-          ],
-          "pop": 14600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Scythian Neapolis ruins, the interior crossroads"
-        }
+      "seat": [
+        34.1,
+        44.95
       ],
-      "landmarks": []
+      "pop": 14600,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

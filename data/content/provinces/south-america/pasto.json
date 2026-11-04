@@ -3,268 +3,110 @@
   "id": "pasto",
   "name": "Pasto",
   "holder": null,
-  "capital": "pasto-colombia",
+  "capital": "narino",
   "counties": [
     {
       "id": "imbabura",
       "name": "Imbabura",
       "terrain": "mountains",
-      "capital": "otavalo",
-      "towns": [
-        {
-          "id": "otavalo",
-          "name": "Otavalo",
-          "lonLat": [
-            -78.26,
-            0.23
-          ],
-          "pop": 55400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "cotton",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 3
-            }
-          ],
-          "note": "Otavalo weavers and market traders"
-        },
-        {
-          "id": "ibarra-ecuador",
-          "name": "Ibarra",
-          "lonLat": [
-            -78.12,
-            0.35
-          ],
-          "pop": 47500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "Cara-Caranqui heartland, northern valley"
-        },
-        {
-          "id": "tulcan-ecuador",
-          "name": "Tulcán",
-          "lonLat": [
-            -77.72,
-            0.81
-          ],
-          "pop": 31600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Pasto highlands at the Carchi border"
-        }
+      "seat": [
+        -78.26,
+        0.23
       ],
-      "landmarks": []
+      "pop": 134500,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "cotton",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "maize",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "narino",
       "name": "Nariño",
       "terrain": "mountains",
-      "capital": "pasto-colombia",
-      "towns": [
-        {
-          "id": "pasto-colombia",
-          "name": "Pasto",
-          "lonLat": [
-            -77.28,
-            1.21
-          ],
-          "pop": 55400,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Pasto and Quillacinga volcano valley"
-        },
-        {
-          "id": "ipiales",
-          "name": "Ipiales",
-          "lonLat": [
-            -77.64,
-            0.83
-          ],
-          "pop": 47500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Pasto highlands near the Carchi border"
-        },
-        {
-          "id": "tuquerres-colombia",
-          "name": "Túquerres",
-          "lonLat": [
-            -77.62,
-            1.09
-          ],
-          "pop": 39500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Cold plateau of potato farmers"
-        },
-        {
-          "id": "samaniego",
-          "name": "Samaniego",
-          "lonLat": [
-            -77.59,
-            1.34
-          ],
-          "pop": 31600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Western slope farms"
-        },
-        {
-          "id": "tumaco",
-          "name": "Tumaco",
-          "lonLat": [
-            -78.76,
-            1.8
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "La Tolita-style Pacific coast"
-        },
-        {
-          "id": "barbacoas",
-          "name": "Barbacoas",
-          "lonLat": [
-            -78.14,
-            1.67
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Gold of the Telembí river"
-        }
+      "seat": [
+        -77.28,
+        1.21
       ],
-      "landmarks": []
+      "pop": 202500,
+      "slots": 9,
+      "port": [
+        -78.76,
+        1.8
+      ],
+      "resources": [
+        {
+          "id": "gold",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "wool",
+          "richness": 2
+        },
+        {
+          "id": "maize",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "san-lorenzo",
       "name": "San Lorenzo",
       "terrain": "jungle",
-      "capital": "la-tolita",
-      "towns": [
+      "seat": [
+        -78.82,
+        1.21
+      ],
+      "pop": 44300,
+      "slots": 6,
+      "port": [
+        -78.82,
+        1.21
+      ],
+      "resources": [
         {
-          "id": "la-tolita",
-          "name": "La Tolita",
-          "lonLat": [
-            -78.82,
-            1.21
-          ],
-          "pop": 31600,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Island ceremonial center, famed for gold and platinum work"
+          "id": "gold",
+          "richness": 4
         },
         {
-          "id": "san-lorenzo-ecuador",
-          "name": "San Lorenzo",
-          "lonLat": [
-            -78.84,
-            1.285
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Mangrove coast"
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

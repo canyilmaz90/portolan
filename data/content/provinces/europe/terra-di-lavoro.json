@@ -9,230 +9,99 @@
       "id": "benevento",
       "name": "Benevento",
       "terrain": "hills",
-      "capital": "benevento",
-      "towns": [
-        {
-          "id": "benevento",
-          "name": "Benevento",
-          "lonLat": [
-            14.78,
-            41.13
-          ],
-          "pop": 51800,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Capital of the Lombard principality, papal enclave"
-        },
-        {
-          "id": "montesarchio",
-          "name": "Montesarchio",
-          "lonLat": [
-            14.64,
-            41.06
-          ],
-          "pop": 27100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Caudine valley"
-        },
-        {
-          "id": "sant-agata",
-          "name": "Sant'Agata de' Goti",
-          "lonLat": [
-            14.5,
-            41.09
-          ],
-          "pop": 22400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Saticula"
-        }
+      "seat": [
+        14.78,
+        41.13
       ],
-      "landmarks": []
+      "pop": 101300,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "caserta",
       "name": "Caserta",
       "terrain": "plains",
-      "capital": "capua",
-      "towns": [
-        {
-          "id": "capua",
-          "name": "Capua",
-          "lonLat": [
-            14.21,
-            41.11
-          ],
-          "pop": 89800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "wine",
-              "richness": 1
-            }
-          ],
-          "note": "Lombard principality, on the Volturno"
-        },
-        {
-          "id": "casertavecchia",
-          "name": "Casertavecchia",
-          "lonLat": [
-            14.37,
-            41.08
-          ],
-          "pop": 27100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 1
-            }
-          ],
-          "note": "Hill town of the Terra di Lavoro"
-        },
-        {
-          "id": "sessa-aurunca",
-          "name": "Sessa Aurunca",
-          "lonLat": [
-            13.93,
-            41.23
-          ],
-          "pop": 27100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Suessa, Falerno wine"
-        }
+      "seat": [
+        14.21,
+        41.11
       ],
-      "landmarks": []
+      "pop": 144000,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "wine",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "gaeta",
       "name": "Gaeta and Fondi",
       "terrain": "hills",
-      "capital": "gaeta",
-      "towns": [
-        {
-          "id": "gaeta",
-          "name": "Gaeta",
-          "lonLat": [
-            13.57,
-            41.21
-          ],
-          "pop": 22400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "A duchy of its own, sea power on the Tyrrhenian"
-        }
+      "seat": [
+        13.57,
+        41.21
       ],
-      "landmarks": []
+      "pop": 22400,
+      "slots": 3,
+      "port": [
+        13.57,
+        41.21
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "olive-oil",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "naples",
       "name": "Naples",
       "terrain": "plains",
-      "capital": "naples",
-      "towns": [
+      "seat": [
+        14.25,
+        40.85
+      ],
+      "pop": 123000,
+      "slots": 6,
+      "port": [
+        14.25,
+        40.85
+      ],
+      "resources": [
         {
-          "id": "naples",
-          "name": "Naples",
-          "lonLat": [
-            14.25,
-            40.85
-          ],
-          "pop": 78100,
-          "slots": 6,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Neapolis, an independent Byzantine duchy"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "pozzuoli",
-          "name": "Pozzuoli",
-          "lonLat": [
-            14.125,
-            40.825
-          ],
-          "pop": 44900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Puteoli"
+          "id": "wine",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -252,49 +121,24 @@
       "id": "sora",
       "name": "Sora",
       "terrain": "hills",
-      "capital": "cassino",
-      "towns": [
+      "seat": [
+        13.83,
+        41.49
+      ],
+      "pop": 44900,
+      "slots": 4,
+      "resources": [
         {
-          "id": "cassino",
-          "name": "Cassino",
-          "lonLat": [
-            13.83,
-            41.49
-          ],
-          "pop": 26300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Below the abbey of Monte Cassino"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "sora",
-          "name": "Sora",
-          "lonLat": [
-            13.62,
-            41.72
-          ],
-          "pop": 18600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "On the Liri"
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "wool",
+          "richness": 2
         }
       ],
       "landmarks": [

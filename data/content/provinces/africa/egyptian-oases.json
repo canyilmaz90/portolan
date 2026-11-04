@@ -3,141 +3,55 @@
   "id": "egyptian-oases",
   "name": "Egyptian Oases",
   "holder": null,
-  "capital": "mut",
+  "capital": "dakhla",
   "counties": [
     {
       "id": "dakhla",
       "name": "Dakhla",
       "terrain": "desert",
-      "capital": "mut",
-      "towns": [
-        {
-          "id": "mut",
-          "name": "Mut",
-          "lonLat": [
-            29,
-            25.49
-          ],
-          "pop": 14400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Capital of Dakhla Oasis"
-        },
-        {
-          "id": "balat",
-          "name": "Balat",
-          "lonLat": [
-            29.28,
-            25.56
-          ],
-          "pop": 9300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "qasr-dakhla",
-          "name": "Qasr el-Dakhla",
-          "lonLat": [
-            28.88,
-            25.69
-          ],
-          "pop": 9300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Walled medieval town"
-        },
-        {
-          "id": "tineida",
-          "name": "Tineida",
-          "lonLat": [
-            29.35,
-            25.55
-          ],
-          "pop": 4600,
-          "slots": 1,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        29,
+        25.49
       ],
-      "landmarks": []
+      "pop": 37600,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "fruit",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "farafra",
       "name": "Farafra",
       "terrain": "desert",
-      "capital": "qasr-farafra",
-      "towns": [
+      "seat": [
+        27.97,
+        27.06
+      ],
+      "pop": 8300,
+      "slots": 3,
+      "resources": [
         {
-          "id": "qasr-farafra",
-          "name": "Qasr el-Farafra",
-          "lonLat": [
-            27.97,
-            27.06
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Walled oasis village"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "ain-sillin",
-          "name": "Ain Sillin",
-          "lonLat": [
-            27.99,
-            26.95
-          ],
-          "pop": 2600,
-          "slots": 1,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ]
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -157,73 +71,30 @@
       "id": "siwa",
       "name": "Siwa",
       "terrain": "desert",
-      "capital": "siwa",
-      "towns": [
-        {
-          "id": "siwa",
-          "name": "Siwa",
-          "lonLat": [
-            25.52,
-            29.2
-          ],
-          "pop": 10800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Amun's old oracle oasis, speaking a Berber tongue"
-        },
-        {
-          "id": "sidi-barrani",
-          "name": "Sidi Barrani",
-          "lonLat": [
-            25.92,
-            31.61
-          ],
-          "pop": 3600,
-          "slots": 1,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "P"
-        },
-        {
-          "id": "sallum",
-          "name": "Sallum",
-          "lonLat": [
-            25.16,
-            31.57
-          ],
-          "pop": 2600,
-          "slots": 1,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "P"
-        }
+      "seat": [
+        25.52,
+        29.2
       ],
-      "landmarks": []
+      "pop": 17000,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "fruit",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

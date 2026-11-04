@@ -9,124 +9,49 @@
       "id": "ketapang",
       "name": "Ketapang",
       "terrain": "marsh",
-      "capital": "ketapang",
-      "towns": [
-        {
-          "id": "ketapang",
-          "name": "Ketapang",
-          "lonLat": [
-            110,
-            -1.83
-          ],
-          "pop": 10200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Tanjungpura"
-        }
+      "seat": [
+        110,
+        -1.83
       ],
-      "landmarks": []
+      "pop": 10200,
+      "slots": 3,
+      "port": [
+        110,
+        -1.83
+      ],
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "gold",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "kotawaringin",
       "name": "Kotawaringin",
       "terrain": "marsh",
-      "capital": "pangkalan-bun",
-      "towns": [
+      "seat": [
+        111.65,
+        -2.68
+      ],
+      "pop": 27200,
+      "slots": 6,
+      "port": [
+        111.73,
+        -2.74
+      ],
+      "resources": [
         {
-          "id": "pangkalan-bun",
-          "name": "Pangkalan Bun",
-          "lonLat": [
-            111.65,
-            -2.68
-          ],
-          "pop": 10200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Arut river"
+          "id": "timber",
+          "richness": 4
         },
         {
-          "id": "kumai",
-          "name": "Kumai",
-          "lonLat": [
-            111.73,
-            -2.74
-          ],
-          "pop": 6800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Mouth"
-        },
-        {
-          "id": "sukamara",
-          "name": "Sukamara",
-          "lonLat": [
-            111.23,
-            -2.63
-          ],
-          "pop": 5100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Coast"
-        },
-        {
-          "id": "kuala-pembuang",
-          "name": "Kuala Pembuang",
-          "lonLat": [
-            112.55,
-            -3.38
-          ],
-          "pop": 5100,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Coast"
+          "id": "fish",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -146,190 +71,63 @@
       "id": "natuna",
       "name": "Natuna",
       "terrain": "jungle",
-      "capital": "ranai",
-      "towns": [
-        {
-          "id": "ranai",
-          "name": "Ranai",
-          "lonLat": [
-            108.01,
-            3.955
-          ],
-          "pop": 3400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Natuna"
-        }
+      "seat": [
+        108.01,
+        3.955
       ],
-      "landmarks": []
+      "pop": 3400,
+      "slots": 3,
+      "port": [
+        108.01,
+        3.955
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "pontianak",
       "name": "Pontianak",
       "terrain": "marsh",
-      "capital": "pontianak",
-      "towns": [
-        {
-          "id": "pontianak",
-          "name": "Pontianak",
-          "lonLat": [
-            109.33,
-            -0.03
-          ],
-          "pop": 17000,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Kapuas mouth"
-        },
-        {
-          "id": "singkawang",
-          "name": "Singkawang",
-          "lonLat": [
-            109.01,
-            0.91
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Chinese miners"
-        },
-        {
-          "id": "sambas",
-          "name": "Sambas",
-          "lonLat": [
-            109.3,
-            1.36
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Sambas"
-        },
-        {
-          "id": "mempawah",
-          "name": "Mempawah",
-          "lonLat": [
-            109.09,
-            0.37
-          ],
-          "pop": 10200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Landak"
-        },
-        {
-          "id": "ngabang",
-          "name": "Ngabang",
-          "lonLat": [
-            109.93,
-            0.4
-          ],
-          "pop": 8500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gems",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Landak diamonds"
-        },
-        {
-          "id": "sanggau",
-          "name": "Sanggau",
-          "lonLat": [
-            110.6,
-            0.12
-          ],
-          "pop": 8500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Kapuas"
-        },
-        {
-          "id": "sekadau",
-          "name": "Sekadau",
-          "lonLat": [
-            110.97,
-            0.03
-          ],
-          "pop": 6800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Kapuas"
-        }
+      "seat": [
+        109.33,
+        -0.03
       ],
-      "landmarks": []
+      "pop": 78200,
+      "slots": 9,
+      "port": [
+        109.33,
+        -0.03
+      ],
+      "resources": [
+        {
+          "id": "gold",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "gems",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

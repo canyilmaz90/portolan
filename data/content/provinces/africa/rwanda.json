@@ -3,144 +3,51 @@
   "id": "rwanda",
   "name": "Rwanda",
   "holder": "rwanda",
-  "capital": "musanze",
+  "capital": "kigali",
   "counties": [
     {
       "id": "gisaka",
       "name": "Gisaka",
       "terrain": "hills",
-      "capital": "gicumbi",
-      "towns": [
-        {
-          "id": "gicumbi",
-          "name": "Gicumbi",
-          "lonLat": [
-            30.145,
-            -1.52
-          ],
-          "pop": 42500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "rwamagana",
-          "name": "Rwamagana",
-          "lonLat": [
-            30.43,
-            -1.95
-          ],
-          "pop": 42500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "nyamata",
-          "name": "Nyamata",
-          "lonLat": [
-            30.08,
-            -2.15
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "kayonza",
-          "name": "Kayonza",
-          "lonLat": [
-            30.65,
-            -1.88
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        30.145,
+        -1.52
       ],
-      "landmarks": []
+      "pop": 131800,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "kigali",
       "name": "Kigali",
       "terrain": "mountains",
-      "capital": "musanze",
-      "towns": [
+      "seat": [
+        29.63,
+        -1.5
+      ],
+      "pop": 95700,
+      "slots": 6,
+      "resources": [
         {
-          "id": "musanze",
-          "name": "Musanze",
-          "lonLat": [
-            29.63,
-            -1.5
-          ],
-          "pop": 53200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Volcano foothills"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "kigali",
-          "name": "Kigali",
-          "lonLat": [
-            30.06,
-            -1.95
-          ],
-          "pop": 42500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Hills of central Rwanda"
+          "id": "livestock",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -160,177 +67,49 @@
       "id": "kinyaga",
       "name": "Kinyaga",
       "terrain": "mountains",
-      "capital": "muhanga",
-      "towns": [
-        {
-          "id": "muhanga",
-          "name": "Muhanga",
-          "lonLat": [
-            29.635,
-            -2.05
-          ],
-          "pop": 42500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "rubavu",
-          "name": "Rubavu",
-          "lonLat": [
-            29.26,
-            -1.7
-          ],
-          "pop": 31900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "karongi",
-          "name": "Karongi",
-          "lonLat": [
-            29.35,
-            -2.06
-          ],
-          "pop": 31900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "rusizi",
-          "name": "Rusizi",
-          "lonLat": [
-            28.91,
-            -2.48
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        29.635,
+        -2.05
       ],
-      "landmarks": []
+      "pop": 131800,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "nyanza-rwanda",
       "name": "Nyanza",
       "terrain": "hills",
-      "capital": "nyanza",
-      "towns": [
+      "seat": [
+        29.75,
+        -2.35
+      ],
+      "pop": 159500,
+      "slots": 7,
+      "resources": [
         {
-          "id": "nyanza",
-          "name": "Nyanza",
-          "lonLat": [
-            29.75,
-            -2.35
-          ],
-          "pop": 53200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Seat of the Rwandan kings"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "huye",
-          "name": "Huye",
-          "lonLat": [
-            29.74,
-            -2.6
-          ],
-          "pop": 42500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "nyamagabe",
-          "name": "Nyamagabe",
-          "lonLat": [
-            29.57,
-            -2.47
-          ],
-          "pop": 31900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "ruhango",
-          "name": "Ruhango",
-          "lonLat": [
-            29.78,
-            -2.22
-          ],
-          "pop": 31900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 3
         }
       ],
       "landmarks": [

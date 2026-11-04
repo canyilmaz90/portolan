@@ -3,94 +3,30 @@
   "id": "dihistan",
   "name": "Dihistan",
   "holder": "timurids",
-  "capital": "gonbad-e-kavus",
+  "capital": "gonbad",
   "counties": [
     {
       "id": "gonbad",
       "name": "Gonbad-e Kavus",
       "terrain": "plains",
-      "capital": "gonbad-e-kavus",
-      "towns": [
+      "seat": [
+        55.17,
+        37.25
+      ],
+      "pop": 106100,
+      "slots": 7,
+      "resources": [
         {
-          "id": "gonbad-e-kavus",
-          "name": "Gonbad-e Kavus",
-          "lonLat": [
-            55.17,
-            37.25
-          ],
-          "pop": 49700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "horses",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Jurjaniyya's tower city and a steppe border market"
+          "id": "horses",
+          "richness": 4
         },
         {
-          "id": "minudasht",
-          "name": "Minudasht",
-          "lonLat": [
-            55.37,
-            37.23
-          ],
-          "pop": 19900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "azadshahr",
-          "name": "Azadshahr",
-          "lonLat": [
-            55.17,
-            37.09
-          ],
-          "pop": 19900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "kalaleh",
-          "name": "Kalaleh",
-          "lonLat": [
-            55.49,
-            37.38
-          ],
-          "pop": 16600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "horses",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         }
       ],
       "landmarks": [

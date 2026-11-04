@@ -9,541 +9,197 @@
       "id": "alto-paraguay",
       "name": "Alto Paraguay",
       "terrain": "marsh",
-      "capital": "fuerte-olimpo",
-      "towns": [
+      "seat": [
+        -57.87,
+        -21.04
+      ],
+      "pop": 4000,
+      "slots": 4,
+      "resources": [
         {
-          "id": "fuerte-olimpo",
-          "name": "Fuerte Olimpo",
-          "lonLat": [
-            -57.87,
-            -21.04
-          ],
-          "pop": 2400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Payaguá canoe people on the river"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "bahia-negra",
-          "name": "Bahía Negra",
-          "lonLat": [
-            -58.17,
-            -20.23
-          ],
-          "pop": 1600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 1
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "anta-oran",
       "name": "Anta and Orán",
       "terrain": "mountains",
-      "capital": "oran-argentina",
-      "towns": [
-        {
-          "id": "oran-argentina",
-          "name": "Orán",
-          "lonLat": [
-            -64.32,
-            -23.13
-          ],
-          "pop": 4700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Yungas forest"
-        }
+      "seat": [
+        -64.32,
+        -23.13
       ],
-      "landmarks": []
+      "pop": 4700,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "boqueron",
       "name": "Boquerón",
       "terrain": "steppe",
-      "capital": "filadelfia",
-      "towns": [
-        {
-          "id": "filadelfia",
-          "name": "Filadelfia",
-          "lonLat": [
-            -60.04,
-            -22.34
-          ],
-          "pop": 2400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Nivaclé and Enxet hunter-gatherers in thorn forest"
-        },
-        {
-          "id": "mariscal-estigarribia",
-          "name": "Mariscal Estigarribia",
-          "lonLat": [
-            -60.62,
-            -22.03
-          ],
-          "pop": 2400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "loma-plata",
-          "name": "Loma Plata",
-          "lonLat": [
-            -59.84,
-            -22.37
-          ],
-          "pop": 1600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -60.04,
+        -22.34
       ],
-      "landmarks": []
+      "pop": 6400,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "chaco",
       "name": "Chaco",
       "terrain": "forest",
-      "capital": "resistencia",
-      "towns": [
-        {
-          "id": "resistencia",
-          "name": "Resistencia",
-          "lonLat": [
-            -59,
-            -27.45
-          ],
-          "pop": 4700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Qom and Mocoví fishing and gathering"
-        },
-        {
-          "id": "presidencia-roque-saenz-pena",
-          "name": "Presidencia Roque Sáenz Peña",
-          "lonLat": [
-            -60.45,
-            -26.79
-          ],
-          "pop": 4000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "charata",
-          "name": "Charata",
-          "lonLat": [
-            -61.19,
-            -27.21
-          ],
-          "pop": 3200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "juan-jose-castelli",
-          "name": "Juan José Castelli",
-          "lonLat": [
-            -60.62,
-            -25.95
-          ],
-          "pop": 3200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ]
-        }
+      "seat": [
+        -59,
+        -27.45
       ],
-      "landmarks": []
+      "pop": 15100,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "cotton",
+          "richness": 1
+        },
+        {
+          "id": "livestock",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "chaco-chuquisaca",
       "name": "Chaco of Chuquisaca",
       "terrain": "mountains",
-      "capital": "monteagudo",
-      "towns": [
-        {
-          "id": "monteagudo",
-          "name": "Monteagudo",
-          "lonLat": [
-            -63.98,
-            -19.81
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Chiriguano foothills"
-        }
+      "seat": [
+        -63.98,
+        -19.81
       ],
-      "landmarks": []
+      "pop": 7900,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "maize",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "formosa",
       "name": "Formosa",
       "terrain": "forest",
-      "capital": "formosa-argentina",
-      "towns": [
-        {
-          "id": "formosa-argentina",
-          "name": "Formosa",
-          "lonLat": [
-            -58.18,
-            -26.18
-          ],
-          "pop": 4700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Pilagá and Wichí lands along the Paraguay"
-        },
-        {
-          "id": "clorinda",
-          "name": "Clorinda",
-          "lonLat": [
-            -57.72,
-            -25.29
-          ],
-          "pop": 4000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "ibarreta",
-          "name": "Ibarreta",
-          "lonLat": [
-            -59.86,
-            -25.21
-          ],
-          "pop": 3200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "las-lomitas",
-          "name": "Las Lomitas",
-          "lonLat": [
-            -60.59,
-            -24.7
-          ],
-          "pop": 2400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ]
-        }
+      "seat": [
+        -58.18,
+        -26.18
       ],
-      "landmarks": []
+      "pop": 14300,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "presidente-hayes",
       "name": "Presidente Hayes",
       "terrain": "marsh",
-      "capital": "villa-hayes",
-      "towns": [
-        {
-          "id": "villa-hayes",
-          "name": "Villa Hayes",
-          "lonLat": [
-            -57.57,
-            -25.09
-          ],
-          "pop": 4700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "pozo-colorado",
-          "name": "Pozo Colorado",
-          "lonLat": [
-            -58.8,
-            -23.49
-          ],
-          "pop": 2400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "puerto-pinasco",
-          "name": "Puerto Pinasco",
-          "lonLat": [
-            -57.83,
-            -22.63
-          ],
-          "pop": 2400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Quebracho forest"
-        }
+      "seat": [
+        -57.57,
+        -25.09
       ],
-      "landmarks": []
+      "pop": 9500,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "santiago-del-estero",
       "name": "Santiago del Estero",
       "terrain": "plains",
-      "capital": "santiago-del-estero",
-      "towns": [
-        {
-          "id": "santiago-del-estero",
-          "name": "Santiago del Estero",
-          "lonLat": [
-            -64.26,
-            -27.79
-          ],
-          "pop": 9500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Río Dulce irrigators, the Sanavirón"
-        },
-        {
-          "id": "termas-de-rio-hondo",
-          "name": "Termas de Río Hondo",
-          "lonLat": [
-            -64.86,
-            -27.49
-          ],
-          "pop": 4700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "cotton",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "anatuya",
-          "name": "Añatuya",
-          "lonLat": [
-            -62.84,
-            -28.46
-          ],
-          "pop": 4700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "quimili",
-          "name": "Quimilí",
-          "lonLat": [
-            -62.42,
-            -27.64
-          ],
-          "pop": 4000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "frias",
-          "name": "Frías",
-          "lonLat": [
-            -65.06,
-            -28.64
-          ],
-          "pop": 4000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -64.26,
+        -27.79
       ],
-      "landmarks": []
+      "pop": 26900,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "cotton",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

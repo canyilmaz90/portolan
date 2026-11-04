@@ -3,121 +3,38 @@
   "id": "hokkaido",
   "name": "Hokkaido",
   "holder": null,
-  "capital": "sapporo",
+  "capital": "ishikari",
   "counties": [
     {
       "id": "abashiri",
       "name": "Abashiri",
       "terrain": "forest",
-      "capital": "abashiri",
-      "towns": [
+      "seat": [
+        144.27,
+        44.02
+      ],
+      "pop": 16500,
+      "slots": 7,
+      "port": [
+        144.27,
+        44.02
+      ],
+      "resources": [
         {
-          "id": "abashiri",
-          "name": "Abashiri",
-          "lonLat": [
-            144.27,
-            44.02
-          ],
-          "pop": 5200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Last Okhotsk culture sea hunters of the Okhotsk coast"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "kitami",
-          "name": "Kitami",
-          "lonLat": [
-            143.9,
-            43.8
-          ],
-          "pop": 3500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Tokoro river valley"
+          "id": "furs",
+          "richness": 2
         },
         {
-          "id": "monbetsu",
-          "name": "Monbetsu",
-          "lonLat": [
-            143.35,
-            44.35
-          ],
-          "pop": 3000,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Okhotsk culture coast"
+          "id": "timber",
+          "richness": 2
         },
         {
-          "id": "shari",
-          "name": "Shari",
-          "lonLat": [
-            144.67,
-            43.91
-          ],
-          "pop": 2600,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "ivory",
-              "richness": 1
-            }
-          ],
-          "note": "Shiretoko peninsula coast"
-        },
-        {
-          "id": "nakashibetsu",
-          "name": "Nakashibetsu",
-          "lonLat": [
-            144.99,
-            43.55
-          ],
-          "pop": 2200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "ivory",
-              "richness": 1
-            }
-          ],
-          "note": "Nemuro Strait coast"
+          "id": "ivory",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -157,114 +74,32 @@
       "id": "ishikari",
       "name": "Ishikari",
       "terrain": "hills",
-      "capital": "sapporo",
-      "towns": [
+      "seat": [
+        141.35,
+        43.06
+      ],
+      "pop": 32700,
+      "slots": 7,
+      "port": [
+        141,
+        43.19
+      ],
+      "resources": [
         {
-          "id": "sapporo",
-          "name": "Sapporo",
-          "lonLat": [
-            141.35,
-            43.06
-          ],
-          "pop": 10900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Satsumon villages on the Ishikari plain"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "otaru",
-          "name": "Otaru",
-          "lonLat": [
-            141,
-            43.19
-          ],
-          "pop": 6500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Herring coast of Ishikari Bay"
+          "id": "timber",
+          "richness": 2
         },
         {
-          "id": "chitose",
-          "name": "Chitose",
-          "lonLat": [
-            141.65,
-            42.82
-          ],
-          "pop": 6500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Salmon river and lakes"
+          "id": "furs",
+          "richness": 2
         },
         {
-          "id": "iwamizawa",
-          "name": "Iwamizawa",
-          "lonLat": [
-            141.77,
-            43.2
-          ],
-          "pop": 4400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Ishikari lowlands"
-        },
-        {
-          "id": "tomakomai",
-          "name": "Tomakomai",
-          "lonLat": [
-            141.6,
-            42.63
-          ],
-          "pop": 4400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Pacific coast"
+          "id": "grain",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -284,114 +119,28 @@
       "id": "kamikawa",
       "name": "Kamikawa",
       "terrain": "mountains",
-      "capital": "asahikawa",
-      "towns": [
+      "seat": [
+        142.37,
+        43.77
+      ],
+      "pop": 20900,
+      "slots": 7,
+      "port": [
+        141.645,
+        43.94
+      ],
+      "resources": [
         {
-          "id": "asahikawa",
-          "name": "Asahikawa",
-          "lonLat": [
-            142.37,
-            43.77
-          ],
-          "pop": 6500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Ainu villages in the Kamikawa basin"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "rumoi",
-          "name": "Rumoi",
-          "lonLat": [
-            141.645,
-            43.94
-          ],
-          "pop": 4400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Herring coast"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "furano",
-          "name": "Furano",
-          "lonLat": [
-            142.38,
-            43.34
-          ],
-          "pop": 3500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            }
-          ],
-          "note": "Upper Sorachi valley"
-        },
-        {
-          "id": "wakkanai",
-          "name": "Wakkanai",
-          "lonLat": [
-            141.67,
-            45.41
-          ],
-          "pop": 3500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Northern tip, contact with Sakhalin"
-        },
-        {
-          "id": "nayoro",
-          "name": "Nayoro",
-          "lonLat": [
-            142.47,
-            44.36
-          ],
-          "pop": 3000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 3
-            }
-          ],
-          "note": "Teshio headwaters"
+          "id": "furs",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -411,72 +160,28 @@
       "id": "kushiro",
       "name": "Kushiro",
       "terrain": "marsh",
-      "capital": "kushiro",
-      "towns": [
+      "seat": [
+        144.38,
+        42.98
+      ],
+      "pop": 10500,
+      "slots": 5,
+      "port": [
+        144.38,
+        42.98
+      ],
+      "resources": [
         {
-          "id": "kushiro",
-          "name": "Kushiro",
-          "lonLat": [
-            144.38,
-            42.98
-          ],
-          "pop": 4400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Wetland sea-hunters of the Kushiro river"
+          "id": "fish",
+          "richness": 5
         },
         {
-          "id": "nemuro",
-          "name": "Nemuro",
-          "lonLat": [
-            145.58,
-            43.33
-          ],
-          "pop": 3500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 5
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Eastern cape of Hokkaido"
+          "id": "furs",
+          "richness": 2
         },
         {
-          "id": "akan",
-          "name": "Akan",
-          "lonLat": [
-            144.1,
-            43.4
-          ],
-          "pop": 2600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Lake Akan"
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -496,95 +201,24 @@
       "id": "oshima",
       "name": "Oshima",
       "terrain": "hills",
-      "capital": "hakodate",
-      "towns": [
+      "seat": [
+        140.73,
+        41.77
+      ],
+      "pop": 24000,
+      "slots": 7,
+      "port": [
+        140.73,
+        41.77
+      ],
+      "resources": [
         {
-          "id": "hakodate",
-          "name": "Hakodate",
-          "lonLat": [
-            140.73,
-            41.77
-          ],
-          "pop": 10900,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Wajin and Ainu trade at the strait"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "matsumae",
-          "name": "Matsumae",
-          "lonLat": [
-            140.1,
-            41.43
-          ],
-          "pop": 5200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Southern tip, contact with Tohoku"
-        },
-        {
-          "id": "esashi",
-          "name": "Esashi",
-          "lonLat": [
-            140.125,
-            41.865
-          ],
-          "pop": 4400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Sea of Japan herring coast"
-        },
-        {
-          "id": "mori",
-          "name": "Mori",
-          "lonLat": [
-            140.57,
-            42.1
-          ],
-          "pop": 3500,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Uchiura Bay shore"
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -604,118 +238,34 @@
       "id": "tokachi",
       "name": "Tokachi",
       "terrain": "plains",
-      "capital": "obihiro",
-      "towns": [
-        {
-          "id": "obihiro",
-          "name": "Obihiro",
-          "lonLat": [
-            143.2,
-            42.92
-          ],
-          "pop": 5200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Satsumon farms on the Tokachi plain"
-        },
-        {
-          "id": "urakawa",
-          "name": "Urakawa",
-          "lonLat": [
-            142.78,
-            42.17
-          ],
-          "pop": 3000,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "horses",
-              "richness": 1
-            }
-          ],
-          "note": "Hidaka coast"
-        },
-        {
-          "id": "hiroo",
-          "name": "Hiroo",
-          "lonLat": [
-            143.3,
-            42.28
-          ],
-          "pop": 2600,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Pacific coast"
-        },
-        {
-          "id": "memuro",
-          "name": "Memuro",
-          "lonLat": [
-            143,
-            42.9
-          ],
-          "pop": 2600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Tokachi river"
-        },
-        {
-          "id": "shinhidaka",
-          "name": "Shinhidaka",
-          "lonLat": [
-            142.37,
-            42.34
-          ],
-          "pop": 2600,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "horses",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Hidaka coast"
-        }
+      "seat": [
+        143.2,
+        42.92
       ],
-      "landmarks": []
+      "pop": 16000,
+      "slots": 7,
+      "port": [
+        142.78,
+        42.17
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "horses",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

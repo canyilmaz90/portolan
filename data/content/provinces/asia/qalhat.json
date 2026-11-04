@@ -9,69 +9,30 @@
       "id": "sur",
       "name": "Sur",
       "terrain": "desert",
-      "capital": "sur",
-      "towns": [
-        {
-          "id": "sur",
-          "name": "Sur",
-          "lonLat": [
-            59.53,
-            22.575
-          ],
-          "pop": 10500,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Sur, builder of ocean dhows"
-        },
-        {
-          "id": "jalan-bani-bu-ali",
-          "name": "Jalan Bani Bu Ali",
-          "lonLat": [
-            59.3,
-            22
-          ],
-          "pop": 5600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "ras-al-hadd",
-          "name": "Ras al Hadd",
-          "lonLat": [
-            59.8,
-            22.5
-          ],
-          "pop": 2100,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        59.53,
+        22.575
       ],
-      "landmarks": []
+      "pop": 18200,
+      "slots": 6,
+      "port": [
+        59.53,
+        22.575
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

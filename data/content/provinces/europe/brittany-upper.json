@@ -9,314 +9,159 @@
       "id": "chateaubriant",
       "name": "Châteaubriant",
       "terrain": "plains",
-      "capital": "chateaubriant",
-      "towns": [
-        {
-          "id": "chateaubriant",
-          "name": "Châteaubriant",
-          "lonLat": [
-            -1.38,
-            47.72
-          ],
-          "pop": 28500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Border castle"
-        }
+      "seat": [
+        -1.38,
+        47.72
       ],
-      "landmarks": []
+      "pop": 28500,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "iron",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "fougeres",
       "name": "Fougères",
       "terrain": "plains",
-      "capital": "fougeres",
-      "towns": [
+      "seat": [
+        -1.2,
+        48.35
+      ],
+      "pop": 74400,
+      "slots": 5,
+      "resources": [
         {
-          "id": "fougeres",
-          "name": "Fougères",
-          "lonLat": [
-            -1.2,
-            48.35
-          ],
-          "pop": 37200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Border castle against Normandy"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "vitre",
-          "name": "Vitré",
-          "lonLat": [
-            -1.21,
-            48.12
-          ],
-          "pop": 37200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            }
-          ],
-          "note": "March fortress"
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "flax",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "guerande",
       "name": "Guérande",
       "terrain": "plains",
-      "capital": "guerande",
-      "towns": [
+      "seat": [
+        -2.43,
+        47.33
+      ],
+      "pop": 60200,
+      "slots": 5,
+      "port": [
+        -2.43,
+        47.33
+      ],
+      "resources": [
         {
-          "id": "guerande",
-          "name": "Guérande",
-          "lonLat": [
-            -2.43,
-            47.33
-          ],
-          "pop": 37200,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 5
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Salt marshes of the coast"
+          "id": "salt",
+          "richness": 5
         },
         {
-          "id": "saint-nazaire",
-          "name": "Saint-Nazaire",
-          "lonLat": [
-            -2.21,
-            47.28
-          ],
-          "pop": 23000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Loire mouth"
+          "id": "fish",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "nantes",
       "name": "Nantes",
       "terrain": "plains",
-      "capital": "nantes",
-      "towns": [
-        {
-          "id": "nantes",
-          "name": "Nantes",
-          "lonLat": [
-            -1.55,
-            47.22
-          ],
-          "pop": 93100,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Loire port, often held by Vikings and Franks"
-        },
-        {
-          "id": "clisson",
-          "name": "Clisson",
-          "lonLat": [
-            -1.28,
-            47.09
-          ],
-          "pop": 28500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Muscadet vineyards"
-        },
-        {
-          "id": "ancenis",
-          "name": "Ancenis",
-          "lonLat": [
-            -1.18,
-            47.37
-          ],
-          "pop": 28500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Loire fortress"
-        }
+      "seat": [
+        -1.55,
+        47.22
       ],
-      "landmarks": []
+      "pop": 150100,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "rennes",
       "name": "Rennes",
       "terrain": "plains",
-      "capital": "rennes",
-      "towns": [
+      "seat": [
+        -1.68,
+        48.11
+      ],
+      "pop": 130300,
+      "slots": 6,
+      "resources": [
         {
-          "id": "rennes",
-          "name": "Rennes",
-          "lonLat": [
-            -1.68,
-            48.11
-          ],
-          "pop": 93100,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Ducal capital of the Bretons"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "redon",
-          "name": "Redon",
-          "lonLat": [
-            -2.085,
-            47.65
-          ],
-          "pop": 37200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Abbey at the Vilaine mouth"
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "saint-malo",
       "name": "Saint-Malo",
       "terrain": "plains",
-      "capital": "dol",
-      "towns": [
+      "seat": [
+        -1.75,
+        48.55
+      ],
+      "pop": 75600,
+      "slots": 6,
+      "port": [
+        -2.02,
+        48.65
+      ],
+      "resources": [
         {
-          "id": "dol",
-          "name": "Dol",
-          "lonLat": [
-            -1.75,
-            48.55
-          ],
-          "pop": 47100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Cathedral town by the marshes"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "saint-malo",
-          "name": "Saint-Malo",
-          "lonLat": [
-            -2.02,
-            48.65
-          ],
-          "pop": 28500,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Aleth, hilltop port of fishermen and corsairs"
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

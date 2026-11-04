@@ -3,36 +3,28 @@
   "id": "gulbarga",
   "name": "Gulbarga",
   "holder": "bahmanis",
-  "capital": "kalaburagi",
+  "capital": "gulbarga",
   "counties": [
     {
       "id": "gulbarga",
       "name": "Gulbarga",
       "terrain": "plateau",
-      "capital": "kalaburagi",
-      "towns": [
-        {
-          "id": "kalaburagi",
-          "name": "Kalaburagi",
-          "lonLat": [
-            76.83,
-            17.33
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        76.83,
+        17.33
       ],
-      "landmarks": []
+      "pop": 220000,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "cotton",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

@@ -3,50 +3,30 @@
   "id": "tibesti",
   "name": "Tibesti and Borkou",
   "holder": null,
-  "capital": "fada",
+  "capital": "ennedi",
   "counties": [
     {
       "id": "borkou",
       "name": "Borkou",
       "terrain": "desert",
-      "capital": "faya-largeau",
-      "towns": [
+      "seat": [
+        19.11,
+        17.93
+      ],
+      "pop": 10800,
+      "slots": 4,
+      "resources": [
         {
-          "id": "faya-largeau",
-          "name": "Faya-Largeau",
-          "lonLat": [
-            19.11,
-            17.93
-          ],
-          "pop": 7700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Palm oasis on the Bodélé road"
+          "id": "fruit",
+          "richness": 4
         },
         {
-          "id": "kalait",
-          "name": "Kalait",
-          "lonLat": [
-            19.4,
-            18.1
-          ],
-          "pop": 3100,
-          "slots": 1,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -66,89 +46,28 @@
       "id": "ennedi",
       "name": "Ennedi",
       "terrain": "desert",
-      "capital": "fada",
-      "towns": [
+      "seat": [
+        21.56,
+        17.2
+      ],
+      "pop": 17600,
+      "slots": 5,
+      "resources": [
         {
-          "id": "ounianga-kebir",
-          "name": "Ounianga Kebir",
-          "lonLat": [
-            20.48,
-            19.07
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Lakes in the dunes"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "fada",
-          "name": "Fada",
-          "lonLat": [
-            21.56,
-            17.2
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Gateway to the Ennedi plateau"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "archei",
-          "name": "Archei",
-          "lonLat": [
-            21.1,
-            17.8
-          ],
-          "pop": 3100,
-          "slots": 1,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ]
+          "id": "salt",
+          "richness": 2
         },
         {
-          "id": "ounianga-serir",
-          "name": "Ounianga Serir",
-          "lonLat": [
-            20.8,
-            19
-          ],
-          "pop": 3100,
-          "slots": 1,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
+          "id": "fish",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -178,68 +97,28 @@
       "id": "tibesti",
       "name": "Tibesti",
       "terrain": "mountains",
-      "capital": "bardai",
-      "towns": [
+      "seat": [
+        17,
+        21.35
+      ],
+      "pop": 13400,
+      "slots": 4,
+      "resources": [
         {
-          "id": "bardai",
-          "name": "Bardaï",
-          "lonLat": [
-            17,
-            21.35
-          ],
-          "pop": 5700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Tebu mountain oasis"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "zouar",
-          "name": "Zouar",
-          "lonLat": [
-            16.55,
-            20.45
-          ],
-          "pop": 4600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "aozou",
-          "name": "Aozou",
-          "lonLat": [
-            17.4,
-            21.8
-          ],
-          "pop": 3100,
-          "slots": 1,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "uranium",
-              "richness": 1
-            }
-          ]
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "uranium",
+          "richness": 1
         }
       ],
       "landmarks": [

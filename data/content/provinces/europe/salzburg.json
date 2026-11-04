@@ -9,208 +9,109 @@
       "id": "berchtesgaden",
       "name": "Berchtesgaden",
       "terrain": "hills",
-      "capital": "bad-reichenhall",
-      "towns": [
+      "seat": [
+        12.88,
+        47.72
+      ],
+      "pop": 73200,
+      "slots": 6,
+      "resources": [
         {
-          "id": "bad-reichenhall",
-          "name": "Bad Reichenhall",
-          "lonLat": [
-            12.88,
-            47.72
-          ],
-          "pop": 48800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 5
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
+          "id": "salt",
+          "richness": 5
         },
         {
-          "id": "salzburg-bavaria",
-          "name": "Salzburg",
-          "lonLat": [
-            12.975,
-            47.83
-          ],
-          "pop": 24400,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 5
-            },
-            {
-              "id": "silver",
-              "richness": 2
-            }
-          ],
-          "note": "Archbishopric"
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "silver",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "pinzgau",
       "name": "Pinzgau",
       "terrain": "mountains",
-      "capital": "zell-am-see",
-      "towns": [
-        {
-          "id": "zell-am-see",
-          "name": "Zell am See",
-          "lonLat": [
-            12.8,
-            47.32
-          ],
-          "pop": 18800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Pinzgau lake and pasture"
-        }
+      "seat": [
+        12.8,
+        47.32
       ],
-      "landmarks": []
+      "pop": 18800,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "pongau",
       "name": "Pongau",
       "terrain": "mountains",
-      "capital": "bischofshofen",
-      "towns": [
+      "seat": [
+        13.22,
+        47.42
+      ],
+      "pop": 37600,
+      "slots": 5,
+      "resources": [
         {
-          "id": "bischofshofen",
-          "name": "Bischofshofen",
-          "lonLat": [
-            13.22,
-            47.42
-          ],
-          "pop": 18800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Pongau valley, copper nearby"
+          "id": "gold",
+          "richness": 3
         },
         {
-          "id": "gastein",
-          "name": "Gastein",
-          "lonLat": [
-            13.1,
-            47.11
-          ],
-          "pop": 18800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gold",
-              "richness": 3
-            },
-            {
-              "id": "silver",
-              "richness": 2
-            }
-          ],
-          "note": "Gold and silver in the Gastein valley"
+          "id": "iron",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "silver",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "salzburg",
       "name": "Salzburg",
       "terrain": "mountains",
-      "capital": "salzburg",
-      "towns": [
-        {
-          "id": "salzburg",
-          "name": "Salzburg",
-          "lonLat": [
-            13.04,
-            47.8
-          ],
-          "pop": 84500,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "silver",
-              "richness": 1
-            }
-          ],
-          "note": "Archbishopric of Saint Rupert"
-        },
-        {
-          "id": "hallein",
-          "name": "Hallein",
-          "lonLat": [
-            13.1,
-            47.68
-          ],
-          "pop": 35700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 5
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Salt mines of the Dürrnberg"
-        },
-        {
-          "id": "mattsee",
-          "name": "Mattsee",
-          "lonLat": [
-            13.1,
-            47.97
-          ],
-          "pop": 18800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Lake monastery"
-        }
+      "seat": [
+        13.04,
+        47.8
       ],
-      "landmarks": []
+      "pop": 139000,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "salt",
+          "richness": 5
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "silver",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

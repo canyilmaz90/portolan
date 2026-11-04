@@ -9,83 +9,55 @@
       "id": "figuig",
       "name": "Figuig",
       "terrain": "plateau",
-      "capital": "figuig",
-      "towns": [
-        {
-          "id": "figuig",
-          "name": "Figuig",
-          "lonLat": [
-            -1.23,
-            32.11
-          ],
-          "pop": 10800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Seven ksour in a palm oasis"
-        }
+      "seat": [
+        -1.23,
+        32.11
       ],
-      "landmarks": []
+      "pop": 10800,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "fruit",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "nador",
       "name": "Nador",
       "terrain": "plateau",
-      "capital": "nador",
-      "towns": [
+      "seat": [
+        -2.93,
+        35.17
+      ],
+      "pop": 26800,
+      "slots": 4,
+      "port": [
+        -2.93,
+        35.17
+      ],
+      "resources": [
         {
-          "id": "nador",
-          "name": "Nador",
-          "lonLat": [
-            -2.93,
-            35.17
-          ],
-          "pop": 13400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 3
-            }
-          ],
-          "note": "Lagoon of Mar Chica"
+          "id": "livestock",
+          "richness": 4
         },
         {
-          "id": "taourirt",
-          "name": "Taourirt",
-          "lonLat": [
-            -2.9,
-            34.41
-          ],
-          "pop": 13400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Muluya steppe"
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

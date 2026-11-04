@@ -9,79 +9,53 @@
       "id": "hue",
       "name": "Huế",
       "terrain": "hills",
-      "capital": "hue",
-      "towns": [
+      "seat": [
+        107.58,
+        16.46
+      ],
+      "pop": 78300,
+      "slots": 5,
+      "port": [
+        107.93,
+        16.28
+      ],
+      "resources": [
         {
-          "id": "hue",
-          "name": "Huế",
-          "lonLat": [
-            107.58,
-            16.46
-          ],
-          "pop": 52200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Thuận Hóa, frontier with Champa"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "phu-loc",
-          "name": "Phú Lộc",
-          "lonLat": [
-            107.93,
-            16.28
-          ],
-          "pop": 26100,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "quang-binh",
       "name": "Quảng Bình",
       "terrain": "hills",
-      "capital": "dong-hoi",
-      "towns": [
+      "seat": [
+        106.6,
+        17.47
+      ],
+      "pop": 34800,
+      "slots": 3,
+      "port": [
+        106.6,
+        17.47
+      ],
+      "resources": [
         {
-          "id": "dong-hoi",
-          "name": "Đồng Hới",
-          "lonLat": [
-            106.6,
-            17.47
-          ],
-          "pop": 34800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ]
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -101,30 +75,22 @@
       "id": "quang-tri",
       "name": "Quảng Trị",
       "terrain": "hills",
-      "capital": "quang-tri",
-      "towns": [
-        {
-          "id": "quang-tri",
-          "name": "Quảng Trị",
-          "lonLat": [
-            107.19,
-            16.75
-          ],
-          "pop": 43500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        107.19,
+        16.75
       ],
-      "landmarks": []
+      "pop": 43500,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

@@ -3,56 +3,30 @@
   "id": "gulf-of-guinea-islands",
   "name": "Gulf of Guinea Islands",
   "holder": "portugal",
-  "capital": "malabo",
+  "capital": "bioko",
   "counties": [
     {
       "id": "bioko",
       "name": "Bioko",
       "terrain": "jungle",
-      "capital": "malabo",
-      "towns": [
+      "seat": [
+        8.78,
+        3.75
+      ],
+      "pop": 10700,
+      "slots": 4,
+      "port": [
+        8.78,
+        3.75
+      ],
+      "resources": [
         {
-          "id": "malabo",
-          "name": "Malabo",
-          "lonLat": [
-            8.78,
-            3.75
-          ],
-          "pop": 6400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Bioko island, home of the Bubi"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "luba",
-          "name": "Luba",
-          "lonLat": [
-            8.55,
-            3.455
-          ],
-          "pop": 4300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "fruit",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -72,51 +46,24 @@
       "id": "sao-tome-principe",
       "name": "São Tomé and Príncipe",
       "terrain": "jungle",
-      "capital": "sao-tome",
-      "towns": [
+      "seat": [
+        6.73,
+        0.34
+      ],
+      "pop": 200,
+      "slots": 4,
+      "port": [
+        6.73,
+        0.34
+      ],
+      "resources": [
         {
-          "id": "sao-tome",
-          "name": "São Tomé",
-          "lonLat": [
-            6.73,
-            0.34
-          ],
-          "pop": 100,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Uninhabited volcanic island"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "santo-antonio",
-          "name": "Santo António",
-          "lonLat": [
-            7.43,
-            1.64
-          ],
-          "pop": 100,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Uninhabited island of Príncipe"
+          "id": "fruit",
+          "richness": 3
         }
       ],
       "landmarks": [

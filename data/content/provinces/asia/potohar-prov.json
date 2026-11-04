@@ -3,223 +3,38 @@
   "id": "potohar-prov",
   "name": "Potohar",
   "holder": null,
-  "capital": "bhera",
+  "capital": "potohar",
   "counties": [
     {
       "id": "potohar",
       "name": "Potohar",
       "terrain": "plateau",
-      "capital": "bhera",
-      "towns": [
+      "seat": [
+        72.91,
+        32.48
+      ],
+      "pop": 1566400,
+      "slots": 11,
+      "resources": [
         {
-          "id": "bhera",
-          "name": "Bhera",
-          "lonLat": [
-            72.91,
-            32.48
-          ],
-          "pop": 264000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Bhida, Hindu Shahi river town on the Jhelum"
+          "id": "salt",
+          "richness": 5
         },
         {
-          "id": "jhelum",
-          "name": "Jhelum",
-          "lonLat": [
-            73.73,
-            32.93
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "River crossing and Alexander's battle ground"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "taxila",
-          "name": "Taxila",
-          "lonLat": [
-            72.79,
-            33.75
-          ],
-          "pop": 176000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Takshashila, ancient university city in decline"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "mianwali",
-          "name": "Mianwali",
-          "lonLat": [
-            71.54,
-            32.58
-          ],
-          "pop": 158400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Thal margin near the Indus"
+          "id": "stone",
+          "richness": 2
         },
         {
-          "id": "khushab",
-          "name": "Khushab",
-          "lonLat": [
-            72.35,
-            32.3
-          ],
-          "pop": 158400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Jhelum bend and salt scarp"
-        },
-        {
-          "id": "rawalpindi",
-          "name": "Rawalpindi",
-          "lonLat": [
-            73.04,
-            33.6
-          ],
-          "pop": 132000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Gakhar land of the Potohar plateau"
-        },
-        {
-          "id": "chakwal",
-          "name": "Chakwal",
-          "lonLat": [
-            72.86,
-            32.93
-          ],
-          "pop": 132000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Barani farmland"
-        },
-        {
-          "id": "sargodha",
-          "name": "Sargodha",
-          "lonLat": [
-            72.67,
-            32.08
-          ],
-          "pop": 132000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Bar scrubland grazed by herders"
-        },
-        {
-          "id": "attock",
-          "name": "Attock",
-          "lonLat": [
-            72.26,
-            33.9
-          ],
-          "pop": 105600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Indus ford at Hund's doorstep"
-        },
-        {
-          "id": "khewra",
-          "name": "Khewra",
-          "lonLat": [
-            73,
-            32.65
-          ],
-          "pop": 88000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 5
-            },
-            {
-              "id": "stone",
-              "richness": 1
-            }
-          ],
-          "note": "The great Salt Range mines"
+          "id": "timber",
+          "richness": 1
         }
       ],
       "landmarks": [

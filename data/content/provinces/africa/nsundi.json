@@ -3,28 +3,19 @@
   "id": "nsundi",
   "name": "Nsundi",
   "holder": "kongo",
-  "capital": "mbamba-seat",
+  "capital": "mbamba",
   "counties": [
     {
       "id": "mbamba",
       "name": "Mbamba",
       "terrain": "plains",
-      "capital": "mbamba-seat",
-      "towns": [
-        {
-          "id": "mbamba-seat",
-          "name": "Mbamba",
-          "lonLat": [
-            14.44,
-            -7.23
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        14.44,
+        -7.23
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

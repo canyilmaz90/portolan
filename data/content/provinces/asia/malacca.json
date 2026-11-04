@@ -3,255 +3,71 @@
   "id": "malacca",
   "name": "Malacca",
   "holder": "malacca",
-  "capital": "seremban",
+  "capital": "melaka",
   "counties": [
     {
       "id": "melaka",
       "name": "Melaka",
       "terrain": "hills",
-      "capital": "seremban",
-      "towns": [
-        {
-          "id": "seremban",
-          "name": "Seremban",
-          "lonLat": [
-            101.94,
-            2.72
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "tin",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Sungai Linggi valley"
-        },
-        {
-          "id": "port-dickson",
-          "name": "Port Dickson",
-          "lonLat": [
-            101.805,
-            2.52
-          ],
-          "pop": 10200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "tin",
-              "richness": 2
-            }
-          ],
-          "note": "Coastal fishing"
-        },
-        {
-          "id": "kuala-pilah",
-          "name": "Kuala Pilah",
-          "lonLat": [
-            102.25,
-            2.74
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Minangkabau lands came later"
-        },
-        {
-          "id": "rembau",
-          "name": "Rembau",
-          "lonLat": [
-            102.09,
-            2.59
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "tin",
-              "richness": 2
-            }
-          ],
-          "note": "Highlands"
-        },
-        {
-          "id": "jelebu",
-          "name": "Jelebu",
-          "lonLat": [
-            102.06,
-            3
-          ],
-          "pop": 6800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "tin",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Hills of the east"
-        }
+      "seat": [
+        101.94,
+        2.72
       ],
-      "landmarks": []
+      "pop": 47600,
+      "slots": 7,
+      "port": [
+        101.805,
+        2.52
+      ],
+      "resources": [
+        {
+          "id": "tin",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "selangor",
       "name": "Selangor",
       "terrain": "hills",
-      "capital": "kuala-lumpur",
-      "towns": [
+      "seat": [
+        101.69,
+        3.14
+      ],
+      "pop": 64600,
+      "slots": 8,
+      "port": [
+        101.25,
+        3.34
+      ],
+      "resources": [
         {
-          "id": "klang",
-          "name": "Klang",
-          "lonLat": [
-            101.45,
-            3.04
-          ],
-          "pop": 17000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "tin",
-              "richness": 2
-            }
-          ],
-          "note": "Estuary port"
+          "id": "tin",
+          "richness": 3
         },
         {
-          "id": "kuala-selangor",
-          "name": "Kuala Selangor",
-          "lonLat": [
-            101.25,
-            3.34
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Coast of the Selangor river"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "kuala-lumpur",
-          "name": "Kuala Lumpur",
-          "lonLat": [
-            101.69,
-            3.14
-          ],
-          "pop": 8500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "tin",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Muddy confluence of the Klang and Gombak, a tin-mining area"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "sepang",
-          "name": "Sepang",
-          "lonLat": [
-            101.75,
-            2.69
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Straits of Malacca coast"
-        },
-        {
-          "id": "kuala-kubu-bharu",
-          "name": "Kuala Kubu",
-          "lonLat": [
-            101.65,
-            3.57
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "tin",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Hulu Selangor hills"
-        },
-        {
-          "id": "banting",
-          "name": "Banting",
-          "lonLat": [
-            101.5,
-            2.82
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Langat river"
+          "id": "rice",
+          "richness": 2
         }
       ],
       "landmarks": [

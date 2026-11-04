@@ -3,118 +3,42 @@
   "id": "gandaki-hills",
   "name": "Gandaki Hills",
   "holder": null,
-  "capital": "butwal",
+  "capital": "lumbini",
   "counties": [
     {
       "id": "gandaki",
       "name": "Gandaki",
       "terrain": "mountains",
-      "capital": "pokhara",
-      "towns": [
+      "seat": [
+        83.99,
+        28.21
+      ],
+      "pop": 457600,
+      "slots": 7,
+      "resources": [
         {
-          "id": "pokhara",
-          "name": "Pokhara",
-          "lonLat": [
-            83.99,
-            28.21
-          ],
-          "pop": 132000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Lake valley beneath the Annapurnas"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "gorkha",
-          "name": "Gorkha",
-          "lonLat": [
-            84.63,
-            28
-          ],
-          "pop": 105600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Hill kingdom of the Khas"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "tansen",
-          "name": "Tansen",
-          "lonLat": [
-            83.54,
-            27.93
-          ],
-          "pop": 105600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Palpa uplands"
+          "id": "timber",
+          "richness": 2
         },
         {
-          "id": "bandipur",
-          "name": "Bandipur",
-          "lonLat": [
-            84.41,
-            27.93
-          ],
-          "pop": 88000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Ridge market on the Tibet road"
+          "id": "fruit",
+          "richness": 2
         },
         {
-          "id": "muktinath",
-          "name": "Muktinath",
-          "lonLat": [
-            83.87,
-            28.82
-          ],
-          "pop": 26400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Mustang caravan route"
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -134,91 +58,24 @@
       "id": "lumbini",
       "name": "Lumbini",
       "terrain": "plains",
-      "capital": "butwal",
-      "towns": [
+      "seat": [
+        83.45,
+        27.7
+      ],
+      "pop": 554400,
+      "slots": 7,
+      "resources": [
         {
-          "id": "butwal",
-          "name": "Butwal",
-          "lonLat": [
-            83.45,
-            27.7
-          ],
-          "pop": 176000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Terai gateway to the hill road"
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "dang",
-          "name": "Dang",
-          "lonLat": [
-            82.29,
-            28.04
-          ],
-          "pop": 158400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Inner Terai valley"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "lumbini",
-          "name": "Lumbini",
-          "lonLat": [
-            83.28,
-            27.47
-          ],
-          "pop": 132000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Birthplace of the Buddha, a pilgrim grove in decline"
-        },
-        {
-          "id": "tilaurakot",
-          "name": "Tilaurakot",
-          "lonLat": [
-            83.05,
-            27.57
-          ],
-          "pop": 88000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Kapilavastu, ruined city of the Shakyas"
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -238,73 +95,26 @@
       "id": "narayani",
       "name": "Narayani",
       "terrain": "plains",
-      "capital": "birgunj",
-      "towns": [
-        {
-          "id": "birgunj",
-          "name": "Birgunj",
-          "lonLat": [
-            84.88,
-            27.01
-          ],
-          "pop": 132000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Simraungadh road"
-        },
-        {
-          "id": "bharatpur",
-          "name": "Bharatpur",
-          "lonLat": [
-            84.43,
-            27.68
-          ],
-          "pop": 105600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Chitwan valley forest"
-        },
-        {
-          "id": "hetauda",
-          "name": "Hetauda",
-          "lonLat": [
-            85.03,
-            27.43
-          ],
-          "pop": 88000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Inner Terai valley"
-        }
+      "seat": [
+        84.88,
+        27.01
       ],
-      "landmarks": []
+      "pop": 325600,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

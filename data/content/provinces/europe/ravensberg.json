@@ -9,175 +9,84 @@
       "id": "lippe",
       "name": "Lippe",
       "terrain": "hills",
-      "capital": "detmold",
-      "towns": [
-        {
-          "id": "detmold",
-          "name": "Detmold",
-          "lonLat": [
-            8.88,
-            51.94
-          ],
-          "pop": 15800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Teutoburg"
-        }
+      "seat": [
+        8.88,
+        51.94
       ],
-      "landmarks": []
+      "pop": 15800,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "minden",
       "name": "Minden",
       "terrain": "plains",
-      "capital": "minden-seat",
-      "towns": [
-        {
-          "id": "minden-seat",
-          "name": "Minden",
-          "lonLat": [
-            8.59,
-            52.39
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        8.59,
+        52.39
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "paderborn",
       "name": "Paderborn",
       "terrain": "hills",
-      "capital": "paderborn",
-      "towns": [
-        {
-          "id": "paderborn",
-          "name": "Paderborn",
-          "lonLat": [
-            8.75,
-            51.72
-          ],
-          "pop": 79300,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Bishopric and imperial palace"
-        },
-        {
-          "id": "corvey",
-          "name": "Corvey",
-          "lonLat": [
-            9.4,
-            51.78
-          ],
-          "pop": 59400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Great Carolingian abbey on the Weser"
-        },
-        {
-          "id": "hoxter",
-          "name": "Höxter",
-          "lonLat": [
-            9.38,
-            51.77
-          ],
-          "pop": 23700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Weser"
-        }
+      "seat": [
+        8.75,
+        51.72
       ],
-      "landmarks": []
+      "pop": 162400,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "ravensberg",
       "name": "Ravensberg",
       "terrain": "hills",
-      "capital": "herford",
-      "towns": [
+      "seat": [
+        8.67,
+        52.12
+      ],
+      "pop": 65400,
+      "slots": 4,
+      "resources": [
         {
-          "id": "herford",
-          "name": "Herford",
-          "lonLat": [
-            8.67,
-            52.12
-          ],
-          "pop": 49600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "flax",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Abbey"
+          "id": "flax",
+          "richness": 4
         },
         {
-          "id": "bielefeld",
-          "name": "Bielefeld",
-          "lonLat": [
-            8.53,
-            52.02
-          ],
-          "pop": 15800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "flax",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Linen country"
+          "id": "grain",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

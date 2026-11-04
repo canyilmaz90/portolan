@@ -3,162 +3,46 @@
   "id": "norrland",
   "name": "Norrland",
   "holder": "sweden",
-  "capital": "gavle",
+  "capital": "gastrikland-and-halsingland",
   "counties": [
     {
       "id": "gastrikland-and-halsingland",
       "name": "Gästrikland and Hälsingland",
       "terrain": "forest",
-      "capital": "gavle",
-      "towns": [
+      "seat": [
+        17.14,
+        60.67
+      ],
+      "pop": 21600,
+      "slots": 9,
+      "port": [
+        17.14,
+        60.67
+      ],
+      "resources": [
         {
-          "id": "bollnas",
-          "name": "Bollnäs",
-          "lonLat": [
-            16.35,
-            61.35
-          ],
-          "pop": 4600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Heart of Hälsingland's farms"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "gavle",
-          "name": "Gävle",
-          "lonLat": [
-            17.14,
-            60.67
-          ],
-          "pop": 4000,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Gästrikland's harbour on the Gavleån"
+          "id": "iron",
+          "richness": 3
         },
         {
-          "id": "ljusdal",
-          "name": "Ljusdal",
-          "lonLat": [
-            16.09,
-            61.83
-          ],
-          "pop": 4000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Ljusnan river valley"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "hudiksvall",
-          "name": "Hudiksvall",
-          "lonLat": [
-            17.1,
-            61.73
-          ],
-          "pop": 3300,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Hälsingland's coast"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "soderhamn",
-          "name": "Söderhamn",
-          "lonLat": [
-            17.06,
-            61.3
-          ],
-          "pop": 3300,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            }
-          ],
-          "note": "Hälsinge farms and flax"
+          "id": "flax",
+          "richness": 2
         },
         {
-          "id": "sandviken",
-          "name": "Sandviken",
-          "lonLat": [
-            16.78,
-            60.62
-          ],
-          "pop": 2400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Bergslagen's iron country"
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -178,146 +62,57 @@
       "id": "harjedalen",
       "name": "Härjedalen",
       "terrain": "mountains",
-      "capital": "sveg",
-      "towns": [
+      "seat": [
+        14.36,
+        62.03
+      ],
+      "pop": 2700,
+      "slots": 4,
+      "resources": [
         {
-          "id": "sveg",
-          "name": "Sveg",
-          "lonLat": [
-            14.36,
-            62.03
-          ],
-          "pop": 2000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Härjedalen's valley"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "funasdalen",
-          "name": "Funäsdalen",
-          "lonLat": [
-            12.55,
-            62.55
-          ],
-          "pop": 700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "furs",
-              "richness": 1
-            }
-          ],
-          "note": "Mountain pastures"
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "furs",
+          "richness": 1
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "jamtland",
       "name": "Jämtland",
       "terrain": "mountains",
-      "capital": "ostersund",
-      "towns": [
+      "seat": [
+        14.64,
+        63.18
+      ],
+      "pop": 8000,
+      "slots": 7,
+      "resources": [
         {
-          "id": "froson",
-          "name": "Frösön",
-          "lonLat": [
-            14.55,
-            63.19
-          ],
-          "pop": 2700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Frösö, with the Jämtland ting and runestone"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "ostersund",
-          "name": "Östersund",
-          "lonLat": [
-            14.64,
-            63.18
-          ],
-          "pop": 2400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 1
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Lake Storsjön"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "are",
-          "name": "Åre",
-          "lonLat": [
-            13.08,
-            63.4
-          ],
-          "pop": 1600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Mountain pass toward Norway"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "stromsund",
-          "name": "Strömsund",
-          "lonLat": [
-            15.57,
-            63.85
-          ],
-          "pop": 1300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Northern Jämtland forests"
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "furs",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -337,302 +132,96 @@
       "id": "norrbotten",
       "name": "Norrbotten",
       "terrain": "forest",
-      "capital": "lulea",
-      "towns": [
-        {
-          "id": "lulea",
-          "name": "Luleå",
-          "lonLat": [
-            22.135,
-            65.575
-          ],
-          "pop": 2000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Bothnian coast, Lule river salmon"
-        },
-        {
-          "id": "pitea",
-          "name": "Piteå",
-          "lonLat": [
-            21.48,
-            65.32
-          ],
-          "pop": 2000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "kalix",
-          "name": "Kalix",
-          "lonLat": [
-            23.15,
-            65.85
-          ],
-          "pop": 2000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Kalix river salmon, Birkarl trade"
-        },
-        {
-          "id": "gammelstad",
-          "name": "Gammelstad",
-          "lonLat": [
-            22.03,
-            65.65
-          ],
-          "pop": 1300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Old Luleå by the river mouth"
-        },
-        {
-          "id": "boden",
-          "name": "Boden",
-          "lonLat": [
-            21.69,
-            65.83
-          ],
-          "pop": 1100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Inland river forests"
-        }
+      "seat": [
+        22.135,
+        65.575
       ],
-      "landmarks": []
+      "pop": 8400,
+      "slots": 7,
+      "port": [
+        22.135,
+        65.575
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "furs",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "vasterbotten",
       "name": "Västerbotten",
       "terrain": "forest",
-      "capital": "umea",
-      "towns": [
+      "seat": [
+        20.26,
+        63.83
+      ],
+      "pop": 5400,
+      "slots": 5,
+      "port": [
+        20.95,
+        64.75
+      ],
+      "resources": [
         {
-          "id": "umea",
-          "name": "Umeå",
-          "lonLat": [
-            20.26,
-            63.83
-          ],
-          "pop": 2700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Ume river coast"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "skelleftea",
-          "name": "Skellefteå",
-          "lonLat": [
-            20.95,
-            64.75
-          ],
-          "pop": 2700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 1
-            }
-          ],
-          "note": "Skellefte river and coast"
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 1
+        },
+        {
+          "id": "furs",
+          "richness": 1
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "vasternorrland",
       "name": "Västernorrland",
       "terrain": "forest",
-      "capital": "harnosand",
-      "towns": [
-        {
-          "id": "sundsvall",
-          "name": "Sundsvall",
-          "lonLat": [
-            17.31,
-            62.39
-          ],
-          "pop": 3300,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Fjord with farming and forest"
-        },
-        {
-          "id": "harnosand",
-          "name": "Härnösand",
-          "lonLat": [
-            17.94,
-            62.63
-          ],
-          "pop": 2700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Ångerman coast"
-        },
-        {
-          "id": "ornskoldsvik",
-          "name": "Örnsköldsvik",
-          "lonLat": [
-            18.72,
-            63.29
-          ],
-          "pop": 2400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Höga Kusten's coast"
-        },
-        {
-          "id": "solleftea",
-          "name": "Sollefteå",
-          "lonLat": [
-            17.27,
-            63.17
-          ],
-          "pop": 2000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            },
-            {
-              "id": "furs",
-              "richness": 1
-            }
-          ],
-          "note": "Ångerman river valley"
-        },
-        {
-          "id": "kramfors",
-          "name": "Kramfors",
-          "lonLat": [
-            17.78,
-            62.93
-          ],
-          "pop": 2000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Ådalen's river farms"
-        }
+      "seat": [
+        17.94,
+        62.63
       ],
-      "landmarks": []
+      "pop": 12400,
+      "slots": 8,
+      "port": [
+        17.31,
+        62.39
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 1
+        },
+        {
+          "id": "furs",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

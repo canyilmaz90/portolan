@@ -3,76 +3,34 @@
   "id": "minbu",
   "name": "Minbu and Pakokku",
   "holder": "ava",
-  "capital": "magway",
+  "capital": "minbu",
   "counties": [
     {
       "id": "minbu",
       "name": "Minbu",
       "terrain": "plains",
-      "capital": "magway",
-      "towns": [
+      "seat": [
+        94.93,
+        20.15
+      ],
+      "pop": 67800,
+      "slots": 6,
+      "resources": [
         {
-          "id": "salay",
-          "name": "Salay",
-          "lonLat": [
-            94.69,
-            20.73
-          ],
-          "pop": 31300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Pagan satellite town"
+          "id": "petroleum",
+          "richness": 5
         },
         {
-          "id": "magway",
-          "name": "Magway",
-          "lonLat": [
-            94.93,
-            20.15
-          ],
-          "pop": 26100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Dry zone Irrawaddy plain"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "yenangyaung",
-          "name": "Yenangyaung",
-          "lonLat": [
-            94.87,
-            20.46
-          ],
-          "pop": 10400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "petroleum",
-              "richness": 5
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Hand-dug oil wells since ancient times"
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "cotton",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -92,61 +50,43 @@
       "id": "pakokku",
       "name": "Pakokku",
       "terrain": "plains",
-      "capital": "pakokku",
-      "towns": [
-        {
-          "id": "pakokku",
-          "name": "Pakokku",
-          "lonLat": [
-            95.09,
-            21.33
-          ],
-          "pop": 43500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "cotton",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Confluence with the Chindwin"
-        }
+      "seat": [
+        95.09,
+        21.33
       ],
-      "landmarks": []
+      "pop": 43500,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "cotton",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "thayet",
       "name": "Thayet",
       "terrain": "plains",
-      "capital": "thayet",
-      "towns": [
-        {
-          "id": "thayet",
-          "name": "Thayet",
-          "lonLat": [
-            95.18,
-            19.32
-          ],
-          "pop": 26100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Lower Irrawaddy dry plain"
-        }
+      "seat": [
+        95.18,
+        19.32
       ],
-      "landmarks": []
+      "pop": 26100,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

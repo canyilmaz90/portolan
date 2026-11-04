@@ -9,121 +9,61 @@
       "id": "carnia",
       "name": "Carnia",
       "terrain": "plains",
-      "capital": "gemona",
-      "towns": [
-        {
-          "id": "gemona",
-          "name": "Gemona",
-          "lonLat": [
-            13.14,
-            46.27
-          ],
-          "pop": 9300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Alpine gate"
-        }
+      "seat": [
+        13.14,
+        46.27
       ],
-      "landmarks": []
+      "pop": 9300,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "spilimbergo",
       "name": "Spilimbergo",
       "terrain": "mountains",
-      "capital": "spilimbergo-seat",
-      "towns": [
-        {
-          "id": "spilimbergo-seat",
-          "name": "Spilimbergo",
-          "lonLat": [
-            12.78,
-            46.25
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        12.78,
+        46.25
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "udine",
       "name": "Udine",
       "terrain": "plains",
-      "capital": "udine",
-      "towns": [
+      "seat": [
+        13.23,
+        46.06
+      ],
+      "pop": 45700,
+      "slots": 7,
+      "resources": [
         {
-          "id": "aquileia",
-          "name": "Aquileia",
-          "lonLat": [
-            13.37,
-            45.77
-          ],
-          "pop": 18600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Patriarchate, once Rome's great city"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "cividale",
-          "name": "Cividale",
-          "lonLat": [
-            13.43,
-            46.09
-          ],
-          "pop": 15500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Lombard capital of Friuli"
+          "id": "wine",
+          "richness": 3
         },
         {
-          "id": "udine",
-          "name": "Udine",
-          "lonLat": [
-            13.23,
-            46.06
-          ],
-          "pop": 11600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Patriarch's market village"
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [

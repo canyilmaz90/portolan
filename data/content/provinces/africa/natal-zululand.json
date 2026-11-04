@@ -9,220 +9,44 @@
       "id": "durban",
       "name": "Durban",
       "terrain": "hills",
-      "capital": "durban",
-      "towns": [
+      "seat": [
+        31.02,
+        -29.86
+      ],
+      "pop": 146800,
+      "slots": 10,
+      "port": [
+        31.02,
+        -29.86
+      ],
+      "resources": [
         {
-          "id": "durban",
-          "name": "Durban",
-          "lonLat": [
-            31.02,
-            -29.86
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Port Natal bay, Nguni coastal farmers"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "pietermaritzburg",
-          "name": "Pietermaritzburg",
-          "lonLat": [
-            30.38,
-            -29.62
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Nguni inland hills"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "port-shepstone",
-          "name": "Port Shepstone",
-          "lonLat": [
-            30.45,
-            -30.74
-          ],
-          "pop": 14900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "South coast"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "stanger",
-          "name": "KwaDukuza",
-          "lonLat": [
-            31.29,
-            -29.33
-          ],
-          "pop": 14900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "North coast"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "ladysmith",
-          "name": "Ladysmith",
-          "lonLat": [
-            29.78,
-            -28.56
-          ],
-          "pop": 14900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Nguni and San grassland"
+          "id": "timber",
+          "richness": 2
         },
         {
-          "id": "estcourt",
-          "name": "Estcourt",
-          "lonLat": [
-            29.87,
-            -29
-          ],
-          "pop": 14900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Tugela uplands"
+          "id": "coal",
+          "richness": 2
         },
         {
-          "id": "howick",
-          "name": "Howick",
-          "lonLat": [
-            30.22,
-            -29.47
-          ],
-          "pop": 14900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Mist belt"
-        },
-        {
-          "id": "newcastle",
-          "name": "Newcastle",
-          "lonLat": [
-            29.93,
-            -27.76
-          ],
-          "pop": 14900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 2
-            }
-          ],
-          "note": "North plateau"
-        },
-        {
-          "id": "umlazi",
-          "name": "Umlazi",
-          "lonLat": [
-            30.88,
-            -29.97
-          ],
-          "pop": 12800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Coastal hills"
-        },
-        {
-          "id": "underberg",
-          "name": "Underberg",
-          "lonLat": [
-            29.5,
-            -29.78
-          ],
-          "pop": 10600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 1
-            }
-          ],
-          "note": "Drakensberg foothills"
+          "id": "wool",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -242,113 +66,36 @@
       "id": "zululand",
       "name": "Zululand",
       "terrain": "plains",
-      "capital": "eshowe",
-      "towns": [
+      "seat": [
+        31.46,
+        -28.89
+      ],
+      "pop": 83000,
+      "slots": 7,
+      "port": [
+        32.04,
+        -28.78
+      ],
+      "resources": [
         {
-          "id": "eshowe",
-          "name": "Eshowe",
-          "lonLat": [
-            31.46,
-            -28.89
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Heart of the Nguni-Zulu clans"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "ulundi",
-          "name": "Ulundi",
-          "lonLat": [
-            31.42,
-            -28.33
-          ],
-          "pop": 19100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Zulu kingdom, to be"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "richards-bay",
-          "name": "Richards Bay",
-          "lonLat": [
-            32.04,
-            -28.78
-          ],
-          "pop": 14900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Coastal lagoon"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "mtubatuba",
-          "name": "Mtubatuba",
-          "lonLat": [
-            32.18,
-            -28.42
-          ],
-          "pop": 14900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Lake St Lucia"
+          "id": "ivory",
+          "richness": 2
         },
         {
-          "id": "mkuze",
-          "name": "Mkuze",
-          "lonLat": [
-            32.04,
-            -27.62
-          ],
-          "pop": 12800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "ivory",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Thornveld, Tembe-Thonga"
+          "id": "salt",
+          "richness": 1
         }
       ],
       "landmarks": [

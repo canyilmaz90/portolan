@@ -9,337 +9,107 @@
       "id": "buddu",
       "name": "Buddu",
       "terrain": "hills",
-      "capital": "masaka",
-      "towns": [
-        {
-          "id": "masaka",
-          "name": "Masaka",
-          "lonLat": [
-            31.73,
-            -0.34
-          ],
-          "pop": 42500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "rakai",
-          "name": "Rakai",
-          "lonLat": [
-            31.4,
-            -0.72
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "kalisizo",
-          "name": "Kalisizo",
-          "lonLat": [
-            31.62,
-            -0.85
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "kalangala",
-          "name": "Kalangala",
-          "lonLat": [
-            32.3,
-            -0.32
-          ],
-          "pop": 10600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Ssese islands"
-        }
+      "seat": [
+        31.73,
+        -0.34
       ],
-      "landmarks": []
+      "pop": 91400,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "kampala",
       "name": "Kampala",
       "terrain": "hills",
-      "capital": "kampala",
-      "towns": [
-        {
-          "id": "kampala",
-          "name": "Kampala",
-          "lonLat": [
-            32.58,
-            0.31
-          ],
-          "pop": 42500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Hill country on the north shore of Lake Victoria"
-        },
-        {
-          "id": "mpigi",
-          "name": "Mpigi",
-          "lonLat": [
-            32.36,
-            0.185
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "entebbe",
-          "name": "Entebbe",
-          "lonLat": [
-            32.46,
-            0.06
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        32.58,
+        0.31
       ],
-      "landmarks": []
+      "pop": 89300,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "kyaggwe",
       "name": "Kyaggwe",
       "terrain": "hills",
-      "capital": "mukono",
-      "towns": [
-        {
-          "id": "mukono",
-          "name": "Mukono",
-          "lonLat": [
-            32.76,
-            0.35
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        32.76,
+        0.35
       ],
-      "landmarks": []
+      "pop": 25500,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "singo",
       "name": "Singo",
       "terrain": "hills",
-      "capital": "mubende",
-      "towns": [
+      "seat": [
+        31.4,
+        0.58
+      ],
+      "pop": 138300,
+      "slots": 9,
+      "resources": [
         {
-          "id": "mubende",
-          "name": "Mubende",
-          "lonLat": [
-            31.4,
-            0.58
-          ],
-          "pop": 31900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Bachwezi sacred hill, ironworking heartland"
+          "id": "iron",
+          "richness": 3
         },
         {
-          "id": "luweero",
-          "name": "Luweero",
-          "lonLat": [
-            32.5,
-            0.85
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "mityana",
-          "name": "Mityana",
-          "lonLat": [
-            32.05,
-            0.4
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "wobulenzi",
-          "name": "Wobulenzi",
-          "lonLat": [
-            32.52,
-            0.72
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "fruit",
+          "richness": 2
         },
         {
-          "id": "kiboga",
-          "name": "Kiboga",
-          "lonLat": [
-            31.71,
-            0.84
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "gomba",
-          "name": "Gomba",
-          "lonLat": [
-            32,
-            0.25
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "nakasongola",
-          "name": "Nakasongola",
-          "lonLat": [
-            32.46,
-            1.31
-          ],
-          "pop": 12800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
+          "id": "fish",
+          "richness": 2
         }
       ],
       "landmarks": [

@@ -9,94 +9,36 @@
       "id": "fes",
       "name": "Fez",
       "terrain": "plains",
-      "capital": "fes",
-      "towns": [
+      "seat": [
+        -5,
+        34.03
+      ],
+      "pop": 200000,
+      "slots": 8,
+      "resources": [
         {
-          "id": "fes",
-          "name": "Fès",
-          "lonLat": [
-            -5,
-            34.03
-          ],
-          "pop": 151100,
-          "slots": 10,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 3
-            },
-            {
-              "id": "dyes",
-              "richness": 2
-            }
-          ],
-          "note": "Two walled cities of the Idrisids, the Maghreb's great school-city"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "sefrou",
-          "name": "Sefrou",
-          "lonLat": [
-            -4.83,
-            33.83
-          ],
-          "pop": 27300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Jewish-Berber market town under the Atlas"
+          "id": "wool",
+          "richness": 3
         },
         {
-          "id": "bhalil",
-          "name": "Bhalil",
-          "lonLat": [
-            -4.85,
-            33.85
-          ],
-          "pop": 10800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "boulemane",
-          "name": "Boulemane",
-          "lonLat": [
-            -4.73,
-            33.36
-          ],
-          "pop": 10800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Highland pasture"
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "dyes",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -116,182 +58,57 @@
       "id": "gharb",
       "name": "Gharb",
       "terrain": "plains",
-      "capital": "kenitra",
-      "towns": [
+      "seat": [
+        -6.58,
+        34.26
+      ],
+      "pop": 30400,
+      "slots": 5,
+      "resources": [
         {
-          "id": "kenitra",
-          "name": "Kenitra",
-          "lonLat": [
-            -6.58,
-            34.26
-          ],
-          "pop": 16500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Mamora cork-oak forest"
+          "id": "timber",
+          "richness": 4
         },
         {
-          "id": "sidi-slimane",
-          "name": "Sidi Slimane",
-          "lonLat": [
-            -5.93,
-            34.26
-          ],
-          "pop": 13900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Gharb plain"
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "meknes",
       "name": "Meknès",
       "terrain": "plateau",
-      "capital": "meknes",
-      "towns": [
+      "seat": [
+        -5.55,
+        33.89
+      ],
+      "pop": 107800,
+      "slots": 8,
+      "resources": [
         {
-          "id": "meknes",
-          "name": "Meknès",
-          "lonLat": [
-            -5.55,
-            33.89
-          ],
-          "pop": 34600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "olive-oil",
-              "richness": 3
-            }
-          ],
-          "note": "Miknasa, a Berber tribe's farmland and later city"
+          "id": "grain",
+          "richness": 4
         },
         {
-          "id": "volubilis",
-          "name": "Volubilis",
-          "lonLat": [
-            -5.55,
-            34.07
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "olive-oil",
-              "richness": 3
-            }
-          ],
-          "note": "Walili, Idris I's first capital"
+          "id": "timber",
+          "richness": 4
         },
         {
-          "id": "khenifra",
-          "name": "Khénifra",
-          "lonLat": [
-            -5.67,
-            32.93
-          ],
-          "pop": 16500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Zenata pastures on the Oum Er-Rbia"
+          "id": "olive-oil",
+          "richness": 3
         },
         {
-          "id": "azrou",
-          "name": "Azrou",
-          "lonLat": [
-            -5.22,
-            33.43
-          ],
-          "pop": 13900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Cedar forest of the Middle Atlas"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "el-hajeb",
-          "name": "El Hajeb",
-          "lonLat": [
-            -5.37,
-            33.69
-          ],
-          "pop": 13900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "ifrane",
-          "name": "Ifrane",
-          "lonLat": [
-            -5.11,
-            33.53
-          ],
-          "pop": 8300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "fruit",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -311,116 +128,36 @@
       "id": "tafilalet",
       "name": "Tafilalet",
       "terrain": "desert",
-      "capital": "sijilmasa",
-      "towns": [
+      "seat": [
+        -4.28,
+        31.28
+      ],
+      "pop": 144300,
+      "slots": 8,
+      "resources": [
         {
-          "id": "sijilmasa",
-          "name": "Sijilmasa",
-          "lonLat": [
-            -4.28,
-            31.28
-          ],
-          "pop": 82500,
-          "slots": 8,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 3
-            }
-          ],
-          "note": "Gold-caravan terminus of the Sahara, a great Zenata-Midrarid city"
+          "id": "fruit",
+          "richness": 4
         },
         {
-          "id": "tinghir",
-          "name": "Tinghir",
-          "lonLat": [
-            -5.485,
-            31.62
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Todgha palm oasis"
+          "id": "livestock",
+          "richness": 4
         },
         {
-          "id": "errachidia",
-          "name": "Errachidia",
-          "lonLat": [
-            -4.43,
-            31.93
-          ],
-          "pop": 16500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Ziz valley palm groves"
+          "id": "salt",
+          "richness": 3
         },
         {
-          "id": "erfoud",
-          "name": "Erfoud",
-          "lonLat": [
-            -4.23,
-            31.43
-          ],
-          "pop": 13900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 4
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Oasis of the Ziz"
+          "id": "gold",
+          "richness": 3
         },
         {
-          "id": "midelt",
-          "name": "Midelt",
-          "lonLat": [
-            -4.74,
-            32.68
-          ],
-          "pop": 10800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "copper",
-              "richness": 2
-            }
-          ],
-          "note": "High Atlas plateau pastures"
+          "id": "stone",
+          "richness": 2
+        },
+        {
+          "id": "copper",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -440,112 +177,36 @@
       "id": "taza",
       "name": "Taza",
       "terrain": "mountains",
-      "capital": "taza",
-      "towns": [
+      "seat": [
+        -4.01,
+        34.21
+      ],
+      "pop": 82400,
+      "slots": 8,
+      "port": [
+        -3.93,
+        35.25
+      ],
+      "resources": [
         {
-          "id": "taza",
-          "name": "Taza",
-          "lonLat": [
-            -4.01,
-            34.21
-          ],
-          "pop": 27300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Gate between the Rif and Middle Atlas"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "taounate",
-          "name": "Taounate",
-          "lonLat": [
-            -4.64,
-            34.54
-          ],
-          "pop": 16500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "olive-oil",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Olive hills of the Pre-Rif"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "guercif",
-          "name": "Guercif",
-          "lonLat": [
-            -3.35,
-            34.23
-          ],
-          "pop": 13900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "olive-oil",
+          "richness": 3
         },
         {
-          "id": "al-hoceima",
-          "name": "Al Hoceima",
-          "lonLat": [
-            -3.93,
-            35.25
-          ],
-          "pop": 13900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Nakur's Rif coast"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "ketama",
-          "name": "Ketama",
-          "lonLat": [
-            -4.62,
-            34.95
-          ],
-          "pop": 10800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Rif highlands"
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [

@@ -9,28 +9,20 @@
       "id": "erzurum",
       "name": "Erzurum",
       "terrain": "plateau",
-      "capital": "erzurum",
-      "towns": [
+      "seat": [
+        41.27,
+        39.9
+      ],
+      "pop": 26800,
+      "slots": 5,
+      "resources": [
         {
-          "id": "erzurum",
-          "name": "Erzurum",
-          "lonLat": [
-            41.27,
-            39.9
-          ],
-          "pop": 26800,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Theodosiopolis, Byzantine fortress of the eastern frontier"
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
         }
       ]
     },
@@ -38,27 +30,20 @@
       "id": "askale",
       "name": "Aşkale",
       "terrain": "mountains",
-      "capital": "askale",
-      "towns": [
+      "seat": [
+        40.69,
+        39.92
+      ],
+      "pop": 5000,
+      "slots": 3,
+      "resources": [
         {
-          "id": "askale",
-          "name": "Aşkale",
-          "lonLat": [
-            40.69,
-            39.92
-          ],
-          "pop": 5000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
         }
       ]
     },
@@ -66,27 +51,20 @@
       "id": "ispir",
       "name": "İspir",
       "terrain": "mountains",
-      "capital": "ispir",
-      "towns": [
+      "seat": [
+        40.99,
+        40.48
+      ],
+      "pop": 6600,
+      "slots": 3,
+      "resources": [
         {
-          "id": "ispir",
-          "name": "İspir",
-          "lonLat": [
-            40.99,
-            40.48
-          ],
-          "pop": 6600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 1
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 1
         }
       ]
     }

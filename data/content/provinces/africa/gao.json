@@ -9,164 +9,53 @@
       "id": "dosso",
       "name": "Dosso",
       "terrain": "plains",
-      "capital": "dosso",
-      "towns": [
-        {
-          "id": "dosso",
-          "name": "Dosso",
-          "lonLat": [
-            3.19,
-            13.05
-          ],
-          "pop": 18100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Zarma country"
-        },
-        {
-          "id": "gaya",
-          "name": "Gaya",
-          "lonLat": [
-            3.45,
-            11.89
-          ],
-          "pop": 14400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Crossing of the Niger"
-        },
-        {
-          "id": "birni-n-gaoure",
-          "name": "Birni N'Gaouré",
-          "lonLat": [
-            2.9,
-            13.1
-          ],
-          "pop": 8800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        3.19,
+        13.05
       ],
-      "landmarks": []
+      "pop": 41300,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "gao",
       "name": "Gao",
       "terrain": "plains",
-      "capital": "gao",
-      "towns": [
+      "seat": [
+        -0.04,
+        16.27
+      ],
+      "pop": 115000,
+      "slots": 7,
+      "resources": [
         {
-          "id": "gao",
-          "name": "Gao",
-          "lonLat": [
-            -0.04,
-            16.27
-          ],
-          "pop": 71700,
-          "slots": 7,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Songhai capital on the Niger, with a Muslim ruler since about 1000"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "kukiya",
-          "name": "Kukiya",
-          "lonLat": [
-            0,
-            16.1
-          ],
-          "pop": 18100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Early Songhai capital"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "ansongo",
-          "name": "Ansongo",
-          "lonLat": [
-            0.5,
-            15.67
-          ],
-          "pop": 14400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "bourem",
-          "name": "Bourem",
-          "lonLat": [
-            -0.35,
-            16.97
-          ],
-          "pop": 10800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "gold",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -186,92 +75,22 @@
       "id": "tillaberi",
       "name": "Tillabéri",
       "terrain": "plains",
-      "capital": "tillaberi",
-      "towns": [
-        {
-          "id": "tillaberi",
-          "name": "Tillabéri",
-          "lonLat": [
-            1.45,
-            14.21
-          ],
-          "pop": 18100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Niger bank"
-        },
-        {
-          "id": "ayorou",
-          "name": "Ayorou",
-          "lonLat": [
-            0.92,
-            14.73
-          ],
-          "pop": 10800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "say",
-          "name": "Say",
-          "lonLat": [
-            2.36,
-            13.1
-          ],
-          "pop": 10800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "niamey",
-          "name": "Niamey",
-          "lonLat": [
-            2.11,
-            13.51
-          ],
-          "pop": 5200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Village on the Niger river"
-        }
+      "seat": [
+        1.45,
+        14.21
       ],
-      "landmarks": []
+      "pop": 44900,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

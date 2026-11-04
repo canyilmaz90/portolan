@@ -3,76 +3,26 @@
   "id": "svalbard",
   "name": "Svalbard",
   "holder": null,
-  "capital": "kvalvagen",
+  "capital": "svalbard",
   "counties": [
     {
       "id": "svalbard",
       "name": "Svalbard",
       "terrain": "tundra",
-      "capital": "kvalvagen",
-      "towns": [
+      "seat": [
+        17.9,
+        78.3
+      ],
+      "pop": 300,
+      "slots": 5,
+      "resources": [
         {
-          "id": "kvalvagen",
-          "name": "Kvalvågen",
-          "lonLat": [
-            17.9,
-            78.3
-          ],
-          "pop": 100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 1
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Whalers and walrus hunters' landing, seldom visited"
+          "id": "furs",
+          "richness": 2
         },
         {
-          "id": "diskobukta",
-          "name": "Diskobukta",
-          "lonLat": [
-            23.13,
-            77.61
-          ],
-          "pop": 100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Walrus haul-outs"
-        },
-        {
-          "id": "rijpfjorden",
-          "name": "Rijpfjorden",
-          "lonLat": [
-            24.14,
-            79.75
-          ],
-          "pop": 100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "furs",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Ice-bound northern shore"
+          "id": "fish",
+          "richness": 1
         }
       ],
       "landmarks": [

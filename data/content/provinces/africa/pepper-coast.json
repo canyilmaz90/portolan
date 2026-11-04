@@ -3,124 +3,59 @@
   "id": "pepper-coast",
   "name": "Pepper Coast",
   "holder": null,
-  "capital": "voinjama",
+  "capital": "lofa",
   "counties": [
     {
       "id": "grand-bassa",
       "name": "Grand Bassa",
       "terrain": "jungle",
-      "capital": "buchanan",
-      "towns": [
+      "seat": [
+        -10.045,
+        5.88
+      ],
+      "pop": 31000,
+      "slots": 4,
+      "port": [
+        -10.045,
+        5.88
+      ],
+      "resources": [
         {
-          "id": "buchanan",
-          "name": "Buchanan",
-          "lonLat": [
-            -10.045,
-            5.88
-          ],
-          "pop": 15500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ]
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "rivercess",
-          "name": "Rivercess",
-          "lonLat": [
-            -9.45,
-            5.9
-          ],
-          "pop": 15500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "lofa",
       "name": "Lofa",
       "terrain": "jungle",
-      "capital": "voinjama",
-      "towns": [
+      "seat": [
+        -9.75,
+        8.42
+      ],
+      "pop": 87600,
+      "slots": 6,
+      "resources": [
         {
-          "id": "voinjama",
-          "name": "Voinjama",
-          "lonLat": [
-            -9.75,
-            8.42
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Loma and Kissi forest farmers"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "zorzor",
-          "name": "Zorzor",
-          "lonLat": [
-            -9.45,
-            7.77
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "kolahun",
-          "name": "Kolahun",
-          "lonLat": [
-            -10.1,
-            8.28
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
+          "id": "iron",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -140,122 +75,59 @@
       "id": "montserrado",
       "name": "Montserrado",
       "terrain": "jungle",
-      "capital": "monrovia",
-      "towns": [
+      "seat": [
+        -10.795,
+        6.3
+      ],
+      "pop": 28900,
+      "slots": 5,
+      "port": [
+        -10.795,
+        6.3
+      ],
+      "resources": [
         {
-          "id": "kakata",
-          "name": "Kakata",
-          "lonLat": [
-            -10.35,
-            6.53
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "monrovia",
-          "name": "Monrovia",
-          "lonLat": [
-            -10.795,
-            6.3
-          ],
-          "pop": 8300,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Cape Mesurado, Bassa and Dei fishing coast"
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "nimba",
       "name": "Nimba",
       "terrain": "forest",
-      "capital": "sanniquellie",
-      "towns": [
-        {
-          "id": "sanniquellie",
-          "name": "Sanniquellie",
-          "lonLat": [
-            -8.71,
-            7.36
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "ganta",
-          "name": "Ganta",
-          "lonLat": [
-            -8.98,
-            7.24
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "yekepa",
-          "name": "Yekepa",
-          "lonLat": [
-            -8.53,
-            7.58
-          ],
-          "pop": 10300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 5
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Nimba iron"
-        }
+      "seat": [
+        -8.71,
+        7.36
       ],
-      "landmarks": []
+      "pop": 61900,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "iron",
+          "richness": 5
+        },
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

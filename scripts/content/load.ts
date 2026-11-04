@@ -9,14 +9,14 @@ export interface Place {
   id: string;
   lonLat: [number, number];
 }
-export interface Town extends Place {
-  port?: boolean;
-  resources?: { id: string }[];
-}
 export interface County {
   id: string;
   name: string;
-  towns: Town[];
+  /** Where its seat stands, and its harbor if it has one: [lon, lat]. */
+  seat: [number, number];
+  port?: [number, number];
+  pop: number;
+  resources?: { id: string }[];
   landmarks?: Place[];
 }
 export interface Province {
@@ -41,8 +41,6 @@ export interface Content {
   provinces: Record<string, Province>;
   countyIds: string[];
   counties: Record<string, County & { province: string }>;
-  townIds: string[];
-  towns: Record<string, Town>;
   nationIds: string[];
   nations: Record<string, Nation>;
   buildingIds: string[];
@@ -70,7 +68,6 @@ export function contentOf(files: Readonly<Record<string, unknown>>): Content {
   const sorted = (o: object) => Object.keys(o).sort();
   const provinces = byId(under<Province>("provinces"));
   const counties = byId(Object.values(provinces).flatMap((p) => p.counties.map((c) => ({ ...c, province: p.id }))));
-  const towns = byId(Object.values(counties).flatMap((c) => c.towns));
   const nations = byId(under<Nation>("nations"));
   const buildings = byId((files["buildings.json"] ?? []) as { id: string; produces?: { resource: string } }[]);
   const resources = byId((files["resources.json"] ?? []) as { id: string }[]);
@@ -79,8 +76,6 @@ export function contentOf(files: Readonly<Record<string, unknown>>): Content {
     provinces,
     countyIds: sorted(counties),
     counties,
-    townIds: sorted(towns),
-    towns,
     nationIds: sorted(nations),
     nations,
     buildingIds: sorted(buildings),

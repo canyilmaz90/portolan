@@ -3,77 +3,28 @@
   "id": "yatenga",
   "name": "Yatenga",
   "holder": "yatenga",
-  "capital": "ouahigouya",
+  "capital": "yatenga",
   "counties": [
     {
       "id": "yatenga",
       "name": "Yatenga",
       "terrain": "steppe",
-      "capital": "ouahigouya",
-      "towns": [
-        {
-          "id": "ouahigouya",
-          "name": "Ouahigouya",
-          "lonLat": [
-            -2.42,
-            13.58
-          ],
-          "pop": 46400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Yatenga's plateau"
-        },
-        {
-          "id": "gourcy",
-          "name": "Gourcy",
-          "lonLat": [
-            -2.35,
-            13.2
-          ],
-          "pop": 36100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "titao",
-          "name": "Titao",
-          "lonLat": [
-            -2.07,
-            13.77
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        -2.42,
+        13.58
       ],
-      "landmarks": []
+      "pop": 113400,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

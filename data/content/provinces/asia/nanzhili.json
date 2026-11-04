@@ -9,222 +9,61 @@
       "id": "huaian",
       "name": "Huai'an",
       "terrain": "plains",
-      "capital": "huaian",
-      "towns": [
-        {
-          "id": "huaian",
-          "name": "Huai'an",
-          "lonLat": [
-            119.02,
-            33.5
-          ],
-          "pop": 261100,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Chuzhou, the Canal's Huai river crossing"
-        },
-        {
-          "id": "siyang",
-          "name": "Siyang",
-          "lonLat": [
-            118.68,
-            33.72
-          ],
-          "pop": 174100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Sizhou, Huai and Canal crossroads"
-        },
-        {
-          "id": "xuyi",
-          "name": "Xuyi",
-          "lonLat": [
-            118.52,
-            33
-          ],
-          "pop": 152300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Hongze shore"
-        },
-        {
-          "id": "hongze",
-          "name": "Hongze",
-          "lonLat": [
-            118.87,
-            33.29
-          ],
-          "pop": 152300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Lake Hongze"
-        },
-        {
-          "id": "jinhu",
-          "name": "Jinhu",
-          "lonLat": [
-            119.02,
-            33.02
-          ],
-          "pop": 130600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        119.02,
+        33.5
       ],
-      "landmarks": []
+      "pop": 870400,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "nanjing",
       "name": "Nanjing",
       "terrain": "plains",
-      "capital": "nanjing",
-      "towns": [
+      "seat": [
+        118.79,
+        32.06
+      ],
+      "pop": 1240400,
+      "slots": 9,
+      "resources": [
         {
-          "id": "nanjing",
-          "name": "Nanjing",
-          "lonLat": [
-            118.79,
-            32.06
-          ],
-          "pop": 522300,
-          "slots": 8,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 3
-            }
-          ],
-          "note": "Jiangning, former capital of Southern Tang"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "zhenjiang",
-          "name": "Zhenjiang",
-          "lonLat": [
-            119.45,
-            32.2
-          ],
-          "pop": 261100,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Runzhou, Yangtze and Canal crossing"
+          "id": "silk",
+          "richness": 3
         },
         {
-          "id": "jurong",
-          "name": "Jurong",
-          "lonLat": [
-            119.17,
-            31.95
-          ],
-          "pop": 174100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "liuhe",
-          "name": "Liuhe",
-          "lonLat": [
-            118.84,
-            32.35
-          ],
-          "pop": 152300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
+          "id": "fish",
+          "richness": 2
         },
         {
-          "id": "danyang",
-          "name": "Danyang",
-          "lonLat": [
-            119.6,
-            31.99
-          ],
-          "pop": 130600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -244,363 +83,106 @@
       "id": "nantong",
       "name": "Nantong",
       "terrain": "plains",
-      "capital": "nantong",
-      "towns": [
-        {
-          "id": "changshu",
-          "name": "Changshu",
-          "lonLat": [
-            120.745,
-            31.65
-          ],
-          "pop": 261100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "River port on the Yangtze"
-        },
-        {
-          "id": "nantong",
-          "name": "Nantong",
-          "lonLat": [
-            120.89,
-            32.01
-          ],
-          "pop": 174100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Tongzhou, sand land of the Yangtze mouth"
-        },
-        {
-          "id": "rugao",
-          "name": "Rugao",
-          "lonLat": [
-            120.57,
-            32.39
-          ],
-          "pop": 174100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "haimen",
-          "name": "Haimen",
-          "lonLat": [
-            121.18,
-            31.9
-          ],
-          "pop": 108800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "qidong-jiangsu",
-          "name": "Qidong",
-          "lonLat": [
-            121.82,
-            31.82
-          ],
-          "pop": 108800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        120.89,
+        32.01
       ],
-      "landmarks": []
+      "pop": 826900,
+      "slots": 8,
+      "port": [
+        121.18,
+        31.9
+      ],
+      "resources": [
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "cotton",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "shanghai",
       "name": "Shanghai",
       "terrain": "marsh",
-      "capital": "shanghai",
-      "towns": [
-        {
-          "id": "songjiang",
-          "name": "Songjiang",
-          "lonLat": [
-            121.23,
-            31.03
-          ],
-          "pop": 261100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Huating, weaving and rice"
-        },
-        {
-          "id": "qingpu",
-          "name": "Qingpu",
-          "lonLat": [
-            121.12,
-            31.15
-          ],
-          "pop": 174100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Lakes of the delta"
-        },
-        {
-          "id": "jinshan",
-          "name": "Jinshan",
-          "lonLat": [
-            121.34,
-            30.74
-          ],
-          "pop": 108800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "shanghai",
-          "name": "Shanghai",
-          "lonLat": [
-            121.5,
-            31.38
-          ],
-          "pop": 87000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Huating county's tidal creek village"
-        },
-        {
-          "id": "chongming",
-          "name": "Chongming",
-          "lonLat": [
-            121.4,
-            31.63
-          ],
-          "pop": 87000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Sand island in the Yangtze mouth"
-        }
+      "seat": [
+        121.5,
+        31.38
       ],
-      "landmarks": []
+      "pop": 718000,
+      "slots": 8,
+      "port": [
+        121.34,
+        30.74
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "cotton",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "suzhou",
       "name": "Suzhou",
       "terrain": "plains",
-      "capital": "suzhou",
-      "towns": [
+      "seat": [
+        120.62,
+        31.3
+      ],
+      "pop": 2132500,
+      "slots": 11,
+      "port": [
+        120.28,
+        31.91
+      ],
+      "resources": [
         {
-          "id": "suzhou",
-          "name": "Suzhou",
-          "lonLat": [
-            120.62,
-            31.3
-          ],
-          "pop": 870400,
-          "slots": 9,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 3
-            }
-          ],
-          "note": "Pingjiang, heart of the Wu region's rice and silk"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "wuxi-jiangsu",
-          "name": "Wuxi",
-          "lonLat": [
-            120.31,
-            31.49
-          ],
-          "pop": 348200,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Lake Tai shore"
+          "id": "silk",
+          "richness": 3
         },
         {
-          "id": "changzhou",
-          "name": "Changzhou",
-          "lonLat": [
-            119.97,
-            31.81
-          ],
-          "pop": 304600,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            }
-          ],
-          "note": "Prosperous rice and canal prefecture"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "kunshan",
-          "name": "Kunshan",
-          "lonLat": [
-            120.98,
-            31.39
-          ],
-          "pop": 217600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Land of waterways"
+          "id": "tea",
+          "richness": 3
         },
         {
-          "id": "jiangyin",
-          "name": "Jiangyin",
-          "lonLat": [
-            120.28,
-            31.91
-          ],
-          "pop": 217600,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Riverside fortress town"
-        },
-        {
-          "id": "yixing",
-          "name": "Yixing",
-          "lonLat": [
-            119.82,
-            31.36
-          ],
-          "pop": 174100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "tea",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Tea and clay by Lake Tai"
+          "id": "stone",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -620,379 +202,104 @@
       "id": "xuzhou",
       "name": "Xuzhou",
       "terrain": "plains",
-      "capital": "xuzhou",
-      "towns": [
-        {
-          "id": "xuzhou",
-          "name": "Xuzhou",
-          "lonLat": [
-            117.19,
-            34.26
-          ],
-          "pop": 435200,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 3
-            }
-          ],
-          "note": "Peng-cheng, strategic crossroads between north and south"
-        },
-        {
-          "id": "pizhou",
-          "name": "Pizhou",
-          "lonLat": [
-            117.84,
-            34.345
-          ],
-          "pop": 195800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "pei",
-          "name": "Peixian",
-          "lonLat": [
-            116.93,
-            34.73
-          ],
-          "pop": 174100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Where the Han founder began"
-        },
-        {
-          "id": "feng",
-          "name": "Fengxian",
-          "lonLat": [
-            116.59,
-            34.69
-          ],
-          "pop": 152300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Home of the Han dynasty founder's region"
-        },
-        {
-          "id": "xinyi",
-          "name": "Xinyi",
-          "lonLat": [
-            118.5,
-            34.53
-          ],
-          "pop": 152300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "lianyungang",
-          "name": "Lianyungang",
-          "lonLat": [
-            119.36,
-            34.75
-          ],
-          "pop": 130600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Haizhou, a harbor on the Yellow Sea"
-        }
+      "seat": [
+        117.19,
+        34.26
       ],
-      "landmarks": []
+      "pop": 1240300,
+      "slots": 9,
+      "port": [
+        119.36,
+        34.75
+      ],
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 3
+        },
+        {
+          "id": "coal",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "flax",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "yancheng",
       "name": "Yancheng",
       "terrain": "marsh",
-      "capital": "yancheng",
-      "towns": [
-        {
-          "id": "yancheng",
-          "name": "Yancheng",
-          "lonLat": [
-            120.14,
-            33.35
-          ],
-          "pop": 195800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "The salt city, centre of Huai salt production"
-        },
-        {
-          "id": "funing",
-          "name": "Funing",
-          "lonLat": [
-            119.8,
-            33.78
-          ],
-          "pop": 152300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "dafeng",
-          "name": "Dafeng",
-          "lonLat": [
-            120.785,
-            33.165
-          ],
-          "pop": 87000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "sheyang",
-          "name": "Sheyang",
-          "lonLat": [
-            120.26,
-            33.78
-          ],
-          "pop": 87000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        120.14,
+        33.35
       ],
-      "landmarks": []
+      "pop": 522100,
+      "slots": 7,
+      "port": [
+        120.785,
+        33.165
+      ],
+      "resources": [
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "yangzhou",
       "name": "Yangzhou",
       "terrain": "plains",
-      "capital": "yangzhou",
-      "towns": [
-        {
-          "id": "yangzhou",
-          "name": "Yangzhou",
-          "lonLat": [
-            119.42,
-            32.39
-          ],
-          "pop": 870400,
-          "slots": 9,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 3
-            }
-          ],
-          "note": "One of the empire's richest cities on the Canal and salt trade"
-        },
-        {
-          "id": "taizhou",
-          "name": "Taizhou",
-          "lonLat": [
-            119.92,
-            32.46
-          ],
-          "pop": 261100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "gaoyou",
-          "name": "Gaoyou",
-          "lonLat": [
-            119.44,
-            32.78
-          ],
-          "pop": 217600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Canal lakeside city"
-        },
-        {
-          "id": "yizheng",
-          "name": "Yizheng",
-          "lonLat": [
-            119.18,
-            32.27
-          ],
-          "pop": 217600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Yangtze river port"
-        },
-        {
-          "id": "dongtai",
-          "name": "Dongtai",
-          "lonLat": [
-            120.31,
-            32.855
-          ],
-          "pop": 174100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "jiangdu",
-          "name": "Jiangdu",
-          "lonLat": [
-            119.57,
-            32.43
-          ],
-          "pop": 174100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            }
-          ],
-          "note": "Canal-yangtze junction"
-        },
-        {
-          "id": "haian",
-          "name": "Hai'an",
-          "lonLat": [
-            120.58,
-            32.485
-          ],
-          "pop": 152300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        119.42,
+        32.39
       ],
-      "landmarks": []
+      "pop": 2067200,
+      "slots": 11,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "silk",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

@@ -9,97 +9,45 @@
       "id": "ardabil",
       "name": "Ardabil",
       "terrain": "mountains",
-      "capital": "ardabil",
-      "towns": [
-        {
-          "id": "ardabil",
-          "name": "Ardabil",
-          "lonLat": [
-            48.29,
-            38.25
-          ],
-          "pop": 99400,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Ardabil, an old market of Azerbaijan on the Sabalan plateau"
-        },
-        {
-          "id": "khalkhal",
-          "name": "Khalkhal",
-          "lonLat": [
-            48.53,
-            37.62
-          ],
-          "pop": 33100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "namin",
-          "name": "Namin",
-          "lonLat": [
-            48.48,
-            38.42
-          ],
-          "pop": 19900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        48.29,
+        38.25
       ],
-      "landmarks": []
+      "pop": 152400,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "meshgin-shahr",
       "name": "Meshgin Shahr",
       "terrain": "mountains",
-      "capital": "meshgin-shahr",
-      "towns": [
+      "seat": [
+        47.68,
+        38.4
+      ],
+      "pop": 33100,
+      "slots": 3,
+      "resources": [
         {
-          "id": "meshgin-shahr",
-          "name": "Meshgin Shahr",
-          "lonLat": [
-            47.68,
-            38.4
-          ],
-          "pop": 33100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -119,51 +67,26 @@
       "id": "parsabad",
       "name": "Parsabad",
       "terrain": "mountains",
-      "capital": "parsabad",
-      "towns": [
+      "seat": [
+        47.91,
+        39.65
+      ],
+      "pop": 46400,
+      "slots": 4,
+      "resources": [
         {
-          "id": "parsabad",
-          "name": "Parsabad",
-          "lonLat": [
-            47.91,
-            39.65
-          ],
-          "pop": 26500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Mughan plain, tribes' winter pasture"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "bileh-savar",
-          "name": "Bileh Savar",
-          "lonLat": [
-            48.335,
-            39.38
-          ],
-          "pop": 19900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "horses",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

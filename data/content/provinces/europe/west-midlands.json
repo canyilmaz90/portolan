@@ -3,139 +3,38 @@
   "id": "west-midlands",
   "name": "West Midlands",
   "holder": "england",
-  "capital": "tamworth",
+  "capital": "staffordshire",
   "counties": [
     {
       "id": "staffordshire",
       "name": "Staffordshire",
       "terrain": "hills",
-      "capital": "tamworth",
-      "towns": [
+      "seat": [
+        -1.69,
+        52.63
+      ],
+      "pop": 89800,
+      "slots": 9,
+      "resources": [
         {
-          "id": "tamworth",
-          "name": "Tamworth",
-          "lonLat": [
-            -1.69,
-            52.63
-          ],
-          "pop": 24700,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Royal capital of Mercia"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "lichfield",
-          "name": "Lichfield",
-          "lonLat": [
-            -1.83,
-            52.68
-          ],
-          "pop": 24700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Cathedral seat of Mercia"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "stafford",
-          "name": "Stafford",
-          "lonLat": [
-            -2.12,
-            52.81
-          ],
-          "pop": 14200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Burh built by Æthelflæd"
+          "id": "coal",
+          "richness": 3
         },
         {
-          "id": "burton-upon-trent",
-          "name": "Burton upon Trent",
-          "lonLat": [
-            -1.64,
-            52.8
-          ],
-          "pop": 10700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Abbey on the Trent"
+          "id": "iron",
+          "richness": 2
         },
         {
-          "id": "wolverhampton",
-          "name": "Wolverhampton",
-          "lonLat": [
-            -2.155,
-            52.61
-          ],
-          "pop": 8400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 2
-            },
-            {
-              "id": "coal",
-              "richness": 3
-            }
-          ],
-          "note": "Wulfrun's church"
-        },
-        {
-          "id": "stoke",
-          "name": "Stoke",
-          "lonLat": [
-            -2.18,
-            53
-          ],
-          "pop": 7100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 2
-            },
-            {
-              "id": "coal",
-              "richness": 3
-            }
-          ],
-          "note": "Hills over the future potteries and coalfield"
+          "id": "stone",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -155,178 +54,50 @@
       "id": "warwickshire",
       "name": "Warwickshire",
       "terrain": "plains",
-      "capital": "warwick",
-      "towns": [
-        {
-          "id": "warwick",
-          "name": "Warwick",
-          "lonLat": [
-            -1.59,
-            52.28
-          ],
-          "pop": 17600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Burh in a loop of the Avon"
-        },
-        {
-          "id": "coventry",
-          "name": "Coventry",
-          "lonLat": [
-            -1.51,
-            52.41
-          ],
-          "pop": 14200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Convent town in the Forest of Arden"
-        },
-        {
-          "id": "stratford-upon-avon",
-          "name": "Stratford-upon-Avon",
-          "lonLat": [
-            -1.71,
-            52.19
-          ],
-          "pop": 10700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Roman Avon crossing"
-        },
-        {
-          "id": "banbury",
-          "name": "Banbury",
-          "lonLat": [
-            -1.36,
-            52.095
-          ],
-          "pop": 7100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Cherwell crossing"
-        },
-        {
-          "id": "birmingham",
-          "name": "Birmingham",
-          "lonLat": [
-            -1.89,
-            52.48
-          ],
-          "pop": 5600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 3
-            }
-          ],
-          "note": "Beorma's farm in the forest of Arden"
-        },
-        {
-          "id": "kenilworth",
-          "name": "Kenilworth",
-          "lonLat": [
-            -1.58,
-            52.35
-          ],
-          "pop": 5600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Forest of Arden"
-        },
-        {
-          "id": "rugby",
-          "name": "Rugby",
-          "lonLat": [
-            -1.26,
-            52.37
-          ],
-          "pop": 5600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Avon plain farms"
-        }
+      "seat": [
+        -1.59,
+        52.28
       ],
-      "landmarks": []
+      "pop": 66400,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 3
+        },
+        {
+          "id": "coal",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "worcestershire",
       "name": "Worcestershire",
       "terrain": "plains",
-      "capital": "worcestershire-seat",
-      "towns": [
-        {
-          "id": "worcestershire-seat",
-          "name": "Worcestershire",
-          "lonLat": [
-            -2.15,
-            52.23
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        -2.15,
+        52.23
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

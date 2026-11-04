@@ -9,130 +9,74 @@
       "id": "haeju",
       "name": "Haeju",
       "terrain": "plains",
-      "capital": "haeju",
-      "towns": [
+      "seat": [
+        125.71,
+        38.04
+      ],
+      "pop": 369900,
+      "slots": 5,
+      "port": [
+        125.71,
+        38.04
+      ],
+      "resources": [
         {
-          "id": "haeju",
-          "name": "Haeju",
-          "lonLat": [
-            125.71,
-            38.04
-          ],
-          "pop": 195800,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Port on Hwanghae's western coast"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "yonan",
-          "name": "Yeonan",
-          "lonLat": [
-            126.16,
-            37.91
-          ],
-          "pop": 174100,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Rice plain by the sea"
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "hwangju",
       "name": "Hwangju",
       "terrain": "plains",
-      "capital": "sariwon",
-      "towns": [
-        {
-          "id": "sariwon",
-          "name": "Sariwon",
-          "lonLat": [
-            125.76,
-            38.51
-          ],
-          "pop": 174100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        125.76,
+        38.51
       ],
-      "landmarks": []
+      "pop": 174100,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "kaesong",
       "name": "Kaesong",
       "terrain": "plains",
-      "capital": "kaesong",
-      "towns": [
+      "seat": [
+        126.55,
+        37.97
+      ],
+      "pop": 1001000,
+      "slots": 7,
+      "resources": [
         {
-          "id": "kaesong",
-          "name": "Kaesong",
-          "lonLat": [
-            126.55,
-            37.97
-          ],
-          "pop": 870400,
-          "slots": 9,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            }
-          ],
-          "note": "Gaegyeong, capital of Goryeo"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "pyongsan",
-          "name": "Pyeongsan",
-          "lonLat": [
-            126.39,
-            38.34
-          ],
-          "pop": 130600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "silk",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [

@@ -3,37 +3,28 @@
   "id": "metztitlan",
   "name": "Metztitlán",
   "holder": null,
-  "capital": "ixmiquilpan",
+  "capital": "metztitlan",
   "counties": [
     {
       "id": "metztitlan",
       "name": "Metztitlán",
       "terrain": "plateau",
-      "capital": "ixmiquilpan",
-      "towns": [
-        {
-          "id": "ixmiquilpan",
-          "name": "Ixmiquilpan",
-          "lonLat": [
-            -99.22,
-            20.48
-          ],
-          "pop": 51600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Otomí towns in the dry Mezquital"
-        }
+      "seat": [
+        -99.22,
+        20.48
       ],
-      "landmarks": []
+      "pop": 51600,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "maize",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

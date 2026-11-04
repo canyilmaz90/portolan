@@ -1,5 +1,5 @@
 // Build the world map from Natural Earth admin-1 + our mapping, sea-zone seeds and remote-island decisions (and the
-// content's towns, landmarks and holders, which stray pieces of counties may not take with them):
+// content's seats, harbors, landmarks and holders, which stray pieces of counties may not take with them):
 //   build/map/world-<level>.topo.json   lon/lat TopoJSON per detail level (detail.ts) with six objects:
 //                                       "regions" (land), "seas" (open sea, by sea zone), "waters" (coastal
 //                                       waters: a coastal region's sea near its coast, one piece per sea zone it
@@ -108,18 +108,18 @@ const acrossSeam = (a: { west: [number, number][]; east: [number, number][] }, b
   spansOverlap(a.west, b.east, 0.05) || spansOverlap(a.east, b.west, 0.05);
 
 /**
- * From the content: its towns and landmarks by county id (a county never loses the land they stand on to a stray
- * rule), and each province's holder by region id ("" for none).
+ * From the content: each county's seat, harbor and landmarks by county id (a county never loses the land they stand
+ * on to a stray rule), and each province's holder by region id ("" for none).
  */
 function contentFacts(): { places: Map<string, [number, number][]>; holders: Map<string, string> } {
   const places = new Map<string, [number, number][]>();
   const holders = new Map<string, string>();
-  type Place = { lonLat: [number, number] };
+  type County = { id: string; seat: [number, number]; port?: [number, number]; landmarks?: { lonLat: [number, number] }[] };
   for (const [path, file] of Object.entries(readContentFiles())) {
     if (!path.startsWith("provinces/")) continue;
-    const province = file as { id: string; holder?: string | null; counties: { id: string; towns: Place[]; landmarks?: Place[] }[] };
+    const province = file as { id: string; holder?: string | null; counties: County[] };
     holders.set(province.id, province.holder ?? "");
-    for (const county of province.counties) places.set(county.id, [...county.towns, ...(county.landmarks ?? [])].map((p) => p.lonLat));
+    for (const c of province.counties) places.set(c.id, [c.seat, ...(c.port ? [c.port] : []), ...(c.landmarks ?? []).map((l) => l.lonLat)]);
   }
   return { places, holders };
 }

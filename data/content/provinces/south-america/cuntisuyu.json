@@ -9,121 +9,69 @@
       "id": "arequipa",
       "name": "Arequipa",
       "terrain": "desert",
-      "capital": "arequipa",
-      "towns": [
-        {
-          "id": "arequipa",
-          "name": "Arequipa",
-          "lonLat": [
-            -71.54,
-            -16.4
-          ],
-          "pop": 15800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 3
-            }
-          ],
-          "note": "Valley below the volcano El Misti"
-        },
-        {
-          "id": "camana",
-          "name": "Camaná",
-          "lonLat": [
-            -72.71,
-            -16.62
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "mollendo",
-          "name": "Mollendo",
-          "lonLat": [
-            -72.02,
-            -17.02
-          ],
-          "pop": 4700,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -71.54,
+        -16.4
       ],
-      "landmarks": []
+      "pop": 33200,
+      "slots": 6,
+      "port": [
+        -72.71,
+        -16.62
+      ],
+      "resources": [
+        {
+          "id": "stone",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "caraveli",
       "name": "Caravelí",
       "terrain": "mountains",
-      "capital": "caraveli-seat",
-      "towns": [
-        {
-          "id": "caraveli-seat",
-          "name": "Caravelí",
-          "lonLat": [
-            -73.68,
-            -15.8
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        -73.68,
+        -15.8
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "caylloma",
       "name": "Caylloma",
       "terrain": "desert",
-      "capital": "chivay",
-      "towns": [
+      "seat": [
+        -71.6,
+        -15.64
+      ],
+      "pop": 12700,
+      "slots": 3,
+      "resources": [
         {
-          "id": "chivay",
-          "name": "Chivay",
-          "lonLat": [
-            -71.6,
-            -15.64
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Collagua terraces of the Colca valley"
+          "id": "maize",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -143,155 +91,46 @@
       "id": "tacna",
       "name": "Tacna",
       "terrain": "desert",
-      "capital": "tacna",
-      "towns": [
-        {
-          "id": "moquegua",
-          "name": "Moquegua",
-          "lonLat": [
-            -70.94,
-            -17.19
-          ],
-          "pop": 14200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Tiwanaku colony valley, wine and maize"
-        },
-        {
-          "id": "tacna",
-          "name": "Tacna",
-          "lonLat": [
-            -70.25,
-            -18.01
-          ],
-          "pop": 11100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Oasis of the Caplina"
-        },
-        {
-          "id": "arica",
-          "name": "Arica",
-          "lonLat": [
-            -70.31,
-            -18.48
-          ],
-          "pop": 7900,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "maize",
-              "richness": 3
-            }
-          ],
-          "note": "Chinchorro heirs, a valley of cotton and maize"
-        },
-        {
-          "id": "torata",
-          "name": "Torata",
-          "lonLat": [
-            -70.84,
-            -17.07
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "ilo",
-          "name": "Ilo",
-          "lonLat": [
-            -71.34,
-            -17.64
-          ],
-          "pop": 6300,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "copper",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "tarata",
-          "name": "Tarata",
-          "lonLat": [
-            -70.03,
-            -17.47
-          ],
-          "pop": 6300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "putre",
-          "name": "Putre",
-          "lonLat": [
-            -69.56,
-            -18.2
-          ],
-          "pop": 3200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        -70.25,
+        -18.01
       ],
-      "landmarks": []
+      "pop": 56900,
+      "slots": 9,
+      "port": [
+        -70.31,
+        -18.48
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "maize",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "copper",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

@@ -9,48 +9,24 @@
       "id": "hasakah",
       "name": "Hasakah",
       "terrain": "plains",
-      "capital": "hasakah",
-      "towns": [
+      "seat": [
+        40.75,
+        36.5
+      ],
+      "pop": 25400,
+      "slots": 4,
+      "resources": [
         {
-          "id": "hasakah",
-          "name": "Hasakah",
-          "lonLat": [
-            40.75,
-            36.5
-          ],
-          "pop": 16600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Khabur farmland"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "shaddadi",
-          "name": "Shaddadi",
-          "lonLat": [
-            40.74,
-            36.05
-          ],
-          "pop": 8800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "cotton",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -70,47 +46,24 @@
       "id": "anah",
       "name": "Anah",
       "terrain": "desert",
-      "capital": "qaim",
-      "towns": [
+      "seat": [
+        41,
+        34.39
+      ],
+      "pop": 15400,
+      "slots": 4,
+      "resources": [
         {
-          "id": "qaim",
-          "name": "Al-Qa'im",
-          "lonLat": [
-            41,
-            34.39
-          ],
-          "pop": 8800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "rawa",
-          "name": "Rawa",
-          "lonLat": [
-            41.91,
-            34.47
-          ],
-          "pop": 6600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
         }
       ]
     },
@@ -118,48 +71,32 @@
       "id": "baaj",
       "name": "Baaj",
       "terrain": "plains",
-      "capital": "baaj-seat",
-      "towns": [
-        {
-          "id": "baaj-seat",
-          "name": "Baaj",
-          "lonLat": [
-            41.59,
-            35.39
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
-      ]
+      "seat": [
+        41.59,
+        35.39
+      ],
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "deir-ez-zor",
       "name": "Deir ez-Zor",
       "terrain": "plains",
-      "capital": "deir-ez-zor",
-      "towns": [
+      "seat": [
+        40.14,
+        35.34
+      ],
+      "pop": 22100,
+      "slots": 4,
+      "resources": [
         {
-          "id": "deir-ez-zor",
-          "name": "Deir ez-Zor",
-          "lonLat": [
-            40.14,
-            35.34
-          ],
-          "pop": 22100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Euphrates market town"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ]
     },
@@ -167,65 +104,28 @@
       "id": "mayadin",
       "name": "Mayadin",
       "terrain": "plains",
-      "capital": "mayadin",
-      "towns": [
+      "seat": [
+        40.45,
+        35.02
+      ],
+      "pop": 22000,
+      "slots": 5,
+      "resources": [
         {
-          "id": "mayadin",
-          "name": "Mayadin",
-          "lonLat": [
-            40.45,
-            35.02
-          ],
-          "pop": 11000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "abu-kamal",
-          "name": "Abu Kamal",
-          "lonLat": [
-            40.92,
-            34.45
-          ],
-          "pop": 8800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Border town on the Euphrates"
+          "id": "fruit",
+          "richness": 2
         },
         {
-          "id": "dura-europos",
-          "name": "Dura-Europos",
-          "lonLat": [
-            40.73,
-            34.75
-          ],
-          "pop": 2200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Ruined caravan city on the cliffs"
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [

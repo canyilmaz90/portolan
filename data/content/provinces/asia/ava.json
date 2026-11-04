@@ -9,45 +9,20 @@
       "id": "bagan",
       "name": "Bagan",
       "terrain": "plains",
-      "capital": "bagan",
-      "towns": [
+      "seat": [
+        94.86,
+        21.17
+      ],
+      "pop": 113000,
+      "slots": 7,
+      "resources": [
         {
-          "id": "bagan",
-          "name": "Bagan",
-          "lonLat": [
-            94.86,
-            21.17
-          ],
-          "pop": 86900,
-          "slots": 8,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Pagan, capital of the rising Burman kingdom"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "myingyan",
-          "name": "Myingyan",
-          "lonLat": [
-            95.39,
-            21.46
-          ],
-          "pop": 26100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Irrawaddy dry plain"
+          "id": "stone",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -77,366 +52,151 @@
       "id": "kale",
       "name": "Kale",
       "terrain": "plains",
-      "capital": "mawlaik",
-      "towns": [
+      "seat": [
+        94.4,
+        23.59
+      ],
+      "pop": 24400,
+      "slots": 5,
+      "resources": [
         {
-          "id": "mawlaik",
-          "name": "Mawlaik",
-          "lonLat": [
-            94.4,
-            23.59
-          ],
-          "pop": 12200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Naga hill foothills"
+          "id": "timber",
+          "richness": 4
         },
         {
-          "id": "kalewa",
-          "name": "Kalewa",
-          "lonLat": [
-            94.3,
-            23.2
-          ],
-          "pop": 12200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Chindwin river junction"
+          "id": "rice",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "katha",
       "name": "Katha",
       "terrain": "forest",
-      "capital": "katha",
-      "towns": [
-        {
-          "id": "katha",
-          "name": "Katha",
-          "lonLat": [
-            96.33,
-            24.18
-          ],
-          "pop": 17400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 5
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Teak forests of the upper Irrawaddy"
-        },
-        {
-          "id": "indaw",
-          "name": "Indaw",
-          "lonLat": [
-            96.07,
-            24.23
-          ],
-          "pop": 13900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Indaw lake and teak"
-        },
-        {
-          "id": "tigyaing",
-          "name": "Tigyaing",
-          "lonLat": [
-            96.15,
-            23.8
-          ],
-          "pop": 13900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Tagaung's hinterland, legendary first Burman capital"
-        },
-        {
-          "id": "banmauk",
-          "name": "Banmauk",
-          "lonLat": [
-            95.9,
-            24.4
-          ],
-          "pop": 10400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "gems",
-              "richness": 1
-            }
-          ],
-          "note": "Hill forests west of the river"
-        }
+      "seat": [
+        96.33,
+        24.18
       ],
-      "landmarks": []
+      "pop": 55600,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 5
+        },
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "gems",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "kyaukse",
       "name": "Kyaukse",
       "terrain": "plains",
-      "capital": "kyaukse",
-      "towns": [
+      "seat": [
+        96.14,
+        21.61
+      ],
+      "pop": 113000,
+      "slots": 6,
+      "resources": [
         {
-          "id": "kyaukse",
-          "name": "Kyaukse",
-          "lonLat": [
-            96.14,
-            21.61
-          ],
-          "pop": 78200,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 5
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Irrigated granary of the Burmans"
+          "id": "rice",
+          "richness": 5
         },
         {
-          "id": "meiktila",
-          "name": "Meiktila",
-          "lonLat": [
-            95.86,
-            20.88
-          ],
-          "pop": 34800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Dry zone lake and canals"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "mandalay",
       "name": "Mandalay",
       "terrain": "plains",
-      "capital": "mandalay",
-      "towns": [
+      "seat": [
+        96.08,
+        21.97
+      ],
+      "pop": 26100,
+      "slots": 4,
+      "resources": [
         {
-          "id": "mandalay",
-          "name": "Mandalay",
-          "lonLat": [
-            96.08,
-            21.97
-          ],
-          "pop": 17400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "gems",
-              "richness": 2
-            }
-          ],
-          "note": "Future royal capital, now villages beside the Irrawaddy"
+          "id": "gems",
+          "richness": 5
         },
         {
-          "id": "mogok",
-          "name": "Mogok",
-          "lonLat": [
-            96.51,
-            22.92
-          ],
-          "pop": 8700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "gems",
-              "richness": 5
-            }
-          ],
-          "note": "Ruby valley of Mogok"
+          "id": "grain",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "sagaing",
       "name": "Sagaing",
       "terrain": "plains",
-      "capital": "monywa",
-      "towns": [
+      "seat": [
+        95.13,
+        22.11
+      ],
+      "pop": 74800,
+      "slots": 6,
+      "resources": [
         {
-          "id": "monywa",
-          "name": "Monywa",
-          "lonLat": [
-            95.13,
-            22.11
-          ],
-          "pop": 43500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "cotton",
-              "richness": 4
-            },
-            {
-              "id": "copper",
-              "richness": 2
-            }
-          ],
-          "note": "Chindwin river trade and cotton"
+          "id": "cotton",
+          "richness": 4
         },
         {
-          "id": "sagaing",
-          "name": "Sagaing",
-          "lonLat": [
-            95.98,
-            21.88
-          ],
-          "pop": 31300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "silver",
-              "richness": 1
-            }
-          ],
-          "note": "Ridge of future monasteries"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "copper",
+          "richness": 2
+        },
+        {
+          "id": "silver",
+          "richness": 1
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "shwebo",
       "name": "Shwebo",
       "terrain": "plains",
-      "capital": "shwebo",
-      "towns": [
-        {
-          "id": "halin",
-          "name": "Halin",
-          "lonLat": [
-            95.59,
-            22.35
-          ],
-          "pop": 43500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Halingyi, Pyu walled city"
-        },
-        {
-          "id": "shwebo",
-          "name": "Shwebo",
-          "lonLat": [
-            95.7,
-            22.57
-          ],
-          "pop": 34800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Moksobo, rice plain"
-        },
-        {
-          "id": "yeu",
-          "name": "Ye-U",
-          "lonLat": [
-            95.43,
-            22.78
-          ],
-          "pop": 20900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Mu river plain"
-        }
+      "seat": [
+        95.7,
+        22.57
       ],
-      "landmarks": []
+      "pop": 99200,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

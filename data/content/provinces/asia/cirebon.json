@@ -9,93 +9,32 @@
       "id": "cirebon",
       "name": "Cirebon",
       "terrain": "plains",
-      "capital": "cirebon",
-      "towns": [
+      "seat": [
+        108.56,
+        -6.71
+      ],
+      "pop": 127300,
+      "slots": 8,
+      "port": [
+        108.56,
+        -6.71
+      ],
+      "resources": [
         {
-          "id": "cirebon",
-          "name": "Cirebon",
-          "lonLat": [
-            108.56,
-            -6.71
-          ],
-          "pop": 42400,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Caruban"
+          "id": "rice",
+          "richness": 4
         },
         {
-          "id": "indramayu",
-          "name": "Indramayu",
-          "lonLat": [
-            108.32,
-            -6.33
-          ],
-          "pop": 33900,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Coast"
+          "id": "salt",
+          "richness": 4
         },
         {
-          "id": "kuningan",
-          "name": "Kuningan",
-          "lonLat": [
-            108.48,
-            -6.98
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Ciremai"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "majalengka",
-          "name": "Majalengka",
-          "lonLat": [
-            108.23,
-            -6.84
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Highland"
+          "id": "fruit",
+          "richness": 2
         }
       ],
       "landmarks": [

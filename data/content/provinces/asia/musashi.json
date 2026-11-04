@@ -9,195 +9,134 @@
       "id": "chichibu",
       "name": "Chichibu",
       "terrain": "plains",
-      "capital": "chichibu",
-      "towns": [
-        {
-          "id": "chichibu",
-          "name": "Chichibu",
-          "lonLat": [
-            139.08,
-            35.99
-          ],
-          "pop": 65300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "silver",
-              "richness": 2
-            }
-          ],
-          "note": "Mountain valley"
-        }
+      "seat": [
+        139.08,
+        35.99
       ],
-      "landmarks": []
+      "pop": 65300,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "silver",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "edo",
       "name": "Edo",
       "terrain": "plains",
-      "capital": "edo",
-      "towns": [
-        {
-          "id": "edo",
-          "name": "Tokyo",
-          "lonLat": [
-            139.77,
-            35.68
-          ],
-          "pop": 87000,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Edo, a Kanto fishing village at the bay"
-        }
+      "seat": [
+        139.77,
+        35.68
       ],
-      "landmarks": []
+      "pop": 87000,
+      "slots": 4,
+      "port": [
+        139.77,
+        35.68
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "kamakura",
       "name": "Kamakura",
       "terrain": "plains",
-      "capital": "kamakura",
-      "towns": [
-        {
-          "id": "kamakura",
-          "name": "Kamakura",
-          "lonLat": [
-            139.55,
-            35.32
-          ],
-          "pop": 52200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Sagami coast, not yet a shogun's seat"
-        }
+      "seat": [
+        139.55,
+        35.32
       ],
-      "landmarks": []
+      "pop": 52200,
+      "slots": 3,
+      "port": [
+        139.55,
+        35.32
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "kawagoe",
       "name": "Kawagoe",
       "terrain": "plains",
-      "capital": "kawagoe",
-      "towns": [
-        {
-          "id": "kawagoe",
-          "name": "Kawagoe",
-          "lonLat": [
-            139.49,
-            35.92
-          ],
-          "pop": 108800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Musashi's plain"
-        }
+      "seat": [
+        139.49,
+        35.92
       ],
-      "landmarks": []
+      "pop": 108800,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "horses",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "odawara",
       "name": "Odawara",
       "terrain": "hills",
-      "capital": "odawara-seat",
-      "towns": [
-        {
-          "id": "odawara-seat",
-          "name": "Odawara",
-          "lonLat": [
-            139.1,
-            35.4
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        139.1,
+        35.4
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "tama",
       "name": "Tama",
       "terrain": "plains",
-      "capital": "fuchu",
-      "towns": [
+      "seat": [
+        139.48,
+        35.67
+      ],
+      "pop": 195800,
+      "slots": 5,
+      "resources": [
         {
-          "id": "fuchu",
-          "name": "Fuchu",
-          "lonLat": [
-            139.48,
-            35.67
-          ],
-          "pop": 108800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 3
-            }
-          ],
-          "note": "Musashi's provincial seat"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "hachioji",
-          "name": "Hachioji",
-          "lonLat": [
-            139.33,
-            35.66
-          ],
-          "pop": 87000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "silk",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Tama hills, Musashi province"
+          "id": "horses",
+          "richness": 3
+        },
+        {
+          "id": "silk",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

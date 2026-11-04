@@ -3,28 +3,19 @@
   "id": "chagos",
   "name": "Chagos",
   "holder": null,
-  "capital": "chagos-seat",
+  "capital": "chagos",
   "counties": [
     {
       "id": "chagos",
       "name": "Chagos",
       "terrain": "plains",
-      "capital": "chagos-seat",
-      "towns": [
-        {
-          "id": "chagos-seat",
-          "name": "Chagos",
-          "lonLat": [
-            72.43,
-            -7.32
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        72.43,
+        -7.32
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

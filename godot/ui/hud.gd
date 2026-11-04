@@ -10,7 +10,6 @@ signal pause_pressed
 signal speed_pressed(step: int)
 signal nation_pressed(nation: int)
 signal county_pressed(county: int)
-signal town_pressed(town: int)
 signal war_pressed(war: int)
 signal army_pressed(army: int)
 signal close_pressed
@@ -32,7 +31,7 @@ const MODES := [
 	["Terrain", "1", "The land as it lies, with each realm's border in its colors"],
 	["Political", "2", "Each realm's land in its color"],
 	["Portolan", "3", "A sea chart of the age"],
-	["Resources", "4", "What each county's land yields, and each town's chief good"],
+	["Resources", "4", "What each county's land yields, and its chief good"],
 ]
 
 var _player: Label
@@ -385,9 +384,10 @@ func show_army(army: Dictionary, names: Callable, county_name: Callable, others:
 	_panel.visible = true
 
 
-## A province's page with one of its counties (number `selected`): province and county are SimHost's dictionaries;
-## player is the nation played (0 for none), who is pointed to its towns to build and train.
-func show_province(province: Dictionary, selected: int, county: Dictionary, names: Callable, county_name: Callable,
+## A province's page, where its counties are run: province is SimHost.province's dictionary, views SimHost.county_views'
+## for its counties, and county SimHost.county's for the one picked (number `selected`), which unfolds with its
+## orders; player is the nation played (0 for none).
+func show_province(province: Dictionary, views: Array, selected: int, county: Dictionary, names: Callable,
 		player: int) -> void:
 	_clear()
 	_title(province.get("name", county.name), null)
@@ -395,41 +395,167 @@ func show_province(province: Dictionary, selected: int, county: Dictionary, name
 		_link_row("Held by", names.call(county.holder), nation_pressed.emit.bind(county.holder))
 	else:
 		_rows.add_child(Style.label("No state holds it" + (": the land of the %s" % county.people if county.people else ""), "italic"))
-	var counties: PackedInt32Array = province.get("counties", PackedInt32Array())
-	if counties.size() > 1:
+	var people := 0
+	var whole := []
+	for v in views:
+		people += v.pop
+		for b in v.buildings:
+			if b.province:
+				whole.append(b.name)
+	_rows.add_child(Style.label("%s · %s people" % ["%d counties" % views.size() if views.size() != 1 else "One county",
+		_number(people)], "muted"))
+	if whole.size():
+		_rows.add_child(_wrapped("For the whole province: %s" % ", ".join(whole), "muted"))
+	var mine: bool = player != 0 and county.holder == player
+	# The capital first, then the most populous.
+	var capital: int = province.get("capital", 0)
+	views = views.duplicate()
+	views.sort_custom(func(a, b):
+		if (a.number == capital) != (b.number == capital):
+			return a.number == capital
+		return a.pop > b.pop)
+	for v in views:
 		_rows.add_child(HSeparator.new())
-		_rows.add_child(Style.label("%d counties" % counties.size(), "heading"))
-		for c in counties:
-			var link := _link(county_name.call(c), county_pressed.emit.bind(c))
-			if c == province.get("capital", 0):
-				link.text += "  ★"
-			if c == selected:
-				link.add_theme_color_override("font_color", Style.GOLD_BRIGHT)
-			_rows.add_child(link)
-	_rows.add_child(HSeparator.new())
-	_rows.add_child(Style.label(county.name, "title", 20))
-	_rows.add_child(Style.label("%s · %s people" % [county.terrain.capitalize(), _number(county.pop)], "muted"))
+		_county_rows(v, v.number == selected, v.number == province.get("capital", 0), mine)
+		if v.number == selected:
+			_county_status(county, names, player, selected)
+	_panel.visible = true
+
+
+## A county of the province: a line to pick it, what it has, and, when it's the one picked, the rest of it and its
+## orders (mine: the player holds it).
+func _county_rows(v: Dictionary, open: bool, capital: bool, mine: bool) -> void:
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 8)
+	var link := _link(("★ " if capital else "") + v.name, county_pressed.emit.bind(v.number))
+	if open:
+		link.add_theme_color_override("font_color", Style.GOLD_BRIGHT)
+		link.add_theme_font_size_override("font_size", 21)
+	head.add_child(link)
+	var size := Style.label("%s%s" % [_thousands(v.pop) if v.pop >= 1000 else str(v.pop), "  ⚓" if v.port else ""], "muted")
+	size.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(size)
+	for r in v.resources.slice(0, 4):
+		head.add_child(_icon(r.icon, "%s %s" % [r.name, "●".repeat(r.richness)]))
+	_rows.add_child(head)
+	var built := []
+	for b in v.buildings:
+		if b.level == 0 and not b.province:
+			built.append(b.name)
+	var walls: String = WALLS[v.walls] + (", %s men" % _number(v.garrison) if v.walls else "")
+	_rows.add_child(_wrapped("%s · %s" % [walls, ", ".join(built) if built.size() else "nothing built"], "muted"))
+	if not v.building.is_empty():
+		_rows.add_child(Style.label("Building %s: %d of %d days left" % [v.building.name, v.building.days, v.building.total], "italic"))
+	if not v.training.is_empty():
+		_rows.add_child(Style.label("Training %d %s: %d of %d days left" % [v.training.count, v.training.name.to_lower(), v.training.days, v.training.total], "italic"))
+	if not open:
+		return
+	var grown: int = v.pop - v.pop_1483
+	_rows.add_child(Style.label("%s people%s · %d of %d slots built" % [_number(v.pop),
+		" (%s since 1483)" % _signed(grown) if grown != 0 else "", v.used, v.slots]))
+	if v.resources.size():
+		var parts := []
+		for r in v.resources:
+			parts.append("%s %s" % [r.name, "●".repeat(r.richness)])
+		_rows.add_child(_wrapped("Its land: " + " · ".join(parts)))
+	if v.output.size():
+		var parts := []
+		for o in v.output:
+			parts.append("%d %s" % [o.amount, o.name.to_lower()])
+		_rows.add_child(_wrapped("Makes %s a month" % ", ".join(parts), "muted"))
+	if not mine:
+		return
+	var actions := HFlowContainer.new()
+	actions.add_theme_constant_override("h_separation", 6)
+	actions.add_theme_constant_override("v_separation", 6)
+	var build := []
+	for o in v.options:
+		var text := "%s · %s ducats · %d days" % [o.name, _number(o.cost / 100), o.days]
+		build.append([text, o.icon, {"type": "build", "county": v.number, "building": o.building}, o.problem])
+	actions.add_child(_menu("Build", build))
+	var train := []
+	for u in v.units:
+		for count in ([1] if v.train_limit == 1 else [1, v.train_limit]):
+			var order := {"type": "train", "county": v.number, "unit": u.unit, "count": count}
+			var text := "%d %s · %s ducats · %d days" % [count, u.name, _number(count * u.cost / 100), u.days]
+			train.append([text, u.icon, order, u.problem if count == 1 else check.call(order)])
+	actions.add_child(_menu("Train", train))
+	if not v.building.is_empty():
+		actions.add_child(_order_button("Stop building", {"type": "cancel_build", "county": v.number}))
+	_rows.add_child(actions)
+
+
+## The picked county's place in the war and the world: who occupies or besieges it, a claim to make, its landmarks.
+func _county_status(county: Dictionary, names: Callable, player: int, selected: int) -> void:
 	if county.occupier:
 		_link_row("Occupied by", names.call(county.occupier), nation_pressed.emit.bind(county.occupier))
 	var siege: Dictionary = county.siege
 	if not siege.is_empty():
 		_rows.add_child(Style.label("Besieged by %s: %d of %d days" % [names.call(siege.by), siege.days, siege.need]))
-	if player != 0 and county.holder == player:
-		_rows.add_child(Style.label("Pick a town to build or train regiments there.", "italic"))
-	elif player != 0 and county.holder != 0:
+	if player != 0 and county.holder != 0 and county.holder != player:
 		_rows.add_child(_order_button("Fabricate a claim · 100 ducats, a year", {"type": "fabricate_claim", "county": selected}))
-	var towns: Array = county.towns
-	if towns.size():
-		_rows.add_child(Style.label("Towns", "heading"))
-		for town in towns:
-			_rows.add_child(_link("%s  ·  %s%s" % [town.name, _number(town.pop), "  ⚓" if town.port else ""],
-				town_pressed.emit.bind(town.number)))
 	var landmarks: PackedStringArray = county.landmarks
 	if landmarks.size():
-		_rows.add_child(Style.label("Landmarks", "heading"))
-		for l in landmarks:
-			_rows.add_child(Style.label(l, "italic"))
-	_panel.visible = true
+		_rows.add_child(_wrapped("Landmarks: " + ", ".join(landmarks), "italic"))
+
+
+## Whether a menu of orders is open: the panel isn't redrawn under it.
+func menu_open() -> bool:
+	for menu in _menus:
+		if is_instance_valid(menu) and menu.get_popup().visible:
+			return true
+	return false
+
+
+var _menus: Array[MenuButton] = []
+
+
+## A menu of orders: items are [text, icon, order, problem]; one with a problem is greyed, the problem after it.
+func _menu(text: String, items: Array) -> MenuButton:
+	var menu := MenuButton.new()
+	menu.text = text + " ▾"
+	menu.flat = false
+	menu.focus_mode = Control.FOCUS_NONE
+	menu.custom_minimum_size = Vector2(96, 34)
+	var popup := menu.get_popup()
+	popup.add_theme_font_size_override("font_size", 17)
+	for i in items.size():
+		var item: Array = items[i]
+		var problem: String = item[3]
+		var label: String = item[0] if problem == "" else "%s — %s" % [item[0], problem]
+		var path := "res://ui/icons/%s.svg" % item[1]
+		if ResourceLoader.exists(path):
+			popup.add_icon_item(load(path), label, i)
+			popup.set_item_icon_max_width(i, 20)
+			popup.set_item_icon_modulate(i, Style.GOLD)
+		else:
+			popup.add_item(label, i)
+		popup.set_item_disabled(i, problem != "")
+	popup.id_pressed.connect(func(id: int): order_given.emit(items[id][2]))
+	menu.disabled = items.is_empty()
+	_menus.append(menu)
+	return menu
+
+
+## A game-icons.net symbol (ui/icons/<name>.svg) with a tooltip.
+func _icon(icon: String, tip: String) -> Control:
+	var picture := TextureRect.new()
+	var path := "res://ui/icons/%s.svg" % icon
+	if ResourceLoader.exists(path):
+		picture.texture = load(path)
+	picture.custom_minimum_size = Vector2(20, 20)
+	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	picture.modulate = Style.GOLD
+	picture.tooltip_text = tip
+	picture.mouse_filter = Control.MOUSE_FILTER_PASS
+	return picture
+
+
+func _wrapped(text: String, style := "body") -> Label:
+	var label := Style.label(text, style)
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	return label
 
 
 const WALLS := ["No walls", "Town walls", "Stone walls", "A citadel"]
@@ -495,79 +621,10 @@ func _icon_row(icon: String, text: String) -> HBoxContainer:
 	return row
 
 
-## A town's page: town is SimHost.town's dictionary; mine whether the player holds it.
-func show_town(town: Dictionary, county_name: Callable, mine: bool) -> void:
-	_clear()
-	_title(town.name, null)
-	_link_row("In", county_name.call(town.county), county_pressed.emit.bind(town.county))
-	var grown: int = town.pop - town.pop_1483
-	_rows.add_child(Style.label("%s people%s" % [_number(town.pop),
-		"  (%s since 1483)" % _signed(grown) if grown != 0 else ""]))
-	_rows.add_child(Style.label("%s%s · %d of %d slots built" % [WALLS[town.walls],
-		", %s of %s men holding them" % [_number(town.garrison), _number(town.garrison_cap)] if town.walls else "",
-		town.used, town.slots], "muted"))
-	var resources: Array = town.resources
-	if resources.size():
-		_rows.add_child(Style.label("Its land", "heading"))
-		var parts := []
-		for r in resources:
-			parts.append("%s %s" % [r.name, "●".repeat(r.richness)])
-		var land := Style.label(" · ".join(parts))
-		land.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		_rows.add_child(land)
-	var output: Array = town.output
-	if output.size():
-		var parts := []
-		for o in output:
-			parts.append("%d %s" % [o.amount, o.name.to_lower()])
-		var made := Style.label("Makes %s a month" % ", ".join(parts), "muted")
-		made.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		_rows.add_child(made)
-	var buildings: Array = town.buildings
-	if buildings.size():
-		_rows.add_child(Style.label("Built", "heading"))
-		for b in buildings:
-			_rows.add_child(Style.label(b.name))
-	var building: Dictionary = town.building
-	if not building.is_empty():
-		_rows.add_child(Style.label("Building %s: %d of %d days left" % [building.name, building.days, building.total]))
-		if mine:
-			_rows.add_child(_order_button("Stop building", {"type": "cancel_build", "town": town.number}))
-	var training: Dictionary = town.training
-	if not training.is_empty():
-		_rows.add_child(Style.label("Training %d %s: %d of %d days left" % [training.count, training.name.to_lower(), training.days, training.total]))
-	if mine:
-		_rows.add_child(Style.label("Train · up to %d regiments at once, 1,000 men each" % town.train_limit, "heading"))
-		for u in town.units:
-			var row := HBoxContainer.new()
-			row.add_theme_constant_override("separation", 6)
-			var label := _icon_row(u.icon, "%s · %s ducats, %s a month · %d days" % [u.name, _number(u.cost / 100), _number(u.upkeep / 100), u.days])
-			label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			row.add_child(label)
-			for count in [1, town.train_limit]:
-				if count == 1 and town.train_limit == 1 and row.get_child_count() > 1:
-					continue
-				var button := _button("×%d" % count, func(): order_given.emit({"type": "train", "town": town.number, "unit": u.unit, "count": count}))
-				if u.problem != "":
-					button.disabled = true
-					button.tooltip_text = u.problem[0].to_upper() + u.problem.substr(1)
-				row.add_child(button)
-			_rows.add_child(row)
-		_rows.add_child(Style.label("Build", "heading"))
-		for o in town.options:
-			var button := _button("%s · %s ducats · %d days" % [o.name, _number(o.cost / 100), o.days],
-				func(): order_given.emit({"type": "build", "town": town.number, "building": o.building}))
-			button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-			if o.problem != "":
-				button.disabled = true
-				button.tooltip_text = o.problem[0].to_upper() + o.problem.substr(1)
-			_rows.add_child(button)
-	_panel.visible = true
-
-
 func _clear() -> void:
 	for child in _rows.get_children():
 		child.queue_free()
+	_menus.clear()
 
 
 func _title(text: String, color) -> void:

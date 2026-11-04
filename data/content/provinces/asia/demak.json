@@ -9,53 +9,38 @@
       "id": "demak",
       "name": "Demak",
       "terrain": "plains",
-      "capital": "demak-seat",
-      "towns": [
-        {
-          "id": "demak-seat",
-          "name": "Demak",
-          "lonLat": [
-            111.17,
-            -6.97
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        111.17,
+        -6.97
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "semarang",
       "name": "Semarang",
       "terrain": "plains",
-      "capital": "semarang",
-      "towns": [
-        {
-          "id": "semarang",
-          "name": "Semarang",
-          "lonLat": [
-            110.42,
-            -6.97
-          ],
-          "pop": 135800,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "port": true,
-          "note": "Harbor of the Mataram kingdom"
-        }
+      "seat": [
+        110.42,
+        -6.97
       ],
-      "landmarks": []
+      "pop": 135800,
+      "slots": 4,
+      "port": [
+        110.42,
+        -6.97
+      ],
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

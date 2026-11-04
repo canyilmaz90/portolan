@@ -3,134 +3,69 @@
   "id": "northern-madagascar",
   "name": "Northern Madagascar",
   "holder": null,
-  "capital": "antsiranana",
+  "capital": "diana",
   "counties": [
     {
       "id": "diana",
       "name": "Diana",
       "terrain": "jungle",
-      "capital": "antsiranana",
-      "towns": [
-        {
-          "id": "ambilobe",
-          "name": "Ambilobe",
-          "lonLat": [
-            49.05,
-            -13.2
-          ],
-          "pop": 14900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Mahavavy plain"
-        },
-        {
-          "id": "antsiranana",
-          "name": "Antsiranana",
-          "lonLat": [
-            49.29,
-            -12.28
-          ],
-          "pop": 12800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 1
-            }
-          ],
-          "note": "Deep bay of the north"
-        },
-        {
-          "id": "nosy-be",
-          "name": "Nosy Be",
-          "lonLat": [
-            48.27,
-            -13.32
-          ],
-          "pop": 12800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Island with coastal trade"
-        }
+      "seat": [
+        49.29,
+        -12.28
       ],
-      "landmarks": []
+      "pop": 40500,
+      "slots": 6,
+      "port": [
+        49.29,
+        -12.28
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "rice",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "sava",
       "name": "Sava",
       "terrain": "jungle",
-      "capital": "sambava",
-      "towns": [
+      "seat": [
+        50.17,
+        -14.27
+      ],
+      "pop": 23400,
+      "slots": 4,
+      "port": [
+        50.17,
+        -14.27
+      ],
+      "resources": [
         {
-          "id": "sambava",
-          "name": "Sambava",
-          "lonLat": [
-            50.17,
-            -14.27
-          ],
-          "pop": 12800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "North-east coast"
+          "id": "fish",
+          "richness": 2
         },
         {
-          "id": "antalaha",
-          "name": "Antalaha",
-          "lonLat": [
-            50.28,
-            -14.9
-          ],
-          "pop": 10600,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "spices",
-              "richness": 2
-            }
-          ],
-          "note": "Vanilla-less eastern jungle"
+          "id": "rice",
+          "richness": 2
+        },
+        {
+          "id": "spices",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

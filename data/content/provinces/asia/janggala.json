@@ -9,127 +9,71 @@
       "id": "mojokerto",
       "name": "Mojokerto",
       "terrain": "plains",
-      "capital": "mojokerto",
-      "towns": [
+      "seat": [
+        112.43,
+        -7.47
+      ],
+      "pop": 203700,
+      "slots": 6,
+      "port": [
+        112.91,
+        -7.65
+      ],
+      "resources": [
         {
-          "id": "mojokerto",
-          "name": "Mojokerto",
-          "lonLat": [
-            112.43,
-            -7.47
-          ],
-          "pop": 118800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "sugar",
-              "richness": 2
-            }
-          ],
-          "note": "Brantas delta ricelands"
+          "id": "rice",
+          "richness": 4
         },
         {
-          "id": "pasuruan",
-          "name": "Pasuruan",
-          "lonLat": [
-            112.91,
-            -7.65
-          ],
-          "pop": 84900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "sugar",
-              "richness": 2
-            }
-          ],
-          "port": true,
-          "note": "Eastern coast port"
+          "id": "sugar",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "surabaya",
       "name": "Surabaya",
       "terrain": "plains",
-      "capital": "surabaya",
-      "towns": [
+      "seat": [
+        112.75,
+        -7.25
+      ],
+      "pop": 220700,
+      "slots": 6,
+      "port": [
+        112.75,
+        -7.25
+      ],
+      "resources": [
         {
-          "id": "surabaya",
-          "name": "Surabaya",
-          "lonLat": [
-            112.75,
-            -7.25
-          ],
-          "pop": 152800,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "port": true,
-          "note": "Hujung Galuh, port of the Brantas delta"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "gresik",
-          "name": "Gresik",
-          "lonLat": [
-            112.65,
-            -7.16
-          ],
-          "pop": 67900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "port": true,
-          "note": "Northern salt coast and trading port"
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "tuban",
       "name": "Tuban",
       "terrain": "plains",
-      "capital": "tuban-seat",
-      "towns": [
-        {
-          "id": "tuban-seat",
-          "name": "Tuban",
-          "lonLat": [
-            111.87,
-            -7.08
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        111.87,
+        -7.08
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

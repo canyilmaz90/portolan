@@ -9,28 +9,20 @@
       "id": "tire",
       "name": "Tire",
       "terrain": "hills",
-      "capital": "tire",
-      "towns": [
+      "seat": [
+        27.73,
+        38.09
+      ],
+      "pop": 18900,
+      "slots": 3,
+      "resources": [
         {
-          "id": "tire",
-          "name": "Tire",
-          "lonLat": [
-            27.73,
-            38.09
-          ],
-          "pop": 18900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "cotton",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "A town of weavers and markets"
+          "id": "cotton",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
         }
       ]
     },
@@ -38,45 +30,28 @@
       "id": "ayasoluk",
       "name": "Ayasluğ",
       "terrain": "plains",
-      "capital": "kusadasi",
-      "towns": [
+      "seat": [
+        27.26,
+        37.86
+      ],
+      "pop": 25200,
+      "slots": 5,
+      "port": [
+        27.26,
+        37.86
+      ],
+      "resources": [
         {
-          "id": "kusadasi",
-          "name": "Kuşadası",
-          "lonLat": [
-            27.26,
-            37.86
-          ],
-          "pop": 12600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ]
+          "id": "fish",
+          "richness": 2
         },
         {
-          "id": "efes",
-          "name": "Efes",
-          "lonLat": [
-            27.34,
-            37.94
-          ],
-          "pop": 12600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Ephesus, a trading harbor below Ayasoluk"
+          "id": "olive-oil",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -96,28 +71,20 @@
       "id": "birgi",
       "name": "Birgi",
       "terrain": "hills",
-      "capital": "odemis",
-      "towns": [
+      "seat": [
+        27.97,
+        38.23
+      ],
+      "pop": 22100,
+      "slots": 4,
+      "resources": [
         {
-          "id": "odemis",
-          "name": "Ödemiş",
-          "lonLat": [
-            27.97,
-            38.23
-          ],
-          "pop": 22100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "The Küçük Menderes valley's fields and herds"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
         }
       ]
     },
@@ -125,28 +92,20 @@
       "id": "guzelhisar",
       "name": "Güzelhisar",
       "terrain": "plains",
-      "capital": "aydin",
-      "towns": [
+      "seat": [
+        27.84,
+        37.85
+      ],
+      "pop": 28400,
+      "slots": 4,
+      "resources": [
         {
-          "id": "aydin",
-          "name": "Aydın",
-          "lonLat": [
-            27.84,
-            37.85
-          ],
-          "pop": 28400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Tralles, above the Büyük Menderes"
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
         }
       ]
     },
@@ -154,27 +113,20 @@
       "id": "sultanhisar",
       "name": "Sultanhisar",
       "terrain": "plains",
-      "capital": "nazilli",
-      "towns": [
+      "seat": [
+        28.32,
+        37.91
+      ],
+      "pop": 22100,
+      "slots": 3,
+      "resources": [
         {
-          "id": "nazilli",
-          "name": "Nazilli",
-          "lonLat": [
-            28.32,
-            37.91
-          ],
-          "pop": 22100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "cotton",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "cotton",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -194,29 +146,24 @@
       "id": "urla",
       "name": "Urla",
       "terrain": "hills",
-      "capital": "urla",
-      "towns": [
+      "seat": [
+        26.77,
+        38.32
+      ],
+      "pop": 15800,
+      "slots": 3,
+      "port": [
+        26.77,
+        38.32
+      ],
+      "resources": [
         {
-          "id": "urla",
-          "name": "Urla",
-          "lonLat": [
-            26.77,
-            38.32
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 3
-            }
-          ],
-          "note": "Fishing villages out to Karaburun"
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "olive-oil",
+          "richness": 3
         }
       ]
     },
@@ -224,29 +171,24 @@
       "id": "izmir",
       "name": "İzmir",
       "terrain": "hills",
-      "capital": "izmir",
-      "towns": [
+      "seat": [
+        27.14,
+        38.42
+      ],
+      "pop": 44200,
+      "slots": 4,
+      "port": [
+        27.14,
+        38.42
+      ],
+      "resources": [
         {
-          "id": "izmir",
-          "name": "İzmir",
-          "lonLat": [
-            27.14,
-            38.42
-          ],
-          "pop": 44200,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Smyrna, the Aegean's great port"
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
         }
       ]
     }

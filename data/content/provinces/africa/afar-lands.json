@@ -3,71 +3,26 @@
   "id": "afar-lands",
   "name": "Afar Lands",
   "holder": null,
-  "capital": "asaita",
+  "capital": "afar",
   "counties": [
     {
       "id": "afar",
       "name": "Afar",
       "terrain": "desert",
-      "capital": "asaita",
-      "towns": [
+      "seat": [
+        41.43,
+        11.57
+      ],
+      "pop": 41200,
+      "slots": 6,
+      "resources": [
         {
-          "id": "asaita",
-          "name": "Asaita",
-          "lonLat": [
-            41.43,
-            11.57
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Afar sultanate lands on the Awash's end"
+          "id": "salt",
+          "richness": 5
         },
         {
-          "id": "semera",
-          "name": "Semera",
-          "lonLat": [
-            41,
-            11.79
-          ],
-          "pop": 10300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "afdera",
-          "name": "Afdera",
-          "lonLat": [
-            40.85,
-            13.25
-          ],
-          "pop": 10300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 5
-            }
-          ],
-          "note": "Lake Afrera's salt, cut in blocks by Afar caravans"
+          "id": "livestock",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -97,73 +52,26 @@
       "id": "southern-red-sea",
       "name": "Southern Red Sea",
       "terrain": "desert",
-      "capital": "assab",
-      "towns": [
-        {
-          "id": "assab",
-          "name": "Assab",
-          "lonLat": [
-            42.735,
-            13.01
-          ],
-          "pop": 8300,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Afar coast fishers"
-        },
-        {
-          "id": "rahayta",
-          "name": "Rahayta",
-          "lonLat": [
-            42.65,
-            12.72
-          ],
-          "pop": 6200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "edd",
-          "name": "Edd",
-          "lonLat": [
-            41.7,
-            13.9
-          ],
-          "pop": 6200,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        42.735,
+        13.01
       ],
-      "landmarks": []
+      "pop": 20700,
+      "slots": 5,
+      "port": [
+        42.735,
+        13.01
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

@@ -9,329 +9,197 @@
       "id": "bryansk",
       "name": "Bryansk",
       "terrain": "forest",
-      "capital": "bryansk",
-      "towns": [
-        {
-          "id": "bryansk",
-          "name": "Bryansk",
-          "lonLat": [
-            34.36,
-            53.25
-          ],
-          "pop": 24000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Debryansk in Vyatichi forests"
-        }
+      "seat": [
+        34.36,
+        53.25
       ],
-      "landmarks": []
+      "pop": 24000,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "furs",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "chernihiv",
       "name": "Chernihiv",
       "terrain": "plains",
-      "capital": "chernihiv",
-      "towns": [
+      "seat": [
+        31.29,
+        51.5
+      ],
+      "pop": 95900,
+      "slots": 6,
+      "resources": [
         {
-          "id": "chernihiv",
-          "name": "Chernihiv",
-          "lonLat": [
-            31.29,
-            51.5
-          ],
-          "pop": 71900,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Chernigov, second city of Rus"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "lyubech",
-          "name": "Lyubech",
-          "lonLat": [
-            30.7,
-            51.67
-          ],
-          "pop": 24000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Lyubech on the Dnieper"
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "karachev",
       "name": "Karachev",
       "terrain": "forest",
-      "capital": "karachev",
-      "towns": [
-        {
-          "id": "karachev",
-          "name": "Karachev",
-          "lonLat": [
-            34.98,
-            53.13
-          ],
-          "pop": 24000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Vyatichi town on the Snezhet"
-        }
+      "seat": [
+        34.98,
+        53.13
       ],
-      "landmarks": []
+      "pop": 24000,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "kursk",
       "name": "Kursk",
       "terrain": "plains",
-      "capital": "kursk",
-      "towns": [
-        {
-          "id": "kursk",
-          "name": "Kursk",
-          "lonLat": [
-            36.2,
-            51.73
-          ],
-          "pop": 35900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Kursk, on the Seym in Severian lands"
-        }
+      "seat": [
+        36.2,
+        51.73
       ],
-      "landmarks": []
+      "pop": 35900,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "nizhyn",
       "name": "Nizhyn",
       "terrain": "plains",
-      "capital": "nizhyn",
-      "towns": [
+      "seat": [
+        31.89,
+        51.05
+      ],
+      "pop": 26400,
+      "slots": 4,
+      "resources": [
         {
-          "id": "nizhyn",
-          "name": "Nizhyn",
-          "lonLat": [
-            31.89,
-            51.05
-          ],
-          "pop": 14400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "sosnytsia",
-          "name": "Sosnytsia",
-          "lonLat": [
-            32.5,
-            51.55
-          ],
-          "pop": 12000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "novhorod-siverskyi",
       "name": "Novhorod-Siverskyi",
       "terrain": "plains",
-      "capital": "novhorod-siverskyi-seat",
-      "towns": [
-        {
-          "id": "novhorod-siverskyi-seat",
-          "name": "Novhorod-Siverskyi",
-          "lonLat": [
-            32.73,
-            51.92
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        32.73,
+        51.92
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "rylsk",
       "name": "Rylsk",
       "terrain": "plains",
-      "capital": "rylsk",
-      "towns": [
+      "seat": [
+        34.68,
+        51.57
+      ],
+      "pop": 43200,
+      "slots": 5,
+      "resources": [
         {
-          "id": "rylsk",
-          "name": "Rylsk",
-          "lonLat": [
-            34.68,
-            51.57
-          ],
-          "pop": 24000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Rylsk on the Seym"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "lgov",
-          "name": "Lgov",
-          "lonLat": [
-            35.26,
-            51.66
-          ],
-          "pop": 19200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "On the Seym"
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "starodub",
       "name": "Starodub",
       "terrain": "forest",
-      "capital": "starodub",
-      "towns": [
-        {
-          "id": "starodub",
-          "name": "Starodub",
-          "lonLat": [
-            32.76,
-            52.58
-          ],
-          "pop": 19200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        32.76,
+        52.58
       ],
-      "landmarks": []
+      "pop": 19200,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "trubchevsk",
       "name": "Trubchevsk",
       "terrain": "forest",
-      "capital": "trubchevsk",
-      "towns": [
-        {
-          "id": "trubchevsk",
-          "name": "Trubchevsk",
-          "lonLat": [
-            33.77,
-            52.58
-          ],
-          "pop": 19200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        33.77,
+        52.58
       ],
-      "landmarks": []
+      "pop": 19200,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

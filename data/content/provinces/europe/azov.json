@@ -3,488 +3,164 @@
   "id": "azov",
   "name": "Azov Steppe",
   "holder": "crimea",
-  "capital": "taman",
+  "capital": "temryuk",
   "counties": [
     {
       "id": "donets",
       "name": "Donets",
       "terrain": "steppe",
-      "capital": "millerovo",
-      "towns": [
-        {
-          "id": "millerovo",
-          "name": "Millerovo",
-          "lonLat": [
-            40.4,
-            48.92
-          ],
-          "pop": 5500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "kamensk-shakhtinsky",
-          "name": "Kamensk-Shakhtinsky",
-          "lonLat": [
-            40.27,
-            48.32
-          ],
-          "pop": 3600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "belaya-kalitva",
-          "name": "Belaya Kalitva",
-          "lonLat": [
-            40.77,
-            48.18
-          ],
-          "pop": 3600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        40.4,
+        48.92
       ],
-      "landmarks": []
+      "pop": 12700,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "coal",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "krasnodar",
       "name": "Krasnodar",
       "terrain": "steppe",
-      "capital": "krasnodar",
-      "towns": [
-        {
-          "id": "krasnodar",
-          "name": "Krasnodar",
-          "lonLat": [
-            38.98,
-            45.04
-          ],
-          "pop": 12200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Kuban plain, Kasog (Circassian) lands"
-        },
-        {
-          "id": "kropotkin",
-          "name": "Kropotkin",
-          "lonLat": [
-            40.58,
-            45.43
-          ],
-          "pop": 6100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 2
-            }
-          ],
-          "note": "Kuban steppe with Alanian and Kasog herds"
-        },
-        {
-          "id": "timashyovsk",
-          "name": "Timashyovsk",
-          "lonLat": [
-            38.785,
-            45.77
-          ],
-          "pop": 3600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Kuban plain"
-        }
+      "seat": [
+        38.98,
+        45.04
       ],
-      "landmarks": []
+      "pop": 21900,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "horses",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "rostov-on-don",
       "name": "Rostov-on-Don",
       "terrain": "plains",
-      "capital": "rostov-on-don",
-      "towns": [
-        {
-          "id": "azov",
-          "name": "Azov",
-          "lonLat": [
-            39.42,
-            47.11
-          ],
-          "pop": 7300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Tana, the Don's mouth"
-        },
-        {
-          "id": "rostov-on-don",
-          "name": "Rostov-on-Don",
-          "lonLat": [
-            39.72,
-            47.23
-          ],
-          "pop": 5500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Near Tana, a Don-Azov trade hub"
-        },
-        {
-          "id": "taganrog",
-          "name": "Taganrog",
-          "lonLat": [
-            38.92,
-            47.21
-          ],
-          "pop": 3600,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Azov harbor"
-        },
-        {
-          "id": "novocherkassk",
-          "name": "Novocherkassk",
-          "lonLat": [
-            40.09,
-            47.42
-          ],
-          "pop": 3600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "bataysk",
-          "name": "Bataysk",
-          "lonLat": [
-            39.75,
-            46.9
-          ],
-          "pop": 3600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "shakhty",
-          "name": "Shakhty",
-          "lonLat": [
-            40.21,
-            47.71
-          ],
-          "pop": 3600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 5
-            }
-          ],
-          "note": "Donbas anthracite"
-        },
-        {
-          "id": "novoshakhtinsk",
-          "name": "Novoshakhtinsk",
-          "lonLat": [
-            39.92,
-            47.76
-          ],
-          "pop": 3600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 4
-            }
-          ]
-        }
+      "seat": [
+        39.72,
+        47.23
       ],
-      "landmarks": []
+      "pop": 30800,
+      "slots": 8,
+      "port": [
+        38.92,
+        47.21
+      ],
+      "resources": [
+        {
+          "id": "coal",
+          "richness": 5
+        },
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "horses",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "temryuk",
       "name": "Taman",
       "terrain": "plains",
-      "capital": "taman",
-      "towns": [
-        {
-          "id": "taman",
-          "name": "Taman",
-          "lonLat": [
-            36.725,
-            45.205
-          ],
-          "pop": 17000,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Tmutarakan, Rus' outpost on the strait"
-        },
-        {
-          "id": "temryuk",
-          "name": "Temryuk",
-          "lonLat": [
-            37.38,
-            45.27
-          ],
-          "pop": 7300,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Fishing on the Kuban's delta"
-        },
-        {
-          "id": "slavyansk-on-kuban",
-          "name": "Slavyansk-on-Kuban",
-          "lonLat": [
-            38.25,
-            45.26
-          ],
-          "pop": 7300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Kuban floodplain and marshes"
-        }
+      "seat": [
+        36.725,
+        45.205
       ],
-      "landmarks": []
+      "pop": 31600,
+      "slots": 6,
+      "port": [
+        36.725,
+        45.205
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "yeysk",
       "name": "Yeysk",
       "terrain": "steppe",
-      "capital": "yeysk",
-      "towns": [
-        {
-          "id": "yeysk",
-          "name": "Yeysk",
-          "lonLat": [
-            38.27,
-            46.71
-          ],
-          "pop": 7300,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Sea of Azov shore"
-        },
-        {
-          "id": "kanevskaya",
-          "name": "Kanevskaya",
-          "lonLat": [
-            38.95,
-            46.08
-          ],
-          "pop": 6100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Black-earth steppe"
-        },
-        {
-          "id": "tikhoretsk",
-          "name": "Tikhoretsk",
-          "lonLat": [
-            40.13,
-            45.85
-          ],
-          "pop": 4900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Open steppe"
-        },
-        {
-          "id": "primorsko-akhtarsk",
-          "name": "Primorsko-Akhtarsk",
-          "lonLat": [
-            38.17,
-            46.05
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Azov fishery"
-        },
-        {
-          "id": "kushchevskaya",
-          "name": "Kushchevskaya",
-          "lonLat": [
-            39.65,
-            46.56
-          ],
-          "pop": 4900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 1
-            }
-          ],
-          "note": "Nogai-free steppe, Pecheneg and Cuman pasture"
-        }
+      "seat": [
+        38.27,
+        46.71
       ],
-      "landmarks": []
+      "pop": 28100,
+      "slots": 7,
+      "port": [
+        38.27,
+        46.71
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "horses",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

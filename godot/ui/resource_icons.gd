@@ -29,14 +29,14 @@ func _process(_delta: float) -> void:
 		queue_redraw()
 
 
-## The towns and resources from the bridge, and the resources' colors by number (1 first).
-func setup(towns: Dictionary, resources: Dictionary, colors: PackedColorArray) -> void:
+## The counties' seats (SimHost.seats) and resources from the bridge, and the resources' colors by number (1 first).
+func setup(seats: Dictionary, resources: Dictionary, colors: PackedColorArray) -> void:
 	_colors = colors
 	for icon in resources.icons:
 		_icons.append(load("res://ui/icons/%s.svg" % icon))
-	var lon_lat: PackedVector2Array = towns.lon_lat
-	var pops: PackedInt32Array = towns.pop
-	var chief: PackedInt32Array = resources.town
+	var lon_lat: PackedVector2Array = seats.seat
+	var pops: PackedInt32Array = seats.pop
+	var chief: PackedInt32Array = resources.county
 	var order := range(pops.size())
 	order.sort_custom(func(a, b): return pops[a] > pops[b])
 	for i in order:
@@ -64,7 +64,7 @@ func _draw() -> void:
 			continue
 		var screen := cam.unproject_position(world)
 		var rect := Rect2(screen - Vector2(SIZE, SIZE) / 2.0, Vector2(SIZE, SIZE))
-		# Symbols don't overlap: a smaller town's gives way.
+		# Symbols don't overlap: a smaller county's gives way.
 		var clear := true
 		for other in taken:
 			if other.intersects(rect):

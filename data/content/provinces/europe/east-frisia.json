@@ -9,128 +9,80 @@
       "id": "aurich",
       "name": "Aurich",
       "terrain": "marsh",
-      "capital": "norden",
-      "towns": [
-        {
-          "id": "norden",
-          "name": "Norden",
-          "lonLat": [
-            7.21,
-            53.6
-          ],
-          "pop": 22500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            }
-          ],
-          "note": "Coast"
-        }
+      "seat": [
+        7.21,
+        53.6
       ],
-      "landmarks": []
+      "pop": 22500,
+      "slots": 3,
+      "port": [
+        7.21,
+        53.6
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        }
+      ]
     },
     {
       "id": "emden",
       "name": "Emden",
       "terrain": "marsh",
-      "capital": "emden",
-      "towns": [
+      "seat": [
+        7.21,
+        53.37
+      ],
+      "pop": 41300,
+      "slots": 4,
+      "port": [
+        7.21,
+        53.37
+      ],
+      "resources": [
         {
-          "id": "emden",
-          "name": "Emden",
-          "lonLat": [
-            7.21,
-            53.37
-          ],
-          "pop": 22500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Frisian port"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "leer-lower-saxony",
-          "name": "Leer",
-          "lonLat": [
-            7.45,
-            53.23
-          ],
-          "pop": 18800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Leda mouth"
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "jever",
       "name": "Jever",
       "terrain": "marsh",
-      "capital": "jever",
-      "towns": [
+      "seat": [
+        7.9,
+        53.57
+      ],
+      "pop": 28200,
+      "slots": 4,
+      "port": [
+        8.15,
+        53.525
+      ],
+      "resources": [
         {
-          "id": "jever",
-          "name": "Jever",
-          "lonLat": [
-            7.9,
-            53.57
-          ],
-          "pop": 18800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Frisian"
+          "id": "livestock",
+          "richness": 4
         },
         {
-          "id": "wilhelmshaven",
-          "name": "Wilhelmshaven",
-          "lonLat": [
-            8.15,
-            53.525
-          ],
-          "pop": 9400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            }
-          ],
-          "note": "Jade bay"
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

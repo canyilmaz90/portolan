@@ -3,336 +3,84 @@
   "id": "upper-nile",
   "name": "Upper Nile",
   "holder": null,
-  "capital": "rumbek",
+  "capital": "unity",
   "counties": [
     {
       "id": "gambela",
       "name": "Gambela",
       "terrain": "plains",
-      "capital": "gambela",
-      "towns": [
-        {
-          "id": "gambela",
-          "name": "Gambela",
-          "lonLat": [
-            34.59,
-            8.25
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Anuak villages on the Baro"
-        },
-        {
-          "id": "itang",
-          "name": "Itang",
-          "lonLat": [
-            34.25,
-            8.19
-          ],
-          "pop": 15500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "gog",
-          "name": "Gog",
-          "lonLat": [
-            34.1,
-            7.8
-          ],
-          "pop": 10300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        34.59,
+        8.25
       ],
-      "landmarks": []
+      "pop": 46400,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "jonglei",
       "name": "Jonglei",
       "terrain": "marsh",
-      "capital": "bor",
-      "towns": [
-        {
-          "id": "bor",
-          "name": "Bor",
-          "lonLat": [
-            31.56,
-            6.21
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Dinka cattle camps along the Nile"
-        },
-        {
-          "id": "akobo",
-          "name": "Akobo",
-          "lonLat": [
-            33,
-            7.8
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "pibor",
-          "name": "Pibor",
-          "lonLat": [
-            33.13,
-            6.8
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Murle country"
-        },
-        {
-          "id": "ayod",
-          "name": "Ayod",
-          "lonLat": [
-            31,
-            8.1
-          ],
-          "pop": 15500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "duk",
-          "name": "Duk",
-          "lonLat": [
-            31.4,
-            7.5
-          ],
-          "pop": 15500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        31.56,
+        6.21
       ],
-      "landmarks": []
+      "pop": 98000,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "unity",
       "name": "Unity",
       "terrain": "marsh",
-      "capital": "rumbek",
-      "towns": [
+      "seat": [
+        29.68,
+        6.8
+      ],
+      "pop": 139200,
+      "slots": 8,
+      "resources": [
         {
-          "id": "rumbek",
-          "name": "Rumbek",
-          "lonLat": [
-            29.68,
-            6.8
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Agar Dinka cattle country"
+          "id": "livestock",
+          "richness": 4
         },
         {
-          "id": "yirol",
-          "name": "Yirol",
-          "lonLat": [
-            30.5,
-            6.55
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
+          "id": "petroleum",
+          "richness": 4
         },
         {
-          "id": "cueibet",
-          "name": "Cueibet",
-          "lonLat": [
-            29.11,
-            6.975
-          ],
-          "pop": 20600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "bentiu",
-          "name": "Bentiu",
-          "lonLat": [
-            29.83,
-            9.23
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "petroleum",
-              "richness": 4
-            }
-          ],
-          "note": "Nuer lands, over undiscovered oil"
-        },
-        {
-          "id": "leer",
-          "name": "Leer",
-          "lonLat": [
-            30.15,
-            8.3
-          ],
-          "pop": 15500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "mayom",
-          "name": "Mayom",
-          "lonLat": [
-            29.4,
-            9.6
-          ],
-          "pop": 15500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "petroleum",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "koch",
-          "name": "Koch",
-          "lonLat": [
-            29.9,
-            8.7
-          ],
-          "pop": 10300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "grain",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -352,112 +100,30 @@
       "id": "upper-nile",
       "name": "Upper Nile",
       "terrain": "marsh",
-      "capital": "malakal",
-      "towns": [
-        {
-          "id": "kodok",
-          "name": "Kodok",
-          "lonLat": [
-            32.12,
-            9.88
-          ],
-          "pop": 30900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Fashoda, the Shilluk kings' seat"
-        },
-        {
-          "id": "malakal",
-          "name": "Malakal",
-          "lonLat": [
-            31.65,
-            9.53
-          ],
-          "pop": 20600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Shilluk and Dinka on the White Nile"
-        },
-        {
-          "id": "renk",
-          "name": "Renk",
-          "lonLat": [
-            32.8,
-            11.75
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "melut",
-          "name": "Melut",
-          "lonLat": [
-            32.2,
-            10.43
-          ],
-          "pop": 15500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "petroleum",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "nasir",
-          "name": "Nasir",
-          "lonLat": [
-            33.06,
-            8.6
-          ],
-          "pop": 15500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        31.65,
+        9.53
       ],
-      "landmarks": []
+      "pop": 103100,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "petroleum",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

@@ -3,81 +3,38 @@
   "id": "schleswig",
   "name": "Duchy of Schleswig",
   "holder": "denmark",
-  "capital": "schleswig",
+  "capital": "flensburg",
   "counties": [
     {
       "id": "flensburg",
       "name": "Flensburg",
       "terrain": "plains",
-      "capital": "schleswig",
-      "towns": [
+      "seat": [
+        9.57,
+        54.52
+      ],
+      "pop": 114500,
+      "slots": 8,
+      "port": [
+        9.44,
+        54.78
+      ],
+      "resources": [
         {
-          "id": "hedeby",
-          "name": "Hedeby",
-          "lonLat": [
-            9.57,
-            54.49
-          ],
-          "pop": 49200,
-          "slots": 7,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            },
-            {
-              "id": "amber",
-              "richness": 1
-            }
-          ],
-          "note": "Haithabu, Viking Age city at the Schlei's end"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "schleswig",
-          "name": "Schleswig",
-          "lonLat": [
-            9.57,
-            54.52
-          ],
-          "pop": 40900,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Sliaswic, beside Hedeby, a great market on the Schlei"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "flensburg",
-          "name": "Flensburg",
-          "lonLat": [
-            9.44,
-            54.78
-          ],
-          "pop": 24400,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Fjord on the Baltic"
+          "id": "iron",
+          "richness": 2
+        },
+        {
+          "id": "amber",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -97,84 +54,30 @@
       "id": "nordfriesland",
       "name": "Nordfriesland",
       "terrain": "plains",
-      "capital": "husum",
-      "towns": [
-        {
-          "id": "husum",
-          "name": "Husum",
-          "lonLat": [
-            9.05,
-            54.48
-          ],
-          "pop": 28600,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "North Sea marsh coast"
-        },
-        {
-          "id": "tonning",
-          "name": "Tönning",
-          "lonLat": [
-            8.95,
-            54.32
-          ],
-          "pop": 24400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Eiderstedt peninsula"
-        },
-        {
-          "id": "westerland",
-          "name": "Westerland",
-          "lonLat": [
-            8.31,
-            54.91
-          ],
-          "pop": 12400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Sylt, North Frisian island"
-        }
+      "seat": [
+        9.05,
+        54.48
       ],
-      "landmarks": []
+      "pop": 65400,
+      "slots": 6,
+      "port": [
+        9.05,
+        54.48
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

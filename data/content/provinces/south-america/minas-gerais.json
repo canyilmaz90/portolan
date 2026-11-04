@@ -9,234 +9,52 @@
       "id": "belo-horizonte",
       "name": "Belo Horizonte",
       "terrain": "hills",
-      "capital": "belo-horizonte",
-      "towns": [
+      "seat": [
+        -43.94,
+        -19.92
+      ],
+      "pop": 85300,
+      "slots": 10,
+      "resources": [
         {
-          "id": "belo-horizonte",
-          "name": "Belo Horizonte",
-          "lonLat": [
-            -43.94,
-            -19.92
-          ],
-          "pop": 28700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 4
-            },
-            {
-              "id": "stone",
-              "richness": 1
-            },
-            {
-              "id": "gold",
-              "richness": 4
-            }
-          ],
-          "note": "Iron mountains and Macro-Jê villages"
+          "id": "iron",
+          "richness": 4
         },
         {
-          "id": "sete-lagoas",
-          "name": "Sete Lagoas",
-          "lonLat": [
-            -44.25,
-            -19.47
-          ],
-          "pop": 6300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "gold",
+          "richness": 4
         },
         {
-          "id": "uberlandia",
-          "name": "Uberlândia",
-          "lonLat": [
-            -48.28,
-            -18.92
-          ],
-          "pop": 6300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Cerrado between the Paranaíba and Grande"
+          "id": "bauxite",
+          "richness": 4
         },
         {
-          "id": "diamantina-brazil",
-          "name": "Diamantina",
-          "lonLat": [
-            -43.6,
-            -18.24
-          ],
-          "pop": 4700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "gems",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Diamond gravels of the Espinhaço"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "pirapora",
-          "name": "Pirapora",
-          "lonLat": [
-            -44.94,
-            -17.35
-          ],
-          "pop": 4700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ]
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "pouso-alegre",
-          "name": "Pouso Alegre",
-          "lonLat": [
-            -45.94,
-            -22.23
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "bauxite",
-              "richness": 4
-            },
-            {
-              "id": "uranium",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "varginha",
-          "name": "Varginha",
-          "lonLat": [
-            -45.43,
-            -21.55
-          ],
-          "pop": 4700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
+          "id": "gems",
+          "richness": 3
         },
         {
-          "id": "lavras",
-          "name": "Lavras",
-          "lonLat": [
-            -44.99,
-            -21.25
-          ],
-          "pop": 9400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "uberaba",
-          "name": "Uberaba",
-          "lonLat": [
-            -47.93,
-            -19.75
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ]
+          "id": "stone",
+          "richness": 2
         },
         {
-          "id": "patos-de-minas",
-          "name": "Patos de Minas",
-          "lonLat": [
-            -46.52,
-            -18.58
-          ],
-          "pop": 4700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "uranium",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -256,154 +74,46 @@
       "id": "governador-valadares",
       "name": "Governador Valadares",
       "terrain": "forest",
-      "capital": "montes-claros",
-      "towns": [
-        {
-          "id": "montes-claros",
-          "name": "Montes Claros",
-          "lonLat": [
-            -43.86,
-            -16.73
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Dry cerrado and caatinga"
-        },
-        {
-          "id": "januaria",
-          "name": "Januária",
-          "lonLat": [
-            -44.36,
-            -15.49
-          ],
-          "pop": 6300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "São Francisco river shore"
-        },
-        {
-          "id": "governador-valadares",
-          "name": "Governador Valadares",
-          "lonLat": [
-            -41.95,
-            -18.85
-          ],
-          "pop": 4700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Atlantic forest of the Botocudo"
-        },
-        {
-          "id": "teofilo-otoni",
-          "name": "Teófilo Otoni",
-          "lonLat": [
-            -41.51,
-            -17.86
-          ],
-          "pop": 4700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "gems",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Gem pegmatites of the Mucuri"
-        },
-        {
-          "id": "caratinga",
-          "name": "Caratinga",
-          "lonLat": [
-            -42.14,
-            -19.79
-          ],
-          "pop": 4700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "coffee",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "ipatinga",
-          "name": "Ipatinga",
-          "lonLat": [
-            -42.54,
-            -19.47
-          ],
-          "pop": 3200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "grao-mogol",
-          "name": "Grão Mogol",
-          "lonLat": [
-            -42.89,
-            -16.56
-          ],
-          "pop": 3200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "gems",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -43.86,
+        -16.73
       ],
-      "landmarks": []
+      "pop": 34700,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "gems",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        },
+        {
+          "id": "coffee",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

@@ -9,49 +9,24 @@
       "id": "gniezno",
       "name": "Gniezno",
       "terrain": "plains",
-      "capital": "gniezno",
-      "towns": [
+      "seat": [
+        17.58,
+        52.53
+      ],
+      "pop": 100600,
+      "slots": 7,
+      "resources": [
         {
-          "id": "gniezno",
-          "name": "Gniezno",
-          "lonLat": [
-            17.58,
-            52.53
-          ],
-          "pop": 71900,
-          "slots": 7,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Gniezno, first capital of Poland and archbishopric of 1000"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "ostrow-lednicki",
-          "name": "Ostrów Lednicki",
-          "lonLat": [
-            17.4,
-            52.53
-          ],
-          "pop": 28700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Lednica island stronghold"
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -71,195 +46,75 @@
       "id": "kalisz",
       "name": "Kalisz",
       "terrain": "plains",
-      "capital": "kalisz",
-      "towns": [
-        {
-          "id": "kalisz",
-          "name": "Kalisz",
-          "lonLat": [
-            18.09,
-            51.76
-          ],
-          "pop": 43100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Calisia of Ptolemy, on the Prosna"
-        }
+      "seat": [
+        18.09,
+        51.76
       ],
-      "landmarks": []
+      "pop": 43100,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "leszno",
       "name": "Leszno",
       "terrain": "plains",
-      "capital": "leszno-seat",
-      "towns": [
-        {
-          "id": "leszno-seat",
-          "name": "Leszno",
-          "lonLat": [
-            16.85,
-            51.89
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        16.85,
+        51.89
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "pila",
       "name": "Piła",
       "terrain": "plains",
-      "capital": "pila-seat",
-      "towns": [
-        {
-          "id": "pila-seat",
-          "name": "Piła",
-          "lonLat": [
-            16.45,
-            53.11
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        16.45,
+        53.11
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "poznan",
       "name": "Poznań",
       "terrain": "plains",
-      "capital": "poznan",
-      "towns": [
-        {
-          "id": "poznan",
-          "name": "Poznań",
-          "lonLat": [
-            16.93,
-            52.41
-          ],
-          "pop": 59900,
-          "slots": 7,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Poznań, cradle of the Polans and Mieszko's bishopric"
-        },
-        {
-          "id": "gieczs",
-          "name": "Giecz",
-          "lonLat": [
-            17.36,
-            52.37
-          ],
-          "pop": 24000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Giecz, a Piast stronghold"
-        },
-        {
-          "id": "miedzyrzecz",
-          "name": "Międzyrzecz",
-          "lonLat": [
-            15.58,
-            52.44
-          ],
-          "pop": 19200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Międzyrzecz stronghold at Greater Poland's western border"
-        },
-        {
-          "id": "gorzow",
-          "name": "Gorzów Wielkopolski",
-          "lonLat": [
-            15.23,
-            52.74
-          ],
-          "pop": 14400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "On the Warta"
-        },
-        {
-          "id": "santok",
-          "name": "Santok",
-          "lonLat": [
-            15.9,
-            52.74
-          ],
-          "pop": 14400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Fortress at the Noteć's mouth"
-        }
+      "seat": [
+        16.93,
+        52.41
       ],
-      "landmarks": []
+      "pop": 131900,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

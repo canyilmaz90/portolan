@@ -3,147 +3,69 @@
   "id": "zanjan",
   "name": "Zanjan",
   "holder": "aq-qoyunlu",
-  "capital": "abhar",
+  "capital": "khodabandeh",
   "counties": [
     {
       "id": "khodabandeh",
       "name": "Khodabandeh",
       "terrain": "plateau",
-      "capital": "abhar",
-      "towns": [
-        {
-          "id": "abhar",
-          "name": "Abhar",
-          "lonLat": [
-            49.22,
-            36.15
-          ],
-          "pop": 39800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "khodabandeh",
-          "name": "Khodabandeh",
-          "lonLat": [
-            48.59,
-            36.12
-          ],
-          "pop": 29800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "mahneshan",
-          "name": "Mahneshan",
-          "lonLat": [
-            47.67,
-            36.74
-          ],
-          "pop": 23200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "ijrud",
-          "name": "Ijrud",
-          "lonLat": [
-            48.22,
-            36.4
-          ],
-          "pop": 19900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 1
-            }
-          ]
-        }
+      "seat": [
+        49.22,
+        36.15
       ],
-      "landmarks": []
+      "pop": 112700,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 2
+        },
+        {
+          "id": "wine",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "zanjan",
       "name": "Zanjan",
       "terrain": "plateau",
-      "capital": "zanjan",
-      "towns": [
+      "seat": [
+        48.48,
+        36.67
+      ],
+      "pop": 86200,
+      "slots": 5,
+      "resources": [
         {
-          "id": "zanjan",
-          "name": "Zanjan",
-          "lonLat": [
-            48.48,
-            36.67
-          ],
-          "pop": 66300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Zanjan, a market of the Jibal-Azerbaijan road"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "tarom",
-          "name": "Tarom",
-          "lonLat": [
-            48.9,
-            36.9
-          ],
-          "pop": 19900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Olives and orchards of Tarom, past the Qezel Ozan"
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "olive-oil",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

@@ -9,90 +9,40 @@
       "id": "al-jawf-yemen",
       "name": "Al Jawf",
       "terrain": "plateau",
-      "capital": "al-jawf-yemen-seat",
-      "towns": [
-        {
-          "id": "al-jawf-yemen-seat",
-          "name": "Al Jawf",
-          "lonLat": [
-            45.61,
-            16.6
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        45.61,
+        16.6
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "marib",
       "name": "Marib",
       "terrain": "desert",
-      "capital": "marib",
-      "towns": [
+      "seat": [
+        45.33,
+        15.46
+      ],
+      "pop": 13200,
+      "slots": 6,
+      "resources": [
         {
-          "id": "marib",
-          "name": "Marib",
-          "lonLat": [
-            45.33,
-            15.46
-          ],
-          "pop": 8800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "incense",
-              "richness": 2
-            }
-          ],
-          "note": "Sabaean capital with the Ma'rib Dam, now breached"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "baraqish",
-          "name": "Baraqish",
-          "lonLat": [
-            45.07,
-            15.67
-          ],
-          "pop": 2200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "incense",
+          "richness": 2
         },
         {
-          "id": "sirwah",
-          "name": "Sirwah",
-          "lonLat": [
-            45.18,
-            15.38
-          ],
-          "pop": 2200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Sabaean temple fortress"
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -122,31 +72,22 @@
       "id": "shabwah",
       "name": "Shabwah",
       "terrain": "desert",
-      "capital": "shabwah",
-      "towns": [
-        {
-          "id": "shabwah",
-          "name": "Shabwah",
-          "lonLat": [
-            47.01,
-            15.3
-          ],
-          "pop": 5500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "incense",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Capital of Hadramawt's frankincense road"
-        }
+      "seat": [
+        47.01,
+        15.3
       ],
-      "landmarks": []
+      "pop": 5500,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "incense",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

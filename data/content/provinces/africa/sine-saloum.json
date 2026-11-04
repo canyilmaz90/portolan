@@ -9,128 +9,76 @@
       "id": "fatick",
       "name": "Sine",
       "terrain": "plains",
-      "capital": "fatick",
-      "towns": [
-        {
-          "id": "fatick",
-          "name": "Fatick",
-          "lonLat": [
-            -16.41,
-            14.34
-          ],
-          "pop": 36100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Serer lands of Sine"
-        },
-        {
-          "id": "foundiougne",
-          "name": "Foundiougne",
-          "lonLat": [
-            -16.47,
-            14.13
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "joal",
-          "name": "Joal-Fadiouth",
-          "lonLat": [
-            -16.805,
-            14.13
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            }
-          ],
-          "note": "Serer shell island fishers"
-        }
+      "seat": [
+        -16.41,
+        14.34
       ],
-      "landmarks": []
+      "pop": 77300,
+      "slots": 6,
+      "port": [
+        -16.805,
+        14.13
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "kaffrine",
       "name": "Kaffrine",
       "terrain": "plains",
-      "capital": "kaffrine",
-      "towns": [
-        {
-          "id": "kaffrine",
-          "name": "Kaffrine",
-          "lonLat": [
-            -15.55,
-            14.1
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        }
+      "seat": [
+        -15.55,
+        14.1
       ],
-      "landmarks": []
+      "pop": 25800,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "kaolack",
       "name": "Saloum",
       "terrain": "plains",
-      "capital": "kaolack",
-      "towns": [
-        {
-          "id": "kaolack",
-          "name": "Kaolack",
-          "lonLat": [
-            -16.07,
-            14.15
-          ],
-          "pop": 25800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Saloum salt marshes and groundnut-free millet fields"
-        }
+      "seat": [
+        -16.07,
+        14.15
       ],
-      "landmarks": []
+      "pop": 25800,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "salt",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

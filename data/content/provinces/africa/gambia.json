@@ -3,162 +3,67 @@
   "id": "gambia",
   "name": "Gambia",
   "holder": "mali",
-  "capital": "janjanbureh",
+  "capital": "upper-gambia",
   "counties": [
     {
       "id": "lower-gambia",
       "name": "Lower Gambia",
       "terrain": "marsh",
-      "capital": "brikama",
-      "towns": [
-        {
-          "id": "brikama",
-          "name": "Brikama",
-          "lonLat": [
-            -16.65,
-            13.27
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "kerewan",
-          "name": "Kerewan",
-          "lonLat": [
-            -16.09,
-            13.415
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "banjul",
-          "name": "Banjul",
-          "lonLat": [
-            -16.59,
-            13.45
-          ],
-          "pop": 8300,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            }
-          ],
-          "note": "Fishing at the Gambia's mouth"
-        }
+      "seat": [
+        -16.65,
+        13.27
       ],
-      "landmarks": []
+      "pop": 49500,
+      "slots": 6,
+      "port": [
+        -16.59,
+        13.45
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "rice",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "north-bank",
       "name": "North Bank",
       "terrain": "plains",
-      "capital": "north-bank-seat",
-      "towns": [
-        {
-          "id": "north-bank-seat",
-          "name": "North Bank",
-          "lonLat": [
-            -16.36,
-            13.49
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        -16.36,
+        13.49
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "upper-gambia",
       "name": "Upper Gambia",
       "terrain": "plains",
-      "capital": "janjanbureh",
-      "towns": [
+      "seat": [
+        -14.77,
+        13.54
+      ],
+      "pop": 67000,
+      "slots": 6,
+      "resources": [
         {
-          "id": "basse",
-          "name": "Basse Santa Su",
-          "lonLat": [
-            -14.21,
-            13.31
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "janjanbureh",
-          "name": "Janjanbureh",
-          "lonLat": [
-            -14.77,
-            13.54
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Island on the Gambia"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "kuntaur",
-          "name": "Kuntaur",
-          "lonLat": [
-            -14.89,
-            13.67
-          ],
-          "pop": 20600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ]
+          "id": "fish",
+          "richness": 2
         }
       ],
       "landmarks": [

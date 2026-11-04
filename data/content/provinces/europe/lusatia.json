@@ -9,203 +9,105 @@
       "id": "bautzen",
       "name": "Bautzen",
       "terrain": "hills",
-      "capital": "bautzen",
-      "towns": [
+      "seat": [
+        14.42,
+        51.18
+      ],
+      "pop": 77400,
+      "slots": 5,
+      "resources": [
         {
-          "id": "bautzen",
-          "name": "Bautzen",
-          "lonLat": [
-            14.42,
-            51.18
-          ],
-          "pop": 64600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Budissin, Sorbian fortress"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "radeberg",
-          "name": "Radeberg",
-          "lonLat": [
-            13.91,
-            51.11
-          ],
-          "pop": 12800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "cottbus",
       "name": "Cottbus",
       "terrain": "forest",
-      "capital": "cottbus",
-      "towns": [
+      "seat": [
+        14.33,
+        51.76
+      ],
+      "pop": 28900,
+      "slots": 4,
+      "resources": [
         {
-          "id": "cottbus",
-          "name": "Cottbus",
-          "lonLat": [
-            14.33,
-            51.76
-          ],
-          "pop": 17300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Sorb fortified settlement"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "guben",
-          "name": "Guben",
-          "lonLat": [
-            14.695,
-            51.95
-          ],
-          "pop": 11600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Neisse"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "gorlitz",
       "name": "Görlitz",
       "terrain": "hills",
-      "capital": "zittau",
-      "towns": [
+      "seat": [
+        14.81,
+        50.9
+      ],
+      "pop": 36100,
+      "slots": 4,
+      "resources": [
         {
-          "id": "zittau",
-          "name": "Zittau",
-          "lonLat": [
-            14.81,
-            50.9
-          ],
-          "pop": 20700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "flax",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ]
+          "id": "flax",
+          "richness": 4
         },
         {
-          "id": "gorlitz",
-          "name": "Görlitz",
-          "lonLat": [
-            14.98,
-            51.15
-          ],
-          "pop": 15400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 3
-            }
-          ],
-          "note": "Neisse"
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "senftenberg",
       "name": "Senftenberg",
       "terrain": "forest",
-      "capital": "lubbenau",
-      "towns": [
+      "seat": [
+        13.96,
+        51.87
+      ],
+      "pop": 20200,
+      "slots": 4,
+      "resources": [
         {
-          "id": "lubbenau",
-          "name": "Lübbenau",
-          "lonLat": [
-            13.96,
-            51.87
-          ],
-          "pop": 11600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "flax",
-              "richness": 3
-            }
-          ],
-          "note": "Spreewald"
+          "id": "coal",
+          "richness": 4
         },
         {
-          "id": "senftenberg",
-          "name": "Senftenberg",
-          "lonLat": [
-            14,
-            51.52
-          ],
-          "pop": 8600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 4
-            }
-          ],
-          "note": "Lignite"
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "flax",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

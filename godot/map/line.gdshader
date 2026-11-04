@@ -9,7 +9,8 @@
 // - political: a subject's side a band in its overlord's color;
 // - portolan: ink lines, with a watercolor wash along the inside of each holder's edge and coast, a subject's edged
 //   in its overlord's color.
-// In every mode the selected nation's edge is gold, and the selected and hovered provinces' edges light.
+// In every mode the selected nation's edge is gold, and the selected and hovered provinces' edges light; inside the
+// selected province its counties' borders show clearly, and the picked county's edge is lit.
 shader_type spatial;
 render_mode unshaded, cull_disabled, fog_disabled, depth_test_disabled, blend_mix;
 
@@ -146,7 +147,12 @@ void vertex() {
 		line_color = vec4(dark, (terrain ? 0.4 : (portolan ? 0.3 : 0.6)) * province_fade);
 	} else {
 		width = county_width;
-		line_color = vec4(dark, (terrain ? 0.22 : (portolan ? 0.0 : 0.4)) * county_fade);
+		line_color = vec4(dark, (terrain ? 0.32 : (portolan ? 0.0 : 0.45)) * county_fade);
+		if (pp == selected_province && selected_province != 0) {
+			// The selected province's counties, from further out than the rest.
+			width = 1.2;
+			line_color = vec4(dark, 0.8 * (1.0 - smoothstep(1.0, 2.0, map_px)));
+		}
 	}
 	// The selected nation's edge in gold; the selected and hovered provinces' edges light.
 	bool lit_plus = selected_nation != 0 && plus != 0 && under(hp, selected_nation);
@@ -161,6 +167,9 @@ void vertex() {
 	} else if (pp != pm && (pp == hovered_province || pm == hovered_province) && hovered_province != 0) {
 		width = max(width, 1.6);
 		line_color = vec4(light, 0.85);
+	} else if (plus != minus && (plus == selected_county || minus == selected_county) && selected_county != 0) {
+		width = max(width, 1.8);
+		line_color = vec4(gold, 0.9);
 	}
 
 	float unit = portolan ? clamp(wash_scale / map_px, wash_min, wash_max) : clamp(band_scale * inversesqrt(map_px), band_min, band_max);

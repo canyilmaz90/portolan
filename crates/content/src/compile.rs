@@ -5,7 +5,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
 use portolan_sim::content as sim;
-use portolan_sim::ids::{BuildingId, CountyId, LandmarkId, NationId, ProvinceId, ResourceId, TownId};
+use portolan_sim::ids::{BuildingId, CountyId, LandmarkId, NationId, ProvinceId, ResourceId};
 use serde::de::DeserializeOwned;
 
 use crate::authored::{self as au, Scope};
@@ -192,7 +192,6 @@ fn check(c: &Parsed, problems: &mut Vec<String>) {
     let nations = ids("nation", c.nations.iter().map(|n| n.id.as_str()).collect());
     ids("province", c.provinces.iter().map(|p| p.id.as_str()).collect());
     ids("county", counties_of().map(|(_, county)| county.id.as_str()).collect());
-    ids("town", counties_of().flat_map(|(_, county)| county.towns.iter().map(|t| t.id.as_str())).collect());
     ids("landmark", counties_of().flat_map(|(_, county)| county.landmarks.iter().map(|l| l.id.as_str())).collect());
     let units = ids("unit", c.units.iter().map(|u| u.id.as_str()).collect());
 
@@ -211,12 +210,9 @@ fn check(c: &Parsed, problems: &mut Vec<String>) {
             if !resources.contains(&p.resource) {
                 problems.push(format!("building \"{id}\" produces unknown resource \"{}\"", p.resource));
             }
-            if b.scope != Scope::Town {
-                problems.push(format!("building \"{id}\" produces {}, so it belongs to a town", p.resource));
+            if b.scope != Scope::County {
+                problems.push(format!("building \"{id}\" produces {}, so it belongs to a county", p.resource));
             }
-        }
-        if b.tax_pct > 0 && b.scope == Scope::Town {
-            problems.push(format!("building \"{id}\" raises tax, which only a county's or province's building does"));
         }
         if b.tax_pct > 100 {
             problems.push(format!("building \"{id}\" raises tax by more than 100%"));
@@ -228,19 +224,15 @@ fn check(c: &Parsed, problems: &mut Vec<String>) {
             for r in boosts.resources.iter().filter(|r| !resources.contains(*r)) {
                 problems.push(format!("building \"{id}\" boosts unknown resource \"{r}\""));
             }
-            if b.scope != Scope::Town {
-                problems.push(format!("building \"{id}\" boosts its town's output, so it belongs to a town"));
+            if b.scope != Scope::County {
+                problems.push(format!("building \"{id}\" boosts its county's output, so it belongs to a county"));
             }
         }
         if b.produces.is_none() && b.icon.is_none() {
             problems.push(format!("building \"{id}\" needs an icon"));
         }
-        if b.manpower_pct > 0 && b.scope == Scope::Town {
-            problems
-                .push(format!("building \"{id}\" raises manpower, which only a county's or province's building does"));
-        }
-        if b.fort > 3 || (b.fort > 0 && (b.scope != Scope::Town || b.produces.is_some() || b.boosts.is_some())) {
-            problems.push(format!("building \"{id}\": walls are 1 to 3 levels, a town's, and do nothing else"));
+        if b.fort > 3 || (b.fort > 0 && (b.scope != Scope::County || b.produces.is_some() || b.boosts.is_some())) {
+            problems.push(format!("building \"{id}\": walls are 1 to 3 levels, a county's, and do nothing else"));
         }
         if let Some(needs) = &b.needs
             && (needs == id || !c.buildings.iter().any(|x| &x.id == needs))
@@ -273,13 +265,8 @@ fn check(c: &Parsed, problems: &mut Vec<String>) {
         if p.counties.is_empty() {
             problems.push(format!("province \"{}\" has no county", p.id));
         }
-        match p.counties.iter().find(|county| county.towns.iter().any(|t| t.id == p.capital)) {
-            None => problems.push(format!("province \"{}\": capital \"{}\" is not one of its towns", p.id, p.capital)),
-            Some(home) if home.capital != p.capital => problems.push(format!(
-                "province \"{}\": its capital \"{}\" must also be the capital of its county \"{}\"",
-                p.id, p.capital, home.id
-            )),
-            Some(_) => {}
+        if !p.counties.iter().any(|county| county.id == p.capital) {
+            problems.push(format!("province \"{}\": capital \"{}\" is not one of its counties", p.id, p.capital));
         }
         if let Some(holder) = &p.holder
             && !nations.contains(holder)
@@ -287,37 +274,32 @@ fn check(c: &Parsed, problems: &mut Vec<String>) {
             problems.push(format!("province \"{}\" is held by unknown nation \"{holder}\"", p.id));
         }
         for county in &p.counties {
-            if !county.towns.iter().any(|t| t.id == county.capital) {
-                problems
-                    .push(format!("county \"{}\": capital \"{}\" is not one of its towns", county.id, county.capital));
+            let id = &county.id;
+            if !(1..=12).contains(&county.slots) {
+                problems.push(format!("county \"{id}\" has {} slots; a county has 1 to 12", county.slots));
             }
-            if !(1..=10).contains(&county.towns.len()) {
-                problems.push(format!(
-                    "county \"{}\" has {} towns; a county has 1 to 10",
-                    county.id,
-                    county.towns.len()
-                ));
+            if county.pop == 0 {
+                problems.push(format!("county \"{id}\" has no people"));
             }
-            for t in &county.towns {
-                if !(1..=12).contains(&t.slots) {
-                    problems.push(format!("town \"{}\" has {} slots; a town has 1 to 12", t.id, t.slots));
+            let mut seen = BTreeSet::new();
+            for r in &county.resources {
+                if !resources.contains(&r.id) {
+                    problems.push(format!("county \"{id}\" has unknown resource \"{}\"", r.id));
                 }
-                for r in &t.resources {
-                    if !resources.contains(&r.id) {
-                        problems.push(format!("town \"{}\" has unknown resource \"{}\"", t.id, r.id));
-                    }
-                    if !(1..=5).contains(&r.richness) {
-                        problems.push(format!(
-                            "town \"{}\": its {} is of richness {}; richness is 1 to 5",
-                            t.id, r.id, r.richness
-                        ));
-                    }
+                if !(1..=5).contains(&r.richness) {
+                    problems.push(format!(
+                        "county \"{id}\": its {} is of richness {}; richness is 1 to 5",
+                        r.id, r.richness
+                    ));
+                }
+                if !seen.insert(&r.id) {
+                    problems.push(format!("county \"{id}\" names {} twice", r.id));
                 }
             }
-            let places = county
-                .towns
-                .iter()
-                .map(|t| (&t.id, t.lon_lat))
+            let seat = format!("{id}'s seat");
+            let port = format!("{id}'s harbor");
+            let places = std::iter::once((&seat, county.seat))
+                .chain(county.port.map(|at| (&port, at)))
                 .chain(county.landmarks.iter().map(|l| (&l.id, l.lon_lat)));
             for (id, [lon, lat]) in places {
                 if !(-180.0..=180.0).contains(&lon) || !(-90.0..=90.0).contains(&lat) {
@@ -502,10 +484,6 @@ fn build(c: &Parsed) -> sim::Content {
         provinces.iter().flat_map(|p| p.counties.iter().map(move |county| (*p, county))).collect(),
         |(_, county)| &county.id,
     );
-    let (towns, town_ix) = index(
-        counties.iter().flat_map(|(_, county)| county.towns.iter().map(move |t| (*county, t))).collect(),
-        |(_, t)| &t.id,
-    );
     let (landmarks, landmark_ix) = index(
         counties.iter().flat_map(|(_, county)| county.landmarks.iter().map(move |l| (*county, l))).collect(),
         |(_, l)| &l.id,
@@ -514,7 +492,6 @@ fn build(c: &Parsed) -> sim::Content {
     let resource = |id: &str| ResourceId::new(resource_ix[id]);
     let nation = |id: &str| NationId::new(nation_ix[id]);
     let county = |id: &str| CountyId::new(county_ix[id]);
-    let town = |id: &str| TownId::new(town_ix[id]);
     let era = |e: au::Era| match e {
         au::Era::Renaissance => sim::Era::Renaissance,
         au::Era::EarlyModern => sim::Era::EarlyModern,
@@ -554,7 +531,7 @@ fn build(c: &Parsed) -> sim::Content {
             strait_days: c.rules.strait_days,
             siege_days: c.rules.siege_days,
             truce_years: c.rules.truce_years,
-            town_growth_bp: c.rules.town_growth_bp,
+            growth_bp: c.rules.growth_bp,
             building_growth_bp: c.rules.building_growth_bp,
             siege_loss_bp: c.rules.siege_loss_bp,
             occupation_loss_bp: c.rules.occupation_loss_bp,
@@ -622,7 +599,6 @@ fn build(c: &Parsed) -> sim::Content {
                 name: b.name.clone(),
                 icon: b.icon.clone(),
                 scope: match b.scope {
-                    Scope::Town => sim::BuildingScope::Town,
                     Scope::County => sim::BuildingScope::County,
                     Scope::Province => sim::BuildingScope::Province,
                 },
@@ -648,7 +624,6 @@ fn build(c: &Parsed) -> sim::Content {
                     capital: s.capital.map(|c| match c {
                         au::Capital::Nation => sim::Capital::Nation,
                         au::Capital::Province => sim::Capital::Province,
-                        au::Capital::County => sim::Capital::County,
                     }),
                     richness: s.richness,
                 }),
@@ -688,16 +663,14 @@ fn build(c: &Parsed) -> sim::Content {
                 id: p.id.clone(),
                 name: p.name.clone(),
                 holder: p.holder.as_deref().map(nation),
-                capital: county(&towns[town_ix[&p.capital]].0.id),
+                capital: county(&p.capital),
                 counties: p.counties.iter().map(|x| county(&x.id)).collect(),
             })
             .collect(),
         counties: counties
             .iter()
             .map(|(p, x)| {
-                // The capital first, then the rest in content order.
-                let capital = town(&x.capital);
-                let rest = x.towns.iter().map(|t| town(&t.id)).filter(|&t| t != capital);
+                let at = |[lon, lat]: [f64; 2]| [micro(lon), micro(lat)];
                 sim::County {
                     id: x.id.clone(),
                     name: x.name.clone(),
@@ -714,27 +687,15 @@ fn build(c: &Parsed) -> sim::Content {
                         au::Terrain::Marsh => sim::Terrain::Marsh,
                         au::Terrain::Tundra => sim::Terrain::Tundra,
                     },
-                    capital,
-                    towns: std::iter::once(capital).chain(rest).collect(),
+                    seat: at(x.seat),
+                    port: x.port.map(at),
+                    pop: x.pop,
+                    slots: x.slots,
+                    resources: x.resources.iter().map(|r| (resource(&r.id), r.richness)).collect(),
                     landmarks: x.landmarks.iter().map(|l| LandmarkId::new(landmark_ix[&l.id])).collect(),
                     people: x.people.clone(),
-                    pop: x.towns.iter().map(|t| t.pop).sum(),
                     links: std::mem::take(&mut links[county_ix[&x.id]]),
                 }
-            })
-            .collect(),
-        towns: towns
-            .iter()
-            .map(|(x, t)| sim::Town {
-                id: t.id.clone(),
-                name: t.name.clone(),
-                county: county(&x.id),
-                lon_lat: [micro(t.lon_lat[0]), micro(t.lon_lat[1])],
-                pop: t.pop,
-                slots: t.slots,
-                port: t.port,
-                resources: t.resources.iter().map(|r| (resource(&r.id), r.richness)).collect(),
-                note: t.note.clone(),
             })
             .collect(),
         landmarks: landmarks
@@ -765,7 +726,7 @@ mod tests {
                     r#"{"startingTreasuryMonths": 12, "taxPer1000Pop": 7, "foodPerSlot": 1, "cancelRefundPct": 50,
                         "tributePct": 20, "manpowerBp": 150, "manpowerRefillMonths": 60, "regimentMen": 1000,
                         "startingArmyPct": 60, "marchKmPerDay": 25,
-                        "straitDays": 3, "siegeDays": 30, "truceYears": 5, "townGrowthBp": 1, "buildingGrowthBp": 1, "siegeLossBp": 100, "occupationLossBp": 30, "hungerLossBp": 20, "popPerSlot": 20000, "maxNewSlots": 4, "garrisonPerWall": 500, "garrisonPopBp": 50, "wallSiegePct": 75, "stockMonths": 12}"#,
+                        "straitDays": 3, "siegeDays": 30, "truceYears": 5, "growthBp": 1, "buildingGrowthBp": 1, "siegeLossBp": 100, "occupationLossBp": 30, "hungerLossBp": 20, "popPerSlot": 20000, "maxNewSlots": 4, "garrisonPerWall": 500, "garrisonPopBp": 50, "wallSiegePct": 75, "stockMonths": 12}"#,
                 ),
             ),
             (
@@ -812,20 +773,17 @@ mod tests {
             (
                 "provinces/x/brem.json".into(),
                 file(
-                    r#"{"id": "brem", "name": "Brem", "holder": "brem", "capital": "two", "counties": [
-                        {"id": "brem-b", "name": "B", "terrain": "hills", "capital": "two", "towns": [
-                            {"id": "one", "name": "One", "lonLat": [1.5, 2.25], "pop": 10, "slots": 2},
-                            {"id": "two", "name": "Two", "lonLat": [1, 2], "pop": 10, "slots": 2, "resources": [{"id": "grain", "richness": 3}]}]},
-                        {"id": "brem-a", "name": "A", "terrain": "plains", "capital": "three", "towns": [
-                            {"id": "three", "name": "Three", "lonLat": [1, 2], "pop": 10, "slots": 2}]}]}"#,
+                    r#"{"id": "brem", "name": "Brem", "holder": "brem", "capital": "brem-b", "counties": [
+                        {"id": "brem-b", "name": "B", "terrain": "hills", "seat": [1.5, 2.25], "pop": 20, "slots": 2,
+                            "port": [1, 2], "resources": [{"id": "grain", "richness": 3}]},
+                        {"id": "brem-a", "name": "A", "terrain": "plains", "seat": [1, 2], "pop": 10, "slots": 2}]}"#,
                 ),
             ),
             (
                 "provinces/x/alba.json".into(),
                 file(
-                    r#"{"id": "alba", "name": "Alba", "holder": "alba", "capital": "four", "counties": [
-                        {"id": "alba-a", "name": "A", "terrain": "plains", "capital": "four", "towns": [
-                            {"id": "four", "name": "Four", "lonLat": [-1, -2], "pop": 10, "slots": 2}]}]}"#,
+                    r#"{"id": "alba", "name": "Alba", "holder": "alba", "capital": "alba-a", "counties": [
+                        {"id": "alba-a", "name": "A", "terrain": "plains", "seat": [-1, -2], "pop": 10, "slots": 2}]}"#,
                 ),
             ),
         ])
@@ -843,13 +801,11 @@ mod tests {
         assert_eq!(c.nations[0].color, [0x99, 0x33, 0x33]);
         assert_eq!(c.counties.iter().map(|x| x.id.as_str()).collect::<Vec<_>>(), ["alba-a", "brem-a", "brem-b"]);
         let brem_b = &c.counties[2];
-        // The capital first.
-        assert_eq!(brem_b.towns.iter().map(|t| c.towns[t.index()].id.as_str()).collect::<Vec<_>>(), ["two", "one"]);
         assert_eq!(c.provinces[1].capital, CountyId(2));
         assert_eq!(c.provinces[1].counties, [CountyId(2), CountyId(1)]);
-        assert_eq!(c.towns[c.counties[2].towns[1].index()].lon_lat, [1_500_000, 2_250_000]);
-        assert_eq!(c.towns[c.counties[2].capital.index()].resources, [(ResourceId(0), 3)]);
-        // Links both ways, a county's in the order of where they lead; its people summed.
+        assert_eq!((brem_b.seat, brem_b.port), ([1_500_000, 2_250_000], Some([1_000_000, 2_000_000])));
+        assert_eq!(brem_b.resources, [(ResourceId(0), 3)]);
+        // Links both ways, a county's in the order of where they lead.
         let link = |to: u32, km: u32, strait: bool| sim::Link { to: CountyId(to), km, strait };
         assert_eq!(c.counties[1].links, [link(0, 120, false), link(2, 80, true)]);
         assert_eq!(c.counties[2].pop, 20);

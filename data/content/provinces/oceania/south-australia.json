@@ -3,234 +3,42 @@
   "id": "south-australia",
   "name": "South Australia",
   "holder": null,
-  "capital": "adelaide-australia",
+  "capital": "adelaide",
   "counties": [
     {
       "id": "adelaide",
       "name": "Adelaide",
       "terrain": "plains",
-      "capital": "adelaide-australia",
-      "towns": [
+      "seat": [
+        138.52,
+        -34.85
+      ],
+      "pop": 44700,
+      "slots": 11,
+      "port": [
+        138.52,
+        -34.85
+      ],
+      "resources": [
         {
-          "id": "adelaide-australia",
-          "name": "Adelaide",
-          "lonLat": [
-            138.52,
-            -34.85
-          ],
-          "pop": 5900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "port": true,
-          "note": "Kaurna people of the Adelaide plains"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "mount-barker-australia",
-          "name": "Mount Barker",
-          "lonLat": [
-            138.86,
-            -35.07
-          ],
-          "pop": 4200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Peramangk hills"
+          "id": "copper",
+          "richness": 3
         },
         {
-          "id": "murray-bridge-australia",
-          "name": "Murray Bridge",
-          "lonLat": [
-            139.27,
-            -35.12
-          ],
-          "pop": 4200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Ngarrindjeri lakes country"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "renmark-australia",
-          "name": "Renmark",
-          "lonLat": [
-            140.75,
-            -34.18
-          ],
-          "pop": 4200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Murray river people"
+          "id": "timber",
+          "richness": 2
         },
         {
-          "id": "victor-harbor-australia",
-          "name": "Victor Harbor",
-          "lonLat": [
-            138.62,
-            -35.55
-          ],
-          "pop": 4200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "port": true,
-          "note": "Ngarrindjeri coast, whale country"
-        },
-        {
-          "id": "gawler-australia",
-          "name": "Gawler",
-          "lonLat": [
-            138.74,
-            -34.6
-          ],
-          "pop": 5100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            },
-            {
-              "id": "copper",
-              "richness": 3
-            }
-          ],
-          "note": "Northern plain"
-        },
-        {
-          "id": "kadina-australia",
-          "name": "Kadina",
-          "lonLat": [
-            137.72,
-            -33.97
-          ],
-          "pop": 3400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "copper",
-              "richness": 3
-            }
-          ],
-          "note": "Narungga peninsula, copper beneath"
-        },
-        {
-          "id": "berri-australia",
-          "name": "Berri",
-          "lonLat": [
-            140.6,
-            -34.28
-          ],
-          "pop": 5900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Murray flats"
-        },
-        {
-          "id": "waikerie-australia",
-          "name": "Waikerie",
-          "lonLat": [
-            139.98,
-            -34.18
-          ],
-          "pop": 5100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Cliffs of the Murray"
-        },
-        {
-          "id": "port-pirie-australia",
-          "name": "Port Pirie",
-          "lonLat": [
-            137.99,
-            -33.19
-          ],
-          "pop": 2500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "port": true,
-          "note": "Nukunu coast"
+          "id": "grain",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -250,261 +58,69 @@
       "id": "flinders-ranges",
       "name": "Flinders Ranges",
       "terrain": "mountains",
-      "capital": "quorn-australia",
-      "towns": [
+      "seat": [
+        138.04,
+        -32.35
+      ],
+      "pop": 3400,
+      "slots": 4,
+      "resources": [
         {
-          "id": "quorn-australia",
-          "name": "Quorn",
-          "lonLat": [
-            138.04,
-            -32.35
-          ],
-          "pop": 1700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 1
-            }
-          ],
-          "note": "Southern ranges"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "hawker-australia",
-          "name": "Hawker",
-          "lonLat": [
-            138.42,
-            -31.89
-          ],
-          "pop": 1700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Adnyamathanha country"
+          "id": "stone",
+          "richness": 1
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "lake-eyre",
       "name": "Lake Eyre",
       "terrain": "desert",
-      "capital": "coober-pedy-australia",
-      "towns": [
+      "seat": [
+        134.75,
+        -29.01
+      ],
+      "pop": 12600,
+      "slots": 9,
+      "port": [
+        132.43,
+        -31.99
+      ],
+      "resources": [
         {
-          "id": "leigh-creek-australia",
-          "name": "Leigh Creek",
-          "lonLat": [
-            138.42,
-            -30.6
-          ],
-          "pop": 1700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 1
-            },
-            {
-              "id": "coal",
-              "richness": 3
-            }
-          ],
-          "note": "Northern ranges"
+          "id": "uranium",
+          "richness": 4
         },
         {
-          "id": "marree-australia",
-          "name": "Marree",
-          "lonLat": [
-            138.07,
-            -29.65
-          ],
-          "pop": 1700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 1
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Arabana and Dieri ochre trade"
+          "id": "coal",
+          "richness": 3
         },
         {
-          "id": "coober-pedy-australia",
-          "name": "Coober Pedy",
-          "lonLat": [
-            134.75,
-            -29.01
-          ],
-          "pop": 1400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 1
-            },
-            {
-              "id": "gems",
-              "richness": 2
-            }
-          ],
-          "note": "Opal fields"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "oodnadatta-australia",
-          "name": "Oodnadatta",
-          "lonLat": [
-            135.45,
-            -27.55
-          ],
-          "pop": 1400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Arabana mound springs"
+          "id": "copper",
+          "richness": 3
         },
         {
-          "id": "fowlers-bay-australia",
-          "name": "Fowlers Bay",
-          "lonLat": [
-            132.43,
-            -31.99
-          ],
-          "pop": 1400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "port": true,
-          "note": "Mirning coast"
+          "id": "gems",
+          "richness": 2
         },
         {
-          "id": "roxby-downs-australia",
-          "name": "Roxby Downs",
-          "lonLat": [
-            136.89,
-            -30.56
-          ],
-          "pop": 1400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 1
-            },
-            {
-              "id": "uranium",
-              "richness": 4
-            },
-            {
-              "id": "copper",
-              "richness": 3
-            }
-          ],
-          "note": "Olympic Dam, ores unknown"
+          "id": "stone",
+          "richness": 2
         },
         {
-          "id": "andamooka-australia",
-          "name": "Andamooka",
-          "lonLat": [
-            137.17,
-            -30.44
-          ],
-          "pop": 1000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 1
-            },
-            {
-              "id": "gems",
-              "richness": 2
-            }
-          ],
-          "note": "Opal and desert"
+          "id": "salt",
+          "richness": 2
         },
         {
-          "id": "penong-australia",
-          "name": "Penong",
-          "lonLat": [
-            132.915,
-            -31.855
-          ],
-          "pop": 1000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Coastal salt lakes"
-        },
-        {
-          "id": "eucla-australia",
-          "name": "Eucla",
-          "lonLat": [
-            129.005,
-            -31.68
-          ],
-          "pop": 800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 1
-            },
-            {
-              "id": "stone",
-              "richness": 1
-            }
-          ],
-          "note": "Cliffs above the Bight"
-        },
-        {
-          "id": "nullarbor-roadhouse-australia",
-          "name": "Nullarbor",
-          "lonLat": [
-            130.9,
-            -31.44
-          ],
-          "pop": 800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 1
-            },
-            {
-              "id": "stone",
-              "richness": 1
-            }
-          ],
-          "note": "Treeless limestone plain"
+          "id": "livestock",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -534,131 +150,32 @@
       "id": "limestone-coast",
       "name": "Limestone Coast",
       "terrain": "plains",
-      "capital": "mount-gambier-australia",
-      "towns": [
+      "seat": [
+        140.78,
+        -37.83
+      ],
+      "pop": 17700,
+      "slots": 8,
+      "port": [
+        139.765,
+        -37.165
+      ],
+      "resources": [
         {
-          "id": "mount-gambier-australia",
-          "name": "Mount Gambier",
-          "lonLat": [
-            140.78,
-            -37.83
-          ],
-          "pop": 4200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Boandik people of the volcanic lakes"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "millicent-australia",
-          "name": "Millicent",
-          "lonLat": [
-            140.35,
-            -37.59
-          ],
-          "pop": 3400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Wetlands"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "naracoorte-australia",
-          "name": "Naracoorte",
-          "lonLat": [
-            140.74,
-            -36.96
-          ],
-          "pop": 3100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 1
-            }
-          ],
-          "note": "Cave country"
+          "id": "stone",
+          "richness": 1
         },
         {
-          "id": "robe-australia",
-          "name": "Robe",
-          "lonLat": [
-            139.765,
-            -37.165
-          ],
-          "pop": 2500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "port": true,
-          "note": "Coastal lakes"
-        },
-        {
-          "id": "beachport-australia",
-          "name": "Beachport",
-          "lonLat": [
-            140.02,
-            -37.48
-          ],
-          "pop": 2500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "port": true,
-          "note": "Rocky coast"
-        },
-        {
-          "id": "bordertown-australia",
-          "name": "Bordertown",
-          "lonLat": [
-            140.77,
-            -36.31
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Tatiara plains"
+          "id": "salt",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -678,153 +195,30 @@
       "id": "nullarbor",
       "name": "Nullarbor",
       "terrain": "plains",
-      "capital": "port-lincoln-australia",
-      "towns": [
-        {
-          "id": "port-lincoln-australia",
-          "name": "Port Lincoln",
-          "lonLat": [
-            135.86,
-            -34.73
-          ],
-          "pop": 3100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "port": true,
-          "note": "Barngarla coast"
-        },
-        {
-          "id": "whyalla-australia",
-          "name": "Whyalla",
-          "lonLat": [
-            137.58,
-            -33.03
-          ],
-          "pop": 2500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 3
-            }
-          ],
-          "port": true,
-          "note": "Upper Spencer Gulf"
-        },
-        {
-          "id": "port-augusta-australia",
-          "name": "Port Augusta",
-          "lonLat": [
-            137.825,
-            -32.455
-          ],
-          "pop": 2500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Head of Spencer Gulf"
-        },
-        {
-          "id": "ceduna-australia",
-          "name": "Ceduna",
-          "lonLat": [
-            133.68,
-            -32.115
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "port": true,
-          "note": "Wirangu coast"
-        },
-        {
-          "id": "streaky-bay-australia",
-          "name": "Streaky Bay",
-          "lonLat": [
-            134.21,
-            -32.805
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "port": true,
-          "note": "Bay of the Wirangu"
-        },
-        {
-          "id": "kimba-australia",
-          "name": "Kimba",
-          "lonLat": [
-            136.42,
-            -33.14
-          ],
-          "pop": 1400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Mallee woodlands"
-        },
-        {
-          "id": "maralinga-australia",
-          "name": "Maralinga",
-          "lonLat": [
-            131.6,
-            -30.16
-          ],
-          "pop": 800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Maralinga Tjarutja country"
-        }
+      "seat": [
+        135.86,
+        -34.73
       ],
-      "landmarks": []
+      "pop": 14300,
+      "slots": 8,
+      "port": [
+        135.86,
+        -34.73
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

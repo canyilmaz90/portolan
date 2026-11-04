@@ -3,289 +3,104 @@
   "id": "papua",
   "name": "Papua",
   "holder": null,
-  "capital": "port-moresby",
+  "capital": "central",
   "counties": [
     {
       "id": "central",
       "name": "Central",
       "terrain": "hills",
-      "capital": "port-moresby",
-      "towns": [
-        {
-          "id": "port-moresby",
-          "name": "Port Moresby",
-          "lonLat": [
-            147.18,
-            -9.44
-          ],
-          "pop": 15300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 1
-            }
-          ],
-          "port": true,
-          "note": "Motu traders' hub, sailing the lakatoi to the Gulf for sago"
-        },
-        {
-          "id": "bereina",
-          "name": "Bereina",
-          "lonLat": [
-            146.5,
-            -8.64
-          ],
-          "pop": 8500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Villages of the Roro coast"
-        },
-        {
-          "id": "abau",
-          "name": "Abau",
-          "lonLat": [
-            149.35,
-            -10.2
-          ],
-          "pop": 6800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Coastal gardeners and fishers"
-        },
-        {
-          "id": "sogeri",
-          "name": "Sogeri",
-          "lonLat": [
-            147.43,
-            -9.42
-          ],
-          "pop": 5100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Plateau gardens above the coast"
-        }
+      "seat": [
+        147.18,
+        -9.44
       ],
-      "landmarks": []
+      "pop": 35700,
+      "slots": 7,
+      "port": [
+        147.18,
+        -9.44
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "gulf",
       "name": "Gulf",
       "terrain": "jungle",
-      "capital": "kerema",
-      "towns": [
-        {
-          "id": "kerema",
-          "name": "Kerema",
-          "lonLat": [
-            145.78,
-            -7.97
-          ],
-          "pop": 8500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "port": true,
-          "note": "Delta villages of the Elema"
-        },
-        {
-          "id": "kikori",
-          "name": "Kikori",
-          "lonLat": [
-            144.25,
-            -7.42
-          ],
-          "pop": 6800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Sago swamps of the delta"
-        },
-        {
-          "id": "baimuru",
-          "name": "Baimuru",
-          "lonLat": [
-            144.8,
-            -7.5
-          ],
-          "pop": 5100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Purari river people"
-        },
-        {
-          "id": "malalaua",
-          "name": "Malalaua",
-          "lonLat": [
-            146.2,
-            -8.07
-          ],
-          "pop": 5100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 1
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Hill gardens inland"
-        }
+      "seat": [
+        145.78,
+        -7.97
       ],
-      "landmarks": []
+      "pop": 25500,
+      "slots": 6,
+      "port": [
+        145.78,
+        -7.97
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "milne-bay",
       "name": "Milne Bay",
       "terrain": "jungle",
-      "capital": "alotau",
-      "towns": [
+      "seat": [
+        150.45,
+        -10.31
+      ],
+      "pop": 35700,
+      "slots": 7,
+      "port": [
+        151.07,
+        -8.53
+      ],
+      "resources": [
         {
-          "id": "losuia",
-          "name": "Losuia",
-          "lonLat": [
-            151.07,
-            -8.53
-          ],
-          "pop": 15300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "port": true,
-          "note": "Kiriwina, yam gardens and the kula exchange"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "alotau",
-          "name": "Alotau",
-          "lonLat": [
-            150.45,
-            -10.31
-          ],
-          "pop": 10200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "port": true,
-          "note": "Gardens and canoes around the bay"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "samarai",
-          "name": "Samarai",
-          "lonLat": [
-            150.66,
-            -10.58
-          ],
-          "pop": 5100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "pearls",
-              "richness": 1
-            }
-          ],
-          "port": true,
-          "note": "Island fishers and traders"
+          "id": "pearls",
+          "richness": 1
         },
         {
-          "id": "bwagaoia",
-          "name": "Bwagaoia",
-          "lonLat": [
-            152.84,
-            -10.68
-          ],
-          "pop": 5100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "gold",
-              "richness": 1
-            }
-          ],
-          "port": true,
-          "note": "Misima, gold under the hills for centuries yet"
+          "id": "gold",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -305,167 +120,59 @@
       "id": "oro",
       "name": "Oro",
       "terrain": "jungle",
-      "capital": "popondetta",
-      "towns": [
-        {
-          "id": "popondetta",
-          "name": "Popondetta",
-          "lonLat": [
-            148.24,
-            -8.76
-          ],
-          "pop": 8500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Fertile volcanic plain"
-        },
-        {
-          "id": "kokoda",
-          "name": "Kokoda",
-          "lonLat": [
-            147.73,
-            -8.88
-          ],
-          "pop": 5100,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Mountain track villages"
-        },
-        {
-          "id": "tufi",
-          "name": "Tufi",
-          "lonLat": [
-            148.35,
-            -9.08
-          ],
-          "pop": 5100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Fjords and fishing villages"
-        }
+      "seat": [
+        148.24,
+        -8.76
       ],
-      "landmarks": []
+      "pop": 18700,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "western-province",
       "name": "Western Province",
       "terrain": "marsh",
-      "capital": "daru-papua",
-      "towns": [
-        {
-          "id": "daru-papua",
-          "name": "Daru",
-          "lonLat": [
-            143.2,
-            -9.04
-          ],
-          "pop": 5100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "port": true,
-          "note": "Island fishers of Torres Strait's edge"
-        },
-        {
-          "id": "balimo",
-          "name": "Balimo",
-          "lonLat": [
-            143,
-            -8.05
-          ],
-          "pop": 5100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Fly river swamps"
-        },
-        {
-          "id": "kiunga",
-          "name": "Kiunga",
-          "lonLat": [
-            141.3,
-            -6.12
-          ],
-          "pop": 3400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Upper Fly river forests"
-        },
-        {
-          "id": "tabubil",
-          "name": "Tabubil",
-          "lonLat": [
-            141.23,
-            -5.27
-          ],
-          "pop": 3400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "copper",
-              "richness": 3
-            }
-          ],
-          "note": "Ok Tedi hills, copper unknown for now"
-        }
+      "seat": [
+        143.2,
+        -9.04
       ],
-      "landmarks": []
+      "pop": 17000,
+      "slots": 6,
+      "port": [
+        143.2,
+        -9.04
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "copper",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

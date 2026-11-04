@@ -9,146 +9,57 @@
       "id": "benavente",
       "name": "Benavente",
       "terrain": "plateau",
-      "capital": "benavente",
-      "towns": [
-        {
-          "id": "benavente",
-          "name": "Benavente",
-          "lonLat": [
-            -5.68,
-            42
-          ],
-          "pop": 18400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Meeting of roads and rivers"
-        },
-        {
-          "id": "sanabria",
-          "name": "Puebla de Sanabria",
-          "lonLat": [
-            -6.63,
-            42.05
-          ],
-          "pop": 15300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Mountain lake country"
-        },
-        {
-          "id": "alcanices",
-          "name": "Alcañices",
-          "lonLat": [
-            -6.35,
-            41.69
-          ],
-          "pop": 15300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Frontier with Portucale"
-        }
+      "seat": [
+        -5.68,
+        42
       ],
-      "landmarks": []
+      "pop": 49000,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "bierzo",
       "name": "El Bierzo",
       "terrain": "plateau",
-      "capital": "astorga",
-      "towns": [
+      "seat": [
+        -6.06,
+        42.46
+      ],
+      "pop": 57900,
+      "slots": 6,
+      "resources": [
         {
-          "id": "astorga",
-          "name": "Astorga",
-          "lonLat": [
-            -6.06,
-            42.46
-          ],
-          "pop": 24200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Asturica Augusta"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "ponferrada",
-          "name": "Ponferrada",
-          "lonLat": [
-            -6.59,
-            42.55
-          ],
-          "pop": 18400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 2
-            },
-            {
-              "id": "gold",
-              "richness": 1
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Bierzo, on the Sil"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "villafranca",
-          "name": "Villafranca del Bierzo",
-          "lonLat": [
-            -6.81,
-            42.61
-          ],
-          "pop": 15300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "On the Camino"
+          "id": "iron",
+          "richness": 2
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        },
+        {
+          "id": "gold",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -168,252 +79,122 @@
       "id": "ciudad-rodrigo",
       "name": "Ciudad Rodrigo",
       "terrain": "plateau",
-      "capital": "ciudad-rodrigo",
-      "towns": [
-        {
-          "id": "ciudad-rodrigo",
-          "name": "Ciudad Rodrigo",
-          "lonLat": [
-            -6.54,
-            40.6
-          ],
-          "pop": 18400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Mirobriga, frontier"
-        }
+      "seat": [
+        -6.54,
+        40.6
       ],
-      "landmarks": []
+      "pop": 18400,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "leon-spain",
       "name": "León",
       "terrain": "plateau",
-      "capital": "leon",
-      "towns": [
-        {
-          "id": "leon",
-          "name": "León",
-          "lonLat": [
-            -5.57,
-            42.6
-          ],
-          "pop": 42600,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Kingdom's capital, Roman Legio VII, rebuilt after Almanzor"
-        }
+      "seat": [
+        -5.57,
+        42.6
       ],
-      "landmarks": []
+      "pop": 42600,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "wool",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "sahagun",
       "name": "Sahagún",
       "terrain": "plateau",
-      "capital": "sahagun",
-      "towns": [
-        {
-          "id": "sahagun",
-          "name": "Sahagún",
-          "lonLat": [
-            -5.03,
-            42.37
-          ],
-          "pop": 30500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Monastery of the Saints Facundo and Primitivo"
-        }
+      "seat": [
+        -5.03,
+        42.37
       ],
-      "landmarks": []
+      "pop": 30500,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "salamanca",
       "name": "Salamanca",
       "terrain": "plateau",
-      "capital": "salamanca",
-      "towns": [
-        {
-          "id": "salamanca",
-          "name": "Salamanca",
-          "lonLat": [
-            -5.66,
-            40.97
-          ],
-          "pop": 48900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Salmantica on the Tormes, resettled c. 940"
-        },
-        {
-          "id": "ledesma",
-          "name": "Ledesma",
-          "lonLat": [
-            -6,
-            41.09
-          ],
-          "pop": 18400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Tormes fortress"
-        },
-        {
-          "id": "alba-de-tormes",
-          "name": "Alba de Tormes",
-          "lonLat": [
-            -5.51,
-            40.83
-          ],
-          "pop": 18400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "On the Tormes"
-        },
-        {
-          "id": "bejar",
-          "name": "Béjar",
-          "lonLat": [
-            -5.76,
-            40.39
-          ],
-          "pop": 18400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ],
-          "note": "Sierra de Béjar"
-        }
+      "seat": [
+        -5.66,
+        40.97
       ],
-      "landmarks": []
+      "pop": 104100,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "zamora",
       "name": "Zamora",
       "terrain": "plateau",
-      "capital": "zamora",
-      "towns": [
-        {
-          "id": "zamora",
-          "name": "Zamora",
-          "lonLat": [
-            -5.75,
-            41.5
-          ],
-          "pop": 36900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "Fortress city on the Douro"
-        },
-        {
-          "id": "toro",
-          "name": "Toro",
-          "lonLat": [
-            -5.39,
-            41.52
-          ],
-          "pop": 24200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Frontier town"
-        },
-        {
-          "id": "fermoselle",
-          "name": "Fermoselle",
-          "lonLat": [
-            -6.4,
-            41.32
-          ],
-          "pop": 15300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 2
-            },
-            {
-              "id": "olive-oil",
-              "richness": 1
-            }
-          ],
-          "note": "Arribes of the Douro"
-        }
+      "seat": [
+        -5.75,
+        41.5
       ],
-      "landmarks": []
+      "pop": 76400,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "wine",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "wool",
+          "richness": 2
+        },
+        {
+          "id": "olive-oil",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

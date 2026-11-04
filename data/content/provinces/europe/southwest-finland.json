@@ -3,144 +3,88 @@
   "id": "southwest-finland",
   "name": "Southwest Finland",
   "holder": "sweden",
-  "capital": "turku",
+  "capital": "varsinais-suomi",
   "counties": [
     {
       "id": "aland",
       "name": "Åland",
       "terrain": "plains",
-      "capital": "mariehamn",
-      "towns": [
-        {
-          "id": "mariehamn",
-          "name": "Mariehamn",
-          "lonLat": [
-            19.94,
-            60.1
-          ],
-          "pop": 2500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Åland's farms and seal hunters"
-        }
+      "seat": [
+        19.94,
+        60.1
       ],
-      "landmarks": []
+      "pop": 2500,
+      "slots": 3,
+      "port": [
+        19.94,
+        60.1
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "satakunta",
       "name": "Satakunta",
       "terrain": "plains",
-      "capital": "pori",
-      "towns": [
+      "seat": [
+        21.8,
+        61.48
+      ],
+      "pop": 6600,
+      "slots": 5,
+      "port": [
+        21.8,
+        61.48
+      ],
+      "resources": [
         {
-          "id": "pori",
-          "name": "Pori",
-          "lonLat": [
-            21.8,
-            61.48
-          ],
-          "pop": 4100,
-          "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 1
-            }
-          ],
-          "note": "Kokemäenjoki's mouth, Satakunta"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "rauma",
-          "name": "Rauma",
-          "lonLat": [
-            21.51,
-            61.13
-          ],
-          "pop": 2500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Coastal Satakunta"
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "furs",
+          "richness": 1
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "varsinais-suomi",
       "name": "Finland Proper",
       "terrain": "plains",
-      "capital": "turku",
-      "towns": [
+      "seat": [
+        22.27,
+        60.45
+      ],
+      "pop": 12300,
+      "slots": 6,
+      "port": [
+        22.27,
+        60.45
+      ],
+      "resources": [
         {
-          "id": "turku",
-          "name": "Turku",
-          "lonLat": [
-            22.27,
-            60.45
-          ],
-          "pop": 8200,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Aura river, Finland's oldest town with Koroinen"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "salo-finland",
-          "name": "Salo",
-          "lonLat": [
-            23.13,
-            60.38
-          ],
-          "pop": 4100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Finland Proper's farm interior"
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
         }
       ],
       "landmarks": [

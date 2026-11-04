@@ -3,98 +3,42 @@
   "id": "cuzcatlan",
   "name": "Cuzcatlán",
   "holder": "cuzcatlan",
-  "capital": "san-salvador-el-salvador",
+  "capital": "cuzcatlan",
   "counties": [
     {
       "id": "cuzcatlan",
       "name": "Cuzcatlán",
       "terrain": "plateau",
-      "capital": "san-salvador-el-salvador",
-      "towns": [
+      "seat": [
+        -89.22,
+        13.69
+      ],
+      "pop": 180100,
+      "slots": 7,
+      "port": [
+        -89.32,
+        13.49
+      ],
+      "resources": [
         {
-          "id": "san-salvador-el-salvador",
-          "name": "San Salvador",
-          "lonLat": [
-            -89.22,
-            13.69
-          ],
-          "pop": 73400,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Cuscatlán, Pipil highland valley"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "zacatecoluca",
-          "name": "Zacatecoluca",
-          "lonLat": [
-            -88.87,
-            13.51
-          ],
-          "pop": 45900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 3
-            }
-          ],
-          "note": "Lower Lempa valley"
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "cojutepeque",
-          "name": "Cojutepeque",
-          "lonLat": [
-            -88.93,
-            13.72
-          ],
-          "pop": 45900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Cuscatlán hills"
+          "id": "cotton",
+          "richness": 3
         },
         {
-          "id": "la-libertad-el-salvador",
-          "name": "La Libertad",
-          "lonLat": [
-            -89.32,
-            13.49
-          ],
-          "pop": 14900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Southern coast"
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -124,95 +68,42 @@
       "id": "izalcos",
       "name": "Izalcos",
       "terrain": "plateau",
-      "capital": "sonsonate",
-      "towns": [
-        {
-          "id": "sonsonate",
-          "name": "Sonsonate",
-          "lonLat": [
-            -89.72,
-            13.72
-          ],
-          "pop": 91800,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "cocoa",
-              "richness": 5
-            },
-            {
-              "id": "cotton",
-              "richness": 3
-            }
-          ],
-          "note": "Izalco, the richest Pipil cacao land"
-        },
-        {
-          "id": "santa-ana-el-salvador",
-          "name": "Santa Ana",
-          "lonLat": [
-            -89.56,
-            13.99
-          ],
-          "pop": 73400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 3
-            }
-          ],
-          "note": "Maya-Pipil western valley"
-        },
-        {
-          "id": "chalchuapa",
-          "name": "Chalchuapa",
-          "lonLat": [
-            -89.68,
-            13.99
-          ],
-          "pop": 64200,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 3
-            }
-          ],
-          "note": "Tazumal, ancient Maya city"
-        },
-        {
-          "id": "acajutla",
-          "name": "Acajutla",
-          "lonLat": [
-            -89.83,
-            13.59
-          ],
-          "pop": 18400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            }
-          ],
-          "note": "Pipil Pacific harbor"
-        }
+      "seat": [
+        -89.72,
+        13.72
       ],
-      "landmarks": []
+      "pop": 247800,
+      "slots": 8,
+      "port": [
+        -89.83,
+        13.59
+      ],
+      "resources": [
+        {
+          "id": "cocoa",
+          "richness": 5
+        },
+        {
+          "id": "cotton",
+          "richness": 3
+        },
+        {
+          "id": "maize",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

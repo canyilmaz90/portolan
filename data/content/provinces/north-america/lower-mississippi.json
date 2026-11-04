@@ -3,474 +3,83 @@
   "id": "lower-mississippi",
   "name": "Lower Mississippi",
   "holder": null,
-  "capital": "tupelo-mississippi",
+  "capital": "mississippi-hills",
   "counties": [
     {
       "id": "acadiana",
       "name": "Acadiana",
       "terrain": "marsh",
-      "capital": "lafayette-louisiana",
-      "towns": [
-        {
-          "id": "lafayette-louisiana",
-          "name": "Lafayette",
-          "lonLat": [
-            -92.02,
-            30.22
-          ],
-          "pop": 13800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Atakapa and Chitimacha prairie and bayou towns"
-        },
-        {
-          "id": "baton-rouge-louisiana",
-          "name": "Baton Rouge",
-          "lonLat": [
-            -91.15,
-            30.45
-          ],
-          "pop": 13800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "First bluff on the Mississippi"
-        },
-        {
-          "id": "opelousas-louisiana",
-          "name": "Opelousas",
-          "lonLat": [
-            -92.08,
-            30.53
-          ],
-          "pop": 11500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Prairie and woodland between bayous"
-        },
-        {
-          "id": "lake-charles-louisiana",
-          "name": "Lake Charles",
-          "lonLat": [
-            -93.22,
-            30.23
-          ],
-          "pop": 17200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "petroleum",
-              "richness": 2
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Atakapa lakeshore camps; oil under the flats"
-        },
-        {
-          "id": "alexandria-louisiana",
-          "name": "Alexandria",
-          "lonLat": [
-            -92.455,
-            31.415
-          ],
-          "pop": 11500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Red River bottomlands"
-        },
-        {
-          "id": "new-iberia-louisiana",
-          "name": "New Iberia",
-          "lonLat": [
-            -91.82,
-            30
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Bayou Teche villages"
-        },
-        {
-          "id": "marksville-louisiana",
-          "name": "Marksville",
-          "lonLat": [
-            -92.07,
-            31.13
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Coles Creek mound sites"
-        },
-        {
-          "id": "new-orleans-louisiana",
-          "name": "New Orleans",
-          "lonLat": [
-            -90.07,
-            29.95
-          ],
-          "pop": 26400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 1
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Houma and Chitimacha fishing camps, a portage to Lake Pontchartrain"
-        },
-        {
-          "id": "avery-island",
-          "name": "Avery Island",
-          "lonLat": [
-            -91.91,
-            29.9
-          ],
-          "pop": 6900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Salt dome mined since earliest times"
-        },
-        {
-          "id": "houma-louisiana",
-          "name": "Houma",
-          "lonLat": [
-            -90.72,
-            29.6
-          ],
-          "pop": 6900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "petroleum",
-              "richness": 2
-            }
-          ],
-          "note": "Bayou people; oil under the marsh"
-        }
+      "seat": [
+        -92.02,
+        30.22
       ],
-      "landmarks": []
+      "pop": 126400,
+      "slots": 11,
+      "resources": [
+        {
+          "id": "salt",
+          "richness": 4
+        },
+        {
+          "id": "maize",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "petroleum",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 1
+        }
+      ]
     },
     {
       "id": "arkansas",
       "name": "Arkansas",
       "terrain": "marsh",
-      "capital": "little-rock-arkansas",
-      "towns": [
+      "seat": [
+        -92.29,
+        34.75
+      ],
+      "pop": 143700,
+      "slots": 11,
+      "resources": [
         {
-          "id": "parkin-arkansas",
-          "name": "Parkin",
-          "lonLat": [
-            -90.55,
-            35.26
-          ],
-          "pop": 18400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Parkin, a palisaded Mississippian town on the St. Francis"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "little-rock-arkansas",
-          "name": "Little Rock",
-          "lonLat": [
-            -92.29,
-            34.75
-          ],
-          "pop": 20700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Quapaw country at the first rocks on the Arkansas"
+          "id": "stone",
+          "richness": 3
         },
         {
-          "id": "arkansas-post",
-          "name": "Arkansas Post",
-          "lonLat": [
-            -91.34,
-            34
-          ],
-          "pop": 13800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Quapaw villages at the Arkansas mouth"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "pine-bluff-arkansas",
-          "name": "Pine Bluff",
-          "lonLat": [
-            -92,
-            34.23
-          ],
-          "pop": 11500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Bluff villages on the lower Arkansas"
+          "id": "coal",
+          "richness": 3
         },
         {
-          "id": "helena-arkansas",
-          "name": "Helena",
-          "lonLat": [
-            -90.59,
-            34.53
-          ],
-          "pop": 11500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Crowley's Ridge and Mississippi levee towns"
+          "id": "fish",
+          "richness": 2
         },
         {
-          "id": "jonesboro-arkansas",
-          "name": "Jonesboro",
-          "lonLat": [
-            -90.7,
-            35.84
-          ],
-          "pop": 11500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Cypress swamps and rich bottomland"
+          "id": "livestock",
+          "richness": 1
         },
         {
-          "id": "fort-smith-arkansas",
-          "name": "Fort Smith",
-          "lonLat": [
-            -94.4,
-            35.39
-          ],
-          "pop": 11500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "coal",
-              "richness": 3
-            }
-          ],
-          "note": "Caddoan Spiro neighbors on the Arkansas; coal below"
-        },
-        {
-          "id": "fayetteville-arkansas",
-          "name": "Fayetteville",
-          "lonLat": [
-            -94.16,
-            36.06
-          ],
-          "pop": 16100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            },
-            {
-              "id": "iron",
-              "richness": 1
-            }
-          ],
-          "note": "Osage hunting country in the Boston Mountains"
-        },
-        {
-          "id": "batesville-arkansas",
-          "name": "Batesville",
-          "lonLat": [
-            -91.64,
-            35.77
-          ],
-          "pop": 14900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "White River bluffs"
-        },
-        {
-          "id": "hot-springs-arkansas",
-          "name": "Hot Springs",
-          "lonLat": [
-            -93.06,
-            34.5
-          ],
-          "pop": 13800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Novaculite quarries and thermal springs"
+          "id": "iron",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -490,221 +99,32 @@
       "id": "mississippi-hills",
       "name": "Mississippi Hills",
       "terrain": "marsh",
-      "capital": "tupelo-mississippi",
-      "towns": [
+      "seat": [
+        -88.7,
+        34.26
+      ],
+      "pop": 156300,
+      "slots": 12,
+      "resources": [
         {
-          "id": "winterville-mounds",
-          "name": "Winterville Mounds",
-          "lonLat": [
-            -91.1,
-            33.48
-          ],
-          "pop": 22900,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 1
-            }
-          ],
-          "note": "A ceremonial mound centre on Deer Creek"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "tupelo-mississippi",
-          "name": "Tupelo",
-          "lonLat": [
-            -88.7,
-            34.26
-          ],
-          "pop": 18400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Chickasaw old fields, the Pharr Mounds nearby"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "greenville-mississippi",
-          "name": "Greenville",
-          "lonLat": [
-            -91.06,
-            33.41
-          ],
-          "pop": 13800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Winterville and the great delta bottomlands"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "clarksdale-mississippi",
-          "name": "Clarksdale",
-          "lonLat": [
-            -90.57,
-            34.2
-          ],
-          "pop": 13800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Cypress sloughs and cane brakes"
+          "id": "stone",
+          "richness": 2
         },
         {
-          "id": "columbus-mississippi",
-          "name": "Columbus",
-          "lonLat": [
-            -88.43,
-            33.5
-          ],
-          "pop": 23000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Tombigbee prairie farms"
-        },
-        {
-          "id": "greenwood-mississippi",
-          "name": "Greenwood",
-          "lonLat": [
-            -90.18,
-            33.52
-          ],
-          "pop": 11500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Yazoo River farms"
-        },
-        {
-          "id": "yazoo-city-mississippi",
-          "name": "Yazoo City",
-          "lonLat": [
-            -90.4,
-            32.85
-          ],
-          "pop": 11500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Yazoo people on the loess bluffs"
-        },
-        {
-          "id": "oxford-mississippi",
-          "name": "Oxford",
-          "lonLat": [
-            -89.52,
-            34.37
-          ],
-          "pop": 20700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Chickasaw oak hills"
-        },
-        {
-          "id": "corinth-mississippi",
-          "name": "Corinth",
-          "lonLat": [
-            -88.52,
-            34.93
-          ],
-          "pop": 11500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Tennessee River drainage, Pickwick basin"
-        },
-        {
-          "id": "cleveland-mississippi",
-          "name": "Cleveland",
-          "lonLat": [
-            -90.72,
-            33.74
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Rich floodplain fields"
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -724,112 +144,32 @@
       "id": "north-louisiana",
       "name": "North Louisiana",
       "terrain": "plains",
-      "capital": "shreveport-louisiana",
-      "towns": [
+      "seat": [
+        -93.75,
+        32.53
+      ],
+      "pop": 64400,
+      "slots": 8,
+      "resources": [
         {
-          "id": "shreveport-louisiana",
-          "name": "Shreveport",
-          "lonLat": [
-            -93.75,
-            32.53
-          ],
-          "pop": 18400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Caddo villages on the Red River"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "natchitoches-louisiana",
-          "name": "Natchitoches",
-          "lonLat": [
-            -93.09,
-            31.76
-          ],
-          "pop": 16100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Natchitoches Caddo on the Red, salt springs"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "monroe-louisiana",
-          "name": "Monroe",
-          "lonLat": [
-            -92.12,
-            32.51
-          ],
-          "pop": 11500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Ouachita river valley"
+          "id": "salt",
+          "richness": 2
         },
         {
-          "id": "poverty-point",
-          "name": "Poverty Point",
-          "lonLat": [
-            -91.41,
-            32.64
-          ],
-          "pop": 11500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Ancient earthwork rings, long since a ruin"
+          "id": "fish",
+          "richness": 2
         },
         {
-          "id": "ruston-louisiana",
-          "name": "Ruston",
-          "lonLat": [
-            -92.64,
-            32.52
-          ],
-          "pop": 6900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 1
-            }
-          ],
-          "note": "Pine hills"
+          "id": "stone",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -849,177 +189,40 @@
       "id": "piney-woods",
       "name": "Piney Woods",
       "terrain": "forest",
-      "capital": "jackson-mississippi",
-      "towns": [
+      "seat": [
+        -90.145,
+        32.245
+      ],
+      "pop": 103300,
+      "slots": 10,
+      "port": [
+        -89.09,
+        30.37
+      ],
+      "resources": [
         {
-          "id": "natchez-mississippi",
-          "name": "Natchez",
-          "lonLat": [
-            -91.4,
-            31.56
-          ],
-          "pop": 27500,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 1
-            }
-          ],
-          "note": "The Grand Village, seat of the Sun king"
+          "id": "timber",
+          "richness": 4
         },
         {
-          "id": "jackson-mississippi",
-          "name": "Jackson",
-          "lonLat": [
-            -90.145,
-            32.245
-          ],
-          "pop": 13800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Choctaw towns on the Pearl"
+          "id": "maize",
+          "richness": 3
         },
         {
-          "id": "meridian-mississippi",
-          "name": "Meridian",
-          "lonLat": [
-            -88.7,
-            32.36
-          ],
-          "pop": 13800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Choctaw heartland farms"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "vicksburg-mississippi",
-          "name": "Vicksburg",
-          "lonLat": [
-            -90.88,
-            32.35
-          ],
-          "pop": 11500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Bluffs commanding the Yazoo mouth"
+          "id": "stone",
+          "richness": 1
         },
         {
-          "id": "hattiesburg-mississippi",
-          "name": "Hattiesburg",
-          "lonLat": [
-            -89.29,
-            31.33
-          ],
-          "pop": 11500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            },
-            {
-              "id": "maize",
-              "richness": 1
-            }
-          ],
-          "note": "Pine forests of the Choctaw"
+          "id": "livestock",
+          "richness": 1
         },
         {
-          "id": "laurel-mississippi",
-          "name": "Laurel",
-          "lonLat": [
-            -89.13,
-            31.69
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ],
-          "note": "Longleaf pine woods"
-        },
-        {
-          "id": "gulfport-mississippi",
-          "name": "Gulfport",
-          "lonLat": [
-            -89.09,
-            30.37
-          ],
-          "pop": 8000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Biloxi coast shell middens"
-        },
-        {
-          "id": "biloxi-mississippi",
-          "name": "Biloxi",
-          "lonLat": [
-            -88.89,
-            30.4
-          ],
-          "pop": 8000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 1
-            }
-          ],
-          "note": "Oyster banks of Mississippi Sound"
+          "id": "salt",
+          "richness": 1
         }
       ],
       "landmarks": [

@@ -9,113 +9,36 @@
       "id": "tbilisi",
       "name": "Tbilisi",
       "terrain": "plains",
-      "capital": "tbilisi",
-      "towns": [
+      "seat": [
+        44.79,
+        41.72
+      ],
+      "pop": 102300,
+      "slots": 8,
+      "resources": [
         {
-          "id": "tbilisi",
-          "name": "Tbilisi",
-          "lonLat": [
-            44.79,
-            41.72
-          ],
-          "pop": 68200,
-          "slots": 7,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 2
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Tiflis, an emirate of caravans and bridge-markets"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "marneuli",
-          "name": "Marneuli",
-          "lonLat": [
-            44.81,
-            41.48
-          ],
-          "pop": 10100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "bolnisi",
-          "name": "Bolnisi",
-          "lonLat": [
-            44.54,
-            41.45
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 2
-            },
-            {
-              "id": "copper",
-              "richness": 2
-            }
-          ]
+          "id": "wine",
+          "richness": 2
         },
         {
-          "id": "rustavi",
-          "name": "Rustavi",
-          "lonLat": [
-            44.99,
-            41.55
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Plains downriver of Tbilisi"
+          "id": "silk",
+          "richness": 2
         },
         {
-          "id": "tetritskaro",
-          "name": "Tetritskaro",
-          "lonLat": [
-            44.46,
-            41.55
-          ],
-          "pop": 6900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
+          "id": "copper",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -135,88 +58,28 @@
       "id": "gazakh",
       "name": "Gazakh",
       "terrain": "hills",
-      "capital": "qazakh",
-      "towns": [
+      "seat": [
+        45.37,
+        41.1
+      ],
+      "pop": 47300,
+      "slots": 7,
+      "resources": [
         {
-          "id": "qazakh",
-          "name": "Qazakh",
-          "lonLat": [
-            45.37,
-            41.1
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Kura highland plain, long a Kipchak and Turkic crossing"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "agstafa",
-          "name": "Agstafa",
-          "lonLat": [
-            45.45,
-            41.12
-          ],
-          "pop": 12600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "tovuz",
-          "name": "Tovuz",
-          "lonLat": [
-            45.62,
-            40.99
-          ],
-          "pop": 12600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ]
+          "id": "fruit",
+          "richness": 2
         },
         {
-          "id": "dzegam",
-          "name": "Dzegam",
-          "lonLat": [
-            45.68,
-            40.89
-          ],
-          "pop": 6300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "wine",
+          "richness": 2
         }
       ]
     },
@@ -224,170 +87,36 @@
       "id": "lori",
       "name": "Lori",
       "terrain": "hills",
-      "capital": "vanadzor",
-      "towns": [
+      "seat": [
+        44.49,
+        40.81
+      ],
+      "pop": 97700,
+      "slots": 10,
+      "resources": [
         {
-          "id": "vanadzor",
-          "name": "Vanadzor",
-          "lonLat": [
-            44.49,
-            40.81
-          ],
-          "pop": 23700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Lori Berd lands, below Mount Bazum"
+          "id": "copper",
+          "richness": 4
         },
         {
-          "id": "stepanavan",
-          "name": "Stepanavan",
-          "lonLat": [
-            44.39,
-            41.01
-          ],
-          "pop": 12600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 4
         },
         {
-          "id": "alaverdi",
-          "name": "Alaverdi",
-          "lonLat": [
-            44.65,
-            41.1
-          ],
-          "pop": 11000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "copper",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Copper of the Debed gorge"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "tashir",
-          "name": "Tashir",
-          "lonLat": [
-            44.28,
-            41.12
-          ],
-          "pop": 11000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "The Kiurikian kings' Tashir-Dzoraget"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "dilijan",
-          "name": "Dilijan",
-          "lonLat": [
-            44.86,
-            40.74
-          ],
-          "pop": 11000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "wine",
+          "richness": 2
         },
         {
-          "id": "ijevan",
-          "name": "Ijevan",
-          "lonLat": [
-            45.15,
-            40.88
-          ],
-          "pop": 11000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "spitak",
-          "name": "Spitak",
-          "lonLat": [
-            44.27,
-            40.83
-          ],
-          "pop": 9500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "ashotsk",
-          "name": "Ashotsk",
-          "lonLat": [
-            43.92,
-            41.07
-          ],
-          "pop": 7900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "horses",
-              "richness": 1
-            }
-          ]
+          "id": "horses",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -417,28 +146,20 @@
       "id": "mtskheta",
       "name": "Mtskheta",
       "terrain": "mountains",
-      "capital": "mtskheta",
-      "towns": [
+      "seat": [
+        44.72,
+        41.85
+      ],
+      "pop": 17000,
+      "slots": 4,
+      "resources": [
         {
-          "id": "mtskheta",
-          "name": "Mtskheta",
-          "lonLat": [
-            44.72,
-            41.85
-          ],
-          "pop": 17000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Ancient capital and seat of the catholicos"
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "wine",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -468,68 +189,24 @@
       "id": "shida-kartli",
       "name": "Shida Kartli",
       "terrain": "plains",
-      "capital": "gori",
-      "towns": [
+      "seat": [
+        44.11,
+        41.98
+      ],
+      "pop": 36400,
+      "slots": 6,
+      "resources": [
         {
-          "id": "gori",
-          "name": "Gori",
-          "lonLat": [
-            44.11,
-            41.98
-          ],
-          "pop": 15800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Gori, below its fortress on the Mtkvari"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "kaspi",
-          "name": "Kaspi",
-          "lonLat": [
-            44.42,
-            41.93
-          ],
-          "pop": 11400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "fruit",
+          "richness": 3
         },
         {
-          "id": "khashuri",
-          "name": "Khashuri",
-          "lonLat": [
-            43.93,
-            41.99
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [

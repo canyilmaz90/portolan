@@ -9,94 +9,30 @@
       "id": "sylhet",
       "name": "Sylhet",
       "terrain": "marsh",
-      "capital": "sylhet",
-      "towns": [
-        {
-          "id": "sylhet",
-          "name": "Sylhet",
-          "lonLat": [
-            91.87,
-            24.9
-          ],
-          "pop": 220000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "tea",
-              "richness": 2
-            }
-          ],
-          "note": "Srihatta, Harikela marches"
-        },
-        {
-          "id": "habiganj",
-          "name": "Habiganj",
-          "lonLat": [
-            91.41,
-            24.38
-          ],
-          "pop": 132000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Surma valley"
-        },
-        {
-          "id": "sunamganj",
-          "name": "Sunamganj",
-          "lonLat": [
-            91.4,
-            25.07
-          ],
-          "pop": 132000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Haor wetlands"
-        },
-        {
-          "id": "moulvibazar",
-          "name": "Moulvibazar",
-          "lonLat": [
-            91.73,
-            24.48
-          ],
-          "pop": 105600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "tea",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Forested hills"
-        }
+      "seat": [
+        91.87,
+        24.9
       ],
-      "landmarks": []
+      "pop": 589600,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "tea",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

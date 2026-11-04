@@ -3,250 +3,84 @@
   "id": "the-pale",
   "name": "The Pale",
   "holder": "england",
-  "capital": "trim",
+  "capital": "meath",
   "counties": [
     {
       "id": "dublin",
       "name": "Dublin",
       "terrain": "plains",
-      "capital": "dublin",
-      "towns": [
-        {
-          "id": "dublin",
-          "name": "Dublin",
-          "lonLat": [
-            -6.26,
-            53.35
-          ],
-          "pop": 13600,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Dyflin, the Norse-Irish longphort and slave market"
-        },
-        {
-          "id": "swords",
-          "name": "Swords",
-          "lonLat": [
-            -6.22,
-            53.46
-          ],
-          "pop": 4600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Monastic town north of the Liffey"
-        },
-        {
-          "id": "tallaght",
-          "name": "Tallaght",
-          "lonLat": [
-            -6.37,
-            53.29
-          ],
-          "pop": 3600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Monastery of Máel Ruain below the hills"
-        },
-        {
-          "id": "howth",
-          "name": "Howth",
-          "lonLat": [
-            -6.07,
-            53.39
-          ],
-          "pop": 3000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Headland harbor on Dublin Bay"
-        },
-        {
-          "id": "dalkey",
-          "name": "Dalkey",
-          "lonLat": [
-            -6.1,
-            53.28
-          ],
-          "pop": 2400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Island and harbor on the south bay"
-        }
+      "seat": [
+        -6.26,
+        53.35
       ],
-      "landmarks": []
+      "pop": 27200,
+      "slots": 8,
+      "port": [
+        -6.26,
+        53.35
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "louth",
       "name": "Louth",
       "terrain": "plains",
-      "capital": "drogheda",
-      "towns": [
-        {
-          "id": "drogheda",
-          "name": "Drogheda",
-          "lonLat": [
-            -6.35,
-            53.72
-          ],
-          "pop": 6100,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Boyne mouth harbor of the Norse"
-        }
+      "seat": [
+        -6.35,
+        53.72
       ],
-      "landmarks": []
+      "pop": 6100,
+      "slots": 3,
+      "port": [
+        -6.35,
+        53.72
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "meath",
       "name": "Meath",
       "terrain": "plains",
-      "capital": "trim",
-      "towns": [
+      "seat": [
+        -6.79,
+        53.55
+      ],
+      "pop": 34900,
+      "slots": 8,
+      "resources": [
         {
-          "id": "kells",
-          "name": "Kells",
-          "lonLat": [
-            -6.88,
-            53.73
-          ],
-          "pop": 10500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Ceanannas, whose monks made the great gospel book"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "trim",
-          "name": "Trim",
-          "lonLat": [
-            -6.79,
-            53.55
-          ],
-          "pop": 7600,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Áth Truim, a ford and church on the Boyne"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "navan",
-          "name": "Navan",
-          "lonLat": [
-            -6.68,
-            53.65
-          ],
-          "pop": 6100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Where the Blackwater meets the Boyne"
-        },
-        {
-          "id": "slane",
-          "name": "Slane",
-          "lonLat": [
-            -6.54,
-            53.71
-          ],
-          "pop": 6100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Church on the hill above the Boyne"
-        },
-        {
-          "id": "duleek",
-          "name": "Duleek",
-          "lonLat": [
-            -6.42,
-            53.66
-          ],
-          "pop": 4600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 1
-            }
-          ],
-          "note": "Daimliag, the stone church"
+          "id": "stone",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -276,115 +110,40 @@
       "id": "wicklow",
       "name": "Wicklow",
       "terrain": "mountains",
-      "capital": "wicklow",
-      "towns": [
+      "seat": [
+        -6.04,
+        52.98
+      ],
+      "pop": 24800,
+      "slots": 7,
+      "port": [
+        -6.04,
+        52.98
+      ],
+      "resources": [
         {
-          "id": "glendalough",
-          "name": "Glendalough",
-          "lonLat": [
-            -6.33,
-            53.01
-          ],
-          "pop": 9000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Saint Kevin's monastery of the two lakes"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "wicklow",
-          "name": "Wicklow",
-          "lonLat": [
-            -6.04,
-            52.98
-          ],
-          "pop": 4600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Víkingaló, Norse harbor on the coast"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "baltinglass",
-          "name": "Baltinglass",
-          "lonLat": [
-            -6.71,
-            52.94
-          ],
-          "pop": 4600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Foothill pastures of the Slaney"
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "arklow",
-          "name": "Arklow",
-          "lonLat": [
-            -6.16,
-            52.8
-          ],
-          "pop": 3600,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 1
-            }
-          ],
-          "note": "Mouth of the Avoca"
+          "id": "stone",
+          "richness": 2
         },
         {
-          "id": "bray",
-          "name": "Bray",
-          "lonLat": [
-            -6.1,
-            53.2
-          ],
-          "pop": 3000,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Coastal fishing village"
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 1
         }
       ],
       "landmarks": [

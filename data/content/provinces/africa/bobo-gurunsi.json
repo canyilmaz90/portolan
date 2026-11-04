@@ -3,197 +3,94 @@
   "id": "bobo-gurunsi",
   "name": "Bobo and Gurunsi Lands",
   "holder": null,
-  "capital": "dedougou",
+  "capital": "banwa",
   "counties": [
     {
       "id": "banwa",
       "name": "Banwa",
       "terrain": "plains",
-      "capital": "dedougou",
-      "towns": [
-        {
-          "id": "dedougou",
-          "name": "Dédougou",
-          "lonLat": [
-            -3.46,
-            12.46
-          ],
-          "pop": 36100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ],
-          "note": "Bwa and Marka farmland on the Black Volta"
-        },
-        {
-          "id": "nouna",
-          "name": "Nouna",
-          "lonLat": [
-            -3.9,
-            12.73
-          ],
-          "pop": 36100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "solenzo",
-          "name": "Solenzo",
-          "lonLat": [
-            -4.08,
-            12.18
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -3.46,
+        12.46
       ],
-      "landmarks": []
+      "pop": 103100,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        },
+        {
+          "id": "cotton",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "bobo-dioulasso",
       "name": "Bobo-Dioulasso",
       "terrain": "plains",
-      "capital": "bobo-dioulasso",
-      "towns": [
-        {
-          "id": "bobo-dioulasso",
-          "name": "Bobo-Dioulasso",
-          "lonLat": [
-            -4.3,
-            11.18
-          ],
-          "pop": 41300,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Bobo country, a crossroads of Dioula traders"
-        },
-        {
-          "id": "hounde",
-          "name": "Houndé",
-          "lonLat": [
-            -3.52,
-            11.5
-          ],
-          "pop": 25800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "dedougou-road",
-          "name": "Dindéresso",
-          "lonLat": [
-            -4.45,
-            11.15
-          ],
-          "pop": 15500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -4.3,
+        11.18
       ],
-      "landmarks": []
+      "pop": 82600,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 3
+        },
+        {
+          "id": "cotton",
+          "richness": 2
+        },
+        {
+          "id": "gold",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "nayala",
       "name": "Nayala",
       "terrain": "plains",
-      "capital": "tougan",
-      "towns": [
-        {
-          "id": "tougan",
-          "name": "Tougan",
-          "lonLat": [
-            -3.07,
-            13.07
-          ],
-          "pop": 30900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
+      "seat": [
+        -3.07,
+        13.07
       ],
-      "landmarks": []
+      "pop": 30900,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "sissili",
       "name": "Sissili",
       "terrain": "plains",
-      "capital": "sissili-seat",
-      "towns": [
-        {
-          "id": "sissili-seat",
-          "name": "Sissili",
-          "lonLat": [
-            -2.03,
-            11.53
-          ],
-          "pop": 2000,
-          "slots": 2,
-          "resources": [],
-          "note": "placeholder: the content phase replaces it"
-        }
+      "seat": [
+        -2.03,
+        11.53
       ],
-      "landmarks": []
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     }
   ]
 }

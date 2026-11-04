@@ -9,112 +9,28 @@
       "id": "kilkenny",
       "name": "Kilkenny",
       "terrain": "hills",
-      "capital": "kilkenny",
-      "towns": [
+      "seat": [
+        -7.25,
+        52.65
+      ],
+      "pop": 24800,
+      "slots": 7,
+      "resources": [
         {
-          "id": "kilkenny",
-          "name": "Kilkenny",
-          "lonLat": [
-            -7.25,
-            52.65
-          ],
-          "pop": 9000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Cill Chainnigh, St Canice's monastery"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "new-ross",
-          "name": "New Ross",
-          "lonLat": [
-            -6.955,
-            52.4
-          ],
-          "pop": 4600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Barrow river crossing"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "gowran",
-          "name": "Gowran",
-          "lonLat": [
-            -7.07,
-            52.63
-          ],
-          "pop": 4600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Seat of the kings of Osraige"
+          "id": "timber",
+          "richness": 2
         },
         {
-          "id": "callan",
-          "name": "Callan",
-          "lonLat": [
-            -7.39,
-            52.54
-          ],
-          "pop": 3600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Farmland along the King's River"
-        },
-        {
-          "id": "freshford",
-          "name": "Freshford",
-          "lonLat": [
-            -7.4,
-            52.73
-          ],
-          "pop": 3000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Church lands of Saint Lachtain"
+          "id": "stone",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -134,136 +50,26 @@
       "id": "tipperary",
       "name": "Tipperary",
       "terrain": "plains",
-      "capital": "cashel",
-      "towns": [
-        {
-          "id": "cashel",
-          "name": "Cashel",
-          "lonLat": [
-            -7.89,
-            52.52
-          ],
-          "pop": 14200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Rock of Cashel, ancient seat of the kings of Munster"
-        },
-        {
-          "id": "roscrea",
-          "name": "Roscrea",
-          "lonLat": [
-            -7.8,
-            52.96
-          ],
-          "pop": 8400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Monastery of Saint Cronan"
-        },
-        {
-          "id": "clonmel",
-          "name": "Clonmel",
-          "lonLat": [
-            -7.7,
-            52.35
-          ],
-          "pop": 7100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Suir valley market"
-        },
-        {
-          "id": "emly",
-          "name": "Emly",
-          "lonLat": [
-            -8.34,
-            52.46
-          ],
-          "pop": 7100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Imlech Ibair, a bishopric of Munster"
-        },
-        {
-          "id": "thurles",
-          "name": "Thurles",
-          "lonLat": [
-            -7.8,
-            52.68
-          ],
-          "pop": 7100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Plain of rich pasture"
-        },
-        {
-          "id": "nenagh",
-          "name": "Nenagh",
-          "lonLat": [
-            -8.2,
-            52.86
-          ],
-          "pop": 5600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Ormond farmland"
-        }
+      "seat": [
+        -7.89,
+        52.52
       ],
-      "landmarks": []
+      "pop": 49500,
+      "slots": 9,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

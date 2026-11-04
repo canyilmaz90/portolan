@@ -3,194 +3,80 @@
   "id": "teke-plateau",
   "name": "Teke Plateau",
   "holder": null,
-  "capital": "brazzaville",
+  "capital": "pool",
   "counties": [
     {
       "id": "lekoumou",
       "name": "Lékoumou",
       "terrain": "hills",
-      "capital": "sibiti",
-      "towns": [
+      "seat": [
+        13.35,
+        -3.68
+      ],
+      "pop": 29800,
+      "slots": 4,
+      "resources": [
         {
-          "id": "sibiti",
-          "name": "Sibiti",
-          "lonLat": [
-            13.35,
-            -3.68
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "mossendjo",
-          "name": "Mossendjo",
-          "lonLat": [
-            12.72,
-            -2.95
-          ],
-          "pop": 12800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 1
-            }
-          ]
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 1
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "plateaux",
       "name": "Plateaux",
       "terrain": "plateau",
-      "capital": "djambala",
-      "towns": [
+      "seat": [
+        14.76,
+        -2.55
+      ],
+      "pop": 38300,
+      "slots": 5,
+      "resources": [
         {
-          "id": "djambala",
-          "name": "Djambala",
-          "lonLat": [
-            14.76,
-            -2.55
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Teke plateau"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "gamboma",
-          "name": "Gamboma",
-          "lonLat": [
-            15.87,
-            -1.88
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "ivory",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "ivory",
+          "richness": 2
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "pool",
       "name": "Pool",
       "terrain": "plateau",
-      "capital": "brazzaville",
-      "towns": [
+      "seat": [
+        15.28,
+        -4.27
+      ],
+      "pop": 127600,
+      "slots": 7,
+      "resources": [
         {
-          "id": "brazzaville",
-          "name": "Brazzaville",
-          "lonLat": [
-            15.28,
-            -4.27
-          ],
-          "pop": 42500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "North shore of Malebo Pool"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "kinshasa",
-          "name": "Kinshasa",
-          "lonLat": [
-            15.295,
-            -4.29
-          ],
-          "pop": 31900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Kinshasa, Humbu and Teke villages on the Pool"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "kinkala",
-          "name": "Kinkala",
-          "lonLat": [
-            14.76,
-            -4.36
-          ],
-          "pop": 31900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "copper",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "mouyondzi",
-          "name": "Mouyondzi",
-          "lonLat": [
-            13.97,
-            -3.97
-          ],
-          "pop": 21300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "copper",
-              "richness": 2
-            }
-          ]
+          "id": "copper",
+          "richness": 2
         }
       ],
       "landmarks": [

@@ -9,310 +9,65 @@
       "id": "changde",
       "name": "Changde",
       "terrain": "plains",
-      "capital": "changde",
-      "towns": [
-        {
-          "id": "changde",
-          "name": "Changde",
-          "lonLat": [
-            111.69,
-            29.03
-          ],
-          "pop": 181500,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 5
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Langzhou, Yuan River port at the Dongting plain"
-        },
-        {
-          "id": "hanshou",
-          "name": "Hanshou",
-          "lonLat": [
-            111.97,
-            28.9
-          ],
-          "pop": 110900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Yuan estuary's rice plain"
-        },
-        {
-          "id": "linli",
-          "name": "Linli",
-          "lonLat": [
-            111.64,
-            29.44
-          ],
-          "pop": 100900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Lake plain, marsh channels"
-        },
-        {
-          "id": "anhua",
-          "name": "Anhua",
-          "lonLat": [
-            111.21,
-            28.38
-          ],
-          "pop": 100900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "tea",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Tea hills of the Zi River"
-        },
-        {
-          "id": "taoyuan",
-          "name": "Taoyuan",
-          "lonLat": [
-            111.48,
-            28.9
-          ],
-          "pop": 90800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "tea",
-              "richness": 2
-            }
-          ],
-          "note": "Peach Blossom Spring country"
-        },
-        {
-          "id": "anxiang",
-          "name": "Anxiang",
-          "lonLat": [
-            112.17,
-            29.41
-          ],
-          "pop": 80700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 4
-            }
-          ],
-          "note": "Reed marshes of the lake"
-        },
-        {
-          "id": "shimen",
-          "name": "Shimen",
-          "lonLat": [
-            111.38,
-            29.58
-          ],
-          "pop": 70600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "tea",
-              "richness": 2
-            }
-          ],
-          "note": "Hills northwest of the lake"
-        }
+      "seat": [
+        111.69,
+        29.03
       ],
-      "landmarks": []
+      "pop": 736300,
+      "slots": 10,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 5
+        },
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "tea",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "changsha",
       "name": "Changsha",
       "terrain": "plains",
-      "capital": "changsha",
-      "towns": [
+      "seat": [
+        112.94,
+        28.23
+      ],
+      "pop": 867400,
+      "slots": 10,
+      "resources": [
         {
-          "id": "changsha",
-          "name": "Changsha",
-          "lonLat": [
-            112.94,
-            28.23
-          ],
-          "pop": 181500,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 5
-            },
-            {
-              "id": "tea",
-              "richness": 2
-            }
-          ],
-          "note": "Tanzhou, home of Yuelu Academy and the Xiang River pottery"
+          "id": "rice",
+          "richness": 5
         },
         {
-          "id": "xiangtan",
-          "name": "Xiangtan",
-          "lonLat": [
-            112.94,
-            27.83
-          ],
-          "pop": 141200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Port on the Xiang"
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "zhuzhou",
-          "name": "Zhuzhou",
-          "lonLat": [
-            113.13,
-            27.83
-          ],
-          "pop": 141200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Xiang River landing"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "yiyang",
-          "name": "Yiyang",
-          "lonLat": [
-            112.36,
-            28.55
-          ],
-          "pop": 121000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "South Dongting fields"
+          "id": "stone",
+          "richness": 3
         },
         {
-          "id": "liuyang",
-          "name": "Liuyang",
-          "lonLat": [
-            113.64,
-            28.16
-          ],
-          "pop": 100900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "gold",
-              "richness": 2
-            }
-          ],
-          "note": "Liuyang's hills and river valley"
+          "id": "tea",
+          "richness": 2
         },
         {
-          "id": "liling",
-          "name": "Liling",
-          "lonLat": [
-            113.5,
-            27.65
-          ],
-          "pop": 100900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Kilns of the Liling clay"
-        },
-        {
-          "id": "pingjiang",
-          "name": "Pingjiang",
-          "lonLat": [
-            113.58,
-            28.84
-          ],
-          "pop": 80700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Mount Mufu foothills"
+          "id": "gold",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -332,226 +87,77 @@
       "id": "chenzhou",
       "name": "Chenzhou",
       "terrain": "hills",
-      "capital": "chenzhou",
-      "towns": [
-        {
-          "id": "chenzhou",
-          "name": "Chenzhou",
-          "lonLat": [
-            113.01,
-            25.77
-          ],
-          "pop": 121000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "silver",
-              "richness": 3
-            }
-          ],
-          "note": "Chenzhou, Lingnan highland mines"
-        },
-        {
-          "id": "guiyang-county",
-          "name": "Guiyang",
-          "lonLat": [
-            112.73,
-            25.74
-          ],
-          "pop": 90800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "silver",
-              "richness": 3
-            },
-            {
-              "id": "tin",
-              "richness": 3
-            }
-          ],
-          "note": "Hills of tin and silver"
-        },
-        {
-          "id": "yizhang",
-          "name": "Yizhang",
-          "lonLat": [
-            112.95,
-            25.4
-          ],
-          "pop": 80700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "silver",
-              "richness": 3
-            },
-            {
-              "id": "copper",
-              "richness": 2
-            }
-          ],
-          "note": "Mining valley on the Guangdong border"
-        },
-        {
-          "id": "yongxing",
-          "name": "Yongxing",
-          "lonLat": [
-            113.11,
-            26.13
-          ],
-          "pop": 80700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Fertile Lei River basin"
-        },
-        {
-          "id": "zixing",
-          "name": "Zixing",
-          "lonLat": [
-            113.23,
-            25.98
-          ],
-          "pop": 70600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Rice and coal"
-        },
-        {
-          "id": "rucheng",
-          "name": "Rucheng",
-          "lonLat": [
-            113.68,
-            25.53
-          ],
-          "pop": 60500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "tin",
-              "richness": 3
-            }
-          ],
-          "note": "Stream valleys of the Nanling"
-        }
+      "seat": [
+        113.01,
+        25.77
       ],
-      "landmarks": []
+      "pop": 504300,
+      "slots": 9,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 4
+        },
+        {
+          "id": "silver",
+          "richness": 3
+        },
+        {
+          "id": "tin",
+          "richness": 3
+        },
+        {
+          "id": "coal",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "copper",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "hengyang",
       "name": "Hengyang",
       "terrain": "hills",
-      "capital": "hengyang",
-      "towns": [
+      "seat": [
+        112.57,
+        26.89
+      ],
+      "pop": 463900,
+      "slots": 8,
+      "resources": [
         {
-          "id": "hengyang",
-          "name": "Hengyang",
-          "lonLat": [
-            112.57,
-            26.89
-          ],
-          "pop": 181500,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Hengzhou on the Xiang below Mount Heng"
+          "id": "rice",
+          "richness": 4
         },
         {
-          "id": "leiyang",
-          "name": "Leiyang",
-          "lonLat": [
-            112.86,
-            26.41
-          ],
-          "pop": 121000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "coal",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 3
-            }
-          ],
-          "note": "Cai Lun's home town, coal and iron"
+          "id": "coal",
+          "richness": 3
         },
         {
-          "id": "chaling",
-          "name": "Chaling",
-          "lonLat": [
-            113.55,
-            26.79
-          ],
-          "pop": 90800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "tea",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Hill tea on the Jiangxi border"
+          "id": "iron",
+          "richness": 3
         },
         {
-          "id": "hengshan",
-          "name": "Hengshan",
-          "lonLat": [
-            112.69,
-            27.28
-          ],
-          "pop": 70600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Rice fields below the sacred southern mountain"
+          "id": "tea",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -571,256 +177,86 @@
       "id": "huaihua",
       "name": "Huaihua",
       "terrain": "mountains",
-      "capital": "huaihua",
-      "towns": [
+      "seat": [
+        110,
+        27.57
+      ],
+      "pop": 171500,
+      "slots": 5,
+      "resources": [
         {
-          "id": "huaihua",
-          "name": "Huaihua",
-          "lonLat": [
-            110,
-            27.57
-          ],
-          "pop": 90800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Wuling mountains on the Yuan"
+          "id": "timber",
+          "richness": 4
         },
         {
-          "id": "hongjiang",
-          "name": "Hongjiang",
-          "lonLat": [
-            109.99,
-            27.21
-          ],
-          "pop": 80700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 4
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "River market on the Yuan"
+          "id": "rice",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "shaoyang",
       "name": "Shaoyang",
       "terrain": "hills",
-      "capital": "shaoyang",
-      "towns": [
-        {
-          "id": "shaoyang",
-          "name": "Shaoyang",
-          "lonLat": [
-            111.46,
-            27.24
-          ],
-          "pop": 121000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "iron",
-              "richness": 3
-            }
-          ],
-          "note": "Shaozhou, the Zi River headwaters"
-        },
-        {
-          "id": "qidong",
-          "name": "Qidong",
-          "lonLat": [
-            112.11,
-            26.8
-          ],
-          "pop": 90800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Xiang River paddy"
-        },
-        {
-          "id": "xinhua",
-          "name": "Xinhua",
-          "lonLat": [
-            111.3,
-            27.73
-          ],
-          "pop": 80700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 3
-            }
-          ],
-          "note": "Hills of Zi River"
-        },
-        {
-          "id": "wugang",
-          "name": "Wugang",
-          "lonLat": [
-            110.63,
-            26.73
-          ],
-          "pop": 80700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "iron",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Wuzhou iron-country in the south"
-        }
+      "seat": [
+        111.46,
+        27.24
       ],
-      "landmarks": []
+      "pop": 373200,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 4
+        },
+        {
+          "id": "iron",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "coal",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "xiangxi",
       "name": "Xiangxi",
       "terrain": "mountains",
-      "capital": "jishou",
-      "towns": [
+      "seat": [
+        109.7,
+        28.31
+      ],
+      "pop": 312500,
+      "slots": 8,
+      "resources": [
         {
-          "id": "yuanling",
-          "name": "Yuanling",
-          "lonLat": [
-            110.39,
-            28.45
-          ],
-          "pop": 121000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "dyes",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 3
-            }
-          ],
-          "note": "Chenzhou, cinnabar and vermilion on the Yuan"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "jishou",
-          "name": "Jishou",
-          "lonLat": [
-            109.7,
-            28.31
-          ],
-          "pop": 50400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Tujia and Miao market in the Wuling uplands"
+          "id": "dyes",
+          "richness": 3
         },
         {
-          "id": "zhangjiajie",
-          "name": "Zhangjiajie",
-          "lonLat": [
-            110.48,
-            29.12
-          ],
-          "pop": 50400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "tea",
-              "richness": 2
-            }
-          ],
-          "note": "Sandstone pillars and Tujia farmers"
+          "id": "rice",
+          "richness": 3
         },
         {
-          "id": "luxi",
-          "name": "Luxi",
-          "lonLat": [
-            110.22,
-            28.22
-          ],
-          "pop": 50400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "tea",
-              "richness": 2
-            }
-          ],
-          "note": "Yuan River gorge"
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "fenghuang",
-          "name": "Fenghuang",
-          "lonLat": [
-            109.6,
-            27.95
-          ],
-          "pop": 40300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Hill town of the Miao frontier"
+          "id": "tea",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -840,70 +276,24 @@
       "id": "yongzhou",
       "name": "Yongzhou",
       "terrain": "hills",
-      "capital": "yongzhou",
-      "towns": [
+      "seat": [
+        111.61,
+        26.42
+      ],
+      "pop": 342900,
+      "slots": 6,
+      "resources": [
         {
-          "id": "yongzhou",
-          "name": "Yongzhou",
-          "lonLat": [
-            111.61,
-            26.42
-          ],
-          "pop": 181500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "tea",
-              "richness": 2
-            }
-          ],
-          "note": "Lingling at the Xiao and Xiang rivers' meeting"
+          "id": "rice",
+          "richness": 4
         },
         {
-          "id": "dongan",
-          "name": "Dong'an",
-          "lonLat": [
-            111.28,
-            26.41
-          ],
-          "pop": 90800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Xiao River farmers"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "xinning",
-          "name": "Xinning",
-          "lonLat": [
-            110.86,
-            26.43
-          ],
-          "pop": 70600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "rice",
-              "richness": 2
-            }
-          ],
-          "note": "Hill villages of Miao and Yao"
+          "id": "tea",
+          "richness": 2
         }
       ],
       "landmarks": [
@@ -923,28 +313,20 @@
       "id": "yueyang",
       "name": "Yueyang",
       "terrain": "plains",
-      "capital": "yueyang",
-      "towns": [
+      "seat": [
+        113.13,
+        29.37
+      ],
+      "pop": 161400,
+      "slots": 4,
+      "resources": [
         {
-          "id": "yueyang",
-          "name": "Yueyang",
-          "lonLat": [
-            113.13,
-            29.37
-          ],
-          "pop": 161400,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "rice",
-              "richness": 4
-            }
-          ],
-          "note": "Yuezhou, the harbor of Lake Dongting"
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "rice",
+          "richness": 4
         }
       ],
       "landmarks": [

@@ -9,158 +9,80 @@
       "id": "chinon",
       "name": "Chinon",
       "terrain": "plains",
-      "capital": "chinon",
-      "towns": [
-        {
-          "id": "chinon",
-          "name": "Chinon",
-          "lonLat": [
-            0.24,
-            47.17
-          ],
-          "pop": 31800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Vienne hillside town"
-        },
-        {
-          "id": "richelieu-plain",
-          "name": "Richelieu plain",
-          "lonLat": [
-            0.32,
-            47.02
-          ],
-          "pop": 24100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Poitou frontier"
-        },
-        {
-          "id": "langeais",
-          "name": "Langeais",
-          "lonLat": [
-            0.41,
-            47.33
-          ],
-          "pop": 19700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Earliest stone keep in France"
-        }
+      "seat": [
+        0.24,
+        47.17
       ],
-      "landmarks": []
+      "pop": 75600,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "wine",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "loches",
       "name": "Loches",
       "terrain": "plains",
-      "capital": "loches",
-      "towns": [
-        {
-          "id": "loches",
-          "name": "Loches",
-          "lonLat": [
-            1,
-            47.13
-          ],
-          "pop": 31800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Fulk Nerra's donjon"
-        }
+      "seat": [
+        1,
+        47.13
       ],
-      "landmarks": []
+      "pop": 31800,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "tours",
       "name": "Tours",
       "terrain": "plains",
-      "capital": "tours",
-      "towns": [
+      "seat": [
+        0.69,
+        47.39
+      ],
+      "pop": 145700,
+      "slots": 6,
+      "resources": [
         {
-          "id": "tours",
-          "name": "Tours",
-          "lonLat": [
-            0.69,
-            47.39
-          ],
-          "pop": 118300,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Saint Martin's city"
+          "id": "wine",
+          "richness": 3
         },
         {
-          "id": "amboise",
-          "name": "Amboise",
-          "lonLat": [
-            0.98,
-            47.41
-          ],
-          "pop": 27400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Loire fortress"
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 1
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

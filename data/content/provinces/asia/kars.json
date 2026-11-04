@@ -9,90 +9,28 @@
       "id": "kars",
       "name": "Kars",
       "terrain": "plateau",
-      "capital": "kars",
-      "towns": [
+      "seat": [
+        43.09,
+        40.6
+      ],
+      "pop": 72300,
+      "slots": 7,
+      "resources": [
         {
-          "id": "ani",
-          "name": "Ani",
-          "lonLat": [
-            43.57,
-            40.51
-          ],
-          "pop": 40100,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "silk",
-              "richness": 1
-            }
-          ],
-          "note": "Ani, capital of the Armenian Bagratids, city of a thousand churches"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "kars",
-          "name": "Kars",
-          "lonLat": [
-            43.09,
-            40.6
-          ],
-          "pop": 20200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Capital of the Bagratid kingdom of Vanand"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "arpacay",
-          "name": "Arpaçay",
-          "lonLat": [
-            43.33,
-            40.85
-          ],
-          "pop": 6600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 2
         },
         {
-          "id": "sarikamis",
-          "name": "Sarıkamış",
-          "lonLat": [
-            42.58,
-            40.33
-          ],
-          "pop": 5400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Pine forests"
+          "id": "silk",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -122,47 +60,20 @@
       "id": "kagizman",
       "name": "Kağızman",
       "terrain": "plateau",
-      "capital": "kagizman",
-      "towns": [
+      "seat": [
+        43.12,
+        40.14
+      ],
+      "pop": 14500,
+      "slots": 4,
+      "resources": [
         {
-          "id": "kagizman",
-          "name": "Kağızman",
-          "lonLat": [
-            43.12,
-            40.14
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "digor",
-          "name": "Digor",
-          "lonLat": [
-            43.41,
-            40.38
-          ],
-          "pop": 6600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "grain",
+          "richness": 2
         }
       ]
     },
@@ -170,48 +81,20 @@
       "id": "pasin",
       "name": "Pasin",
       "terrain": "plateau",
-      "capital": "pasinler",
-      "towns": [
+      "seat": [
+        41.69,
+        39.99
+      ],
+      "pop": 18000,
+      "slots": 5,
+      "resources": [
         {
-          "id": "pasinler",
-          "name": "Pasinler",
-          "lonLat": [
-            41.69,
-            39.99
-          ],
-          "pop": 10100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Basean, the plain of the Aras"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "horasan",
-          "name": "Horasan",
-          "lonLat": [
-            42.17,
-            40.04
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
+          "id": "grain",
+          "richness": 2
         }
       ]
     }

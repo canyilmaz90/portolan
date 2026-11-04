@@ -3,228 +3,42 @@
   "id": "acadia",
   "name": "Acadia",
   "holder": null,
-  "capital": "halifax-nova-scotia",
+  "capital": "nova-scotia",
   "counties": [
     {
       "id": "new-brunswick",
       "name": "New Brunswick",
       "terrain": "forest",
-      "capital": "miramichi-new-brunswick",
-      "towns": [
+      "seat": [
+        -65.5,
+        47.03
+      ],
+      "pop": 28300,
+      "slots": 10,
+      "port": [
+        -66.065,
+        45.265
+      ],
+      "resources": [
         {
-          "id": "miramichi-new-brunswick",
-          "name": "Miramichi",
-          "lonLat": [
-            -65.5,
-            47.03
-          ],
-          "pop": 3400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Metepenagiag, ancient Mi'kmaq village on the Miramichi"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "fredericton-new-brunswick",
-          "name": "Fredericton",
-          "lonLat": [
-            -66.64,
-            45.96
-          ],
-          "pop": 3400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Wolastoqiyik village on the Wolastoq, with cornfields on the river flats"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "saint-john-new-brunswick",
-          "name": "Saint John",
-          "lonLat": [
-            -66.065,
-            45.265
-          ],
-          "pop": 4600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Menahquesk, the river's mouth"
+          "id": "maize",
+          "richness": 2
         },
         {
-          "id": "moncton-new-brunswick",
-          "name": "Moncton",
-          "lonLat": [
-            -64.78,
-            46.09
-          ],
-          "pop": 2800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Mi'kmaq at the Petitcodiac's great tidal bore"
+          "id": "furs",
+          "richness": 2
         },
         {
-          "id": "bathurst-new-brunswick",
-          "name": "Bathurst",
-          "lonLat": [
-            -65.65,
-            47.62
-          ],
-          "pop": 2300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
-        },
-        {
-          "id": "woodstock-new-brunswick",
-          "name": "Woodstock",
-          "lonLat": [
-            -67.6,
-            46.15
-          ],
-          "pop": 2300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Upriver Wolastoqiyik"
-        },
-        {
-          "id": "st-stephen-new-brunswick",
-          "name": "St. Stephen",
-          "lonLat": [
-            -67.28,
-            45.19
-          ],
-          "pop": 2300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Passamaquoddy shore"
-        },
-        {
-          "id": "campbellton-new-brunswick",
-          "name": "Campbellton",
-          "lonLat": [
-            -66.67,
-            48
-          ],
-          "pop": 1800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Restigouche salmon"
-        },
-        {
-          "id": "tracadie-new-brunswick",
-          "name": "Tracadie",
-          "lonLat": [
-            -64.91,
-            47.51
-          ],
-          "pop": 1800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "edmundston-new-brunswick",
-          "name": "Edmundston",
-          "lonLat": [
-            -68.33,
-            47.37
-          ],
-          "pop": 3600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ]
+          "id": "grain",
+          "richness": 1
         }
       ],
       "landmarks": [
@@ -254,231 +68,40 @@
       "id": "nova-scotia",
       "name": "Nova Scotia",
       "terrain": "hills",
-      "capital": "halifax-nova-scotia",
-      "towns": [
+      "seat": [
+        -63.58,
+        44.65
+      ],
+      "pop": 28400,
+      "slots": 10,
+      "port": [
+        -60.19,
+        46.14
+      ],
+      "resources": [
         {
-          "id": "halifax-nova-scotia",
-          "name": "Halifax",
-          "lonLat": [
-            -63.58,
-            44.65
-          ],
-          "pop": 3400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Kjipuktuk, 'great harbour' of the Mi'kmaq"
+          "id": "fish",
+          "richness": 4
         },
         {
-          "id": "annapolis-royal-nova-scotia",
-          "name": "Annapolis Royal",
-          "lonLat": [
-            -65.52,
-            44.74
-          ],
-          "pop": 3400,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Mi'kmaq Pitu'pok"
+          "id": "coal",
+          "richness": 4
         },
         {
-          "id": "sydney-nova-scotia",
-          "name": "Sydney",
-          "lonLat": [
-            -60.19,
-            46.14
-          ],
-          "pop": 5000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "coal",
-              "richness": 4
-            }
-          ],
-          "note": "Mi'kmaq Unamaki, with the coal outcrops of Spanish Bay"
+          "id": "furs",
+          "richness": 2
         },
         {
-          "id": "truro-nova-scotia",
-          "name": "Truro",
-          "lonLat": [
-            -63.28,
-            45.36
-          ],
-          "pop": 2300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 1
-            }
-          ],
-          "note": "Mi'kmaq Wagobagitk"
+          "id": "fruit",
+          "richness": 2
         },
         {
-          "id": "yarmouth-nova-scotia",
-          "name": "Yarmouth",
-          "lonLat": [
-            -66.11,
-            43.84
-          ],
-          "pop": 2300,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Kespukwitk, the end of flowing tides"
+          "id": "salt",
+          "richness": 2
         },
         {
-          "id": "liverpool-nova-scotia",
-          "name": "Liverpool",
-          "lonLat": [
-            -64.72,
-            44.04
-          ],
-          "pop": 1800,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            }
-          ],
-          "note": "Mi'kmaq Kejimkujik waters"
-        },
-        {
-          "id": "amherst-nova-scotia",
-          "name": "Amherst",
-          "lonLat": [
-            -64.21,
-            45.83
-          ],
-          "pop": 1800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 2
-            }
-          ],
-          "note": "Chignecto isthmus"
-        },
-        {
-          "id": "charlottetown-prince-edward-island",
-          "name": "Charlottetown",
-          "lonLat": [
-            -63.135,
-            46.24
-          ],
-          "pop": 2900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "furs",
-              "richness": 1
-            }
-          ],
-          "note": "Mi'kmaq Epekwitk, the cradled land"
-        },
-        {
-          "id": "baddeck-nova-scotia",
-          "name": "Baddeck",
-          "lonLat": [
-            -60.75,
-            46.1
-          ],
-          "pop": 3400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "furs",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Bras d'Or Mi'kmaq"
-        },
-        {
-          "id": "summerside-prince-edward-island",
-          "name": "Summerside",
-          "lonLat": [
-            -63.79,
-            46.4
-          ],
-          "pop": 2100,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "furs",
-              "richness": 1
-            }
-          ]
+          "id": "timber",
+          "richness": 2
         }
       ],
       "landmarks": [

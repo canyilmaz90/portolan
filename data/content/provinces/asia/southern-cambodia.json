@@ -9,107 +9,55 @@
       "id": "kampot",
       "name": "Kampot",
       "terrain": "plains",
-      "capital": "kampot",
-      "towns": [
+      "seat": [
+        104.18,
+        10.62
+      ],
+      "pop": 29600,
+      "slots": 4,
+      "port": [
+        104.18,
+        10.62
+      ],
+      "resources": [
         {
-          "id": "kampot",
-          "name": "Kampot",
-          "lonLat": [
-            104.18,
-            10.62
-          ],
-          "pop": 20900,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "spices",
-              "richness": 1
-            }
-          ]
+          "id": "fish",
+          "richness": 3
         },
         {
-          "id": "sihanoukville",
-          "name": "Sihanoukville",
-          "lonLat": [
-            103.505,
-            10.625
-          ],
-          "pop": 8700,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "spices",
+          "richness": 1
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "takeo",
       "name": "Takéo",
       "terrain": "plains",
-      "capital": "takeo",
-      "towns": [
+      "seat": [
+        104.78,
+        10.99
+      ],
+      "pop": 95700,
+      "slots": 6,
+      "resources": [
         {
-          "id": "angkor-borei",
-          "name": "Angkor Borei",
-          "lonLat": [
-            104.97,
-            10.97
-          ],
-          "pop": 52200,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Funan's inland capital"
+          "id": "rice",
+          "richness": 4
         },
         {
-          "id": "takeo",
-          "name": "Takéo",
-          "lonLat": [
-            104.78,
-            10.99
-          ],
-          "pop": 43500,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "rice",
-              "richness": 4
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Funan's old canals"
+          "id": "fish",
+          "richness": 3
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

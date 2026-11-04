@@ -3,74 +3,30 @@
   "id": "kigezi",
   "name": "Kigezi",
   "holder": null,
-  "capital": "kabale",
+  "capital": "kigezi",
   "counties": [
     {
       "id": "kigezi",
       "name": "Kigezi",
       "terrain": "mountains",
-      "capital": "kabale",
-      "towns": [
+      "seat": [
+        29.99,
+        -1.25
+      ],
+      "pop": 82900,
+      "slots": 6,
+      "resources": [
         {
-          "id": "kabale",
-          "name": "Kabale",
-          "lonLat": [
-            29.99,
-            -1.25
-          ],
-          "pop": 31900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Terraced highland farms"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "kisoro",
-          "name": "Kisoro",
-          "lonLat": [
-            29.69,
-            -1.28
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
+          "id": "livestock",
+          "richness": 2
         },
         {
-          "id": "rukungiri",
-          "name": "Rukungiri",
-          "lonLat": [
-            29.93,
-            -0.84
-          ],
-          "pop": 25500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
+          "id": "fruit",
+          "richness": 2
         }
       ],
       "landmarks": [

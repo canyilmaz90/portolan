@@ -3,658 +3,158 @@
   "id": "llanos",
   "name": "The Llanos",
   "holder": null,
-  "capital": "barinas-venezuela",
+  "capital": "barinas",
   "counties": [
     {
       "id": "apure",
       "name": "Apure",
       "terrain": "plains",
-      "capital": "san-fernando-de-apure",
-      "towns": [
-        {
-          "id": "achaguas",
-          "name": "Achaguas",
-          "lonLat": [
-            -68.23,
-            7.77
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Achagua river villages and fields"
-        },
-        {
-          "id": "san-fernando-de-apure",
-          "name": "San Fernando de Apure",
-          "lonLat": [
-            -67.47,
-            7.89
-          ],
-          "pop": 12700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Flooded plains where the Apure meets the Portuguesa"
-        },
-        {
-          "id": "puerto-paez",
-          "name": "Puerto Páez",
-          "lonLat": [
-            -67.45,
-            6.21
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Orinoco and Meta confluence"
-        },
-        {
-          "id": "elorza-venezuela",
-          "name": "Elorza",
-          "lonLat": [
-            -69.5,
-            7.05
-          ],
-          "pop": 9500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Seasonally flooded savanna"
-        },
-        {
-          "id": "guasdualito-venezuela",
-          "name": "Guasdualito",
-          "lonLat": [
-            -70.74,
-            7.24
-          ],
-          "pop": 9500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Savanna by the Colombian border"
-        },
-        {
-          "id": "mantecal",
-          "name": "Mantecal",
-          "lonLat": [
-            -69.14,
-            7.56
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Wetland ranching land"
-        }
+      "seat": [
+        -67.47,
+        7.89
       ],
-      "landmarks": []
+      "pop": 68100,
+      "slots": 9,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "barinas",
       "name": "Barinas",
       "terrain": "plains",
-      "capital": "barinas-venezuela",
-      "towns": [
-        {
-          "id": "barinas-venezuela",
-          "name": "Barinas",
-          "lonLat": [
-            -70.2,
-            8.62
-          ],
-          "pop": 23700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Piedmont plains of the Andean foothills"
-        },
-        {
-          "id": "barinitas-venezuela",
-          "name": "Barinitas",
-          "lonLat": [
-            -70.41,
-            8.76
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "maize",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Foothill farms"
-        },
-        {
-          "id": "socopo",
-          "name": "Socopó",
-          "lonLat": [
-            -70.82,
-            8.23
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Piedmont savanna"
-        },
-        {
-          "id": "santa-barbara-de-barinas",
-          "name": "Santa Bárbara de Barinas",
-          "lonLat": [
-            -71.18,
-            7.81
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Southwest forest and river plain"
-        },
-        {
-          "id": "ciudad-de-nutrias",
-          "name": "Ciudad de Nutrias",
-          "lonLat": [
-            -69.1,
-            8.12
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Savanna and river plains"
-        }
+      "seat": [
+        -70.2,
+        8.62
       ],
-      "landmarks": []
+      "pop": 72800,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "maize",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "casanare",
       "name": "Casanare",
       "terrain": "plains",
-      "capital": "yopal-colombia",
-      "towns": [
-        {
-          "id": "yopal-colombia",
-          "name": "Yopal",
-          "lonLat": [
-            -72.4,
-            5.34
-          ],
-          "pop": 12700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Piedmont savanna of the Achagua and Tunebo"
-        },
-        {
-          "id": "aguazul",
-          "name": "Aguazul",
-          "lonLat": [
-            -72.55,
-            5.17
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "petroleum",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Piedmont lands"
-        },
-        {
-          "id": "paz-de-ariporo",
-          "name": "Paz de Ariporo",
-          "lonLat": [
-            -71.89,
-            5.88
-          ],
-          "pop": 9500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Seasonal grassland"
-        },
-        {
-          "id": "trinidad-casanare",
-          "name": "Trinidad",
-          "lonLat": [
-            -71.66,
-            5.41
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 3
-            }
-          ],
-          "note": "Casanare river plains"
-        },
-        {
-          "id": "orocue",
-          "name": "Orocué",
-          "lonLat": [
-            -71.34,
-            4.79
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Meta river village"
-        },
-        {
-          "id": "hato-corozal",
-          "name": "Hato Corozal",
-          "lonLat": [
-            -71.77,
-            6.16
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Savanna of the Sikuani"
-        }
+      "seat": [
+        -72.4,
+        5.34
       ],
-      "landmarks": []
+      "pop": 58600,
+      "slots": 9,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "petroleum",
+          "richness": 3
+        }
+      ]
     },
     {
       "id": "guarico",
       "name": "Guárico",
       "terrain": "plains",
-      "capital": "san-juan-de-los-morros",
-      "towns": [
-        {
-          "id": "san-juan-de-los-morros",
-          "name": "San Juan de los Morros",
-          "lonLat": [
-            -67.35,
-            9.91
-          ],
-          "pop": 15800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Foothills with limestone hills"
-        },
-        {
-          "id": "calabozo-venezuela",
-          "name": "Calabozo",
-          "lonLat": [
-            -67.43,
-            8.92
-          ],
-          "pop": 12700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Central plains"
-        },
-        {
-          "id": "valle-de-la-pascua",
-          "name": "Valle de la Pascua",
-          "lonLat": [
-            -66,
-            9.21
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Eastern savanna"
-        },
-        {
-          "id": "altagracia-de-orituco",
-          "name": "Altagracia de Orituco",
-          "lonLat": [
-            -66.38,
-            9.86
-          ],
-          "pop": 12700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "maize",
-              "richness": 2
-            }
-          ],
-          "note": "Foothill valley"
-        },
-        {
-          "id": "zaraza-venezuela",
-          "name": "Zaraza",
-          "lonLat": [
-            -65.33,
-            9.35
-          ],
-          "pop": 9500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ],
-          "note": "Open savanna of the Guárico"
-        },
-        {
-          "id": "camaguan-venezuela",
-          "name": "Camaguán",
-          "lonLat": [
-            -67.6,
-            8.1
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Llanos wetlands"
-        }
+      "seat": [
+        -67.35,
+        9.91
       ],
-      "landmarks": []
+      "pop": 71300,
+      "slots": 9,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "maize",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "meta",
       "name": "Meta",
       "terrain": "plains",
-      "capital": "villavicencio",
-      "towns": [
+      "seat": [
+        -73.63,
+        4.14
+      ],
+      "pop": 52200,
+      "slots": 9,
+      "resources": [
         {
-          "id": "villavicencio",
-          "name": "Villavicencio",
-          "lonLat": [
-            -73.63,
-            4.14
-          ],
-          "pop": 12700,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Llanos piedmont, where the Guayupe meet the plains"
+          "id": "petroleum",
+          "richness": 4
         },
         {
-          "id": "granada-meta-colombia",
-          "name": "Granada",
-          "lonLat": [
-            -73.7,
-            3.54
-          ],
-          "pop": 9500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Southern piedmont"
+          "id": "livestock",
+          "richness": 3
         },
         {
-          "id": "acacias-colombia",
-          "name": "Acacías",
-          "lonLat": [
-            -73.76,
-            3.99
-          ],
-          "pop": 9500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "petroleum",
-              "richness": 2
-            }
-          ],
-          "note": "Foothill farms"
+          "id": "grain",
+          "richness": 3
         },
         {
-          "id": "puerto-lopez-colombia",
-          "name": "Puerto López",
-          "lonLat": [
-            -72.96,
-            4.09
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Meta river lowlands"
+          "id": "timber",
+          "richness": 3
         },
         {
-          "id": "puerto-gaitan",
-          "name": "Puerto Gaitán",
-          "lonLat": [
-            -72.08,
-            4.31
-          ],
-          "pop": 7900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "petroleum",
-              "richness": 4
-            }
-          ],
-          "note": "Far savanna of the Sikuani"
-        },
-        {
-          "id": "la-macarena-colombia",
-          "name": "La Macarena",
-          "lonLat": [
-            -73.78,
-            2.18
-          ],
-          "pop": 4700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 3
-            }
-          ],
-          "note": "Forest at the Serranía de la Macarena"
+          "id": "fish",
+          "richness": 3
         }
       ],
       "landmarks": [
@@ -674,94 +174,26 @@
       "id": "vichada",
       "name": "Vichada",
       "terrain": "plains",
-      "capital": "puerto-carreno",
-      "towns": [
-        {
-          "id": "puerto-carreno",
-          "name": "Puerto Carreño",
-          "lonLat": [
-            -67.49,
-            6.19
-          ],
-          "pop": 7900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 4
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Sikuani and Piapoco on the Orinoco"
-        },
-        {
-          "id": "cumaribo",
-          "name": "Cumaribo",
-          "lonLat": [
-            -69.8,
-            4.44
-          ],
-          "pop": 6300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Remote forest-savanna"
-        },
-        {
-          "id": "la-primavera-colombia",
-          "name": "La Primavera",
-          "lonLat": [
-            -70.41,
-            5.49
-          ],
-          "pop": 6300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Savanna of the Sikuani"
-        },
-        {
-          "id": "santa-rosalia-colombia",
-          "name": "Santa Rosalía",
-          "lonLat": [
-            -70.85,
-            5.14
-          ],
-          "pop": 4700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Meta river plains"
-        }
+      "seat": [
+        -67.49,
+        6.19
       ],
-      "landmarks": []
+      "pop": 25200,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
     }
   ]
 }
