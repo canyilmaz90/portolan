@@ -1,7 +1,7 @@
 // Subregions: the parts of a region. Never owned on their own, each has its own land, resources and towns (game
-// content). A subregion is a group of its region's admin-1 units (the region-map CSVs' subregion columns: Turkey's
-// provinces), or, where a unit is too big to be one, a share of it: a unit marked "split" is cut between named seed
-// points (data/map/subregion-splits.json), each taking the part nearest it. Where the unit has districts
+// content). A subregion is a group of its region's admin-1 units (the region-map CSVs' subregion columns), or, where
+// a unit is too big to be one or a border of 1483 runs through it, a share of it: a unit marked "split" is cut between
+// named seed points (data/map/subregion-splits.json), each taking the part nearest it. Where the unit has districts
 // (districts.ts), each district goes whole to its nearest seed, or to the seed that names it, so the cut follows
 // district borders; only land no district covers is cut by distance alone. Remote land with no units of its own
 // (the Azores) is cut by distance, keyed by its region id.

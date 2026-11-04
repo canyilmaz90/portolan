@@ -1,0 +1,154 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "elbistan",
+  "name": "Elbistan",
+  "holder": "dulkadir",
+  "capital": "elbistan",
+  "counties": [
+    {
+      "id": "elbistan",
+      "name": "Elbistan",
+      "terrain": "hills",
+      "capital": "elbistan",
+      "towns": [
+        {
+          "id": "elbistan",
+          "name": "Elbistan",
+          "lonLat": [
+            37.19,
+            38.2
+          ],
+          "pop": 16400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Plain of herds and wheat"
+        },
+        {
+          "id": "afsin",
+          "name": "Afşin",
+          "lonLat": [
+            36.92,
+            38.25
+          ],
+          "pop": 9800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "goksun",
+      "name": "Göksun",
+      "terrain": "hills",
+      "capital": "goksun",
+      "towns": [
+        {
+          "id": "goksun",
+          "name": "Göksun",
+          "lonLat": [
+            36.49,
+            38.02
+          ],
+          "pop": 9800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "saimbeyli-seat",
+          "name": "Saimbeyli",
+          "lonLat": [
+            36.04,
+            37.94
+          ],
+          "pop": 2000,
+          "slots": 2,
+          "resources": [],
+          "note": "placeholder: the content phase replaces it"
+        }
+      ]
+    },
+    {
+      "id": "gurun",
+      "name": "Gürün",
+      "terrain": "plateau",
+      "capital": "gurun",
+      "towns": [
+        {
+          "id": "gurun",
+          "name": "Gürün",
+          "lonLat": [
+            37.28,
+            38.72
+          ],
+          "pop": 10400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zamanti",
+      "name": "Zamantı",
+      "terrain": "plateau",
+      "capital": "pinarbasi",
+      "towns": [
+        {
+          "id": "pinarbasi",
+          "name": "Pınarbaşı",
+          "lonLat": [
+            36.39,
+            38.72
+          ],
+          "pop": 10700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

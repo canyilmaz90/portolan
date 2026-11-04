@@ -1,0 +1,129 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "biga",
+  "name": "Biga",
+  "holder": "ottomans",
+  "capital": "biga",
+  "counties": [
+    {
+      "id": "biga",
+      "name": "Biga",
+      "terrain": "hills",
+      "capital": "biga",
+      "towns": [
+        {
+          "id": "biga",
+          "name": "Biga",
+          "lonLat": [
+            27.23,
+            40.23
+          ],
+          "pop": 9500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ezine",
+      "name": "Ezine",
+      "terrain": "hills",
+      "capital": "ezine",
+      "towns": [
+        {
+          "id": "ezine",
+          "name": "Ezine",
+          "lonLat": [
+            26.33,
+            39.79
+          ],
+          "pop": 9500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kale-sultaniye",
+      "name": "Kale-i Sultaniye",
+      "terrain": "hills",
+      "capital": "canakkale",
+      "towns": [
+        {
+          "id": "canakkale",
+          "name": "Çanakkale",
+          "lonLat": [
+            26.41,
+            40.15
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "On the Dardanelles, by ancient Abydos"
+        },
+        {
+          "id": "lapseki",
+          "name": "Lapseki",
+          "lonLat": [
+            26.69,
+            40.34
+          ],
+          "pop": 9500,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Lampsacus"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "troy",
+          "name": "Ruins of Troy",
+          "kind": "built",
+          "lonLat": [
+            26.239,
+            39.957
+          ],
+          "note": "Homer's Ilion, a mound of ruins above the Scamander plain"
+        }
+      ]
+    }
+  ]
+}

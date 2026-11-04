@@ -1,0 +1,140 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "bohtan",
+  "name": "Bohtan",
+  "holder": "aq-qoyunlu",
+  "capital": "cizre",
+  "counties": [
+    {
+      "id": "cizre",
+      "name": "Cizre",
+      "terrain": "mountains",
+      "capital": "cizre",
+      "towns": [
+        {
+          "id": "cizre",
+          "name": "Cizre",
+          "lonLat": [
+            42.19,
+            37.33
+          ],
+          "pop": 24300,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Jazirat ibn Umar, an island city on the Tigris"
+        },
+        {
+          "id": "silopi",
+          "name": "Silopi",
+          "lonLat": [
+            42.47,
+            37.25
+          ],
+          "pop": 9800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "petroleum",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "idil",
+          "name": "İdil",
+          "lonLat": [
+            41.89,
+            37.34
+          ],
+          "pop": 9800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Azakh, in the Tur Abdin"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mount-judi",
+          "name": "Mount Judi",
+          "kind": "natural",
+          "lonLat": [
+            42.36,
+            37.38
+          ],
+          "note": "Where, by tradition, Noah's ark came to rest"
+        }
+      ]
+    },
+    {
+      "id": "sirnak",
+      "name": "Şırnak",
+      "terrain": "mountains",
+      "capital": "sirnak",
+      "towns": [
+        {
+          "id": "sirnak",
+          "name": "Şırnak",
+          "lonLat": [
+            42.46,
+            37.52
+          ],
+          "pop": 7600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "coal",
+              "richness": 3
+            }
+          ],
+          "note": "Asphaltite beds under the hills"
+        },
+        {
+          "id": "uludere",
+          "name": "Uludere",
+          "lonLat": [
+            42.85,
+            37.49
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

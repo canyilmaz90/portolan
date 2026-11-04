@@ -1,0 +1,60 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "tarsus",
+  "name": "Tarsus",
+  "holder": "mamluks",
+  "capital": "tarsus",
+  "counties": [
+    {
+      "id": "tarsus",
+      "name": "Tarsus",
+      "terrain": "hills",
+      "capital": "tarsus",
+      "towns": [
+        {
+          "id": "tarsus",
+          "name": "Tarsus",
+          "lonLat": [
+            34.89,
+            36.92
+          ],
+          "pop": 32800,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Tarsus, Paul's city, on the Cydnus plain"
+        },
+        {
+          "id": "mersin",
+          "name": "Mersin",
+          "lonLat": [
+            34.64,
+            36.8
+          ],
+          "pop": 6600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "A fishing hamlet"
+        }
+      ]
+    }
+  ]
+}

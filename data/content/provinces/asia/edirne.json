@@ -1,0 +1,125 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "edirne",
+  "name": "Edirne",
+  "holder": "ottomans",
+  "capital": "edirne",
+  "counties": [
+    {
+      "id": "edirne",
+      "name": "Edirne",
+      "terrain": "plains",
+      "capital": "edirne",
+      "towns": [
+        {
+          "id": "edirne",
+          "name": "Edirne",
+          "lonLat": [
+            26.56,
+            41.68
+          ],
+          "pop": 31600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Adrianople, where the Tundzha meets the Maritsa"
+        }
+      ]
+    },
+    {
+      "id": "baba-eski",
+      "name": "Baba-i Atik",
+      "terrain": "plains",
+      "capital": "babaeski",
+      "towns": [
+        {
+          "id": "babaeski",
+          "name": "Babaeski",
+          "lonLat": [
+            27.09,
+            41.43
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Baba-i Atik, on the road to Edirne"
+        }
+      ]
+    },
+    {
+      "id": "cisr-ergene",
+      "name": "Cisr-i Ergene",
+      "terrain": "plains",
+      "capital": "uzunkopru",
+      "towns": [
+        {
+          "id": "uzunkopru",
+          "name": "Uzunköprü",
+          "lonLat": [
+            26.69,
+            41.27
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "rice",
+              "richness": 2
+            }
+          ],
+          "note": "Rice in the Ergene's wet fields"
+        }
+      ]
+    },
+    {
+      "id": "dimetoka",
+      "name": "Dimetoka",
+      "terrain": "hills",
+      "capital": "didymoteicho",
+      "towns": [
+        {
+          "id": "didymoteicho",
+          "name": "Didymoteicho",
+          "lonLat": [
+            26.5,
+            41.35
+          ],
+          "pop": 10900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Fortified town on the Evros"
+        }
+      ]
+    }
+  ]
+}

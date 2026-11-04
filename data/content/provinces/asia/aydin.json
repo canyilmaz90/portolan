@@ -3,11 +3,127 @@
   "id": "aydin",
   "name": "Aydın",
   "holder": "ottomans",
-  "capital": "aydin",
+  "capital": "tire",
   "counties": [
     {
-      "id": "aydin",
-      "name": "Aydın",
+      "id": "tire",
+      "name": "Tire",
+      "terrain": "hills",
+      "capital": "tire",
+      "towns": [
+        {
+          "id": "tire",
+          "name": "Tire",
+          "lonLat": [
+            27.73,
+            38.09
+          ],
+          "pop": 18900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "cotton",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "A town of weavers and markets"
+        }
+      ]
+    },
+    {
+      "id": "ayasoluk",
+      "name": "Ayasluğ",
+      "terrain": "plains",
+      "capital": "kusadasi",
+      "towns": [
+        {
+          "id": "kusadasi",
+          "name": "Kuşadası",
+          "lonLat": [
+            27.26,
+            37.86
+          ],
+          "pop": 12600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "efes",
+          "name": "Efes",
+          "lonLat": [
+            27.34,
+            37.94
+          ],
+          "pop": 12600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Ephesus, a trading harbor below Ayasoluk"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "basilica-of-st-john",
+          "name": "Basilica of St John",
+          "kind": "built",
+          "lonLat": [
+            27.367,
+            37.953
+          ],
+          "note": "Justinian's church over the apostle's tomb, a pilgrimage site above Ephesus"
+        }
+      ]
+    },
+    {
+      "id": "birgi",
+      "name": "Birgi",
+      "terrain": "hills",
+      "capital": "odemis",
+      "towns": [
+        {
+          "id": "odemis",
+          "name": "Ödemiş",
+          "lonLat": [
+            27.97,
+            38.23
+          ],
+          "pop": 22100,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "The Küçük Menderes valley's fields and herds"
+        }
+      ]
+    },
+    {
+      "id": "guzelhisar",
+      "name": "Güzelhisar",
       "terrain": "plains",
       "capital": "aydin",
       "towns": [
@@ -31,7 +147,15 @@
             }
           ],
           "note": "Tralles, above the Büyük Menderes"
-        },
+        }
+      ]
+    },
+    {
+      "id": "sultanhisar",
+      "name": "Sultanhisar",
+      "terrain": "plains",
+      "capital": "nazilli",
+      "towns": [
         {
           "id": "nazilli",
           "name": "Nazilli",
@@ -51,70 +175,6 @@
               "richness": 2
             }
           ]
-        },
-        {
-          "id": "soke",
-          "name": "Söke",
-          "lonLat": [
-            27.41,
-            37.75
-          ],
-          "pop": 18900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "The Menderes delta's plain"
-        },
-        {
-          "id": "kusadasi",
-          "name": "Kuşadası",
-          "lonLat": [
-            27.26,
-            37.86
-          ],
-          "pop": 12600,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "didim",
-          "name": "Didim",
-          "lonLat": [
-            27.27,
-            37.38
-          ],
-          "pop": 12600,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Didyma's coast, near ruined Miletus"
         }
       ],
       "landmarks": [
@@ -127,138 +187,36 @@
             37.709
           ],
           "note": "The marble city of Aphrodite, now Stauropolis"
-        },
-        {
-          "id": "didyma",
-          "name": "Temple of Apollo at Didyma",
-          "kind": "built",
-          "lonLat": [
-            27.256,
-            37.385
-          ]
         }
       ]
     },
     {
-      "id": "denizli",
-      "name": "Denizli",
+      "id": "urla",
+      "name": "Urla",
       "terrain": "hills",
-      "capital": "denizli",
+      "capital": "urla",
       "towns": [
         {
-          "id": "denizli",
-          "name": "Denizli",
+          "id": "urla",
+          "name": "Urla",
           "lonLat": [
-            29.09,
-            37.78
-          ],
-          "pop": 28400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "wool",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "By the ruins of Laodicea"
-        },
-        {
-          "id": "civril",
-          "name": "Çivril",
-          "lonLat": [
-            29.74,
-            38.3
+            26.77,
+            38.32
           ],
           "pop": 15800,
           "slots": 3,
+          "port": true,
           "resources": [
             {
-              "id": "grain",
+              "id": "fish",
               "richness": 3
             },
             {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "acipayam",
-          "name": "Acıpayam",
-          "lonLat": [
-            29.35,
-            37.43
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
+              "id": "olive-oil",
               "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "buldan",
-          "name": "Buldan",
-          "lonLat": [
-            28.83,
-            38.05
-          ],
-          "pop": 9500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "cotton",
-              "richness": 2
-            },
-            {
-              "id": "wool",
-              "richness": 2
             }
           ],
-          "note": "Looms in every house"
-        },
-        {
-          "id": "honaz",
-          "name": "Honaz",
-          "lonLat": [
-            29.26,
-            37.76
-          ],
-          "pop": 6300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
-            {
-              "id": "marble",
-              "richness": 2
-            }
-          ],
-          "note": "Chonae, under Mount Cadmus"
-        }
-      ],
-      "landmarks": [
-        {
-          "id": "hierapolis-pamukkale",
-          "name": "Hierapolis and the Pamukkale terraces",
-          "kind": "natural",
-          "lonLat": [
-            29.12,
-            37.92
-          ],
-          "note": "White travertine pools below the ruins of Hierapolis"
+          "note": "Fishing villages out to Karaburun"
         }
       ]
     },
@@ -289,130 +247,6 @@
             }
           ],
           "note": "Smyrna, the Aegean's great port"
-        },
-        {
-          "id": "urla",
-          "name": "Urla",
-          "lonLat": [
-            26.77,
-            38.32
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 3
-            }
-          ],
-          "note": "Fishing villages out to Karaburun"
-        },
-        {
-          "id": "foca",
-          "name": "Foça",
-          "lonLat": [
-            26.75,
-            38.67
-          ],
-          "pop": 9500,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "alum",
-              "richness": 4
-            }
-          ],
-          "note": "Old Phocaea, over the alum hills"
-        }
-      ],
-      "landmarks": []
-    },
-    {
-      "id": "odemis",
-      "name": "Ödemiş",
-      "terrain": "hills",
-      "capital": "odemis",
-      "towns": [
-        {
-          "id": "odemis",
-          "name": "Ödemiş",
-          "lonLat": [
-            27.97,
-            38.23
-          ],
-          "pop": 22100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "The Küçük Menderes valley's fields and herds"
-        },
-        {
-          "id": "tire",
-          "name": "Tire",
-          "lonLat": [
-            27.73,
-            38.09
-          ],
-          "pop": 18900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "cotton",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "A town of weavers and markets"
-        },
-        {
-          "id": "efes",
-          "name": "Efes",
-          "lonLat": [
-            27.34,
-            37.94
-          ],
-          "pop": 12600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Ephesus, a trading harbor below Ayasoluk"
-        }
-      ],
-      "landmarks": [
-        {
-          "id": "basilica-of-st-john",
-          "name": "Basilica of St John",
-          "kind": "built",
-          "lonLat": [
-            27.367,
-            37.953
-          ],
-          "note": "Justinian's church over the apostle's tomb, a pilgrimage site above Ephesus"
         }
       ]
     }

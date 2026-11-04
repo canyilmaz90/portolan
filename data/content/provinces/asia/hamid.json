@@ -6,6 +6,76 @@
   "capital": "isparta",
   "counties": [
     {
+      "id": "isparta",
+      "name": "Isparta",
+      "terrain": "hills",
+      "capital": "isparta",
+      "towns": [
+        {
+          "id": "isparta",
+          "name": "Isparta",
+          "lonLat": [
+            30.55,
+            37.76
+          ],
+          "pop": 22400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Baris, in a rose and apple country"
+        },
+        {
+          "id": "uluborlu",
+          "name": "Uluborlu",
+          "lonLat": [
+            30.46,
+            38.07
+          ],
+          "pop": 8200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Selevkia Sidera"
+        },
+        {
+          "id": "senirkent",
+          "name": "Şenirkent",
+          "lonLat": [
+            30.55,
+            38.1
+          ],
+          "pop": 6000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "burdur",
       "name": "Burdur",
       "terrain": "hills",
@@ -53,27 +123,6 @@
           ]
         },
         {
-          "id": "golhisar",
-          "name": "Gölhisar",
-          "lonLat": [
-            29.51,
-            37.14
-          ],
-          "pop": 8200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Near Kibyra"
-        },
-        {
           "id": "aglasun",
           "name": "Ağlasun",
           "lonLat": [
@@ -93,7 +142,68 @@
             }
           ],
           "note": "Below Sagalassos, a ruined Pisidian city"
-        },
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "sagalassos",
+          "name": "Sagalassos",
+          "kind": "built",
+          "lonLat": [
+            30.51,
+            37.68
+          ],
+          "note": "A Pisidian city on a mountain shelf, long since abandoned"
+        }
+      ]
+    },
+    {
+      "id": "egirdir",
+      "name": "Eğirdir",
+      "terrain": "hills",
+      "capital": "egirdir",
+      "towns": [
+        {
+          "id": "egirdir",
+          "name": "Eğirdir",
+          "lonLat": [
+            30.85,
+            37.87
+          ],
+          "pop": 12000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Akrotiri, a fortress on its lake"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "lake-egirdir",
+          "name": "Lake Eğirdir",
+          "kind": "natural",
+          "lonLat": [
+            30.88,
+            37.95
+          ],
+          "note": "A deep freshwater lake between mountains"
+        }
+      ]
+    },
+    {
+      "id": "tefenni",
+      "name": "Tefenni",
+      "terrain": "hills",
+      "capital": "yesilova",
+      "towns": [
         {
           "id": "yesilova",
           "name": "Yeşilova",
@@ -117,16 +227,6 @@
       ],
       "landmarks": [
         {
-          "id": "sagalassos",
-          "name": "Sagalassos",
-          "kind": "built",
-          "lonLat": [
-            30.51,
-            37.68
-          ],
-          "note": "A Pisidian city on a mountain shelf, long since abandoned"
-        },
-        {
           "id": "lake-salda",
           "name": "Lake Salda",
           "kind": "natural",
@@ -139,53 +239,11 @@
       ]
     },
     {
-      "id": "isparta",
-      "name": "Isparta",
+      "id": "yalvac",
+      "name": "Yalvaç",
       "terrain": "hills",
-      "capital": "isparta",
+      "capital": "yalvac",
       "towns": [
-        {
-          "id": "isparta",
-          "name": "Isparta",
-          "lonLat": [
-            30.55,
-            37.76
-          ],
-          "pop": 22400,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 3
-            }
-          ],
-          "note": "Baris, in a rose and apple country"
-        },
-        {
-          "id": "egirdir",
-          "name": "Eğirdir",
-          "lonLat": [
-            30.85,
-            37.87
-          ],
-          "pop": 12000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Akrotiri, a fortress on its lake"
-        },
         {
           "id": "yalvac",
           "name": "Yalvaç",
@@ -206,47 +264,6 @@
             }
           ],
           "note": "Antioch in Pisidia, where Paul preached"
-        },
-        {
-          "id": "uluborlu",
-          "name": "Uluborlu",
-          "lonLat": [
-            30.46,
-            38.07
-          ],
-          "pop": 8200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Selevkia Sidera"
-        },
-        {
-          "id": "senirkent",
-          "name": "Şenirkent",
-          "lonLat": [
-            30.55,
-            38.1
-          ],
-          "pop": 6000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
         }
       ],
       "landmarks": [
@@ -259,16 +276,6 @@
             38.31
           ],
           "note": "Roman colony where St Paul preached"
-        },
-        {
-          "id": "lake-egirdir",
-          "name": "Lake Eğirdir",
-          "kind": "natural",
-          "lonLat": [
-            30.88,
-            37.95
-          ],
-          "note": "A deep freshwater lake between mountains"
         }
       ]
     }

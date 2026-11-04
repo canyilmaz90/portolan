@@ -6,47 +6,6 @@
   "capital": "manisa",
   "counties": [
     {
-      "id": "bergama",
-      "name": "Bergama",
-      "terrain": "hills",
-      "capital": "bergama",
-      "towns": [
-        {
-          "id": "bergama",
-          "name": "Bergama",
-          "lonLat": [
-            27.18,
-            39.12
-          ],
-          "pop": 22100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "olive-oil",
-              "richness": 2
-            }
-          ],
-          "note": "Pergamon, below its acropolis"
-        }
-      ],
-      "landmarks": [
-        {
-          "id": "pergamon-acropolis",
-          "name": "Acropolis of Pergamon",
-          "kind": "built",
-          "lonLat": [
-            27.184,
-            39.132
-          ],
-          "note": "The Attalid capital's theatre and temples, in ruins"
-        }
-      ]
-    },
-    {
       "id": "manisa",
       "name": "Manisa",
       "terrain": "plains",
@@ -74,6 +33,56 @@
           "note": "Magnesia under Mount Sipylus"
         },
         {
+          "id": "turgutlu",
+          "name": "Turgutlu",
+          "lonLat": [
+            27.7,
+            38.5
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "foca",
+          "name": "Foça",
+          "lonLat": [
+            26.75,
+            38.67
+          ],
+          "pop": 9500,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "alum",
+              "richness": 4
+            }
+          ],
+          "note": "Old Phocaea, over the alum hills"
+        }
+      ]
+    },
+    {
+      "id": "akhisar",
+      "name": "Akhisar",
+      "terrain": "plains",
+      "capital": "akhisar",
+      "towns": [
+        {
           "id": "akhisar",
           "name": "Akhisar",
           "lonLat": [
@@ -94,6 +103,35 @@
           ],
           "note": "Thyatira, among olive groves"
         },
+        {
+          "id": "soma",
+          "name": "Soma",
+          "lonLat": [
+            27.61,
+            39.19
+          ],
+          "pop": 12600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "coal",
+              "richness": 3
+            }
+          ],
+          "note": "Coal under the hills, of no use for centuries yet"
+        }
+      ]
+    },
+    {
+      "id": "alasehir",
+      "name": "Alaşehir",
+      "terrain": "plains",
+      "capital": "alasehir",
+      "towns": [
         {
           "id": "salihli",
           "name": "Salihli",
@@ -135,47 +173,6 @@
             }
           ],
           "note": "Philadelphia, among vineyards"
-        },
-        {
-          "id": "turgutlu",
-          "name": "Turgutlu",
-          "lonLat": [
-            27.7,
-            38.5
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "soma",
-          "name": "Soma",
-          "lonLat": [
-            27.61,
-            39.19
-          ],
-          "pop": 12600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "coal",
-              "richness": 3
-            }
-          ],
-          "note": "Coal under the hills, of no use for centuries yet"
         }
       ],
       "landmarks": [
@@ -188,6 +185,35 @@
             38.48
           ],
           "note": "By the Pactolus, the river of Croesus's gold"
+        }
+      ]
+    },
+    {
+      "id": "kula",
+      "name": "Kula",
+      "terrain": "plains",
+      "capital": "kula-lydia",
+      "towns": [
+        {
+          "id": "kula-lydia",
+          "name": "Kula",
+          "lonLat": [
+            28.65,
+            38.55
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "wool",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Weavers' town in the Lydian lava country"
         }
       ]
     }

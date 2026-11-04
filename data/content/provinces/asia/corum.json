@@ -1,0 +1,135 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "corum",
+  "name": "Çorum",
+  "holder": "ottomans",
+  "capital": "corum",
+  "counties": [
+    {
+      "id": "corum",
+      "name": "Çorum",
+      "terrain": "plateau",
+      "capital": "corum",
+      "towns": [
+        {
+          "id": "corum",
+          "name": "Çorum",
+          "lonLat": [
+            34.95,
+            40.55
+          ],
+          "pop": 18000,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "huseyinabad",
+      "name": "Hüseyinabad",
+      "terrain": "plateau",
+      "capital": "sungurlu",
+      "towns": [
+        {
+          "id": "sungurlu",
+          "name": "Sungurlu",
+          "lonLat": [
+            34.37,
+            40.17
+          ],
+          "pop": 12000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "alaca",
+          "name": "Alaca",
+          "lonLat": [
+            34.84,
+            40.17
+          ],
+          "pop": 10700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "hattusa",
+          "name": "Hattusa",
+          "kind": "built",
+          "lonLat": [
+            34.615,
+            40.02
+          ],
+          "note": "The Hittite capital, ruins on a hill above Boğazkale"
+        },
+        {
+          "id": "alacahoyuk",
+          "name": "Alacahöyük",
+          "kind": "built",
+          "lonLat": [
+            35.02,
+            40.24
+          ],
+          "note": "A Bronze Age mound with sphinx gates"
+        }
+      ]
+    },
+    {
+      "id": "iskilip",
+      "name": "İskilip",
+      "terrain": "plateau",
+      "capital": "iskilip",
+      "towns": [
+        {
+          "id": "iskilip",
+          "name": "İskilip",
+          "lonLat": [
+            34.47,
+            40.74
+          ],
+          "pop": 9200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "antakya",
+  "name": "Antakya",
+  "holder": "mamluks",
+  "capital": "antakya",
+  "counties": [
+    {
+      "id": "antakya",
+      "name": "Antakya",
+      "terrain": "plains",
+      "capital": "antakya",
+      "towns": [
+        {
+          "id": "antakya",
+          "name": "Antakya",
+          "lonLat": [
+            36.16,
+            36.2
+          ],
+          "pop": 41000,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "olive-oil",
+              "richness": 3
+            }
+          ],
+          "note": "Antioch, retaken by Byzantium in 969, great city of the Orontes"
+        },
+        {
+          "id": "jisr-al-shughur",
+          "name": "Jisr al-Shughur",
+          "lonLat": [
+            36.32,
+            35.81
+          ],
+          "pop": 27600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Orontes bridge town"
+        },
+        {
+          "id": "harem",
+          "name": "Harem",
+          "lonLat": [
+            36.52,
+            36.2
+          ],
+          "pop": 19300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "samandag",
+          "name": "Samandağ",
+          "lonLat": [
+            35.97,
+            36.08
+          ],
+          "pop": 12300,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "By Seleucia Pieria, Antioch's old harbor"
+        },
+        {
+          "id": "reyhanli",
+          "name": "Reyhanlı",
+          "lonLat": [
+            36.57,
+            36.27
+          ],
+          "pop": 9800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "cave-church-of-st-peter",
+          "name": "Cave Church of St Peter",
+          "kind": "built",
+          "lonLat": [
+            36.17,
+            36.22
+          ],
+          "note": "The first church of Antioch, in a hillside cave"
+        },
+        {
+          "id": "daphne",
+          "name": "Daphne springs",
+          "kind": "natural",
+          "lonLat": [
+            36.14,
+            36.13
+          ],
+          "note": "Laurel groves and waterfalls above Antioch"
+        }
+      ]
+    },
+    {
+      "id": "darbsak",
+      "name": "Darbsak",
+      "terrain": "hills",
+      "capital": "islahiye",
+      "towns": [
+        {
+          "id": "islahiye",
+          "name": "İslahiye",
+          "lonLat": [
+            36.63,
+            37.02
+          ],
+          "pop": 12300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "payas",
+      "name": "Payas",
+      "terrain": "hills",
+      "capital": "payas",
+      "towns": [
+        {
+          "id": "payas",
+          "name": "Payas",
+          "lonLat": [
+            36.21,
+            36.76
+          ],
+          "pop": 5000,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Baiae, below the Amanus at the gulf's head"
+        }
+      ]
+    },
+    {
+      "id": "iskenderun",
+      "name": "İskenderun",
+      "terrain": "plains",
+      "capital": "iskenderun",
+      "towns": [
+        {
+          "id": "kirikhan",
+          "name": "Kırıkhan",
+          "lonLat": [
+            36.36,
+            36.5
+          ],
+          "pop": 12300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "olive-oil",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "iskenderun",
+          "name": "İskenderun",
+          "lonLat": [
+            36.17,
+            36.59
+          ],
+          "pop": 9800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 1
+            }
+          ],
+          "note": "Alexandretta, a small harbor"
+        }
+      ]
+    }
+  ]
+}

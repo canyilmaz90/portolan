@@ -33,6 +33,94 @@
           "note": "Melitene, a Byzantine frontier city after its ruin and rebuilding"
         },
         {
+          "id": "dogansehir",
+          "name": "Doğanşehir",
+          "lonLat": [
+            37.88,
+            38.09
+          ],
+          "pop": 11000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "puturge",
+          "name": "Pütürge",
+          "lonLat": [
+            38.87,
+            38.2
+          ],
+          "pop": 8800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "aslantepe",
+          "name": "Aslantepe",
+          "kind": "built",
+          "lonLat": [
+            38.36,
+            38.38
+          ],
+          "note": "A mound with a Hittite lion gate, no longer remembered"
+        }
+      ]
+    },
+    {
+      "id": "arapgir",
+      "name": "Arapgir",
+      "terrain": "hills",
+      "capital": "arguvan",
+      "towns": [
+        {
+          "id": "arguvan",
+          "name": "Arguvan",
+          "lonLat": [
+            38.25,
+            38.78
+          ],
+          "pop": 8800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "darende",
+      "name": "Darende",
+      "terrain": "hills",
+      "capital": "darende",
+      "towns": [
+        {
           "id": "hekimhan",
           "name": "Hekimhan",
           "lonLat": [
@@ -72,78 +160,35 @@
               "richness": 2
             }
           ]
-        },
-        {
-          "id": "dogansehir",
-          "name": "Doğanşehir",
-          "lonLat": [
-            37.88,
-            38.09
-          ],
-          "pop": 11000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "puturge",
-          "name": "Pütürge",
-          "lonLat": [
-            38.87,
-            38.2
-          ],
-          "pop": 8800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "arguvan",
-          "name": "Arguvan",
-          "lonLat": [
-            38.25,
-            38.78
-          ],
-          "pop": 8800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ]
         }
-      ],
-      "landmarks": [
+      ]
+    },
+    {
+      "id": "divrigi",
+      "name": "Divriği",
+      "terrain": "plateau",
+      "capital": "divrigi",
+      "towns": [
         {
-          "id": "aslantepe",
-          "name": "Aslantepe",
-          "kind": "built",
+          "id": "divrigi",
+          "name": "Divriği",
           "lonLat": [
-            38.36,
-            38.38
+            38.12,
+            39.37
           ],
-          "note": "A mound with a Hittite lion gate, no longer remembered"
+          "pop": 12600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 4
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Tephrike, a Paulician stronghold of ironworkers"
         }
       ]
     }

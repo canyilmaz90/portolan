@@ -1,0 +1,168 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "bitlis",
+  "name": "Bitlis",
+  "holder": "aq-qoyunlu",
+  "capital": "bitlis",
+  "counties": [
+    {
+      "id": "bitlis",
+      "name": "Bitlis",
+      "terrain": "mountains",
+      "capital": "bitlis",
+      "towns": [
+        {
+          "id": "bitlis",
+          "name": "Bitlis",
+          "lonLat": [
+            42.11,
+            38.4
+          ],
+          "pop": 17400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Baghesh, a fortress town of the Armenian passes"
+        },
+        {
+          "id": "tatvan",
+          "name": "Tatvan",
+          "lonLat": [
+            42.28,
+            38.5
+          ],
+          "pop": 7600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "On the west shore of Lake Van"
+        },
+        {
+          "id": "hizan",
+          "name": "Hizan",
+          "lonLat": [
+            42.43,
+            38.22
+          ],
+          "pop": 5700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mus",
+      "name": "Muş",
+      "terrain": "plains",
+      "capital": "mus",
+      "towns": [
+        {
+          "id": "mus",
+          "name": "Muş",
+          "lonLat": [
+            41.49,
+            38.75
+          ],
+          "pop": 14800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Taron, Armenian plain of monasteries"
+        },
+        {
+          "id": "bulanik",
+          "name": "Bulanık",
+          "lonLat": [
+            42.25,
+            39.09
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "sason",
+          "name": "Sason",
+          "lonLat": [
+            41.43,
+            38.33
+          ],
+          "pop": 7600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "varto",
+          "name": "Varto",
+          "lonLat": [
+            41.46,
+            39.17
+          ],
+          "pop": 5400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "konya",
+  "name": "Konya",
+  "holder": "ottomans",
+  "capital": "konya",
+  "counties": [
+    {
+      "id": "konya",
+      "name": "Konya",
+      "terrain": "steppe",
+      "capital": "konya",
+      "towns": [
+        {
+          "id": "konya",
+          "name": "Konya",
+          "lonLat": [
+            32.48,
+            37.87
+          ],
+          "pop": 40400,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Ikonion, an Anatolian city of the frontier plateau"
+        }
+      ]
+    },
+    {
+      "id": "eregli-karaman",
+      "name": "Ereğli",
+      "terrain": "steppe",
+      "capital": "konya-eregli",
+      "towns": [
+        {
+          "id": "konya-eregli",
+          "name": "Ereğli",
+          "lonLat": [
+            34.05,
+            37.51
+          ],
+          "pop": 15200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Herakleia, arena of the Arab-Byzantine wars"
+        }
+      ]
+    },
+    {
+      "id": "cumra",
+      "name": "Çumra",
+      "terrain": "steppe",
+      "capital": "cumra",
+      "towns": [
+        {
+          "id": "cumra",
+          "name": "Çumra",
+          "lonLat": [
+            32.78,
+            37.57
+          ],
+          "pop": 12000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Plain of wheat"
+        },
+        {
+          "id": "karapinar",
+          "name": "Karapınar",
+          "lonLat": [
+            33.55,
+            37.71
+          ],
+          "pop": 10100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Volcanic steppe"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "catalhoyuk",
+          "name": "Çatalhöyük",
+          "kind": "built",
+          "lonLat": [
+            32.83,
+            37.67
+          ],
+          "note": "A Neolithic town, a mound unknown to anyone"
+        },
+        {
+          "id": "meke-maar",
+          "name": "Meke Maar",
+          "kind": "natural",
+          "lonLat": [
+            33.64,
+            37.67
+          ],
+          "note": "A volcanic crater lake in the steppe"
+        }
+      ]
+    }
+  ]
+}

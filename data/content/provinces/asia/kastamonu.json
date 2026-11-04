@@ -3,94 +3,51 @@
   "id": "kastamonu",
   "name": "Kastamonu",
   "holder": "ottomans",
-  "capital": "sinop",
+  "capital": "kastamonu",
   "counties": [
     {
-      "id": "bartin",
-      "name": "Bartın",
+      "id": "kastamonu",
+      "name": "Kastamonu",
       "terrain": "mountains",
-      "capital": "bartin",
+      "capital": "kastamonu",
       "towns": [
         {
-          "id": "amasra",
-          "name": "Amasra",
+          "id": "kastamonu",
+          "name": "Kastamonu",
           "lonLat": [
-            32.39,
-            41.75
+            33.78,
+            41.38
           ],
-          "pop": 11400,
+          "pop": 21100,
           "slots": 4,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "coal",
-              "richness": 2
-            }
-          ],
-          "note": "Amastris, a walled Byzantine harbor"
-        },
-        {
-          "id": "bartin",
-          "name": "Bartın",
-          "lonLat": [
-            32.34,
-            41.64
-          ],
-          "pop": 9200,
-          "slots": 3,
           "resources": [
             {
               "id": "timber",
-              "richness": 3
+              "richness": 2
             },
             {
               "id": "grain",
-              "richness": 1
+              "richness": 2
             }
           ],
-          "note": "A river port town on the Paphlagonian coast"
+          "note": "Kastamon, home of the Komnenos family"
         },
         {
-          "id": "ulus",
-          "name": "Ulus",
+          "id": "arac",
+          "name": "Araç",
           "lonLat": [
-            32.64,
-            41.58
+            33.33,
+            41.24
           ],
           "pop": 6000,
           "slots": 2,
           "resources": [
             {
               "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "kurucasile",
-          "name": "Kurucaşile",
-          "lonLat": [
-            32.72,
-            41.84
-          ],
-          "pop": 4400,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
               "richness": 2
             },
             {
-              "id": "timber",
+              "id": "livestock",
               "richness": 2
             }
           ]
@@ -98,45 +55,23 @@
       ],
       "landmarks": [
         {
-          "id": "amasra-castle",
-          "name": "Amasra Castle",
+          "id": "kastamonu-castle",
+          "name": "Kastamonu Castle",
           "kind": "built",
           "lonLat": [
-            32.385,
-            41.75
+            33.78,
+            41.38
           ],
-          "note": "Byzantine walls on a rocky peninsula between two harbors"
+          "note": "A rock citadel over the town"
         }
       ]
     },
     {
-      "id": "inebolu",
-      "name": "İnebolu",
+      "id": "cide",
+      "name": "Cide",
       "terrain": "mountains",
-      "capital": "inebolu",
+      "capital": "cide",
       "towns": [
-        {
-          "id": "inebolu",
-          "name": "İnebolu",
-          "lonLat": [
-            33.76,
-            41.98
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Ionopolis, a Black Sea harbor"
-        },
         {
           "id": "cide",
           "name": "Cide",
@@ -158,14 +93,13 @@
             }
           ]
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
-      "id": "karabuk",
-      "name": "Karabük",
+      "id": "borlu",
+      "name": "Taraklı Borlu",
       "terrain": "mountains",
-      "capital": "karabuk",
+      "capital": "safranbolu",
       "towns": [
         {
           "id": "safranbolu",
@@ -187,27 +121,6 @@
             }
           ],
           "note": "Theodoroupolis, a market town in a gorge"
-        },
-        {
-          "id": "eskipazar",
-          "name": "Eskipazar",
-          "lonLat": [
-            32.53,
-            40.95
-          ],
-          "pop": 7600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Hadrianopolis, in ruins"
         },
         {
           "id": "karabuk",
@@ -250,36 +163,14 @@
             }
           ]
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
-      "id": "kastamonu",
-      "name": "Kastamonu",
+      "id": "taskopru",
+      "name": "Taşköprü",
       "terrain": "mountains",
-      "capital": "kastamonu",
+      "capital": "taskopru",
       "towns": [
-        {
-          "id": "kastamonu",
-          "name": "Kastamonu",
-          "lonLat": [
-            33.78,
-            41.38
-          ],
-          "pop": 21100,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Kastamon, home of the Komnenos family"
-        },
         {
           "id": "taskopru",
           "name": "Taşköprü",
@@ -300,26 +191,6 @@
             }
           ],
           "note": "Pompeiopolis"
-        },
-        {
-          "id": "arac",
-          "name": "Araç",
-          "lonLat": [
-            33.33,
-            41.24
-          ],
-          "pop": 6000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
         }
       ],
       "landmarks": [
@@ -332,149 +203,6 @@
             41.51
           ],
           "note": "A ruined Paphlagonian city"
-        },
-        {
-          "id": "kastamonu-castle",
-          "name": "Kastamonu Castle",
-          "kind": "built",
-          "lonLat": [
-            33.78,
-            41.38
-          ],
-          "note": "A rock citadel over the town"
-        }
-      ]
-    },
-    {
-      "id": "sinop",
-      "name": "Sinop",
-      "terrain": "hills",
-      "capital": "sinop",
-      "towns": [
-        {
-          "id": "sinop",
-          "name": "Sinop",
-          "lonLat": [
-            35.15,
-            42.03
-          ],
-          "pop": 18600,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Sinope, the Black Sea's principal harbor"
-        },
-        {
-          "id": "boyabat",
-          "name": "Boyabat",
-          "lonLat": [
-            34.76,
-            41.47
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "duragan",
-          "name": "Durağan",
-          "lonLat": [
-            35.05,
-            41.42
-          ],
-          "pop": 7600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "gerze",
-          "name": "Gerze",
-          "lonLat": [
-            35.195,
-            41.8
-          ],
-          "pop": 6000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "ayancik",
-          "name": "Ayancık",
-          "lonLat": [
-            34.59,
-            41.95
-          ],
-          "pop": 6000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ]
-        }
-      ],
-      "landmarks": [
-        {
-          "id": "sinop-fortress",
-          "name": "Sinop Fortress",
-          "kind": "built",
-          "lonLat": [
-            35.15,
-            42.03
-          ],
-          "note": "Sea walls on the isthmus of the peninsula"
-        },
-        {
-          "id": "cape-ince",
-          "name": "İnce Burun",
-          "kind": "natural",
-          "lonLat": [
-            35.18,
-            42.04
-          ],
-          "note": "The northernmost point of Anatolia"
         }
       ]
     },
@@ -505,8 +233,37 @@
           ],
           "note": "Rice and grain valley"
         }
-      ],
-      "landmarks": []
+      ]
+    },
+    {
+      "id": "inebolu",
+      "name": "İnebolu",
+      "terrain": "mountains",
+      "capital": "inebolu",
+      "towns": [
+        {
+          "id": "inebolu",
+          "name": "İnebolu",
+          "lonLat": [
+            33.76,
+            41.98
+          ],
+          "pop": 9200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Ionopolis, a Black Sea harbor"
+        }
+      ]
     }
   ]
 }

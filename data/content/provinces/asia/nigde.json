@@ -1,278 +1,10 @@
 {
   "$schema": "../../../schemas/province.schema.json",
   "id": "nigde",
-  "name": "Niğde and Aksaray",
+  "name": "Niğde",
   "holder": "ottomans",
-  "capital": "aksaray",
+  "capital": "nigde",
   "counties": [
-    {
-      "id": "aksaray",
-      "name": "Aksaray",
-      "terrain": "steppe",
-      "capital": "aksaray",
-      "towns": [
-        {
-          "id": "aksaray",
-          "name": "Aksaray",
-          "lonLat": [
-            34.03,
-            38.37
-          ],
-          "pop": 23400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Archelais, on the Melendiz river"
-        },
-        {
-          "id": "guzelyurt",
-          "name": "Güzelyurt",
-          "lonLat": [
-            34.35,
-            38.28
-          ],
-          "pop": 12900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Gelveri, with rock churches in the Ihlara gorge"
-        },
-        {
-          "id": "eskil",
-          "name": "Eskil",
-          "lonLat": [
-            33.41,
-            38.4
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "salt",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Lake Tuz salt"
-        },
-        {
-          "id": "sultanhani",
-          "name": "Sultanhanı",
-          "lonLat": [
-            33.55,
-            38.25
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "A Silk Road stop"
-        }
-      ],
-      "landmarks": [
-        {
-          "id": "ihlara-valley",
-          "name": "Ihlara Valley",
-          "kind": "natural",
-          "lonLat": [
-            34.3,
-            38.26
-          ],
-          "note": "A deep gorge with Byzantine rock churches"
-        }
-      ]
-    },
-    {
-      "id": "eregli-konya",
-      "name": "Ereğli",
-      "terrain": "steppe",
-      "capital": "konya-eregli",
-      "towns": [
-        {
-          "id": "konya-eregli",
-          "name": "Ereğli",
-          "lonLat": [
-            34.05,
-            37.51
-          ],
-          "pop": 15200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Herakleia, arena of the Arab-Byzantine wars"
-        }
-      ],
-      "landmarks": []
-    },
-    {
-      "id": "nevsehir",
-      "name": "Nevşehir",
-      "terrain": "hills",
-      "capital": "nevsehir",
-      "towns": [
-        {
-          "id": "nevsehir",
-          "name": "Nevşehir",
-          "lonLat": [
-            34.71,
-            38.62
-          ],
-          "pop": 12900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "A hamlet in the tuff country"
-        },
-        {
-          "id": "urgup",
-          "name": "Ürgüp",
-          "lonLat": [
-            34.91,
-            38.63
-          ],
-          "pop": 12900,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Rock-cut villages and vineyards"
-        },
-        {
-          "id": "avanos",
-          "name": "Avanos",
-          "lonLat": [
-            34.85,
-            38.72
-          ],
-          "pop": 10700,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 1
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Potters' town on the Kızılırmak"
-        },
-        {
-          "id": "derinkuyu",
-          "name": "Derinkuyu",
-          "lonLat": [
-            34.74,
-            38.375
-          ],
-          "pop": 8500,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 1
-            }
-          ],
-          "note": "Villagers shelter in underground cities"
-        },
-        {
-          "id": "hacibektas",
-          "name": "Hacıbektaş",
-          "lonLat": [
-            34.56,
-            38.94
-          ],
-          "pop": 6300,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 1
-            }
-          ]
-        }
-      ],
-      "landmarks": [
-        {
-          "id": "goreme-churches",
-          "name": "Göreme rock churches",
-          "kind": "built",
-          "lonLat": [
-            34.83,
-            38.64
-          ],
-          "note": "Painted cave churches and monasteries carved in tuff"
-        },
-        {
-          "id": "derinkuyu-underground-city",
-          "name": "Derinkuyu underground city",
-          "kind": "built",
-          "lonLat": [
-            34.74,
-            38.375
-          ],
-          "note": "Many levels of hiding places against Arab raiders"
-        }
-      ]
-    },
     {
       "id": "nigde",
       "name": "Niğde",
@@ -373,6 +105,120 @@
             37.99
           ],
           "note": "A rock-cut Byzantine monastery with painted walls"
+        }
+      ]
+    },
+    {
+      "id": "urgup",
+      "name": "Ürgüp",
+      "terrain": "hills",
+      "capital": "urgup",
+      "towns": [
+        {
+          "id": "nevsehir",
+          "name": "Nevşehir",
+          "lonLat": [
+            34.71,
+            38.62
+          ],
+          "pop": 12900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "A hamlet in the tuff country"
+        },
+        {
+          "id": "urgup",
+          "name": "Ürgüp",
+          "lonLat": [
+            34.91,
+            38.63
+          ],
+          "pop": 12900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Rock-cut villages and vineyards"
+        },
+        {
+          "id": "avanos",
+          "name": "Avanos",
+          "lonLat": [
+            34.85,
+            38.72
+          ],
+          "pop": 10700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 1
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Potters' town on the Kızılırmak"
+        },
+        {
+          "id": "derinkuyu",
+          "name": "Derinkuyu",
+          "lonLat": [
+            34.74,
+            38.375
+          ],
+          "pop": 8500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 1
+            }
+          ],
+          "note": "Villagers shelter in underground cities"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "goreme-churches",
+          "name": "Göreme rock churches",
+          "kind": "built",
+          "lonLat": [
+            34.83,
+            38.64
+          ],
+          "note": "Painted cave churches and monasteries carved in tuff"
+        },
+        {
+          "id": "derinkuyu-underground-city",
+          "name": "Derinkuyu underground city",
+          "kind": "built",
+          "lonLat": [
+            34.74,
+            38.375
+          ],
+          "note": "Many levels of hiding places against Arab raiders"
         }
       ]
     }

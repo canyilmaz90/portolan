@@ -1,0 +1,168 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "cemisgezek",
+  "name": "Çemişgezek",
+  "holder": "aq-qoyunlu",
+  "capital": "cemisgezek",
+  "counties": [
+    {
+      "id": "cemisgezek",
+      "name": "Çemişgezek",
+      "terrain": "mountains",
+      "capital": "cemisgezek",
+      "towns": [
+        {
+          "id": "pertek",
+          "name": "Pertek",
+          "lonLat": [
+            39.32,
+            38.86
+          ],
+          "pop": 8800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "A fortress above the Murat"
+        },
+        {
+          "id": "cemisgezek",
+          "name": "Çemişgezek",
+          "lonLat": [
+            38.91,
+            39.06
+          ],
+          "pop": 6600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Tzamisgazak, an Armenian princely seat"
+        }
+      ]
+    },
+    {
+      "id": "dersim",
+      "name": "Dersim",
+      "terrain": "mountains",
+      "capital": "tunceli",
+      "towns": [
+        {
+          "id": "tunceli",
+          "name": "Tunceli",
+          "lonLat": [
+            39.55,
+            39.11
+          ],
+          "pop": 8800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Dersim, a mountain refuge of its own peoples"
+        },
+        {
+          "id": "hozat",
+          "name": "Hozat",
+          "lonLat": [
+            39.21,
+            39.11
+          ],
+          "pop": 8800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "ovacik",
+          "name": "Ovacık",
+          "lonLat": [
+            39.21,
+            39.36
+          ],
+          "pop": 6600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "munzur-springs",
+          "name": "Munzur springs",
+          "kind": "natural",
+          "lonLat": [
+            39.45,
+            39.13
+          ],
+          "note": "Cold springs where the Munzur river rises"
+        }
+      ]
+    },
+    {
+      "id": "mazgirt",
+      "name": "Mazgirt",
+      "terrain": "mountains",
+      "capital": "nazimiye",
+      "towns": [
+        {
+          "id": "nazimiye",
+          "name": "Nazımiye",
+          "lonLat": [
+            39.83,
+            39.18
+          ],
+          "pop": 6600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

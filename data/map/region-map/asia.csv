@@ -34,7 +34,7 @@ AFG-1763,Kunduz,Afghanistan,tokharistan,Hisar and Tokharistan,kunduz,Kunduz
 AFG-1765,Takhar,Afghanistan,tokharistan,Hisar and Tokharistan,takhar,Takhar
 AFG-1766,Baghlan,Afghanistan,tokharistan,Hisar and Tokharistan,baghlan,Baghlan
 WSB-5133,Akrotiri,Akrotiri Sovereign Base Area,cyprus,Cyprus,limassol,Limassol
-ARM-1553,Aragatsotn,Armenia,erivan,Erivan,shirak,Shirak
+ARM-1553,Aragatsotn,Armenia,erivan,Erivan,yerevan,Yerevan
 ARM-1554,Armavir,Armenia,erivan,Erivan,ararat,Ararat
 ARM-1671,Ararat,Armenia,erivan,Erivan,ararat,Ararat
 ARM-1672,Gegharkunik,Armenia,erivan,Erivan,gegharkunik,Gegharkunik
@@ -839,7 +839,7 @@ LKA-2467,Badulla,Sri Lanka,udarata,Udarata,uva,Uva
 LKA-2468,Mŏṇarāgala,Sri Lanka,udarata,Udarata,uva,Uva
 SYR-136,Ar Raqqah,Syria,aleppo,Aleppo,split,split
 SYR-137,Aleppo,Syria,aleppo,Aleppo,split,split
-SYR-140,Idlib,Syria,aleppo,Aleppo,idlib,Idlib
+SYR-140,Idlib,Syria,aleppo,Aleppo,split,split
 SYR-144,Rif Dimashq,Syria,damascus,Damascus,split,split
 SYR-4843,Damascus,Syria,damascus,Damascus,damascus,Damascus
 SYR-138,Hamah,Syria,hama,Hama,split,split
@@ -956,86 +956,86 @@ THA-448,Udon Thani,Thailand,vientiane,Vientiane,udon-thani,Udon Thani
 THA-449,Nong Bua Lam Phu,Thailand,vientiane,Vientiane,udon-thani,Udon Thani
 THA-5499,Bueng Kan,Thailand,vientiane,Vientiane,nong-khai,Nong Khai
 TUR-3018,Adana,Turkey,adana,Adana,split,split
-TUR-4842,Osmaniye,Turkey,adana,Adana,osmaniye,Osmaniye
-TUR-2290,Amasya,Turkey,amasya-rum,Amasya and Rûm,amasya,Amasya
-TUR-2291,Çorum,Turkey,amasya-rum,Amasya and Rûm,corum,Çorum
-TUR-2295,Sivas,Turkey,amasya-rum,Amasya and Rûm,split,split
-TUR-2297,Tokat,Turkey,amasya-rum,Amasya and Rûm,tokat,Tokat
-TUR-2289,Hatay,Turkey,anatolian-marches,Anatolian Marches,hatay,Hatay
-TUR-3016,Gaziantep,Turkey,anatolian-marches,Anatolian Marches,gaziantep,Gaziantep
-TUR-4841,Kilis,Turkey,anatolian-marches,Anatolian Marches,gaziantep,Gaziantep
+TUR-4842,Osmaniye,Turkey,maras,Maraş,split,split
+TUR-2290,Amasya,Turkey,amasya,Amasya,split,split
+TUR-2291,Çorum,Turkey,corum,Çorum,split,split
+TUR-2295,Sivas,Turkey,sivas,Sivas,split,split
+TUR-2297,Tokat,Turkey,tokat,Tokat,split,split
+TUR-2289,Hatay,Turkey,antakya,Antakya,split,split
+TUR-3016,Gaziantep,Turkey,ayntab,Ayntab,split,split
+TUR-4841,Kilis,Turkey,ayntab,Ayntab,kilis,Kilis
 TUR-3008,Ankara,Turkey,ankara,Ankara,split,split
-TUR-3009,Çankiri,Turkey,ankara,Ankara,cankiri,Çankırı
-TUR-2229,Aydin,Turkey,aydin,Aydın,aydin,Aydın
+TUR-3009,Çankiri,Turkey,kangiri,Kangırı,split,split
+TUR-2229,Aydin,Turkey,aydin,Aydın,split,split
 TUR-2230,Izmir,Turkey,aydin,Aydın,split,split
-TUR-2274,Denizli,Turkey,aydin,Aydın,denizli,Denizli
-TUR-2267,Sakarya,Turkey,bolu,Bolu,sakarya,Sakarya
-TUR-2268,Bolu,Turkey,bolu,Bolu,bolu,Bolu
-TUR-3010,Zinguldak,Turkey,bolu,Bolu,zonguldak,Zonguldak
-TUR-5519,Düzce,Turkey,bolu,Bolu,duzce,Düzce
-TUR-2293,Ordu,Turkey,canik,Canik,ordu,Ordu
-TUR-2296,Samsun,Turkey,canik,Canik,samsun,Samsun
-TUR-2265,Istanbul,Turkey,constantinople,Constantinople,istanbul,İstanbul
-TUR-2266,Kocaeli,Turkey,constantinople,Constantinople,kocaeli,Kocaeli
-TUR-5518,Yalova,Turkey,constantinople,Constantinople,kocaeli,Kocaeli
+TUR-2274,Denizli,Turkey,kutahya,Kütahya,split,split
+TUR-2267,Sakarya,Turkey,koca-ili,Koca-ili,split,split
+TUR-2268,Bolu,Turkey,bolu,Bolu,split,split
+TUR-3010,Zinguldak,Turkey,bolu,Bolu,split,split
+TUR-5519,Düzce,Turkey,bolu,Bolu,split,split
+TUR-2293,Ordu,Turkey,canik,Canik,split,split
+TUR-2296,Samsun,Turkey,canik,Canik,split,split
+TUR-2265,Istanbul,Turkey,constantinople,Constantinople,split,split
+TUR-2266,Kocaeli,Turkey,koca-ili,Koca-ili,split,split
+TUR-5518,Yalova,Turkey,koca-ili,Koca-ili,iznik,İznik
 TUR-2309,Diyarbakir,Turkey,diyarbakir,Diyarbakır,split,split
-TUR-3017,Sanliurfa,Turkey,diyarbakir,Diyarbakır,split,split
-TUR-3041,Mardin,Turkey,diyarbakir,Diyarbakır,mardin,Mardin
-TUR-3042,Batman,Turkey,diyarbakir,Diyarbakır,batman,Batman
-TUR-2281,Adiyaman,Turkey,dulkadir,Dulkadir,adiyaman,Adıyaman
-TUR-2283,K. Maras,Turkey,dulkadir,Dulkadir,split,split
-TUR-2240,Edirne,Turkey,eastern-thrace,Eastern Thrace,edirne,Edirne
-TUR-2241,Kirklareli,Turkey,eastern-thrace,Eastern Thrace,kirklareli,Kırklareli
-TUR-2242,Tekirdag,Turkey,eastern-thrace,Eastern Thrace,tekirdag,Tekirdağ
-TUR-2300,Erzincan,Turkey,erzincan,Erzincan,erzincan,Erzincan
-TUR-3045,Tunceli,Turkey,erzincan,Erzincan,tunceli,Tunceli
+TUR-3017,Sanliurfa,Turkey,ruha,Ruha,split,split
+TUR-3041,Mardin,Turkey,mardin,Mardin,split,split
+TUR-3042,Batman,Turkey,hisn-keyfa,Hısn Keyfa,split,split
+TUR-2281,Adiyaman,Turkey,behisni,Behisni,split,split
+TUR-2283,K. Maras,Turkey,maras,Maraş,split,split
+TUR-2240,Edirne,Turkey,edirne,Edirne,split,split
+TUR-2241,Kirklareli,Turkey,vize,Vize,split,split
+TUR-2242,Tekirdag,Turkey,gelibolu,Gelibolu,split,split
+TUR-2300,Erzincan,Turkey,erzincan,Erzincan,split,split
+TUR-3045,Tunceli,Turkey,cemisgezek,Çemişgezek,split,split
 TUR-2299,Erzurum,Turkey,erzurum,Erzurum,split,split
-TUR-2307,Agri,Turkey,erzurum,Erzurum,agri,Ağrı
-TUR-3040,Kars,Turkey,erzurum,Erzurum,kars,Kars
-TUR-4840,Iğdir,Turkey,erzurum,Erzurum,igdir,Iğdır
-TUR-2272,Afyonkarahisar,Turkey,germiyan,Germiyan,afyonkarahisar,Afyonkarahisar
-TUR-2276,Kütahya,Turkey,germiyan,Germiyan,kutahya,Kütahya
-TUR-3014,Usak,Turkey,germiyan,Germiyan,usak,Uşak
-TUR-2273,Burdur,Turkey,hamid,Hamid,burdur,Burdur
-TUR-2275,Isparta,Turkey,hamid,Hamid,isparta,Isparta
-TUR-2263,Bilecik,Turkey,hudavendigar,Hüdavendigâr and Sultanönü,bilecik,Bilecik
-TUR-2264,Bursa,Turkey,hudavendigar,Hüdavendigâr and Sultanönü,bursa,Bursa
-TUR-2269,Eskisehir,Turkey,hudavendigar,Hüdavendigâr and Sultanönü,eskisehir,Eskişehir
-TUR-2285,Mersin,Turkey,icel,Alaiye and İçel,split,split
-TUR-3011,Konya,Turkey,karaman,Karaman,split,split
-TUR-3012,Karaman,Turkey,karaman,Karaman,karaman,Karaman
-TUR-2238,Balikesir,Turkey,karesi,Karesi and Biga,split,split
-TUR-2239,Çanakkale,Turkey,karesi,Karesi and Biga,split,split
+TUR-2307,Agri,Turkey,alashkert,Alashkert,split,split
+TUR-3040,Kars,Turkey,kars,Kars,split,split
+TUR-4840,Iğdir,Turkey,erivan,Erivan,surmeli,Sürmeli
+TUR-2272,Afyonkarahisar,Turkey,karahisar-sahib,Karahisar-ı Sahib,split,split
+TUR-2276,Kütahya,Turkey,kutahya,Kütahya,split,split
+TUR-3014,Usak,Turkey,kutahya,Kütahya,usak,Uşak
+TUR-2273,Burdur,Turkey,hamid,Hamid,split,split
+TUR-2275,Isparta,Turkey,hamid,Hamid,split,split
+TUR-2263,Bilecik,Turkey,hudavendigar,Hüdavendigâr,split,split
+TUR-2264,Bursa,Turkey,hudavendigar,Hüdavendigâr,split,split
+TUR-2269,Eskisehir,Turkey,sultanonu,Sultanönü,split,split
+TUR-2285,Mersin,Turkey,icel,İçel,split,split
+TUR-3011,Konya,Turkey,konya,Konya,split,split
+TUR-3012,Karaman,Turkey,larende,Larende,split,split
+TUR-2238,Balikesir,Turkey,karesi,Karesi,split,split
+TUR-2239,Çanakkale,Turkey,biga,Biga,split,split
 TUR-2270,Kastamonu,Turkey,kastamonu,Kastamonu,split,split
-TUR-2294,Sinop,Turkey,kastamonu,Kastamonu,sinop,Sinop
-TUR-5520,Karabük,Turkey,kastamonu,Kastamonu,karabuk,Karabük
-TUR-5521,Bartın,Turkey,kastamonu,Kastamonu,bartin,Bartın
+TUR-2294,Sinop,Turkey,sinop,Sinop,split,split
+TUR-5520,Karabük,Turkey,kastamonu,Kastamonu,split,split
+TUR-5521,Bartın,Turkey,bolu,Bolu,bartin,Bartın
 TUR-2287,Kayseri,Turkey,kayseri,Kayseri,split,split
 TUR-2286,Kirsehir,Turkey,kirsehir,Kırşehir,kirsehir,Kırşehir
-TUR-3019,Kinkkale,Turkey,kirsehir,Kırşehir,kirikkale,Kırıkkale
-TUR-3026,Yozgat,Turkey,kirsehir,Kırşehir,yozgat,Yozgat
-TUR-2282,Elazig,Turkey,kurdistan,Kurdistan,split,split
-TUR-2308,Bingöl,Turkey,kurdistan,Kurdistan,split,split
-TUR-2310,Mus,Turkey,kurdistan,Kurdistan,mus,Muş
-TUR-2311,Bitlis,Turkey,kurdistan,Kurdistan,bitlis,Bitlis
-TUR-3043,Siirt,Turkey,kurdistan,Kurdistan,siirt,Siirt
-TUR-3044,Sirnak,Turkey,kurdistan,Kurdistan,sirnak,Şırnak
-TUR-3047,Hakkari,Turkey,kurdistan,Kurdistan,hakkari,Hakkâri
-TUR-3048,Van,Turkey,kurdistan,Kurdistan,split,split
-TUR-2284,Malatya,Turkey,malatya,Malatya,malatya,Malatya
+TUR-3019,Kinkkale,Turkey,kirsehir,Kırşehir,keskin,Keskin
+TUR-3026,Yozgat,Turkey,bozok,Bozok,split,split
+TUR-2282,Elazig,Turkey,harput,Harput,split,split
+TUR-2308,Bingöl,Turkey,harput,Harput,split,split
+TUR-2310,Mus,Turkey,bitlis,Bitlis,split,split
+TUR-2311,Bitlis,Turkey,bitlis,Bitlis,split,split
+TUR-3043,Siirt,Turkey,hisn-keyfa,Hısn Keyfa,split,split
+TUR-3044,Sirnak,Turkey,bohtan,Bohtan,split,split
+TUR-3047,Hakkari,Turkey,hakkari,Hakkari,split,split
+TUR-3048,Van,Turkey,van,Van,split,split
+TUR-2284,Malatya,Turkey,malatya,Malatya,split,split
 TUR-2278,Mugla,Turkey,mentese,Menteşe,split,split
-TUR-2288,Nevsehir,Turkey,nigde,Niğde and Aksaray,nevsehir,Nevşehir
-TUR-3020,Nigde,Turkey,nigde,Niğde and Aksaray,nigde,Niğde
-TUR-3021,Aksaray,Turkey,nigde,Niğde and Aksaray,aksaray,Aksaray
-TUR-2298,Artvin,Turkey,samtskhe,Samtskhe,artvin,Artvin
-TUR-4839,Ardahan,Turkey,samtskhe,Samtskhe,ardahan,Ardahan
-TUR-2277,Manisa,Turkey,saruhan,Saruhan,manisa,Manisa
+TUR-2288,Nevsehir,Turkey,nigde,Niğde,split,split
+TUR-3020,Nigde,Turkey,nigde,Niğde,split,split
+TUR-3021,Aksaray,Turkey,aksaray,Aksaray,split,split
+TUR-2298,Artvin,Turkey,tao-klarjeti,Tao-Klarjeti,split,split
+TUR-4839,Ardahan,Turkey,tao-klarjeti,Tao-Klarjeti,artaani,Artaani
+TUR-2277,Manisa,Turkey,saruhan,Saruhan,split,split
 TUR-2271,Antalya,Turkey,teke,Teke,split,split
-TUR-2292,Giresun,Turkey,trebizond,Trebizond,giresun,Giresun
-TUR-2301,Rize,Turkey,trebizond,Trebizond,rize,Rize
-TUR-2302,Trabzon,Turkey,trebizond,Trebizond,trabzon,Trabzon
-TUR-3031,Gümüshane,Turkey,trebizond,Trebizond,gumushane,Gümüşhane
-TUR-3032,Bayburt,Turkey,trebizond,Trebizond,bayburt,Bayburt
+TUR-2292,Giresun,Turkey,trabzon,Trabzon,split,split
+TUR-2301,Rize,Turkey,trabzon,Trabzon,rize,Rize
+TUR-2302,Trabzon,Turkey,trabzon,Trabzon,split,split
+TUR-3031,Gümüshane,Turkey,trabzon,Trabzon,split,split
+TUR-3032,Bayburt,Turkey,erzincan,Erzincan,bayburt,Bayburt
 TKM-353,Tashauz,Turkmenistan,khwarazm,Khwarazm,dasoguz,Dasoguz
 TKM-352,Ahal,Turkmenistan,merv,Merv and Abivard,split,split
 TKM-360,Mary,Turkmenistan,merv,Merv and Abivard,split,split

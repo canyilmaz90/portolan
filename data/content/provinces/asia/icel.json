@@ -1,63 +1,10 @@
 {
   "$schema": "../../../schemas/province.schema.json",
   "id": "icel",
-  "name": "Alaiye and İçel",
+  "name": "İçel",
   "holder": "ottomans",
   "capital": "silifke",
   "counties": [
-    {
-      "id": "alanya",
-      "name": "Alanya",
-      "terrain": "mountains",
-      "capital": "alanya",
-      "towns": [
-        {
-          "id": "alanya",
-          "name": "Alanya",
-          "lonLat": [
-            32,
-            36.55
-          ],
-          "pop": 12000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Kalonoros, a rocky cape harbor"
-        },
-        {
-          "id": "gazipasa",
-          "name": "Gazipaşa",
-          "lonLat": [
-            32.31,
-            36.27
-          ],
-          "pop": 8200,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Selinus"
-        }
-      ],
-      "landmarks": []
-    },
     {
       "id": "silifke",
       "name": "Silifke",
@@ -87,6 +34,58 @@
           "note": "Seleucia on the Calycadnus, Byzantine port"
         },
         {
+          "id": "kizkalesi",
+          "name": "Kızkalesi",
+          "lonLat": [
+            34.145,
+            36.46
+          ],
+          "pop": 6600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "olive-oil",
+              "richness": 2
+            }
+          ],
+          "note": "Korykos, a harbor castle"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "korykos-sea-castle",
+          "name": "Korykos Sea Castle",
+          "kind": "built",
+          "lonLat": [
+            34.15,
+            36.462
+          ],
+          "note": "A fortress on a rock off the shore"
+        },
+        {
+          "id": "cennet-cehennem",
+          "name": "Cennet and Cehennem sinkholes",
+          "kind": "natural",
+          "lonLat": [
+            34.21,
+            36.52
+          ],
+          "note": "The Corycian Cave, a sacred chasm"
+        }
+      ]
+    },
+    {
+      "id": "anamur",
+      "name": "Anamur",
+      "terrain": "hills",
+      "capital": "anamur",
+      "towns": [
+        {
           "id": "anamur",
           "name": "Anamur",
           "lonLat": [
@@ -107,7 +106,15 @@
             }
           ],
           "note": "Anemurium's successor on Anatolia's southernmost cape"
-        },
+        }
+      ]
+    },
+    {
+      "id": "mut",
+      "name": "Mut",
+      "terrain": "hills",
+      "capital": "mut-cukurova",
+      "towns": [
         {
           "id": "mut-cukurova",
           "name": "Mut",
@@ -127,18 +134,6 @@
               "richness": 2
             }
           ]
-        }
-      ],
-      "landmarks": [
-        {
-          "id": "korykos-sea-castle",
-          "name": "Korykos Sea Castle",
-          "kind": "built",
-          "lonLat": [
-            34.15,
-            36.462
-          ],
-          "note": "A fortress on a rock off the shore"
         }
       ]
     }

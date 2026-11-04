@@ -1,0 +1,106 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "karahisar-sarki",
+  "name": "Karahisar-ı Şarki",
+  "holder": "ottomans",
+  "capital": "sebinkarahisar",
+  "counties": [
+    {
+      "id": "karahisar-sarki",
+      "name": "Şebinkarahisar",
+      "terrain": "mountains",
+      "capital": "sebinkarahisar",
+      "towns": [
+        {
+          "id": "sebinkarahisar",
+          "name": "Şebinkarahisar",
+          "lonLat": [
+            38.42,
+            40.29
+          ],
+          "pop": 9800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "alum",
+              "richness": 4
+            },
+            {
+              "id": "silver",
+              "richness": 1
+            }
+          ],
+          "note": "Koloneia, black castle above alum mines"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "sebinkarahisar-castle",
+          "name": "Şebinkarahisar Castle",
+          "kind": "built",
+          "lonLat": [
+            38.425,
+            40.29
+          ],
+          "note": "A rocky fortress above the alum town"
+        }
+      ]
+    },
+    {
+      "id": "mesudiye",
+      "name": "Hamidiye",
+      "terrain": "mountains",
+      "capital": "aybasti",
+      "towns": [
+        {
+          "id": "aybasti",
+          "name": "Aybastı",
+          "lonLat": [
+            37.8,
+            40.68
+          ],
+          "pop": 8500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "susehri",
+      "name": "Suşehri",
+      "terrain": "plateau",
+      "capital": "susehri",
+      "towns": [
+        {
+          "id": "susehri",
+          "name": "Şuşehri",
+          "lonLat": [
+            38.2,
+            40.16
+          ],
+          "pop": 10400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

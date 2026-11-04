@@ -1,0 +1,91 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "alaiye",
+  "name": "Alaiye",
+  "holder": "ottomans",
+  "capital": "alanya",
+  "counties": [
+    {
+      "id": "alaiye",
+      "name": "Alaiye",
+      "terrain": "mountains",
+      "capital": "alanya",
+      "towns": [
+        {
+          "id": "alanya",
+          "name": "Alanya",
+          "lonLat": [
+            32,
+            36.55
+          ],
+          "pop": 12000,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Kalonoros, a rocky cape harbor"
+        },
+        {
+          "id": "gazipasa",
+          "name": "Gazipaşa",
+          "lonLat": [
+            32.31,
+            36.27
+          ],
+          "pop": 8200,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Selinus"
+        }
+      ]
+    },
+    {
+      "id": "manavgat",
+      "name": "Manavgat",
+      "terrain": "mountains",
+      "capital": "side",
+      "towns": [
+        {
+          "id": "side",
+          "name": "Side",
+          "lonLat": [
+            31.39,
+            36.77
+          ],
+          "pop": 10100,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Side's ruins and the Manavgat river"
+        }
+      ]
+    }
+  ]
+}

@@ -83,7 +83,15 @@
             }
           ],
           "note": "Mountain plain of apples"
-        },
+        }
+      ]
+    },
+    {
+      "id": "finike",
+      "name": "Finike",
+      "terrain": "mountains",
+      "capital": "finike",
+      "towns": [
         {
           "id": "finike",
           "name": "Finike",
@@ -143,35 +151,33 @@
       ]
     },
     {
-      "id": "manavgat",
-      "name": "Manavgat",
-      "terrain": "mountains",
-      "capital": "side",
+      "id": "istanos",
+      "name": "İstanos",
+      "terrain": "hills",
+      "capital": "golhisar",
       "towns": [
         {
-          "id": "side",
-          "name": "Side",
+          "id": "golhisar",
+          "name": "Gölhisar",
           "lonLat": [
-            31.39,
-            36.77
+            29.51,
+            37.14
           ],
-          "pop": 10100,
-          "slots": 3,
-          "port": true,
+          "pop": 8200,
+          "slots": 2,
           "resources": [
             {
-              "id": "grain",
+              "id": "livestock",
               "richness": 2
             },
             {
-              "id": "fish",
+              "id": "timber",
               "richness": 2
             }
           ],
-          "note": "Side's ruins and the Manavgat river"
+          "note": "Near Kibyra"
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

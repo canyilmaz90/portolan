@@ -31,36 +31,66 @@
             }
           ],
           "note": "Claudiopolis, on the road from Constantinople"
+        }
+      ]
+    },
+    {
+      "id": "bartin",
+      "name": "Bartın",
+      "terrain": "mountains",
+      "capital": "bartin",
+      "towns": [
+        {
+          "id": "amasra",
+          "name": "Amasra",
+          "lonLat": [
+            32.39,
+            41.75
+          ],
+          "pop": 11400,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "coal",
+              "richness": 2
+            }
+          ],
+          "note": "Amastris, a walled Byzantine harbor"
         },
         {
-          "id": "gerede",
-          "name": "Gerede",
+          "id": "bartin",
+          "name": "Bartın",
           "lonLat": [
-            32.2,
-            40.8
+            32.34,
+            41.64
           ],
           "pop": 9200,
           "slots": 3,
           "resources": [
             {
-              "id": "grain",
-              "richness": 2
+              "id": "timber",
+              "richness": 3
             },
             {
-              "id": "livestock",
-              "richness": 2
+              "id": "grain",
+              "richness": 1
             }
           ],
-          "note": "Krateia, a road town"
+          "note": "A river port town on the Paphlagonian coast"
         },
         {
-          "id": "mudurnu",
-          "name": "Mudurnu",
+          "id": "ulus",
+          "name": "Ulus",
           "lonLat": [
-            31.21,
-            40.47
+            32.64,
+            41.58
           ],
-          "pop": 7600,
+          "pop": 6000,
           "slots": 2,
           "resources": [
             {
@@ -69,30 +99,51 @@
             },
             {
               "id": "livestock",
-              "richness": 2
+              "richness": 1
             }
           ]
         },
         {
-          "id": "goynuk",
-          "name": "Göynük",
+          "id": "kurucasile",
+          "name": "Kurucaşile",
           "lonLat": [
-            30.79,
-            40.4
+            32.72,
+            41.84
           ],
-          "pop": 6000,
+          "pop": 4400,
           "slots": 2,
+          "port": true,
           "resources": [
             {
-              "id": "timber",
+              "id": "fish",
               "richness": 2
             },
             {
-              "id": "fruit",
+              "id": "timber",
               "richness": 2
             }
           ]
-        },
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "amasra-castle",
+          "name": "Amasra Castle",
+          "kind": "built",
+          "lonLat": [
+            32.385,
+            41.75
+          ],
+          "note": "Byzantine walls on a rocky peninsula between two harbors"
+        }
+      ]
+    },
+    {
+      "id": "devrek",
+      "name": "Devrek",
+      "terrain": "hills",
+      "capital": "devrek",
+      "towns": [
         {
           "id": "mengen",
           "name": "Mengen",
@@ -112,61 +163,19 @@
               "richness": 2
             }
           ]
-        }
-      ],
-      "landmarks": [
+        },
         {
-          "id": "lake-abant",
-          "name": "Lake Abant",
-          "kind": "natural",
+          "id": "caycuma",
+          "name": "Çaycuma",
           "lonLat": [
-            31.28,
-            40.6
+            32.08,
+            41.43
           ],
-          "note": "A mountain lake ringed by fir and beech"
-        }
-      ]
-    },
-    {
-      "id": "duzce",
-      "name": "Düzce",
-      "terrain": "plains",
-      "capital": "duzce",
-      "towns": [
-        {
-          "id": "duzce",
-          "name": "Düzce",
-          "lonLat": [
-            31.16,
-            40.84
-          ],
-          "pop": 13600,
-          "slots": 3,
+          "pop": 6000,
+          "slots": 2,
           "resources": [
             {
               "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Prusias ad Hypium, on a fertile plain"
-        },
-        {
-          "id": "akcakoca",
-          "name": "Akçakoca",
-          "lonLat": [
-            31.12,
-            41.09
-          ],
-          "pop": 6000,
-          "slots": 3,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
               "richness": 2
             },
             {
@@ -176,11 +185,11 @@
           ]
         },
         {
-          "id": "yigilca",
-          "name": "Yığılca",
+          "id": "devrek",
+          "name": "Devrek",
           "lonLat": [
-            31.45,
-            40.96
+            31.96,
+            41.22
           ],
           "pop": 6000,
           "slots": 2,
@@ -195,149 +204,13 @@
             }
           ]
         }
-      ],
-      "landmarks": [
-        {
-          "id": "prusias-ad-hypium",
-          "name": "Prusias ad Hypium",
-          "kind": "built",
-          "lonLat": [
-            31.18,
-            40.89
-          ],
-          "note": "Roman theatre and walls, a forgotten city"
-        }
       ]
     },
     {
-      "id": "sakarya",
-      "name": "Sakarya",
-      "terrain": "plains",
-      "capital": "adapazari",
-      "towns": [
-        {
-          "id": "adapazari",
-          "name": "Adapazarı",
-          "lonLat": [
-            30.4,
-            40.78
-          ],
-          "pop": 13600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Fields by the Sangarius bridge"
-        },
-        {
-          "id": "geyve",
-          "name": "Geyve",
-          "lonLat": [
-            30.3,
-            40.51
-          ],
-          "pop": 7600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Gateway of the Sangarius gorge"
-        },
-        {
-          "id": "hendek",
-          "name": "Hendek",
-          "lonLat": [
-            30.75,
-            40.8
-          ],
-          "pop": 7600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "karasu",
-          "name": "Karasu",
-          "lonLat": [
-            30.69,
-            41.1
-          ],
-          "pop": 6000,
-          "slots": 2,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "sapanca",
-          "name": "Sapanca",
-          "lonLat": [
-            30.27,
-            40.69
-          ],
-          "pop": 6000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "On its freshwater lake"
-        }
-      ],
-      "landmarks": [
-        {
-          "id": "lake-sapanca",
-          "name": "Lake Sapanca",
-          "kind": "natural",
-          "lonLat": [
-            30.25,
-            40.71
-          ],
-          "note": "A clear lake in the Bithynian hills"
-        }
-      ]
-    },
-    {
-      "id": "zonguldak",
-      "name": "Zonguldak",
+      "id": "eregli",
+      "name": "Ereğli",
       "terrain": "hills",
-      "capital": "zonguldak",
+      "capital": "karadeniz-eregli",
       "towns": [
         {
           "id": "karadeniz-eregli",
@@ -384,17 +257,18 @@
           "note": "A hamlet on a coast of black coal"
         },
         {
-          "id": "caycuma",
-          "name": "Çaycuma",
+          "id": "akcakoca",
+          "name": "Akçakoca",
           "lonLat": [
-            32.08,
-            41.43
+            31.12,
+            41.09
           ],
           "pop": 6000,
-          "slots": 2,
+          "slots": 3,
+          "port": true,
           "resources": [
             {
-              "id": "grain",
+              "id": "fish",
               "richness": 2
             },
             {
@@ -402,13 +276,104 @@
               "richness": 2
             }
           ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "acherusian-cave",
+          "name": "Cehennemağzı caves",
+          "kind": "natural",
+          "lonLat": [
+            31.4,
+            41.295
+          ],
+          "note": "The cave where Heracles dragged up Cerberus"
+        }
+      ]
+    },
+    {
+      "id": "gerede",
+      "name": "Gerede",
+      "terrain": "mountains",
+      "capital": "gerede",
+      "towns": [
+        {
+          "id": "gerede",
+          "name": "Gerede",
+          "lonLat": [
+            32.2,
+            40.8
+          ],
+          "pop": 9200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Krateia, a road town"
         },
         {
-          "id": "devrek",
-          "name": "Devrek",
+          "id": "eskipazar",
+          "name": "Eskipazar",
           "lonLat": [
-            31.96,
-            41.22
+            32.53,
+            40.95
+          ],
+          "pop": 7600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Hadrianopolis, in ruins"
+        }
+      ]
+    },
+    {
+      "id": "konuralp",
+      "name": "Konuralp",
+      "terrain": "plains",
+      "capital": "duzce",
+      "towns": [
+        {
+          "id": "duzce",
+          "name": "Düzce",
+          "lonLat": [
+            31.16,
+            40.84
+          ],
+          "pop": 13600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Prusias ad Hypium, on a fertile plain"
+        },
+        {
+          "id": "yigilca",
+          "name": "Yığılca",
+          "lonLat": [
+            31.45,
+            40.96
           ],
           "pop": 6000,
           "slots": 2,
@@ -426,14 +391,74 @@
       ],
       "landmarks": [
         {
-          "id": "acherusian-cave",
-          "name": "Cehennemağzı caves",
+          "id": "prusias-ad-hypium",
+          "name": "Prusias ad Hypium",
+          "kind": "built",
+          "lonLat": [
+            31.18,
+            40.89
+          ],
+          "note": "Roman theatre and walls, a forgotten city"
+        }
+      ]
+    },
+    {
+      "id": "mudurnu",
+      "name": "Mudurnu",
+      "terrain": "mountains",
+      "capital": "mudurnu",
+      "towns": [
+        {
+          "id": "mudurnu",
+          "name": "Mudurnu",
+          "lonLat": [
+            31.21,
+            40.47
+          ],
+          "pop": 7600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "goynuk",
+          "name": "Göynük",
+          "lonLat": [
+            30.79,
+            40.4
+          ],
+          "pop": 6000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "lake-abant",
+          "name": "Lake Abant",
           "kind": "natural",
           "lonLat": [
-            31.4,
-            41.295
+            31.28,
+            40.6
           ],
-          "note": "The cave where Heracles dragged up Cerberus"
+          "note": "A mountain lake ringed by fir and beech"
         }
       ]
     }

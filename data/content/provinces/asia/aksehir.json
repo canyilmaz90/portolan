@@ -1,0 +1,95 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "aksehir",
+  "name": "Akşehir",
+  "holder": "ottomans",
+  "capital": "aksehir",
+  "counties": [
+    {
+      "id": "aksehir",
+      "name": "Akşehir",
+      "terrain": "steppe",
+      "capital": "aksehir",
+      "towns": [
+        {
+          "id": "aksehir",
+          "name": "Akşehir",
+          "lonLat": [
+            31.42,
+            38.36
+          ],
+          "pop": 15200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Philomelion"
+        }
+      ]
+    },
+    {
+      "id": "ilgin",
+      "name": "Ilgın",
+      "terrain": "steppe",
+      "capital": "ilgin",
+      "towns": [
+        {
+          "id": "ilgin",
+          "name": "Ilgın",
+          "lonLat": [
+            31.91,
+            38.28
+          ],
+          "pop": 10100,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Hot springs"
+        }
+      ]
+    },
+    {
+      "id": "yunak",
+      "name": "Yunak",
+      "terrain": "plateau",
+      "capital": "yunak",
+      "towns": [
+        {
+          "id": "yunak",
+          "name": "Yunak",
+          "lonLat": [
+            31.73,
+            38.81
+          ],
+          "pop": 6000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

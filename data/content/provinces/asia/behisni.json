@@ -1,0 +1,147 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "behisni",
+  "name": "Behisni",
+  "holder": "mamluks",
+  "capital": "besni",
+  "counties": [
+    {
+      "id": "behisni",
+      "name": "Behisni",
+      "terrain": "hills",
+      "capital": "besni",
+      "towns": [
+        {
+          "id": "besni",
+          "name": "Besni",
+          "lonLat": [
+            37.86,
+            37.69
+          ],
+          "pop": 11400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hisn-mansur",
+      "name": "Hısn-ı Mansur",
+      "terrain": "hills",
+      "capital": "adiyaman",
+      "towns": [
+        {
+          "id": "adiyaman",
+          "name": "Adıyaman",
+          "lonLat": [
+            38.28,
+            37.76
+          ],
+          "pop": 18900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Hısn Mansur, a fortress town"
+        },
+        {
+          "id": "samsat",
+          "name": "Samsat",
+          "lonLat": [
+            38.53,
+            37.53
+          ],
+          "pop": 11400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Samosata, a crossing of the Euphrates"
+        }
+      ]
+    },
+    {
+      "id": "kahta",
+      "name": "Kâhta",
+      "terrain": "hills",
+      "capital": "kahta",
+      "towns": [
+        {
+          "id": "kahta",
+          "name": "Kahta",
+          "lonLat": [
+            38.62,
+            37.78
+          ],
+          "pop": 14200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "gerger",
+          "name": "Gerger",
+          "lonLat": [
+            39.03,
+            38.03
+          ],
+          "pop": 7600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "wine",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "nemrut-dagi-tumulus",
+          "name": "Nemrut Dağı tumulus",
+          "kind": "built",
+          "lonLat": [
+            38.74,
+            37.98
+          ],
+          "note": "Colossal statues on the tomb of Antiochus I of Commagene"
+        }
+      ]
+    }
+  ]
+}

@@ -255,54 +255,75 @@
       ]
     },
     {
-      "id": "shirak",
-      "name": "Shirak",
-      "terrain": "plateau",
-      "capital": "artik",
+      "id": "surmeli",
+      "name": "Sürmeli",
+      "terrain": "plains",
+      "capital": "igdir",
       "towns": [
         {
-          "id": "artik",
-          "name": "Artik",
+          "id": "igdir",
+          "name": "Iğdır",
           "lonLat": [
-            43.99,
-            40.62
+            44.05,
+            39.92
           ],
-          "pop": 15800,
+          "pop": 12000,
           "slots": 3,
           "resources": [
-            {
-              "id": "stone",
-              "richness": 3
-            },
             {
               "id": "grain",
               "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 3
             }
           ],
-          "note": "Tuff quarries"
+          "note": "Warm plain at Ararat's foot"
         },
         {
-          "id": "maralik",
-          "name": "Maralik",
+          "id": "tuzluca",
+          "name": "Tuzluca",
           "lonLat": [
-            43.87,
-            40.57
+            43.66,
+            40.05
           ],
-          "pop": 14200,
+          "pop": 6600,
           "slots": 3,
           "resources": [
             {
-              "id": "grain",
-              "richness": 3
+              "id": "salt",
+              "richness": 4
             },
             {
               "id": "livestock",
               "richness": 2
             }
-          ]
+          ],
+          "note": "Rock salt mines"
+        },
+        {
+          "id": "aralik",
+          "name": "Aralık",
+          "lonLat": [
+            44.51,
+            39.87
+          ],
+          "pop": 6600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "On the Aras, facing Armenian Surmari"
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "yerevan",

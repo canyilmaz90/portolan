@@ -1,0 +1,177 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "karahisar-sahib",
+  "name": "Karahisar-ı Sahib",
+  "holder": "ottomans",
+  "capital": "afyon",
+  "counties": [
+    {
+      "id": "karahisar",
+      "name": "Karahisar",
+      "terrain": "plateau",
+      "capital": "afyon",
+      "towns": [
+        {
+          "id": "afyon",
+          "name": "Afyonkarahisar",
+          "lonLat": [
+            30.54,
+            38.76
+          ],
+          "pop": 20800,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Akroinon, a fortress on a volcanic crag"
+        },
+        {
+          "id": "iscehisar",
+          "name": "İscehisar",
+          "lonLat": [
+            30.75,
+            38.86
+          ],
+          "pop": 10400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "marble",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ],
+          "note": "Quarries of white marble"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "afyon-fortress",
+          "name": "Afyon fortress",
+          "kind": "built",
+          "lonLat": [
+            30.54,
+            38.75
+          ],
+          "note": "Walls and towers on a volcanic rock"
+        }
+      ]
+    },
+    {
+      "id": "bolvadin",
+      "name": "Bolvadin",
+      "terrain": "plateau",
+      "capital": "bolvadin",
+      "towns": [
+        {
+          "id": "bolvadin",
+          "name": "Bolvadin",
+          "lonLat": [
+            31.05,
+            38.71
+          ],
+          "pop": 12600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "emirdag",
+          "name": "Emirdağ",
+          "lonLat": [
+            31.15,
+            39.02
+          ],
+          "pop": 10400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dinar",
+      "name": "Geyikler",
+      "terrain": "plateau",
+      "capital": "dinar",
+      "towns": [
+        {
+          "id": "dinar",
+          "name": "Dinar",
+          "lonLat": [
+            30.17,
+            38.06
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Apamea Kelainai at the source of the Meander"
+        }
+      ]
+    },
+    {
+      "id": "sandikli",
+      "name": "Sandıklı",
+      "terrain": "plateau",
+      "capital": "sandikli",
+      "towns": [
+        {
+          "id": "sandikli",
+          "name": "Sandıklı",
+          "lonLat": [
+            30.27,
+            38.47
+          ],
+          "pop": 10400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Hot springs"
+        }
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "erzincan",
   "name": "Erzincan",
-  "holder": "ottomans",
+  "holder": "aq-qoyunlu",
   "capital": "erzincan",
   "counties": [
     {
@@ -31,7 +31,145 @@
             }
           ],
           "note": "Erznka, Armenian town with its many vineyards"
+        }
+      ]
+    },
+    {
+      "id": "bayburt",
+      "name": "Bayburt",
+      "terrain": "mountains",
+      "capital": "bayburt",
+      "towns": [
+        {
+          "id": "bayburt",
+          "name": "Bayburt",
+          "lonLat": [
+            40.23,
+            40.26
+          ],
+          "pop": 17700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Paipert, a fortress on the Silk Road"
         },
+        {
+          "id": "aydintepe",
+          "name": "Aydıntepe",
+          "lonLat": [
+            40.14,
+            40.38
+          ],
+          "pop": 7900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Underground city"
+        },
+        {
+          "id": "demirozu",
+          "name": "Demirözü",
+          "lonLat": [
+            40.17,
+            40.17
+          ],
+          "pop": 6000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "bayburt-castle",
+          "name": "Bayburt Castle",
+          "kind": "built",
+          "lonLat": [
+            40.226,
+            40.258
+          ],
+          "note": "Walls of an old Byzantine fortress"
+        }
+      ]
+    },
+    {
+      "id": "kelkit",
+      "name": "Kelkit",
+      "terrain": "mountains",
+      "capital": "kelkit",
+      "towns": [
+        {
+          "id": "kelkit",
+          "name": "Kelkit",
+          "lonLat": [
+            39.3,
+            40.13
+          ],
+          "pop": 9800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "kose",
+          "name": "Köse",
+          "lonLat": [
+            39.64,
+            40.22
+          ],
+          "pop": 6000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kemah",
+      "name": "Kemah",
+      "terrain": "plateau",
+      "capital": "kemah",
+      "towns": [
         {
           "id": "kemah",
           "name": "Kemah",
@@ -52,26 +190,6 @@
             }
           ],
           "note": "Kamacha, a fortress over the Euphrates"
-        },
-        {
-          "id": "tercan",
-          "name": "Tercan",
-          "lonLat": [
-            40.38,
-            39.78
-          ],
-          "pop": 11000,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
         },
         {
           "id": "refahiye",
@@ -129,216 +247,30 @@
       ]
     },
     {
-      "id": "kigi",
-      "name": "Kiğı",
-      "terrain": "mountains",
-      "capital": "bingol",
+      "id": "tercan",
+      "name": "Tercan",
+      "terrain": "plateau",
+      "capital": "tercan",
       "towns": [
         {
-          "id": "bingol",
-          "name": "Bingöl",
+          "id": "tercan",
+          "name": "Tercan",
           "lonLat": [
-            40.5,
-            38.88
+            40.38,
+            39.78
           ],
-          "pop": 13300,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ],
-          "note": "A thousand lakes among the Armenian highlands"
-        },
-        {
-          "id": "karliova",
-          "name": "Karlıova",
-          "lonLat": [
-            41.01,
-            39.3
-          ],
-          "pop": 8800,
+          "pop": 11000,
           "slots": 2,
           "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
             {
               "id": "grain",
-              "richness": 1
-            }
-          ]
-        },
-        {
-          "id": "keban",
-          "name": "Keban",
-          "lonLat": [
-            38.75,
-            38.8
-          ],
-          "pop": 8800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "silver",
-              "richness": 3
+              "richness": 2
             },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Silver and lead on the Euphrates"
-        }
-      ],
-      "landmarks": []
-    },
-    {
-      "id": "tunceli",
-      "name": "Tunceli",
-      "terrain": "mountains",
-      "capital": "tunceli",
-      "towns": [
-        {
-          "id": "tunceli",
-          "name": "Tunceli",
-          "lonLat": [
-            39.55,
-            39.11
-          ],
-          "pop": 8800,
-          "slots": 2,
-          "resources": [
             {
               "id": "livestock",
               "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ],
-          "note": "Dersim, a mountain refuge of its own peoples"
-        },
-        {
-          "id": "pertek",
-          "name": "Pertek",
-          "lonLat": [
-            39.32,
-            38.86
-          ],
-          "pop": 8800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "A fortress above the Murat"
-        },
-        {
-          "id": "hozat",
-          "name": "Hozat",
-          "lonLat": [
-            39.21,
-            39.11
-          ],
-          "pop": 8800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
             }
           ]
-        },
-        {
-          "id": "ovacik",
-          "name": "Ovacık",
-          "lonLat": [
-            39.21,
-            39.36
-          ],
-          "pop": 6600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "wool",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "cemisgezek",
-          "name": "Çemişgezek",
-          "lonLat": [
-            38.91,
-            39.06
-          ],
-          "pop": 6600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Tzamisgazak, an Armenian princely seat"
-        },
-        {
-          "id": "nazimiye",
-          "name": "Nazımiye",
-          "lonLat": [
-            39.83,
-            39.18
-          ],
-          "pop": 6600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
-      ],
-      "landmarks": [
-        {
-          "id": "munzur-springs",
-          "name": "Munzur springs",
-          "kind": "natural",
-          "lonLat": [
-            39.45,
-            39.13
-          ],
-          "note": "Cold springs where the Munzur river rises"
         }
       ]
     }

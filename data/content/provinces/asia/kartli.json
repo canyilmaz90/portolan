@@ -6,6 +6,111 @@
   "capital": "tbilisi",
   "counties": [
     {
+      "id": "tbilisi",
+      "name": "Tbilisi",
+      "terrain": "plains",
+      "capital": "tbilisi",
+      "towns": [
+        {
+          "id": "tbilisi",
+          "name": "Tbilisi",
+          "lonLat": [
+            44.79,
+            41.72
+          ],
+          "pop": 68200,
+          "slots": 7,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 2
+            },
+            {
+              "id": "silk",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Tiflis, an emirate of caravans and bridge-markets"
+        },
+        {
+          "id": "marneuli",
+          "name": "Marneuli",
+          "lonLat": [
+            44.81,
+            41.48
+          ],
+          "pop": 10100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "bolnisi",
+          "name": "Bolnisi",
+          "lonLat": [
+            44.54,
+            41.45
+          ],
+          "pop": 9200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 2
+            },
+            {
+              "id": "copper",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "tetritskaro",
+          "name": "Tetritskaro",
+          "lonLat": [
+            44.46,
+            41.55
+          ],
+          "pop": 6900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "dmanisi",
+          "name": "Dmanisi",
+          "kind": "built",
+          "lonLat": [
+            44.2,
+            41.34
+          ],
+          "note": "Fortified town above the gorge, with older human remains below"
+        }
+      ]
+    },
+    {
       "id": "gazakh",
       "name": "Gazakh",
       "terrain": "hills",
@@ -92,8 +197,7 @@
             }
           ]
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "lori",
@@ -121,47 +225,6 @@
             }
           ],
           "note": "Lori Berd lands, below Mount Bazum"
-        },
-        {
-          "id": "gyumri",
-          "name": "Gyumri",
-          "lonLat": [
-            43.85,
-            40.79
-          ],
-          "pop": 23700,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Kumayri, a village on the Shirak plain near Ani"
-        },
-        {
-          "id": "shirakavan",
-          "name": "Shirakavan",
-          "lonLat": [
-            43.89,
-            40.89
-          ],
-          "pop": 14200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
         },
         {
           "id": "stepanavan",
@@ -326,16 +389,6 @@
             41.09
           ],
           "note": "Tenth-century monastery of scribes"
-        },
-        {
-          "id": "marmashen",
-          "name": "Marmashen Monastery",
-          "kind": "built",
-          "lonLat": [
-            43.85,
-            40.68
-          ],
-          "note": "Built 988-1029 on the Akhurian"
         }
       ]
     },
@@ -468,111 +521,6 @@
             41.97
           ],
           "note": "Cave city on the Mtkvari, a great pagan and Christian town"
-        }
-      ]
-    },
-    {
-      "id": "tbilisi",
-      "name": "Tbilisi",
-      "terrain": "plains",
-      "capital": "tbilisi",
-      "towns": [
-        {
-          "id": "tbilisi",
-          "name": "Tbilisi",
-          "lonLat": [
-            44.79,
-            41.72
-          ],
-          "pop": 68200,
-          "slots": 7,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 2
-            },
-            {
-              "id": "silk",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Tiflis, an emirate of caravans and bridge-markets"
-        },
-        {
-          "id": "marneuli",
-          "name": "Marneuli",
-          "lonLat": [
-            44.81,
-            41.48
-          ],
-          "pop": 10100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "bolnisi",
-          "name": "Bolnisi",
-          "lonLat": [
-            44.54,
-            41.45
-          ],
-          "pop": 9200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 2
-            },
-            {
-              "id": "copper",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "tetritskaro",
-          "name": "Tetritskaro",
-          "lonLat": [
-            44.46,
-            41.55
-          ],
-          "pop": 6900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 3
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        }
-      ],
-      "landmarks": [
-        {
-          "id": "dmanisi",
-          "name": "Dmanisi",
-          "kind": "built",
-          "lonLat": [
-            44.2,
-            41.34
-          ],
-          "note": "Fortified town above the gorge, with older human remains below"
         }
       ]
     }

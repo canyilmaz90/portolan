@@ -6,6 +6,67 @@
   "capital": "hasakah",
   "counties": [
     {
+      "id": "hasakah",
+      "name": "Hasakah",
+      "terrain": "plains",
+      "capital": "hasakah",
+      "towns": [
+        {
+          "id": "hasakah",
+          "name": "Hasakah",
+          "lonLat": [
+            40.75,
+            36.5
+          ],
+          "pop": 16600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ],
+          "note": "Khabur farmland"
+        },
+        {
+          "id": "shaddadi",
+          "name": "Shaddadi",
+          "lonLat": [
+            40.74,
+            36.05
+          ],
+          "pop": 8800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "tell-brak",
+          "name": "Tell Brak",
+          "kind": "built",
+          "lonLat": [
+            41.06,
+            36.67
+          ],
+          "note": "Mound of one of the earliest cities in the world"
+        }
+      ]
+    },
+    {
       "id": "anah",
       "name": "Anah",
       "terrain": "desert",
@@ -51,8 +112,7 @@
             }
           ]
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "baaj",
@@ -72,8 +132,7 @@
           "resources": [],
           "note": "placeholder: the content phase replaces it"
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "deir-ez-zor",
@@ -101,106 +160,6 @@
             }
           ],
           "note": "Euphrates market town"
-        }
-      ],
-      "landmarks": []
-    },
-    {
-      "id": "hasakah",
-      "name": "Hasakah",
-      "terrain": "plains",
-      "capital": "hasakah",
-      "towns": [
-        {
-          "id": "hasakah",
-          "name": "Hasakah",
-          "lonLat": [
-            40.75,
-            36.5
-          ],
-          "pop": 16600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Khabur farmland"
-        },
-        {
-          "id": "ras-al-ayn",
-          "name": "Ras al-Ayn",
-          "lonLat": [
-            40.07,
-            36.85
-          ],
-          "pop": 16600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Resaina, by the Khabur springs"
-        },
-        {
-          "id": "shaddadi",
-          "name": "Shaddadi",
-          "lonLat": [
-            40.74,
-            36.05
-          ],
-          "pop": 8800,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "tell-halaf",
-          "name": "Tell Halaf",
-          "lonLat": [
-            40.03,
-            36.83
-          ],
-          "pop": 5500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Ancient Guzana's mound by the springs"
-        }
-      ],
-      "landmarks": [
-        {
-          "id": "tell-brak",
-          "name": "Tell Brak",
-          "kind": "built",
-          "lonLat": [
-            41.06,
-            36.67
-          ],
-          "note": "Mound of one of the earliest cities in the world"
         }
       ]
     },

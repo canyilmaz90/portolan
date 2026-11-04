@@ -6,32 +6,6 @@
   "capital": "mosul",
   "counties": [
     {
-      "id": "hatra",
-      "name": "Hatra",
-      "terrain": "plains",
-      "capital": "hatra",
-      "towns": [
-        {
-          "id": "hatra",
-          "name": "Hatra",
-          "lonLat": [
-            42.72,
-            35.59
-          ],
-          "pop": 2200,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Abandoned caravan city of the desert edge"
-        }
-      ],
-      "landmarks": []
-    },
-    {
       "id": "mosul",
       "name": "Mosul",
       "terrain": "plains",
@@ -120,33 +94,29 @@
       ]
     },
     {
-      "id": "qamishli",
-      "name": "Qamishli",
+      "id": "hatra",
+      "name": "Hatra",
       "terrain": "plains",
-      "capital": "qamishli",
+      "capital": "hatra",
       "towns": [
         {
-          "id": "qamishli",
-          "name": "Qamishli",
+          "id": "hatra",
+          "name": "Hatra",
           "lonLat": [
-            41.22,
-            37.05
+            42.72,
+            35.59
           ],
-          "pop": 11000,
+          "pop": 2200,
           "slots": 2,
           "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
             {
               "id": "livestock",
               "richness": 2
             }
-          ]
+          ],
+          "note": "Abandoned caravan city of the desert edge"
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "sinjar",
@@ -195,8 +165,7 @@
             }
           ]
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

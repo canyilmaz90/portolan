@@ -1,0 +1,175 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "bozok",
+  "name": "Bozok",
+  "holder": "dulkadir",
+  "capital": "yozgat",
+  "counties": [
+    {
+      "id": "bozok",
+      "name": "Bozok",
+      "terrain": "plateau",
+      "capital": "yozgat",
+      "towns": [
+        {
+          "id": "yozgat",
+          "name": "Yozgat",
+          "lonLat": [
+            34.81,
+            39.82
+          ],
+          "pop": 12000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "sorgun",
+          "name": "Sorgun",
+          "lonLat": [
+            35.19,
+            39.81
+          ],
+          "pop": 10700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "yerkoy",
+          "name": "Yerköy",
+          "lonLat": [
+            34.47,
+            39.64
+          ],
+          "pop": 6000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bogazliyan",
+      "name": "Boğazlıyan",
+      "terrain": "plateau",
+      "capital": "bogazliyan",
+      "towns": [
+        {
+          "id": "bogazliyan",
+          "name": "Boğazlıyan",
+          "lonLat": [
+            35.25,
+            39.19
+          ],
+          "pop": 9200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "akdagmadeni",
+          "name": "Akdağmadeni",
+          "lonLat": [
+            35.89,
+            39.66
+          ],
+          "pop": 6000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "silver",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Silver and lead in the mountain"
+        },
+        {
+          "id": "sarikaya",
+          "name": "Sarıkaya",
+          "lonLat": [
+            35.37,
+            39.49
+          ],
+          "pop": 4700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Hot springs since Roman days"
+        }
+      ]
+    },
+    {
+      "id": "cekerek",
+      "name": "Çekerek",
+      "terrain": "hills",
+      "capital": "cekerek",
+      "towns": [
+        {
+          "id": "cekerek",
+          "name": "Çekerek",
+          "lonLat": [
+            35.49,
+            40.07
+          ],
+          "pop": 5000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

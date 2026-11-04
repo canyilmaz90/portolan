@@ -172,6 +172,30 @@ Result (29 October):
   - a foreign county's panel can fabricate a claim.
 - **Not yet:** claims shown on the map, coalitions that declare war themselves, opinion between nations.
 
+## Step 10: Anatolia as it was in 1483
+
+The user's feedback after playing steps 6 to 9:
+- the borders and provinces in and around Turkey still follow the user's old learn-cc map (today's provinces grouped into 14 regions), so they look wrong for 1483: draw them as they were;
+- running the game town by town is too complicated: go back to counties, with county borders shown in a polished way, not as white lines;
+- the visuals are poor: panels are only text, and towns and armies look bad; make them look like a professional grand strategy game, by drawing them in code if the free packs can't do it;
+- the AI feels odd, for later.
+
+One step at a time this time, Anatolia first.
+
+Result (4 November):
+- **Provinces and counties from 1483, not from today's map:** the 81 provinces of today no longer shape anything. Each county is built from today's districts (972 in Turkey), so borders follow district lines, and they cross today's borders where 1483's did.
+- **65 provinces and 231 counties** in and around Anatolia (before: 30 and 119), named as the Ottomans and their neighbors named them:
+  - **Ottoman Anatolia:** the seventeen sanjaks of the Anadolu beylerbeylik in Bayezid II's register (Kütahya with Denizli as its kaza Lâdik, Hüdavendigâr, Saruhan, Aydın, Menteşe, Karesi with Bergama, Biga, Koca-ili, Sultanönü, Karahisar-ı Sahib, Hamid, Teke, Alaiye, Ankara, Kangırı, Kastamonu, Bolu), the Rum beylerbeylik (Amasya, Çorum, Tokat, Sivas, Karahisar-ı Şarki, Canik, Trabzon), the Karaman beylerbeylik (Konya, Akşehir, Beyşehir, Larende, İçel, Aksaray, Niğde, Kayseri, Kırşehir), Sinop, and Thrace's Edirne, Vize and Gelibolu;
+  - **Dulkadir:** Bozok, Elbistan with Zamantı and Gürün, and Maraş with Andırın and Kars-ı Zülkadriye;
+  - **the Ramazanids:** Adana and the Çukurova;
+  - **the Mamluks' northern marches:** Tarsus, Sis and Ayas, Antakya, Ayntab with Kilis, Birecik and Rumkale, Malatya with Darende, Arapgir and Divriği, and Behisni;
+  - **the Aq Qoyunlu:** Erzincan with Kemah, Bayburt and Kelkit (Ottoman only from 1514–15), Erzurum, Kars with Şüregel (Ani and Gyumri), Alashkert, Van, Bitlis, Hakkari, Harput, Çemişgezek, Diyarbakır, Mardin, Hısn Keyfa, Bohtan and Ruha; Iğdır's plain goes to Erivan as Sürmeli;
+  - **Samtskhe:** Tao-Klarjeti (Artvin, Ardahan, Oltu, Tortum, İspir);
+  - **the Knights Hospitaller:** Bodrum, their castle of St Peter.
+- **Across today's borders:** Kilis with A'zaz and Afrin, Birecik with Jarablus, Suruç with Kobani, Harran with Tell Abyad, Viranşehir with Ras al-Ayn, Nusaybin with Qamishli, Cizre with al-Malikiyah, Antakya with Harim, Edirne with Dimetoka.
+- **How:** `subregion-splits.json` names each county's districts and province, unit by unit; the towns and landmarks of the old provinces moved to the county they stand in, and 15 small counties got their chief town.
+- **Sources:** the TDV İslâm Ansiklopedisi (Anadolu Eyaleti, Bayburt, Divriği, Silifke), DergiPark studies of the Dulkadir beylik under Alaüddevle and of Denizli and Karesi, and worldhist.org's 1483 map as a cross-check.
+
 ## v1
 
 - **M6: Pops and unrest.** Culture and religion groups per county, growth, migration, conversion, assimilation, revolts. New content: each county's culture and religion in 1483, written with checkers and reviewed by the user.

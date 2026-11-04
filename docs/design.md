@@ -27,7 +27,7 @@ A grand strategy game on the real world map, in real time with pause, from 1 Jan
 ## The world of 1483
 
 - **Counties** (4,534) are what changes hands: conquered, ceded, settled or revolting one by one. Each has its land, its towns, its people and its buildings.
-- **Provinces** (1,236 in 1483) are how a nation runs its counties, and each runs a market. They aren't independent: the economy is the nation's.
+- **Provinces** (1,271 in 1483) are how a nation runs its counties, and each runs a market. They aren't independent: the economy is the nation's.
   - The nation draws its provinces as it likes, with no limit on size or shape. The whole country can be one province, every county run directly by the central government, or it can be cut into many small ones.
   - It can move a county to another of its provinces, make a new province, rename one, or choose its capital (as learn-cc did).
   - The game starts with the provinces of 1483.
@@ -35,7 +35,7 @@ A grand strategy game on the real world map, in real time with pause, from 1 Jan
 - **Nations:**
   - 249 of them, from learn-cc's `data/content/nations/`: name, color, capital, overlord, playable or not, banner.
   - The Holy Roman Empire is one nation on its main soil; the members drawn apart (Austria, Bohemia, Milan, the Swiss...) are its subjects. The Ottomans' vassals and tributaries (Wallachia, Moldavia, Crimea, Ragusa) are subjects too.
-- **Unowned land:** 315 of the 1,236 provinces of 1483 belong to no state: most of North America, Siberia, Australia, and much of Africa and the Amazon. Their people are there and are named.
+- **Unowned land:** 315 of the 1,271 provinces of 1483 belong to no state: most of North America, Siberia, Australia, and much of Africa and the Amazon. Their people are there and are named.
 - **Towns** (14,434) name the places of each county and hold its people. Players don't manage them one by one.
 - **Accuracy matters to the user.** Borders are checked against several sources. Departures from the reference map are argued in learn-cc's lessons, and its open calls (Corvinus's Austrian conquests, Astrakhan in the Great Horde, the Lordship of the Isles) wait for the user.
 

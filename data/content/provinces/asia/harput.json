@@ -1,0 +1,236 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "harput",
+  "name": "Harput",
+  "holder": "aq-qoyunlu",
+  "capital": "elazig",
+  "counties": [
+    {
+      "id": "harput",
+      "name": "Harput",
+      "terrain": "mountains",
+      "capital": "elazig",
+      "towns": [
+        {
+          "id": "elazig",
+          "name": "Elazığ",
+          "lonLat": [
+            39.22,
+            38.67
+          ],
+          "pop": 30600,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 3
+            }
+          ],
+          "note": "Harput, the Armenian fortress of Kharberd"
+        },
+        {
+          "id": "sivrice",
+          "name": "Sivrice",
+          "lonLat": [
+            39.31,
+            38.45
+          ],
+          "pop": 8800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "keban",
+          "name": "Keban",
+          "lonLat": [
+            38.75,
+            38.8
+          ],
+          "pop": 8800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "silver",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ],
+          "note": "Silver and lead on the Euphrates"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "lake-hazar",
+          "name": "Lake Hazar",
+          "kind": "natural",
+          "lonLat": [
+            39.4,
+            38.48
+          ],
+          "note": "The source of the Tigris, with the Holy Cross monastery"
+        }
+      ]
+    },
+    {
+      "id": "kigi",
+      "name": "Kiğı",
+      "terrain": "mountains",
+      "capital": "kigi",
+      "towns": [
+        {
+          "id": "kigi",
+          "name": "Kiğı",
+          "lonLat": [
+            40.35,
+            39.31
+          ],
+          "pop": 4000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "palu-harput",
+      "name": "Palu",
+      "terrain": "mountains",
+      "capital": "palu",
+      "towns": [
+        {
+          "id": "palu",
+          "name": "Palu",
+          "lonLat": [
+            39.93,
+            38.69
+          ],
+          "pop": 11000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "genc",
+          "name": "Genç",
+          "lonLat": [
+            40.56,
+            38.75
+          ],
+          "pop": 8800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "capakcur",
+      "name": "Çapakçur",
+      "terrain": "mountains",
+      "capital": "bingol",
+      "towns": [
+        {
+          "id": "bingol",
+          "name": "Bingöl",
+          "lonLat": [
+            40.5,
+            38.88
+          ],
+          "pop": 13300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "A thousand lakes among the Armenian highlands"
+        },
+        {
+          "id": "solhan",
+          "name": "Solhan",
+          "lonLat": [
+            41.07,
+            38.96
+          ],
+          "pop": 8800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "karliova",
+          "name": "Karlıova",
+          "lonLat": [
+            41.01,
+            39.3
+          ],
+          "pop": 8800,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

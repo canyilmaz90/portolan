@@ -1,0 +1,129 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "sis",
+  "name": "Sis",
+  "holder": "mamluks",
+  "capital": "kozan",
+  "counties": [
+    {
+      "id": "sis",
+      "name": "Sis",
+      "terrain": "plains",
+      "capital": "kozan",
+      "towns": [
+        {
+          "id": "kozan",
+          "name": "Kozan",
+          "lonLat": [
+            35.8,
+            37.45
+          ],
+          "pop": 16400,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Sis, seat of Armenian princes in the foothills"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "anavarza",
+          "name": "Anavarza",
+          "kind": "built",
+          "lonLat": [
+            35.9,
+            37.26
+          ],
+          "note": "Anazarbus, a great ruined Cilician city"
+        }
+      ]
+    },
+    {
+      "id": "ayas",
+      "name": "Ayas",
+      "terrain": "plains",
+      "capital": "yumurtalik",
+      "towns": [
+        {
+          "id": "yumurtalik",
+          "name": "Yumurtalık",
+          "lonLat": [
+            35.775,
+            36.77
+          ],
+          "pop": 8200,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Ayas, the Gulf of Alexandretta's harbor"
+        }
+      ]
+    },
+    {
+      "id": "hamdun",
+      "name": "Tell Hamdun",
+      "terrain": "plains",
+      "capital": "osmaniye",
+      "towns": [
+        {
+          "id": "osmaniye",
+          "name": "Osmaniye",
+          "lonLat": [
+            36.25,
+            37.07
+          ],
+          "pop": 12300,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "bahce",
+          "name": "Bahçe",
+          "lonLat": [
+            36.58,
+            37.2
+          ],
+          "pop": 8200,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "The Amanus pass toward Aleppo"
+        }
+      ]
+    }
+  ]
+}

@@ -6,6 +6,67 @@
   "capital": "kayseri",
   "counties": [
     {
+      "id": "kayseri",
+      "name": "Kayseri",
+      "terrain": "plateau",
+      "capital": "kayseri",
+      "towns": [
+        {
+          "id": "kayseri",
+          "name": "Kayseri",
+          "lonLat": [
+            35.48,
+            38.73
+          ],
+          "pop": 42600,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "wool",
+              "richness": 3
+            }
+          ],
+          "note": "Caesarea of Cappadocia, a great city of the Byzantine eastern army"
+        },
+        {
+          "id": "incesu",
+          "name": "İncesu",
+          "lonLat": [
+            35.18,
+            38.63
+          ],
+          "pop": 10700,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 1
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "kultepe",
+          "name": "Kültepe",
+          "kind": "built",
+          "lonLat": [
+            35.63,
+            38.85
+          ],
+          "note": "Kanesh, an ancient Assyrian merchant colony, now a mound"
+        }
+      ]
+    },
+    {
       "id": "develi",
       "name": "Develi",
       "terrain": "plateau",
@@ -86,80 +147,19 @@
       ]
     },
     {
-      "id": "kayseri",
-      "name": "Kayseri",
+      "id": "sarioglan",
+      "name": "Sarıoğlan",
       "terrain": "plateau",
-      "capital": "kayseri",
+      "capital": "sarioglan",
       "towns": [
         {
-          "id": "kayseri",
-          "name": "Kayseri",
+          "id": "sarioglan",
+          "name": "Sarıoğlan",
           "lonLat": [
-            35.48,
-            38.73
+            35.97,
+            39.08
           ],
-          "pop": 42600,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "wool",
-              "richness": 3
-            }
-          ],
-          "note": "Caesarea of Cappadocia, a great city of the Byzantine eastern army"
-        },
-        {
-          "id": "incesu",
-          "name": "İncesu",
-          "lonLat": [
-            35.18,
-            38.63
-          ],
-          "pop": 10700,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 1
-            }
-          ]
-        }
-      ],
-      "landmarks": [
-        {
-          "id": "kultepe",
-          "name": "Kültepe",
-          "kind": "built",
-          "lonLat": [
-            35.63,
-            38.85
-          ],
-          "note": "Kanesh, an ancient Assyrian merchant colony, now a mound"
-        }
-      ]
-    },
-    {
-      "id": "pinarbasi",
-      "name": "Pınarbaşı",
-      "terrain": "plateau",
-      "capital": "pinarbasi",
-      "towns": [
-        {
-          "id": "pinarbasi",
-          "name": "Pınarbaşı",
-          "lonLat": [
-            36.39,
-            38.72
-          ],
-          "pop": 10700,
+          "pop": 4000,
           "slots": 2,
           "resources": [
             {
@@ -168,12 +168,11 @@
             },
             {
               "id": "grain",
-              "richness": 1
+              "richness": 2
             }
           ]
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

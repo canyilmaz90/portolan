@@ -1,0 +1,442 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "trabzon",
+  "name": "Trabzon",
+  "holder": "ottomans",
+  "capital": "trabzon",
+  "counties": [
+    {
+      "id": "trabzon",
+      "name": "Trabzon",
+      "terrain": "mountains",
+      "capital": "trabzon",
+      "towns": [
+        {
+          "id": "trabzon",
+          "name": "Trabzon",
+          "lonLat": [
+            39.72,
+            41
+          ],
+          "pop": 34400,
+          "slots": 6,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Trebizond, the eastern empire's Black Sea harbor, seat of the duke of Chaldia"
+        },
+        {
+          "id": "akcaabat",
+          "name": "Akçaabat",
+          "lonLat": [
+            39.58,
+            41.02
+          ],
+          "pop": 9800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Platana, a small harbor"
+        },
+        {
+          "id": "macka",
+          "name": "Maçka",
+          "lonLat": [
+            39.61,
+            40.81
+          ],
+          "pop": 9800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Below Sumela monastery"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "sumela-monastery",
+          "name": "Sumela Monastery",
+          "kind": "built",
+          "lonLat": [
+            39.66,
+            40.69
+          ],
+          "note": "A cliffside monastery of the Virgin, founded in the 4th century"
+        }
+      ]
+    },
+    {
+      "id": "canca",
+      "name": "Canca",
+      "terrain": "mountains",
+      "capital": "gumushane",
+      "towns": [
+        {
+          "id": "gumushane",
+          "name": "Gümüşhane",
+          "lonLat": [
+            39.48,
+            40.46
+          ],
+          "pop": 11700,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "silver",
+              "richness": 3
+            },
+            {
+              "id": "copper",
+              "richness": 2
+            }
+          ],
+          "note": "Argyroupolis, a silver-mining town"
+        },
+        {
+          "id": "torul",
+          "name": "Torul",
+          "lonLat": [
+            39.29,
+            40.55
+          ],
+          "pop": 7900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "silver",
+              "richness": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "giresun",
+      "name": "Giresun",
+      "terrain": "mountains",
+      "capital": "giresun",
+      "towns": [
+        {
+          "id": "giresun",
+          "name": "Giresun",
+          "lonLat": [
+            38.39,
+            40.91
+          ],
+          "pop": 14800,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Kerasous, whose cherries the Romans carried west"
+        },
+        {
+          "id": "bulancak",
+          "name": "Bulancak",
+          "lonLat": [
+            38.23,
+            40.94
+          ],
+          "pop": 9800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rize",
+      "name": "Rize",
+      "terrain": "mountains",
+      "capital": "rize",
+      "towns": [
+        {
+          "id": "rize",
+          "name": "Rize",
+          "lonLat": [
+            40.52,
+            41.02
+          ],
+          "pop": 11700,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "A village where tea will one day grow"
+        },
+        {
+          "id": "cayeli",
+          "name": "Çayeli",
+          "lonLat": [
+            40.73,
+            41.09
+          ],
+          "pop": 7900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Copper in the hills"
+        },
+        {
+          "id": "ardesen",
+          "name": "Ardeşen",
+          "lonLat": [
+            40.99,
+            41.19
+          ],
+          "pop": 7900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "camlihemsin",
+          "name": "Çamlıhemşin",
+          "lonLat": [
+            40.99,
+            41.04
+          ],
+          "pop": 7900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Hamshen, Armenian highland villages"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "firtina-valley",
+          "name": "Fırtına Valley",
+          "kind": "natural",
+          "lonLat": [
+            41,
+            40.95
+          ],
+          "note": "A river gorge full of stone bridges and highland pastures"
+        }
+      ]
+    },
+    {
+      "id": "surmene",
+      "name": "Sürmene",
+      "terrain": "mountains",
+      "capital": "surmene",
+      "towns": [
+        {
+          "id": "surmene",
+          "name": "Sürmene",
+          "lonLat": [
+            40.12,
+            40.91
+          ],
+          "pop": 7900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Shipbuilding"
+        },
+        {
+          "id": "caykara",
+          "name": "Çaykara",
+          "lonLat": [
+            40.23,
+            40.63
+          ],
+          "pop": 6000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "uzungol",
+          "name": "Uzungöl",
+          "kind": "natural",
+          "lonLat": [
+            40.29,
+            40.62
+          ],
+          "note": "A highland lake dammed by a landslide"
+        }
+      ]
+    },
+    {
+      "id": "tirebolu",
+      "name": "Tirebolu",
+      "terrain": "mountains",
+      "capital": "tirebolu",
+      "towns": [
+        {
+          "id": "tirebolu",
+          "name": "Tirebolu",
+          "lonLat": [
+            38.81,
+            41.005
+          ],
+          "pop": 9800,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "Tripolis"
+        },
+        {
+          "id": "espiye",
+          "name": "Espiye",
+          "lonLat": [
+            38.71,
+            40.95
+          ],
+          "pop": 7900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vakfikebir",
+      "name": "Vakfıkebir",
+      "terrain": "mountains",
+      "capital": "vakfikebir",
+      "towns": [
+        {
+          "id": "vakfikebir",
+          "name": "Vakfıkebir",
+          "lonLat": [
+            39.28,
+            41.05
+          ],
+          "pop": 7900,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fruit",
+              "richness": 2
+            },
+            {
+              "id": "fish",
+              "richness": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

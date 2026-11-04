@@ -1,0 +1,66 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "beysehir",
+  "name": "Beyşehir",
+  "holder": "ottomans",
+  "capital": "beysehir",
+  "counties": [
+    {
+      "id": "beysehir",
+      "name": "Beyşehir",
+      "terrain": "steppe",
+      "capital": "beysehir",
+      "towns": [
+        {
+          "id": "beysehir",
+          "name": "Beyşehir",
+          "lonLat": [
+            31.73,
+            37.68
+          ],
+          "pop": 12000,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "timber",
+              "richness": 2
+            }
+          ],
+          "note": "On its lake"
+        }
+      ]
+    },
+    {
+      "id": "seydisehir",
+      "name": "Seydişehir",
+      "terrain": "mountains",
+      "capital": "seydisehir",
+      "towns": [
+        {
+          "id": "seydisehir",
+          "name": "Seydişehir",
+          "lonLat": [
+            31.85,
+            37.42
+          ],
+          "pop": 7000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

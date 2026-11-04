@@ -1,154 +1,10 @@
 {
   "$schema": "../../../schemas/province.schema.json",
-  "id": "germiyan",
-  "name": "Germiyan",
+  "id": "kutahya",
+  "name": "Kütahya",
   "holder": "ottomans",
-  "capital": "afyon",
+  "capital": "kutahya",
   "counties": [
-    {
-      "id": "afyonkarahisar",
-      "name": "Afyonkarahisar",
-      "terrain": "plateau",
-      "capital": "afyon",
-      "towns": [
-        {
-          "id": "afyon",
-          "name": "Afyonkarahisar",
-          "lonLat": [
-            30.54,
-            38.76
-          ],
-          "pop": 20800,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ],
-          "note": "Akroinon, a fortress on a volcanic crag"
-        },
-        {
-          "id": "dinar",
-          "name": "Dinar",
-          "lonLat": [
-            30.17,
-            38.06
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Apamea Kelainai at the source of the Meander"
-        },
-        {
-          "id": "bolvadin",
-          "name": "Bolvadin",
-          "lonLat": [
-            31.05,
-            38.71
-          ],
-          "pop": 12600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "iscehisar",
-          "name": "İscehisar",
-          "lonLat": [
-            30.75,
-            38.86
-          ],
-          "pop": 10400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "marble",
-              "richness": 3
-            },
-            {
-              "id": "stone",
-              "richness": 2
-            }
-          ],
-          "note": "Quarries of white marble"
-        },
-        {
-          "id": "sandikli",
-          "name": "Sandıklı",
-          "lonLat": [
-            30.27,
-            38.47
-          ],
-          "pop": 10400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Hot springs"
-        },
-        {
-          "id": "emirdag",
-          "name": "Emirdağ",
-          "lonLat": [
-            31.15,
-            39.02
-          ],
-          "pop": 10400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 3
-            }
-          ]
-        }
-      ],
-      "landmarks": [
-        {
-          "id": "afyon-fortress",
-          "name": "Afyon fortress",
-          "kind": "built",
-          "lonLat": [
-            30.54,
-            38.75
-          ],
-          "note": "Walls and towers on a volcanic rock"
-        }
-      ]
-    },
     {
       "id": "kutahya",
       "name": "Kütahya",
@@ -175,28 +31,138 @@
             }
           ],
           "note": "Kotyaion, a fortified provincial town"
-        },
+        }
+      ],
+      "landmarks": [
         {
-          "id": "tavsanli",
-          "name": "Tavşanlı",
+          "id": "aizanoi",
+          "name": "Temple of Zeus at Aizanoi",
+          "kind": "built",
           "lonLat": [
-            29.5,
-            39.54
+            29.6,
+            39.19
           ],
-          "pop": 12600,
+          "note": "Roman temple on the Rhyndacus, in ruins"
+        }
+      ]
+    },
+    {
+      "id": "isikli",
+      "name": "Işıklı",
+      "terrain": "hills",
+      "capital": "civril",
+      "towns": [
+        {
+          "id": "civril",
+          "name": "Çivril",
+          "lonLat": [
+            29.74,
+            38.3
+          ],
+          "pop": 15800,
           "slots": 3,
           "resources": [
             {
-              "id": "coal",
+              "id": "grain",
               "richness": 3
             },
             {
-              "id": "grain",
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ladik",
+      "name": "Lâdik",
+      "terrain": "hills",
+      "capital": "denizli",
+      "towns": [
+        {
+          "id": "denizli",
+          "name": "Denizli",
+          "lonLat": [
+            29.09,
+            37.78
+          ],
+          "pop": 28400,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "wool",
+              "richness": 3
+            },
+            {
+              "id": "cotton",
               "richness": 2
             }
           ],
-          "note": "Coal under the hills, of no use for centuries yet"
+          "note": "By the ruins of Laodicea"
         },
+        {
+          "id": "buldan",
+          "name": "Buldan",
+          "lonLat": [
+            28.83,
+            38.05
+          ],
+          "pop": 9500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "cotton",
+              "richness": 2
+            },
+            {
+              "id": "wool",
+              "richness": 2
+            }
+          ],
+          "note": "Looms in every house"
+        },
+        {
+          "id": "honaz",
+          "name": "Honaz",
+          "lonLat": [
+            29.26,
+            37.76
+          ],
+          "pop": 6300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 3
+            },
+            {
+              "id": "marble",
+              "richness": 2
+            }
+          ],
+          "note": "Chonae, under Mount Cadmus"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "hierapolis-pamukkale",
+          "name": "Hierapolis and the Pamukkale terraces",
+          "kind": "natural",
+          "lonLat": [
+            29.12,
+            37.92
+          ],
+          "note": "White travertine pools below the ruins of Hierapolis"
+        }
+      ]
+    },
+    {
+      "id": "simav",
+      "name": "Simav",
+      "terrain": "hills",
+      "capital": "simav",
+      "towns": [
         {
           "id": "gediz",
           "name": "Gediz",
@@ -238,6 +204,63 @@
             }
           ],
           "note": "Hot springs and pine forests"
+        }
+      ]
+    },
+    {
+      "id": "tavas",
+      "name": "Tavas",
+      "terrain": "hills",
+      "capital": "acipayam",
+      "towns": [
+        {
+          "id": "acipayam",
+          "name": "Acıpayam",
+          "lonLat": [
+            29.35,
+            37.43
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 3
+            },
+            {
+              "id": "stone",
+              "richness": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tavsanli",
+      "name": "Tavşanlı",
+      "terrain": "hills",
+      "capital": "tavsanli",
+      "towns": [
+        {
+          "id": "tavsanli",
+          "name": "Tavşanlı",
+          "lonLat": [
+            29.5,
+            39.54
+          ],
+          "pop": 12600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "coal",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Coal under the hills, of no use for centuries yet"
         },
         {
           "id": "emet",
@@ -278,18 +301,6 @@
               "richness": 2
             }
           ]
-        }
-      ],
-      "landmarks": [
-        {
-          "id": "aizanoi",
-          "name": "Temple of Zeus at Aizanoi",
-          "kind": "built",
-          "lonLat": [
-            29.6,
-            39.19
-          ],
-          "note": "Roman temple on the Rhyndacus, in ruins"
         }
       ]
     },
@@ -360,8 +371,7 @@
             }
           ]
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

@@ -1,0 +1,272 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "kars",
+  "name": "Kars",
+  "holder": "aq-qoyunlu",
+  "capital": "kars",
+  "counties": [
+    {
+      "id": "kars",
+      "name": "Kars",
+      "terrain": "plateau",
+      "capital": "kars",
+      "towns": [
+        {
+          "id": "ani",
+          "name": "Ani",
+          "lonLat": [
+            43.57,
+            40.51
+          ],
+          "pop": 40100,
+          "slots": 6,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "silk",
+              "richness": 1
+            }
+          ],
+          "note": "Ani, capital of the Armenian Bagratids, city of a thousand churches"
+        },
+        {
+          "id": "kars",
+          "name": "Kars",
+          "lonLat": [
+            43.09,
+            40.6
+          ],
+          "pop": 20200,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Capital of the Bagratid kingdom of Vanand"
+        },
+        {
+          "id": "sarikamis",
+          "name": "Sarıkamış",
+          "lonLat": [
+            42.58,
+            40.33
+          ],
+          "pop": 5400,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ],
+          "note": "Pine forests"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "ani-cathedral",
+          "name": "Ani Cathedral",
+          "kind": "built",
+          "lonLat": [
+            43.571,
+            40.508
+          ],
+          "note": "Trdat's great church, begun in 989"
+        },
+        {
+          "id": "ani-walls",
+          "name": "Walls of Ani",
+          "kind": "built",
+          "lonLat": [
+            43.57,
+            40.51
+          ],
+          "note": "Smbat II's double walls across the neck of the city"
+        }
+      ]
+    },
+    {
+      "id": "kagizman",
+      "name": "Kağızman",
+      "terrain": "plateau",
+      "capital": "kagizman",
+      "towns": [
+        {
+          "id": "kagizman",
+          "name": "Kağızman",
+          "lonLat": [
+            43.12,
+            40.14
+          ],
+          "pop": 7900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "digor",
+          "name": "Digor",
+          "lonLat": [
+            43.41,
+            40.38
+          ],
+          "pop": 6600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shuregel",
+      "name": "Şüregel",
+      "terrain": "hills",
+      "capital": "gyumri",
+      "towns": [
+        {
+          "id": "gyumri",
+          "name": "Gyumri",
+          "lonLat": [
+            43.85,
+            40.79
+          ],
+          "pop": 23700,
+          "slots": 4,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ],
+          "note": "Kumayri, a village on the Shirak plain near Ani"
+        },
+        {
+          "id": "artik",
+          "name": "Artik",
+          "lonLat": [
+            43.99,
+            40.62
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "stone",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Tuff quarries"
+        },
+        {
+          "id": "shirakavan",
+          "name": "Shirakavan",
+          "lonLat": [
+            43.89,
+            40.89
+          ],
+          "pop": 14200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 3
+            }
+          ]
+        },
+        {
+          "id": "maralik",
+          "name": "Maralik",
+          "lonLat": [
+            43.87,
+            40.57
+          ],
+          "pop": 14200,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "arpacay",
+          "name": "Arpaçay",
+          "lonLat": [
+            43.33,
+            40.85
+          ],
+          "pop": 6600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "marmashen",
+          "name": "Marmashen Monastery",
+          "kind": "built",
+          "lonLat": [
+            43.85,
+            40.68
+          ],
+          "note": "Built 988-1029 on the Akhurian"
+        }
+      ]
+    }
+  ]
+}

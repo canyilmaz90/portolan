@@ -1,0 +1,140 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "gelibolu",
+  "name": "Gelibolu",
+  "holder": "ottomans",
+  "capital": "gelibolu",
+  "counties": [
+    {
+      "id": "gelibolu",
+      "name": "Gelibolu",
+      "terrain": "hills",
+      "capital": "gelibolu",
+      "towns": [
+        {
+          "id": "gelibolu",
+          "name": "Gelibolu",
+          "lonLat": [
+            26.665,
+            40.42
+          ],
+          "pop": 12600,
+          "slots": 3,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 1
+            }
+          ],
+          "note": "Gallipoli"
+        }
+      ]
+    },
+    {
+      "id": "kesan",
+      "name": "Keşan",
+      "terrain": "plains",
+      "capital": "kesan",
+      "towns": [
+        {
+          "id": "kesan",
+          "name": "Keşan",
+          "lonLat": [
+            26.63,
+            40.86
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wool",
+              "richness": 1
+            }
+          ]
+        },
+        {
+          "id": "enez",
+          "name": "Enez",
+          "lonLat": [
+            26.08,
+            40.72
+          ],
+          "pop": 12600,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 3
+            },
+            {
+              "id": "salt",
+              "richness": 2
+            }
+          ],
+          "note": "Ainos, at the Maritsa's mouth"
+        }
+      ]
+    },
+    {
+      "id": "rodoscuk",
+      "name": "Rodoscuk",
+      "terrain": "plains",
+      "capital": "tekirdag",
+      "towns": [
+        {
+          "id": "tekirdag",
+          "name": "Tekirdağ",
+          "lonLat": [
+            27.5,
+            40.99
+          ],
+          "pop": 28400,
+          "slots": 4,
+          "port": true,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Rhaedestus"
+        },
+        {
+          "id": "sarkoy",
+          "name": "Şarköy",
+          "lonLat": [
+            27.11,
+            40.62
+          ],
+          "pop": 9500,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

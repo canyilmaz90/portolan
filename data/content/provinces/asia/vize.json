@@ -1,0 +1,161 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "vize",
+  "name": "Vize",
+  "holder": "ottomans",
+  "capital": "vize",
+  "counties": [
+    {
+      "id": "vize",
+      "name": "Vize",
+      "terrain": "forest",
+      "capital": "vize",
+      "towns": [
+        {
+          "id": "vize",
+          "name": "Vize",
+          "lonLat": [
+            27.77,
+            41.57
+          ],
+          "pop": 9500,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 3
+            },
+            {
+              "id": "iron",
+              "richness": 2
+            }
+          ],
+          "note": "Bizye, in the Strandzha's foothills"
+        },
+        {
+          "id": "demirkoy",
+          "name": "Demirköy",
+          "lonLat": [
+            27.77,
+            41.82
+          ],
+          "pop": 6300,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "iron",
+              "richness": 3
+            },
+            {
+              "id": "timber",
+              "richness": 3
+            }
+          ],
+          "note": "Iron worked in the forest"
+        }
+      ]
+    },
+    {
+      "id": "burgaz",
+      "name": "Burgaz",
+      "terrain": "forest",
+      "capital": "luleburgaz",
+      "towns": [
+        {
+          "id": "luleburgaz",
+          "name": "Lüleburgaz",
+          "lonLat": [
+            27.35,
+            41.4
+          ],
+          "pop": 9500,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kirk-kilise",
+      "name": "Kırk Kilise",
+      "terrain": "forest",
+      "capital": "kirklareli",
+      "towns": [
+        {
+          "id": "kirklareli",
+          "name": "Kırklareli",
+          "lonLat": [
+            27.22,
+            41.73
+          ],
+          "pop": 18900,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "livestock",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "corlu",
+      "name": "Çorlu",
+      "terrain": "plains",
+      "capital": "corlu",
+      "towns": [
+        {
+          "id": "corlu",
+          "name": "Çorlu",
+          "lonLat": [
+            27.8,
+            41.16
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        },
+        {
+          "id": "marmara-ereglisi",
+          "name": "Marmara Ereğlisi",
+          "lonLat": [
+            27.95,
+            40.99
+          ],
+          "pop": 9500,
+          "slots": 2,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 1
+            }
+          ],
+          "note": "Heraclea"
+        }
+      ]
+    }
+  ]
+}

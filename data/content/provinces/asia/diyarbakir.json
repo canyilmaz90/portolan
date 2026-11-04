@@ -3,134 +3,11 @@
   "id": "diyarbakir",
   "name": "Diyarbakır",
   "holder": "aq-qoyunlu",
-  "capital": "mardin",
+  "capital": "diyarbakir",
   "counties": [
     {
-      "id": "batman",
-      "name": "Batman",
-      "terrain": "hills",
-      "capital": "batman",
-      "towns": [
-        {
-          "id": "hasankeyf",
-          "name": "Hasankeyf",
-          "lonLat": [
-            41.41,
-            37.71
-          ],
-          "pop": 18900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "stone",
-              "richness": 2
-            },
-            {
-              "id": "fish",
-              "richness": 1
-            }
-          ],
-          "note": "Hisn Kayfa, a cave city above the Tigris"
-        },
-        {
-          "id": "batman",
-          "name": "Batman",
-          "lonLat": [
-            41.13,
-            37.88
-          ],
-          "pop": 11400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "petroleum",
-              "richness": 3
-            }
-          ],
-          "note": "A village by the Batman river; oil sleeps under the hills"
-        },
-        {
-          "id": "kozluk",
-          "name": "Kozluk",
-          "lonLat": [
-            41.49,
-            38.19
-          ],
-          "pop": 9500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "gercus",
-          "name": "Gercüş",
-          "lonLat": [
-            41.4,
-            37.58
-          ],
-          "pop": 9500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Syriac villages of the Tur Abdin edge"
-        },
-        {
-          "id": "sason",
-          "name": "Sason",
-          "lonLat": [
-            41.43,
-            38.33
-          ],
-          "pop": 7600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "livestock",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        }
-      ],
-      "landmarks": [
-        {
-          "id": "hasankeyf-caves",
-          "name": "Hasankeyf caves and citadel",
-          "kind": "built",
-          "lonLat": [
-            41.41,
-            37.71
-          ],
-          "note": "Thousands of rock dwellings cut into the Tigris cliffs"
-        }
-      ]
-    },
-    {
-      "id": "diyarbakir",
-      "name": "Diyarbakır",
+      "id": "amid",
+      "name": "Âmid",
       "terrain": "plateau",
       "capital": "diyarbakir",
       "towns": [
@@ -156,27 +33,6 @@
           "note": "Amid, black-walled capital of the Marwanid emirs"
         },
         {
-          "id": "silvan",
-          "name": "Silvan",
-          "lonLat": [
-            41,
-            38.14
-          ],
-          "pop": 28700,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ],
-          "note": "Mayyafariqin, the Marwanids' rich second city"
-        },
-        {
           "id": "bismil",
           "name": "Bismil",
           "lonLat": [
@@ -192,26 +48,6 @@
             },
             {
               "id": "cotton",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "lice",
-          "name": "Lice",
-          "lonLat": [
-            40.65,
-            38.44
-          ],
-          "pop": 7600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
               "richness": 2
             }
           ]
@@ -247,6 +83,26 @@
       "capital": "ergani",
       "towns": [
         {
+          "id": "maden",
+          "name": "Maden",
+          "lonLat": [
+            39.67,
+            38.39
+          ],
+          "pop": 11000,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "copper",
+              "richness": 3
+            },
+            {
+              "id": "silver",
+              "richness": 1
+            }
+          ]
+        },
+        {
           "id": "ergani",
           "name": "Ergani",
           "lonLat": [
@@ -266,7 +122,64 @@
             }
           ],
           "note": "The Ergani copper mines"
+        }
+      ]
+    },
+    {
+      "id": "meyyafarikin",
+      "name": "Meyyafarikin",
+      "terrain": "plateau",
+      "capital": "silvan",
+      "towns": [
+        {
+          "id": "silvan",
+          "name": "Silvan",
+          "lonLat": [
+            41,
+            38.14
+          ],
+          "pop": 28700,
+          "slots": 5,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 2
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ],
+          "note": "Mayyafariqin, the Marwanids' rich second city"
         },
+        {
+          "id": "lice",
+          "name": "Lice",
+          "lonLat": [
+            40.65,
+            38.44
+          ],
+          "pop": 7600,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "timber",
+              "richness": 2
+            },
+            {
+              "id": "livestock",
+              "richness": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cermik",
+      "name": "Çermik",
+      "terrain": "plateau",
+      "capital": "cermik",
+      "towns": [
         {
           "id": "cermik",
           "name": "Çermik",
@@ -287,312 +200,7 @@
             }
           ]
         }
-      ],
-      "landmarks": []
-    },
-    {
-      "id": "mardin",
-      "name": "Mardin",
-      "terrain": "hills",
-      "capital": "mardin",
-      "towns": [
-        {
-          "id": "mardin",
-          "name": "Mardin",
-          "lonLat": [
-            40.74,
-            37.31
-          ],
-          "pop": 24000,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "A hill fortress above the Mesopotamian plain"
-        },
-        {
-          "id": "midyat",
-          "name": "Midyat",
-          "lonLat": [
-            41.34,
-            37.42
-          ],
-          "pop": 17000,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "olive-oil",
-              "richness": 1
-            }
-          ],
-          "note": "Heart of the Syriac monasteries of Tur Abdin"
-        },
-        {
-          "id": "nusaybin",
-          "name": "Nusaybin",
-          "lonLat": [
-            41.22,
-            37.07
-          ],
-          "pop": 14200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 1
-            }
-          ],
-          "note": "Nisibis, an ancient school town on the border"
-        },
-        {
-          "id": "kiziltepe",
-          "name": "Kızıltepe",
-          "lonLat": [
-            40.58,
-            37.19
-          ],
-          "pop": 14200,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "derik",
-          "name": "Derik",
-          "lonLat": [
-            40.27,
-            37.37
-          ],
-          "pop": 9500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "savur",
-          "name": "Savur",
-          "lonLat": [
-            40.89,
-            37.54
-          ],
-          "pop": 7600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "wine",
-              "richness": 1
-            }
-          ]
-        }
-      ],
-      "landmarks": [
-        {
-          "id": "mor-gabriel",
-          "name": "Mor Gabriel Monastery",
-          "kind": "built",
-          "lonLat": [
-            41.5,
-            37.33
-          ],
-          "note": "Founded 397, one of the oldest Syriac monasteries"
-        },
-        {
-          "id": "dara",
-          "name": "Dara",
-          "kind": "built",
-          "lonLat": [
-            40.95,
-            37.18
-          ],
-          "note": "Justinian's ruined fortress city on the Persian frontier"
-        }
       ]
-    },
-    {
-      "id": "siverek",
-      "name": "Siverek",
-      "terrain": "plains",
-      "capital": "siverek",
-      "towns": [
-        {
-          "id": "siverek",
-          "name": "Siverek",
-          "lonLat": [
-            39.31,
-            37.76
-          ],
-          "pop": 11400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
-      ],
-      "landmarks": []
-    },
-    {
-      "id": "urfa",
-      "name": "Urfa",
-      "terrain": "plains",
-      "capital": "sanliurfa",
-      "towns": [
-        {
-          "id": "sanliurfa",
-          "name": "Şanlıurfa",
-          "lonLat": [
-            38.79,
-            37.16
-          ],
-          "pop": 28700,
-          "slots": 5,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 2
-            }
-          ],
-          "note": "Edessa, holy city of the Mandylion, its pools full of carp"
-        },
-        {
-          "id": "harran",
-          "name": "Harran",
-          "lonLat": [
-            39.03,
-            36.86
-          ],
-          "pop": 18900,
-          "slots": 4,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Carrhae, a pagan Sabian school town"
-        },
-        {
-          "id": "akcakale",
-          "name": "Akçakale",
-          "lonLat": [
-            38.95,
-            36.71
-          ],
-          "pop": 7600,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 1
-            }
-          ]
-        }
-      ],
-      "landmarks": [
-        {
-          "id": "gobeklitepe",
-          "name": "Göbekli Tepe",
-          "kind": "built",
-          "lonLat": [
-            38.92,
-            37.22
-          ],
-          "note": "A buried hilltop of carved stone pillars, forgotten"
-        },
-        {
-          "id": "pool-of-abraham",
-          "name": "Pool of Abraham",
-          "kind": "built",
-          "lonLat": [
-            38.78,
-            37.15
-          ],
-          "note": "Sacred carp pools under the citadel"
-        }
-      ]
-    },
-    {
-      "id": "viransehir",
-      "name": "Viranşehir",
-      "terrain": "plains",
-      "capital": "viransehir",
-      "towns": [
-        {
-          "id": "viransehir",
-          "name": "Viranşehir",
-          "lonLat": [
-            39.76,
-            37.23
-          ],
-          "pop": 11400,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "cotton",
-              "richness": 1
-            }
-          ],
-          "note": "Constantina, now half-ruined"
-        }
-      ],
-      "landmarks": []
     }
   ]
 }

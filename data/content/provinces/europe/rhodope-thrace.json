@@ -6,23 +6,65 @@
   "capital": "plovdiv",
   "counties": [
     {
-      "id": "evros",
-      "name": "Evros",
-      "terrain": "hills",
-      "capital": "didymoteicho",
+      "id": "plovdiv",
+      "name": "Plovdiv",
+      "terrain": "plains",
+      "capital": "plovdiv",
       "towns": [
         {
-          "id": "didymoteicho",
-          "name": "Didymoteicho",
+          "id": "plovdiv",
+          "name": "Plovdiv",
           "lonLat": [
-            26.5,
-            41.35
+            24.75,
+            42.15
           ],
-          "pop": 10900,
-          "slots": 3,
+          "pop": 60800,
+          "slots": 6,
           "resources": [
             {
               "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "wine",
+              "richness": 2
+            }
+          ],
+          "note": "Philippopolis, Thrace's Byzantine and Bulgarian city on the Maritsa"
+        },
+        {
+          "id": "asenovgrad",
+          "name": "Asenovgrad",
+          "lonLat": [
+            24.88,
+            41.99
+          ],
+          "pop": 9100,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "wine",
+              "richness": 3
+            },
+            {
+              "id": "grain",
+              "richness": 2
+            }
+          ],
+          "note": "Stenimachos fortress"
+        },
+        {
+          "id": "karlovo",
+          "name": "Karlovo",
+          "lonLat": [
+            24.81,
+            42.64
+          ],
+          "pop": 7900,
+          "slots": 2,
+          "resources": [
+            {
+              "id": "fruit",
               "richness": 3
             },
             {
@@ -30,8 +72,16 @@
               "richness": 2
             }
           ],
-          "note": "Fortified town on the Evros"
-        },
+          "note": "Rose valley"
+        }
+      ]
+    },
+    {
+      "id": "evros",
+      "name": "Evros",
+      "terrain": "hills",
+      "capital": "alexandroupoli",
+      "towns": [
         {
           "id": "alexandroupoli",
           "name": "Alexandroupoli",
@@ -54,14 +104,13 @@
           ],
           "note": "Dedeagach coast"
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "haskovo",
       "name": "Haskovo",
       "terrain": "mountains",
-      "capital": "kardzhali",
+      "capital": "haskovo",
       "towns": [
         {
           "id": "haskovo",
@@ -147,8 +196,7 @@
           ],
           "note": "Maritsa road"
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "kavala",
@@ -305,8 +353,7 @@
           ],
           "note": "Maroneia's vines"
         }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "pazardzhik",
@@ -377,80 +424,7 @@
           ],
           "note": "Rhodope foothills"
         }
-      ],
-      "landmarks": []
-    },
-    {
-      "id": "plovdiv",
-      "name": "Plovdiv",
-      "terrain": "plains",
-      "capital": "plovdiv",
-      "towns": [
-        {
-          "id": "plovdiv",
-          "name": "Plovdiv",
-          "lonLat": [
-            24.75,
-            42.15
-          ],
-          "pop": 60800,
-          "slots": 6,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "wine",
-              "richness": 2
-            }
-          ],
-          "note": "Philippopolis, Thrace's Byzantine and Bulgarian city on the Maritsa"
-        },
-        {
-          "id": "asenovgrad",
-          "name": "Asenovgrad",
-          "lonLat": [
-            24.88,
-            41.99
-          ],
-          "pop": 9100,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "wine",
-              "richness": 3
-            },
-            {
-              "id": "grain",
-              "richness": 2
-            }
-          ],
-          "note": "Stenimachos fortress"
-        },
-        {
-          "id": "karlovo",
-          "name": "Karlovo",
-          "lonLat": [
-            24.81,
-            42.64
-          ],
-          "pop": 7900,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "fruit",
-              "richness": 3
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Rose valley"
-        }
-      ],
-      "landmarks": []
+      ]
     },
     {
       "id": "smolyan",
@@ -500,8 +474,7 @@
           ],
           "note": "Lead and silver mines"
         }
-      ],
-      "landmarks": []
+      ]
     }
   ]
 }

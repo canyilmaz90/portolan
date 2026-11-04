@@ -6,8 +6,89 @@
   "capital": "samsun",
   "counties": [
     {
+      "id": "samsun",
+      "name": "Samsun",
+      "terrain": "hills",
+      "capital": "samsun",
+      "towns": [
+        {
+          "id": "samsun",
+          "name": "Samsun",
+          "lonLat": [
+            36.33,
+            41.29
+          ],
+          "pop": 23000,
+          "slots": 5,
+          "port": true,
+          "resources": [
+            {
+              "id": "fish",
+              "richness": 2
+            },
+            {
+              "id": "grain",
+              "richness": 3
+            }
+          ],
+          "note": "Amisos, a harbor for the Pontic trade"
+        }
+      ]
+    },
+    {
+      "id": "bafra",
+      "name": "Bafra",
+      "terrain": "hills",
+      "capital": "bafra",
+      "towns": [
+        {
+          "id": "bafra",
+          "name": "Bafra",
+          "lonLat": [
+            35.91,
+            41.57
+          ],
+          "pop": 15800,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fish",
+              "richness": 2
+            }
+          ],
+          "note": "Kızılırmak delta fields"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "cape-ince",
+          "name": "İnce Burun",
+          "kind": "natural",
+          "lonLat": [
+            35.18,
+            42.04
+          ],
+          "note": "The northernmost point of Anatolia"
+        },
+        {
+          "id": "bafra-delta",
+          "name": "Kızılırmak delta lakes",
+          "kind": "natural",
+          "lonLat": [
+            35.95,
+            41.64
+          ],
+          "note": "Marshes and lagoons that millions of birds winter in"
+        }
+      ]
+    },
+    {
       "id": "ordu",
-      "name": "Ordu",
+      "name": "Bayramlı",
       "terrain": "mountains",
       "capital": "ordu",
       "towns": [
@@ -32,7 +113,43 @@
             }
           ],
           "note": "Kotyora, among hazel groves"
-        },
+        }
+      ]
+    },
+    {
+      "id": "carsamba",
+      "name": "Çarşamba",
+      "terrain": "hills",
+      "capital": "carsamba",
+      "towns": [
+        {
+          "id": "carsamba",
+          "name": "Çarşamba",
+          "lonLat": [
+            36.73,
+            41.2
+          ],
+          "pop": 12600,
+          "slots": 3,
+          "resources": [
+            {
+              "id": "grain",
+              "richness": 3
+            },
+            {
+              "id": "fruit",
+              "richness": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unye",
+      "name": "Ünye",
+      "terrain": "mountains",
+      "capital": "unye",
+      "towns": [
         {
           "id": "unye",
           "name": "Ünye",
@@ -75,151 +192,6 @@
               "richness": 2
             }
           ]
-        },
-        {
-          "id": "aybasti",
-          "name": "Aybastı",
-          "lonLat": [
-            37.8,
-            40.68
-          ],
-          "pop": 8500,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "timber",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ]
-        }
-      ],
-      "landmarks": []
-    },
-    {
-      "id": "samsun",
-      "name": "Samsun",
-      "terrain": "hills",
-      "capital": "samsun",
-      "towns": [
-        {
-          "id": "samsun",
-          "name": "Samsun",
-          "lonLat": [
-            36.33,
-            41.29
-          ],
-          "pop": 23000,
-          "slots": 5,
-          "port": true,
-          "resources": [
-            {
-              "id": "fish",
-              "richness": 2
-            },
-            {
-              "id": "grain",
-              "richness": 3
-            }
-          ],
-          "note": "Amisos, a harbor for the Pontic trade"
-        },
-        {
-          "id": "bafra",
-          "name": "Bafra",
-          "lonLat": [
-            35.91,
-            41.57
-          ],
-          "pop": 15800,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fish",
-              "richness": 2
-            }
-          ],
-          "note": "Kızılırmak delta fields"
-        },
-        {
-          "id": "carsamba",
-          "name": "Çarşamba",
-          "lonLat": [
-            36.73,
-            41.2
-          ],
-          "pop": 12600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 3
-            },
-            {
-              "id": "fruit",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "vezirkopru",
-          "name": "Vezirköprü",
-          "lonLat": [
-            35.46,
-            41.14
-          ],
-          "pop": 12600,
-          "slots": 3,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "timber",
-              "richness": 2
-            }
-          ]
-        },
-        {
-          "id": "havza",
-          "name": "Havza",
-          "lonLat": [
-            35.66,
-            40.97
-          ],
-          "pop": 10400,
-          "slots": 2,
-          "resources": [
-            {
-              "id": "grain",
-              "richness": 2
-            },
-            {
-              "id": "livestock",
-              "richness": 2
-            }
-          ],
-          "note": "Hot springs"
-        }
-      ],
-      "landmarks": [
-        {
-          "id": "bafra-delta",
-          "name": "Kızılırmak delta lakes",
-          "kind": "natural",
-          "lonLat": [
-            35.95,
-            41.64
-          ],
-          "note": "Marshes and lagoons that millions of birds winter in"
         }
       ]
     }
