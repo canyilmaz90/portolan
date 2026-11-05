@@ -29,6 +29,8 @@ signal peace_subjugate_toggled(on: bool)
 signal menu_pressed
 
 const PANE_WIDTH := 470.0
+## The least time between refreshing the realm's pane as days pass (ms).
+const REFRESH_MS := 2000
 const MARGIN := 12.0
 ## News slips kept, and how long each shows (seconds).
 const NEWS_LINES := 5
@@ -80,6 +82,9 @@ var _war_badge: TextureButton
 var _tabs := VBoxContainer.new()
 var _realm: Pane
 var _realm_tab := "overview"
+## When the realm's pane was last refreshed, and a hash of what it showed.
+var _realm_at := 0
+var _realm_seen := 0
 ## Whether the realm's pane opened because the player's own land was picked on the map (closing it then unpicks it).
 var _realm_by_pick := false
 var _side: Pane
@@ -220,6 +225,13 @@ func _lay_out() -> void:
 
 func _process(delta: float) -> void:
 	var screen := get_viewport_rect().size
+	# The panes keep their places: a page being rebuilt may stretch a pane for a moment, and a Control never shrinks
+	# back by itself.
+	var tall := screen.y - MARGIN * 2.0
+	if _side.size != Vector2(PANE_WIDTH, tall):
+		_side.size = Vector2(PANE_WIDTH, tall)
+	if _realm.size != Vector2(PANE_WIDTH, tall):
+		_realm.size = Vector2(PANE_WIDTH, tall)
 	# The news stands at the foot of the screen, right of the realm's pane when it's open.
 	var left := MARGIN + 176.0 + (PANE_WIDTH + MARGIN if _realm.visible else 0.0)
 	_news.position = Vector2(left, screen.y - MARGIN - _news.get_combined_minimum_size().y)
@@ -255,10 +267,16 @@ func set_player(info: Dictionary) -> void:
 	_war_badge.tooltip_text = "At war: %s" % ", ".join(Array(wars).map(func(w): return war_name.call(w)))
 
 
-## Shows the realm's pane again with what the sim reports now (as days pass), if it's open.
+## Shows the realm's pane again with what the sim reports now (as days pass), if it's open: at most every
+## REFRESH_MS, and only if what it shows has changed, since asking the sim and rebuilding the page take time.
 func refresh() -> void:
-	if _realm.visible and player:
-		_show_realm()
+	if not _realm.visible or not player or Time.get_ticks_msec() - _realm_at < REFRESH_MS:
+		return
+	_realm_at = Time.get_ticks_msec()
+	var info: Dictionary = realm_of.call(player)
+	var seen := info.hash() + _realm_tab.hash()
+	if seen != _realm_seen:
+		_show_realm(info)
 
 
 ## A slip of news at the foot of the screen, fading after a while: SimHost.take_messages' {text, icon, nation}, or text.
@@ -343,8 +361,12 @@ func show_tooltip(text: String, at: Vector2, nation := 0) -> void:
 	_tooltip.position = (at + Vector2(18, 20)).min(size - _tooltip.size - Vector2(4, 4))
 
 
-## Hides the side pane (nothing picked).
+## Hides the side pane (nothing picked), and the realm's pane if picking the player's own land opened it.
 func hide_panel() -> void:
+	if _realm_by_pick:
+		_realm_by_pick = false
+		_realm.visible = false
+		_tabs.visible = false
 	_side.visible = false
 	_side_kind = ""
 	_side_again = Callable()
@@ -387,19 +409,25 @@ func _close_realm() -> void:
 		close_pressed.emit()
 
 
-func _show_realm() -> void:
-	var info: Dictionary = realm_of.call(player)
+func _show_realm(info := {}) -> void:
+	if info.is_empty():
+		info = realm_of.call(player)
 	if info.is_empty():
 		return
-	for child in _tabs.get_children():
-		child.queue_free()
-	for t in REALM_TABS:
-		var symbol: String = info.religion.get("icon", t[1]) if t[0] == "faith" else t[1]
-		var medallion := Style.medallion(symbol, t[2], 58, t[0] == _realm_tab)
-		medallion.pressed.connect(func():
-			_realm_tab = t[0]
-			_show_realm())
-		_tabs.add_child(medallion)
+	_realm_seen = info.hash() + _realm_tab.hash()
+	# The tabs are drawn again only when another is chosen (or the realm changes).
+	var tabs_for := "%d %s" % [player, _realm_tab]
+	if _tabs.get_meta("for", "") != tabs_for:
+		_tabs.set_meta("for", tabs_for)
+		for child in _tabs.get_children():
+			child.queue_free()
+		for t in REALM_TABS:
+			var symbol: String = info.religion.get("icon", t[1]) if t[0] == "faith" else t[1]
+			var medallion := Style.medallion(symbol, t[2], 58, t[0] == _realm_tab)
+			medallion.pressed.connect(func():
+				_realm_tab = t[0]
+				_show_realm())
+			_tabs.add_child(medallion)
 	_realm.set_head(player, info.name, _standing(info))
 	_realm.set_tabs([], "")
 	_realm.clear(_realm.get_meta("tab", "") == _realm_tab)
