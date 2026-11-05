@@ -5,6 +5,13 @@
   "color": "#d9822b",
   "capital": "zabid",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Sultanate"
+  },
+  "house": "Tahirid",
+  "religion": "sunni",
+  "culture": "yemeni",
   "flag": {
     "field": "#9d6125",
     "charges": [

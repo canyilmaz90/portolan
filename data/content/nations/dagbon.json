@@ -5,6 +5,12 @@
   "color": "#00a896",
   "capital": "dagbon",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "religion": "african",
+  "culture": "dagomba",
   "flag": {
     "field": "#20887d",
     "charges": [

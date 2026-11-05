@@ -6,6 +6,13 @@
   "capital": "kilkenny",
   "overlord": "england",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Earldom"
+  },
+  "house": "Butler",
+  "religion": "catholic",
+  "culture": "irish",
   "flag": {
     "field": "or",
     "ordinaries": [

@@ -6,6 +6,13 @@
   "capital": "koga",
   "playable": false,
   "overlord": "japan",
+  "government": {
+    "form": "monarchy",
+    "title": "Kubō"
+  },
+  "house": "Ashikaga",
+  "religion": "shinto",
+  "culture": "japanese",
   "flag": {
     "field": "#479d25",
     "charges": [

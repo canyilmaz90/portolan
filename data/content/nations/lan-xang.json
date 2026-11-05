@@ -5,6 +5,13 @@
   "color": "#8b4a2b",
   "capital": "luang-prabang",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "house": "Khun Lo",
+  "religion": "theravada",
+  "culture": "lao",
   "flag": {
     "field": "gules",
     "charges": [

@@ -5,6 +5,12 @@
   "color": "#ffa000",
   "capital": "manila",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "religion": "folk",
+  "culture": "tagalog",
   "flag": {
     "field": "#9d7025",
     "charges": [

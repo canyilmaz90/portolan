@@ -5,6 +5,12 @@
   "color": "#5d4037",
   "capital": "bone",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "religion": "folk",
+  "culture": "bugis",
   "flag": {
     "field": "#643c30",
     "charges": [

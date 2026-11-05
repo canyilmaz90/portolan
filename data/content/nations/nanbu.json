@@ -6,6 +6,13 @@
   "capital": "morioka",
   "playable": false,
   "overlord": "japan",
+  "government": {
+    "form": "monarchy",
+    "title": "Daimyo"
+  },
+  "house": "Nanbu",
+  "religion": "shinto",
+  "culture": "japanese",
   "flag": {
     "field": "#259d6b",
     "charges": [

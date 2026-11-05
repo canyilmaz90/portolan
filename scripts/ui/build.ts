@@ -171,33 +171,33 @@ const bead = (d: number, at: number, width: number): number => {
   return Math.abs(t) < 1 ? Math.sqrt(1 - t * t) : 0;
 };
 
-// ---- The frame: a gilded moulding with an ornament in each corner, a thin red rule inside (a nine-patch) ----
+// ---- Frames: a gilded moulding with an ornament in each corner and a thin red rule inside (nine-patches): the panels'
+// frame, and a smaller one for the realm's banner ----
 
-const FRAME = 224;
 const FRAME_MARGIN = 72;
-{
-  const s = FRAME;
+
+/** A frame s pixels square: its moulding `band` wide (scaled from the panels'), ornaments `orn` across. */
+async function frame(name: string, s: number, band: number, orn: number, rule: boolean): Promise<void> {
+  const k = band / 18;
   const height = new Float32Array(s * s);
   const alpha = new Float32Array(s * s);
-  const band = 18;
-  const off = 4; // room for the shadow outside
+  const off = Math.max(2, Math.round(4 * k)); // room for the shadow outside
   for (let y = 0; y < s; y++) {
     for (let x = 0; x < s; x++) {
       const d = Math.min(x, y, s - 1 - x, s - 1 - y) - off;
       if (d < 0 || d > band) continue;
       // An outer bead carved as a twisted rope, a hollow, and a plain inner bead.
       const along = Math.abs(x - s / 2) > Math.abs(y - s / 2) ? y : x;
-      const twist = 0.75 + 0.25 * Math.sin((along + d * 1.2) * 0.9);
-      let hgt = bead(d, 4.5, 9) * twist + Math.max(0, 0.3 - Math.abs(d - 11) * 0.07) + bead(d, 15.5, 4) * 0.7;
-      if (d > 17.5) hgt = 0.2;
+      const twist = 0.75 + 0.25 * Math.sin((along + d * 1.2) * 0.9 / k);
+      let hgt = bead(d, 4.5 * k, 9 * k) * twist + Math.max(0, 0.3 - Math.abs(d - 11 * k) * 0.07 / k) + bead(d, 15.5 * k, 4 * k) * 0.7;
+      if (d > 17.5 * k) hgt = 0.2;
       height[y * s + x] = hgt;
       alpha[y * s + x] = Math.min(1, d + 1, band - d + 1);
     }
   }
   // Corner ornaments (an antique corner bracket, CC0), raised, in each corner.
-  const orn = 66;
   const cornerSvg = readFileSync(join(raw, "corner.svg"));
-  const mask = blur(await coverage(cornerSvg, orn, orn), orn, orn, 0);
+  const mask = await coverage(cornerSvg, orn, orn);
   const lift = blur(mask, orn, orn, 1);
   for (const [fx, fy] of [[false, false], [true, false], [false, true], [true, true]] as const) {
     for (let y = 0; y < orn; y++) {
@@ -213,19 +213,23 @@ const FRAME_MARGIN = 72;
     }
   }
   let px = gilt(blur(height, s, s, 1), alpha, s, s, { relief: 7 });
-  // The red rule just inside the moulding.
-  for (let y = 0; y < s; y++) {
-    for (let x = 0; x < s; x++) {
-      const d = Math.min(x, y, s - 1 - x, s - 1 - y) - off;
-      if (d >= band + 3 && d < band + 5 && alpha[y * s + x]! < 0.5) {
-        const i = (y * s + x) * 4;
-        [px[i], px[i + 1], px[i + 2], px[i + 3]] = [150, 32, 28, 220];
+  if (rule) {
+    // The red rule just inside the moulding.
+    for (let y = 0; y < s; y++) {
+      for (let x = 0; x < s; x++) {
+        const d = Math.min(x, y, s - 1 - x, s - 1 - y) - off;
+        if (d >= band + 3 && d < band + 5 && alpha[y * s + x]! < 0.5) {
+          const i = (y * s + x) * 4;
+          [px[i], px[i + 1], px[i + 2], px[i + 3]] = [150, 32, 28, 220];
+        }
       }
     }
   }
-  px = over(shadow(alpha, s, s, 3, 2, 3, 0.75), px);
-  await save(px, s, s, "frame.png");
+  px = over(shadow(alpha, s, s, Math.max(2, Math.round(3 * k)), 2, 3, 0.75), px);
+  await save(px, s, s, name);
 }
+await frame("frame.png", 224, 18, 66, true);
+await frame("frame_small.png", 112, 12, 34, false);
 
 // ---- The parchment: vellum from a crumpled paper's grain (CC0), tinted, mottled, repeating seamlessly ----
 
@@ -453,6 +457,8 @@ const ALIDADE = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512
 
 await sharp(readFileSync(join(raw, "rose.svg")), { density: 300 }).resize(512, 512, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toFile(join(out, "rose.png"));
 await sharp(join(raw, "painting.jpg")).resize(2560).jpeg({ quality: 86 }).toFile(join(out, "painting.jpg"));
+// Godot's boot splash must be a PNG: the painting again, smaller, in 256 colours.
+await sharp(join(raw, "painting.jpg")).resize(1440).png({ palette: true, colours: 256, dither: 0.6, compressionLevel: 9 }).toFile(join(out, "splash.png"));
 
 // ---- Credits ----
 

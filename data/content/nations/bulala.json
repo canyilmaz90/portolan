@@ -5,6 +5,13 @@
   "color": "#5e60ce",
   "capital": "kanem",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Sultanate"
+  },
+  "house": "Bulala",
+  "religion": "sunni",
+  "culture": "kanembu",
   "flag": {
     "field": "#2d2f95",
     "charges": [

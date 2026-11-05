@@ -5,6 +5,13 @@
   "color": "#8f4a2a",
   "capital": "hiran",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Sultanate"
+  },
+  "house": "Garen",
+  "religion": "sunni",
+  "culture": "somali",
   "flag": {
     "field": "#8f4a2a",
     "charges": [

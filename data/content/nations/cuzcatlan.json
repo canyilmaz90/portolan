@@ -5,6 +5,12 @@
   "color": "#6aa84f",
   "capital": "cuzcatlan",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Lordship"
+  },
+  "religion": "mesoamerican",
+  "culture": "pipil",
   "flag": {
     "field": "#53843e",
     "charges": [

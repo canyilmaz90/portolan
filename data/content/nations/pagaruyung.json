@@ -5,6 +5,12 @@
   "color": "#ad1457",
   "capital": "tanah-datar",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "religion": "hindu",
+  "culture": "minangkabau",
   "flag": {
     "field": "#9c2559",
     "charges": [

@@ -6,6 +6,13 @@
   "capital": "florence",
   "overlord": "hre",
   "playable": false,
+  "government": {
+    "form": "republic",
+    "title": "Republic"
+  },
+  "house": "Medici",
+  "religion": "catholic",
+  "culture": "tuscan",
   "flag": {
     "field": "argent",
     "charges": [

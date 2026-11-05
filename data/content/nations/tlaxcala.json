@@ -5,6 +5,12 @@
   "color": "#d9822b",
   "capital": "tlaxcala",
   "playable": false,
+  "government": {
+    "form": "republic",
+    "title": "Confederacy"
+  },
+  "religion": "mesoamerican",
+  "culture": "nahua",
   "flag": {
     "field": "#9d6125",
     "charges": [

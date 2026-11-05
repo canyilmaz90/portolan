@@ -5,6 +5,13 @@
   "color": "#c4572b",
   "capital": "zaragoza",
   "playable": true,
+  "government": {
+    "form": "monarchy",
+    "title": "Crown of Aragon"
+  },
+  "house": "Trastámara",
+  "religion": "catholic",
+  "culture": "aragonese",
   "flag": {
     "field": "or",
     "division": {

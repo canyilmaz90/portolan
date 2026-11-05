@@ -5,6 +5,13 @@
   "color": "#2f80c0",
   "capital": "dhar",
   "playable": true,
+  "government": {
+    "form": "monarchy",
+    "title": "Sultanate"
+  },
+  "house": "Khalji",
+  "religion": "sunni",
+  "culture": "malvi",
   "flag": {
     "field": "#26689c",
     "charges": [

@@ -5,6 +5,13 @@
   "color": "#2a2a2a",
   "capital": "nantes",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Duchy"
+  },
+  "house": "Montfort",
+  "religion": "catholic",
+  "culture": "breton",
   "flag": {
     "field": "ermine",
     "source": "The Duchy of Brittany: plain ermine (since 1316)"

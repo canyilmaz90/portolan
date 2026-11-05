@@ -5,6 +5,13 @@
   "color": "#b83232",
   "capital": "cuttack",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "house": "Suryavamsa",
+  "religion": "hindu",
+  "culture": "odia",
   "flag": {
     "field": "#982929",
     "charges": [

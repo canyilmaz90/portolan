@@ -5,6 +5,13 @@
   "color": "#e0d040",
   "capital": "clare",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "house": "O'Brien",
+  "religion": "catholic",
+  "culture": "irish",
   "flag": {
     "field": "gules",
     "charges": [

@@ -6,6 +6,13 @@
   "capital": "izumo",
   "playable": false,
   "overlord": "japan",
+  "government": {
+    "form": "monarchy",
+    "title": "Daimyo"
+  },
+  "house": "Kyōgoku",
+  "religion": "shinto",
+  "culture": "japanese",
   "flag": {
     "field": "#9d2579",
     "charges": [

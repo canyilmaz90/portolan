@@ -6,6 +6,12 @@
   "capital": "debub",
   "playable": false,
   "overlord": "ethiopia",
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "religion": "miaphysite",
+  "culture": "tigrinya",
   "flag": {
     "field": "#29998b",
     "charges": [

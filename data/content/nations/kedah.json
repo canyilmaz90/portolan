@@ -5,6 +5,12 @@
   "color": "#ec407a",
   "capital": "kedah",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Sultanate"
+  },
+  "religion": "sunni",
+  "culture": "malay",
   "flag": {
     "field": "#9d254d",
     "charges": [

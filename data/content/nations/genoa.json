@@ -6,6 +6,12 @@
   "capital": "genoa",
   "overlord": "hre",
   "playable": false,
+  "government": {
+    "form": "republic",
+    "title": "Republic"
+  },
+  "religion": "catholic",
+  "culture": "ligurian",
   "flag": {
     "field": "argent",
     "ordinaries": [

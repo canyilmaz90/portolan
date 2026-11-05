@@ -6,6 +6,13 @@
   "capital": "mantua",
   "overlord": "hre",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Marquisate"
+  },
+  "house": "Gonzaga",
+  "religion": "catholic",
+  "culture": "lombard",
   "flag": {
     "field": "argent",
     "charges": [

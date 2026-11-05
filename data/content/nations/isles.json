@@ -5,6 +5,13 @@
   "color": "#2f9aa8",
   "capital": "kintyre-and-islay",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Lordship"
+  },
+  "house": "MacDonald",
+  "religion": "catholic",
+  "culture": "gaelic",
   "flag": {
     "field": "or",
     "charges": [

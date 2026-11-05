@@ -5,6 +5,13 @@
   "color": "#d4731f",
   "capital": "chuzan",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "house": "Second Shō",
+  "religion": "mahayana",
+  "culture": "ryukyuan",
   "flag": {
     "field": "argent",
     "charges": [

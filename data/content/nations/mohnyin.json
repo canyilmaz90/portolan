@@ -5,6 +5,12 @@
   "color": "#b04fa0",
   "capital": "mohnyin",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Shan state"
+  },
+  "religion": "theravada",
+  "culture": "shan",
   "flag": {
     "field": "#863c7a",
     "charges": [

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Array_of_Culture",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/Culture"
+  },
+  "$defs": {
+    "Culture": {
+      "description": "cultures.json: the peoples nations were of.",
+      "type": "object",
+      "properties": {
+        "group": {
+          "description": "Iberian, Oghuz, Bantu...",
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "group"
+      ]
+    }
+  }
+}

@@ -5,6 +5,12 @@
   "color": "#f4a261",
   "capital": "katsina",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "religion": "sunni",
+  "culture": "hausa",
   "flag": {
     "field": "#9d5a25",
     "charges": [

@@ -5,6 +5,12 @@
   "color": "#3b6ea5",
   "capital": "canpech",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kuchkabal"
+  },
+  "religion": "mesoamerican",
+  "culture": "maya",
   "flag": {
     "field": "#335f8f",
     "charges": [

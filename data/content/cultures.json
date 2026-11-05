@@ -1,0 +1,757 @@
+[
+  {
+    "id": "abkhaz",
+    "name": "Abkhaz",
+    "group": "Caucasian"
+  },
+  {
+    "id": "acehnese",
+    "name": "Acehnese",
+    "group": "Malay"
+  },
+  {
+    "id": "aja",
+    "name": "Aja",
+    "group": "Gbe"
+  },
+  {
+    "id": "akan",
+    "name": "Akan",
+    "group": "Akan"
+  },
+  {
+    "id": "amhara",
+    "name": "Amhara",
+    "group": "Ethiopian"
+  },
+  {
+    "id": "andalusi",
+    "name": "Andalusi",
+    "group": "Maghrebi"
+  },
+  {
+    "id": "aragonese",
+    "name": "Aragonese and Catalan",
+    "group": "Iberian"
+  },
+  {
+    "id": "arakanese",
+    "name": "Arakanese",
+    "group": "Burmese"
+  },
+  {
+    "id": "assamese",
+    "name": "Tai Ahom",
+    "group": "Tai"
+  },
+  {
+    "id": "austrian",
+    "name": "Austrian",
+    "group": "German"
+  },
+  {
+    "id": "azeri",
+    "name": "Azeri",
+    "group": "Oghuz"
+  },
+  {
+    "id": "balinese",
+    "name": "Balinese",
+    "group": "Javanese"
+  },
+  {
+    "id": "banjar",
+    "name": "Banjarese",
+    "group": "Malay"
+  },
+  {
+    "id": "batak",
+    "name": "Batak",
+    "group": "Malay"
+  },
+  {
+    "id": "bedouin",
+    "name": "Bedouin",
+    "group": "Arab"
+  },
+  {
+    "id": "bengali",
+    "name": "Bengali",
+    "group": "Indo-Aryan"
+  },
+  {
+    "id": "breton",
+    "name": "Breton",
+    "group": "British"
+  },
+  {
+    "id": "bugis",
+    "name": "Bugis",
+    "group": "Sulawesi"
+  },
+  {
+    "id": "burmese",
+    "name": "Burmese",
+    "group": "Burmese"
+  },
+  {
+    "id": "castilian",
+    "name": "Castilian",
+    "group": "Iberian"
+  },
+  {
+    "id": "chagatai",
+    "name": "Chagatai",
+    "group": "Turkic"
+  },
+  {
+    "id": "cham",
+    "name": "Cham",
+    "group": "Austronesian"
+  },
+  {
+    "id": "chinese",
+    "name": "Han Chinese",
+    "group": "Chinese"
+  },
+  {
+    "id": "crimean",
+    "name": "Crimean Tatar",
+    "group": "Kipchak"
+  },
+  {
+    "id": "czech",
+    "name": "Czech",
+    "group": "West Slavic"
+  },
+  {
+    "id": "dagestani",
+    "name": "Kumyk",
+    "group": "Caucasian"
+  },
+  {
+    "id": "dagomba",
+    "name": "Dagomba",
+    "group": "Voltaic"
+  },
+  {
+    "id": "dalmatian",
+    "name": "Ragusan",
+    "group": "South Slavic"
+  },
+  {
+    "id": "danish",
+    "name": "Danish",
+    "group": "Scandinavian"
+  },
+  {
+    "id": "deccani",
+    "name": "Deccani",
+    "group": "Indo-Aryan"
+  },
+  {
+    "id": "edo",
+    "name": "Edo",
+    "group": "Edo"
+  },
+  {
+    "id": "egyptian",
+    "name": "Egyptian Arab",
+    "group": "Arab"
+  },
+  {
+    "id": "emilian",
+    "name": "Emilian",
+    "group": "Italian"
+  },
+  {
+    "id": "english",
+    "name": "English",
+    "group": "British"
+  },
+  {
+    "id": "estonian",
+    "name": "Estonian",
+    "group": "Finnic"
+  },
+  {
+    "id": "french",
+    "name": "French",
+    "group": "French"
+  },
+  {
+    "id": "fur",
+    "name": "Fur",
+    "group": "Saharan"
+  },
+  {
+    "id": "gaelic",
+    "name": "Gaelic",
+    "group": "British"
+  },
+  {
+    "id": "ganda",
+    "name": "Ganda",
+    "group": "Bantu"
+  },
+  {
+    "id": "georgian",
+    "name": "Georgian",
+    "group": "Caucasian"
+  },
+  {
+    "id": "german",
+    "name": "German",
+    "group": "German"
+  },
+  {
+    "id": "gilaki",
+    "name": "Gilaki",
+    "group": "Iranian"
+  },
+  {
+    "id": "greek",
+    "name": "Greek",
+    "group": "Byzantine"
+  },
+  {
+    "id": "gujarati",
+    "name": "Gujarati",
+    "group": "Indo-Aryan"
+  },
+  {
+    "id": "gurma",
+    "name": "Gurma",
+    "group": "Voltaic"
+  },
+  {
+    "id": "hausa",
+    "name": "Hausa",
+    "group": "Chadic"
+  },
+  {
+    "id": "hejazi",
+    "name": "Hejazi",
+    "group": "Arab"
+  },
+  {
+    "id": "hindustani",
+    "name": "Hindustani",
+    "group": "Indo-Aryan"
+  },
+  {
+    "id": "hungarian",
+    "name": "Hungarian",
+    "group": "Carpathian"
+  },
+  {
+    "id": "igala",
+    "name": "Igala",
+    "group": "Yoruba"
+  },
+  {
+    "id": "igbo",
+    "name": "Igbo",
+    "group": "Igbo"
+  },
+  {
+    "id": "irish",
+    "name": "Irish",
+    "group": "British"
+  },
+  {
+    "id": "italian",
+    "name": "Italian",
+    "group": "Italian"
+  },
+  {
+    "id": "itza",
+    "name": "Itzá",
+    "group": "Maya"
+  },
+  {
+    "id": "japanese",
+    "name": "Japanese",
+    "group": "Japanese"
+  },
+  {
+    "id": "javanese",
+    "name": "Javanese",
+    "group": "Javanese"
+  },
+  {
+    "id": "jukun",
+    "name": "Jukun",
+    "group": "Jukunoid"
+  },
+  {
+    "id": "kaffa",
+    "name": "Kafficho",
+    "group": "Omotic"
+  },
+  {
+    "id": "kanembu",
+    "name": "Kanembu",
+    "group": "Saharan"
+  },
+  {
+    "id": "kannada",
+    "name": "Kannada",
+    "group": "Dravidian"
+  },
+  {
+    "id": "kanuri",
+    "name": "Kanuri",
+    "group": "Saharan"
+  },
+  {
+    "id": "kaqchikel",
+    "name": "Kaqchikel",
+    "group": "Maya"
+  },
+  {
+    "id": "kashmiri",
+    "name": "Kashmiri",
+    "group": "Indo-Aryan"
+  },
+  {
+    "id": "kazakh",
+    "name": "Kazakh",
+    "group": "Kipchak"
+  },
+  {
+    "id": "khandeshi",
+    "name": "Khandeshi",
+    "group": "Indo-Aryan"
+  },
+  {
+    "id": "khmer",
+    "name": "Khmer",
+    "group": "Khmer"
+  },
+  {
+    "id": "khuzi",
+    "name": "Khuzi Arab",
+    "group": "Arab"
+  },
+  {
+    "id": "kiche",
+    "name": "K'iche'",
+    "group": "Maya"
+  },
+  {
+    "id": "kongo",
+    "name": "Kongo",
+    "group": "Bantu"
+  },
+  {
+    "id": "korean",
+    "name": "Korean",
+    "group": "Korean"
+  },
+  {
+    "id": "lao",
+    "name": "Lao",
+    "group": "Tai"
+  },
+  {
+    "id": "latvian",
+    "name": "Latvian",
+    "group": "Baltic"
+  },
+  {
+    "id": "ligurian",
+    "name": "Ligurian",
+    "group": "Italian"
+  },
+  {
+    "id": "lithuanian",
+    "name": "Lithuanian",
+    "group": "Baltic"
+  },
+  {
+    "id": "lombard",
+    "name": "Lombard",
+    "group": "Italian"
+  },
+  {
+    "id": "luxembourgish",
+    "name": "Luxembourgish",
+    "group": "German"
+  },
+  {
+    "id": "maghrebi",
+    "name": "Maghrebi",
+    "group": "Maghrebi"
+  },
+  {
+    "id": "mahri",
+    "name": "Mahri",
+    "group": "Arab"
+  },
+  {
+    "id": "makassar",
+    "name": "Makassarese",
+    "group": "Sulawesi"
+  },
+  {
+    "id": "malay",
+    "name": "Malay",
+    "group": "Malay"
+  },
+  {
+    "id": "malvi",
+    "name": "Malvi",
+    "group": "Indo-Aryan"
+  },
+  {
+    "id": "mande",
+    "name": "Malinke",
+    "group": "Mande"
+  },
+  {
+    "id": "maya",
+    "name": "Yucatec Maya",
+    "group": "Maya"
+  },
+  {
+    "id": "mazandarani",
+    "name": "Mazandarani",
+    "group": "Iranian"
+  },
+  {
+    "id": "mbundu",
+    "name": "Mbundu",
+    "group": "Bantu"
+  },
+  {
+    "id": "minangkabau",
+    "name": "Minangkabau",
+    "group": "Malay"
+  },
+  {
+    "id": "mixtec",
+    "name": "Mixtec",
+    "group": "Mesoamerican"
+  },
+  {
+    "id": "moluccan",
+    "name": "Moluccan",
+    "group": "Moluccan"
+  },
+  {
+    "id": "mon",
+    "name": "Mon",
+    "group": "Mon"
+  },
+  {
+    "id": "mongol",
+    "name": "Mongol",
+    "group": "Mongolic"
+  },
+  {
+    "id": "mossi",
+    "name": "Mossi",
+    "group": "Voltaic"
+  },
+  {
+    "id": "muisca",
+    "name": "Muisca",
+    "group": "Chibchan"
+  },
+  {
+    "id": "nahua",
+    "name": "Nahua",
+    "group": "Mesoamerican"
+  },
+  {
+    "id": "navarrese",
+    "name": "Navarrese",
+    "group": "Iberian"
+  },
+  {
+    "id": "neapolitan",
+    "name": "Neapolitan",
+    "group": "Italian"
+  },
+  {
+    "id": "nkore",
+    "name": "Nkore",
+    "group": "Bantu"
+  },
+  {
+    "id": "nogai",
+    "name": "Nogai",
+    "group": "Kipchak"
+  },
+  {
+    "id": "nubian",
+    "name": "Nubian",
+    "group": "Nilotic"
+  },
+  {
+    "id": "nupe",
+    "name": "Nupe",
+    "group": "Nupoid"
+  },
+  {
+    "id": "nyoro",
+    "name": "Nyoro",
+    "group": "Bantu"
+  },
+  {
+    "id": "odia",
+    "name": "Odia",
+    "group": "Indo-Aryan"
+  },
+  {
+    "id": "oirat",
+    "name": "Oirat",
+    "group": "Mongolic"
+  },
+  {
+    "id": "omani",
+    "name": "Omani",
+    "group": "Arab"
+  },
+  {
+    "id": "persian",
+    "name": "Persian",
+    "group": "Iranian"
+  },
+  {
+    "id": "piedmontese",
+    "name": "Piedmontese",
+    "group": "Italian"
+  },
+  {
+    "id": "pipil",
+    "name": "Pipil",
+    "group": "Mesoamerican"
+  },
+  {
+    "id": "polish",
+    "name": "Polish",
+    "group": "West Slavic"
+  },
+  {
+    "id": "portuguese",
+    "name": "Portuguese",
+    "group": "Iberian"
+  },
+  {
+    "id": "punjabi",
+    "name": "Punjabi",
+    "group": "Indo-Aryan"
+  },
+  {
+    "id": "purepecha",
+    "name": "Purépecha",
+    "group": "Mesoamerican"
+  },
+  {
+    "id": "quechua",
+    "name": "Quechua",
+    "group": "Andean"
+  },
+  {
+    "id": "rajput",
+    "name": "Rajput",
+    "group": "Indo-Aryan"
+  },
+  {
+    "id": "roman",
+    "name": "Roman",
+    "group": "Italian"
+  },
+  {
+    "id": "romanian",
+    "name": "Romanian",
+    "group": "Carpathian"
+  },
+  {
+    "id": "russian",
+    "name": "Russian",
+    "group": "East Slavic"
+  },
+  {
+    "id": "rwandan",
+    "name": "Rwandan",
+    "group": "Bantu"
+  },
+  {
+    "id": "ryukyuan",
+    "name": "Ryukyuan",
+    "group": "Japanese"
+  },
+  {
+    "id": "scottish",
+    "name": "Scottish",
+    "group": "British"
+  },
+  {
+    "id": "shan",
+    "name": "Shan",
+    "group": "Tai"
+  },
+  {
+    "id": "shona",
+    "name": "Shona",
+    "group": "Bantu"
+  },
+  {
+    "id": "siamese",
+    "name": "Siamese",
+    "group": "Tai"
+  },
+  {
+    "id": "siberian",
+    "name": "Siberian Tatar",
+    "group": "Kipchak"
+  },
+  {
+    "id": "sindhi",
+    "name": "Sindhi",
+    "group": "Indo-Aryan"
+  },
+  {
+    "id": "sinhalese",
+    "name": "Sinhalese",
+    "group": "Indo-Aryan"
+  },
+  {
+    "id": "somali",
+    "name": "Somali",
+    "group": "Cushitic"
+  },
+  {
+    "id": "songhai",
+    "name": "Songhai",
+    "group": "Songhai"
+  },
+  {
+    "id": "sundanese",
+    "name": "Sundanese",
+    "group": "Javanese"
+  },
+  {
+    "id": "swahili",
+    "name": "Swahili",
+    "group": "Bantu"
+  },
+  {
+    "id": "swedish",
+    "name": "Swedish",
+    "group": "Scandinavian"
+  },
+  {
+    "id": "swiss",
+    "name": "Swiss",
+    "group": "German"
+  },
+  {
+    "id": "tagalog",
+    "name": "Tagalog",
+    "group": "Filipino"
+  },
+  {
+    "id": "tamil",
+    "name": "Tamil",
+    "group": "Dravidian"
+  },
+  {
+    "id": "tatar",
+    "name": "Tatar",
+    "group": "Kipchak"
+  },
+  {
+    "id": "tausug",
+    "name": "Tausug",
+    "group": "Filipino"
+  },
+  {
+    "id": "tibetan",
+    "name": "Tibetan",
+    "group": "Tibetan"
+  },
+  {
+    "id": "tigrinya",
+    "name": "Tigrinya",
+    "group": "Ethiopian"
+  },
+  {
+    "id": "tuareg",
+    "name": "Tuareg",
+    "group": "Maghrebi"
+  },
+  {
+    "id": "tunisian",
+    "name": "Tunisian",
+    "group": "Maghrebi"
+  },
+  {
+    "id": "turkish",
+    "name": "Turkish",
+    "group": "Oghuz"
+  },
+  {
+    "id": "turkmen",
+    "name": "Turkmen",
+    "group": "Oghuz"
+  },
+  {
+    "id": "tuscan",
+    "name": "Tuscan",
+    "group": "Italian"
+  },
+  {
+    "id": "uyghur",
+    "name": "Uyghur",
+    "group": "Turkic"
+  },
+  {
+    "id": "venetian",
+    "name": "Venetian",
+    "group": "Italian"
+  },
+  {
+    "id": "vietnamese",
+    "name": "Vietnamese",
+    "group": "Vietic"
+  },
+  {
+    "id": "vili",
+    "name": "Vili",
+    "group": "Bantu"
+  },
+  {
+    "id": "walloon",
+    "name": "Walloon",
+    "group": "French"
+  },
+  {
+    "id": "wolof",
+    "name": "Wolof",
+    "group": "Senegambian"
+  },
+  {
+    "id": "yemeni",
+    "name": "Yemeni",
+    "group": "Arab"
+  },
+  {
+    "id": "yoruba",
+    "name": "Yoruba",
+    "group": "Yoruba"
+  },
+  {
+    "id": "yuan",
+    "name": "Tai Yuan",
+    "group": "Tai"
+  },
+  {
+    "id": "zapotec",
+    "name": "Zapotec",
+    "group": "Mesoamerican"
+  }
+]

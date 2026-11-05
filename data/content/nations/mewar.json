@@ -5,6 +5,13 @@
   "color": "#e8553d",
   "capital": "chittorgarh",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "house": "Sisodia",
+  "religion": "hindu",
+  "culture": "rajput",
   "flag": {
     "field": "#9d3625",
     "charges": [

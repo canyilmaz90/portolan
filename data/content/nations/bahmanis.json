@@ -5,6 +5,13 @@
   "color": "#1f9d8a",
   "capital": "bidar",
   "playable": true,
+  "government": {
+    "form": "monarchy",
+    "title": "Sultanate"
+  },
+  "house": "Bahmani",
+  "religion": "sunni",
+  "culture": "deccani",
   "flag": {
     "field": "#249887",
     "charges": [

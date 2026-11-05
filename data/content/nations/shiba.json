@@ -6,6 +6,13 @@
   "capital": "owari",
   "playable": false,
   "overlord": "japan",
+  "government": {
+    "form": "monarchy",
+    "title": "Daimyo"
+  },
+  "house": "Shiba",
+  "religion": "shinto",
+  "culture": "japanese",
   "flag": {
     "field": "#3f259d",
     "charges": [

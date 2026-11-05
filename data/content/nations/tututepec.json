@@ -5,6 +5,12 @@
   "color": "#2e86ab",
   "capital": "tututepec",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "religion": "mesoamerican",
+  "culture": "mixtec",
   "flag": {
     "field": "#297899",
     "charges": [

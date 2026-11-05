@@ -6,6 +6,12 @@
   "capital": "dubrovnik",
   "overlord": "ottomans",
   "playable": false,
+  "government": {
+    "form": "republic",
+    "title": "Republic"
+  },
+  "religion": "catholic",
+  "culture": "dalmatian",
   "flag": {
     "field": "azure",
     "division": {

@@ -5,6 +5,12 @@
   "color": "#00bcd4",
   "capital": "tidore",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Sultanate"
+  },
+  "religion": "sunni",
+  "culture": "moluccan",
   "flag": {
     "field": "#258f9d",
     "charges": [

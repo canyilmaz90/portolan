@@ -6,6 +6,13 @@
   "capital": "okitama",
   "playable": false,
   "overlord": "japan",
+  "government": {
+    "form": "monarchy",
+    "title": "Daimyo"
+  },
+  "house": "Date",
+  "religion": "shinto",
+  "culture": "japanese",
   "flag": {
     "field": "#9d4825",
     "charges": [

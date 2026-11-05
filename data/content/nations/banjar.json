@@ -5,6 +5,12 @@
   "color": "#7cb342",
   "capital": "south-kalimantan",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "religion": "hindu",
+  "culture": "banjar",
   "flag": {
     "field": "#628e34",
     "charges": [

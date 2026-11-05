@@ -5,6 +5,13 @@
   "color": "#b5452c",
   "capital": "tenochtitlan",
   "playable": true,
+  "government": {
+    "form": "monarchy",
+    "title": "Triple Alliance"
+  },
+  "house": "Tenochca",
+  "religion": "mesoamerican",
+  "culture": "nahua",
   "flag": {
     "field": "#9c3b26",
     "charges": [

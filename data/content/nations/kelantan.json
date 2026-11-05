@@ -5,6 +5,12 @@
   "color": "#4527a0",
   "capital": "kelantan",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "religion": "sunni",
+  "culture": "malay",
   "flag": {
     "field": "#43269c",
     "charges": [

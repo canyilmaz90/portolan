@@ -5,6 +5,13 @@
   "color": "#e08e0b",
   "capital": "tlemcen",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "house": "Zayyanid",
+  "religion": "sunni",
+  "culture": "maghrebi",
   "flag": {
     "field": "argent",
     "charges": [

@@ -5,6 +5,13 @@
   "color": "#c23a4b",
   "capital": "yamashiro",
   "playable": true,
+  "government": {
+    "form": "monarchy",
+    "title": "Shogunate"
+  },
+  "house": "Ashikaga",
+  "religion": "shinto",
+  "culture": "japanese",
   "flag": {
     "field": "argent",
     "charges": [

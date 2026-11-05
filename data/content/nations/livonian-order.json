@@ -5,6 +5,12 @@
   "color": "#4f4fa0",
   "capital": "cesis",
   "playable": false,
+  "government": {
+    "form": "theocracy",
+    "title": "Livonian Order"
+  },
+  "religion": "catholic",
+  "culture": "german",
   "flag": {
     "field": "argent",
     "ordinaries": [

@@ -40,6 +40,8 @@ struct Parsed {
     nations: Vec<au::Nation>,
     provinces: Vec<au::Province>,
     links: au::Links,
+    religions: Vec<au::Religion>,
+    cultures: Vec<au::Culture>,
 }
 
 /// The sim's content from the content files, or every problem found.
@@ -139,11 +141,20 @@ fn parse(files: &Files) -> Result<Parsed, Vec<String>> {
     let nations = under(files, "nations", &mut problems);
     let provinces = under(files, "provinces", &mut problems);
     let links = one(files, "links.json", &mut problems);
-    match (rules, resources, buildings, units, armies, links) {
-        (Some(rules), Some(resources), Some(buildings), Some(units), Some(armies), Some(links))
-            if problems.is_empty() =>
-        {
-            Ok(Parsed { rules, resources, buildings, units, armies, nations, provinces, links })
+    let religions = one(files, "religions.json", &mut problems);
+    let cultures = one(files, "cultures.json", &mut problems);
+    match (rules, resources, buildings, units, armies, links, religions, cultures) {
+        (
+            Some(rules),
+            Some(resources),
+            Some(buildings),
+            Some(units),
+            Some(armies),
+            Some(links),
+            Some(religions),
+            Some(cultures),
+        ) if problems.is_empty() => {
+            Ok(Parsed { rules, resources, buildings, units, armies, nations, provinces, links, religions, cultures })
         }
         _ => Err(problems),
     }
@@ -194,6 +205,13 @@ fn check(c: &Parsed, problems: &mut Vec<String>) {
     ids("county", counties_of().map(|(_, county)| county.id.as_str()).collect());
     ids("landmark", counties_of().flat_map(|(_, county)| county.landmarks.iter().map(|l| l.id.as_str())).collect());
     let units = ids("unit", c.units.iter().map(|u| u.id.as_str()).collect());
+    let religions = ids("religion", c.religions.iter().map(|r| r.id.as_str()).collect());
+    let cultures = ids("culture", c.cultures.iter().map(|r| r.id.as_str()).collect());
+    for r in &c.religions {
+        if !is_id(&r.icon) || rgb(&r.color).is_none() {
+            problems.push(format!("religion \"{}\": its icon isn't a game-icons.net name or its color #rrggbb", r.id));
+        }
+    }
 
     let resource_kind = |id: &str| c.resources.iter().find(|r| r.id == id).map(|r| r.kind);
     for r in &c.resources {
@@ -395,6 +413,15 @@ fn check(c: &Parsed, problems: &mut Vec<String>) {
             problems.push(format!("nation \"{id}\": color \"{}\" isn't lowercase #rrggbb", n.color));
         }
         flag_problems(id, &n.flag, problems);
+        if !religions.contains(&n.religion) {
+            problems.push(format!("nation \"{id}\": unknown religion \"{}\"", n.religion));
+        }
+        if !cultures.contains(&n.culture) {
+            problems.push(format!("nation \"{id}\": unknown culture \"{}\"", n.culture));
+        }
+        if n.government.title.trim().is_empty() || n.house.as_deref().is_some_and(|h| h.trim().is_empty()) {
+            problems.push(format!("nation \"{id}\": its government's title or its house is blank"));
+        }
         match holder_of_county.get(n.capital.as_str()) {
             None => problems.push(format!("nation \"{id}\": capital county \"{}\" is unknown", n.capital)),
             Some(holder) if *holder != Some(id) => problems.push(format!(
@@ -538,6 +565,8 @@ fn build(c: &Parsed) -> sim::Content {
     let (buildings, building_ix) = index(c.buildings.iter().collect(), |b| &b.id);
     let (units, _) = index(c.units.iter().collect(), |u| &u.id);
     let (nations, nation_ix) = index(c.nations.iter().collect(), |n| &n.id);
+    let (religions, religion_ix) = index(c.religions.iter().collect(), |r| &r.id);
+    let (cultures, culture_ix) = index(c.cultures.iter().collect(), |r| &r.id);
     let (provinces, province_ix) = index(c.provinces.iter().collect(), |p| &p.id);
     let (counties, county_ix) = index(
         provinces.iter().flat_map(|p| p.counties.iter().map(move |county| (*p, county))).collect(),
@@ -696,6 +725,16 @@ fn build(c: &Parsed) -> sim::Content {
                 capital: county(&n.capital),
                 overlord: n.overlord.as_deref().map(nation),
                 playable: n.playable,
+                government: match n.government.form {
+                    au::GovernmentForm::Monarchy => sim::GovernmentForm::Monarchy,
+                    au::GovernmentForm::Republic => sim::GovernmentForm::Republic,
+                    au::GovernmentForm::Theocracy => sim::GovernmentForm::Theocracy,
+                    au::GovernmentForm::Tribal => sim::GovernmentForm::Tribal,
+                },
+                title: n.government.title.clone(),
+                house: n.house.clone(),
+                religion: religion_ix[&n.religion] as u16,
+                culture: culture_ix[&n.culture] as u16,
                 template: {
                     let army = &c.armies.nations[&n.id];
                     let shares = &c.armies.templates[&army.template];
@@ -760,6 +799,20 @@ fn build(c: &Parsed) -> sim::Content {
                 note: l.note.clone(),
             })
             .collect(),
+        religions: religions
+            .iter()
+            .map(|r| sim::Religion {
+                id: r.id.clone(),
+                name: r.name.clone(),
+                group: r.group.clone(),
+                icon: r.icon.clone(),
+                color: color(&r.color),
+            })
+            .collect(),
+        cultures: cultures
+            .iter()
+            .map(|x| sim::Culture { id: x.id.clone(), name: x.name.clone(), group: x.group.clone() })
+            .collect(),
         buildable: Vec::new(),
     }
 }
@@ -805,6 +858,13 @@ mod tests {
                 ),
             ),
             (
+                "religions.json".into(),
+                file(
+                    r##"[{"id": "faith", "name": "Faith", "group": "Faiths", "icon": "church", "color": "#c9a227"}]"##,
+                ),
+            ),
+            ("cultures.json".into(), file(r#"[{"id": "folk", "name": "Folk", "group": "Folks"}]"#)),
+            (
                 "armies.json".into(),
                 file(
                     r#"{"note": "", "templates": {"all": {"levy": 100}},
@@ -815,6 +875,7 @@ mod tests {
                 "nations/brem.json".into(),
                 file(
                     r##"{"id": "brem", "name": "Brem", "color": "#336699", "capital": "brem-b", "playable": true,
+                        "government": {"form": "republic", "title": "Republic"}, "religion": "faith", "culture": "folk",
                         "flag": {"field": "azure", "source": "devised"}}"##,
                 ),
             ),
@@ -822,7 +883,8 @@ mod tests {
                 "nations/alba.json".into(),
                 file(
                     r##"{"id": "alba", "name": "Alba", "color": "#993333", "capital": "alba-a", "overlord": "brem",
-                        "flag": {"field": "gules", "charges": [{"charge": "lion-rampant", "tincture": "or"}], "source": "devised"}}"##,
+                        "government": {"form": "monarchy", "title": "Kingdom"}, "house": "Alban", "religion": "faith",
+                        "culture": "folk", "flag": {"field": "gules", "charges": [{"charge": "lion-rampant", "tincture": "or"}], "source": "devised"}}"##,
                 ),
             ),
             (

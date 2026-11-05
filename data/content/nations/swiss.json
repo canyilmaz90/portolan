@@ -6,6 +6,12 @@
   "capital": "bern",
   "playable": false,
   "overlord": "hre",
+  "government": {
+    "form": "republic",
+    "title": "Confederacy"
+  },
+  "religion": "catholic",
+  "culture": "swiss",
   "flag": {
     "field": "gules",
     "ordinaries": [

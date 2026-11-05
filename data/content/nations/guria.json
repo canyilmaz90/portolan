@@ -6,6 +6,13 @@
   "capital": "guria",
   "overlord": "imereti",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Principality"
+  },
+  "house": "Gurieli",
+  "religion": "orthodox",
+  "culture": "georgian",
   "flag": {
     "field": "vert",
     "ordinaries": [

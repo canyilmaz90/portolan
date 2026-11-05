@@ -5,6 +5,12 @@
   "color": "#8b6b2e",
   "capital": "sheki",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Principality"
+  },
+  "religion": "sunni",
+  "culture": "azeri",
   "flag": {
     "field": "#8b6b2e",
     "charges": [

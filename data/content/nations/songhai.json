@@ -5,6 +5,13 @@
   "color": "#7a4e9c",
   "capital": "gao",
   "playable": true,
+  "government": {
+    "form": "monarchy",
+    "title": "Empire"
+  },
+  "house": "Sonni",
+  "religion": "sunni",
+  "culture": "songhai",
   "flag": {
     "field": "#653f83",
     "charges": [

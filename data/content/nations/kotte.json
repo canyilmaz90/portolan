@@ -5,6 +5,12 @@
   "color": "#c9a227",
   "capital": "colombo",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "religion": "theravada",
+  "culture": "sinhalese",
   "flag": {
     "field": "#9d8025",
     "charges": [

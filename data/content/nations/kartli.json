@@ -5,6 +5,13 @@
   "color": "#c8372d",
   "capital": "tbilisi",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "house": "Bagrationi",
+  "religion": "orthodox",
+  "culture": "georgian",
   "flag": {
     "field": "argent",
     "ordinaries": [

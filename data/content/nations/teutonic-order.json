@@ -6,6 +6,12 @@
   "capital": "kaliningrad",
   "overlord": "poland",
   "playable": false,
+  "government": {
+    "form": "theocracy",
+    "title": "Teutonic Order"
+  },
+  "religion": "catholic",
+  "culture": "german",
   "flag": {
     "field": "argent",
     "ordinaries": [

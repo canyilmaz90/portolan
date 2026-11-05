@@ -5,6 +5,12 @@
   "color": "#d98a1f",
   "capital": "bono",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "religion": "african",
+  "culture": "akan",
   "flag": {
     "field": "#9d6a25",
     "charges": [

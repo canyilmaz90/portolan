@@ -6,6 +6,13 @@
   "capital": "echizen",
   "playable": false,
   "overlord": "japan",
+  "government": {
+    "form": "monarchy",
+    "title": "Daimyo"
+  },
+  "house": "Asakura",
+  "religion": "shinto",
+  "culture": "japanese",
   "flag": {
     "field": "#259d84",
     "charges": [

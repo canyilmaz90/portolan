@@ -5,6 +5,13 @@
   "color": "#8a6d1e",
   "capital": "cupul",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kuchkabal"
+  },
+  "house": "Cupul",
+  "religion": "mesoamerican",
+  "culture": "maya",
   "flag": {
     "field": "#886c20",
     "charges": [

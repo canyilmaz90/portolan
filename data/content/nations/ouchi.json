@@ -6,6 +6,13 @@
   "capital": "suo",
   "playable": false,
   "overlord": "japan",
+  "government": {
+    "form": "monarchy",
+    "title": "Daimyo"
+  },
+  "house": "Ōuchi",
+  "religion": "shinto",
+  "culture": "japanese",
   "flag": {
     "field": "#569d25",
     "charges": [

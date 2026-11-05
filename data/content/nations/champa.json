@@ -6,6 +6,12 @@
   "capital": "ninh-thuan",
   "overlord": "dai-viet",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "religion": "hindu",
+  "culture": "cham",
   "flag": {
     "field": "#518f33",
     "charges": [

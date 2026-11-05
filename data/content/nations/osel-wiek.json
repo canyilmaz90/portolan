@@ -5,6 +5,12 @@
   "color": "#c07a8a",
   "capital": "laane",
   "playable": false,
+  "government": {
+    "form": "theocracy",
+    "title": "Prince-Bishopric"
+  },
+  "religion": "catholic",
+  "culture": "estonian",
   "flag": {
     "field": "gules",
     "charges": [

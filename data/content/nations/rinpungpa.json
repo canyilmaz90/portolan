@@ -5,6 +5,13 @@
   "color": "#7a4f8f",
   "capital": "shigatse",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Princedom"
+  },
+  "house": "Rinpungpa",
+  "religion": "vajrayana",
+  "culture": "tibetan",
   "flag": {
     "field": "#6d3f83",
     "charges": [

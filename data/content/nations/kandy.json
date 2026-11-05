@@ -6,6 +6,12 @@
   "capital": "kandy",
   "overlord": "kotte",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "religion": "theravada",
+  "culture": "sinhalese",
   "flag": {
     "field": "#58833f",
     "charges": [

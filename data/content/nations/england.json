@@ -5,6 +5,13 @@
   "color": "#b8312f",
   "capital": "middlesex",
   "playable": true,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "house": "York",
+  "religion": "catholic",
+  "culture": "english",
   "flag": {
     "parts": {
       "kind": "quarterly",

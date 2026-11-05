@@ -6,6 +6,13 @@
   "capital": "prague",
   "playable": false,
   "overlord": "hre",
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "house": "Jagiellon",
+  "religion": "catholic",
+  "culture": "czech",
   "flag": {
     "field": "gules",
     "charges": [

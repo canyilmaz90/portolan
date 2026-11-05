@@ -5,6 +5,12 @@
   "color": "#ff7043",
   "capital": "makassar",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "religion": "folk",
+  "culture": "makassar",
   "flag": {
     "field": "#9d4225",
     "charges": [

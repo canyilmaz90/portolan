@@ -5,6 +5,12 @@
   "color": "#8e2a4f",
   "capital": "venice",
   "playable": true,
+  "government": {
+    "form": "republic",
+    "title": "Most Serene Republic"
+  },
+  "religion": "catholic",
+  "culture": "venetian",
   "flag": {
     "field": "gules",
     "charges": [

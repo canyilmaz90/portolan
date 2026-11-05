@@ -5,6 +5,12 @@
   "color": "#7b4b2a",
   "capital": "oaxaca-valley",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "religion": "mesoamerican",
+  "culture": "zapotec",
   "flag": {
     "field": "#7b4b2a",
     "charges": [

@@ -5,6 +5,13 @@
   "color": "#5f9a2f",
   "capital": "kigali",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "house": "Nyiginya",
+  "religion": "african",
+  "culture": "rwandan",
   "flag": {
     "field": "#5c942d",
     "charges": [

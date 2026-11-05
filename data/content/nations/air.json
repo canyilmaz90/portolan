@@ -5,6 +5,12 @@
   "color": "#bc6c25",
   "capital": "air",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Sultanate"
+  },
+  "religion": "sunni",
+  "culture": "tuareg",
   "flag": {
     "field": "#9d5d25",
     "charges": [

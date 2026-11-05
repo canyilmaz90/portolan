@@ -5,6 +5,13 @@
   "color": "#2f9e8f",
   "capital": "granada",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Emirate"
+  },
+  "house": "Nasrid",
+  "religion": "sunni",
+  "culture": "andalusi",
   "flag": {
     "field": "gules",
     "ordinaries": [

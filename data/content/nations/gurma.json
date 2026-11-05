@@ -5,6 +5,12 @@
   "color": "#a3b83c",
   "capital": "gourma",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "religion": "african",
+  "culture": "gurma",
   "flag": {
     "field": "#819230",
     "charges": [

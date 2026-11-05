@@ -5,6 +5,13 @@
   "color": "#3f7f5f",
   "capital": "tyumen",
   "playable": false,
+  "government": {
+    "form": "tribal",
+    "title": "Khanate"
+  },
+  "house": "Shibanid",
+  "religion": "sunni",
+  "culture": "siberian",
   "flag": {
     "field": "#3e805f",
     "charges": [

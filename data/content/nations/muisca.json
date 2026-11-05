@@ -5,6 +5,12 @@
   "color": "#2e8b7a",
   "capital": "bogota",
   "playable": false,
+  "government": {
+    "form": "tribal",
+    "title": "Confederation"
+  },
+  "religion": "andean",
+  "culture": "muisca",
   "flag": {
     "field": "#2e8b7a",
     "charges": [

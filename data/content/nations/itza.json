@@ -5,6 +5,13 @@
   "color": "#5e8c31",
   "capital": "itza",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "house": "Kan Ek'",
+  "religion": "mesoamerican",
+  "culture": "itza",
   "flag": {
     "field": "#5e8c31",
     "charges": [

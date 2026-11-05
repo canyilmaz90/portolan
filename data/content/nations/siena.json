@@ -6,6 +6,12 @@
   "capital": "siena",
   "overlord": "hre",
   "playable": false,
+  "government": {
+    "form": "republic",
+    "title": "Republic"
+  },
+  "religion": "catholic",
+  "culture": "tuscan",
   "flag": {
     "field": "argent",
     "division": {

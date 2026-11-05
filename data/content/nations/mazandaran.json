@@ -6,6 +6,13 @@
   "capital": "sari",
   "overlord": "aq-qoyunlu",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Sayyidate"
+  },
+  "house": "Mar'ashi",
+  "religion": "shia",
+  "culture": "mazandarani",
   "flag": {
     "field": "#7a8f2a",
     "charges": [

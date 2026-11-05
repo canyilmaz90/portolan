@@ -5,6 +5,13 @@
   "color": "#f08a24",
   "capital": "tyrone",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Lordship"
+  },
+  "house": "O'Neill",
+  "religion": "catholic",
+  "culture": "irish",
   "flag": {
     "field": "argent",
     "charges": [

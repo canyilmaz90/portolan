@@ -5,6 +5,13 @@
   "color": "#6a3d9a",
   "capital": "michoacan",
   "playable": true,
+  "government": {
+    "form": "monarchy",
+    "title": "Empire"
+  },
+  "house": "Uacúsecha",
+  "religion": "mesoamerican",
+  "culture": "purepecha",
   "flag": {
     "field": "#60378b",
     "charges": [

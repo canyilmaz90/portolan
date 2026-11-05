@@ -5,6 +5,13 @@
   "color": "#f2c12e",
   "capital": "siguiri",
   "playable": true,
+  "government": {
+    "form": "monarchy",
+    "title": "Empire"
+  },
+  "house": "Keita",
+  "religion": "sunni",
+  "culture": "mande",
   "flag": {
     "field": "or",
     "charges": [

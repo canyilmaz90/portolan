@@ -5,6 +5,12 @@
   "color": "#9d4edd",
   "capital": "zazzau",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "religion": "sunni",
+  "culture": "hausa",
   "flag": {
     "field": "#67259d",
     "charges": [

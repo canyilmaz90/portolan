@@ -5,6 +5,13 @@
   "color": "#c9c27a",
   "capital": "tabriz",
   "playable": true,
+  "government": {
+    "form": "monarchy",
+    "title": "Sultanate"
+  },
+  "house": "Bayandur",
+  "religion": "sunni",
+  "culture": "turkmen",
   "flag": {
     "field": "argent",
     "charges": [

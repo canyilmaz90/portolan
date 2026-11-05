@@ -5,6 +5,12 @@
   "color": "#ef6c00",
   "capital": "bogor",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "religion": "hindu",
+  "culture": "sundanese",
   "flag": {
     "field": "#9d5b25",
     "charges": [

@@ -5,6 +5,12 @@
   "color": "#a63d78",
   "capital": "sadah",
   "playable": false,
+  "government": {
+    "form": "theocracy",
+    "title": "Imamate"
+  },
+  "religion": "zaydi",
+  "culture": "yemeni",
   "flag": {
     "field": "argent",
     "charges": [

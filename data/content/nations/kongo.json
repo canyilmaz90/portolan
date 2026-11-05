@@ -5,6 +5,13 @@
   "color": "#a62d2d",
   "capital": "zaire",
   "playable": true,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "house": "Kilukeni",
+  "religion": "african",
+  "culture": "kongo",
   "flag": {
     "field": "#982929",
     "charges": [

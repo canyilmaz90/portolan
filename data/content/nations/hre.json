@@ -5,6 +5,13 @@
   "color": "#b59a3a",
   "capital": "nuremberg",
   "playable": true,
+  "government": {
+    "form": "monarchy",
+    "title": "Empire"
+  },
+  "house": "Habsburg",
+  "religion": "catholic",
+  "culture": "german",
   "flag": {
     "field": "or",
     "charges": [

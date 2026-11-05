@@ -6,6 +6,13 @@
   "capital": "modena",
   "overlord": "hre",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Duchy"
+  },
+  "house": "Este",
+  "religion": "catholic",
+  "culture": "emilian",
   "flag": {
     "field": "azure",
     "charges": [

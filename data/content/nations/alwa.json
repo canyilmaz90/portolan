@@ -5,6 +5,12 @@
   "color": "#0077b6",
   "capital": "khartoum",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "religion": "miaphysite",
+  "culture": "nubian",
   "flag": {
     "field": "or",
     "charges": [

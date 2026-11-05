@@ -5,6 +5,13 @@
   "color": "#8e3fb0",
   "capital": "tver",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Grand Principality"
+  },
+  "house": "Rurikid",
+  "religion": "orthodox",
+  "culture": "russian",
   "flag": {
     "field": "gules",
     "charges": [

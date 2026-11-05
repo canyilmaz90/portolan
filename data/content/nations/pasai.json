@@ -5,6 +5,12 @@
   "color": "#9e9d24",
   "capital": "pasai",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Sultanate"
+  },
+  "religion": "sunni",
+  "culture": "acehnese",
   "flag": {
     "field": "#9d9c25",
     "charges": [

@@ -5,6 +5,13 @@
   "color": "#e76f51",
   "capital": "el-fasher",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "house": "Tunjur",
+  "religion": "african",
+  "culture": "fur",
   "flag": {
     "field": "#9d3d25",
     "charges": [

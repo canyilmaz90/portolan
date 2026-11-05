@@ -5,6 +5,13 @@
   "color": "#1f4f9e",
   "capital": "herat",
   "playable": true,
+  "government": {
+    "form": "monarchy",
+    "title": "Sultanate"
+  },
+  "house": "Timurid",
+  "religion": "sunni",
+  "culture": "chagatai",
   "flag": {
     "field": "azure",
     "charges": [

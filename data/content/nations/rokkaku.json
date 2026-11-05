@@ -6,6 +6,13 @@
   "capital": "omi",
   "playable": false,
   "overlord": "japan",
+  "government": {
+    "form": "monarchy",
+    "title": "Daimyo"
+  },
+  "house": "Rokkaku",
+  "religion": "shinto",
+  "culture": "japanese",
   "flag": {
     "field": "#9d2592",
     "charges": [

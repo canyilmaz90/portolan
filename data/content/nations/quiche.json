@@ -5,6 +5,13 @@
   "color": "#d4a017",
   "capital": "quiche",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "house": "Kaweq",
+  "religion": "mesoamerican",
+  "culture": "kiche",
   "flag": {
     "field": "#9d7c25",
     "charges": [

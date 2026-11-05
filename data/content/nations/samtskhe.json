@@ -5,6 +5,13 @@
   "color": "#0f8b8d",
   "capital": "samtskhe",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Atabegate"
+  },
+  "house": "Jaqeli",
+  "religion": "orthodox",
+  "culture": "georgian",
   "flag": {
     "field": "azure",
     "ordinaries": [

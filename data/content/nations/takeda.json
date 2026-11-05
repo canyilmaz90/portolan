@@ -6,6 +6,13 @@
   "capital": "kai",
   "playable": false,
   "overlord": "japan",
+  "government": {
+    "form": "monarchy",
+    "title": "Daimyo"
+  },
+  "house": "Takeda",
+  "religion": "shinto",
+  "culture": "japanese",
   "flag": {
     "field": "#2f9d25",
     "charges": [

@@ -6,6 +6,13 @@
   "capital": "mecca",
   "overlord": "mamluks",
   "playable": false,
+  "government": {
+    "form": "theocracy",
+    "title": "Sharifate"
+  },
+  "house": "Banu Qatada",
+  "religion": "sunni",
+  "culture": "hejazi",
   "flag": {
     "field": "gules",
     "charges": [

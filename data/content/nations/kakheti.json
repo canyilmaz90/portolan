@@ -5,6 +5,13 @@
   "color": "#e6a817",
   "capital": "kakheti",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "house": "Bagrationi",
+  "religion": "orthodox",
+  "culture": "georgian",
   "flag": {
     "field": "or",
     "ordinaries": [

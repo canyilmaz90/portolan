@@ -5,6 +5,12 @@
   "color": "#e0c040",
   "capital": "pskov",
   "playable": false,
+  "government": {
+    "form": "republic",
+    "title": "Republic"
+  },
+  "religion": "orthodox",
+  "culture": "russian",
   "flag": {
     "field": "azure",
     "charges": [

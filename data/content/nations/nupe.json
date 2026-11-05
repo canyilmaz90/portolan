@@ -5,6 +5,12 @@
   "color": "#6f4e37",
   "capital": "nupe-bida",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "religion": "african",
+  "culture": "nupe",
   "flag": {
     "field": "#704e36",
     "charges": [

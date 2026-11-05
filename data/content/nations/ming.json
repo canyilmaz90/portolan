@@ -5,6 +5,13 @@
   "color": "#d8b54a",
   "capital": "beijing",
   "playable": true,
+  "government": {
+    "form": "monarchy",
+    "title": "Empire"
+  },
+  "house": "Zhu",
+  "religion": "confucian",
+  "culture": "chinese",
   "flag": {
     "field": "gules",
     "charges": [

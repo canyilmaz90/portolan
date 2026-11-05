@@ -5,6 +5,13 @@
   "color": "#e07a3f",
   "capital": "ceh-pech",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kuchkabal"
+  },
+  "house": "Pech",
+  "religion": "mesoamerican",
+  "culture": "maya",
   "flag": {
     "field": "#9d5125",
     "charges": [

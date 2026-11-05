@@ -5,6 +5,13 @@
   "color": "#e08a1e",
   "capital": "ayutthaya",
   "playable": true,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "house": "Suphannaphum",
+  "religion": "theravada",
+  "culture": "siamese",
   "flag": {
     "field": "gules",
     "source": "The plain red of Siam's banners"

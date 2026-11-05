@@ -5,6 +5,13 @@
   "color": "#f2c500",
   "capital": "rome",
   "playable": true,
+  "government": {
+    "form": "theocracy",
+    "title": "Papacy"
+  },
+  "house": "della Rovere",
+  "religion": "catholic",
+  "culture": "roman",
   "flag": {
     "field": "gules",
     "charges": [

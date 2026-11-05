@@ -6,6 +6,13 @@
   "capital": "kiel",
   "playable": false,
   "overlord": "hre",
+  "government": {
+    "form": "monarchy",
+    "title": "Duchy"
+  },
+  "house": "Oldenburg",
+  "religion": "catholic",
+  "culture": "german",
   "flag": {
     "field": "gules",
     "charges": [

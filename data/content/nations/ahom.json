@@ -5,6 +5,13 @@
   "color": "#8b4513",
   "capital": "sivasagar",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "house": "Ahom",
+  "religion": "folk",
+  "culture": "assamese",
   "flag": {
     "field": "#80471e",
     "charges": [

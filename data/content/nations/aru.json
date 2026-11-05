@@ -5,6 +5,12 @@
   "color": "#6d4c41",
   "capital": "medan",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "religion": "sunni",
+  "culture": "batak",
   "flag": {
     "field": "#754839",
     "charges": [

@@ -6,6 +6,13 @@
   "capital": "adana",
   "overlord": "mamluks",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Beylik"
+  },
+  "house": "Ramazan",
+  "religion": "sunni",
+  "culture": "turkmen",
   "flag": {
     "field": "#9d6725",
     "charges": [

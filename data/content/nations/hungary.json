@@ -5,6 +5,13 @@
   "color": "#c0603a",
   "capital": "budapest",
   "playable": true,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "house": "Hunyadi",
+  "religion": "catholic",
+  "culture": "hungarian",
   "flag": {
     "parts": {
       "kind": "per-pale",

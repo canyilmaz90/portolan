@@ -5,6 +5,12 @@
   "color": "#b0262e",
   "capital": "ad-dakhiliyah",
   "playable": false,
+  "government": {
+    "form": "theocracy",
+    "title": "Imamate"
+  },
+  "religion": "ibadi",
+  "culture": "omani",
   "flag": {
     "field": "argent",
     "charges": [

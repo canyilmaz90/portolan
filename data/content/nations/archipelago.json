@@ -6,6 +6,13 @@
   "capital": "naxos",
   "overlord": "venice",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Duchy"
+  },
+  "house": "Crispo",
+  "religion": "catholic",
+  "culture": "greek",
   "flag": {
     "field": "or",
     "charges": [

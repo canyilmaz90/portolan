@@ -6,6 +6,13 @@
   "capital": "suceava",
   "overlord": "ottomans",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Principality"
+  },
+  "house": "Bogdan-Mușat",
+  "religion": "orthodox",
+  "culture": "romanian",
   "flag": {
     "field": "gules",
     "charges": [

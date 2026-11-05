@@ -6,6 +6,13 @@
   "capital": "targoviste",
   "overlord": "ottomans",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Principality"
+  },
+  "house": "Basarab",
+  "religion": "orthodox",
+  "culture": "romanian",
   "flag": {
     "field": "azure",
     "charges": [

@@ -5,6 +5,13 @@
   "color": "#5a8a3a",
   "capital": "north-shewa",
   "playable": true,
+  "government": {
+    "form": "monarchy",
+    "title": "Empire"
+  },
+  "house": "Solomonic",
+  "religion": "miaphysite",
+  "culture": "amhara",
   "flag": {
     "field": "#598839",
     "charges": [

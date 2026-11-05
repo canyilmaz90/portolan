@@ -5,6 +5,13 @@
   "color": "#2a6f97",
   "capital": "jaffna",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "house": "Aryacakravarti",
+  "religion": "hindu",
+  "culture": "tamil",
   "flag": {
     "field": "#2a6f97",
     "charges": [

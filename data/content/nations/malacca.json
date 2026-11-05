@@ -5,6 +5,13 @@
   "color": "#00897b",
   "capital": "melaka",
   "playable": true,
+  "government": {
+    "form": "monarchy",
+    "title": "Sultanate"
+  },
+  "house": "Malacca",
+  "religion": "sunni",
+  "culture": "malay",
   "flag": {
     "field": "#1a6f66",
     "charges": [

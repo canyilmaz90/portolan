@@ -5,6 +5,13 @@
   "color": "#2b4f9e",
   "capital": "paris",
   "playable": true,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "house": "Valois",
+  "religion": "catholic",
+  "culture": "french",
   "flag": {
     "field": "azure",
     "charges": [

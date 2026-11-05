@@ -5,6 +5,13 @@
   "color": "#1565c0",
   "capital": "brunei",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Sultanate"
+  },
+  "house": "Bolkiah",
+  "religion": "sunni",
+  "culture": "malay",
   "flag": {
     "field": "#255d9d",
     "charges": [

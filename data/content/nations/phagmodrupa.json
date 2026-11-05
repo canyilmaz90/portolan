@@ -5,6 +5,13 @@
   "color": "#b0532f",
   "capital": "lhokha",
   "playable": false,
+  "government": {
+    "form": "theocracy",
+    "title": "Kingdom"
+  },
+  "house": "Lang",
+  "religion": "vajrayana",
+  "culture": "tibetan",
   "flag": {
     "field": "#994829",
     "charges": [

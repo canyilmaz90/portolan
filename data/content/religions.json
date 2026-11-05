@@ -1,0 +1,128 @@
+[
+  {
+    "id": "catholic",
+    "name": "Catholic",
+    "group": "Christian",
+    "icon": "church",
+    "color": "#c9a227"
+  },
+  {
+    "id": "orthodox",
+    "name": "Orthodox",
+    "group": "Christian",
+    "icon": "byzantin-temple",
+    "color": "#7f3fb0"
+  },
+  {
+    "id": "miaphysite",
+    "name": "Miaphysite",
+    "group": "Christian",
+    "icon": "cross-flare",
+    "color": "#b05a2a"
+  },
+  {
+    "id": "sunni",
+    "name": "Sunni",
+    "group": "Muslim",
+    "icon": "samara-mosque",
+    "color": "#2e8b57"
+  },
+  {
+    "id": "shia",
+    "name": "Twelver Shia",
+    "group": "Muslim",
+    "icon": "crescent-staff",
+    "color": "#1f6f50"
+  },
+  {
+    "id": "zaydi",
+    "name": "Zaydi Shia",
+    "group": "Muslim",
+    "icon": "crescent-staff",
+    "color": "#3a8f6a"
+  },
+  {
+    "id": "ibadi",
+    "name": "Ibadi",
+    "group": "Muslim",
+    "icon": "samara-mosque",
+    "color": "#5f9e7f"
+  },
+  {
+    "id": "hindu",
+    "name": "Hindu",
+    "group": "Dharmic",
+    "icon": "lotus",
+    "color": "#e07a1f"
+  },
+  {
+    "id": "theravada",
+    "name": "Theravada Buddhist",
+    "group": "Buddhist",
+    "icon": "pagoda",
+    "color": "#d9a520"
+  },
+  {
+    "id": "mahayana",
+    "name": "Mahayana Buddhist",
+    "group": "Buddhist",
+    "icon": "pagoda",
+    "color": "#c88a2a"
+  },
+  {
+    "id": "vajrayana",
+    "name": "Vajrayana Buddhist",
+    "group": "Buddhist",
+    "icon": "prayer-beads",
+    "color": "#b0532a"
+  },
+  {
+    "id": "confucian",
+    "name": "Confucian",
+    "group": "East Asian",
+    "icon": "scroll-unfurled",
+    "color": "#a33c2a"
+  },
+  {
+    "id": "shinto",
+    "name": "Shinto and Buddhist",
+    "group": "East Asian",
+    "icon": "temple-gate",
+    "color": "#b8312f"
+  },
+  {
+    "id": "tengri",
+    "name": "Tengrist",
+    "group": "Steppe",
+    "icon": "sun",
+    "color": "#4a7ab0"
+  },
+  {
+    "id": "african",
+    "name": "Traditional African",
+    "group": "Traditional",
+    "icon": "totem-head",
+    "color": "#7a5230"
+  },
+  {
+    "id": "folk",
+    "name": "Folk faith",
+    "group": "Traditional",
+    "icon": "totem-head",
+    "color": "#6a7a3a"
+  },
+  {
+    "id": "mesoamerican",
+    "name": "Mesoamerican",
+    "group": "American",
+    "icon": "star-altar",
+    "color": "#2f7f6f"
+  },
+  {
+    "id": "andean",
+    "name": "Andean",
+    "group": "American",
+    "icon": "sun",
+    "color": "#c08a2a"
+  }
+]

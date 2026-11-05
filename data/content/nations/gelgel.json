@@ -5,6 +5,12 @@
   "color": "#fbc02d",
   "capital": "klungkung",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "religion": "hindu",
+  "culture": "balinese",
   "flag": {
     "field": "#9d7b25",
     "charges": [

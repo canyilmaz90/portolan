@@ -5,6 +5,13 @@
   "color": "#8a4fb0",
   "capital": "imereti",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "house": "Bagrationi",
+  "religion": "orthodox",
+  "culture": "georgian",
   "flag": {
     "parts": {
       "kind": "per-pale",

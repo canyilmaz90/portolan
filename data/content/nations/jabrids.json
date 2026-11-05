@@ -6,6 +6,13 @@
   "capital": "al-ahsa",
   "overlord": "hormuz",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Emirate"
+  },
+  "house": "Jabrid",
+  "religion": "sunni",
+  "culture": "bedouin",
   "flag": {
     "field": "#8c5a2b",
     "charges": [

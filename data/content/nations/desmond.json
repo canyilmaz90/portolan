@@ -6,6 +6,13 @@
   "capital": "limerick",
   "overlord": "england",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Earldom"
+  },
+  "house": "FitzGerald",
+  "religion": "catholic",
+  "culture": "irish",
   "flag": {
     "field": "ermine",
     "ordinaries": [

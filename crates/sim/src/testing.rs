@@ -184,6 +184,11 @@ pub fn tiny() -> World {
                 capital: county(capital),
                 overlord: overlord.map(nation),
                 playable: overlord.is_none(),
+                government: GovernmentForm::Monarchy,
+                title: "Kingdom".into(),
+                house: None,
+                religion: 0,
+                culture: 0,
                 template: vec![0, 100],
                 forces: None,
             })
@@ -229,6 +234,14 @@ pub fn tiny() -> World {
             })
             .collect(),
         landmarks: vec![],
+        religions: vec![Religion {
+            id: "faith".into(),
+            name: "Faith".into(),
+            group: "Faiths".into(),
+            icon: "church".into(),
+            color: [200, 160, 40],
+        }],
+        cultures: vec![Culture { id: "folk".into(), name: "Folk".into(), group: "Folks".into() }],
         buildable: Vec::new(),
     };
     Content::load(&content.to_bytes()).expect("the tiny world loads")

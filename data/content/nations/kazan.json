@@ -5,6 +5,13 @@
   "color": "#5f8f5f",
   "capital": "kazan",
   "playable": true,
+  "government": {
+    "form": "monarchy",
+    "title": "Khanate"
+  },
+  "house": "Juchid",
+  "religion": "sunni",
+  "culture": "tatar",
   "flag": {
     "field": "azure",
     "charges": [

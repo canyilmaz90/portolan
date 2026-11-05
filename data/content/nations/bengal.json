@@ -5,6 +5,13 @@
   "color": "#3f9f3f",
   "capital": "malda",
   "playable": true,
+  "government": {
+    "form": "monarchy",
+    "title": "Sultanate"
+  },
+  "house": "Ilyas Shahi",
+  "religion": "sunni",
+  "culture": "bengali",
   "flag": {
     "field": "argent",
     "charges": [

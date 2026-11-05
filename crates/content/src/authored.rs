@@ -3,6 +3,7 @@
 //! editors (`data/schemas/`).
 //!
 //!   rules.json, resources.json, buildings.json   one file each
+//!   religions.json, cultures.json               the nations' faiths and peoples
 //!   nations/<id>.json                            one nation per file
 //!   provinces/<continent>/<id>.json              one province of 1483 (its holder, counties, landmarks) per file
 //!   links.json                                   which counties an army can march between, written by the map
@@ -541,6 +542,49 @@ pub enum PartsKind {
     Quarterly,
 }
 
+/// religions.json: the faiths the nations of 1483 held.
+#[derive(Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct Religion {
+    pub id: String,
+    pub name: String,
+    /// Christian, Muslim, Buddhist...
+    pub group: String,
+    /// Its symbol: a game-icons.net name.
+    pub icon: String,
+    /// Lowercase #rrggbb.
+    pub color: String,
+}
+
+/// cultures.json: the peoples nations were of.
+#[derive(Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct Culture {
+    pub id: String,
+    pub name: String,
+    /// Iberian, Oghuz, Bantu...
+    pub group: String,
+}
+
+/// How a nation was ruled in 1483, and what it called itself.
+#[derive(Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct Government {
+    pub form: GovernmentForm,
+    /// Sultanate, Grand Duchy, Most Serene Republic, Prince-Bishopric...
+    pub title: String,
+}
+
+#[derive(Deserialize, JsonSchema, Clone, Copy, PartialEq, Debug)]
+#[serde(rename_all = "kebab-case")]
+pub enum GovernmentForm {
+    Monarchy,
+    Republic,
+    Theocracy,
+    /// A horde or confederation of tribes and clans.
+    Tribal,
+}
+
 #[derive(Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct Nation {
@@ -551,6 +595,13 @@ pub struct Nation {
     /// Lowercase #rrggbb.
     pub color: String,
     pub flag: Arms,
+    pub government: Government,
+    /// Its ruling house in 1483 (Osman, Trastámara, Habsburg); none for most republics, or where it isn't known.
+    pub house: Option<String>,
+    /// Its state religion's id (religions.json).
+    pub religion: String,
+    /// Its people's culture's id (cultures.json).
+    pub culture: String,
     /// The county of its capital in 1483.
     pub capital: String,
     /// The nation it was subject to in 1483: a vassal, a tributary that was truly subject (Wallachia to the

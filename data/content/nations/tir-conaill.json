@@ -5,6 +5,13 @@
   "color": "#8a2f6e",
   "capital": "donegal",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Lordship"
+  },
+  "house": "O'Donnell",
+  "religion": "catholic",
+  "culture": "irish",
   "flag": {
     "field": "or",
     "charges": [

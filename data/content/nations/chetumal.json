@@ -5,6 +5,12 @@
   "color": "#7d5ba6",
   "capital": "chetumal",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kuchkabal"
+  },
+  "religion": "mesoamerican",
+  "culture": "maya",
   "flag": {
     "field": "#5e3f83",
     "charges": [

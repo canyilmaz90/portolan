@@ -5,6 +5,12 @@
   "color": "#4f8a3a",
   "capital": "nsukka",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "religion": "african",
+  "culture": "igala",
   "flag": {
     "field": "#4e8839",
     "charges": [

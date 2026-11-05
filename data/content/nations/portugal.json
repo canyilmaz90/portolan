@@ -5,6 +5,13 @@
   "color": "#2e7d32",
   "capital": "lisbon",
   "playable": true,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "house": "Aviz",
+  "religion": "catholic",
+  "culture": "portuguese",
   "flag": {
     "field": "argent",
     "ordinaries": [

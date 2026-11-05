@@ -5,6 +5,13 @@
   "color": "#c0773a",
   "capital": "multan",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Sultanate"
+  },
+  "house": "Langah",
+  "religion": "sunni",
+  "culture": "punjabi",
   "flag": {
     "field": "#955c2d",
     "charges": [

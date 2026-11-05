@@ -6,6 +6,13 @@
   "capital": "seiyun",
   "overlord": "tahirids",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Sultanate"
+  },
+  "house": "Kathiri",
+  "religion": "sunni",
+  "culture": "yemeni",
   "flag": {
     "field": "#883939",
     "charges": [

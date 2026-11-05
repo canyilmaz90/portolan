@@ -5,6 +5,13 @@
   "color": "#c0262d",
   "capital": "hanoi",
   "playable": true,
+  "government": {
+    "form": "monarchy",
+    "title": "Empire"
+  },
+  "house": "Later Lê",
+  "religion": "confucian",
+  "culture": "vietnamese",
   "flag": {
     "field": "or",
     "charges": [

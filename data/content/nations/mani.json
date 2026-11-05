@@ -5,6 +5,13 @@
   "color": "#1f8a70",
   "capital": "mani",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kuchkabal"
+  },
+  "house": "Xiu",
+  "religion": "mesoamerican",
+  "culture": "maya",
   "flag": {
     "field": "#20896f",
     "charges": [

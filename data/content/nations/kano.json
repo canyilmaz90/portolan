@@ -5,6 +5,13 @@
   "color": "#1b4332",
   "capital": "kano",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "house": "Bagauda",
+  "religion": "sunni",
+  "culture": "hausa",
   "flag": {
     "field": "#265f47",
     "charges": [

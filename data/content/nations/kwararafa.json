@@ -5,6 +5,12 @@
   "color": "#d62828",
   "capital": "taraba",
   "playable": false,
+  "government": {
+    "form": "tribal",
+    "title": "Confederacy"
+  },
+  "religion": "african",
+  "culture": "jukun",
   "flag": {
     "field": "#9d2525",
     "charges": [

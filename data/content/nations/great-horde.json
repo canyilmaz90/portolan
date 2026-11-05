@@ -5,6 +5,13 @@
   "color": "#7b5b3a",
   "capital": "astrakhan",
   "playable": true,
+  "government": {
+    "form": "tribal",
+    "title": "Khanate"
+  },
+  "house": "Juchid",
+  "religion": "sunni",
+  "culture": "tatar",
   "flag": {
     "field": "argent",
     "charges": [

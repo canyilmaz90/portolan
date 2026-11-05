@@ -6,6 +6,12 @@
   "capital": "kengtung",
   "overlord": "lan-na",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Shan state"
+  },
+  "religion": "theravada",
+  "culture": "shan",
   "flag": {
     "field": "#1d3f6e",
     "charges": [

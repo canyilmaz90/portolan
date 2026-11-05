@@ -6,6 +6,13 @@
   "capital": "saluzzo",
   "overlord": "hre",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Marquisate"
+  },
+  "house": "Saluzzo",
+  "religion": "catholic",
+  "culture": "piedmontese",
   "flag": {
     "field": "argent",
     "ordinaries": [

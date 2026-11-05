@@ -5,6 +5,13 @@
   "color": "#8a5f3f",
   "capital": "khovd",
   "playable": false,
+  "government": {
+    "form": "tribal",
+    "title": "Confederation"
+  },
+  "house": "Choros",
+  "religion": "tengri",
+  "culture": "oirat",
   "flag": {
     "field": "#855c3d",
     "charges": [

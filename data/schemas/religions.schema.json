@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Array_of_Religion",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/Religion"
+  },
+  "$defs": {
+    "Religion": {
+      "description": "religions.json: the faiths the nations of 1483 held.",
+      "type": "object",
+      "properties": {
+        "color": {
+          "description": "Lowercase #rrggbb.",
+          "type": "string"
+        },
+        "group": {
+          "description": "Christian, Muslim, Buddhist...",
+          "type": "string"
+        },
+        "icon": {
+          "description": "Its symbol: a game-icons.net name.",
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "group",
+        "icon",
+        "color"
+      ]
+    }
+  }
+}

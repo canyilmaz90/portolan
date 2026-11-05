@@ -23,6 +23,9 @@ pub struct Content {
     pub provinces: Vec<Province>,
     pub counties: Vec<County>,
     pub landmarks: Vec<Landmark>,
+    /// The nations' faiths and peoples (for the panels; no rule reads them yet).
+    pub religions: Vec<Religion>,
+    pub cultures: Vec<Culture>,
     /// Worked out at load, never stored: for each county, the buildings its land allows (its harbor, its resources,
     /// the age), whatever is built there; a province's building also needs the province's capital (counties.rs).
     #[serde(skip)]
@@ -253,10 +256,41 @@ pub struct Nation {
     pub overlord: Option<NationId>,
     /// A major country a player may choose; never a subject.
     pub playable: bool,
+    /// How it was ruled in 1483 (monarchy, republic, theocracy or tribal), its title and its ruling house.
+    pub government: GovernmentForm,
+    pub title: String,
+    pub house: Option<String>,
+    /// Indices into `Content::religions` and `Content::cultures`.
+    pub religion: u16,
+    pub culture: u16,
     /// The share of each unit it keeps, in percent, by unit id.
     pub template: Vec<u32>,
     /// Regiments of each unit at its capital on 1 January 1483, by unit id; without them its manpower and tax decide.
     pub forces: Option<Vec<u32>>,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum GovernmentForm {
+    Monarchy,
+    Republic,
+    Theocracy,
+    Tribal,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Religion {
+    pub id: String,
+    pub name: String,
+    pub group: String,
+    pub icon: String,
+    pub color: Rgb,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Culture {
+    pub id: String,
+    pub name: String,
+    pub group: String,
 }
 
 /// A province as it was on 1 January 1483.

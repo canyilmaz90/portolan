@@ -5,6 +5,12 @@
   "color": "#7a4fb0",
   "capital": "ankole",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "religion": "african",
+  "culture": "nkore",
   "flag": {
     "field": "#5d3c86",
     "charges": [

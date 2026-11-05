@@ -5,6 +5,13 @@
   "color": "#c0392b",
   "capital": "fes",
   "playable": true,
+  "government": {
+    "form": "monarchy",
+    "title": "Sultanate"
+  },
+  "house": "Wattasid",
+  "religion": "sunni",
+  "culture": "maghrebi",
   "flag": {
     "field": "gules",
     "charges": [

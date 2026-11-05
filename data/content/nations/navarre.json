@@ -5,6 +5,13 @@
   "color": "#a8455f",
   "capital": "pamplona",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "house": "Foix",
+  "religion": "catholic",
+  "culture": "navarrese",
   "flag": {
     "field": "gules",
     "ordinaries": [

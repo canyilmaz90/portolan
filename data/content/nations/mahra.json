@@ -6,6 +6,12 @@
   "capital": "al-mahrah",
   "overlord": "tahirids",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Sultanate"
+  },
+  "religion": "sunni",
+  "culture": "mahri",
   "flag": {
     "field": "#395688",
     "charges": [

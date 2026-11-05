@@ -5,6 +5,12 @@
   "color": "#9a3ab0",
   "capital": "osun",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "religion": "african",
+  "culture": "yoruba",
   "flag": {
     "field": "#803092",
     "charges": [

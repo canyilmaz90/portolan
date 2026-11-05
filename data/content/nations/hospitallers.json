@@ -5,6 +5,12 @@
   "color": "#b8312f",
   "capital": "rhodes",
   "playable": false,
+  "government": {
+    "form": "theocracy",
+    "title": "Order of St John"
+  },
+  "religion": "catholic",
+  "culture": "greek",
   "flag": {
     "field": "gules",
     "ordinaries": [

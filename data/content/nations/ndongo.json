@@ -6,6 +6,12 @@
   "capital": "cuanza-norte",
   "playable": false,
   "overlord": "kongo",
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "religion": "african",
+  "culture": "mbundu",
   "flag": {
     "field": "#9d5825",
     "charges": [

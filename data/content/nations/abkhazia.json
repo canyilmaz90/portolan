@@ -5,6 +5,13 @@
   "color": "#e07a5f",
   "capital": "abkhazia",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Principality"
+  },
+  "house": "Shervashidze",
+  "religion": "orthodox",
+  "culture": "abkhaz",
   "flag": {
     "field": "argent",
     "division": {

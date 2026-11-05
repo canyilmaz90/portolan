@@ -6,6 +6,13 @@
   "capital": "simferopol",
   "overlord": "ottomans",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Khanate"
+  },
+  "house": "Giray",
+  "religion": "sunni",
+  "culture": "crimean",
   "flag": {
     "field": "azure",
     "charges": [

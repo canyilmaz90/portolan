@@ -6,6 +6,12 @@
   "capital": "liege",
   "playable": false,
   "overlord": "hre",
+  "government": {
+    "form": "theocracy",
+    "title": "Prince-Bishopric"
+  },
+  "religion": "catholic",
+  "culture": "walloon",
   "flag": {
     "field": "gules",
     "charges": [

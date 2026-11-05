@@ -6,6 +6,13 @@
   "capital": "mino",
   "playable": false,
   "overlord": "japan",
+  "government": {
+    "form": "monarchy",
+    "title": "Daimyo"
+  },
+  "house": "Toki",
+  "religion": "shinto",
+  "culture": "japanese",
   "flag": {
     "field": "#9d6125",
     "charges": [

@@ -6,6 +6,13 @@
   "capital": "maras",
   "overlord": "mamluks",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Beylik"
+  },
+  "house": "Dulkadir",
+  "religion": "sunni",
+  "culture": "turkmen",
   "flag": {
     "field": "#7b2d26",
     "charges": [

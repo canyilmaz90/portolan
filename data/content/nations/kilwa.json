@@ -5,6 +5,13 @@
   "color": "#2a8a7a",
   "capital": "lindi",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Sultanate"
+  },
+  "house": "Mahdali",
+  "religion": "sunni",
+  "culture": "swahili",
   "flag": {
     "field": "#2a8a7a",
     "charges": [

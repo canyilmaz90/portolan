@@ -6,6 +6,13 @@
   "capital": "warsaw",
   "overlord": "poland",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Duchy"
+  },
+  "house": "Piast",
+  "religion": "catholic",
+  "culture": "polish",
   "flag": {
     "field": "gules",
     "charges": [

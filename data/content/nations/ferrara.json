@@ -5,6 +5,13 @@
   "color": "#2f3f9f",
   "capital": "ferrara",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Duchy"
+  },
+  "house": "Este",
+  "religion": "catholic",
+  "culture": "emilian",
   "flag": {
     "parts": {
       "kind": "quarterly",

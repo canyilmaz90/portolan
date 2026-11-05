@@ -6,6 +6,13 @@
   "capital": "chambery",
   "overlord": "hre",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Duchy"
+  },
+  "house": "Savoy",
+  "religion": "catholic",
+  "culture": "piedmontese",
   "flag": {
     "field": "gules",
     "ordinaries": [

@@ -5,6 +5,13 @@
   "color": "#7a45b0",
   "capital": "almaty",
   "playable": false,
+  "government": {
+    "form": "tribal",
+    "title": "Khanate"
+  },
+  "house": "Chagatayid",
+  "religion": "sunni",
+  "culture": "uyghur",
   "flag": {
     "field": "argent",
     "charges": [

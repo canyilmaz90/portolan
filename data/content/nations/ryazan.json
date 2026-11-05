@@ -6,6 +6,13 @@
   "capital": "ryazan",
   "overlord": "muscovy",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Grand Principality"
+  },
+  "house": "Rurikid",
+  "religion": "orthodox",
+  "culture": "russian",
   "flag": {
     "field": "#9d6125",
     "charges": [

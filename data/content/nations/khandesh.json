@@ -5,6 +5,13 @@
   "color": "#9acd32",
   "capital": "burhanpur",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Sultanate"
+  },
+  "house": "Faruqi",
+  "religion": "sunni",
+  "culture": "khandeshi",
   "flag": {
     "field": "#759c26",
     "charges": [

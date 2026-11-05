@@ -6,6 +6,13 @@
   "capital": "galway",
   "playable": false,
   "overlord": "england",
+  "government": {
+    "form": "monarchy",
+    "title": "Lordship"
+  },
+  "house": "Burke",
+  "religion": "catholic",
+  "culture": "irish",
   "flag": {
     "field": "or",
     "ordinaries": [

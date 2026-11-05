@@ -6,6 +6,13 @@
   "capital": "piombino",
   "overlord": "hre",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Lordship"
+  },
+  "house": "Appiani",
+  "religion": "catholic",
+  "culture": "tuscan",
   "flag": {
     "parts": {
       "kind": "quarterly",

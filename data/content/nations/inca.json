@@ -5,6 +5,13 @@
   "color": "#a8382a",
   "capital": "cusco",
   "playable": true,
+  "government": {
+    "form": "monarchy",
+    "title": "Empire"
+  },
+  "house": "Hanan Cusco",
+  "religion": "andean",
+  "culture": "quechua",
   "flag": {
     "field": "#9b3427",
     "charges": [

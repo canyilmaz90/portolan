@@ -5,6 +5,12 @@
   "color": "#1f5f8f",
   "capital": "mombasa",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Sultanate"
+  },
+  "religion": "sunni",
+  "culture": "swahili",
   "flag": {
     "field": "#215f8d",
     "charges": [

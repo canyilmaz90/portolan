@@ -5,6 +5,13 @@
   "color": "#c94f6d",
   "capital": "krakow",
   "playable": true,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "house": "Jagiellon",
+  "religion": "catholic",
+  "culture": "polish",
   "flag": {
     "field": "gules",
     "charges": [

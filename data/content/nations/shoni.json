@@ -6,6 +6,13 @@
   "capital": "saga",
   "playable": false,
   "overlord": "japan",
+  "government": {
+    "form": "monarchy",
+    "title": "Daimyo"
+  },
+  "house": "Shōni",
+  "religion": "shinto",
+  "culture": "japanese",
   "flag": {
     "field": "#25349d",
     "charges": [

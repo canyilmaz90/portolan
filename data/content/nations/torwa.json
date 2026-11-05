@@ -5,6 +5,13 @@
   "color": "#c9803a",
   "capital": "matabeleland-south",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "house": "Torwa",
+  "religion": "african",
+  "culture": "shona",
   "flag": {
     "field": "#98602a",
     "charges": [

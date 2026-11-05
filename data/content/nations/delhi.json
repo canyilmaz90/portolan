@@ -5,6 +5,13 @@
   "color": "#7b3f98",
   "capital": "delhi",
   "playable": true,
+  "government": {
+    "form": "monarchy",
+    "title": "Sultanate"
+  },
+  "house": "Lodi",
+  "religion": "sunni",
+  "culture": "hindustani",
   "flag": {
     "field": "argent",
     "ordinaries": [

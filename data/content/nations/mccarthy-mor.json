@@ -5,6 +5,13 @@
   "color": "#1d6b45",
   "capital": "killarney",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Lordship"
+  },
+  "house": "MacCarthy",
+  "religion": "catholic",
+  "culture": "irish",
   "flag": {
     "field": "argent",
     "charges": [

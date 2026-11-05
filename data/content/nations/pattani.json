@@ -5,6 +5,12 @@
   "color": "#2e8b57",
   "capital": "pattani",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "religion": "sunni",
+  "culture": "malay",
   "flag": {
     "field": "#2e8b57",
     "charges": [

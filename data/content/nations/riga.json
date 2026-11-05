@@ -5,6 +5,12 @@
   "color": "#7c3f58",
   "capital": "riga",
   "playable": false,
+  "government": {
+    "form": "theocracy",
+    "title": "Archbishopric"
+  },
+  "religion": "catholic",
+  "culture": "latvian",
   "flag": {
     "field": "gules",
     "charges": [

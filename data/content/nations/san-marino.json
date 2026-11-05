@@ -5,6 +5,12 @@
   "color": "#a4161a",
   "capital": "san-marino",
   "playable": false,
+  "government": {
+    "form": "republic",
+    "title": "Republic"
+  },
+  "religion": "catholic",
+  "culture": "roman",
   "flag": {
     "field": "azure",
     "charges": [

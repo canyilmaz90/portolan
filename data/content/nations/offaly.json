@@ -5,6 +5,13 @@
   "color": "#c08a3a",
   "capital": "offaly",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Lordship"
+  },
+  "house": "O'Connor Faly",
+  "religion": "catholic",
+  "culture": "irish",
   "flag": {
     "field": "argent",
     "charges": [

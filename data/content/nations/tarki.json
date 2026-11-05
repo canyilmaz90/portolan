@@ -5,6 +5,12 @@
   "color": "#8a6aa0",
   "capital": "tarki",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Shamkhalate"
+  },
+  "religion": "sunni",
+  "culture": "dagestani",
   "flag": {
     "field": "#673f83",
     "charges": [

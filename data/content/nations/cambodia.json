@@ -5,6 +5,12 @@
   "color": "#2f55b8",
   "capital": "kampong-cham",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "religion": "theravada",
+  "culture": "khmer",
   "flag": {
     "field": "#27479a",
     "charges": [

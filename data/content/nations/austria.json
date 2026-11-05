@@ -6,6 +6,13 @@
   "capital": "vienna",
   "playable": false,
   "overlord": "hre",
+  "government": {
+    "form": "monarchy",
+    "title": "Archduchy"
+  },
+  "house": "Habsburg",
+  "religion": "catholic",
+  "culture": "austrian",
   "flag": {
     "field": "gules",
     "ordinaries": [

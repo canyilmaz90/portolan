@@ -10,7 +10,7 @@ use std::sync::{Arc, mpsc};
 use godot::prelude::*;
 use portolan_sim::calendar;
 use portolan_sim::command::Command;
-use portolan_sim::content::{BuildingScope, Content, World};
+use portolan_sim::content::{BuildingScope, Content, GovernmentForm, World};
 use portolan_sim::event::Event;
 use portolan_sim::fx;
 use portolan_sim::ids::{ArmyId, BuildingId, CountyId, NationId, ProvinceId, ResourceId, UnitId, WarId};
@@ -169,6 +169,88 @@ impl SimHost {
             "fabricated" => &state.and_then(|s| s.fabricating).map_or_else(String::new, |f| calendar::format(f.done)).to_variant(),
             "access_from" => &hosts.to_variant(),
             "access_to" => &guests.to_variant(),
+            "government" => &match nation.government {
+                GovernmentForm::Monarchy => "monarchy",
+                GovernmentForm::Republic => "republic",
+                GovernmentForm::Theocracy => "theocracy",
+                GovernmentForm::Tribal => "tribal",
+            }.to_variant(),
+            "title" => &nation.title.to_variant(),
+            "house" => &nation.house.clone().unwrap_or_default().to_variant(),
+            "religion" => &world.content.religions.get(nation.religion as usize).map_or_else(VarDictionary::new, |r| {
+                let [r2, g, b] = r.color;
+                vdict! {
+                    "name" => &r.name.to_variant(),
+                    "group" => &r.group.to_variant(),
+                    "icon" => &r.icon.to_variant(),
+                    "color" => &Color::from_rgba8(r2, g, b, 255).to_variant(),
+                }
+            }).to_variant(),
+            "culture" => &world.content.cultures.get(nation.culture as usize).map_or_else(VarDictionary::new, |c| vdict! {
+                "name" => &c.name.to_variant(),
+                "group" => &c.group.to_variant(),
+            }).to_variant(),
+        }
+    }
+
+    /// What a nation's land yields and holds, asked of the sim: {resources ([{name, icon, counties, richness}], the most
+    /// counties first), buildings ([{name, icon, count}], the most first), walled (counties with walls), people}.
+    #[func]
+    fn realm(&self, n: i32) -> VarDictionary {
+        let Some(id) = nation_of(n) else { return VarDictionary::new() };
+        let Some((resources, buildings, walled, people)) = self.inspect(move |session| {
+            let (content, state) = (&session.world().content, session.state());
+            let mut resources = vec![(0u32, 0u32); content.resources.len()];
+            let mut buildings = vec![0u32; content.buildings.len()];
+            let (mut walled, mut people) = (0u32, 0u64);
+            for (c, county) in state.counties.iter().enumerate().filter(|(_, c)| c.holder == Some(id)) {
+                for &(r, richness) in &content.counties[c].resources {
+                    resources[r.index()].0 += 1;
+                    resources[r.index()].1 += richness;
+                }
+                for b in &county.buildings {
+                    buildings[b.index()] += 1;
+                }
+                walled += u32::from(counties::walls(content, state, CountyId(c as u32)) > 0);
+                people += u64::from(county.pop);
+            }
+            (resources, buildings, walled, people)
+        }) else {
+            return VarDictionary::new();
+        };
+        let Some(world) = &self.world else { return VarDictionary::new() };
+        let mut held: Vec<(usize, (u32, u32))> = resources.into_iter().enumerate().filter(|(_, r)| r.0 > 0).collect();
+        held.sort_by_key(|&(i, (count, richness))| (std::cmp::Reverse(count), std::cmp::Reverse(richness), i));
+        let resources: Array<VarDictionary> = held
+            .iter()
+            .map(|&(i, (count, richness))| {
+                let r = &world.content.resources[i];
+                vdict! {
+                    "name" => &r.name.to_variant(),
+                    "icon" => &r.icon.to_variant(),
+                    "counties" => &(count as i64).to_variant(),
+                    "richness" => &(richness as i64).to_variant(),
+                }
+            })
+            .collect();
+        let mut built: Vec<(usize, u32)> = buildings.into_iter().enumerate().filter(|(_, n)| *n > 0).collect();
+        built.sort_by_key(|&(i, count)| (std::cmp::Reverse(count), i));
+        let buildings: Array<VarDictionary> = built
+            .iter()
+            .map(|&(i, count)| {
+                let b = &world.content.buildings[i];
+                vdict! {
+                    "name" => &b.name.to_variant(),
+                    "icon" => &b.icon.clone().unwrap_or_else(|| "hammer-nails".into()).to_variant(),
+                    "count" => &(count as i64).to_variant(),
+                }
+            })
+            .collect();
+        vdict! {
+            "resources" => &resources.to_variant(),
+            "buildings" => &buildings.to_variant(),
+            "walled" => &(walled as i64).to_variant(),
+            "people" => &(people as i64).to_variant(),
         }
     }
 

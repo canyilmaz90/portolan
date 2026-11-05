@@ -5,6 +5,13 @@
   "color": "#3fb78a",
   "capital": "lamu",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Sultanate"
+  },
+  "house": "Nabhani",
+  "religion": "sunni",
+  "culture": "swahili",
   "flag": {
     "field": "#32906d",
     "charges": [

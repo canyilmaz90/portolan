@@ -207,7 +207,7 @@ Result (4 November):
 - **The province panel:** its counties, the capital first, each with its people, resources, walls and buildings; the one clicked unfolds with its land, output and Build and Train menus (greyed items say why). The province is outlined on the map, its county borders drawn clearly, the clicked county edged in gold.
 - **The map:** one settlement per county at its seat; the chart's castles, port names and the resources mode's symbols come from the counties.
 
-## Step 12: Panels that look like a grand strategy game
+## Step 12: An interface of the age
 
 The user's list asked for professional visuals: panels, settlements and armies, one at a time, panels first. The model is EU5's interface.
 
@@ -221,6 +221,13 @@ Result (4 November):
   - the war's score in the two sides' colors, with both sides' banners and losses.
 - **The rest:** the peace offer framed with the offerer's banner; the news at the bottom right with banners and symbols; the tooltip with the holder's banner; the map's modes as buttons with symbols.
 - **The sim's numbers:** a county's tax and manpower come from the sim (`economy::county_yield`, which the ledgers now use too).
+
+The user's verdict (5 November): "better, but not close to the quality I imagined": flags single-coloured on the phone and not realistic, panels without a sense of the age, text on buttons, everything in one panel, a top bar; and no opening screen or full screen. Redone (5 November):
+- **Banners** are each nation's arms of 1483 with their sources (step 12's first commit): heraldic figures from Wikimedia Commons and drawn ones, drawn by `scripts/flags/`, shown through a cloth shader.
+- **The look:** vellum with rhumb lines in gilded frames, leather title bands, gilt medallions and tiles for everything clickable, symbols named on hover or a long press.
+- **The layout:** the realm's banner top left opening its pane with seven tabs; a side pane for what's picked, with tabs; an astrolabe for the time top right; the map's modes folding out bottom right; news slips at the foot.
+- **The menus:** an opening screen over Uccello's Battle of San Romano, New Game with a realm picker, saves and loading, settings (full screen by default), credits, and a game menu.
+- **Content:** every nation's government, house, religion and culture of 1483.
 
 ## v1
 

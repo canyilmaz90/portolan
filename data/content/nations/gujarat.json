@@ -5,6 +5,13 @@
   "color": "#e6b800",
   "capital": "ahmedabad",
   "playable": true,
+  "government": {
+    "form": "monarchy",
+    "title": "Sultanate"
+  },
+  "house": "Muzaffarid",
+  "religion": "sunni",
+  "culture": "gujarati",
   "flag": {
     "field": "#9d8525",
     "charges": [

@@ -5,6 +5,13 @@
   "color": "#5b5fa8",
   "capital": "lothian",
   "playable": true,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "house": "Stewart",
+  "religion": "catholic",
+  "culture": "scottish",
   "flag": {
     "field": "or",
     "ordinaries": [

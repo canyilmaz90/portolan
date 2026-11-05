@@ -5,6 +5,12 @@
   "color": "#8a9a2a",
   "capital": "hsipaw",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Shan state"
+  },
+  "religion": "theravada",
+  "culture": "shan",
   "flag": {
     "field": "#88982a",
     "charges": [

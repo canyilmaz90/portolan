@@ -5,6 +5,13 @@
   "color": "#e0609a",
   "capital": "bago",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "house": "Wareru",
+  "religion": "theravada",
+  "culture": "mon",
   "flag": {
     "field": "#9d255b",
     "charges": [

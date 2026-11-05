@@ -5,6 +5,13 @@
   "color": "#0e7c86",
   "capital": "tunis",
   "playable": true,
+  "government": {
+    "form": "monarchy",
+    "title": "Sultanate"
+  },
+  "house": "Hafsid",
+  "religion": "sunni",
+  "culture": "tunisian",
   "flag": {
     "field": "argent",
     "charges": [

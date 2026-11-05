@@ -6,6 +6,12 @@
   "capital": "kakongo",
   "playable": false,
   "overlord": "kongo",
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "religion": "african",
+  "culture": "kongo",
   "flag": {
     "field": "#40378b",
     "charges": [

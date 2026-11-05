@@ -5,6 +5,13 @@
   "color": "#8aa14a",
   "capital": "vilnius",
   "playable": true,
+  "government": {
+    "form": "monarchy",
+    "title": "Grand Duchy"
+  },
+  "house": "Jagiellon",
+  "religion": "catholic",
+  "culture": "lithuanian",
   "flag": {
     "field": "gules",
     "charges": [

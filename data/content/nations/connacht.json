@@ -5,6 +5,13 @@
   "color": "#4f86c6",
   "capital": "roscommon",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "house": "O'Conor",
+  "religion": "catholic",
+  "culture": "irish",
   "flag": {
     "field": "argent",
     "charges": [

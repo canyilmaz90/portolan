@@ -6,6 +6,13 @@
   "capital": "hoveyzeh",
   "overlord": "aq-qoyunlu",
   "playable": false,
+  "government": {
+    "form": "theocracy",
+    "title": "Emirate"
+  },
+  "house": "Musha'sha",
+  "religion": "shia",
+  "culture": "khuzi",
   "flag": {
     "field": "#60378b",
     "charges": [

@@ -5,6 +5,12 @@
   "color": "#e4572e",
   "capital": "ouagadougou",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "religion": "african",
+  "culture": "mossi",
   "flag": {
     "field": "#9d4025",
     "charges": [

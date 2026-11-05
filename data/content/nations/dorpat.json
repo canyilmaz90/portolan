@@ -5,6 +5,12 @@
   "color": "#a85f3f",
   "capital": "tartu",
   "playable": false,
+  "government": {
+    "form": "theocracy",
+    "title": "Prince-Bishopric"
+  },
+  "religion": "catholic",
+  "culture": "estonian",
   "flag": {
     "field": "gules",
     "charges": [

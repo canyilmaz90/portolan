@@ -5,6 +5,12 @@
   "color": "#5b3e96",
   "capital": "mandalay",
   "playable": true,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "religion": "theravada",
+  "culture": "burmese",
   "flag": {
     "field": "#533989",
     "charges": [

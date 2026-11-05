@@ -5,6 +5,12 @@
   "color": "#c05080",
   "capital": "kaqchikel",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "religion": "mesoamerican",
+  "culture": "kaqchikel",
   "flag": {
     "field": "#8e335a",
     "charges": [

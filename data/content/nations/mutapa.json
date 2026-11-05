@@ -5,6 +5,12 @@
   "color": "#a8602f",
   "capital": "mashonaland-central",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "religion": "african",
+  "culture": "shona",
   "flag": {
     "field": "#97572a",
     "charges": [

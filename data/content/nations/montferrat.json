@@ -6,6 +6,13 @@
   "capital": "casale-monferrato",
   "overlord": "hre",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Marquisate"
+  },
+  "house": "Palaiologos",
+  "religion": "catholic",
+  "culture": "piedmontese",
   "flag": {
     "field": "argent",
     "ordinaries": [

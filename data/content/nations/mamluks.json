@@ -5,6 +5,12 @@
   "color": "#b5835a",
   "capital": "cairo",
   "playable": true,
+  "government": {
+    "form": "monarchy",
+    "title": "Sultanate"
+  },
+  "religion": "sunni",
+  "culture": "egyptian",
   "flag": {
     "field": "or",
     "charges": [

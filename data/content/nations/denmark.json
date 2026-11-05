@@ -5,6 +5,13 @@
   "color": "#c23b3b",
   "capital": "copenhagen",
   "playable": true,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "house": "Oldenburg",
+  "religion": "catholic",
+  "culture": "danish",
   "flag": {
     "field": "gules",
     "ordinaries": [

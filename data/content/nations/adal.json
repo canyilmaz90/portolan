@@ -5,6 +5,13 @@
   "color": "#c79a3f",
   "capital": "harar",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Sultanate"
+  },
+  "house": "Walashma",
+  "religion": "sunni",
+  "culture": "somali",
   "flag": {
     "field": "#96732c",
     "charges": [

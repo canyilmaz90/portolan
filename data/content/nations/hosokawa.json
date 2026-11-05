@@ -6,6 +6,13 @@
   "capital": "sanuki",
   "playable": false,
   "overlord": "japan",
+  "government": {
+    "form": "monarchy",
+    "title": "Daimyo"
+  },
+  "house": "Hosokawa",
+  "religion": "shinto",
+  "culture": "japanese",
   "flag": {
     "field": "#7f9d25",
     "charges": [

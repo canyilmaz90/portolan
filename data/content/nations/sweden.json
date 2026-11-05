@@ -5,6 +5,13 @@
   "color": "#e3c21f",
   "capital": "stockholm",
   "playable": true,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom (under a regent)"
+  },
+  "house": "Sture",
+  "religion": "catholic",
+  "culture": "swedish",
   "flag": {
     "field": "azure",
     "charges": [

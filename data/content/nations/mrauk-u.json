@@ -5,6 +5,12 @@
   "color": "#0e6e8c",
   "capital": "mrauk-u",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "religion": "theravada",
+  "culture": "arakanese",
   "flag": {
     "field": "#1d667d",
     "charges": [

@@ -5,6 +5,13 @@
   "color": "#c62828",
   "capital": "kediri",
   "playable": true,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "house": "Girindrawardhana",
+  "religion": "hindu",
+  "culture": "javanese",
   "flag": {
     "field": "gules",
     "division": {

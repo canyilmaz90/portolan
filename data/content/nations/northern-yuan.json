@@ -5,6 +5,13 @@
   "color": "#6f8fa8",
   "capital": "tov",
   "playable": false,
+  "government": {
+    "form": "tribal",
+    "title": "Khaganate"
+  },
+  "house": "Borjigin",
+  "religion": "tengri",
+  "culture": "mongol",
   "flag": {
     "field": "argent",
     "charges": [

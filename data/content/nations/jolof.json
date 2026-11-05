@@ -5,6 +5,12 @@
   "color": "#2e86c1",
   "capital": "louga",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Empire"
+  },
+  "religion": "african",
+  "culture": "wolof",
   "flag": {
     "field": "#256d9c",
     "charges": [

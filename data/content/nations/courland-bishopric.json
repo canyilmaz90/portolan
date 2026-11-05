@@ -5,6 +5,12 @@
   "color": "#6f7a3f",
   "capital": "piltene",
   "playable": false,
+  "government": {
+    "form": "theocracy",
+    "title": "Prince-Bishopric"
+  },
+  "religion": "catholic",
+  "culture": "latvian",
   "flag": {
     "field": "#717d3c",
     "charges": [

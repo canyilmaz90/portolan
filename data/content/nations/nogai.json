@@ -5,6 +5,13 @@
   "color": "#a8601f",
   "capital": "atyrau",
   "playable": false,
+  "government": {
+    "form": "tribal",
+    "title": "Horde"
+  },
+  "house": "Manghit",
+  "religion": "sunni",
+  "culture": "nogai",
   "flag": {
     "field": "#9d5e25",
     "charges": [

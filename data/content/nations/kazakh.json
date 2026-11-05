@@ -5,6 +5,13 @@
   "color": "#1ea4d8",
   "capital": "zhambyl",
   "playable": false,
+  "government": {
+    "form": "tribal",
+    "title": "Khanate"
+  },
+  "house": "Urusid",
+  "religion": "sunni",
+  "culture": "kazakh",
   "flag": {
     "field": "#257b9d",
     "charges": [

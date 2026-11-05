@@ -5,6 +5,13 @@
   "color": "#c0392b",
   "capital": "benin-city",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "house": "Eweka",
+  "religion": "african",
+  "culture": "edo",
   "flag": {
     "field": "#9d3025",
     "charges": [

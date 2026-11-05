@@ -5,6 +5,12 @@
   "color": "#3a5ac0",
   "capital": "oyo",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Empire"
+  },
+  "religion": "african",
+  "culture": "yoruba",
   "flag": {
     "field": "#2d4695",
     "charges": [

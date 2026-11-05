@@ -5,6 +5,13 @@
   "color": "#e2711d",
   "capital": "bellary",
   "playable": true,
+  "government": {
+    "form": "monarchy",
+    "title": "Empire"
+  },
+  "house": "Sangama",
+  "religion": "hindu",
+  "culture": "kannada",
   "flag": {
     "field": "#9d5825",
     "charges": [

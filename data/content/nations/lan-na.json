@@ -5,6 +5,13 @@
   "color": "#1f9e8f",
   "capital": "chiang-mai",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "house": "Mangrai",
+  "religion": "theravada",
+  "culture": "yuan",
   "flag": {
     "field": "#24998b",
     "charges": [

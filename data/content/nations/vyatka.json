@@ -5,6 +5,12 @@
   "color": "#7a5a3a",
   "capital": "kirov",
   "playable": false,
+  "government": {
+    "form": "republic",
+    "title": "Veche land"
+  },
+  "religion": "orthodox",
+  "culture": "russian",
   "flag": {
     "field": "#7a5a3a",
     "charges": [

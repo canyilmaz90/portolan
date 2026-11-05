@@ -5,6 +5,13 @@
   "color": "#d9a520",
   "capital": "valladolid",
   "playable": true,
+  "government": {
+    "form": "monarchy",
+    "title": "Crown of Castile"
+  },
+  "house": "Trastámara",
+  "religion": "catholic",
+  "culture": "castilian",
   "flag": {
     "parts": {
       "kind": "quarterly",

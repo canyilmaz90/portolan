@@ -6,6 +6,12 @@
   "capital": "ngoyo",
   "playable": false,
   "overlord": "kongo",
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "religion": "african",
+  "culture": "vili",
   "flag": {
     "field": "#8f3363",
     "charges": [

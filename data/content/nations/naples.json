@@ -5,6 +5,13 @@
   "color": "#6a8f3a",
   "capital": "naples",
   "playable": true,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "house": "Trastámara",
+  "religion": "catholic",
+  "culture": "neapolitan",
   "flag": {
     "parts": {
       "kind": "quarterly",

@@ -6,6 +6,13 @@
   "capital": "milan",
   "overlord": "hre",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Duchy"
+  },
+  "house": "Sforza",
+  "religion": "catholic",
+  "culture": "lombard",
   "flag": {
     "parts": {
       "kind": "quarterly",

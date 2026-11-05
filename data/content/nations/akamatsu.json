@@ -6,6 +6,13 @@
   "capital": "harima",
   "playable": false,
   "overlord": "japan",
+  "government": {
+    "form": "monarchy",
+    "title": "Daimyo"
+  },
+  "house": "Akamatsu",
+  "religion": "shinto",
+  "culture": "japanese",
   "flag": {
     "field": "#57259d",
     "charges": [

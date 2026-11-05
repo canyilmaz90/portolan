@@ -5,6 +5,12 @@
   "color": "#6a1b9a",
   "capital": "ternate",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Sultanate"
+  },
+  "religion": "sunni",
+  "culture": "moluccan",
   "flag": {
     "field": "#682293",
     "charges": [

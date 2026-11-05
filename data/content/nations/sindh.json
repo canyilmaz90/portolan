@@ -5,6 +5,13 @@
   "color": "#e07fa0",
   "capital": "thatta",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Sultanate"
+  },
+  "house": "Samma",
+  "religion": "sunni",
+  "culture": "sindhi",
   "flag": {
     "field": "#9c264e",
     "charges": [

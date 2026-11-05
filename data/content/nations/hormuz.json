@@ -5,6 +5,12 @@
   "color": "#12948a",
   "capital": "hormuz",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "religion": "sunni",
+  "culture": "persian",
   "flag": {
     "field": "#20867f",
     "charges": [

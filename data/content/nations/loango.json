@@ -6,6 +6,12 @@
   "capital": "loango",
   "playable": false,
   "overlord": "kongo",
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "religion": "african",
+  "culture": "vili",
   "flag": {
     "field": "#2c9672",
     "charges": [

@@ -6,6 +6,12 @@
   "capital": "salzburg",
   "playable": false,
   "overlord": "hre",
+  "government": {
+    "form": "theocracy",
+    "title": "Archbishopric"
+  },
+  "religion": "catholic",
+  "culture": "austrian",
   "flag": {
     "parts": {
       "kind": "per-pale",

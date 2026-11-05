@@ -1,6 +1,7 @@
 extends Node3D
 ## The map of 1483 and the game running on the sim's own thread (the bridge's SimHost), the AI playing every nation
-## but the player's. Selecting goes country first: a click picks the nation holding the county (lit with its
+## but the player's. It opens on the menu (ui/menu.gd) over Uccello's painting, the world loaded behind it; a game
+## begins (as a nation, or watching) or loads from a save, and the menu returns with Escape. Selecting goes country first: a click picks the nation holding the county (lit with its
 ## subjects), a second click on its land picks the province and the county; a click on a banner picks an army, and
 ## with one of the player's armies picked, a right-click on a county marches it there (on a touch screen, which has no
 ## right-click, a tap does); otherwise right-click, Escape or Android's back steps back. The C key hands 500 random counties to random nations, for the bench.
@@ -47,7 +48,8 @@ var army_figures := ArmyFigures.new()
 var sim := SimHost.new()
 var player := 0
 var speed := 2
-var paused := false
+var paused := true
+var menu := Menu.new()
 ## What the map shows (the keys 1, 2 and 3, or the buttons at the bottom right).
 var mode := WorldMap.Mode.TERRAIN
 var load_ms := 0
@@ -93,10 +95,18 @@ var _names_at := 0
 ## Where a press started, for telling a click from a drag.
 var _press_at = null
 var _started := Time.get_ticks_msec()
+## The date of the last autosave.
+var _autosaved := ""
+## The realm lit on the map while choosing one to play.
+var _choosing := 0
 
 
 func _ready() -> void:
 	var start := Time.get_ticks_msec()
+	var args := OS.get_cmdline_user_args()
+	var tool := ["--gpu", "--war", "--bench", "--views", "--watch"].any(func(a): return args.has(a))
+	Settings.load_saved()
+	Settings.apply(get_tree(), tool or DisplayServer.get_name() == "headless")
 	map.load_map()
 	var terrain_start := Time.get_ticks_msec()
 	terrain.load_terrain(Vector2(map.width, map.height), map.lat_top)
@@ -105,15 +115,13 @@ func _ready() -> void:
 	cam.heights = terrain.heights
 	cam.map_size = Vector2(map.width, map.height)
 	cam.look_at_map(map.project(18.0, 46.0), 1800.0)
-	var error := sim.start(FileAccess.get_file_as_bytes(CONTENT), 1483, SPEEDS[speed], paused)
+	# The world of 1483 stands behind the menu, paused, until a game begins.
+	var error := sim.start(FileAccess.get_file_as_bytes(CONTENT), 1483, SPEEDS[speed], true)
 	if error:
 		push_error(error)
 	map.set_politics(sim.holders(), sim.province_numbers())
 	map.set_overlords(sim.overlords())
 	Banners.setup(sim.flags())
-	if not OS.get_cmdline_user_args().has("--watch"):
-		player = sim.nation_number(PLAYER)
-	sim.set_player(player)
 	var settlements_start := Time.get_ticks_msec()
 	settlements.build(map, sim, terrain.height_texture)
 	add_child(settlements)
@@ -151,7 +159,11 @@ func _ready() -> void:
 	load_ms = Time.get_ticks_msec() - start
 	RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), true)
 
-	hud.set_player(sim.nation(player) if player else {})
+	hud.names = _nation_name
+	hud.county_name = _county_name
+	hud.war_name = _war_name
+	hud.realm_of = _realm_info
+	hud.menu_pressed.connect(_open_game_menu)
 	hud.check = func(order: Dictionary) -> String: return sim.validate(player, order) if player else "you are watching"
 	hud.pause_pressed.connect(_toggle_pause)
 	hud.speed_pressed.connect(_change_speed)
@@ -174,7 +186,41 @@ func _ready() -> void:
 		_show_selection())
 	_set_mode(mode)
 
-	var args := OS.get_cmdline_user_args()
+	var layer := CanvasLayer.new()
+	layer.layer = 10
+	add_child(layer)
+	layer.add_child(menu)
+	menu.realm_of = _realm_info
+	menu.number_of = func(id: String) -> int: return sim.nation_number(id)
+	for n in range(1, map.holders.size() + 1):
+		var info := sim.nation(n)
+		if info.playable:
+			menu.playable.append([n, info.name, info.title])
+	menu.playable.sort_custom(func(a, b): return a[1] < b[1])
+	menu.begin.connect(_begin_new)
+	menu.load_pressed.connect(_begin_load)
+	menu.save_pressed.connect(_save_game)
+	menu.resume_pressed.connect(func(): menu.open(""))
+	menu.main_menu_pressed.connect(func():
+		_pause(true)
+		menu.in_game = false
+		hud.visible = false
+		menu.open("main"))
+	menu.picked.connect(func(n: int):
+		_choosing = n
+		var capital: int = sim.nation(n).get("capital", 0)
+		if capital:
+			cam.look_at_map(markers.county_point(capital), 1400.0))
+
+	if tool:
+		hud.dev_visible = true
+		# The tools play the Ottomans (or watch) at once, without the menu.
+		_begin(0 if args.has("--watch") else sim.nation_number(PLAYER))
+		_pause(false)
+	else:
+		hud.visible = false
+		_set_mode(WorldMap.Mode.POLITICAL)
+		menu.open("main")
 	if args.has("--gpu"):
 		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 		while names.busy():
@@ -224,6 +270,12 @@ func _process(delta: float) -> void:
 		var pressing := Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
 		if (now - _panel_at >= PANEL_EVERY_MS and not pressing or applied_this_frame or changes.wars) and not hud.menu_open():
 			_show_selection()
+			hud.refresh()
+		# A save each New Year's Day.
+		var date := sim.date()
+		if player and date.begins_with("1 Jan") and date != _autosaved and not menu.visible:
+			_autosaved = date
+			Saves.autosave(sim.save(), sim.nation(player).id, _nation_name(player), date)
 	if player:
 		hud.set_player(sim.nation(player))
 	if (_moved_realms.size() or _moved_provinces.size()) and Time.get_ticks_msec() - _names_at >= NAMES_EVERY_MS:
@@ -242,6 +294,8 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if menu.visible and menu.screen != "new":
+		return
 	# Touch arrives as touch events; the mouse events Godot makes from them are left to the camera to ignore.
 	if event is InputEventMouse and event.device == InputEvent.DEVICE_ID_EMULATION:
 		return
@@ -273,6 +327,10 @@ func _notification(what: int) -> void:
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not event.pressed or event.echo:
 		return
+	if menu.visible:
+		if event.keycode == KEY_ESCAPE and menu.in_game:
+			menu.open("" if menu.screen == "game" else "game")
+		return
 	match event.keycode:
 		KEY_SPACE:
 			_toggle_pause()
@@ -285,6 +343,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		KEY_C:
 			if event.shift_pressed:
 				_conquer()
+		KEY_F3:
+			hud.dev_visible = not hud.dev_visible
 		KEY_ESCAPE:
 			_step_back()
 
@@ -292,6 +352,13 @@ func _unhandled_key_input(event: InputEvent) -> void:
 ## A banner picks its army. Otherwise country first: a county of another nation picks that nation; one of the picked
 ## nation's, or land no state holds, picks the province and the county.
 func _select_at(screen: Vector2, finger := false) -> void:
+	if menu.visible:
+		# Choosing a realm: a click on its land picks it.
+		var at = cam.ground_at(screen)
+		var land := 0 if at == null else map.county_at(at)
+		if land and map.holder_of(land):
+			menu.choose(map.realm_of(map.holder_of(land)))
+		return
 	var army := markers.army_at(screen, finger)
 	if army:
 		_select_army(army)
@@ -333,10 +400,20 @@ func _select_war(war: int) -> void:
 
 
 func _step_back() -> void:
+	if menu.visible:
+		if menu.in_game:
+			menu.open("" if menu.screen == "game" else "game")
+		elif menu.screen != "main":
+			menu.open("main")
+		return
 	if selected_county and selected_nation:
 		_select_nation(selected_nation)
-	else:
+	elif selected_nation or selected_army or selected_war or selected_county:
 		_clear_selection()
+	elif hud.realm_open():
+		hud.close_realm()
+	else:
+		_open_game_menu()
 
 
 func _clear_selection() -> void:
@@ -465,6 +542,89 @@ func _play(nation: int) -> void:
 	_show_selection()
 
 
+## A new game from 1 January 1483, as `nation` (0: watching), paused.
+func _begin_new(nation: int) -> void:
+	var error := sim.start(FileAccess.get_file_as_bytes(CONTENT), 1483, SPEEDS[speed], true)
+	if error:
+		push_error(error)
+	_begin(nation)
+
+
+## A saved game, as its nation, paused.
+func _begin_load(file: String) -> void:
+	var meta := Saves.all().filter(func(s): return s.file == file)
+	var error := sim.load_game(FileAccess.get_file_as_bytes(CONTENT), Saves.read(file), SPEEDS[speed], true)
+	if error:
+		hud.add_news("This save can't be loaded: " + error)
+		return
+	_autosaved = sim.date()
+	_begin(sim.nation_number(meta[0].nation) if meta.size() else 0)
+
+
+## Shows the game the sim now runs: the map's politics, names and armies as they stand, the player's realm, and no
+## menu; paused.
+func _begin(nation: int) -> void:
+	paused = true
+	sim.set_paused(true)
+	menu.in_game = true
+	menu.open("")
+	hud.visible = true
+	map.set_politics(sim.holders(), sim.province_numbers())
+	map.set_overlords(sim.overlords())
+	occupiers = sim.occupiers()
+	map.set_occupiers(occupiers)
+	var realms := {}
+	for h in range(1, map.holders.size() + 1):
+		realms[h] = map.holders[h - 1].name
+	names.place(Names.Kind.REALM, sim.holders(), realms)
+	province_names = sim.province_names()
+	var provinces := {}
+	for p in range(1, province_names.size() + 1):
+		provinces[p] = province_names[p - 1]
+	names.update(Names.Kind.PROVINCE, sim.province_numbers(), provinces)
+	_update_field()
+	_clear_picks()
+	_play(nation)
+	_set_mode(WorldMap.Mode.TERRAIN)
+	if nation:
+		cam.look_at_map(markers.county_point(sim.nation(nation).capital), 1500.0)
+
+
+func _save_game() -> void:
+	if not player:
+		hud.add_news("Only a game played can be saved")
+		menu.open("")
+		return
+	var date := sim.date()
+	var problem := Saves.write("%s %s" % [_nation_name(player), date], sim.save(), sim.nation(player).id, _nation_name(player), date)
+	menu.open("")
+	hud.add_news(problem if problem else "Saved: %s, %s" % [_nation_name(player), date])
+
+
+func _open_game_menu() -> void:
+	_pause(true)
+	menu.open("game")
+
+
+## A nation's whole picture for the panes and the menu: SimHost.nation with what its land yields (SimHost.realm), its
+## armies, and for another nation the player's claims on it and its anger.
+func _realm_info(n: int) -> Dictionary:
+	var info := sim.nation(n)
+	if info.is_empty():
+		return info
+	info.merge(sim.realm(n), true)
+	var armies := []
+	var all := sim.armies()
+	for i in all.id.size():
+		if all.owner[i] == n:
+			armies.append({"id": all.id[i], "men": all.men[i], "regiments": all.regiments[i], "morale": all.morale[i], "county": all.county[i]})
+	info["armies"] = armies
+	if player and player != n:
+		info["claims"] = sim.claims_on(player, n)
+		info["anger"] = sim.anger(n, player)
+	return info
+
+
 ## Hands the markers the day's armies and sieges.
 func _update_field() -> void:
 	markers.armies = sim.armies()
@@ -563,7 +723,11 @@ func _conquer() -> void:
 
 
 func _toggle_pause() -> void:
-	paused = not paused
+	_pause(not paused)
+
+
+func _pause(on: bool) -> void:
+	paused = on
 	sim.set_paused(paused)
 
 
@@ -593,7 +757,10 @@ func _show_hover() -> void:
 	var point = cam.ground_at(mouse) if get_viewport().gui_get_hovered_control() == null else null
 	var county := 0 if point == null else map.county_at(point)
 	hovered_county = county
-	map.set_highlight(selected_nation, selected_province, map.province_of(county) if county else 0, selected_county)
+	if menu.visible:
+		map.set_highlight(_choosing if menu.screen == "new" else 0, 0, 0, 0)
+	else:
+		map.set_highlight(selected_nation, selected_province, map.province_of(county) if county else 0, selected_county)
 	if county == 0:
 		hud.show_tooltip("", mouse)
 		return

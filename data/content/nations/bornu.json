@@ -5,6 +5,13 @@
   "color": "#a04a6e",
   "capital": "yobe",
   "playable": true,
+  "government": {
+    "form": "monarchy",
+    "title": "Empire"
+  },
+  "house": "Sayfawa",
+  "religion": "sunni",
+  "culture": "kanuri",
   "flag": {
     "field": "argent",
     "charges": [

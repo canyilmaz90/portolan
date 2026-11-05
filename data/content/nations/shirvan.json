@@ -5,6 +5,13 @@
   "color": "#c2478a",
   "capital": "shamakhi",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Shirvanshahdom"
+  },
+  "house": "Derbendi",
+  "religion": "sunni",
+  "culture": "azeri",
   "flag": {
     "field": "#923065",
     "charges": [

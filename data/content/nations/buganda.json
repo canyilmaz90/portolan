@@ -5,6 +5,12 @@
   "color": "#d8452f",
   "capital": "kampala",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "religion": "african",
+  "culture": "ganda",
   "flag": {
     "field": "#9d3425",
     "charges": [

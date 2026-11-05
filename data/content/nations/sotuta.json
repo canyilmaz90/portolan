@@ -5,6 +5,13 @@
   "color": "#a23b72",
   "capital": "sotuta",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kuchkabal"
+  },
+  "house": "Cocom",
+  "religion": "mesoamerican",
+  "culture": "maya",
   "flag": {
     "field": "#8e3464",
     "charges": [

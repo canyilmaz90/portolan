@@ -18,8 +18,22 @@
       "description": "Lowercase #rrggbb.",
       "type": "string"
     },
+    "culture": {
+      "description": "Its people's culture's id (cultures.json).",
+      "type": "string"
+    },
     "flag": {
       "$ref": "#/$defs/Arms"
+    },
+    "government": {
+      "$ref": "#/$defs/Government"
+    },
+    "house": {
+      "description": "Its ruling house in 1483 (Osman, Trastámara, Habsburg); none for most republics, or where it isn't known.",
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "id": {
       "type": "string"
@@ -38,6 +52,10 @@
       "description": "A major country a player may choose; never a subject.",
       "type": "boolean",
       "default": false
+    },
+    "religion": {
+      "description": "Its state religion's id (religions.json).",
+      "type": "string"
     }
   },
   "additionalProperties": false,
@@ -46,6 +64,9 @@
     "name",
     "color",
     "flag",
+    "government",
+    "religion",
+    "culture",
     "capital"
   ],
   "$defs": {
@@ -224,6 +245,41 @@
         "bendy-sinister",
         "chequy",
         "lozengy"
+      ]
+    },
+    "Government": {
+      "description": "How a nation was ruled in 1483, and what it called itself.",
+      "type": "object",
+      "properties": {
+        "form": {
+          "$ref": "#/$defs/GovernmentForm"
+        },
+        "title": {
+          "description": "Sultanate, Grand Duchy, Most Serene Republic, Prince-Bishopric...",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "form",
+        "title"
+      ]
+    },
+    "GovernmentForm": {
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "monarchy",
+            "republic",
+            "theocracy"
+          ]
+        },
+        {
+          "description": "A horde or confederation of tribes and clans.",
+          "type": "string",
+          "const": "tribal"
+        }
       ]
     },
     "Line": {

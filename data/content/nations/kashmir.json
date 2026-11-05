@@ -5,6 +5,13 @@
   "color": "#5dade2",
   "capital": "srinagar",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Sultanate"
+  },
+  "house": "Shah Mir",
+  "religion": "sunni",
+  "culture": "kashmiri",
   "flag": {
     "field": "#256d9d",
     "charges": [

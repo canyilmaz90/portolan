@@ -6,6 +6,13 @@
   "capital": "satsuma",
   "playable": false,
   "overlord": "japan",
+  "government": {
+    "form": "monarchy",
+    "title": "Daimyo"
+  },
+  "house": "Shimazu",
+  "religion": "shinto",
+  "culture": "japanese",
   "flag": {
     "field": "#989d25",
     "charges": [

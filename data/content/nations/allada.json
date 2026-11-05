@@ -5,6 +5,12 @@
   "color": "#cf5c8f",
   "capital": "allada",
   "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "religion": "african",
+  "culture": "aja",
   "flag": {
     "field": "#962c5b",
     "charges": [

@@ -6,6 +6,13 @@
   "capital": "inaba",
   "playable": false,
   "overlord": "japan",
+  "government": {
+    "form": "monarchy",
+    "title": "Daimyo"
+  },
+  "house": "Yamana",
+  "religion": "shinto",
+  "culture": "japanese",
   "flag": {
     "field": "#259d9d",
     "charges": [

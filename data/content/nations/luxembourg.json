@@ -6,6 +6,13 @@
   "capital": "luxembourg",
   "playable": false,
   "overlord": "hre",
+  "government": {
+    "form": "monarchy",
+    "title": "Duchy"
+  },
+  "house": "Habsburg",
+  "religion": "catholic",
+  "culture": "luxembourgish",
   "flag": {
     "field": "argent",
     "division": {

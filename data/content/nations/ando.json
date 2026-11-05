@@ -6,6 +6,13 @@
   "capital": "akita",
   "playable": false,
   "overlord": "japan",
+  "government": {
+    "form": "monarchy",
+    "title": "Daimyo"
+  },
+  "house": "Andō",
+  "religion": "shinto",
+  "culture": "japanese",
   "flag": {
     "field": "#8f259d",
     "charges": [
