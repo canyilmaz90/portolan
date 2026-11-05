@@ -4,8 +4,9 @@ extends Control
 ## pane, whose tabs (overview, government, economy, military, production, diplomacy, faith and culture) run down
 ## beneath the banner. On the right, a pane for what's picked on the map: a province and its counties, another nation,
 ## an army or a war. In the top right corner the astrolabe keeps the time; in the bottom right corner a medallion
-## unfolds the map's modes. News comes as slips at the foot of the screen. Everything clickable is a medallion or tile
-## with a symbol, named on hover (ui/tips.gd; on a phone, by a long press).
+## unfolds the map's modes, and in the bottom left one opens the game's menu. News comes as slips at the foot of the
+## screen. Everything clickable is a medallion or tile with a symbol, named on hover (ui/tips.gd; on a phone, by a
+## long press).
 ##
 ## It shows what main.gd hands it and says what was pressed or ordered; it holds no game state. `check` says why an
 ## order can't be given now ("" if it can), so medallions grey out with the reason.
@@ -32,8 +33,9 @@ const PANE_WIDTH := 470.0
 ## The realm's banner in its frame, top left, and the banner in it.
 const EMBLEM := Vector2(144, 104)
 const EMBLEM_FLAG := Vector2(120, 80)
-## The map modes' medallion, bottom right.
+## The map modes' medallion, bottom right, and the game menu's, bottom left.
 const MODE_SIZE := 62.0
+const MENU_SIZE := 52.0
 ## The least time between refreshing the realm's pane as days pass (ms).
 const REFRESH_MS := 2000
 const MARGIN := 12.0
@@ -169,7 +171,7 @@ func _ready() -> void:
 	_clock.pause_pressed.connect(func(): pause_pressed.emit())
 	_clock.speed_pressed.connect(func(step: int): speed_pressed.emit(step))
 	add_child(_clock)
-	var menu := Style.medallion("cog", "The game's menu: save, load, settings (Esc)", 38)
+	var menu := Style.medallion("cog", "The game's menu: save, load, settings (Esc)", roundi(MENU_SIZE))
 	menu.pressed.connect(func(): menu_pressed.emit())
 	menu.name = "MenuMedallion"
 	add_child(menu)
@@ -201,10 +203,9 @@ func _ready() -> void:
 func _lay_out() -> void:
 	var screen := get_viewport_rect().size
 	_realm.size = Vector2(PANE_WIDTH, screen.y - MARGIN * 2.0)
-	# The astrolabe in the corner, the game's menu to the left of its date.
 	_clock.position = Vector2(screen.x - Clock.SIZE.x - MARGIN, MARGIN)
 	var menu: Control = get_node("MenuMedallion")
-	menu.position = _clock.position + Vector2(-38 - 8, 2)
+	menu.position = Vector2(MARGIN, screen.y - MARGIN - MENU_SIZE)
 	# The side pane stands at the right edge, from under the astrolabe down to above the modes.
 	_side.position = _side_rect(screen).position
 	_side.size = _side_rect(screen).size
