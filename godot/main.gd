@@ -50,6 +50,8 @@ var player := 0
 var speed := 2
 var paused := true
 var menu := Menu.new()
+## Every tooltip: the controls' and the map's.
+var tips := Tips.new()
 ## What the map shows (the keys 1, 2 and 3, or the buttons at the bottom right).
 var mode := WorldMap.Mode.TERRAIN
 var load_ms := 0
@@ -190,6 +192,7 @@ func _ready() -> void:
 	layer.layer = 10
 	add_child(layer)
 	layer.add_child(menu)
+	add_child(tips)
 	menu.realm_of = _realm_info
 	menu.number_of = func(id: String) -> int: return sim.nation_number(id)
 	for n in range(1, map.holders.size() + 1):
@@ -762,7 +765,7 @@ func _show_hover() -> void:
 	else:
 		map.set_highlight(selected_nation, selected_province, map.province_of(county) if county else 0, selected_county)
 	if county == 0:
-		hud.show_tooltip("", mouse)
+		tips.show_map("", mouse)
 		return
 	var holder := map.holder_of(county)
 	var province := map.province_of(county)
@@ -790,7 +793,7 @@ func _show_hover() -> void:
 				_problem = sim.march_problem(selected_army, county)
 			if _problem:
 				text += "\nYour army can't march here:\n" + _problem[0].to_upper() + _problem.substr(1)
-	hud.show_tooltip(text, mouse, holder)
+	tips.show_map(text, mouse, holder)
 
 
 func _bench(dir: String, views_only: bool) -> void:

@@ -26,6 +26,11 @@ window/handheld/orientation=4
 ; Swappy frame pacing hangs Vulkan presents on the Android emulator; the phone keeps it.
 window/frame_pacing/android/enable_frame_pacing.emulator=false
 
+[gui]
+
+; Godot's own tooltips never show: ui/tips.gd draws them all (a tooltip window freed with its control crashed the game).
+timers/tooltip_delay_sec=1000000.0
+
 [input_devices]
 
 ; Every finger move reaches the game at once; see map/map_camera.gd.

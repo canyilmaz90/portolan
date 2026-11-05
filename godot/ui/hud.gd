@@ -4,8 +4,8 @@ extends Control
 ## pane, whose tabs (overview, government, economy, military, production, diplomacy, faith and culture) run down
 ## beneath the banner. On the right, a pane for what's picked on the map: a province and its counties, another nation,
 ## an army or a war. In the top right corner the astrolabe keeps the time; in the bottom right corner a medallion
-## unfolds the map's modes. News comes as slips at the foot of the screen, tooltips as slips of vellum (on a phone, a
-## long press shows them). Everything clickable is a medallion or tile with a symbol, named on hover.
+## unfolds the map's modes. News comes as slips at the foot of the screen. Everything clickable is a medallion or tile
+## with a symbol, named on hover (ui/tips.gd; on a phone, by a long press).
 ##
 ## It shows what main.gd hands it and says what was pressed or ordered; it holds no game state. `check` says why an
 ## order can't be given now ("" if it can), so medallions grey out with the reason.
@@ -29,14 +29,17 @@ signal peace_subjugate_toggled(on: bool)
 signal menu_pressed
 
 const PANE_WIDTH := 470.0
+## The realm's banner in its frame, top left, and the banner in it.
+const EMBLEM := Vector2(144, 104)
+const EMBLEM_FLAG := Vector2(120, 80)
+## The map modes' medallion, bottom right.
+const MODE_SIZE := 62.0
 ## The least time between refreshing the realm's pane as days pass (ms).
 const REFRESH_MS := 2000
 const MARGIN := 12.0
 ## News slips kept, and how long each shows (seconds).
 const NEWS_LINES := 5
 const NEWS_SECONDS := 14.0
-## How long a finger rests on something before its tooltip shows (seconds).
-const HOLD_SECONDS := 0.45
 ## The map's modes in WorldMap.Mode's order: name, key, symbol, what it shows.
 const MODES := [
 	["Terrain", "1", "mountains", "The land as it lies, with each realm's border in its colors"],
@@ -97,14 +100,9 @@ var _mode := 0
 var _mode_button: TextureButton
 var _mode_row := HBoxContainer.new()
 var _news := VBoxContainer.new()
-var _tooltip: PanelContainer
-var _tip_rows := VBoxContainer.new()
 var _dev: Label
 var _offer: Sheet
 var _popups: Array[PopupMenu] = []
-var _hold_at = null
-var _hold_time := 0.0
-var _held_tip: PanelContainer
 
 
 func _ready() -> void:
@@ -117,7 +115,7 @@ func _ready() -> void:
 	_emblem.flat = true
 	_emblem.focus_mode = Control.FOCUS_NONE
 	_emblem.position = Vector2(MARGIN, MARGIN)
-	_emblem.size = Vector2(168, 118)
+	_emblem.size = EMBLEM
 	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
 		_emblem.add_theme_stylebox_override(state, StyleBoxEmpty.new())
 	_emblem.pressed.connect(_toggle_realm)
@@ -125,8 +123,8 @@ func _ready() -> void:
 	_emblem_flag = TextureRect.new()
 	_emblem_flag.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_emblem_flag.stretch_mode = TextureRect.STRETCH_SCALE
-	_emblem_flag.position = Vector2(12, 11)
-	_emblem_flag.size = Vector2(144, 96)
+	_emblem_flag.position = (EMBLEM - EMBLEM_FLAG) / 2.0
+	_emblem_flag.size = EMBLEM_FLAG
 	_emblem_flag.material = Banners.cloth(true)
 	_emblem_flag.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_emblem.add_child(_emblem_flag)
@@ -138,8 +136,8 @@ func _ready() -> void:
 	frame.size = _emblem.size
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_emblem.add_child(frame)
-	_war_badge = Style.medallion("crossed-swords", "", 46, true)
-	_war_badge.position = Vector2(MARGIN + 136, MARGIN + 86)
+	_war_badge = Style.medallion("crossed-swords", "", 40, true)
+	_war_badge.position = Vector2(MARGIN, MARGIN) + EMBLEM - Vector2(28, 28)
 	_war_badge.pressed.connect(func():
 		var wars: PackedInt32Array = _info.get("wars", PackedInt32Array())
 		if wars.size():
@@ -147,13 +145,13 @@ func _ready() -> void:
 	add_child(_war_badge)
 
 	# The realm's tabs, down beneath its banner, shown with its pane.
-	_tabs.position = Vector2(MARGIN + 84 - 29, MARGIN + 128)
+	_tabs.position = Vector2(MARGIN + EMBLEM.x / 2.0 - 29, MARGIN + EMBLEM.y + 12)
 	_tabs.add_theme_constant_override("separation", 6)
 	_tabs.visible = false
 	add_child(_tabs)
 
 	_realm = Pane.new()
-	_realm.position = Vector2(MARGIN + 176, MARGIN)
+	_realm.position = Vector2(MARGIN + EMBLEM.x + 8, MARGIN)
 	_realm.visible = false
 	_realm.closed.connect(_close_realm)
 	add_child(_realm)
@@ -171,13 +169,13 @@ func _ready() -> void:
 	_clock.pause_pressed.connect(func(): pause_pressed.emit())
 	_clock.speed_pressed.connect(func(step: int): speed_pressed.emit(step))
 	add_child(_clock)
-	var menu := Style.medallion("cog", "The game's menu: save, load, settings (Esc)", 44)
+	var menu := Style.medallion("cog", "The game's menu: save, load, settings (Esc)", 38)
 	menu.pressed.connect(func(): menu_pressed.emit())
 	menu.name = "MenuMedallion"
 	add_child(menu)
 
 	# The map's modes: the current one's medallion, unfolding the others to its left.
-	_mode_button = Style.medallion(MODES[0][2], "", 62)
+	_mode_button = Style.medallion(MODES[0][2], "", roundi(MODE_SIZE))
 	_mode_button.pressed.connect(func(): _mode_row.visible = not _mode_row.visible)
 	add_child(_mode_button)
 	_mode_row.add_theme_constant_override("separation", 4)
@@ -195,14 +193,6 @@ func _ready() -> void:
 	_news.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	add_child(_news)
 
-	_tooltip = PanelContainer.new()
-	_tooltip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_tooltip.add_theme_stylebox_override("panel", Style.slip())
-	_tooltip.visible = false
-	add_child(_tooltip)
-	_tip_rows.add_theme_constant_override("separation", 1)
-	_tip_rows.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_tooltip.add_child(_tip_rows)
 	set_mode(WorldMap.Mode.TERRAIN)
 	_lay_out()
 	get_viewport().size_changed.connect(_lay_out)
@@ -211,29 +201,38 @@ func _ready() -> void:
 func _lay_out() -> void:
 	var screen := get_viewport_rect().size
 	_realm.size = Vector2(PANE_WIDTH, screen.y - MARGIN * 2.0)
-	_clock.position = Vector2(screen.x - Clock.DISC - MARGIN, MARGIN)
+	# The astrolabe in the corner, the game's menu to the left of its date.
+	_clock.position = Vector2(screen.x - Clock.SIZE.x - MARGIN, MARGIN)
 	var menu: Control = get_node("MenuMedallion")
-	menu.position = Vector2(screen.x - MARGIN - Clock.DISC / 2.0 - 22, MARGIN + Clock.DISC + 76)
-	# The side pane stands left of the astrolabe, from the top down to above the modes.
-	_side.position = Vector2(screen.x - Clock.DISC - MARGIN * 2.0 - PANE_WIDTH - 50, MARGIN)
-	_side.size = Vector2(PANE_WIDTH, screen.y - MARGIN * 2.0)
-	_mode_button.position = screen - Vector2(62, 62) - Vector2(MARGIN, MARGIN)
+	menu.position = _clock.position + Vector2(-38 - 8, 2)
+	# The side pane stands at the right edge, from under the astrolabe down to above the modes.
+	_side.position = _side_rect(screen).position
+	_side.size = _side_rect(screen).size
+	_mode_button.position = screen - Vector2(MODE_SIZE, MODE_SIZE) - Vector2(MARGIN, MARGIN)
 	_mode_row.position = _mode_button.position + Vector2(-_mode_row.get_combined_minimum_size().x - 6, 6)
 	_dev.size = _dev.get_combined_minimum_size()
-	_dev.position = Vector2(screen.x - MARGIN - 84 - _dev.size.x, screen.y - MARGIN - _dev.size.y)
+	_dev.position = Vector2(screen.x - MARGIN - MODE_SIZE - 22 - _dev.size.x, screen.y - MARGIN - _dev.size.y)
 
 
-func _process(delta: float) -> void:
+## Where the side pane stands on a screen this size.
+func _side_rect(screen: Vector2) -> Rect2:
+	var top := MARGIN + Clock.SIZE.y + 10.0
+	var bottom := screen.y - MARGIN - MODE_SIZE - 10.0
+	return Rect2(screen.x - MARGIN - PANE_WIDTH, top, PANE_WIDTH, bottom - top)
+
+
+func _process(_delta: float) -> void:
 	var screen := get_viewport_rect().size
 	# The panes keep their places: a page being rebuilt may stretch a pane for a moment, and a Control never shrinks
 	# back by itself.
 	var tall := screen.y - MARGIN * 2.0
-	if _side.size != Vector2(PANE_WIDTH, tall):
-		_side.size = Vector2(PANE_WIDTH, tall)
+	var side := _side_rect(screen)
+	if _side.size != side.size:
+		_side.size = side.size
 	if _realm.size != Vector2(PANE_WIDTH, tall):
 		_realm.size = Vector2(PANE_WIDTH, tall)
 	# The news stands at the foot of the screen, right of the realm's pane when it's open.
-	var left := MARGIN + 176.0 + (PANE_WIDTH + MARGIN if _realm.visible else 0.0)
+	var left := MARGIN + EMBLEM.x + 8.0 + (PANE_WIDTH + MARGIN if _realm.visible else 0.0)
 	_news.position = Vector2(left, screen.y - MARGIN - _news.get_combined_minimum_size().y)
 	_news.size.x = 520.0
 	var now := Time.get_ticks_msec() / 1000.0
@@ -242,11 +241,6 @@ func _process(delta: float) -> void:
 		line.modulate.a = clampf((NEWS_SECONDS - age) / 3.0, 0.0, 1.0)
 		if age > NEWS_SECONDS:
 			line.queue_free()
-	# A finger resting still shows what's under it.
-	if _hold_at != null:
-		_hold_time += delta
-		if _hold_time >= HOLD_SECONDS and _held_tip == null:
-			_show_held(_hold_at)
 
 
 ## The nation played (info is SimHost.nation's), or watching when it's empty: its banner, and a badge while at war.
@@ -260,7 +254,7 @@ func set_player(info: Dictionary) -> void:
 		return
 	if _emblem_flag.get_meta("nation", 0) != player:
 		_emblem_flag.set_meta("nation", player)
-		_emblem_flag.texture = Banners.of(player, 100)
+		_emblem_flag.texture = Banners.of(player, roundi(EMBLEM_FLAG.y))
 	_emblem.tooltip_text = "%s: your realm" % info.name
 	var wars: PackedInt32Array = info.wars
 	_war_badge.visible = wars.size() > 0
@@ -333,32 +327,6 @@ func set_dev(text: String) -> void:
 	if text != _dev.text and dev_visible:
 		_dev.text = text
 		_lay_out()
-
-
-## Shows `text` beside the pointer at `at` (its first line as a title, `nation`'s banner beside it), or hides the
-## tooltip for "".
-func show_tooltip(text: String, at: Vector2, nation := 0) -> void:
-	_tooltip.visible = text != ""
-	if text == "":
-		return
-	var lines := text.split("\n")
-	if _tooltip.get_meta("text", "") != text:
-		_tooltip.set_meta("text", text)
-		for child in _tip_rows.get_children():
-			_tip_rows.remove_child(child)
-			child.queue_free()
-		var head := HBoxContainer.new()
-		head.add_theme_constant_override("separation", 8)
-		if nation:
-			head.add_child(Banners.rect(nation, 22))
-		head.add_child(Style.label(lines[0], "heading", 17))
-		_tip_rows.add_child(head)
-		for line in lines.slice(1):
-			_tip_rows.add_child(Style.label(line, "body", 16))
-		_tooltip.size = Vector2.ZERO
-		_tooltip.reset_size()
-	var size := get_viewport_rect().size
-	_tooltip.position = (at + Vector2(18, 20)).min(size - _tooltip.size - Vector2(4, 4))
 
 
 ## Hides the side pane (nothing picked), and the realm's pane if picking the player's own land opened it.
@@ -1150,58 +1118,6 @@ func show_offer(offer: Dictionary, _names: Callable, _county_name: Callable) -> 
 	answers.add_child(refuse)
 	box.add_child(answers)
 	add_child(_offer)
-
-
-# ---- Tooltips by touch ----
-
-
-func _input(event: InputEvent) -> void:
-	if event is InputEventScreenTouch:
-		if event.pressed and event.index == 0:
-			_hold_at = event.position
-			_hold_time = 0.0
-		else:
-			_hold_at = null
-			if _held_tip:
-				_held_tip.queue_free()
-				_held_tip = null
-	elif event is InputEventScreenDrag and _hold_at != null and event.position.distance_to(_hold_at) > 12.0:
-		_hold_at = null
-
-
-## The tooltip of whatever is under a resting finger, on a slip above it.
-func _show_held(at: Vector2) -> void:
-	var tip := _tip_at(self, at)
-	if tip == "":
-		return
-	_held_tip = PanelContainer.new()
-	_held_tip.add_theme_stylebox_override("panel", Style.slip())
-	_held_tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var text := Style.label(tip, "body", 18)
-	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	text.custom_minimum_size.x = mini(360, 12 * tip.length())
-	_held_tip.add_child(text)
-	add_child(_held_tip)
-	_held_tip.reset_size()
-	var size := get_viewport_rect().size
-	_held_tip.position = (at - Vector2(_held_tip.size.x / 2.0, _held_tip.size.y + 40)).clamp(Vector2(4, 4), size - _held_tip.size - Vector2(4, 4))
-
-
-## The deepest visible control under a point with a tooltip.
-func _tip_at(node: Node, at: Vector2) -> String:
-	for i in range(node.get_child_count() - 1, -1, -1):
-		var child := node.get_child(i)
-		if child is Control and child.visible and child.get_global_rect().has_point(at):
-			var inner := _tip_at(child, at)
-			if inner != "":
-				return inner
-			if child.tooltip_text != "":
-				return child.tooltip_text
-		elif child is CanvasItem and not child is Control and child.visible:
-			var inner := _tip_at(child, at)
-			if inner != "":
-				return inner
-	return ""
 
 
 # ---- Pieces ----

@@ -52,11 +52,6 @@ static func theme() -> Theme:
 	t.default_font = body_font
 	t.default_font_size = 18
 	t.set_color("font_color", "Label", INK)
-	# Tooltips: a slip of vellum with a thin gold edge, in ink.
-	t.set_stylebox("panel", "TooltipPanel", slip())
-	t.set_color("font_color", "TooltipLabel", INK)
-	t.set_font("font", "TooltipLabel", body_font)
-	t.set_font_size("font_size", "TooltipLabel", 17)
 	# Menus that drop from a tile or medallion: vellum, ink, a gold edge; greyed items in faded ink.
 	var menu := slip()
 	menu.content_margin_top = 6
