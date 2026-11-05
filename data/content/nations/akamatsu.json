@@ -7,14 +7,13 @@
   "playable": false,
   "overlord": "japan",
   "flag": {
-    "field": "#7230cf",
-    "ordinary": {
-      "kind": "saltire",
-      "color": "#f4efe0"
-    },
-    "charge": {
-      "icon": "crossed-swords",
-      "color": "#1c1c28"
-    }
+    "field": "#57259d",
+    "charges": [
+      {
+        "charge": "tomoe",
+        "tincture": "argent"
+      }
+    ],
+    "source": "the Akamatsu's mon (family crest); the banner's colour is the game's"
   }
 }

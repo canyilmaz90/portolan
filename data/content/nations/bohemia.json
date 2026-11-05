@@ -7,10 +7,13 @@
   "playable": false,
   "overlord": "hre",
   "flag": {
-    "field": "#ffffff",
-    "charge": {
-      "icon": "lion",
-      "color": "#c8102e"
-    }
+    "field": "gules",
+    "charges": [
+      {
+        "charge": "lion-double-queue",
+        "tincture": "argent"
+      }
+    ],
+    "source": "Bohemia: gules, a lion rampant double-queued argent, crowned or"
   }
 }

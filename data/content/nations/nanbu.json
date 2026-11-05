@@ -7,14 +7,13 @@
   "playable": false,
   "overlord": "japan",
   "flag": {
-    "field": "#30cf8d",
-    "ordinary": {
-      "kind": "bend",
-      "color": "#e8c04a"
-    },
-    "charge": {
-      "icon": "castle",
-      "color": "#f4efe0"
-    }
+    "field": "#259d6b",
+    "charges": [
+      {
+        "charge": "nanbu-tsuru",
+        "tincture": "argent"
+      }
+    ],
+    "source": "the Nanbu's mon (family crest); the banner's colour is the game's"
   }
 }

@@ -6,14 +6,13 @@
   "capital": "gao",
   "playable": true,
   "flag": {
-    "field": "#7a4e9c",
-    "ordinary": {
-      "kind": "bordure",
-      "color": "#f2c200"
-    },
-    "charge": {
-      "icon": "sun",
-      "color": "#f2c200"
-    }
+    "field": "#653f83",
+    "charges": [
+      {
+        "charge": "crescent-up",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised: a crescent; no banner is known"
   }
 }

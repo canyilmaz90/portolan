@@ -6,14 +6,13 @@
   "capital": "mombasa",
   "playable": false,
   "flag": {
-    "field": "#1f5f8f",
-    "ordinary": {
-      "kind": "bend",
-      "color": "#a83232"
-    },
-    "charge": {
-      "icon": "stone-tower",
-      "color": "#f2c94c"
-    }
+    "field": "#215f8d",
+    "charges": [
+      {
+        "charge": "tower",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised: a tower; no banner is known"
   }
 }

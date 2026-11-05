@@ -6,14 +6,13 @@
   "capital": "dhar",
   "playable": true,
   "flag": {
-    "field": "#2f80c0",
-    "parted": {
-      "kind": "bend",
-      "color": "#174f80"
-    },
-    "charge": {
-      "icon": "tower-flag",
-      "color": "#f2d36b"
-    }
+    "field": "#26689c",
+    "charges": [
+      {
+        "charge": "crescent",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: a crescent; no banner is known"
   }
 }

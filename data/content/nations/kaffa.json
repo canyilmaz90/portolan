@@ -7,13 +7,12 @@
   "playable": false,
   "flag": {
     "field": "#2f7f4f",
-    "ordinary": {
-      "kind": "bordure",
-      "color": "#a83232"
-    },
-    "charge": {
-      "icon": "lion",
-      "color": "#f2c94c"
-    }
+    "charges": [
+      {
+        "charge": "lion-passant",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised: a lion; no banner is known"
   }
 }

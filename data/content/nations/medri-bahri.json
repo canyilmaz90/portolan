@@ -7,14 +7,14 @@
   "playable": false,
   "overlord": "ethiopia",
   "flag": {
-    "field": "#2a9d8f",
-    "ordinary": {
-      "kind": "bend",
-      "color": "#f2c200"
-    },
-    "charge": {
-      "icon": "tower-flag",
-      "color": "#ffffff"
-    }
+    "field": "#29998b",
+    "charges": [
+      {
+        "charge": "cross-small",
+        "tincture": "argent",
+        "size": 0.7
+      }
+    ],
+    "source": "devised: a cross; no banner is known"
   }
 }

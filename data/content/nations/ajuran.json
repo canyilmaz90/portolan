@@ -7,13 +7,12 @@
   "playable": false,
   "flag": {
     "field": "#8f4a2a",
-    "ordinary": {
-      "kind": "fess",
-      "color": "#2f5f9e"
-    },
-    "charge": {
-      "icon": "tower-flag",
-      "color": "#f2e6c8"
-    }
+    "charges": [
+      {
+        "charge": "tower",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: a tower, for the Ajuran's wells and forts"
   }
 }

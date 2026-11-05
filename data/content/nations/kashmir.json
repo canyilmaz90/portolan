@@ -6,14 +6,13 @@
   "capital": "srinagar",
   "playable": false,
   "flag": {
-    "field": "#5dade2",
-    "parted": {
-      "kind": "pale",
-      "color": "#1b5e8a"
-    },
-    "charge": {
-      "icon": "sunrise",
-      "color": "#ffe08a"
-    }
+    "field": "#256d9d",
+    "charges": [
+      {
+        "charge": "crescent-up",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: a crescent; no banner is known"
   }
 }

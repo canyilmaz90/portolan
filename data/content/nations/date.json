@@ -7,14 +7,13 @@
   "playable": false,
   "overlord": "japan",
   "flag": {
-    "field": "#a54c27",
-    "ordinary": {
-      "kind": "bordure",
-      "color": "#f4efe0"
-    },
-    "charge": {
-      "icon": "fuji",
-      "color": "#1c1c28"
-    }
+    "field": "#9d4825",
+    "charges": [
+      {
+        "charge": "mon-kuyo",
+        "tincture": "argent"
+      }
+    ],
+    "source": "the Date's mon (family crest); the banner's colour is the game's"
   }
 }

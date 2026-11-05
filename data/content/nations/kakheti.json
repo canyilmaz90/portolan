@@ -6,14 +6,22 @@
   "capital": "kakheti",
   "playable": false,
   "flag": {
-    "field": "#ffffff",
-    "ordinary": {
-      "kind": "cross",
-      "color": "#e6a817"
-    },
-    "charge": {
-      "icon": "sun",
-      "color": "#e6a817"
-    }
+    "field": "or",
+    "ordinaries": [
+      {
+        "kind": "cross",
+        "tincture": "gules"
+      }
+    ],
+    "charges": [
+      {
+        "charge": "cross-small",
+        "tincture": "gules",
+        "count": 4,
+        "arrangement": "2-2",
+        "size": 0.42
+      }
+    ],
+    "source": "devised in the manner of the Georgian banner; Kakheti's own isn't known"
   }
 }

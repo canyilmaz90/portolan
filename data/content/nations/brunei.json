@@ -6,14 +6,13 @@
   "capital": "brunei",
   "playable": false,
   "flag": {
-    "field": "#1565c0",
-    "ordinary": {
-      "kind": "fess",
-      "color": "#fbc02d"
-    },
-    "charge": {
-      "icon": "crown",
-      "color": "#ffffff"
-    }
+    "field": "#255d9d",
+    "charges": [
+      {
+        "charge": "crescent-up",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: a crescent; no banner is known"
   }
 }

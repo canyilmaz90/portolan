@@ -8,13 +8,12 @@
   "playable": false,
   "flag": {
     "field": "#1d3f6e",
-    "ordinary": {
-      "kind": "chief",
-      "color": "#e03a3a"
-    },
-    "charge": {
-      "icon": "crown",
-      "color": "#f5e6b0"
-    }
+    "charges": [
+      {
+        "charge": "crown",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised; no banner is known"
   }
 }

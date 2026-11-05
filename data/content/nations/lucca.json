@@ -5,12 +5,13 @@
   "color": "#8fbf2a",
   "capital": "lucca",
   "overlord": "hre",
+  "playable": false,
   "flag": {
-    "field": "#c4161c",
-    "ordinary": {
-      "kind": "fess",
-      "color": "#f5f0e6"
-    }
-  },
-  "playable": false
+    "field": "argent",
+    "division": {
+      "kind": "per-fess",
+      "tincture": "gules"
+    },
+    "source": "Lucca: per fess argent and gules"
+  }
 }

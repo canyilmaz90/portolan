@@ -6,14 +6,13 @@
   "capital": "hormuz",
   "playable": false,
   "flag": {
-    "field": "#12948a",
-    "parted": {
-      "kind": "fess",
-      "color": "#f4efe0"
-    },
-    "charge": {
-      "icon": "sailboat",
-      "color": "#12948a"
-    }
+    "field": "#20867f",
+    "charges": [
+      {
+        "charge": "galley",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: a ship, for the sea kingdom of Hormuz"
   }
 }

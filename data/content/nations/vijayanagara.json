@@ -6,14 +6,13 @@
   "capital": "bellary",
   "playable": true,
   "flag": {
-    "field": "#e2711d",
-    "ordinary": {
-      "kind": "chief",
-      "color": "#7a2e0e"
-    },
-    "charge": {
-      "icon": "boar",
-      "color": "#fff0c8"
-    }
+    "field": "#9d5825",
+    "charges": [
+      {
+        "charge": "boar",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised: the boar (Varaha) of the Vijayanagara kings' seals and coins"
   }
 }

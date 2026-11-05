@@ -6,10 +6,13 @@
   "capital": "vilnius",
   "playable": true,
   "flag": {
-    "field": "#a8201a",
-    "charge": {
-      "icon": "crossed-swords",
-      "color": "#f2efe6"
-    }
+    "field": "gules",
+    "charges": [
+      {
+        "charge": "vytis",
+        "tincture": "proper"
+      }
+    ],
+    "source": "Lithuania: gules, the Vytis, a knight on a horse argent"
   }
 }

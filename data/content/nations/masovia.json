@@ -7,14 +7,13 @@
   "overlord": "poland",
   "playable": false,
   "flag": {
-    "field": "#a82a2a",
-    "ordinary": {
-      "kind": "chief",
-      "color": "#f2efe6"
-    },
-    "charge": {
-      "icon": "crown",
-      "color": "#e0c050"
-    }
+    "field": "gules",
+    "charges": [
+      {
+        "charge": "eagle",
+        "tincture": "argent"
+      }
+    ],
+    "source": "The dukes of Masovia's banner at Grunwald (1410): gules, an eagle argent"
   }
 }

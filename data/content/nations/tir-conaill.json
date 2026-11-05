@@ -4,12 +4,15 @@
   "name": "Tír Chonaill",
   "color": "#8a2f6e",
   "capital": "donegal",
+  "playable": false,
   "flag": {
-    "field": "#8a2f6e",
-    "charge": {
-      "icon": "sun",
-      "color": "#e0b43a"
-    }
-  },
-  "playable": false
+    "field": "or",
+    "charges": [
+      {
+        "charge": "cross-fitchee",
+        "tincture": "gules"
+      }
+    ],
+    "source": "O'Donnell of Tír Chonaill: or, a cross fitchée gules (held by an arm)"
+  }
 }

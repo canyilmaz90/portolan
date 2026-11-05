@@ -6,14 +6,22 @@
   "capital": "samtskhe",
   "playable": false,
   "flag": {
-    "field": "#0f8b8d",
-    "ordinary": {
-      "kind": "saltire",
-      "color": "#ffffff"
-    },
-    "charge": {
-      "icon": "tower-flag",
-      "color": "#ffffff"
-    }
+    "field": "azure",
+    "ordinaries": [
+      {
+        "kind": "cross",
+        "tincture": "or"
+      }
+    ],
+    "charges": [
+      {
+        "charge": "cross-small",
+        "tincture": "or",
+        "count": 4,
+        "arrangement": "2-2",
+        "size": 0.42
+      }
+    ],
+    "source": "devised in the manner of the Georgian banner; the Jaqeli atabegs' own isn't known"
   }
 }

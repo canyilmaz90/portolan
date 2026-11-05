@@ -7,14 +7,13 @@
   "playable": false,
   "overlord": "japan",
   "flag": {
-    "field": "#93cf30",
-    "ordinary": {
-      "kind": "bend",
-      "color": "#f4efe0"
-    },
-    "charge": {
-      "icon": "lotus-flower",
-      "color": "#1c1c28"
-    }
+    "field": "#709d25",
+    "charges": [
+      {
+        "charge": "sasa-rindo",
+        "tincture": "argent"
+      }
+    ],
+    "source": "the Kitabatake's mon (family crest); the banner's colour is the game's"
   }
 }

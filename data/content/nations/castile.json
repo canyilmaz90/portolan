@@ -6,14 +6,47 @@
   "capital": "valladolid",
   "playable": true,
   "flag": {
-    "field": "#d9a520",
-    "ordinary": {
-      "kind": "bordure",
-      "color": "#8e2a2a"
+    "parts": {
+      "kind": "quarterly",
+      "arms": [
+        {
+          "field": "gules",
+          "charges": [
+            {
+              "charge": "castle",
+              "tincture": "or"
+            }
+          ]
+        },
+        {
+          "field": "argent",
+          "charges": [
+            {
+              "charge": "lion-rampant-crowned",
+              "tincture": "purpure"
+            }
+          ]
+        },
+        {
+          "field": "argent",
+          "charges": [
+            {
+              "charge": "lion-rampant-crowned",
+              "tincture": "purpure"
+            }
+          ]
+        },
+        {
+          "field": "gules",
+          "charges": [
+            {
+              "charge": "castle",
+              "tincture": "or"
+            }
+          ]
+        }
+      ]
     },
-    "charge": {
-      "icon": "castle",
-      "color": "#8e2a2a"
-    }
+    "source": "The royal arms of Castile, Castile quartering León, as Isabella I bore them on her banner"
   }
 }

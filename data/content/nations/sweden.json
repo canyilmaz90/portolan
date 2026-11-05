@@ -6,10 +6,15 @@
   "capital": "stockholm",
   "playable": true,
   "flag": {
-    "field": "#006aa7",
-    "ordinary": {
-      "kind": "cross",
-      "color": "#fecc00"
-    }
+    "field": "azure",
+    "charges": [
+      {
+        "charge": "crown",
+        "tincture": "or",
+        "count": 3,
+        "arrangement": "2-1"
+      }
+    ],
+    "source": "Sweden: azure, three crowns or (since 1336)"
   }
 }

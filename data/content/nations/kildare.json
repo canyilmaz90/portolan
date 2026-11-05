@@ -5,12 +5,15 @@
   "color": "#e07a9a",
   "capital": "kildare",
   "overlord": "england",
+  "playable": false,
   "flag": {
-    "field": "#e07a9a",
-    "ordinary": {
-      "kind": "saltire",
-      "color": "#b8312f"
-    }
-  },
-  "playable": false
+    "field": "argent",
+    "ordinaries": [
+      {
+        "kind": "saltire",
+        "tincture": "gules"
+      }
+    ],
+    "source": "FitzGerald, earls of Kildare: argent, a saltire gules"
+  }
 }

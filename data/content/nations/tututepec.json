@@ -6,14 +6,13 @@
   "capital": "tututepec",
   "playable": false,
   "flag": {
-    "field": "#2e86ab",
-    "ordinary": {
-      "kind": "bend",
-      "color": "#f2c94c"
-    },
-    "charge": {
-      "icon": "crown",
-      "color": "#f2c94c"
-    }
+    "field": "#297899",
+    "charges": [
+      {
+        "charge": "sun",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised; no banner is known"
   }
 }

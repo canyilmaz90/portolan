@@ -7,13 +7,12 @@
   "playable": false,
   "flag": {
     "field": "#283593",
-    "ordinary": {
-      "kind": "pale",
-      "color": "#fbc02d"
-    },
-    "charge": {
-      "icon": "sun",
-      "color": "#ffffff"
-    }
+    "charges": [
+      {
+        "charge": "crown",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised; no banner is known"
   }
 }

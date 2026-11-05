@@ -7,10 +7,13 @@
   "overlord": "ottomans",
   "playable": false,
   "flag": {
-    "field": "#6fae8c",
-    "charge": {
-      "icon": "sun",
-      "color": "#f1ece0"
-    }
+    "field": "azure",
+    "charges": [
+      {
+        "charge": "tamga-tarak",
+        "tincture": "argent"
+      }
+    ],
+    "source": "The Giray tamga (tarak) on the khans' coins, on their blue"
   }
 }

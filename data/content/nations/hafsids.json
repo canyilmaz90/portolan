@@ -6,14 +6,13 @@
   "capital": "tunis",
   "playable": true,
   "flag": {
-    "field": "#ffffff",
-    "ordinary": {
-      "kind": "bordure",
-      "color": "#0e7c86"
-    },
-    "charge": {
-      "icon": "castle",
-      "color": "#0e7c86"
-    }
+    "field": "argent",
+    "charges": [
+      {
+        "charge": "horse",
+        "tincture": "sable"
+      }
+    ],
+    "source": "Tunis under the Hafsids on the Catalan Atlas (1375)"
   }
 }

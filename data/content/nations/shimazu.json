@@ -7,18 +7,13 @@
   "playable": false,
   "overlord": "japan",
   "flag": {
-    "field": "#a0a527",
-    "ordinary": {
-      "kind": "chevron",
-      "color": "#e8c04a"
-    },
-    "charge": {
-      "icon": "swallow",
-      "color": "#f4efe0"
-    },
-    "parted": {
-      "kind": "bend",
-      "color": "#27246b"
-    }
+    "field": "#989d25",
+    "charges": [
+      {
+        "charge": "mon-juji",
+        "tincture": "argent"
+      }
+    ],
+    "source": "the Shimazu's mon (family crest); the banner's colour is the game's"
   }
 }

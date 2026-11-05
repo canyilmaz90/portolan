@@ -7,13 +7,12 @@
   "playable": false,
   "flag": {
     "field": "#2a8a7a",
-    "ordinary": {
-      "kind": "saltire",
-      "color": "#f2e6c8"
-    },
-    "charge": {
-      "icon": "gold-bar",
-      "color": "#f2c94c"
-    }
+    "charges": [
+      {
+        "charge": "crescent-up",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: a crescent; no banner is known"
   }
 }

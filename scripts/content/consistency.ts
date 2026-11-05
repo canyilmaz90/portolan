@@ -4,15 +4,21 @@
 //   playable map region has its province;
 // - every county's seat, harbor and landmarks lie inside its land, and a harbor is on the sea (its county has a coast
 //   and it is within PORT_KM of coastal waters);
-// - every resource can be produced by some building.
+// - every resource can be produced by some building;
+// - every banner's figures are in data/flags/charges.json.
 // Warnings are for gaps that are fine while the world is being authored: a resource no county has yet.
 
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import type { Feature, MultiPolygon, Polygon } from "geojson";
 import { feature } from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
 import type { MapMeta } from "../map/meta.ts";
 import { containsPoint, polygonsOf } from "../map/geom.ts";
+import type { Arms } from "../flags/arms.ts";
 import type { Content } from "./load.ts";
+
+const FIGURES = join(import.meta.dirname, "../../data/flags/charges.json");
 
 /** How far a harbor may be from the sea (the edge of coastal waters), km: far enough for the great river and estuary ports (London, Bruges, Lübeck, Seville). */
 const PORT_KM = 25;
@@ -64,13 +70,21 @@ export function contentProblems(world: Content, meta: MapMeta, topo: Topology, c
     }
   }
   if (complete) for (const r of meta.regions) if (r.playable && !world.provinces[r.id]) errors.push(`map region "${r.id}" (${r.name}) has no province in content`);
-  // Every nation flies a banner, in a color apart from the pale grey of land no state holds and from its neighbors'.
+  // Every nation flies a banner of figures known to data/flags/charges.json, in a color apart from the pale grey of land
+  // no state holds and from its neighbors'.
+  const figures = new Set((JSON.parse(readFileSync(FIGURES, "utf8")) as { id: string }[]).map((f) => f.id));
+  const charges = (arms: Arms): string[] => [
+    ...(arms.charges ?? []).map((c) => c.charge),
+    ...(arms.parts?.arms ?? []).flatMap(charges),
+    ...(arms.inescutcheon ? charges(arms.inescutcheon) : []),
+  ];
   const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
   const distance = (a: number[], b: number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
   const STATELESS = [214, 211, 204];
   for (const id of world.nationIds) {
     const n = world.nations[id]!;
     if (!n.flag) errors.push(`nation "${id}" has no banner (flag)`);
+    else for (const c of charges(n.flag as Arms)) if (!figures.has(c)) errors.push(`nation "${id}": its banner's figure "${c}" isn't in data/flags/charges.json`);
     const [r, g, b] = rgb(n.color);
     const [max, min] = [Math.max(r!, g!, b!), Math.min(r!, g!, b!)];
     if ((max - min < 30 && max > 150) || distance([r!, g!, b!], STATELESS) < 60) errors.push(`nation "${id}": color ${n.color} is too near the pale grey of land no state holds`);

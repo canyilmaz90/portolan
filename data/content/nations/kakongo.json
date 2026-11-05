@@ -5,16 +5,15 @@
   "color": "#6a5fc0",
   "capital": "kakongo",
   "playable": false,
+  "overlord": "kongo",
   "flag": {
-    "field": "#6a5fc0",
-    "ordinary": {
-      "kind": "bordure",
-      "color": "#a62d2d"
-    },
-    "charge": {
-      "icon": "sun",
-      "color": "#f2e6c8"
-    }
-  },
-  "overlord": "kongo"
+    "field": "#40378b",
+    "charges": [
+      {
+        "charge": "kongo-cosmogram",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised: the Kongo cosmogram (dikenga)"
+  }
 }

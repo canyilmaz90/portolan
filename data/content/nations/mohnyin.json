@@ -6,14 +6,13 @@
   "capital": "mohnyin",
   "playable": false,
   "flag": {
-    "field": "#b04fa0",
-    "parted": {
-      "kind": "pale",
-      "color": "#4a1f45"
-    },
-    "charge": {
-      "icon": "crossed-swords",
-      "color": "#ffffff"
-    }
+    "field": "#863c7a",
+    "charges": [
+      {
+        "charge": "mullet",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised; no banner is known"
   }
 }

@@ -6,14 +6,13 @@
   "capital": "south-kalimantan",
   "playable": false,
   "flag": {
-    "field": "#7cb342",
-    "ordinary": {
-      "kind": "chief",
-      "color": "#1b5e20"
-    },
-    "charge": {
-      "icon": "tower-flag",
-      "color": "#ffffff"
-    }
+    "field": "#628e34",
+    "charges": [
+      {
+        "charge": "mullet",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised; no banner is known"
   }
 }

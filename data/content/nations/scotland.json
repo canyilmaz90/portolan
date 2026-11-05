@@ -6,14 +6,20 @@
   "capital": "lothian",
   "playable": true,
   "flag": {
-    "field": "#2f3f8f",
-    "ordinary": {
-      "kind": "saltire",
-      "color": "#f4efe0"
-    },
-    "charge": {
-      "icon": "crown",
-      "color": "#e0b43a"
-    }
+    "field": "or",
+    "ordinaries": [
+      {
+        "kind": "tressure",
+        "tincture": "gules"
+      }
+    ],
+    "charges": [
+      {
+        "charge": "lion-rampant",
+        "tincture": "gules",
+        "size": 0.92
+      }
+    ],
+    "source": "The royal arms of Scotland: or, a lion rampant within a double tressure flory counter-flory gules"
   }
 }

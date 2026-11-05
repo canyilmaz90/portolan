@@ -6,14 +6,12 @@
   "capital": "kediri",
   "playable": true,
   "flag": {
-    "field": "#c62828",
-    "parted": {
-      "kind": "fess",
-      "color": "#ffffff"
+    "field": "gules",
+    "division": {
+      "kind": "barry",
+      "tincture": "argent",
+      "count": 9
     },
-    "charge": {
-      "icon": "sun",
-      "color": "#fbc02d"
-    }
+    "source": "The red and white banners of Majapahit (gula kelapa)"
   }
 }

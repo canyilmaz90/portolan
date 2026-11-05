@@ -6,10 +6,13 @@
   "capital": "zhambyl",
   "playable": false,
   "flag": {
-    "field": "#1ea4d8",
-    "charge": {
-      "icon": "horse-head",
-      "color": "#f2d44a"
-    }
+    "field": "#257b9d",
+    "charges": [
+      {
+        "charge": "tamga-tarak",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised: the Juchid comb tamga of the Kazakh khans"
   }
 }

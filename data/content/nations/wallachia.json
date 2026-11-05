@@ -7,14 +7,13 @@
   "overlord": "ottomans",
   "playable": false,
   "flag": {
-    "field": "#d9a441",
-    "ordinary": {
-      "kind": "fess",
-      "color": "#b8312f"
-    },
-    "charge": {
-      "icon": "eagle-emblem",
-      "color": "#2b2b2b"
-    }
+    "field": "azure",
+    "charges": [
+      {
+        "charge": "eagle",
+        "tincture": "or"
+      }
+    ],
+    "source": "The Basarabs' eagle on 15th-century Wallachian seals"
   }
 }

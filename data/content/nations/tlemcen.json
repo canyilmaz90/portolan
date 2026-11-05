@@ -6,14 +6,13 @@
   "capital": "tlemcen",
   "playable": false,
   "flag": {
-    "field": "#e08e0b",
-    "ordinary": {
-      "kind": "fess",
-      "color": "#ffffff"
-    },
-    "charge": {
-      "icon": "crown",
-      "color": "#1b3a6b"
-    }
+    "field": "argent",
+    "charges": [
+      {
+        "charge": "crescent",
+        "tincture": "azure"
+      }
+    ],
+    "source": "The Kingdom of Tlemcen in the Book of Knowledge of All Kingdoms (c. 1350)"
   }
 }

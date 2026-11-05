@@ -6,14 +6,13 @@
   "capital": "hsipaw",
   "playable": false,
   "flag": {
-    "field": "#8a9a2a",
-    "ordinary": {
-      "kind": "bordure",
-      "color": "#3d4710"
-    },
-    "charge": {
-      "icon": "castle",
-      "color": "#ffffff"
-    }
+    "field": "#88982a",
+    "charges": [
+      {
+        "charge": "sun",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised; no banner is known"
   }
 }

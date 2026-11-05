@@ -7,10 +7,13 @@
   "overlord": "ottomans",
   "playable": false,
   "flag": {
-    "field": "#b8312f",
-    "charge": {
-      "icon": "crown",
-      "color": "#d9a520"
-    }
+    "field": "gules",
+    "charges": [
+      {
+        "charge": "bull-head",
+        "tincture": "or"
+      }
+    ],
+    "source": "Stephen the Great's aurochs head, on the relief of 1481"
   }
 }

@@ -6,14 +6,13 @@
   "capital": "nsukka",
   "playable": false,
   "flag": {
-    "field": "#4f8a3a",
-    "ordinary": {
-      "kind": "chevron",
-      "color": "#1a1a1a"
-    },
-    "charge": {
-      "icon": "elephant",
-      "color": "#f2e6c8"
-    }
+    "field": "#4e8839",
+    "charges": [
+      {
+        "charge": "elephant",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised; no banner is known"
   }
 }

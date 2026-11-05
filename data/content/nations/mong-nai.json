@@ -6,14 +6,14 @@
   "capital": "loilen",
   "playable": false,
   "flag": {
-    "field": "#c9a227",
-    "parted": {
-      "kind": "bend",
-      "color": "#5a3d10"
-    },
-    "charge": {
-      "icon": "sun",
-      "color": "#ffffff"
-    }
+    "field": "#9d8025",
+    "charges": [
+      {
+        "charge": "roundel",
+        "tincture": "argent",
+        "size": 0.6
+      }
+    ],
+    "source": "devised; no banner is known"
   }
 }

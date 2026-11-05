@@ -6,14 +6,13 @@
   "capital": "multan",
   "playable": false,
   "flag": {
-    "field": "#c0773a",
-    "ordinary": {
-      "kind": "chevron",
-      "color": "#5a2d0c"
-    },
-    "charge": {
-      "icon": "crossed-swords",
-      "color": "#f5e6b0"
-    }
+    "field": "#955c2d",
+    "charges": [
+      {
+        "charge": "crescent-up",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised: a crescent; no banner is known"
   }
 }

@@ -7,14 +7,13 @@
   "overlord": "dai-viet",
   "playable": false,
   "flag": {
-    "field": "#5fa83c",
-    "ordinary": {
-      "kind": "bend",
-      "color": "#e8d23a"
-    },
-    "charge": {
-      "icon": "sun",
-      "color": "#ffffff"
-    }
+    "field": "#518f33",
+    "charges": [
+      {
+        "charge": "sun",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised; no banner is known"
   }
 }

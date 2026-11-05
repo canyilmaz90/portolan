@@ -6,14 +6,13 @@
   "capital": "louga",
   "playable": false,
   "flag": {
-    "field": "#2e86c1",
-    "ordinary": {
-      "kind": "cross",
-      "color": "#f2c200"
-    },
-    "charge": {
-      "icon": "crossed-swords",
-      "color": "#ffffff"
-    }
+    "field": "#256d9c",
+    "charges": [
+      {
+        "charge": "mullet",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised; no banner is known"
   }
 }

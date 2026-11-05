@@ -6,14 +6,13 @@
   "capital": "chuzan",
   "playable": false,
   "flag": {
-    "field": "#8c1d2b",
-    "ordinary": {
-      "kind": "chief",
-      "color": "#e8c04a"
-    },
-    "charge": {
-      "icon": "castle",
-      "color": "#e8c04a"
-    }
+    "field": "argent",
+    "charges": [
+      {
+        "charge": "tomoe",
+        "tincture": "sable"
+      }
+    ],
+    "source": "The Shō kings' tomoe (hidari-gomon)"
   }
 }

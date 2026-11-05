@@ -7,10 +7,13 @@
   "overlord": "poland",
   "playable": false,
   "flag": {
-    "field": "#f2efe6",
-    "ordinary": {
-      "kind": "cross",
-      "color": "#1c1c1c"
-    }
+    "field": "argent",
+    "ordinaries": [
+      {
+        "kind": "cross",
+        "tincture": "sable"
+      }
+    ],
+    "source": "The Teutonic Order: argent, a cross sable"
   }
 }

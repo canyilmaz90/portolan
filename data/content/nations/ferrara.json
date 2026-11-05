@@ -4,12 +4,74 @@
   "name": "Duchy of Ferrara",
   "color": "#2f3f9f",
   "capital": "ferrara",
+  "playable": false,
   "flag": {
-    "field": "#2f3f9f",
-    "charge": {
-      "icon": "eagle-emblem",
-      "color": "#f5f0e6"
-    }
-  },
-  "playable": false
+    "parts": {
+      "kind": "quarterly",
+      "arms": [
+        {
+          "field": "or",
+          "charges": [
+            {
+              "charge": "eagle",
+              "tincture": "sable"
+            }
+          ]
+        },
+        {
+          "field": "azure",
+          "ordinaries": [
+            {
+              "kind": "bordure",
+              "tincture": "gules"
+            }
+          ],
+          "charges": [
+            {
+              "charge": "fleur-de-lis",
+              "tincture": "or",
+              "count": 3,
+              "arrangement": "2-1"
+            }
+          ]
+        },
+        {
+          "field": "azure",
+          "ordinaries": [
+            {
+              "kind": "bordure",
+              "tincture": "gules"
+            }
+          ],
+          "charges": [
+            {
+              "charge": "fleur-de-lis",
+              "tincture": "or",
+              "count": 3,
+              "arrangement": "2-1"
+            }
+          ]
+        },
+        {
+          "field": "or",
+          "charges": [
+            {
+              "charge": "eagle",
+              "tincture": "sable"
+            }
+          ]
+        }
+      ]
+    },
+    "inescutcheon": {
+      "field": "azure",
+      "charges": [
+        {
+          "charge": "eagle",
+          "tincture": "argent"
+        }
+      ]
+    },
+    "source": "Ercole I d'Este, duke of Ferrara: the Empire quartering France within a bordure, over all the Este eagle"
+  }
 }

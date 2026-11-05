@@ -6,14 +6,13 @@
   "capital": "ceh-pech",
   "playable": false,
   "flag": {
-    "field": "#e07a3f",
-    "ordinary": {
-      "kind": "chief",
-      "color": "#3b2a1e"
-    },
-    "charge": {
-      "icon": "lion",
-      "color": "#3b2a1e"
-    }
+    "field": "#9d5125",
+    "charges": [
+      {
+        "charge": "lion-passant",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: a jaguar; no banner is known"
   }
 }

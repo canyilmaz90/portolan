@@ -7,14 +7,13 @@
   "playable": false,
   "overlord": "japan",
   "flag": {
-    "field": "#cf30a0",
-    "ordinary": {
-      "kind": "fess",
-      "color": "#f4efe0"
-    },
-    "charge": {
-      "icon": "oak-leaf",
-      "color": "#1c1c28"
-    }
+    "field": "#9d2579",
+    "charges": [
+      {
+        "charge": "mon-yotsume",
+        "tincture": "argent"
+      }
+    ],
+    "source": "the Kyōgoku (Sasaki)'s mon (family crest); the banner's colour is the game's"
   }
 }

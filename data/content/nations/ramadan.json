@@ -7,14 +7,13 @@
   "overlord": "mamluks",
   "playable": false,
   "flag": {
-    "field": "#e07b00",
-    "parted": {
-      "kind": "fess",
-      "color": "#1a1a1a"
-    },
-    "charge": {
-      "icon": "tower-flag",
-      "color": "#ffffff"
-    }
+    "field": "#9d6725",
+    "charges": [
+      {
+        "charge": "tamga-yuregir",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: the Yüreğir tamga from Kashgari's list; the Ramazanids were Yüreğir Turkmen"
   }
 }

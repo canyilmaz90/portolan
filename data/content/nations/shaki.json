@@ -7,13 +7,12 @@
   "playable": false,
   "flag": {
     "field": "#8b6b2e",
-    "ordinary": {
-      "kind": "fess",
-      "color": "#ffffff"
-    },
-    "charge": {
-      "icon": "crescent-blade",
-      "color": "#ffffff"
-    }
+    "charges": [
+      {
+        "charge": "crescent",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: a crescent; no banner is known"
   }
 }

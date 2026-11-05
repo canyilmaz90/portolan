@@ -6,14 +6,13 @@
   "capital": "pasai",
   "playable": false,
   "flag": {
-    "field": "#9e9d24",
-    "ordinary": {
-      "kind": "cross",
-      "color": "#ffffff"
-    },
-    "charge": {
-      "icon": "crossed-swords",
-      "color": "#1b1b1b"
-    }
+    "field": "#9d9c25",
+    "charges": [
+      {
+        "charge": "crescent-up",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: a crescent; no banner is known"
   }
 }

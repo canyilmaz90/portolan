@@ -5,16 +5,15 @@
   "color": "#6a3d9a",
   "capital": "casale-monferrato",
   "overlord": "hre",
+  "playable": false,
   "flag": {
-    "field": "#f5f0e6",
-    "ordinary": {
-      "kind": "chief",
-      "color": "#c4161c"
-    },
-    "charge": {
-      "icon": "tower-flag",
-      "color": "#6a3d9a"
-    }
-  },
-  "playable": false
+    "field": "argent",
+    "ordinaries": [
+      {
+        "kind": "chief",
+        "tincture": "gules"
+      }
+    ],
+    "source": "The Palaiologoi of Montferrat: argent, a chief gules"
+  }
 }

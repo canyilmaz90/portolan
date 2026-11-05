@@ -5,16 +5,15 @@
   "color": "#e07a2f",
   "capital": "cuanza-norte",
   "playable": false,
+  "overlord": "kongo",
   "flag": {
-    "field": "#e07a2f",
-    "ordinary": {
-      "kind": "bend",
-      "color": "#f2e6c8"
-    },
-    "charge": {
-      "icon": "spear-feather",
-      "color": "#1a1a1a"
-    }
-  },
-  "overlord": "kongo"
+    "field": "#9d5825",
+    "charges": [
+      {
+        "charge": "crown",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised; no banner is known"
+  }
 }

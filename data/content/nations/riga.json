@@ -6,10 +6,20 @@
   "capital": "riga",
   "playable": false,
   "flag": {
-    "field": "#7c3f58",
-    "ordinary": {
-      "kind": "saltire",
-      "color": "#f2efe6"
-    }
+    "field": "gules",
+    "charges": [
+      {
+        "charge": "crozier",
+        "tincture": "argent",
+        "angle": 35
+      },
+      {
+        "charge": "cross-patriarchal",
+        "tincture": "argent",
+        "size": 0.9,
+        "angle": -35
+      }
+    ],
+    "source": "The Archbishopric of Riga: gules, a crozier and an archbishop's cross in saltire argent"
   }
 }

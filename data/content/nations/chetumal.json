@@ -6,14 +6,13 @@
   "capital": "chetumal",
   "playable": false,
   "flag": {
-    "field": "#7d5ba6",
-    "ordinary": {
-      "kind": "chevron",
-      "color": "#f2c94c"
-    },
-    "charge": {
-      "icon": "castle",
-      "color": "#f6e7c1"
-    }
+    "field": "#5e3f83",
+    "charges": [
+      {
+        "charge": "galley",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised; no banner is known"
   }
 }

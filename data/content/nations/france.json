@@ -6,10 +6,15 @@
   "capital": "paris",
   "playable": true,
   "flag": {
-    "field": "#2b4f9e",
-    "charge": {
-      "icon": "fleur-de-lys",
-      "color": "#f2d24b"
-    }
+    "field": "azure",
+    "charges": [
+      {
+        "charge": "fleur-de-lis",
+        "tincture": "or",
+        "count": 3,
+        "arrangement": "2-1"
+      }
+    ],
+    "source": "The arms of France (modern): azure, three fleurs-de-lis or"
   }
 }

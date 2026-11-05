@@ -6,14 +6,15 @@
   "capital": "kampong-cham",
   "playable": false,
   "flag": {
-    "field": "#2f55b8",
-    "ordinary": {
-      "kind": "fess",
-      "color": "#c8102e"
-    },
-    "charge": {
-      "icon": "castle",
-      "color": "#ffffff"
-    }
+    "field": "#27479a",
+    "charges": [
+      {
+        "charge": "tower",
+        "tincture": "argent",
+        "count": 3,
+        "arrangement": "in-fess"
+      }
+    ],
+    "source": "devised: three towers, after Angkor's; no banner is known"
   }
 }

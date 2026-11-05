@@ -172,41 +172,12 @@ impl SimHost {
         }
     }
 
-    /// Every nation's banner, in the content's order (nation 1 first): {field (a color), parted ([kind, color], or
-    /// empty), ordinary ([kind, color], or empty), charge ([icon, color], or empty), image ("flags/<name>.png", or "")}.
+    /// Every nation's id, in the content's order (nation 1 first): its banner is godot/ui/flags/<id>.png, drawn by
+    /// `npm run flags:build` from the content's arms.
     #[func]
-    fn flags(&self) -> Array<VarDictionary> {
-        let Some(world) = &self.world else { return Array::new() };
-        let color = |[r, g, b]: [u8; 3]| Color::from_rgba8(r, g, b, 255);
-        let pair = |p: &Option<(String, [u8; 3])>| -> VarArray {
-            let mut out = VarArray::new();
-            if let Some((kind, c)) = p {
-                out.push(&kind.to_variant());
-                out.push(&color(*c).to_variant());
-            }
-            out
-        };
-        world
-            .content
-            .nations
-            .iter()
-            .map(|n| match &n.flag {
-                Some(f) => vdict! {
-                    "field" => &color(f.field).to_variant(),
-                    "parted" => &pair(&f.parted).to_variant(),
-                    "ordinary" => &pair(&f.ordinary).to_variant(),
-                    "charge" => &pair(&f.charge).to_variant(),
-                    "image" => &f.image.clone().unwrap_or_default().to_variant(),
-                },
-                None => vdict! {
-                    "field" => &color(n.color).to_variant(),
-                    "parted" => &VarArray::new().to_variant(),
-                    "ordinary" => &VarArray::new().to_variant(),
-                    "charge" => &VarArray::new().to_variant(),
-                    "image" => &"".to_variant(),
-                },
-            })
-            .collect()
+    fn flags(&self) -> PackedStringArray {
+        let Some(world) = &self.world else { return PackedStringArray::new() };
+        world.content.nations.iter().map(|n| GString::from(&n.id)).collect()
     }
 
     /// A war as of the last poll: {id, name, attackers, defenders (nations, leaders first), score (for the

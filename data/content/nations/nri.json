@@ -6,14 +6,13 @@
   "capital": "anambra",
   "playable": false,
   "flag": {
-    "field": "#d8b02a",
-    "ordinary": {
-      "kind": "fess",
-      "color": "#f2e6c8"
-    },
-    "charge": {
-      "icon": "snake-totem",
-      "color": "#1a1a1a"
-    }
+    "field": "#9d8125",
+    "charges": [
+      {
+        "charge": "sun",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised; no banner is known"
   }
 }

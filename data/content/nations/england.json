@@ -6,14 +6,55 @@
   "capital": "middlesex",
   "playable": true,
   "flag": {
-    "field": "#b8312f",
-    "ordinary": {
-      "kind": "cross",
-      "color": "#f4efe0"
+    "parts": {
+      "kind": "quarterly",
+      "arms": [
+        {
+          "field": "azure",
+          "charges": [
+            {
+              "charge": "fleur-de-lis",
+              "tincture": "or",
+              "count": 3,
+              "arrangement": "2-1"
+            }
+          ]
+        },
+        {
+          "field": "gules",
+          "charges": [
+            {
+              "charge": "lion-passant",
+              "tincture": "or",
+              "count": 3,
+              "arrangement": "in-pale"
+            }
+          ]
+        },
+        {
+          "field": "gules",
+          "charges": [
+            {
+              "charge": "lion-passant",
+              "tincture": "or",
+              "count": 3,
+              "arrangement": "in-pale"
+            }
+          ]
+        },
+        {
+          "field": "azure",
+          "charges": [
+            {
+              "charge": "fleur-de-lis",
+              "tincture": "or",
+              "count": 3,
+              "arrangement": "2-1"
+            }
+          ]
+        }
+      ]
     },
-    "charge": {
-      "icon": "lion",
-      "color": "#e0b43a"
-    }
+    "source": "The royal arms of England, France quartering England (1406–1603)"
   }
 }

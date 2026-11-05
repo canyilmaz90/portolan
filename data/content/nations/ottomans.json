@@ -6,10 +6,14 @@
   "capital": "istanbul",
   "playable": true,
   "flag": {
-    "field": "#c8102e",
-    "charge": {
-      "icon": "crescent-blade",
-      "color": "#ffffff"
-    }
+    "field": "gules",
+    "charges": [
+      {
+        "charge": "crescent",
+        "tincture": "argent",
+        "size": 0.9
+      }
+    ],
+    "source": "The red banners with a white crescent of the Ottoman fleet and camp at the siege of Rhodes (1480)"
   }
 }

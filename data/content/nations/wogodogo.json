@@ -6,14 +6,13 @@
   "capital": "ouagadougou",
   "playable": false,
   "flag": {
-    "field": "#e4572e",
-    "ordinary": {
-      "kind": "pale",
-      "color": "#1a1a1a"
-    },
-    "charge": {
-      "icon": "crossed-swords",
-      "color": "#ffffff"
-    }
+    "field": "#9d4025",
+    "charges": [
+      {
+        "charge": "horse",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised: a horse, for the Mossi horsemen"
   }
 }

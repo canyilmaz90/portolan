@@ -6,14 +6,13 @@
   "capital": "thatta",
   "playable": false,
   "flag": {
-    "field": "#e07fa0",
-    "ordinary": {
-      "kind": "pale",
-      "color": "#8a2a4c"
-    },
-    "charge": {
-      "icon": "tower-flag",
-      "color": "#fff0f4"
-    }
+    "field": "#9c264e",
+    "charges": [
+      {
+        "charge": "crescent",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: a crescent; no banner is known"
   }
 }

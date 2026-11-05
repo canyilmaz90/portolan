@@ -6,18 +6,13 @@
   "capital": "tanah-datar",
   "playable": false,
   "flag": {
-    "field": "#ad1457",
-    "parted": {
-      "kind": "pale",
-      "color": "#1b1b1b"
-    },
-    "ordinary": {
-      "kind": "fess",
-      "color": "#fbc02d"
-    },
-    "charge": {
-      "icon": "crown",
-      "color": "#ffffff"
-    }
+    "field": "#9c2559",
+    "charges": [
+      {
+        "charge": "bull-head",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised: the buffalo of the Minangkabau"
   }
 }

@@ -7,18 +7,13 @@
   "playable": false,
   "overlord": "japan",
   "flag": {
-    "field": "#4ba527",
-    "ordinary": {
-      "kind": "cross",
-      "color": "#e8c04a"
-    },
-    "charge": {
-      "icon": "trident",
-      "color": "#f4efe0"
-    },
-    "parted": {
-      "kind": "fess",
-      "color": "#57246b"
-    }
+    "field": "#479d25",
+    "charges": [
+      {
+        "charge": "mon-hikiryo",
+        "tincture": "argent"
+      }
+    ],
+    "source": "the Ashikaga of Koga's mon (family crest); the banner's colour is the game's"
   }
 }

@@ -6,14 +6,13 @@
   "capital": "kano",
   "playable": false,
   "flag": {
-    "field": "#1b4332",
-    "ordinary": {
-      "kind": "chief",
-      "color": "#ffffff"
-    },
-    "charge": {
-      "icon": "castle",
-      "color": "#f2c200"
-    }
+    "field": "#265f47",
+    "charges": [
+      {
+        "charge": "tower",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: Kano's walls; no banner is known"
   }
 }

@@ -6,14 +6,13 @@
   "capital": "makassar",
   "playable": false,
   "flag": {
-    "field": "#ff7043",
-    "ordinary": {
-      "kind": "cross",
-      "color": "#1b1b1b"
-    },
-    "charge": {
-      "icon": "tower-flag",
-      "color": "#ffffff"
-    }
+    "field": "#9d4225",
+    "charges": [
+      {
+        "charge": "galley",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised: a ship; no banner is known"
   }
 }

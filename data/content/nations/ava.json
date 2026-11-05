@@ -6,14 +6,13 @@
   "capital": "mandalay",
   "playable": true,
   "flag": {
-    "field": "#5b3e96",
-    "ordinary": {
-      "kind": "chief",
-      "color": "#e8c547"
-    },
-    "charge": {
-      "icon": "tower-flag",
-      "color": "#f5e6b0"
-    }
+    "field": "#533989",
+    "charges": [
+      {
+        "charge": "peacock",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised: the peacock of the Burmese kings"
   }
 }

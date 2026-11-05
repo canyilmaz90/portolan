@@ -6,14 +6,13 @@
   "capital": "gourma",
   "playable": false,
   "flag": {
-    "field": "#a3b83c",
-    "ordinary": {
-      "kind": "bend",
-      "color": "#ffffff"
-    },
-    "charge": {
-      "icon": "crown",
-      "color": "#1a1a1a"
-    }
+    "field": "#819230",
+    "charges": [
+      {
+        "charge": "mullet",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised; no banner is known"
   }
 }

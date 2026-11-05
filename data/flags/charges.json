@@ -1,0 +1,1018 @@
+[
+ {
+  "id": "biscione",
+  "name": "biscione",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Meuble_h%C3%A9raldique_Guivre.svg",
+  "sha256": "e8fac03a386f2f11109c28ce370318058ec8a99533e5f608a652710522c6cff8",
+  "file": "biscione.svg",
+  "title": "Meuble héraldique Guivre.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_Guivre.svg",
+  "author": "Etxeko",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "id": "boar",
+  "name": "boar",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Heraldique_meuble_sanglier.svg",
+  "sha256": "debc7673301ff1416523ac2074fdc18d435bd9cb8e2b05549859c78518220801",
+  "file": "boar.svg",
+  "title": "Heraldique meuble sanglier.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Heraldique_meuble_sanglier.svg",
+  "author": "Rinaldum (uploader)",
+  "license": "CC BY 1.0",
+  "body": [
+   "black"
+  ]
+ },
+ {
+  "id": "bull",
+  "name": "bull",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Meuble_h%C3%A9raldique_Taureau.svg",
+  "sha256": "df84206f3bcfd05ca5366eed61debd788d1d0fdb874d5b80afc3ea092cf38410",
+  "file": "bull.svg",
+  "title": "Meuble héraldique Taureau.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_Taureau.svg",
+  "author": "Syryatsu (uploader)",
+  "license": "Public domain",
+  "body": [
+   "#fcef3c"
+  ],
+  "outline": [
+   "#000000"
+  ]
+ },
+ {
+  "id": "bull-head",
+  "name": "bull-head",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Heraldique_rencontre_boeuf.svg",
+  "sha256": "7c32531fe4b87cff1d5780776fad904fa99228d946f59aa0ef331b9bf5902d03",
+  "file": "bull-head.svg",
+  "title": "Heraldique rencontre boeuf.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Heraldique_rencontre_boeuf.svg",
+  "author": "The original uploader was Ripounet at French Wikipedia.",
+  "license": "CC BY-SA 3.0",
+  "body": [
+   "#e2e011"
+  ],
+  "outline": [
+   "#000000"
+  ]
+ },
+ {
+  "id": "castle",
+  "name": "castle",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Heraldique_meuble_chateau.svg",
+  "sha256": "178b74adab5ace303ae15444f1d0ebcdea5a7fb3e67e6c1896707e072ddb75a4",
+  "file": "castle.svg",
+  "title": "Heraldique meuble chateau.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Heraldique_meuble_chateau.svg",
+  "author": "Rinaldum (uploader)",
+  "license": "CC BY 1.0",
+  "body": [
+   "#e20909"
+  ]
+ },
+ {
+  "id": "crown",
+  "name": "crown",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Couronne_h%C3%A9raldique_svg.svg",
+  "sha256": "2882122a15d4296189ff0388fa8bb4256f4f51da70c358dd75fb6b53b7c3af20",
+  "file": "crown.svg",
+  "title": "Couronne héraldique svg.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Couronne_h%C3%A9raldique_svg.svg",
+  "author": "Baek13",
+  "license": "CC BY-SA 3.0",
+  "body": [
+   "#fcef3c"
+  ],
+  "outline": [
+   "#000000"
+  ]
+ },
+ {
+  "id": "dragon",
+  "name": "dragon",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Meuble_h%C3%A9raldique_Dragon.svg",
+  "sha256": "10186338c79053cef3590bc34fe6a4969962b0c9313f1d5cdcd0fad9a74d62b8",
+  "file": "dragon.svg",
+  "title": "Meuble héraldique Dragon.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_Dragon.svg",
+  "author": "Jpgibert (uploader)",
+  "license": "CC BY 4.0",
+  "body": [
+   "#2b5df2"
+  ],
+  "armed": [
+   "#e20909"
+  ],
+  "outline": [
+   "#000"
+  ]
+ },
+ {
+  "id": "eagle",
+  "name": "eagle",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Meuble_h%C3%A9raldique_Aigle_%C3%A9ploy%C3%A9e.svg",
+  "sha256": "6043c2a862531c55b8ca68a43bfac3c048f66c081733f78665e70e7372f5a999",
+  "file": "eagle.svg",
+  "title": "Meuble héraldique Aigle éployée.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_Aigle_%C3%A9ploy%C3%A9e.svg",
+  "author": "Syryatsu (uploader)",
+  "license": "Public domain",
+  "body": [
+   "#2b5df2"
+  ],
+  "armed": [
+   "#e20909"
+  ],
+  "outline": [
+   "#000"
+  ]
+ },
+ {
+  "id": "eagle-double",
+  "name": "eagle-double",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/H%C3%A9raldique_meuble_aigle_bicephale.svg",
+  "sha256": "91b54e545e7b922d5013d6c2690a9477f035da1c36f25dfd6f572bbaa6e6e95c",
+  "file": "eagle-double.svg",
+  "title": "Héraldique meuble aigle bicephale.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:H%C3%A9raldique_meuble_aigle_bicephale.svg",
+  "author": "Rinaldum (uploader)",
+  "license": "CC BY-SA 3.0",
+  "body": [
+   "black"
+  ],
+  "outline": []
+ },
+ {
+  "id": "elephant",
+  "name": "elephant",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Meuble_h%C3%A9raldique_Elephant.svg",
+  "sha256": "2a8021f4b4f524f1230f4bb31ecda2dac6f205e3632492df10f811ce955f1aff",
+  "file": "elephant.svg",
+  "title": "Meuble héraldique Elephant.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_Elephant.svg",
+  "author": "Etxeko (uploader)",
+  "license": "CC BY-SA 4.0",
+  "body": [
+   "#ffffff"
+  ],
+  "outline": [
+   "#000000"
+  ]
+ },
+ {
+  "id": "fleur-de-lis",
+  "name": "fleur-de-lis",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Meuble_h%C3%A9raldique_Fleur_de_lis.svg",
+  "sha256": "e4582dd35fca8491c8272057b1053898120166d3b6de59daa7506232f7f6f46b",
+  "file": "fleur-de-lis.svg",
+  "title": "Meuble héraldique Fleur de lis.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_Fleur_de_lis.svg",
+  "author": "Syryatsu (uploader)",
+  "license": "Public domain",
+  "body": [
+   "#fff"
+  ],
+  "outline": [
+   "#000"
+  ]
+ },
+ {
+  "id": "fleur-florence",
+  "name": "fleur-florence",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Meuble_h%C3%A9raldique_Fleur_de_lis_florenc%C3%A9e.svg",
+  "sha256": "f7d12d905f2060d2c7215c95761cc44f0766e314e0b1589b30285b296e64dc59",
+  "file": "fleur-florence.svg",
+  "title": "Meuble héraldique Fleur de lis florencée.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_Fleur_de_lis_florenc%C3%A9e.svg",
+  "author": "Syryatsu (uploader)",
+  "license": "Public domain",
+  "body": [
+   "#ffffff"
+  ],
+  "outline": [
+   "#000000"
+  ]
+ },
+ {
+  "id": "galley",
+  "name": "galley",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Heraldique_meuble_gal%C3%A8re.svg",
+  "sha256": "a75b88f749be4b214d9a4d86976e6eddbc0bbb5b92b3be5529b0a1667e0010ab",
+  "file": "galley.svg",
+  "title": "Heraldique meuble galère.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Heraldique_meuble_gal%C3%A8re.svg",
+  "author": "Ssire",
+  "license": "CC BY-SA 3.0",
+  "body": [
+   "#fdef3c",
+   "#fdefff"
+  ]
+ },
+ {
+  "id": "gyoyo",
+  "name": "gyoyo",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Japanese_Crest_daki_Gyouyou.svg",
+  "sha256": "4ce3805c8a5b0513b7af268c415afcabc4769aa2b4e69ca5af0d6c71ea9ae4f0",
+  "file": "gyoyo.svg",
+  "title": "Japanese Crest daki Gyouyou.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Japanese_Crest_daki_Gyouyou.svg",
+  "author": "user:Mukai",
+  "license": "CC BY-SA 3.0",
+  "body": [
+   "#fff"
+  ],
+  "ground": [
+   "default"
+  ]
+ },
+ {
+  "id": "hand",
+  "name": "hand",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Coa_Illustration_Elements_Bodypart_Hand_Couped.svg",
+  "sha256": "4133641f6be32f7909c93fdd4c6de35089f84d031b3be6a1d2dcefa9a56d3e60",
+  "file": "hand.svg",
+  "title": "Coa Illustration Elements Bodypart Hand Couped.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Coa_Illustration_Elements_Bodypart_Hand_Couped.svg",
+  "author": "Arthur Charles Fox-Davies",
+  "license": "Public domain",
+  "body": [
+   "#f3f3f3"
+  ]
+ },
+ {
+  "id": "horse",
+  "name": "horse",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Meuble_h%C3%A9raldique_Cheval_arr%C3%AAt%C3%A9.svg",
+  "sha256": "13c76c0262c03ceee1ef3137281aa337c2e9e10a08ca67e89d2f185ca4063beb",
+  "file": "horse.svg",
+  "title": "Meuble héraldique Cheval arrêté.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_Cheval_arr%C3%AAt%C3%A9.svg",
+  "author": "Syryatsu (uploader)",
+  "license": "CC0",
+  "body": [
+   "#ffffff"
+  ],
+  "outline": [
+   "#000000"
+  ]
+ },
+ {
+  "id": "key",
+  "name": "key",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Meuble-h%C3%A9raldique-Clef-1.svg",
+  "sha256": "f6b6a038a8c869c5098f70b8ccbcf10294c89061b82611706f9c7ba6a925c5bd",
+  "file": "key.svg",
+  "title": "Meuble-héraldique-Clef-1.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Meuble-h%C3%A9raldique-Clef-1.svg",
+  "author": "Kontributor 2K (uploader)",
+  "license": "CC BY-SA 4.0",
+  "body": [
+   "#fff"
+  ],
+  "outline": [
+   "#000"
+  ]
+ },
+ {
+  "id": "kikko",
+  "name": "kikko",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Asakura_shi.svg",
+  "sha256": "84a32f42680aa7ffb0a5946bb31f24e0625f1444ce9453c609412232b427780f",
+  "file": "kikko.svg",
+  "title": "Asakura shi.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Asakura_shi.svg",
+  "author": "Gameposo, vectorised by Marnanel",
+  "license": "CC BY-SA 3.0",
+  "body": [
+   "default"
+  ]
+ },
+ {
+  "id": "kikyo",
+  "name": "kikyo",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Oota_Kikyou_%28No_background_and_Black_color_drawing%29.svg",
+  "sha256": "4223e2133ab4fe9e123b52c3920e560f12ba148507c96bef115a16f4de0133b5",
+  "file": "kikyo.svg",
+  "title": "Oota Kikyou (No background and Black color drawing).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Oota_Kikyou_%28No_background_and_Black_color_drawing%29.svg",
+  "author": "Gameposo",
+  "license": "CC BY-SA 3.0",
+  "body": [
+   "default",
+   "#000"
+  ]
+ },
+ {
+  "id": "kiri",
+  "name": "kiri",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Goshichi_no_kiri.svg",
+  "sha256": "14d4bfdbe16d8bb9cf1dcd049cc25d23235352d2e923aebebde5072356c21866",
+  "file": "kiri.svg",
+  "title": "Goshichi no kiri.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Goshichi_no_kiri.svg",
+  "author": "file created on Adobe Illustrator and Photoshop by: Zagyoso",
+  "license": "Public domain",
+  "body": [
+   "default"
+  ]
+ },
+ {
+  "id": "lion-double-queue",
+  "name": "lion-double-queue",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Meuble_h%C3%A9raldique_Lion_%28queue_fourch%C3%A9e%29.svg",
+  "sha256": "36eff81a92fa8904a295ee5b8d7073ca8d2a2e2a5e99f065c26a6a414a4018e3",
+  "file": "lion-double-queue.svg",
+  "title": "Meuble héraldique Lion (queue fourchée).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_Lion_%28queue_fourch%C3%A9e%29.svg",
+  "author": "Syryatsu (uploader)",
+  "license": "Public domain",
+  "body": [
+   "#ffffff"
+  ],
+  "armed": [
+   "#2b5df2"
+  ],
+  "outline": [
+   "#000000"
+  ]
+ },
+ {
+  "id": "lion-passant",
+  "name": "lion-passant",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Meuble_h%C3%A9raldique_Lion_l%C3%A9opard%C3%A9.svg",
+  "sha256": "8ab04ac1cf71aff8f3e8acf86e66375def844fcbfd4c6f54b48c18952dfcf61d",
+  "file": "lion-passant.svg",
+  "title": "Meuble héraldique Lion léopardé.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_Lion_l%C3%A9opard%C3%A9.svg",
+  "author": "Syryatsu (uploader)",
+  "license": "Public domain",
+  "body": [
+   "#ffffff"
+  ],
+  "armed": [
+   "#2b5df2"
+  ],
+  "outline": [
+   "#000000"
+  ]
+ },
+ {
+  "id": "lion-rampant",
+  "name": "lion-rampant",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Meuble_h%C3%A9raldique_Lion.svg",
+  "sha256": "96eab49c11627bd462c910cb8735e2005bc9a875d82c92cb9d6688458efb96f4",
+  "file": "lion-rampant.svg",
+  "title": "Meuble héraldique Lion.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_Lion.svg",
+  "author": "Syryatsu (uploader)",
+  "license": "Public domain",
+  "body": [
+   "#ffffff"
+  ],
+  "armed": [
+   "#2b5df2"
+  ],
+  "outline": [
+   "#000000"
+  ]
+ },
+ {
+  "id": "lion-rampant-crowned",
+  "name": "lion-rampant-crowned",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Meuble_h%C3%A9raldique_Lion_couronn%C3%A9.svg",
+  "sha256": "a28e356db14adc77faf7ab97ad6a11c53aeb3a0cc89aad67b3c3a50f90693ce2",
+  "file": "lion-rampant-crowned.svg",
+  "title": "Meuble héraldique Lion couronné.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_Lion_couronn%C3%A9.svg",
+  "author": "Jpgibert (uploader)",
+  "license": "CC BY 4.0",
+  "body": [
+   "#fff"
+  ],
+  "armed": [
+   "#2b5df2"
+  ],
+  "outline": [
+   "#000"
+  ]
+ },
+ {
+  "id": "lion-st-mark",
+  "name": "lion-st-mark",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Heraldic_Lion_of_Saint_Mark.svg",
+  "sha256": "bf12207f56104ed2746f6dddb521e75022760d297b22d90c0f36d2d079a3b286",
+  "file": "lion-st-mark.svg",
+  "title": "Heraldic Lion of Saint Mark.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Heraldic_Lion_of_Saint_Mark.svg",
+  "author": "Fenn-O-maniC (uploader)",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "id": "nanbu-tsuru",
+  "name": "nanbu-tsuru",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Nanbu_Turu_%28No_background_and_Black_color_drawing%29.svg",
+  "sha256": "f370e8c9dfb95ff0d97c7a1232425ba65ceabf23e39e858735028fed92bbbcc0",
+  "file": "nanbu-tsuru.svg",
+  "title": "Nanbu Turu (No background and Black color drawing).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Nanbu_Turu_%28No_background_and_Black_color_drawing%29.svg",
+  "author": "Gameposo, vectorised by Marnanel",
+  "license": "CC BY-SA 4.0",
+  "body": [
+   "default"
+  ]
+ },
+ {
+  "id": "oak",
+  "name": "oak",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Arbre_non-arrach%C3%A9.svg",
+  "sha256": "a506626884801428ca0e4cb8d3d2b045963361366a015276f07c4e8603e779ba",
+  "file": "oak.svg",
+  "title": "Arbre non-arraché.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Arbre_non-arrach%C3%A9.svg",
+  "author": "Peter17 (uploader)",
+  "license": "CC BY-SA 3.0",
+  "body": [
+   "#5ab532"
+  ]
+ },
+ {
+  "id": "ouchi-bishi",
+  "name": "ouchi-bishi",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Japanese_Crest_Oouchi_Hisi.svg",
+  "sha256": "75ed75905f5ea6ff592ee2063464b7b1b448956bc50b37a8a7d0c6d8641997e6",
+  "file": "ouchi-bishi.svg",
+  "title": "Japanese Crest Oouchi Hisi.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Japanese_Crest_Oouchi_Hisi.svg",
+  "author": "Mukai",
+  "license": "CC BY-SA 3.0",
+  "body": [
+   "#ffffff"
+  ],
+  "ground": [
+   "#000000"
+  ]
+ },
+ {
+  "id": "palm",
+  "name": "palm",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/H%C3%A9raldique_meuble_Palmier2.svg",
+  "sha256": "03507f3ea62a9e99bf201b7a796a6a1a28c31f38ed1caba74d685d9c6972374b",
+  "file": "palm.svg",
+  "title": "Héraldique meuble Palmier2.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:H%C3%A9raldique_meuble_Palmier2.svg",
+  "author": "Henrysalome (uploader)",
+  "license": "CC BY-SA 3.0",
+  "body": [
+   "#5ab532"
+  ]
+ },
+ {
+  "id": "peacock",
+  "name": "peacock",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Paon_passant.svg",
+  "sha256": "2a191512e1ff4a8700c6505406cf054fff80577b4fb05de19daa29fbe8d2944b",
+  "file": "peacock.svg",
+  "title": "Paon passant.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Paon_passant.svg",
+  "author": "Jacques63 (uploader)",
+  "license": "CC BY-SA 4.0",
+  "body": [
+   "#fcef3c"
+  ],
+  "outline": [
+   "#000000"
+  ]
+ },
+ {
+  "id": "raven",
+  "name": "raven",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Meuble_corbeau.svg",
+  "sha256": "e05e807be95908fc3cdab7db84e06bb85a0ec9b6ccfc2a038d22fa878349a14a",
+  "file": "raven.svg",
+  "title": "Meuble corbeau.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Meuble_corbeau.svg",
+  "author": "Henrysalome (uploader)",
+  "license": "CC BY-SA 3.0",
+  "body": [
+   "#000000"
+  ]
+ },
+ {
+  "id": "sasa-rindo",
+  "name": "sasa-rindo",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Sasa_Rindo.svg",
+  "sha256": "c5aa7cfbf9c5a118489e60122ea186f515021e3874acdca0b342567a6af794df",
+  "file": "sasa-rindo.svg",
+  "title": "Sasa Rindo.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sasa_Rindo.svg",
+  "author": "百楽兎 (Hundreds of rabbits)",
+  "license": "CC BY-SA 3.0",
+  "body": [
+   "#021f70"
+  ]
+ },
+ {
+  "id": "st-george",
+  "name": "st-george",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Saint_George.svg",
+  "sha256": "65d36f8264ff673f51150d7e6a9c8bdaa9a88646c098c4683b3ca369d09ce6de",
+  "file": "st-george.svg",
+  "title": "Saint George.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Saint_George.svg",
+  "author": "Greater_coat_of_arms_of_Georgia.svg: Mamuka Gongadze; SVG creator Vakhtang Jokhadze from F",
+  "license": "Public domain",
+  "body": [
+   "#f0f0f0"
+  ],
+  "outline": [
+   "#000000"
+  ]
+ },
+ {
+  "id": "stag",
+  "name": "stag",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Meuble_h%C3%A9raldique_Cerf_buvant.svg",
+  "sha256": "469a36eeec1e2f98282fa7b6cc2b985715fe33a409f6e030d97c7441c9ae18ce",
+  "file": "stag.svg",
+  "title": "Meuble héraldique Cerf buvant.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_Cerf_buvant.svg",
+  "author": "Syryatsu (uploader)",
+  "license": "Public domain",
+  "body": [
+   "#ffffff"
+  ],
+  "outline": [
+   "#000000"
+  ]
+ },
+ {
+  "id": "swan",
+  "name": "swan",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/H%C3%A9raldique_meuble_cygne.svg",
+  "sha256": "30895c137f90a88df5d651004e66015e3d5be1248c2501445da11076a658ae34",
+  "file": "swan.svg",
+  "title": "Héraldique meuble cygne.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:H%C3%A9raldique_meuble_cygne.svg",
+  "author": "Rinaldum (uploader)",
+  "license": "CC BY 1.0",
+  "body": [
+   "white"
+  ]
+ },
+ {
+  "id": "sword",
+  "name": "sword",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Meuble_H%C3%A9raldique_%C3%A9p%C3%A9e.svg",
+  "sha256": "a3a5502ac6f832364f33475c53b70caa9567f8a96e54528515cbbe4ffa04e92d",
+  "file": "sword.svg",
+  "title": "Meuble Héraldique épée.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Meuble_H%C3%A9raldique_%C3%A9p%C3%A9e.svg",
+  "author": "Yorick (uploader)",
+  "license": "CC BY 1.0",
+  "body": [
+   "#ffffff",
+   "#fcef3c"
+  ],
+  "outline": [
+   "#000000"
+  ]
+ },
+ {
+  "id": "takanoha",
+  "name": "takanoha",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Japanese_crest_mitu_narabi_Takanoha.svg",
+  "sha256": "99caf2b8ea0970e21fc2a24acd7ba96b75b620539253912bf7d1fea8c3157da7",
+  "file": "takanoha.svg",
+  "title": "Japanese crest mitu narabi Takanoha.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Japanese_crest_mitu_narabi_Takanoha.svg",
+  "author": "Mukai",
+  "license": "CC BY-SA 3.0",
+  "body": [
+   "#ffffff"
+  ],
+  "ground": [
+   "#000000"
+  ]
+ },
+ {
+  "id": "takeda-bishi",
+  "name": "takeda-bishi",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Japanese_Crest_Takedabishi.svg",
+  "sha256": "7fbd01c4bcc72b48967f94ffd9ce27024791e9caca9d65213e110f7dc1c50c84",
+  "file": "takeda-bishi.svg",
+  "title": "Japanese Crest Takedabishi.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Japanese_Crest_Takedabishi.svg",
+  "author": "Vectorized by Los688",
+  "license": "Public domain",
+  "body": [
+   "#000000"
+  ],
+  "ground": [
+   "#ffffff"
+  ]
+ },
+ {
+  "id": "tomoe",
+  "name": "tomoe",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/HidariMitsudomoe.svg",
+  "sha256": "5c48e58cb389298f4f69ec9c50111f968f2bb697cde62c66c681cd0c11ed5691",
+  "file": "tomoe.svg",
+  "title": "HidariMitsudomoe.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:HidariMitsudomoe.svg",
+  "author": "Blueknight611jp",
+  "license": "CC BY-SA 4.0",
+  "body": [
+   "#ffffff"
+  ],
+  "ground": [
+   "#000000"
+  ]
+ },
+ {
+  "id": "tower",
+  "name": "tower",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Meuble_H%C3%A9raldique_Tour_ajour%C3%A9e.svg",
+  "sha256": "78d42373e618d7138c2125928c4f9bd768be88b0e325ee98c02eef36dfb25f3b",
+  "file": "tower.svg",
+  "title": "Meuble Héraldique Tour ajourée.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Meuble_H%C3%A9raldique_Tour_ajour%C3%A9e.svg",
+  "author": "Jean92 dit le Comte (uploader)",
+  "license": "Public domain",
+  "body": [
+   "#e20909"
+  ],
+  "ground": [
+   "#fff"
+  ],
+  "outline": [
+   "#000"
+  ]
+ },
+ {
+  "id": "uesugi-sasa",
+  "name": "uesugi-sasa",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Uesugi_Sasa_%28No_background_and_Black_color_drawing%29.svg",
+  "sha256": "8804e3819ae788fbba8662ae182d3ec74a4fabcf071f2df871a4461319b600b9",
+  "file": "uesugi-sasa.svg",
+  "title": "Uesugi Sasa (No background and Black color drawing).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Uesugi_Sasa_%28No_background_and_Black_color_drawing%29.svg",
+  "author": "Gameposo, vectorised by Marnanel",
+  "license": "CC BY-SA 4.0",
+  "body": [
+   "default"
+  ]
+ },
+ {
+  "id": "vytis",
+  "name": "vytis",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Coat_of_arms_of_Lithuania.svg",
+  "sha256": "ff8870326a233c51440fcd0e0981eb8967dee5c8b6a5b0e27fdd91a52d57149f",
+  "file": "vytis.svg",
+  "title": "Coat of arms of Lithuania.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Lithuania.svg",
+  "author": "Government of Lithuania",
+  "license": "Public domain",
+  "clear": [
+   "#ed1c24"
+  ]
+ },
+ {
+  "id": "zimbabwe-bird",
+  "name": "zimbabwe-bird",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Zimbabwe_Bird.svg",
+  "sha256": "09cff35067de051860e5bbbdd0eaa7856c5dde1e0b8f92300c3a6823cb9891d2",
+  "file": "zimbabwe-bird.svg",
+  "title": "Zimbabwe Bird.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Zimbabwe_Bird.svg",
+  "author": "Mangwanani",
+  "license": "Public domain",
+  "body": [
+   "#ffd200"
+  ],
+  "outline": [
+   "#000000"
+  ]
+ },
+ {
+  "id": "annulet",
+  "drawn": true,
+  "license": "CC0",
+  "body": [
+   "#ff00ff"
+  ]
+ },
+ {
+  "id": "crescent-up",
+  "drawn": true,
+  "license": "CC0",
+  "body": [
+   "#ff00ff"
+  ]
+ },
+ {
+  "id": "crescent",
+  "drawn": true,
+  "license": "CC0",
+  "body": [
+   "#ff00ff"
+  ]
+ },
+ {
+  "id": "cross-fitchee",
+  "drawn": true,
+  "license": "CC0",
+  "body": [
+   "#ff00ff"
+  ]
+ },
+ {
+  "id": "cross-on-trimount",
+  "drawn": true,
+  "license": "CC0",
+  "body": [
+   "#ff00ff"
+  ]
+ },
+ {
+  "id": "cross-patriarchal",
+  "drawn": true,
+  "license": "CC0",
+  "body": [
+   "#ff00ff"
+  ]
+ },
+ {
+  "id": "cross-pattee",
+  "drawn": true,
+  "license": "CC0",
+  "body": [
+   "#ff00ff"
+  ]
+ },
+ {
+  "id": "cross-potent",
+  "drawn": true,
+  "license": "CC0",
+  "body": [
+   "#ff00ff"
+  ]
+ },
+ {
+  "id": "cross-small",
+  "drawn": true,
+  "license": "CC0",
+  "body": [
+   "#ff00ff"
+  ]
+ },
+ {
+  "id": "crozier",
+  "drawn": true,
+  "license": "CC0",
+  "body": [
+   "#ff00ff"
+  ]
+ },
+ {
+  "id": "jerusalem-cross",
+  "drawn": true,
+  "license": "CC0",
+  "body": [
+   "#ff00ff"
+  ]
+ },
+ {
+  "id": "kongo-cosmogram",
+  "drawn": true,
+  "license": "CC0",
+  "body": [
+   "#ff00ff"
+  ]
+ },
+ {
+  "id": "lozenge",
+  "drawn": true,
+  "license": "CC0",
+  "body": [
+   "#ff00ff"
+  ]
+ },
+ {
+  "id": "mon-hikiryo",
+  "drawn": true,
+  "license": "CC0",
+  "body": [
+   "#ff00ff"
+  ]
+ },
+ {
+  "id": "mon-hira-yotsume",
+  "drawn": true,
+  "license": "CC0",
+  "body": [
+   "#ff00ff"
+  ]
+ },
+ {
+  "id": "mon-juji",
+  "drawn": true,
+  "license": "CC0",
+  "body": [
+   "#ff00ff"
+  ]
+ },
+ {
+  "id": "mon-kuyo",
+  "drawn": true,
+  "license": "CC0",
+  "body": [
+   "#ff00ff"
+  ]
+ },
+ {
+  "id": "mon-mitsu-hikiryo",
+  "drawn": true,
+  "license": "CC0",
+  "body": [
+   "#ff00ff"
+  ]
+ },
+ {
+  "id": "mon-onakaguro",
+  "drawn": true,
+  "license": "CC0",
+  "body": [
+   "#ff00ff"
+  ]
+ },
+ {
+  "id": "mon-sangai-bishi",
+  "drawn": true,
+  "license": "CC0",
+  "body": [
+   "#ff00ff"
+  ]
+ },
+ {
+  "id": "mon-yotsume",
+  "drawn": true,
+  "license": "CC0",
+  "body": [
+   "#ff00ff"
+  ]
+ },
+ {
+  "id": "mullet-six",
+  "drawn": true,
+  "license": "CC0",
+  "body": [
+   "#ff00ff"
+  ]
+ },
+ {
+  "id": "mullet",
+  "drawn": true,
+  "license": "CC0",
+  "body": [
+   "#ff00ff"
+  ]
+ },
+ {
+  "id": "nettle-leaf",
+  "drawn": true,
+  "license": "CC0",
+  "body": [
+   "#ff00ff"
+  ]
+ },
+ {
+  "id": "perron",
+  "drawn": true,
+  "license": "CC0",
+  "body": [
+   "#ff00ff"
+  ]
+ },
+ {
+  "id": "quina",
+  "drawn": true,
+  "license": "CC0",
+  "body": [
+   "#ff00ff"
+  ]
+ },
+ {
+  "id": "roundel-chequy",
+  "drawn": true,
+  "license": "CC0",
+  "body": [
+   "#ff00ff"
+  ]
+ },
+ {
+  "id": "roundel",
+  "drawn": true,
+  "license": "CC0",
+  "body": [
+   "#ff00ff"
+  ]
+ },
+ {
+  "id": "square",
+  "drawn": true,
+  "license": "CC0",
+  "body": [
+   "#ff00ff"
+  ]
+ },
+ {
+  "id": "sun-and-moon",
+  "drawn": true,
+  "license": "CC0",
+  "body": [
+   "#ff00ff"
+  ]
+ },
+ {
+  "id": "sun",
+  "drawn": true,
+  "license": "CC0",
+  "body": [
+   "#ff00ff"
+  ]
+ },
+ {
+  "id": "tamga-bayat",
+  "drawn": true,
+  "license": "CC0",
+  "body": [
+   "#ff00ff"
+  ]
+ },
+ {
+  "id": "tamga-bayindir",
+  "drawn": true,
+  "license": "CC0",
+  "body": [
+   "#ff00ff"
+  ]
+ },
+ {
+  "id": "tamga-horde",
+  "drawn": true,
+  "license": "CC0",
+  "body": [
+   "#ff00ff"
+  ]
+ },
+ {
+  "id": "tamga-tarak",
+  "drawn": true,
+  "license": "CC0",
+  "body": [
+   "#ff00ff"
+  ]
+ },
+ {
+  "id": "tamga-yuregir",
+  "drawn": true,
+  "license": "CC0",
+  "body": [
+   "#ff00ff"
+  ]
+ },
+ {
+  "id": "tiara",
+  "drawn": true,
+  "license": "CC0",
+  "body": [
+   "#ff00ff"
+  ]
+ },
+ {
+  "id": "timur-rings",
+  "drawn": true,
+  "license": "CC0",
+  "body": [
+   "#ff00ff"
+  ]
+ },
+ {
+  "id": "trimount",
+  "drawn": true,
+  "license": "CC0",
+  "body": [
+   "#ff00ff"
+  ]
+ },
+ {
+  "id": "zulfiqar",
+  "drawn": true,
+  "license": "CC0",
+  "body": [
+   "#ff00ff"
+  ]
+ }
+]

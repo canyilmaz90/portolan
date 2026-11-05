@@ -6,10 +6,14 @@
   "capital": "almaty",
   "playable": false,
   "flag": {
-    "field": "#7a45b0",
-    "charge": {
-      "icon": "crescent-blade",
-      "color": "#f2d44a"
-    }
+    "field": "argent",
+    "charges": [
+      {
+        "charge": "square",
+        "tincture": "or",
+        "size": 0.55
+      }
+    ],
+    "source": "The Chagatai khans' banner on the Catalan Atlas (1375)"
   }
 }

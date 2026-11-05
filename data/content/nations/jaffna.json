@@ -7,13 +7,12 @@
   "playable": false,
   "flag": {
     "field": "#2a6f97",
-    "ordinary": {
-      "kind": "fess",
-      "color": "#f2d36b"
-    },
-    "charge": {
-      "icon": "bull-horns",
-      "color": "#fff3c0"
-    }
+    "charges": [
+      {
+        "charge": "bull",
+        "tincture": "argent"
+      }
+    ],
+    "source": "The Nandi (bull) of the Aryacakravarti kings' banner and coins"
   }
 }

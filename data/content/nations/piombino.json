@@ -5,12 +5,45 @@
   "color": "#c9a100",
   "capital": "piombino",
   "overlord": "hre",
+  "playable": false,
   "flag": {
-    "field": "#c4161c",
-    "ordinary": {
-      "kind": "bend",
-      "color": "#e8b923"
-    }
-  },
-  "playable": false
+    "parts": {
+      "kind": "quarterly",
+      "arms": [
+        {
+          "field": "or",
+          "division": {
+            "kind": "paly",
+            "tincture": "gules",
+            "count": 9
+          }
+        },
+        {
+          "field": "argent",
+          "division": {
+            "kind": "lozengy",
+            "tincture": "gules",
+            "count": 6
+          }
+        },
+        {
+          "field": "argent",
+          "division": {
+            "kind": "lozengy",
+            "tincture": "gules",
+            "count": 6
+          }
+        },
+        {
+          "field": "or",
+          "division": {
+            "kind": "paly",
+            "tincture": "gules",
+            "count": 9
+          }
+        }
+      ]
+    },
+    "source": "The Appiani of Piombino: quarterly Aragon and Appiani (lozengy), as granted in 1465"
+  }
 }

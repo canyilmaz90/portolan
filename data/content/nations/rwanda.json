@@ -6,14 +6,14 @@
   "capital": "kigali",
   "playable": false,
   "flag": {
-    "field": "#5f9a2f",
-    "ordinary": {
-      "kind": "bend",
-      "color": "#a83232"
-    },
-    "charge": {
-      "icon": "drum",
-      "color": "#f2e6c8"
-    }
+    "field": "#5c942d",
+    "charges": [
+      {
+        "charge": "roundel",
+        "tincture": "argent",
+        "size": 0.7
+      }
+    ],
+    "source": "devised: Kalinga, the royal drum; no banner is known"
   }
 }

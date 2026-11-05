@@ -7,10 +7,13 @@
   "playable": false,
   "overlord": "hre",
   "flag": {
-    "field": "#c8102e",
-    "ordinary": {
-      "kind": "fess",
-      "color": "#ffffff"
-    }
+    "field": "gules",
+    "ordinaries": [
+      {
+        "kind": "fess",
+        "tincture": "argent"
+      }
+    ],
+    "source": "Austria: gules, a fess argent"
   }
 }

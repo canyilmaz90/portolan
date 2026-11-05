@@ -7,14 +7,13 @@
   "playable": false,
   "overlord": "japan",
   "flag": {
-    "field": "#3130cf",
-    "ordinary": {
-      "kind": "chief",
-      "color": "#f4efe0"
-    },
-    "charge": {
-      "icon": "wheat",
-      "color": "#1c1c28"
-    }
+    "field": "#26259d",
+    "charges": [
+      {
+        "charge": "mon-mitsu-hikiryo",
+        "tincture": "argent"
+      }
+    ],
+    "source": "the Ashina (Miura)'s mon (family crest); the banner's colour is the game's"
   }
 }

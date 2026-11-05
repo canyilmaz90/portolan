@@ -8,13 +8,12 @@
   "playable": false,
   "flag": {
     "field": "#7b2d26",
-    "ordinary": {
-      "kind": "bordure",
-      "color": "#e8c34a"
-    },
-    "charge": {
-      "icon": "crossed-swords",
-      "color": "#e8c34a"
-    }
+    "charges": [
+      {
+        "charge": "tamga-bayat",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: the Bayat tamga from Kashgari's list; the Dulkadirids led Bozok Turkmen of the Bayat"
   }
 }

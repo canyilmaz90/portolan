@@ -6,14 +6,13 @@
   "capital": "beijing",
   "playable": true,
   "flag": {
-    "field": "#c8102e",
-    "ordinary": {
-      "kind": "bordure",
-      "color": "#e8c04a"
-    },
-    "charge": {
-      "icon": "dragon-head",
-      "color": "#e8c04a"
-    }
+    "field": "gules",
+    "charges": [
+      {
+        "charge": "sun-and-moon",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised: the sun and the moon, which together write 明 (Ming)"
   }
 }

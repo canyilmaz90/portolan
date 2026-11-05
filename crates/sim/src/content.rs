@@ -246,7 +246,6 @@ pub struct Nation {
     pub id: String,
     pub name: String,
     pub color: Rgb,
-    pub flag: Option<Flag>,
     /// The county of its capital in 1483.
     pub capital: CountyId,
     /// The nation it was subject to in 1483: a vassal, a tributary that was truly subject, a member of the Holy Roman
@@ -258,17 +257,6 @@ pub struct Nation {
     pub template: Vec<u32>,
     /// Regiments of each unit at its capital on 1 January 1483, by unit id; without them its manpower and tax decide.
     pub forces: Option<Vec<u32>>,
-}
-
-/// A nation's banner, drawn as heraldry is: a field, parted in two colors or not; an ordinary, a band across it; and
-/// a charge in the middle, a game-icons.net icon. Or a picture of the real one.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Flag {
-    pub field: Rgb,
-    pub image: Option<String>,
-    pub parted: Option<(String, Rgb)>,
-    pub ordinary: Option<(String, Rgb)>,
-    pub charge: Option<(String, Rgb)>,
 }
 
 /// A province as it was on 1 January 1483.

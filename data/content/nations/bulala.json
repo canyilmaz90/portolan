@@ -6,14 +6,13 @@
   "capital": "kanem",
   "playable": false,
   "flag": {
-    "field": "#5e60ce",
-    "ordinary": {
-      "kind": "fess",
-      "color": "#f2c200"
-    },
-    "charge": {
-      "icon": "sun",
-      "color": "#ffffff"
-    }
+    "field": "#2d2f95",
+    "charges": [
+      {
+        "charge": "palm",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: a palm; no banner is known"
   }
 }

@@ -6,14 +6,13 @@
   "capital": "tlaxcala",
   "playable": false,
   "flag": {
-    "field": "#d9822b",
-    "ordinary": {
-      "kind": "chevron",
-      "color": "#7a2a14"
-    },
-    "charge": {
-      "icon": "crossed-swords",
-      "color": "#fff2cc"
-    }
+    "field": "#9d6125",
+    "charges": [
+      {
+        "charge": "swan",
+        "tincture": "argent"
+      }
+    ],
+    "source": "The white bird of the Tlaxcaltecs' standard (Bernal Díaz)"
   }
 }

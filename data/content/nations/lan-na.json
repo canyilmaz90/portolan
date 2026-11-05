@@ -6,14 +6,13 @@
   "capital": "chiang-mai",
   "playable": false,
   "flag": {
-    "field": "#1f9e8f",
-    "parted": {
-      "kind": "fess",
-      "color": "#f2f2e8"
-    },
-    "charge": {
-      "icon": "castle",
-      "color": "#0f4f47"
-    }
+    "field": "#24998b",
+    "charges": [
+      {
+        "charge": "elephant",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: an elephant; no banner is known"
   }
 }

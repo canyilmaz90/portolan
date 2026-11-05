@@ -6,14 +6,13 @@
   "capital": "dagbon",
   "playable": false,
   "flag": {
-    "field": "#00a896",
-    "ordinary": {
-      "kind": "fess",
-      "color": "#ffffff"
-    },
-    "charge": {
-      "icon": "lion",
-      "color": "#f2c200"
-    }
+    "field": "#20887d",
+    "charges": [
+      {
+        "charge": "lion-passant",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised; no banner is known"
   }
 }

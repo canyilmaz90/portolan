@@ -7,14 +7,52 @@
   "overlord": "venice",
   "playable": false,
   "flag": {
-    "field": "#2b3d9c",
-    "ordinary": {
-      "kind": "cross",
-      "color": "#e8c34a"
+    "parts": {
+      "kind": "quarterly",
+      "arms": [
+        {
+          "field": "argent",
+          "charges": [
+            {
+              "charge": "jerusalem-cross",
+              "tincture": "or"
+            }
+          ]
+        },
+        {
+          "field": "argent",
+          "division": {
+            "kind": "barry",
+            "tincture": "azure",
+            "count": 10
+          },
+          "charges": [
+            {
+              "charge": "lion-rampant",
+              "tincture": "gules"
+            }
+          ]
+        },
+        {
+          "field": "or",
+          "charges": [
+            {
+              "charge": "lion-rampant",
+              "tincture": "gules"
+            }
+          ]
+        },
+        {
+          "field": "argent",
+          "charges": [
+            {
+              "charge": "lion-rampant",
+              "tincture": "gules"
+            }
+          ]
+        }
+      ]
     },
-    "charge": {
-      "icon": "lion",
-      "color": "#e8c34a"
-    }
+    "source": "The Lusignan kings of Cyprus: Jerusalem, Lusignan, Armenia and Cyprus (Queen Catherine Cornaro's)"
   }
 }

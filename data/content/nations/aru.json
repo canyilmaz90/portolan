@@ -6,14 +6,13 @@
   "capital": "medan",
   "playable": false,
   "flag": {
-    "field": "#6d4c41",
-    "ordinary": {
-      "kind": "saltire",
-      "color": "#ffcc80"
-    },
-    "charge": {
-      "icon": "castle",
-      "color": "#ffffff"
-    }
+    "field": "#754839",
+    "charges": [
+      {
+        "charge": "mullet",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised; no banner is known"
   }
 }

@@ -6,14 +6,13 @@
   "capital": "malindi",
   "playable": false,
   "flag": {
-    "field": "#1f9fb5",
-    "ordinary": {
-      "kind": "chief",
-      "color": "#1d3f6e"
-    },
-    "charge": {
-      "icon": "ship-bow",
-      "color": "#f2e6c8"
-    }
+    "field": "#258b9d",
+    "charges": [
+      {
+        "charge": "galley",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: a ship; no banner is known"
   }
 }

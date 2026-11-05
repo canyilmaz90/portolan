@@ -7,13 +7,12 @@
   "playable": false,
   "flag": {
     "field": "#2e8b7a",
-    "ordinary": {
-      "kind": "fess",
-      "color": "#e8c547"
-    },
-    "charge": {
-      "icon": "sun",
-      "color": "#f4e08a"
-    }
+    "charges": [
+      {
+        "charge": "sun",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: Sué, the Muisca's sun"
   }
 }

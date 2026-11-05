@@ -6,14 +6,13 @@
   "capital": "chittorgarh",
   "playable": false,
   "flag": {
-    "field": "#e8553d",
-    "ordinary": {
-      "kind": "bordure",
-      "color": "#f2c94c"
-    },
-    "charge": {
-      "icon": "sun",
-      "color": "#f2c94c"
-    }
+    "field": "#9d3625",
+    "charges": [
+      {
+        "charge": "sun",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised: the sun of the Suryavanshi Sisodias"
   }
 }

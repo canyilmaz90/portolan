@@ -6,14 +6,13 @@
   "capital": "kelantan",
   "playable": false,
   "flag": {
-    "field": "#4527a0",
-    "parted": {
-      "kind": "pale",
-      "color": "#fbc02d"
-    },
-    "charge": {
-      "icon": "crown",
-      "color": "#ffffff"
-    }
+    "field": "#43269c",
+    "charges": [
+      {
+        "charge": "crescent",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised: a crescent; no banner is known"
   }
 }

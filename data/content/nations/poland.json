@@ -6,10 +6,13 @@
   "capital": "krakow",
   "playable": true,
   "flag": {
-    "field": "#c8202f",
-    "charge": {
-      "icon": "eagle-emblem",
-      "color": "#f2efe6"
-    }
+    "field": "gules",
+    "charges": [
+      {
+        "charge": "eagle",
+        "tincture": "argent"
+      }
+    ],
+    "source": "Poland: gules, an eagle argent crowned or"
   }
 }

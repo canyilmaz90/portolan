@@ -5,12 +5,15 @@
   "color": "#006d77",
   "capital": "trento",
   "overlord": "hre",
+  "playable": false,
   "flag": {
-    "field": "#f5f0e6",
-    "charge": {
-      "icon": "eagle-emblem",
-      "color": "#1a1a1a"
-    }
-  },
-  "playable": false
+    "field": "argent",
+    "charges": [
+      {
+        "charge": "eagle",
+        "tincture": "sable"
+      }
+    ],
+    "source": "The Prince-Bishopric of Trent: argent, the eagle of St Wenceslas sable"
+  }
 }

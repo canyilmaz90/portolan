@@ -7,14 +7,13 @@
   "overlord": "kotte",
   "playable": false,
   "flag": {
-    "field": "#6a994e",
-    "parted": {
-      "kind": "pale",
-      "color": "#2f5a1f"
-    },
-    "charge": {
-      "icon": "lotus-flower",
-      "color": "#fff0d0"
-    }
+    "field": "#58833f",
+    "charges": [
+      {
+        "charge": "lion-rampant",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: the Sinhalese lion"
   }
 }

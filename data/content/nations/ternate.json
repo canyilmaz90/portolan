@@ -6,14 +6,13 @@
   "capital": "ternate",
   "playable": false,
   "flag": {
-    "field": "#6a1b9a",
-    "ordinary": {
-      "kind": "chevron",
-      "color": "#fbc02d"
-    },
-    "charge": {
-      "icon": "crossed-swords",
-      "color": "#ffffff"
-    }
+    "field": "#682293",
+    "charges": [
+      {
+        "charge": "crescent",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: a crescent; no banner is known"
   }
 }

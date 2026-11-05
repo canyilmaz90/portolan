@@ -6,14 +6,13 @@
   "capital": "taraba",
   "playable": false,
   "flag": {
-    "field": "#d62828",
-    "parted": {
-      "kind": "fess",
-      "color": "#1a1a1a"
-    },
-    "charge": {
-      "icon": "crossed-swords",
-      "color": "#f2c200"
-    }
+    "field": "#9d2525",
+    "charges": [
+      {
+        "charge": "sun",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised; no banner is known"
   }
 }

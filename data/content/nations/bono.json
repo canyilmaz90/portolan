@@ -6,14 +6,13 @@
   "capital": "bono",
   "playable": false,
   "flag": {
-    "field": "#d98a1f",
-    "ordinary": {
-      "kind": "fess",
-      "color": "#f2e6c8"
-    },
-    "charge": {
-      "icon": "sun",
-      "color": "#1a1a1a"
-    }
+    "field": "#9d6a25",
+    "charges": [
+      {
+        "charge": "sun",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised: gold, for Bono's goldfields"
   }
 }

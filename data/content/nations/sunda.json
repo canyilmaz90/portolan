@@ -6,14 +6,13 @@
   "capital": "bogor",
   "playable": false,
   "flag": {
-    "field": "#ef6c00",
-    "ordinary": {
-      "kind": "chief",
-      "color": "#1b1b1b"
-    },
-    "charge": {
-      "icon": "tower-flag",
-      "color": "#ffffff"
-    }
+    "field": "#9d5b25",
+    "charges": [
+      {
+        "charge": "tower",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised; no banner is known"
   }
 }

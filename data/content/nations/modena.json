@@ -5,16 +5,15 @@
   "color": "#3fc1a0",
   "capital": "modena",
   "overlord": "hre",
+  "playable": false,
   "flag": {
-    "field": "#f5f0e6",
-    "ordinary": {
-      "kind": "bend",
-      "color": "#2f3f9f"
-    },
-    "charge": {
-      "icon": "eagle-emblem",
-      "color": "#2f3f9f"
-    }
-  },
-  "playable": false
+    "field": "azure",
+    "charges": [
+      {
+        "charge": "eagle",
+        "tincture": "argent"
+      }
+    ],
+    "source": "The Este eagle: Modena and Reggio were the Este dukes'"
+  }
 }

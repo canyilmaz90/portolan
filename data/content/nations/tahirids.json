@@ -6,14 +6,13 @@
   "capital": "zabid",
   "playable": false,
   "flag": {
-    "field": "#d9822b",
-    "ordinary": {
-      "kind": "bend",
-      "color": "#7a3b0a"
-    },
-    "charge": {
-      "icon": "castle",
-      "color": "#fff3d6"
-    }
+    "field": "#9d6125",
+    "charges": [
+      {
+        "charge": "crescent",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised: a crescent; no banner is known"
   }
 }

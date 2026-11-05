@@ -7,13 +7,13 @@
   "playable": false,
   "flag": {
     "field": "#5e8c31",
-    "ordinary": {
-      "kind": "saltire",
-      "color": "#f2c94c"
-    },
-    "charge": {
-      "icon": "sun",
-      "color": "#f6e7c1"
-    }
+    "charges": [
+      {
+        "charge": "roundel",
+        "tincture": "argent",
+        "size": 0.6
+      }
+    ],
+    "source": "devised; no banner is known"
   }
 }

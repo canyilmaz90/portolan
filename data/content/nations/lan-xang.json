@@ -6,14 +6,13 @@
   "capital": "luang-prabang",
   "playable": false,
   "flag": {
-    "field": "#8b4a2b",
-    "ordinary": {
-      "kind": "cross",
-      "color": "#f1d9a0"
-    },
-    "charge": {
-      "icon": "crossed-swords",
-      "color": "#f1d9a0"
-    }
+    "field": "gules",
+    "charges": [
+      {
+        "charge": "elephant",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: the white elephant of Lan Xang, the 'million elephants'"
   }
 }

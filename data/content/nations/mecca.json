@@ -7,14 +7,14 @@
   "overlord": "mamluks",
   "playable": false,
   "flag": {
-    "field": "#5aa02c",
-    "ordinary": {
-      "kind": "chief",
-      "color": "#1f5a14"
-    },
-    "charge": {
-      "icon": "crescent-blade",
-      "color": "#ffffff"
-    }
+    "field": "gules",
+    "charges": [
+      {
+        "charge": "crescent",
+        "tincture": "argent",
+        "size": 0.8
+      }
+    ],
+    "source": "devised: a crescent on the red of the Sharifs of Mecca"
   }
 }

@@ -6,14 +6,15 @@
   "capital": "tov",
   "playable": false,
   "flag": {
-    "field": "#2e5fa0",
-    "ordinary": {
-      "kind": "bordure",
-      "color": "#f2d36b"
-    },
-    "charge": {
-      "icon": "sun",
-      "color": "#f2d36b"
-    }
+    "field": "argent",
+    "charges": [
+      {
+        "charge": "crescent-up",
+        "tincture": "gules",
+        "count": 3,
+        "arrangement": "2-1"
+      }
+    ],
+    "source": "The Great Khan's banner on the Catalan Atlas (1375)"
   }
 }

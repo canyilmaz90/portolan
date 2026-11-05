@@ -7,14 +7,13 @@
   "playable": false,
   "overlord": "japan",
   "flag": {
-    "field": "#27a561",
-    "ordinary": {
-      "kind": "bordure",
-      "color": "#f4efe0"
-    },
-    "charge": {
-      "icon": "horse-head",
-      "color": "#1c1c28"
-    }
+    "field": "#259d5c",
+    "charges": [
+      {
+        "charge": "takanoha",
+        "tincture": "argent"
+      }
+    ],
+    "source": "the Kikuchi's mon (family crest); the banner's colour is the game's"
   }
 }

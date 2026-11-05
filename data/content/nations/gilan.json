@@ -7,14 +7,13 @@
   "overlord": "aq-qoyunlu",
   "playable": false,
   "flag": {
-    "field": "#2a9d8f",
-    "ordinary": {
-      "kind": "saltire",
-      "color": "#f4f1de"
-    },
-    "charge": {
-      "icon": "crown",
-      "color": "#f2c230"
-    }
+    "field": "#29998b",
+    "charges": [
+      {
+        "charge": "crescent",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: a crescent; no banner of the Kar-Kiya is known"
   }
 }

@@ -6,10 +6,37 @@
   "capital": "imereti",
   "playable": false,
   "flag": {
-    "field": "#7a1f3a",
-    "charge": {
-      "icon": "crown",
-      "color": "#e8c34a"
-    }
+    "parts": {
+      "kind": "per-pale",
+      "arms": [
+        {
+          "field": "argent",
+          "ordinaries": [
+            {
+              "kind": "cross",
+              "tincture": "gules"
+            }
+          ],
+          "charges": [
+            {
+              "charge": "cross-small",
+              "tincture": "gules",
+              "count": 4,
+              "arrangement": "2-2",
+              "size": 0.42
+            }
+          ]
+        },
+        {
+          "field": "argent",
+          "division": {
+            "kind": "bendy-sinister",
+            "tincture": "vert",
+            "count": 8
+          }
+        }
+      ]
+    },
+    "source": "Western Georgia's banner on Dulcert's (1339) and the Pizzigani's (1367) charts"
   }
 }

@@ -7,14 +7,13 @@
   "playable": false,
   "overlord": "japan",
   "flag": {
-    "field": "#3044cf",
-    "ordinary": {
-      "kind": "chief",
-      "color": "#e8c04a"
-    },
-    "charge": {
-      "icon": "stag-head",
-      "color": "#f4efe0"
-    }
+    "field": "#25349d",
+    "charges": [
+      {
+        "charge": "mon-yotsume",
+        "tincture": "argent"
+      }
+    ],
+    "source": "the Shōni's mon (family crest); the banner's colour is the game's"
   }
 }

@@ -6,14 +6,95 @@
   "capital": "naples",
   "playable": true,
   "flag": {
-    "field": "#6a8f3a",
-    "parted": {
-      "kind": "fess",
-      "color": "#f5f0e6"
+    "parts": {
+      "kind": "quarterly",
+      "arms": [
+        {
+          "field": "or",
+          "division": {
+            "kind": "paly",
+            "tincture": "gules",
+            "count": 9
+          }
+        },
+        {
+          "parts": {
+            "kind": "per-pale",
+            "arms": [
+              {
+                "field": "gules",
+                "division": {
+                  "kind": "barry",
+                  "tincture": "argent",
+                  "count": 8
+                }
+              },
+              {
+                "field": "azure",
+                "charges": [
+                  {
+                    "charge": "fleur-de-lis",
+                    "tincture": "or",
+                    "arrangement": "semé"
+                  }
+                ]
+              },
+              {
+                "field": "argent",
+                "charges": [
+                  {
+                    "charge": "jerusalem-cross",
+                    "tincture": "or"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "parts": {
+            "kind": "per-pale",
+            "arms": [
+              {
+                "field": "gules",
+                "division": {
+                  "kind": "barry",
+                  "tincture": "argent",
+                  "count": 8
+                }
+              },
+              {
+                "field": "azure",
+                "charges": [
+                  {
+                    "charge": "fleur-de-lis",
+                    "tincture": "or",
+                    "arrangement": "semé"
+                  }
+                ]
+              },
+              {
+                "field": "argent",
+                "charges": [
+                  {
+                    "charge": "jerusalem-cross",
+                    "tincture": "or"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "field": "or",
+          "division": {
+            "kind": "paly",
+            "tincture": "gules",
+            "count": 9
+          }
+        }
+      ]
     },
-    "charge": {
-      "icon": "crown",
-      "color": "#e8b923"
-    }
+    "source": "Ferrante of Naples: quarterly Aragon, and Hungary, Anjou and Jerusalem"
   }
 }

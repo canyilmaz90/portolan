@@ -6,14 +6,13 @@
   "capital": "hanseong",
   "playable": true,
   "flag": {
-    "field": "#f4f0e0",
-    "ordinary": {
-      "kind": "bordure",
-      "color": "#1b3a8c"
-    },
-    "charge": {
-      "icon": "crown",
-      "color": "#1b3a8c"
-    }
+    "field": "or",
+    "charges": [
+      {
+        "charge": "dragon",
+        "tincture": "azure"
+      }
+    ],
+    "source": "devised: the dragon of the Joseon kings' banners"
   }
 }

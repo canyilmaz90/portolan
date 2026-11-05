@@ -6,10 +6,13 @@
   "capital": "tarki",
   "playable": false,
   "flag": {
-    "field": "#8a6aa0",
-    "charge": {
-      "icon": "sun",
-      "color": "#f1ece0"
-    }
+    "field": "#673f83",
+    "charges": [
+      {
+        "charge": "crescent",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised: a crescent; no banner is known"
   }
 }

@@ -6,14 +6,13 @@
   "capital": "delhi",
   "playable": true,
   "flag": {
-    "field": "#7b3f98",
-    "ordinary": {
-      "kind": "bordure",
-      "color": "#e8c547"
-    },
-    "charge": {
-      "icon": "crown",
-      "color": "#e8c547"
-    }
+    "field": "argent",
+    "ordinaries": [
+      {
+        "kind": "pale",
+        "tincture": "sable"
+      }
+    ],
+    "source": "Delhi's banner on the Catalan Atlas (1375)"
   }
 }

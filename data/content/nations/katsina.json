@@ -6,14 +6,16 @@
   "capital": "katsina",
   "playable": false,
   "flag": {
-    "field": "#f4a261",
-    "parted": {
-      "kind": "pale",
-      "color": "#ffffff"
-    },
-    "charge": {
-      "icon": "eagle-emblem",
-      "color": "#1a1a1a"
-    }
+    "field": "#9d5a25",
+    "charges": [
+      {
+        "charge": "roundel",
+        "tincture": "argent",
+        "count": 3,
+        "arrangement": "in-fess",
+        "size": 0.6
+      }
+    ],
+    "source": "devised; no banner is known"
   }
 }

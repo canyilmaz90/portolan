@@ -7,14 +7,29 @@
   "playable": false,
   "overlord": "hre",
   "flag": {
-    "field": "#ffffff",
-    "parted": {
-      "kind": "fess",
-      "color": "#c8102e"
+    "parts": {
+      "kind": "per-pale",
+      "arms": [
+        {
+          "field": "or",
+          "charges": [
+            {
+              "charge": "lion-rampant",
+              "tincture": "sable"
+            }
+          ]
+        },
+        {
+          "field": "gules",
+          "ordinaries": [
+            {
+              "kind": "fess",
+              "tincture": "argent"
+            }
+          ]
+        }
+      ]
     },
-    "ordinary": {
-      "kind": "bordure",
-      "color": "#d97706"
-    }
+    "source": "The Archbishopric of Salzburg: per pale, or a lion sable, and gules a fess argent"
   }
 }

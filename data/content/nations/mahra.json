@@ -7,14 +7,13 @@
   "overlord": "tahirids",
   "playable": false,
   "flag": {
-    "field": "#4a6fb0",
-    "ordinary": {
-      "kind": "chevron",
-      "color": "#f4f1de"
-    },
-    "charge": {
-      "icon": "camel",
-      "color": "#f4f1de"
-    }
+    "field": "#395688",
+    "charges": [
+      {
+        "charge": "mullet",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: a star; no banner is known"
   }
 }

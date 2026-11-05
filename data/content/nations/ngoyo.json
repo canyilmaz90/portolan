@@ -5,16 +5,15 @@
   "color": "#c04f8a",
   "capital": "ngoyo",
   "playable": false,
+  "overlord": "kongo",
   "flag": {
-    "field": "#c04f8a",
-    "ordinary": {
-      "kind": "chief",
-      "color": "#1a1a1a"
-    },
-    "charge": {
-      "icon": "trident",
-      "color": "#f2e6c8"
-    }
-  },
-  "overlord": "kongo"
+    "field": "#8f3363",
+    "charges": [
+      {
+        "charge": "mullet",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised; no banner is known"
+  }
 }

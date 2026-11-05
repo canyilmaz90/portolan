@@ -7,10 +7,15 @@
   "overlord": "venice",
   "playable": false,
   "flag": {
-    "field": "#7fb5d6",
-    "charge": {
-      "icon": "castle",
-      "color": "#f1ece0"
-    }
+    "field": "or",
+    "charges": [
+      {
+        "charge": "lozenge",
+        "tincture": "sable",
+        "count": 3,
+        "arrangement": "in-fess"
+      }
+    ],
+    "source": "The Crispo dukes of Naxos: or, three lozenges sable"
   }
 }

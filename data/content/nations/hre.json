@@ -6,10 +6,13 @@
   "capital": "nuremberg",
   "playable": true,
   "flag": {
-    "field": "#e0b92e",
-    "charge": {
-      "icon": "eagle-emblem",
-      "color": "#1a1a1a"
-    }
+    "field": "or",
+    "charges": [
+      {
+        "charge": "eagle-double",
+        "tincture": "sable"
+      }
+    ],
+    "source": "The Holy Roman Empire: or, a double-headed eagle sable (since 1433)"
   }
 }

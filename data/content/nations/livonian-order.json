@@ -6,14 +6,13 @@
   "capital": "cesis",
   "playable": false,
   "flag": {
-    "field": "#f2efe6",
-    "ordinary": {
-      "kind": "cross",
-      "color": "#1c1c1c"
-    },
-    "charge": {
-      "icon": "tower-flag",
-      "color": "#a8201a"
-    }
+    "field": "argent",
+    "ordinaries": [
+      {
+        "kind": "cross",
+        "tincture": "sable"
+      }
+    ],
+    "source": "The Teutonic Order's cross, borne by its Livonian branch"
   }
 }

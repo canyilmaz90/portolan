@@ -6,14 +6,27 @@
   "capital": "rome",
   "playable": true,
   "flag": {
-    "field": "#f2c500",
-    "ordinary": {
-      "kind": "bordure",
-      "color": "#c4161c"
-    },
-    "charge": {
-      "icon": "crown",
-      "color": "#c4161c"
-    }
+    "field": "gules",
+    "charges": [
+      {
+        "charge": "key",
+        "tincture": "or",
+        "size": 0.95,
+        "angle": 40
+      },
+      {
+        "charge": "key",
+        "tincture": "argent",
+        "size": 0.95,
+        "angle": -40
+      },
+      {
+        "charge": "tiara",
+        "tincture": "or",
+        "at": "chief",
+        "size": 0.95
+      }
+    ],
+    "source": "The Holy See: gules, two keys in saltire or and argent, under the papal tiara"
   }
 }

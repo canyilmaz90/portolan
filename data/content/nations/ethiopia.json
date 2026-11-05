@@ -6,14 +6,13 @@
   "capital": "north-shewa",
   "playable": true,
   "flag": {
-    "field": "#2e7d32",
-    "parted": {
-      "kind": "fess",
-      "color": "#c62828"
-    },
-    "charge": {
-      "icon": "lion",
-      "color": "#f2c200"
-    }
+    "field": "#598839",
+    "charges": [
+      {
+        "charge": "lion-rampant-crowned",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: the lion of Judah of the Solomonic emperors"
   }
 }

@@ -7,14 +7,13 @@
   "playable": false,
   "overlord": "japan",
   "flag": {
-    "field": "#a7cf30",
-    "ordinary": {
-      "kind": "bend",
-      "color": "#e8c04a"
-    },
-    "charge": {
-      "icon": "tiger-head",
-      "color": "#f4efe0"
-    }
+    "field": "#7f9d25",
+    "charges": [
+      {
+        "charge": "mon-hikiryo",
+        "tincture": "argent"
+      }
+    ],
+    "source": "the Hosokawa's mon (family crest); the banner's colour is the game's"
   }
 }

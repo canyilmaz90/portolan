@@ -6,10 +6,13 @@
   "capital": "piltene",
   "playable": false,
   "flag": {
-    "field": "#6f7a3f",
-    "ordinary": {
-      "kind": "cross",
-      "color": "#f2efe6"
-    }
+    "field": "#717d3c",
+    "charges": [
+      {
+        "charge": "crozier",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: a bishop's crozier; the bishopric's banner isn't known"
   }
 }

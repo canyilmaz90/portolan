@@ -7,14 +7,13 @@
   "playable": false,
   "overlord": "japan",
   "flag": {
-    "field": "#30cfae",
-    "ordinary": {
-      "kind": "chief",
-      "color": "#f4efe0"
-    },
-    "charge": {
-      "icon": "crane",
-      "color": "#1c1c28"
-    }
+    "field": "#259d84",
+    "charges": [
+      {
+        "charge": "kikko",
+        "tincture": "argent"
+      }
+    ],
+    "source": "the Asakura's mon (family crest); the banner's colour is the game's"
   }
 }

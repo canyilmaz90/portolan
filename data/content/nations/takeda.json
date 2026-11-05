@@ -7,14 +7,13 @@
   "playable": false,
   "overlord": "japan",
   "flag": {
-    "field": "#31a527",
-    "ordinary": {
-      "kind": "pale",
-      "color": "#f4efe0"
-    },
-    "charge": {
-      "icon": "katana",
-      "color": "#1c1c28"
-    }
+    "field": "#2f9d25",
+    "charges": [
+      {
+        "charge": "takeda-bishi",
+        "tincture": "argent"
+      }
+    ],
+    "source": "the Takeda's mon (family crest); the banner's colour is the game's"
   }
 }

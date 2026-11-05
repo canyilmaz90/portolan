@@ -7,14 +7,12 @@
   "overlord": "ottomans",
   "playable": false,
   "flag": {
-    "field": "#1f7a99",
-    "ordinary": {
-      "kind": "bordure",
-      "color": "#f1ece0"
+    "field": "azure",
+    "division": {
+      "kind": "bendy",
+      "tincture": "gules",
+      "count": 6
     },
-    "charge": {
-      "icon": "tower-flag",
-      "color": "#f1ece0"
-    }
+    "source": "The Republic of Ragusa: bendy azure and gules"
   }
 }

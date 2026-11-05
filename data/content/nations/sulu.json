@@ -6,14 +6,13 @@
   "capital": "sulu",
   "playable": false,
   "flag": {
-    "field": "#43a047",
-    "ordinary": {
-      "kind": "bordure",
-      "color": "#ffffff"
-    },
-    "charge": {
-      "icon": "sun",
-      "color": "#fbc02d"
-    }
+    "field": "#39893d",
+    "charges": [
+      {
+        "charge": "galley",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised; no banner is known"
   }
 }

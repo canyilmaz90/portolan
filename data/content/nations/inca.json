@@ -6,14 +6,13 @@
   "capital": "cusco",
   "playable": true,
   "flag": {
-    "field": "#a8382a",
-    "ordinary": {
-      "kind": "bordure",
-      "color": "#e0b040"
-    },
-    "charge": {
-      "icon": "sun",
-      "color": "#f0c850"
-    }
+    "field": "#9b3427",
+    "charges": [
+      {
+        "charge": "sun",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised: Inti, the Inca's sun (the rainbow flag is modern)"
   }
 }

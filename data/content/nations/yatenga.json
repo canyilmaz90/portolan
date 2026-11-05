@@ -7,13 +7,12 @@
   "playable": false,
   "flag": {
     "field": "#6b4423",
-    "ordinary": {
-      "kind": "chevron",
-      "color": "#ffffff"
-    },
-    "charge": {
-      "icon": "sun",
-      "color": "#f2c200"
-    }
+    "charges": [
+      {
+        "charge": "horse",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: a horse, for the Mossi horsemen"
   }
 }

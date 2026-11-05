@@ -6,10 +6,13 @@
   "capital": "astrakhan",
   "playable": true,
   "flag": {
-    "field": "#7b5b3a",
-    "charge": {
-      "icon": "crossed-swords",
-      "color": "#f1ece0"
-    }
+    "field": "argent",
+    "charges": [
+      {
+        "charge": "tamga-horde",
+        "tincture": "gules"
+      }
+    ],
+    "source": "The Golden Horde's banner on Dulcert's chart (1339) and the Catalan Atlas (1375)"
   }
 }

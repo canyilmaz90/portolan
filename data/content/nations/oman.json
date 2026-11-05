@@ -6,14 +6,13 @@
   "capital": "ad-dakhiliyah",
   "playable": false,
   "flag": {
-    "field": "#b0262e",
-    "ordinary": {
-      "kind": "fess",
-      "color": "#f4efe0"
-    },
-    "charge": {
-      "icon": "crescent-blade",
-      "color": "#b0262e"
-    }
+    "field": "argent",
+    "charges": [
+      {
+        "charge": "crescent",
+        "tincture": "gules"
+      }
+    ],
+    "source": "devised: a crescent on the Ibadi imams' white"
   }
 }

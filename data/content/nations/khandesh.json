@@ -6,14 +6,13 @@
   "capital": "burhanpur",
   "playable": false,
   "flag": {
-    "field": "#9acd32",
-    "ordinary": {
-      "kind": "fess",
-      "color": "#3d5a0f"
-    },
-    "charge": {
-      "icon": "crossed-swords",
-      "color": "#fffbe0"
-    }
+    "field": "#759c26",
+    "charges": [
+      {
+        "charge": "crescent",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: a crescent; no banner is known"
   }
 }

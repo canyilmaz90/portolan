@@ -6,14 +6,13 @@
   "capital": "khovd",
   "playable": false,
   "flag": {
-    "field": "#7a3b22",
-    "ordinary": {
-      "kind": "cross",
-      "color": "#e8c36a"
-    },
-    "charge": {
-      "icon": "horseshoe",
-      "color": "#e8c36a"
-    }
+    "field": "#855c3d",
+    "charges": [
+      {
+        "charge": "sun",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised: a sun; no banner of the Oirat is known"
   }
 }

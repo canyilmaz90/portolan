@@ -6,14 +6,13 @@
   "capital": "canpech",
   "playable": false,
   "flag": {
-    "field": "#3b6ea5",
-    "ordinary": {
-      "kind": "bordure",
-      "color": "#f6e7c1"
-    },
-    "charge": {
-      "icon": "tower-flag",
-      "color": "#f6e7c1"
-    }
+    "field": "#335f8f",
+    "charges": [
+      {
+        "charge": "tower",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised; no banner is known"
   }
 }

@@ -6,10 +6,13 @@
   "capital": "granada",
   "playable": false,
   "flag": {
-    "field": "#b8312f",
-    "ordinary": {
-      "kind": "bend",
-      "color": "#f2f2f2"
-    }
+    "field": "gules",
+    "ordinaries": [
+      {
+        "kind": "bend",
+        "tincture": "or"
+      }
+    ],
+    "source": "The Nasrid arms carved in the Alhambra: gules, a bend or (bearing their motto)"
   }
 }

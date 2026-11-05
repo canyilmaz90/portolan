@@ -7,14 +7,18 @@
   "playable": false,
   "overlord": "hre",
   "flag": {
-    "field": "#ffffff",
-    "parted": {
-      "kind": "fess",
-      "color": "#3fa7d6"
+    "field": "argent",
+    "division": {
+      "kind": "barry",
+      "tincture": "azure",
+      "count": 10
     },
-    "charge": {
-      "icon": "lion",
-      "color": "#c8102e"
-    }
+    "charges": [
+      {
+        "charge": "lion-double-queue",
+        "tincture": "gules"
+      }
+    ],
+    "source": "Luxembourg: barry argent and azure, a lion rampant double-queued gules"
   }
 }

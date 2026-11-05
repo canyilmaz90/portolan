@@ -6,14 +6,13 @@
   "capital": "kampala",
   "playable": false,
   "flag": {
-    "field": "#d8452f",
-    "ordinary": {
-      "kind": "fess",
-      "color": "#1a1a1a"
-    },
-    "charge": {
-      "icon": "cow",
-      "color": "#f2e6c8"
-    }
+    "field": "#9d3425",
+    "charges": [
+      {
+        "charge": "bull-head",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: cattle; no banner is known"
   }
 }

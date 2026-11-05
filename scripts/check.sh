@@ -27,7 +27,9 @@ step "bridge"
 scripts/build-bridge.sh linux
 step "Godot bench on the GPU"
 out=$(mktemp -d)
-log=$(timeout 300 xvfb-run -a -s "-screen 0 1920x1080x24" godot --path godot --resolution 1920x1080 -- --bench "$out" 2>&1)
+# BENCH_TIMEOUT (seconds) gives the bench longer where Vulkan falls back to the CPU (llvmpipe), as after a driver
+# update before a reboot.
+log=$(timeout "${BENCH_TIMEOUT:-300}" xvfb-run -a -s "-screen 0 1920x1080x24" godot --path godot --resolution 1920x1080 -- --bench "$out" 2>&1)
 grep BENCH <<<"$log" || { echo "$log"; echo "the bench didn't finish"; exit 1; }
 if grep -E "SCRIPT ERROR|^ERROR" <<<"$log"; then echo "Godot reported errors"; exit 1; fi
 step "Linux export"

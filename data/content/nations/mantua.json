@@ -5,16 +5,31 @@
   "color": "#e63fa0",
   "capital": "mantua",
   "overlord": "hre",
+  "playable": false,
   "flag": {
-    "field": "#c4161c",
-    "parted": {
-      "kind": "quarterly",
-      "color": "#f5f0e6"
+    "field": "argent",
+    "charges": [
+      {
+        "charge": "cross-pattee",
+        "tincture": "gules",
+        "size": 1.15
+      },
+      {
+        "charge": "eagle",
+        "tincture": "sable",
+        "count": 4,
+        "arrangement": "2-2",
+        "size": 0.7
+      }
+    ],
+    "inescutcheon": {
+      "field": "or",
+      "division": {
+        "kind": "barry",
+        "tincture": "sable",
+        "count": 6
+      }
     },
-    "ordinary": {
-      "kind": "cross",
-      "color": "#e8b923"
-    }
-  },
-  "playable": false
+    "source": "The Gonzaga of Mantua (granted 1433): argent, a cross pattée gules between four eagles sable, over all Gonzaga"
+  }
 }

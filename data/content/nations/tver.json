@@ -6,10 +6,13 @@
   "capital": "tver",
   "playable": false,
   "flag": {
-    "field": "#8e3fb0",
-    "charge": {
-      "icon": "crown",
-      "color": "#e0c050"
-    }
+    "field": "gules",
+    "charges": [
+      {
+        "charge": "crown",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised: the crown of Tver's later arms; no banner of the grand princes is known"
   }
 }

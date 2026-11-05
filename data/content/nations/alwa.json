@@ -6,14 +6,19 @@
   "capital": "khartoum",
   "playable": false,
   "flag": {
-    "field": "#0077b6",
-    "ordinary": {
-      "kind": "cross",
-      "color": "#ffffff"
-    },
-    "charge": {
-      "icon": "crown",
-      "color": "#f2c200"
-    }
+    "field": "or",
+    "charges": [
+      {
+        "charge": "roundel",
+        "tincture": "argent",
+        "size": 0.8
+      },
+      {
+        "charge": "cross-patriarchal",
+        "tincture": "gules",
+        "size": 0.55
+      }
+    ],
+    "source": "The banner the Catalan Atlas (1375) sets over Nubia's southern kingdom"
   }
 }

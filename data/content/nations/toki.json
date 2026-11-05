@@ -7,18 +7,13 @@
   "playable": false,
   "overlord": "japan",
   "flag": {
-    "field": "#a56627",
-    "ordinary": {
-      "kind": "cross",
-      "color": "#f4efe0"
-    },
-    "charge": {
-      "icon": "shuriken",
-      "color": "#1c1c28"
-    },
-    "parted": {
-      "kind": "quarterly",
-      "color": "#24476b"
-    }
+    "field": "#9d6125",
+    "charges": [
+      {
+        "charge": "kikyo",
+        "tincture": "argent"
+      }
+    ],
+    "source": "the Toki's mon (family crest); the banner's colour is the game's"
   }
 }

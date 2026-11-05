@@ -6,14 +6,13 @@
   "capital": "klungkung",
   "playable": false,
   "flag": {
-    "field": "#fbc02d",
-    "parted": {
-      "kind": "fess",
-      "color": "#b71c1c"
-    },
-    "charge": {
-      "icon": "sun",
-      "color": "#ffffff"
-    }
+    "field": "#9d7b25",
+    "charges": [
+      {
+        "charge": "sun",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised; no banner is known"
   }
 }

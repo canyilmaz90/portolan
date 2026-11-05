@@ -4,12 +4,22 @@
   "name": "Lordship of Offaly",
   "color": "#c08a3a",
   "capital": "offaly",
+  "playable": false,
   "flag": {
-    "field": "#c08a3a",
-    "charge": {
-      "icon": "tower-flag",
-      "color": "#2a2a2a"
-    }
-  },
-  "playable": false
+    "field": "argent",
+    "charges": [
+      {
+        "charge": "oak",
+        "tincture": "vert",
+        "size": 0.9
+      },
+      {
+        "charge": "trimount",
+        "tincture": "vert",
+        "at": "base",
+        "size": 1.2
+      }
+    ],
+    "source": "O'Connor Faly: argent, an oak on a mount vert"
+  }
 }

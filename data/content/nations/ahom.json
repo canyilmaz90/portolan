@@ -6,14 +6,13 @@
   "capital": "sivasagar",
   "playable": false,
   "flag": {
-    "field": "#8b4513",
-    "ordinary": {
-      "kind": "bend",
-      "color": "#e8b04a"
-    },
-    "charge": {
-      "icon": "dragon-head",
-      "color": "#f5d27a"
-    }
+    "field": "#80471e",
+    "charges": [
+      {
+        "charge": "dragon",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised: the dragon of the Ahom kings' banner"
   }
 }

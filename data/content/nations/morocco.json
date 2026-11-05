@@ -6,10 +6,14 @@
   "capital": "fes",
   "playable": true,
   "flag": {
-    "field": "#c0392b",
-    "charge": {
-      "icon": "sun",
-      "color": "#1b5e20"
-    }
+    "field": "gules",
+    "charges": [
+      {
+        "charge": "roundel-chequy",
+        "tincture": "proper",
+        "size": 0.8
+      }
+    ],
+    "source": "Morocco's banner in the Book of Knowledge of All Kingdoms (c. 1350)"
   }
 }

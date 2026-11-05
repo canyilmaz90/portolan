@@ -6,14 +6,13 @@
   "capital": "ankole",
   "playable": false,
   "flag": {
-    "field": "#7a4fb0",
-    "ordinary": {
-      "kind": "pale",
-      "color": "#f2e6c8"
-    },
-    "charge": {
-      "icon": "cow",
-      "color": "#f2c94c"
-    }
+    "field": "#5d3c86",
+    "charges": [
+      {
+        "charge": "bull-head",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised: the long-horned cattle of the Bahima"
   }
 }

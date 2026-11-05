@@ -394,9 +394,7 @@ fn check(c: &Parsed, problems: &mut Vec<String>) {
         if rgb(&n.color).is_none() {
             problems.push(format!("nation \"{id}\": color \"{}\" isn't lowercase #rrggbb", n.color));
         }
-        if let Some(flag) = &n.flag {
-            flag_problems(id, flag, problems);
-        }
+        flag_problems(id, &n.flag, problems);
         match holder_of_county.get(n.capital.as_str()) {
             None => problems.push(format!("nation \"{id}\": capital county \"{}\" is unknown", n.capital)),
             Some(holder) if *holder != Some(id) => problems.push(format!(
@@ -427,39 +425,100 @@ fn check(c: &Parsed, problems: &mut Vec<String>) {
     }
 }
 
-fn flag_problems(nation: &str, flag: &au::Flag, problems: &mut Vec<String>) {
-    let mut colors = vec![&flag.field];
-    const PARTED: [&str; 4] = ["pale", "fess", "bend", "quarterly"];
-    const ORDINARY: [&str; 8] = ["cross", "saltire", "pale", "fess", "bend", "chevron", "chief", "bordure"];
-    if let Some(p) = &flag.parted {
-        if !PARTED.contains(&p.kind.as_str()) {
-            problems.push(format!("nation \"{nation}\": a flag is parted {}", PARTED.join(", ")));
-        }
-        colors.push(&p.color);
+/// Heraldry's tinctures; a flag may also name #rrggbb.
+const TINCTURES: [&str; 9] = ["or", "argent", "gules", "azure", "vert", "sable", "purpure", "tenne", "sanguine"];
+/// How several charges may be set (au::Charge::arrangement), and how many each takes (0 for any).
+const ARRANGEMENTS: [(&str, u32); 12] = [
+    ("2-1", 3),
+    ("1-2", 3),
+    ("2-2", 4),
+    ("3-2-1", 6),
+    ("2-1-2", 5),
+    ("in-fess", 0),
+    ("in-pale", 0),
+    ("in-bend", 0),
+    ("in-saltire", 2),
+    ("in-cross", 5),
+    ("in-orle", 0),
+    ("semé", 0),
+];
+
+/// A nation's flag: its source, and its arms (charges' names are checked against the figures by
+/// scripts/content/check.ts, which knows data/flags/).
+fn flag_problems(nation: &str, flag: &au::Arms, problems: &mut Vec<String>) {
+    if flag.source.as_deref().is_none_or(|s| s.trim().is_empty()) {
+        problems.push(format!("nation \"{nation}\": its flag doesn't say where it's attested (source)"));
     }
-    if let Some(o) = &flag.ordinary {
-        if !ORDINARY.contains(&o.kind.as_str()) {
-            problems.push(format!("nation \"{nation}\": a flag's ordinary is one of {}", ORDINARY.join(", ")));
-        }
-        colors.push(&o.color);
+    arms_problems(nation, flag, problems);
+}
+
+fn arms_problems(nation: &str, arms: &au::Arms, problems: &mut Vec<String>) {
+    let mut problem = |what: String| problems.push(format!("nation \"{nation}\": its flag's {what}"));
+    let tincture = |t: &str, fur: bool| TINCTURES.contains(&t) || (fur && t == "ermine") || rgb(t).is_some();
+    match (&arms.field, &arms.parts) {
+        (None, None) => problem("arms have neither a field nor parts".into()),
+        (Some(field), _) if !tincture(field, true) => problem(format!("field \"{field}\" isn't a tincture")),
+        _ => {}
     }
-    if let Some(charge) = &flag.charge {
-        if !is_id(&charge.icon) {
-            problems.push(format!("nation \"{nation}\": its flag's charge isn't a game-icons.net name"));
+    if let Some(d) = &arms.division {
+        if !tincture(&d.tincture, true) {
+            problem(format!("division's \"{}\" isn't a tincture", d.tincture));
         }
-        colors.push(&charge.color);
-    }
-    if let Some(image) = &flag.image {
-        let ok = image
-            .strip_prefix("flags/")
-            .and_then(|f| f.rsplit_once('.'))
-            .is_some_and(|(name, ext)| is_id(name) && (ext == "png" || ext == "svg"));
-        if !ok {
-            problems.push(format!("nation \"{nation}\": a flag's image is flags/<name>.png or .svg"));
+        let pieces = matches!(
+            d.kind,
+            au::DivisionKind::Barry
+                | au::DivisionKind::Paly
+                | au::DivisionKind::Bendy
+                | au::DivisionKind::BendySinister
+                | au::DivisionKind::Chequy
+                | au::DivisionKind::Lozengy
+        );
+        if pieces != d.count.is_some() || d.count.is_some_and(|c| !(2..=16).contains(&c)) {
+            problem(format!("division {:?} takes a count of 2 to 16 pieces only if it's of pieces", d.kind));
         }
     }
-    for color in colors.into_iter().filter(|c| rgb(c).is_none()) {
-        problems.push(format!("nation \"{nation}\": flag color \"{color}\" isn't lowercase #rrggbb"));
+    for o in &arms.ordinaries {
+        if !tincture(&o.tincture, true) {
+            problem(format!("ordinary's \"{}\" isn't a tincture", o.tincture));
+        }
+    }
+    for c in &arms.charges {
+        if !is_id(&c.charge) {
+            problem(format!("charge \"{}\" isn't a figure's id", c.charge));
+        }
+        if !(tincture(&c.tincture, false) || c.tincture == "proper") {
+            problem(format!("charge {}'s \"{}\" isn't a tincture or proper", c.charge, c.tincture));
+        }
+        let count = c.count.unwrap_or(1);
+        match c.arrangement.as_deref().map(|a| ARRANGEMENTS.iter().find(|(name, _)| *name == a)) {
+            Some(None) => problem(format!("charge {}'s arrangement isn't one of the known", c.charge)),
+            Some(Some((name, wants))) if *wants != 0 && *wants != count => {
+                problem(format!("charge {} is set {name}, which takes {wants}, not {count}", c.charge))
+            }
+            None if count > 1 && c.at != Some(au::Place::Bordure) => {
+                problem(format!("charge {} has {count} but no arrangement", c.charge))
+            }
+            _ => {}
+        }
+        if c.size.is_some_and(|s| !(0.1..=2.0).contains(&s)) || count == 0 {
+            problem(format!("charge {} has a size outside 0.1 to 2 or a count of 0", c.charge));
+        }
+    }
+    if let Some(parts) = &arms.parts {
+        let fits = match parts.kind {
+            au::PartsKind::PerPale => (2..=3).contains(&parts.arms.len()),
+            au::PartsKind::PerFess => parts.arms.len() == 2,
+            au::PartsKind::Quarterly => parts.arms.len() == 4,
+        };
+        if !fits {
+            problem(format!("parts {:?} can't hold {} arms", parts.kind, parts.arms.len()));
+        }
+        for a in &parts.arms {
+            arms_problems(nation, a, problems);
+        }
+    }
+    if let Some(a) = &arms.inescutcheon {
+        arms_problems(nation, a, problems);
     }
 }
 
@@ -512,7 +571,6 @@ fn build(c: &Parsed) -> sim::Content {
     for list in &mut links {
         list.sort_by_key(|l| l.to);
     }
-    let band = |b: &au::Band| (b.kind.clone(), color(&b.color));
 
     sim::Content {
         rules: sim::Rules {
@@ -635,13 +693,6 @@ fn build(c: &Parsed) -> sim::Content {
                 id: n.id.clone(),
                 name: n.name.clone(),
                 color: color(&n.color),
-                flag: n.flag.as_ref().map(|f| sim::Flag {
-                    field: color(&f.field),
-                    image: f.image.clone(),
-                    parted: f.parted.as_ref().map(band),
-                    ordinary: f.ordinary.as_ref().map(band),
-                    charge: f.charge.as_ref().map(|x| (x.icon.clone(), color(&x.color))),
-                }),
                 capital: county(&n.capital),
                 overlord: n.overlord.as_deref().map(nation),
                 playable: n.playable,
@@ -762,12 +813,16 @@ mod tests {
             ),
             (
                 "nations/brem.json".into(),
-                file(r##"{"id": "brem", "name": "Brem", "color": "#336699", "capital": "brem-b", "playable": true}"##),
+                file(
+                    r##"{"id": "brem", "name": "Brem", "color": "#336699", "capital": "brem-b", "playable": true,
+                        "flag": {"field": "azure", "source": "devised"}}"##,
+                ),
             ),
             (
                 "nations/alba.json".into(),
                 file(
-                    r##"{"id": "alba", "name": "Alba", "color": "#993333", "capital": "alba-a", "overlord": "brem"}"##,
+                    r##"{"id": "alba", "name": "Alba", "color": "#993333", "capital": "alba-a", "overlord": "brem",
+                        "flag": {"field": "gules", "charges": [{"charge": "lion-rampant", "tincture": "or"}], "source": "devised"}}"##,
                 ),
             ),
             (

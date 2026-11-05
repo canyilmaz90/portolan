@@ -6,14 +6,13 @@
   "capital": "bago",
   "playable": false,
   "flag": {
-    "field": "#e0609a",
-    "ordinary": {
-      "kind": "saltire",
-      "color": "#7a1f4d"
-    },
-    "charge": {
-      "icon": "crown",
-      "color": "#fbe9a6"
-    }
+    "field": "#9d255b",
+    "charges": [
+      {
+        "charge": "swan",
+        "tincture": "or"
+      }
+    ],
+    "source": "The hamsa (hintha), the bird of Pegu"
   }
 }

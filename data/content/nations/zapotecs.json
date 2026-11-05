@@ -7,13 +7,12 @@
   "playable": false,
   "flag": {
     "field": "#7b4b2a",
-    "ordinary": {
-      "kind": "cross",
-      "color": "#e8d3a8"
-    },
-    "charge": {
-      "icon": "castle",
-      "color": "#e8d3a8"
-    }
+    "charges": [
+      {
+        "charge": "tower",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised; no banner is known"
   }
 }

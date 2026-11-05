@@ -5,12 +5,15 @@
   "color": "#86b23f",
   "capital": "limerick",
   "overlord": "england",
+  "playable": false,
   "flag": {
-    "field": "#86b23f",
-    "ordinary": {
-      "kind": "saltire",
-      "color": "#b8312f"
-    }
-  },
-  "playable": false
+    "field": "ermine",
+    "ordinaries": [
+      {
+        "kind": "saltire",
+        "tincture": "gules"
+      }
+    ],
+    "source": "FitzGerald, earls of Desmond: ermine, a saltire gules"
+  }
 }

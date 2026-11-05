@@ -6,14 +6,20 @@
   "capital": "yobe",
   "playable": true,
   "flag": {
-    "field": "#a04a6e",
-    "ordinary": {
-      "kind": "saltire",
-      "color": "#ffffff"
-    },
-    "charge": {
-      "icon": "tower-flag",
-      "color": "#ffffff"
-    }
+    "field": "argent",
+    "charges": [
+      {
+        "charge": "palm",
+        "tincture": "vert"
+      },
+      {
+        "charge": "key",
+        "tincture": "or",
+        "count": 2,
+        "arrangement": "in-fess",
+        "size": 0.45
+      }
+    ],
+    "source": "Organa (Kanem) on Dulcert's chart (1339): a palm between two keys"
   }
 }

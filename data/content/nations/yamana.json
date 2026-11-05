@@ -7,14 +7,13 @@
   "playable": false,
   "overlord": "japan",
   "flag": {
-    "field": "#27a5a5",
-    "ordinary": {
-      "kind": "pale",
-      "color": "#e8c04a"
-    },
-    "charge": {
-      "icon": "tower-flag",
-      "color": "#f4efe0"
-    }
+    "field": "#259d9d",
+    "charges": [
+      {
+        "charge": "mon-onakaguro",
+        "tincture": "argent"
+      }
+    ],
+    "source": "the Yamana (Nitta)'s mon (family crest); the banner's colour is the game's"
   }
 }

@@ -6,14 +6,13 @@
   "capital": "quiche",
   "playable": false,
   "flag": {
-    "field": "#d4a017",
-    "ordinary": {
-      "kind": "bend",
-      "color": "#7a1f1f"
-    },
-    "charge": {
-      "icon": "eagle-emblem",
-      "color": "#7a1f1f"
-    }
+    "field": "#9d7c25",
+    "charges": [
+      {
+        "charge": "eagle",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised; no banner is known"
   }
 }

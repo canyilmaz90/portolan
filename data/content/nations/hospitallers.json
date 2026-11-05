@@ -6,10 +6,13 @@
   "capital": "rhodes",
   "playable": false,
   "flag": {
-    "field": "#b8312f",
-    "ordinary": {
-      "kind": "cross",
-      "color": "#f1ece0"
-    }
+    "field": "gules",
+    "ordinaries": [
+      {
+        "kind": "cross",
+        "tincture": "argent"
+      }
+    ],
+    "source": "The Knights of St John: gules, a cross argent"
   }
 }

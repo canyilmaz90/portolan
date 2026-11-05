@@ -6,14 +6,13 @@
   "capital": "nupe-bida",
   "playable": false,
   "flag": {
-    "field": "#6f4e37",
-    "ordinary": {
-      "kind": "pale",
-      "color": "#ffffff"
-    },
-    "charge": {
-      "icon": "crown",
-      "color": "#f2c200"
-    }
+    "field": "#704e36",
+    "charges": [
+      {
+        "charge": "galley",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: a canoe, for the Niger's boatmen"
   }
 }

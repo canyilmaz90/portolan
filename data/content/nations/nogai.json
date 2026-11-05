@@ -6,10 +6,13 @@
   "capital": "atyrau",
   "playable": false,
   "flag": {
-    "field": "#a8601f",
-    "charge": {
-      "icon": "wolf-head",
-      "color": "#2b1a0c"
-    }
+    "field": "#9d5e25",
+    "charges": [
+      {
+        "charge": "crescent-up",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: a crescent; no banner of the Nogai is known"
   }
 }

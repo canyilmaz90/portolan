@@ -4,12 +4,15 @@
   "name": "Kingdom of Connacht",
   "color": "#4f86c6",
   "capital": "roscommon",
+  "playable": false,
   "flag": {
-    "field": "#4f86c6",
-    "charge": {
-      "icon": "eagle-emblem",
-      "color": "#e0b43a"
-    }
-  },
-  "playable": false
+    "field": "argent",
+    "charges": [
+      {
+        "charge": "oak",
+        "tincture": "vert"
+      }
+    ],
+    "source": "O'Conor, kings of Connacht: argent, an oak tree vert"
+  }
 }

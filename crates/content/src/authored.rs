@@ -393,34 +393,152 @@ pub struct Province {
     pub counties: Vec<County>,
 }
 
-/// A nation's banner, 3 wide by 2 high: a picture of the real one (`image`, "flags/<nation>.png"), or drawn as
-/// heraldry is: a field, parted in two colors or not; an ordinary, a band across it (a cross, a fess...); and a
-/// charge in the middle, a game-icons.net icon.
+/// A nation's banner: its arms spread over a flag 3 wide by 2 high, as the age's banners of arms were, blazoned as
+/// heraldry is and drawn by `npm run flags:build` into godot/ui/flags/<nation>.png: a field, divided or not; ordinaries
+/// across it; charges on it (heraldic figures from data/flags/charges.json or drawn in data/flags/drawn/); or arms
+/// marshalled from other arms (`parts`), with an inescutcheon over all. The sim never reads it.
 #[derive(Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
-pub struct Flag {
-    pub field: String,
-    pub image: Option<String>,
-    /// The field's second color, and where: the right half (pale), the lower half (fess), below the diagonal (bend),
-    /// or the second and third quarters (quarterly).
-    pub parted: Option<Band>,
-    /// cross, saltire, pale, fess, bend, chevron, chief or bordure.
-    pub ordinary: Option<Band>,
-    pub charge: Option<Charge>,
+pub struct Arms {
+    /// A tincture (or, argent, gules, azure, vert, sable, purpure, tenne, sanguine), a fur (ermine) or #rrggbb;
+    /// omitted when `parts` cover the whole field.
+    pub field: Option<String>,
+    pub division: Option<Division>,
+    /// Bands drawn over the field in order: crosses, bends, a chief, a bordure...
+    #[serde(default)]
+    pub ordinaries: Vec<Ordinary>,
+    /// Figures drawn last, over the ordinaries.
+    #[serde(default)]
+    pub charges: Vec<Charge>,
+    /// The field split between other arms: per pale (two or three, side by side), per fess (two, one over the
+    /// other) or quarterly (four, read across then down).
+    pub parts: Option<Parts>,
+    /// A small shield of other arms in the middle, over all.
+    pub inescutcheon: Option<Box<Arms>>,
+    /// Where these arms or this banner are attested (an armorial, a portolan chart, seals, coins); or "devised:" and
+    /// what they were devised from, where no banner of the time is known. Required on a nation's flag.
+    pub source: Option<String>,
+}
+
+/// The field divided in two tinctures (the field's and this one), or into `count` pieces alternating them.
+#[derive(Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct Division {
+    pub kind: DivisionKind,
+    pub tincture: String,
+    pub count: Option<u32>,
+}
+
+#[derive(Deserialize, JsonSchema, Clone, Copy, PartialEq, Debug)]
+#[serde(rename_all = "kebab-case")]
+pub enum DivisionKind {
+    PerPale,
+    PerFess,
+    PerBend,
+    PerBendSinister,
+    PerSaltire,
+    PerChevron,
+    Quarterly,
+    Gyronny,
+    Barry,
+    Paly,
+    Bendy,
+    BendySinister,
+    Chequy,
+    Lozengy,
 }
 
 #[derive(Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
-pub struct Band {
-    pub kind: String,
-    pub color: String,
+pub struct Ordinary {
+    pub kind: OrdinaryKind,
+    pub tincture: String,
+    /// The band's edge: plain (the default), indented, embattled or wavy; or drawn as linked chains (Navarre's).
+    pub line: Option<Line>,
+}
+
+#[derive(Deserialize, JsonSchema, Clone, Copy, PartialEq, Debug)]
+#[serde(rename_all = "kebab-case")]
+pub enum OrdinaryKind {
+    Cross,
+    /// A cross whose arms stop short of the edges (the Confederates' white cross).
+    CrossCouped,
+    /// A cross set toward the hoist, as on the Danish banner.
+    NordicCross,
+    Saltire,
+    Pale,
+    Fess,
+    Bend,
+    BendSinister,
+    Chevron,
+    Chief,
+    Base,
+    Bordure,
+    Orle,
+    /// A double orle set with fleurs-de-lis, Scotland's.
+    Tressure,
+    Canton,
+}
+
+#[derive(Deserialize, JsonSchema, Clone, Copy, PartialEq, Debug)]
+#[serde(rename_all = "kebab-case")]
+pub enum Line {
+    Plain,
+    Indented,
+    Embattled,
+    Wavy,
+    Chain,
 }
 
 #[derive(Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct Charge {
-    pub icon: String,
-    pub color: String,
+    /// A figure's id in data/flags/charges.json or data/flags/drawn/.
+    pub charge: String,
+    /// A tincture, #rrggbb, or "proper" (the figure's own colors).
+    pub tincture: String,
+    /// How many (1 if omitted).
+    pub count: Option<u32>,
+    /// How several are set: "2-1", "1-2", "2-2", "3-2-1", "2-1-2" (rows, top first), "in-fess", "in-pale",
+    /// "in-bend", "in-saltire" (two crossed), "in-cross", "in-orle" or "semé" (strewn over the field).
+    pub arrangement: Option<String>,
+    /// Where: center (the default), chief, base, hoist, fly, canton (the upper hoist corner), or bordure (spaced
+    /// around the bordure).
+    pub at: Option<Place>,
+    /// Its size against the space it's set in, 1 by default.
+    pub size: Option<f32>,
+    /// Facing the fly instead of the hoist.
+    #[serde(default)]
+    pub turned: bool,
+    /// Turned clockwise by this many degrees (45 and -45 set two figures in saltire, as keys or a sword and key).
+    pub angle: Option<i32>,
+}
+
+#[derive(Deserialize, JsonSchema, Clone, Copy, PartialEq, Debug)]
+#[serde(rename_all = "kebab-case")]
+pub enum Place {
+    Center,
+    Chief,
+    Base,
+    Hoist,
+    Fly,
+    Canton,
+    Bordure,
+}
+
+#[derive(Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct Parts {
+    pub kind: PartsKind,
+    pub arms: Vec<Arms>,
+}
+
+#[derive(Deserialize, JsonSchema, Clone, Copy, PartialEq, Debug)]
+#[serde(rename_all = "kebab-case")]
+pub enum PartsKind {
+    PerPale,
+    PerFess,
+    Quarterly,
 }
 
 #[derive(Deserialize, JsonSchema)]
@@ -432,7 +550,7 @@ pub struct Nation {
     pub name: String,
     /// Lowercase #rrggbb.
     pub color: String,
-    pub flag: Option<Flag>,
+    pub flag: Arms,
     /// The county of its capital in 1483.
     pub capital: String,
     /// The nation it was subject to in 1483: a vassal, a tributary that was truly subject (Wallachia to the

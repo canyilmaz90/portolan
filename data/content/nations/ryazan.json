@@ -7,10 +7,14 @@
   "overlord": "muscovy",
   "playable": false,
   "flag": {
-    "field": "#c97b2e",
-    "charge": {
-      "icon": "castle",
-      "color": "#f2efe6"
-    }
+    "field": "#9d6125",
+    "charges": [
+      {
+        "charge": "sword",
+        "tincture": "argent",
+        "angle": 0
+      }
+    ],
+    "source": "devised: the sword of Ryazan's later arms (a prince with a sword)"
   }
 }

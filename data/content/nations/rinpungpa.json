@@ -6,14 +6,13 @@
   "capital": "shigatse",
   "playable": false,
   "flag": {
-    "field": "#5a3578",
-    "ordinary": {
-      "kind": "saltire",
-      "color": "#e0b84a"
-    },
-    "charge": {
-      "icon": "castle",
-      "color": "#e0b84a"
-    }
+    "field": "#6d3f83",
+    "charges": [
+      {
+        "charge": "crown",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised; no banner is known"
   }
 }

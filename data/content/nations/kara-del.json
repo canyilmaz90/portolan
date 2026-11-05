@@ -7,14 +7,13 @@
   "overlord": "ming",
   "playable": false,
   "flag": {
-    "field": "#c2487a",
-    "ordinary": {
-      "kind": "fess",
-      "color": "#f0e0b0"
-    },
-    "charge": {
-      "icon": "tower-flag",
-      "color": "#f0e0b0"
-    }
+    "field": "#913058",
+    "charges": [
+      {
+        "charge": "tower",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: Hami's fortress; no banner is known"
   }
 }

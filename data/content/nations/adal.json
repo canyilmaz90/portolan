@@ -6,14 +6,13 @@
   "capital": "harar",
   "playable": false,
   "flag": {
-    "field": "#2e7d4f",
-    "parted": {
-      "kind": "pale",
-      "color": "#f2c94c"
-    },
-    "charge": {
-      "icon": "crossed-swords",
-      "color": "#f2c94c"
-    }
+    "field": "#96732c",
+    "charges": [
+      {
+        "charge": "crescent",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: a crescent; no banner is known"
   }
 }

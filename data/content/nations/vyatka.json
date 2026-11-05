@@ -7,9 +7,12 @@
   "playable": false,
   "flag": {
     "field": "#7a5a3a",
-    "charge": {
-      "icon": "sun",
-      "color": "#e0c050"
-    }
+    "charges": [
+      {
+        "charge": "hand",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: after Vyatka's later arms (an arm with a bow from the clouds)"
   }
 }

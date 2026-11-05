@@ -6,14 +6,13 @@
   "capital": "el-fasher",
   "playable": false,
   "flag": {
-    "field": "#e76f51",
-    "parted": {
-      "kind": "pale",
-      "color": "#1a1a1a"
-    },
-    "charge": {
-      "icon": "sun",
-      "color": "#ffffff"
-    }
+    "field": "#9d3d25",
+    "charges": [
+      {
+        "charge": "crescent-up",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: a crescent; no banner is known"
   }
 }

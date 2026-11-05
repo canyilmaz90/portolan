@@ -6,14 +6,13 @@
   "capital": "bidar",
   "playable": true,
   "flag": {
-    "field": "#1f9d8a",
-    "parted": {
-      "kind": "fess",
-      "color": "#0f5f54"
-    },
-    "charge": {
-      "icon": "sun",
-      "color": "#f5d76e"
-    }
+    "field": "#249887",
+    "charges": [
+      {
+        "charge": "crescent",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: a crescent; no banner is known"
   }
 }

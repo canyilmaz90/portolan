@@ -5,12 +5,13 @@
   "color": "#8a5a2b",
   "capital": "siena",
   "overlord": "hre",
+  "playable": false,
   "flag": {
-    "field": "#f5f0e6",
-    "parted": {
-      "kind": "fess",
-      "color": "#1a1a1a"
-    }
-  },
-  "playable": false
+    "field": "argent",
+    "division": {
+      "kind": "per-fess",
+      "tincture": "sable"
+    },
+    "source": "Siena: the balzana, per fess argent and sable"
+  }
 }

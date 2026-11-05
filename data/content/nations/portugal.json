@@ -6,14 +6,28 @@
   "capital": "lisbon",
   "playable": true,
   "flag": {
-    "field": "#f2f2f2",
-    "ordinary": {
-      "kind": "bordure",
-      "color": "#b8312f"
-    },
-    "charge": {
-      "icon": "castle",
-      "color": "#2b4f9e"
-    }
+    "field": "argent",
+    "ordinaries": [
+      {
+        "kind": "bordure",
+        "tincture": "gules"
+      }
+    ],
+    "charges": [
+      {
+        "charge": "quina",
+        "tincture": "proper",
+        "count": 5,
+        "arrangement": "in-cross",
+        "size": 1.05
+      },
+      {
+        "charge": "castle",
+        "tincture": "or",
+        "count": 7,
+        "at": "bordure"
+      }
+    ],
+    "source": "The royal arms of Portugal: five escutcheons (quinas) within a bordure of castles"
   }
 }

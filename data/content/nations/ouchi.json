@@ -7,18 +7,13 @@
   "playable": false,
   "overlord": "japan",
   "flag": {
-    "field": "#5ba527",
-    "ordinary": {
-      "kind": "cross",
-      "color": "#f4efe0"
-    },
-    "charge": {
-      "icon": "pine-tree",
-      "color": "#1c1c28"
-    },
-    "parted": {
-      "kind": "fess",
-      "color": "#4d246b"
-    }
+    "field": "#569d25",
+    "charges": [
+      {
+        "charge": "ouchi-bishi",
+        "tincture": "argent"
+      }
+    ],
+    "source": "the Ōuchi's mon (family crest); the banner's colour is the game's"
   }
 }

@@ -5,16 +5,15 @@
   "color": "#2fa07a",
   "capital": "loango",
   "playable": false,
+  "overlord": "kongo",
   "flag": {
-    "field": "#2fa07a",
-    "ordinary": {
-      "kind": "fess",
-      "color": "#a62d2d"
-    },
-    "charge": {
-      "icon": "palm-tree",
-      "color": "#f2e6c8"
-    }
-  },
-  "overlord": "kongo"
+    "field": "#2c9672",
+    "charges": [
+      {
+        "charge": "palm",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised; no banner is known"
+  }
 }

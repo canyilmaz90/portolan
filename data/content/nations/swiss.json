@@ -7,10 +7,13 @@
   "playable": false,
   "overlord": "hre",
   "flag": {
-    "field": "#d90429",
-    "ordinary": {
-      "kind": "cross",
-      "color": "#ffffff"
-    }
+    "field": "gules",
+    "ordinaries": [
+      {
+        "kind": "cross-couped",
+        "tincture": "argent"
+      }
+    ],
+    "source": "The white cross the Confederates bore as their field sign, on Schwyz's red"
   }
 }

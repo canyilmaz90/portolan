@@ -4,12 +4,15 @@
   "name": "MacCarthy Mór's Desmond",
   "color": "#1d6b45",
   "capital": "killarney",
+  "playable": false,
   "flag": {
-    "field": "#1d6b45",
-    "charge": {
-      "icon": "stag-head",
-      "color": "#e0b43a"
-    }
-  },
-  "playable": false
+    "field": "argent",
+    "charges": [
+      {
+        "charge": "stag",
+        "tincture": "gules"
+      }
+    ],
+    "source": "MacCarthy Mór: argent, a stag trippant gules"
+  }
 }

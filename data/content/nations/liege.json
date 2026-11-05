@@ -7,10 +7,13 @@
   "playable": false,
   "overlord": "hre",
   "flag": {
-    "field": "#c8102e",
-    "charge": {
-      "icon": "castle",
-      "color": "#e0b92e"
-    }
+    "field": "gules",
+    "charges": [
+      {
+        "charge": "perron",
+        "tincture": "or"
+      }
+    ],
+    "source": "The Prince-Bishopric of Liège: gules, the perron or"
   }
 }

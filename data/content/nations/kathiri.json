@@ -7,14 +7,13 @@
   "overlord": "tahirids",
   "playable": false,
   "flag": {
-    "field": "#b04a4a",
-    "parted": {
-      "kind": "fess",
-      "color": "#f4f1de"
-    },
-    "charge": {
-      "icon": "sun",
-      "color": "#f2c230"
-    }
+    "field": "#883939",
+    "charges": [
+      {
+        "charge": "crescent-up",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: a crescent; no banner is known"
   }
 }

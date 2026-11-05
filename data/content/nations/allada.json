@@ -6,14 +6,13 @@
   "capital": "allada",
   "playable": false,
   "flag": {
-    "field": "#cf5c8f",
-    "ordinary": {
-      "kind": "bordure",
-      "color": "#1a1a1a"
-    },
-    "charge": {
-      "icon": "crown",
-      "color": "#ffffff"
-    }
+    "field": "#962c5b",
+    "charges": [
+      {
+        "charge": "crown",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised; no banner is known"
   }
 }

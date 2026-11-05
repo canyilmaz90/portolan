@@ -5,16 +5,15 @@
   "color": "#1d8fc9",
   "capital": "genoa",
   "overlord": "hre",
+  "playable": false,
   "flag": {
-    "field": "#f5f0e6",
-    "ordinary": {
-      "kind": "cross",
-      "color": "#c4161c"
-    },
-    "charge": {
-      "icon": "castle",
-      "color": "#1d8fc9"
-    }
-  },
-  "playable": false
+    "field": "argent",
+    "ordinaries": [
+      {
+        "kind": "cross",
+        "tincture": "gules"
+      }
+    ],
+    "source": "Genoa: argent, the cross of St George gules"
+  }
 }

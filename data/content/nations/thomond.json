@@ -4,12 +4,17 @@
   "name": "Kingdom of Thomond",
   "color": "#e0d040",
   "capital": "clare",
+  "playable": false,
   "flag": {
-    "field": "#e0d040",
-    "charge": {
-      "icon": "crossed-swords",
-      "color": "#2a2a2a"
-    }
-  },
-  "playable": false
+    "field": "gules",
+    "charges": [
+      {
+        "charge": "lion-passant",
+        "tincture": "or",
+        "count": 3,
+        "arrangement": "in-pale"
+      }
+    ],
+    "source": "O'Brien of Thomond: gules, three lions passant guardant in pale"
+  }
 }

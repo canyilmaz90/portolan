@@ -6,10 +6,22 @@
   "capital": "tbilisi",
   "playable": false,
   "flag": {
-    "field": "#ffffff",
-    "ordinary": {
-      "kind": "cross",
-      "color": "#c8102e"
-    }
+    "field": "argent",
+    "ordinaries": [
+      {
+        "kind": "cross",
+        "tincture": "gules"
+      }
+    ],
+    "charges": [
+      {
+        "charge": "cross-small",
+        "tincture": "gules",
+        "count": 4,
+        "arrangement": "2-2",
+        "size": 0.42
+      }
+    ],
+    "source": "The Georgian kingdom's banner on Dulcert's (1339) and the Pizzigani's (1367) charts"
   }
 }

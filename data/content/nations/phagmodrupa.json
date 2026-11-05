@@ -6,14 +6,13 @@
   "capital": "lhokha",
   "playable": false,
   "flag": {
-    "field": "#a8321e",
-    "ordinary": {
-      "kind": "chief",
-      "color": "#f2d36b"
-    },
-    "charge": {
-      "icon": "sun",
-      "color": "#f2d36b"
-    }
+    "field": "#994829",
+    "charges": [
+      {
+        "charge": "sun",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised; no banner is known"
   }
 }

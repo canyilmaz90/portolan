@@ -7,14 +7,13 @@
   "overlord": "aq-qoyunlu",
   "playable": false,
   "flag": {
-    "field": "#6a3d9a",
-    "ordinary": {
-      "kind": "fess",
-      "color": "#e8e0f0"
-    },
-    "charge": {
-      "icon": "crescent-blade",
-      "color": "#f2c230"
-    }
+    "field": "#60378b",
+    "charges": [
+      {
+        "charge": "zulfiqar",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: Zulfiqar, the sword of Ali, for the Shi'a Musha'sha"
   }
 }

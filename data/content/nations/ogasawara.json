@@ -7,14 +7,13 @@
   "playable": false,
   "overlord": "japan",
   "flag": {
-    "field": "#8730cf",
-    "ordinary": {
-      "kind": "saltire",
-      "color": "#e8c04a"
-    },
-    "charge": {
-      "icon": "crossed-axes",
-      "color": "#f4efe0"
-    }
+    "field": "#67259d",
+    "charges": [
+      {
+        "charge": "mon-sangai-bishi",
+        "tincture": "argent"
+      }
+    ],
+    "source": "the Ogasawara's mon (family crest); the banner's colour is the game's"
   }
 }

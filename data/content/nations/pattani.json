@@ -7,13 +7,12 @@
   "playable": false,
   "flag": {
     "field": "#2e8b57",
-    "ordinary": {
-      "kind": "fess",
-      "color": "#ffffff"
-    },
-    "charge": {
-      "icon": "castle",
-      "color": "#f7d23e"
-    }
+    "charges": [
+      {
+        "charge": "crescent",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: a crescent; no banner is known"
   }
 }

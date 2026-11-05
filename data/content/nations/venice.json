@@ -6,14 +6,13 @@
   "capital": "venice",
   "playable": true,
   "flag": {
-    "field": "#8e2a4f",
-    "ordinary": {
-      "kind": "bordure",
-      "color": "#e8b923"
-    },
-    "charge": {
-      "icon": "lion",
-      "color": "#e8b923"
-    }
+    "field": "gules",
+    "charges": [
+      {
+        "charge": "lion-st-mark",
+        "tincture": "or"
+      }
+    ],
+    "source": "Venice: gules, the winged lion of St Mark or"
   }
 }

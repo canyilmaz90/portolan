@@ -6,14 +6,13 @@
   "capital": "hsenwi",
   "playable": false,
   "flag": {
-    "field": "#5a8fd0",
-    "ordinary": {
-      "kind": "pale",
-      "color": "#f7d23e"
-    },
-    "charge": {
-      "icon": "tower-flag",
-      "color": "#ffffff"
-    }
+    "field": "#2b5b97",
+    "charges": [
+      {
+        "charge": "tower",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised; no banner is known"
   }
 }

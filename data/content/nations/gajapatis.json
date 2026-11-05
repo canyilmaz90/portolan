@@ -6,14 +6,13 @@
   "capital": "cuttack",
   "playable": false,
   "flag": {
-    "field": "#b83232",
-    "ordinary": {
-      "kind": "saltire",
-      "color": "#f2c94c"
-    },
-    "charge": {
-      "icon": "elephant",
-      "color": "#fff3c0"
-    }
+    "field": "#982929",
+    "charges": [
+      {
+        "charge": "elephant",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: an elephant, for the 'lords of elephants'"
   }
 }

@@ -6,14 +6,13 @@
   "capital": "cuzcatlan",
   "playable": false,
   "flag": {
-    "field": "#6aa84f",
-    "ordinary": {
-      "kind": "fess",
-      "color": "#2a4a1a"
-    },
-    "charge": {
-      "icon": "sun",
-      "color": "#f6e7c1"
-    }
+    "field": "#53843e",
+    "charges": [
+      {
+        "charge": "sun",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised; no banner is known"
   }
 }

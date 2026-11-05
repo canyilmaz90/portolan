@@ -7,14 +7,13 @@
   "playable": false,
   "overlord": "japan",
   "flag": {
-    "field": "#cf308c",
-    "ordinary": {
-      "kind": "fess",
-      "color": "#f4efe0"
-    },
-    "charge": {
-      "icon": "wave-crest",
-      "color": "#1c1c28"
-    }
+    "field": "#9d256a",
+    "charges": [
+      {
+        "charge": "uesugi-sasa",
+        "tincture": "argent"
+      }
+    ],
+    "source": "the Uesugi's mon (family crest); the banner's colour is the game's"
   }
 }

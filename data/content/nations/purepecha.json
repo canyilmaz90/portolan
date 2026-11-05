@@ -6,14 +6,13 @@
   "capital": "michoacan",
   "playable": true,
   "flag": {
-    "field": "#6a3d9a",
-    "ordinary": {
-      "kind": "fess",
-      "color": "#f2c94c"
-    },
-    "charge": {
-      "icon": "sun",
-      "color": "#f2c94c"
-    }
+    "field": "#60378b",
+    "charges": [
+      {
+        "charge": "mullet",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised; no banner is known"
   }
 }

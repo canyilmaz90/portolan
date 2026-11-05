@@ -6,14 +6,13 @@
   "capital": "benin-city",
   "playable": false,
   "flag": {
-    "field": "#c0392b",
-    "ordinary": {
-      "kind": "bordure",
-      "color": "#d9a520"
-    },
-    "charge": {
-      "icon": "crossed-swords",
-      "color": "#f2e6c8"
-    }
+    "field": "#9d3025",
+    "charges": [
+      {
+        "charge": "lion-passant",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised: the leopard, the Oba's emblem on Benin's bronzes"
   }
 }

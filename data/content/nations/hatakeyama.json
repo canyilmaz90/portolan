@@ -7,18 +7,13 @@
   "playable": false,
   "overlord": "japan",
   "flag": {
-    "field": "#27a537",
-    "ordinary": {
-      "kind": "chevron",
-      "color": "#f4efe0"
-    },
-    "charge": {
-      "icon": "wolf-head",
-      "color": "#1c1c28"
-    },
-    "parted": {
-      "kind": "pale",
-      "color": "#6b2462"
-    }
+    "field": "#259d34",
+    "charges": [
+      {
+        "charge": "mon-hikiryo",
+        "tincture": "argent"
+      }
+    ],
+    "source": "the Hatakeyama's mon (family crest); the banner's colour is the game's"
   }
 }

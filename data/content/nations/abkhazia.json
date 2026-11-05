@@ -6,14 +6,12 @@
   "capital": "abkhazia",
   "playable": false,
   "flag": {
-    "field": "#e07a5f",
-    "ordinary": {
-      "kind": "bend",
-      "color": "#ffffff"
+    "field": "argent",
+    "division": {
+      "kind": "bendy-sinister",
+      "tincture": "vert",
+      "count": 8
     },
-    "charge": {
-      "icon": "eagle-emblem",
-      "color": "#3a1f14"
-    }
+    "source": "The green bends of Western Georgia's banner on 14th-century charts"
   }
 }

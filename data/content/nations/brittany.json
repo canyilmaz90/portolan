@@ -6,14 +6,7 @@
   "capital": "nantes",
   "playable": false,
   "flag": {
-    "field": "#f4f1e8",
-    "ordinary": {
-      "kind": "bordure",
-      "color": "#2a2a2a"
-    },
-    "charge": {
-      "icon": "castle",
-      "color": "#2a2a2a"
-    }
+    "field": "ermine",
+    "source": "The Duchy of Brittany: plain ermine (since 1316)"
   }
 }

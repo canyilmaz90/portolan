@@ -7,14 +7,22 @@
   "overlord": "imereti",
   "playable": false,
   "flag": {
-    "field": "#b5c334",
-    "ordinary": {
-      "kind": "chevron",
-      "color": "#1f5a2a"
-    },
-    "charge": {
-      "icon": "castle",
-      "color": "#1f5a2a"
-    }
+    "field": "vert",
+    "ordinaries": [
+      {
+        "kind": "cross",
+        "tincture": "argent"
+      }
+    ],
+    "charges": [
+      {
+        "charge": "cross-small",
+        "tincture": "argent",
+        "count": 4,
+        "arrangement": "2-2",
+        "size": 0.42
+      }
+    ],
+    "source": "devised in the manner of the Georgian banner; Guria's own isn't known"
   }
 }

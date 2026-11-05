@@ -6,10 +6,13 @@
   "capital": "hanoi",
   "playable": true,
   "flag": {
-    "field": "#c0262d",
-    "charge": {
-      "icon": "sun",
-      "color": "#f7d23e"
-    }
+    "field": "or",
+    "charges": [
+      {
+        "charge": "dragon",
+        "tincture": "gules"
+      }
+    ],
+    "source": "devised: the dragon of the Lê emperors"
   }
 }

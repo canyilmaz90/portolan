@@ -6,14 +6,13 @@
   "capital": "tyumen",
   "playable": false,
   "flag": {
-    "field": "#2f6b5e",
-    "ordinary": {
-      "kind": "bend",
-      "color": "#e8d9a0"
-    },
-    "charge": {
-      "icon": "crossed-swords",
-      "color": "#e8d9a0"
-    }
+    "field": "#3e805f",
+    "charges": [
+      {
+        "charge": "tamga-tarak",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised: the Juchid comb tamga of the Shibanid khans"
   }
 }

@@ -5,12 +5,15 @@
   "color": "#0b6e4f",
   "capital": "saluzzo",
   "overlord": "hre",
+  "playable": false,
   "flag": {
-    "field": "#1d4ed8",
-    "ordinary": {
-      "kind": "chief",
-      "color": "#f5f0e6"
-    }
-  },
-  "playable": false
+    "field": "argent",
+    "ordinaries": [
+      {
+        "kind": "chief",
+        "tincture": "azure"
+      }
+    ],
+    "source": "The marquesses of Saluzzo: argent, a chief azure"
+  }
 }

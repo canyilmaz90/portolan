@@ -6,10 +6,13 @@
   "capital": "copenhagen",
   "playable": true,
   "flag": {
-    "field": "#c8102e",
-    "ordinary": {
-      "kind": "cross",
-      "color": "#ffffff"
-    }
+    "field": "gules",
+    "ordinaries": [
+      {
+        "kind": "nordic-cross",
+        "tincture": "argent"
+      }
+    ],
+    "source": "The Dannebrog, the Danish king's banner in the Gelre armorial (c. 1380)"
   }
 }

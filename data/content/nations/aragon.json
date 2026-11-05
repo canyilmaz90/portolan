@@ -6,10 +6,12 @@
   "capital": "zaragoza",
   "playable": true,
   "flag": {
-    "field": "#e8c23a",
-    "ordinary": {
-      "kind": "pale",
-      "color": "#b8312f"
-    }
+    "field": "or",
+    "division": {
+      "kind": "paly",
+      "tincture": "gules",
+      "count": 9
+    },
+    "source": "The Crown of Aragon's royal sign: or, four pallets gules"
   }
 }

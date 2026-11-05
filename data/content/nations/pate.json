@@ -6,14 +6,13 @@
   "capital": "lamu",
   "playable": false,
   "flag": {
-    "field": "#3fb78a",
-    "ordinary": {
-      "kind": "fess",
-      "color": "#1d6e4f"
-    },
-    "charge": {
-      "icon": "castle",
-      "color": "#f2e6c8"
-    }
+    "field": "#32906d",
+    "charges": [
+      {
+        "charge": "crescent",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: a crescent; no banner is known"
   }
 }

@@ -6,10 +6,14 @@
   "capital": "moscow",
   "playable": true,
   "flag": {
-    "field": "#9c1b1b",
-    "charge": {
-      "icon": "eagle-emblem",
-      "color": "#e0c050"
-    }
+    "field": "gules",
+    "charges": [
+      {
+        "charge": "st-george",
+        "tincture": "argent",
+        "turned": true
+      }
+    ],
+    "source": "The rider slaying the dragon on Ivan III's seals, before the eagle of 1497"
   }
 }

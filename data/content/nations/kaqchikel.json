@@ -6,14 +6,13 @@
   "capital": "kaqchikel",
   "playable": false,
   "flag": {
-    "field": "#c05080",
-    "ordinary": {
-      "kind": "pale",
-      "color": "#f6e7c1"
-    },
-    "charge": {
-      "icon": "crown",
-      "color": "#f6e7c1"
-    }
+    "field": "#8e335a",
+    "charges": [
+      {
+        "charge": "crown",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised; no banner is known"
   }
 }

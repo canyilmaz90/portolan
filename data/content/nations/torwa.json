@@ -6,14 +6,13 @@
   "capital": "matabeleland-south",
   "playable": false,
   "flag": {
-    "field": "#2b2b6e",
-    "ordinary": {
-      "kind": "chief",
-      "color": "#c9803a"
-    },
-    "charge": {
-      "icon": "stone-tower",
-      "color": "#f2c94c"
-    }
+    "field": "#98602a",
+    "charges": [
+      {
+        "charge": "tower",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised: the stone walls of Khami"
   }
 }

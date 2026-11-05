@@ -6,14 +6,13 @@
   "capital": "oyo",
   "playable": false,
   "flag": {
-    "field": "#3a5ac0",
-    "ordinary": {
-      "kind": "saltire",
-      "color": "#f2e6c8"
-    },
-    "charge": {
-      "icon": "spears",
-      "color": "#f2c94c"
-    }
+    "field": "#2d4695",
+    "charges": [
+      {
+        "charge": "horse",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: a horse, for Oyo's cavalry"
   }
 }

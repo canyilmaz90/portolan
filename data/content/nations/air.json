@@ -6,14 +6,14 @@
   "capital": "air",
   "playable": false,
   "flag": {
-    "field": "#bc6c25",
-    "ordinary": {
-      "kind": "saltire",
-      "color": "#1a1a1a"
-    },
-    "charge": {
-      "icon": "sun",
-      "color": "#ffffff"
-    }
+    "field": "#9d5d25",
+    "charges": [
+      {
+        "charge": "cross-small",
+        "tincture": "argent",
+        "size": 0.6
+      }
+    ],
+    "source": "devised: the Tuareg cross; no banner is known"
   }
 }

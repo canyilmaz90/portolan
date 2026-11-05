@@ -6,14 +6,13 @@
   "capital": "mrauk-u",
   "playable": false,
   "flag": {
-    "field": "#0e6e8c",
-    "ordinary": {
-      "kind": "chevron",
-      "color": "#f2c94c"
-    },
-    "charge": {
-      "icon": "sun",
-      "color": "#f2c94c"
-    }
+    "field": "#1d667d",
+    "charges": [
+      {
+        "charge": "crescent-up",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised; no banner is known"
   }
 }

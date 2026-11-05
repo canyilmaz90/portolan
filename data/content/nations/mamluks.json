@@ -6,14 +6,14 @@
   "capital": "cairo",
   "playable": true,
   "flag": {
-    "field": "#f2c200",
-    "ordinary": {
-      "kind": "chief",
-      "color": "#1a1a1a"
-    },
-    "charge": {
-      "icon": "crossed-swords",
-      "color": "#1a1a1a"
-    }
+    "field": "or",
+    "charges": [
+      {
+        "charge": "crescent",
+        "tincture": "azure",
+        "size": 0.9
+      }
+    ],
+    "source": "The sultan's yellow banner with a crescent, over Damascus on Albino de Canepa's chart (1489)"
   }
 }

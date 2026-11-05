@@ -6,10 +6,13 @@
   "capital": "kazan",
   "playable": true,
   "flag": {
-    "field": "#2f6f3f",
-    "charge": {
-      "icon": "sun",
-      "color": "#e0c050"
-    }
+    "field": "azure",
+    "charges": [
+      {
+        "charge": "crescent",
+        "tincture": "or"
+      }
+    ],
+    "source": "The Kazan khans' blue battle banners"
   }
 }

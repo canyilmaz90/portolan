@@ -6,14 +6,13 @@
   "capital": "tidore",
   "playable": false,
   "flag": {
-    "field": "#00bcd4",
-    "parted": {
-      "kind": "bend",
-      "color": "#1b1b1b"
-    },
-    "charge": {
-      "icon": "sun",
-      "color": "#ffffff"
-    }
+    "field": "#258f9d",
+    "charges": [
+      {
+        "charge": "crescent-up",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: a crescent; no banner is known"
   }
 }

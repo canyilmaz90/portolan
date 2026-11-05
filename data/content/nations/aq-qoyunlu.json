@@ -6,14 +6,13 @@
   "capital": "tabriz",
   "playable": true,
   "flag": {
-    "field": "#f4eed0",
-    "ordinary": {
-      "kind": "bordure",
-      "color": "#8a7f3a"
-    },
-    "charge": {
-      "icon": "sheep",
-      "color": "#5b5320"
-    }
+    "field": "argent",
+    "charges": [
+      {
+        "charge": "tamga-bayindir",
+        "tincture": "sable"
+      }
+    ],
+    "source": "The Bayındır tamga, the Aq Qoyunlu's mark on their coins, on the white their name means"
   }
 }

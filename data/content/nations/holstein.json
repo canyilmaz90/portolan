@@ -7,14 +7,13 @@
   "playable": false,
   "overlord": "hre",
   "flag": {
-    "field": "#c8102e",
-    "parted": {
-      "kind": "fess",
-      "color": "#ffffff"
-    },
-    "ordinary": {
-      "kind": "chief",
-      "color": "#1b4332"
-    }
+    "field": "gules",
+    "charges": [
+      {
+        "charge": "nettle-leaf",
+        "tincture": "argent"
+      }
+    ],
+    "source": "Holstein: gules, the nettle leaf argent"
   }
 }

@@ -6,14 +6,13 @@
   "capital": "zaire",
   "playable": true,
   "flag": {
-    "field": "#a62d2d",
-    "ordinary": {
-      "kind": "cross",
-      "color": "#f2e6c8"
-    },
-    "charge": {
-      "icon": "sun",
-      "color": "#f2c94c"
-    }
+    "field": "#982929",
+    "charges": [
+      {
+        "charge": "kongo-cosmogram",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: the Kongo cosmogram (dikenga)"
   }
 }

@@ -7,14 +7,13 @@
   "playable": false,
   "overlord": "japan",
   "flag": {
-    "field": "#a730cf",
-    "ordinary": {
-      "kind": "bend",
-      "color": "#f4efe0"
-    },
-    "charge": {
-      "icon": "eagle-head",
-      "color": "#1c1c28"
-    }
+    "field": "#7f259d",
+    "charges": [
+      {
+        "charge": "gyoyo",
+        "tincture": "argent"
+      }
+    ],
+    "source": "the Ōtomo's mon (family crest); the banner's colour is the game's"
   }
 }

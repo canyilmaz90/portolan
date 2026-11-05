@@ -6,10 +6,24 @@
   "capital": "pamplona",
   "playable": false,
   "flag": {
-    "field": "#b8312f",
-    "ordinary": {
-      "kind": "saltire",
-      "color": "#e8c23a"
-    }
+    "field": "gules",
+    "ordinaries": [
+      {
+        "kind": "orle",
+        "tincture": "or",
+        "line": "chain"
+      },
+      {
+        "kind": "cross",
+        "tincture": "or",
+        "line": "chain"
+      },
+      {
+        "kind": "saltire",
+        "tincture": "or",
+        "line": "chain"
+      }
+    ],
+    "source": "The arms of Navarre: gules, a cross, saltire and orle of chains linked or"
   }
 }

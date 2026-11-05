@@ -6,14 +6,13 @@
   "capital": "shamakhi",
   "playable": false,
   "flag": {
-    "field": "#c2478a",
-    "parted": {
-      "kind": "pale",
-      "color": "#2a5aa0"
-    },
-    "charge": {
-      "icon": "sun",
-      "color": "#e8c34a"
-    }
+    "field": "#923065",
+    "charges": [
+      {
+        "charge": "bull-head",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised: the bull's head the Shirvanshahs carved on their buildings"
   }
 }

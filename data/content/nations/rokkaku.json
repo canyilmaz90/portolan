@@ -7,14 +7,13 @@
   "playable": false,
   "overlord": "japan",
   "flag": {
-    "field": "#a5279a",
-    "ordinary": {
-      "kind": "bordure",
-      "color": "#e8c04a"
-    },
-    "charge": {
-      "icon": "raven",
-      "color": "#f4efe0"
-    }
+    "field": "#9d2592",
+    "charges": [
+      {
+        "charge": "mon-hira-yotsume",
+        "tincture": "argent"
+      }
+    ],
+    "source": "the Rokkaku (Sasaki)'s mon (family crest); the banner's colour is the game's"
   }
 }

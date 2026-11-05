@@ -6,14 +6,37 @@
   "capital": "budapest",
   "playable": true,
   "flag": {
-    "field": "#9c4a3c",
-    "ordinary": {
-      "kind": "pale",
-      "color": "#f1ece0"
+    "parts": {
+      "kind": "per-pale",
+      "arms": [
+        {
+          "field": "gules",
+          "division": {
+            "kind": "barry",
+            "tincture": "argent",
+            "count": 8
+          }
+        },
+        {
+          "field": "gules",
+          "charges": [
+            {
+              "charge": "cross-on-trimount",
+              "tincture": "argent"
+            }
+          ]
+        }
+      ]
     },
-    "charge": {
-      "icon": "crown",
-      "color": "#d9a520"
-    }
+    "inescutcheon": {
+      "field": "azure",
+      "charges": [
+        {
+          "charge": "raven",
+          "tincture": "sable"
+        }
+      ]
+    },
+    "source": "Matthias Corvinus, king of Hungary: Hungary ancient and new, over all his raven"
   }
 }

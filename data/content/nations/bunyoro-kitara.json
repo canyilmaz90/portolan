@@ -6,14 +6,13 @@
   "capital": "bunyoro",
   "playable": false,
   "flag": {
-    "field": "#6e3b1f",
-    "ordinary": {
-      "kind": "chevron",
-      "color": "#d9a520"
-    },
-    "charge": {
-      "icon": "drum",
-      "color": "#f2c94c"
-    }
+    "field": "#885939",
+    "charges": [
+      {
+        "charge": "crown",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised; no banner is known"
   }
 }

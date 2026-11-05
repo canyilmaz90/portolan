@@ -6,14 +6,13 @@
   "capital": "colombo",
   "playable": false,
   "flag": {
-    "field": "#c9a227",
-    "ordinary": {
-      "kind": "bordure",
-      "color": "#7a1f1f"
-    },
-    "charge": {
-      "icon": "lion",
-      "color": "#7a1f1f"
-    }
+    "field": "#9d8025",
+    "charges": [
+      {
+        "charge": "lion-passant",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: the Sinhalese lion"
   }
 }

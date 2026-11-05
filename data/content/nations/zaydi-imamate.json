@@ -6,14 +6,13 @@
   "capital": "sadah",
   "playable": false,
   "flag": {
-    "field": "#a63d78",
-    "ordinary": {
-      "kind": "cross",
-      "color": "#f4e6ee"
-    },
-    "charge": {
-      "icon": "sword-brandish",
-      "color": "#f4e6ee"
-    }
+    "field": "argent",
+    "charges": [
+      {
+        "charge": "zulfiqar",
+        "tincture": "sable"
+      }
+    ],
+    "source": "devised: Zulfiqar, the sword of Ali, for the Zaydi imams"
   }
 }

@@ -5,16 +5,16 @@
   "color": "#6e3b2a",
   "capital": "kilkenny",
   "overlord": "england",
+  "playable": false,
   "flag": {
-    "field": "#2a3f7a",
-    "parted": {
-      "kind": "fess",
-      "color": "#e0b43a"
-    },
-    "charge": {
-      "icon": "crown",
-      "color": "#f4efe0"
-    }
-  },
-  "playable": false
+    "field": "or",
+    "ordinaries": [
+      {
+        "kind": "chief",
+        "tincture": "azure",
+        "line": "indented"
+      }
+    ],
+    "source": "Butler, earls of Ormond: or, a chief indented azure"
+  }
 }

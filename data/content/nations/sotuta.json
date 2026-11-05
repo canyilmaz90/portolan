@@ -6,14 +6,13 @@
   "capital": "sotuta",
   "playable": false,
   "flag": {
-    "field": "#a23b72",
-    "ordinary": {
-      "kind": "pale",
-      "color": "#f2c94c"
-    },
-    "charge": {
-      "icon": "tower-flag",
-      "color": "#f6e7c1"
-    }
+    "field": "#8e3464",
+    "charges": [
+      {
+        "charge": "lozenge",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised; no banner is known"
   }
 }

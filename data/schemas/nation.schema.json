@@ -19,14 +19,7 @@
       "type": "string"
     },
     "flag": {
-      "anyOf": [
-        {
-          "$ref": "#/$defs/Flag"
-        },
-        {
-          "type": "null"
-        }
-      ]
+      "$ref": "#/$defs/Arms"
     },
     "id": {
       "type": "string"
@@ -52,49 +45,25 @@
     "id",
     "name",
     "color",
+    "flag",
     "capital"
   ],
   "$defs": {
-    "Band": {
+    "Arms": {
+      "description": "A nation's banner: its arms spread over a flag 3 wide by 2 high, as the age's banners of arms were, blazoned as\nheraldry is and drawn by `npm run flags:build` into godot/ui/flags/<nation>.png: a field, divided or not; ordinaries\nacross it; charges on it (heraldic figures from data/flags/charges.json or drawn in data/flags/drawn/); or arms\nmarshalled from other arms (`parts`), with an inescutcheon over all. The sim never reads it.",
       "type": "object",
       "properties": {
-        "color": {
-          "type": "string"
+        "charges": {
+          "description": "Figures drawn last, over the ordinaries.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Charge"
+          }
         },
-        "kind": {
-          "type": "string"
-        }
-      },
-      "additionalProperties": false,
-      "required": [
-        "kind",
-        "color"
-      ]
-    },
-    "Charge": {
-      "type": "object",
-      "properties": {
-        "color": {
-          "type": "string"
-        },
-        "icon": {
-          "type": "string"
-        }
-      },
-      "additionalProperties": false,
-      "required": [
-        "icon",
-        "color"
-      ]
-    },
-    "Flag": {
-      "description": "A nation's banner, 3 wide by 2 high: a picture of the real one (`image`, \"flags/<nation>.png\"), or drawn as\nheraldry is: a field, parted in two colors or not; an ordinary, a band across it (a cross, a fess...); and a\ncharge in the middle, a game-icons.net icon.",
-      "type": "object",
-      "properties": {
-        "charge": {
+        "division": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Charge"
+              "$ref": "#/$defs/Division"
             },
             {
               "type": "null"
@@ -102,40 +71,271 @@
           ]
         },
         "field": {
-          "type": "string"
-        },
-        "image": {
+          "description": "A tincture (or, argent, gules, azure, vert, sable, purpure, tenne, sanguine), a fur (ermine) or #rrggbb;\nomitted when `parts` cover the whole field.",
           "type": [
             "string",
             "null"
           ]
         },
-        "ordinary": {
-          "description": "cross, saltire, pale, fess, bend, chevron, chief or bordure.",
+        "inescutcheon": {
+          "description": "A small shield of other arms in the middle, over all.",
           "anyOf": [
             {
-              "$ref": "#/$defs/Band"
+              "$ref": "#/$defs/Arms"
             },
             {
               "type": "null"
             }
           ]
         },
-        "parted": {
-          "description": "The field's second color, and where: the right half (pale), the lower half (fess), below the diagonal (bend),\nor the second and third quarters (quarterly).",
+        "ordinaries": {
+          "description": "Bands drawn over the field in order: crosses, bends, a chief, a bordure...",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ordinary"
+          }
+        },
+        "parts": {
+          "description": "The field split between other arms: per pale (two or three, side by side), per fess (two, one over the\nother) or quarterly (four, read across then down).",
           "anyOf": [
             {
-              "$ref": "#/$defs/Band"
+              "$ref": "#/$defs/Parts"
             },
             {
               "type": "null"
             }
           ]
+        },
+        "source": {
+          "description": "Where these arms or this banner are attested (an armorial, a portolan chart, seals, coins); or \"devised:\" and\nwhat they were devised from, where no banner of the time is known. Required on a nation's flag.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "Charge": {
+      "type": "object",
+      "properties": {
+        "angle": {
+          "description": "Turned clockwise by this many degrees (45 and -45 set two figures in saltire, as keys or a sword and key).",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int32"
+        },
+        "arrangement": {
+          "description": "How several are set: \"2-1\", \"1-2\", \"2-2\", \"3-2-1\", \"2-1-2\" (rows, top first), \"in-fess\", \"in-pale\",\n\"in-bend\", \"in-saltire\" (two crossed), \"in-cross\", \"in-orle\" or \"semé\" (strewn over the field).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "at": {
+          "description": "Where: center (the default), chief, base, hoist, fly, canton (the upper hoist corner), or bordure (spaced\naround the bordure).",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Place"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "charge": {
+          "description": "A figure's id in data/flags/charges.json or data/flags/drawn/.",
+          "type": "string"
+        },
+        "count": {
+          "description": "How many (1 if omitted).",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0
+        },
+        "size": {
+          "description": "Its size against the space it's set in, 1 by default.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "float"
+        },
+        "tincture": {
+          "description": "A tincture, #rrggbb, or \"proper\" (the figure's own colors).",
+          "type": "string"
+        },
+        "turned": {
+          "description": "Facing the fly instead of the hoist.",
+          "type": "boolean",
+          "default": false
         }
       },
       "additionalProperties": false,
       "required": [
-        "field"
+        "charge",
+        "tincture"
+      ]
+    },
+    "Division": {
+      "description": "The field divided in two tinctures (the field's and this one), or into `count` pieces alternating them.",
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0
+        },
+        "kind": {
+          "$ref": "#/$defs/DivisionKind"
+        },
+        "tincture": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "tincture"
+      ]
+    },
+    "DivisionKind": {
+      "type": "string",
+      "enum": [
+        "per-pale",
+        "per-fess",
+        "per-bend",
+        "per-bend-sinister",
+        "per-saltire",
+        "per-chevron",
+        "quarterly",
+        "gyronny",
+        "barry",
+        "paly",
+        "bendy",
+        "bendy-sinister",
+        "chequy",
+        "lozengy"
+      ]
+    },
+    "Line": {
+      "type": "string",
+      "enum": [
+        "plain",
+        "indented",
+        "embattled",
+        "wavy",
+        "chain"
+      ]
+    },
+    "Ordinary": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/OrdinaryKind"
+        },
+        "line": {
+          "description": "The band's edge: plain (the default), indented, embattled or wavy; or drawn as linked chains (Navarre's).",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Line"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tincture": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "tincture"
+      ]
+    },
+    "OrdinaryKind": {
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "cross",
+            "saltire",
+            "pale",
+            "fess",
+            "bend",
+            "bend-sinister",
+            "chevron",
+            "chief",
+            "base",
+            "bordure",
+            "orle",
+            "canton"
+          ]
+        },
+        {
+          "description": "A cross whose arms stop short of the edges (the Confederates' white cross).",
+          "type": "string",
+          "const": "cross-couped"
+        },
+        {
+          "description": "A cross set toward the hoist, as on the Danish banner.",
+          "type": "string",
+          "const": "nordic-cross"
+        },
+        {
+          "description": "A double orle set with fleurs-de-lis, Scotland's.",
+          "type": "string",
+          "const": "tressure"
+        }
+      ]
+    },
+    "Parts": {
+      "type": "object",
+      "properties": {
+        "arms": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Arms"
+          }
+        },
+        "kind": {
+          "$ref": "#/$defs/PartsKind"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "arms"
+      ]
+    },
+    "PartsKind": {
+      "type": "string",
+      "enum": [
+        "per-pale",
+        "per-fess",
+        "quarterly"
+      ]
+    },
+    "Place": {
+      "type": "string",
+      "enum": [
+        "center",
+        "chief",
+        "base",
+        "hoist",
+        "fly",
+        "canton",
+        "bordure"
       ]
     }
   }

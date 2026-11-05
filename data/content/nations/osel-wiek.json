@@ -6,14 +6,13 @@
   "capital": "laane",
   "playable": false,
   "flag": {
-    "field": "#c07a8a",
-    "ordinary": {
-      "kind": "bordure",
-      "color": "#f2efe6"
-    },
-    "charge": {
-      "icon": "crown",
-      "color": "#e0c050"
-    }
+    "field": "gules",
+    "charges": [
+      {
+        "charge": "eagle",
+        "tincture": "argent"
+      }
+    ],
+    "source": "The Bishopric of Ösel-Wiek: gules, the eagle of St John argent"
   }
 }

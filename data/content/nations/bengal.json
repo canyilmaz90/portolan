@@ -6,14 +6,13 @@
   "capital": "malda",
   "playable": true,
   "flag": {
-    "field": "#3f9f3f",
-    "ordinary": {
-      "kind": "cross",
-      "color": "#f5f0d0"
-    },
-    "charge": {
-      "icon": "tiger-head",
-      "color": "#f2c94c"
-    }
+    "field": "argent",
+    "charges": [
+      {
+        "charge": "lion-passant",
+        "tincture": "gules"
+      }
+    ],
+    "source": "The Sultan of Bengal's banner on the Catalan Atlas (1375)"
   }
 }

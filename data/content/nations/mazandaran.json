@@ -8,13 +8,12 @@
   "playable": false,
   "flag": {
     "field": "#7a8f2a",
-    "parted": {
-      "kind": "pale",
-      "color": "#2f3f10"
-    },
-    "charge": {
-      "icon": "tower-flag",
-      "color": "#f4f1de"
-    }
+    "charges": [
+      {
+        "charge": "crescent-up",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: a crescent; no banner of the Mar'ashis is known"
   }
 }

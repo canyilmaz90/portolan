@@ -8,13 +8,12 @@
   "playable": false,
   "flag": {
     "field": "#8c5a2b",
-    "ordinary": {
-      "kind": "bordure",
-      "color": "#e8c36a"
-    },
-    "charge": {
-      "icon": "palm-tree",
-      "color": "#e8c36a"
-    }
+    "charges": [
+      {
+        "charge": "palm",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised: a date palm, for the oasis of al-Ahsa"
   }
 }

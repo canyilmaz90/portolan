@@ -6,14 +6,13 @@
   "capital": "herat",
   "playable": true,
   "flag": {
-    "field": "#1f4f9e",
-    "ordinary": {
-      "kind": "bordure",
-      "color": "#e8d9a0"
-    },
-    "charge": {
-      "icon": "crown",
-      "color": "#e8d9a0"
-    }
+    "field": "azure",
+    "charges": [
+      {
+        "charge": "timur-rings",
+        "tincture": "argent"
+      }
+    ],
+    "source": "Timur's three rings, as Clavijo saw them on his seal and coins (1404)"
   }
 }

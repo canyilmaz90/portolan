@@ -7,18 +7,13 @@
   "playable": false,
   "overlord": "japan",
   "flag": {
-    "field": "#9627a5",
-    "ordinary": {
-      "kind": "chevron",
-      "color": "#f4efe0"
-    },
-    "charge": {
-      "icon": "falcon-moon",
-      "color": "#1c1c28"
-    },
-    "parted": {
-      "kind": "bend",
-      "color": "#2c6b24"
-    }
+    "field": "#8f259d",
+    "charges": [
+      {
+        "charge": "nanbu-tsuru",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: a crane mon; the Andō's own isn't certain"
   }
 }

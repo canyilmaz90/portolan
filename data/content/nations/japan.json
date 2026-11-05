@@ -6,14 +6,13 @@
   "capital": "yamashiro",
   "playable": true,
   "flag": {
-    "field": "#f4f0e0",
-    "ordinary": {
-      "kind": "bordure",
-      "color": "#b3202a"
-    },
-    "charge": {
-      "icon": "sun",
-      "color": "#b3202a"
-    }
+    "field": "argent",
+    "charges": [
+      {
+        "charge": "kiri",
+        "tincture": "sable"
+      }
+    ],
+    "source": "The paulownia (go-shichi no kiri), the crest the Ashikaga shoguns bore"
   }
 }

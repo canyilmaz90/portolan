@@ -181,7 +181,6 @@ pub fn tiny() -> World {
                 id: id.into(),
                 name: name_of(id),
                 color: [100, 50, 50],
-                flag: None,
                 capital: county(capital),
                 overlord: overlord.map(nation),
                 playable: overlord.is_none(),

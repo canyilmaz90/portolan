@@ -7,14 +7,13 @@
   "playable": false,
   "overlord": "japan",
   "flag": {
-    "field": "#309acf",
-    "ordinary": {
-      "kind": "saltire",
-      "color": "#f4efe0"
-    },
-    "charge": {
-      "icon": "butterfly",
-      "color": "#1c1c28"
-    }
+    "field": "#25759d",
+    "charges": [
+      {
+        "charge": "mon-hikiryo",
+        "tincture": "argent"
+      }
+    ],
+    "source": "the Imagawa's mon (family crest); the banner's colour is the game's"
   }
 }

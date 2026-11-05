@@ -6,14 +6,13 @@
   "capital": "siguiri",
   "playable": true,
   "flag": {
-    "field": "#f2c12e",
-    "parted": {
-      "kind": "pale",
-      "color": "#2e7d32"
-    },
-    "charge": {
-      "icon": "lion",
-      "color": "#b71c1c"
-    }
+    "field": "or",
+    "charges": [
+      {
+        "charge": "lion-passant",
+        "tincture": "sable"
+      }
+    ],
+    "source": "devised: Sundiata Keita, the lion of Manden"
   }
 }

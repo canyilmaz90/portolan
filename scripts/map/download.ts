@@ -1,6 +1,7 @@
 // Download sources into data/raw/ (gitignored), verify checksums, unzip archives.
 // Usage: npm run map:download                (Natural Earth vectors: scripts/map/sources.json)
 //        npm run terrain:download            (rasters: scripts/terrain/sources.json)
+//        npm run flags:download              (the banners' heraldic figures: data/flags/charges.json)
 
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
@@ -18,15 +19,30 @@ interface Source {
 
 const sha256 = (buf: Uint8Array): string => createHash("sha256").update(buf).digest("hex");
 
+/** Fetches with a User-Agent that says who asks (Wikimedia wants one), waiting and trying again when told to slow
+ * down (HTTP 429) or when a server stumbles. */
+async function fetchPolitely(url: string): Promise<Response> {
+  for (let attempt = 0; ; attempt++) {
+    const res = await fetch(url, { headers: { "User-Agent": "Portolan/0.1 (a grand strategy game; asset download)" } });
+    if (res.ok) return res;
+    if ((res.status === 429 || res.status >= 500) && attempt < 6) {
+      await new Promise((r) => setTimeout(r, 4000 * (attempt + 1)));
+      continue;
+    }
+    throw new Error(`${url}: HTTP ${res.status}`);
+  }
+}
+
 const [sources, dir] = process.argv.length > 3 ? [resolve(process.argv[2]!), resolve(process.argv[3]!)] : [SOURCES, RAW_DIR];
 mkdirSync(dir, { recursive: true });
 for (const source of JSON.parse(readFileSync(sources, "utf8")) as Source[]) {
+  // Entries with no address are made here (data/flags/charges.json's drawn figures).
+  if (!source.url) continue;
   const archive = source.url.endsWith(".zip");
   const file = join(dir, source.file ?? (archive ? `${source.name}.zip` : basename(source.url)));
   if (!existsSync(file) || sha256(readFileSync(file)) !== source.sha256) {
     console.log(`downloading ${source.url}`);
-    const res = await fetch(source.url);
-    if (!res.ok) throw new Error(`${source.url}: HTTP ${res.status}`);
+    const res = await fetchPolitely(source.url);
     const data = new Uint8Array(await res.arrayBuffer());
     const actual = sha256(data);
     if (actual !== source.sha256) {

@@ -5,12 +5,15 @@
   "color": "#d6322e",
   "capital": "florence",
   "overlord": "hre",
+  "playable": false,
   "flag": {
-    "field": "#f5f0e6",
-    "charge": {
-      "icon": "fleur-de-lys",
-      "color": "#c4161c"
-    }
-  },
-  "playable": false
+    "field": "argent",
+    "charges": [
+      {
+        "charge": "fleur-florence",
+        "tincture": "gules"
+      }
+    ],
+    "source": "Florence: argent, the lily (giglio) gules"
+  }
 }

@@ -1,0 +1,80 @@
+[
+ {
+  "name": "paper",
+  "url": "https://ambientcg.com/get?file=Paper003_1K-JPG.zip",
+  "sha256": "90b44da4c960ba044b37c26713c50ef1986687a522f1bbe847aeb9b471409040",
+  "title": "Paper003",
+  "page": "https://ambientcg.com/view?id=Paper003",
+  "author": "ambientCG (Lennart Demes)",
+  "license": "CC0"
+ },
+ {
+  "name": "leather",
+  "url": "https://ambientcg.com/get?file=Leather037_1K-JPG.zip",
+  "sha256": "7ec86a1e5e4a1a8ddf1db9bf999dd3f495eaa109b72406d7ff2eb65f1b6775fc",
+  "title": "Leather037",
+  "page": "https://ambientcg.com/view?id=Leather037",
+  "author": "ambientCG (Lennart Demes)",
+  "license": "CC0"
+ },
+ {
+  "name": "corner",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Corner_Ornament_Black_Up_Left.svg",
+  "sha256": "d4c76b8bf7e900e186d05f189d707112fbf2ff79ef5647caefeace4862eecd3a",
+  "file": "corner.svg",
+  "title": "Corner Ornament Black Up Left.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Corner_Ornament_Black_Up_Left.svg",
+  "author": "unknown: antique ornament",
+  "license": "CC0"
+ },
+ {
+  "name": "astrolabe",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Chaucer_Astrolabe_%28Plate_I%29.svg",
+  "sha256": "769a97a463a84d8988ccfc933d05fc21bb40225f74d8c75423f22adeb9e81346",
+  "file": "astrolabe.svg",
+  "title": "Chaucer Astrolabe (Plate I).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Chaucer_Astrolabe_%28Plate_I%29.svg",
+  "author": "Inductiveload",
+  "license": "Public domain"
+ },
+ {
+  "name": "rete",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Astrolabe_rete_icon.svg",
+  "sha256": "57e1c03f66843577a0b5b383fbb0b9db2a39ae4c1df3101283632342c9bac7c6",
+  "file": "rete.svg",
+  "title": "Astrolabe rete icon.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Astrolabe_rete_icon.svg",
+  "author": "Ulugh",
+  "license": "CC0"
+ },
+ {
+  "name": "alidade",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Astrolabe_alidade_icon.svg",
+  "sha256": "b856dc2921fbf7a3588ba8ff76775814477bb04ae3e4b2cc2b9bc3575b070115",
+  "file": "alidade.svg",
+  "title": "Astrolabe alidade icon.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Astrolabe_alidade_icon.svg",
+  "author": "Ulugh",
+  "license": "CC0"
+ },
+ {
+  "name": "rose",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/WInd_Rose_Aguiar.svg",
+  "sha256": "e34e044cb5c5f7a1810eb11583fa8b924d993011531d93834f89d895b3c14327",
+  "file": "rose.svg",
+  "title": "WInd Rose Aguiar.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:WInd_Rose_Aguiar.svg",
+  "author": "Alvesgaspar",
+  "license": "CC BY 2.5"
+ },
+ {
+  "name": "painting",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/San_Romano_Battle_%28Paolo_Uccello%2C_London%29_01.jpg/3840px-San_Romano_Battle_%28Paolo_Uccello%2C_London%29_01.jpg",
+  "sha256": "b99b47fc8e2c71314817901602d2a2c2221c9e10b999d49c02148dab23cb5012",
+  "file": "painting.jpg",
+  "title": "San Romano Battle (Paolo Uccello, London) 01.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:San_Romano_Battle_%28Paolo_Uccello%2C_London%29_01.jpg",
+  "author": "Paolo Uccello",
+  "license": "Public domain"
+ }
+]

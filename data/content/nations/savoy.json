@@ -7,10 +7,13 @@
   "overlord": "hre",
   "playable": false,
   "flag": {
-    "field": "#c0392b",
-    "ordinary": {
-      "kind": "cross",
-      "color": "#f4f1e8"
-    }
+    "field": "gules",
+    "ordinaries": [
+      {
+        "kind": "cross",
+        "tincture": "argent"
+      }
+    ],
+    "source": "Savoy: gules, a cross argent"
   }
 }
