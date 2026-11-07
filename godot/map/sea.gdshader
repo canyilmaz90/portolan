@@ -1,7 +1,8 @@
 // The flat maps' water (political and resources modes): one quad spanning the map three times over for the wrap,
 // under the counties' fills (fill.gdshader), which cover the land. The land's earthy rim goes on under the water as a
-// sandy shallow, then clear coastal water, the shelf and the deep, by depth; up close, a few faint water lines follow
-// the coast, as engravers drew them. Lakes, holes in the fills, take the shallow colors.
+// sandy shallow, then clear coastal water, the shelf and the deep, by depth; the land casts a soft shadow away from
+// the sun; up close, a few faint water lines follow the coast, as engravers drew them. Lakes, holes in the fills,
+// stay clear.
 shader_type spatial;
 render_mode unshaded, cull_disabled, fog_disabled, depth_test_disabled, blend_mix;
 
@@ -12,13 +13,17 @@ uniform sampler2D coast_map : filter_linear_mipmap, repeat_enable;
 // The terrain's tiling noise, NOISE_PX map pixels across.
 uniform sampler2D noise_map : filter_linear_mipmap, repeat_enable;
 uniform vec2 map_size = vec2(8192.0, 4096.0);
-uniform vec3 shallows : source_color = vec3(0.52, 0.47, 0.36);
+uniform vec3 shallows : source_color = vec3(0.68, 0.66, 0.53);
+// How strongly the earth shows under the shallows, and how dark the land's shadow falls on the water.
+uniform float shallow_tint = 0.6;
+uniform float land_shadow = 0.18;
 uniform vec3 coastal : source_color = vec3(0.5, 0.68, 0.71);
 uniform vec3 shelf : source_color = vec3(0.43, 0.6, 0.66);
 uniform vec3 deep : source_color = vec3(0.27, 0.42, 0.53);
 uniform vec3 water_line : source_color = vec3(0.22, 0.36, 0.45);
 
 const float NOISE_PX = 48.0;
+const vec3 SUN = vec3(-0.55, 0.68, -0.48);
 
 varying vec2 map_xz;
 
@@ -66,7 +71,12 @@ void fragment() {
 	float wide = 0.25 * (textureLod(coast_map, uv + vec2(o.x, o.y), 4.0).r + textureLod(coast_map, uv + vec2(-o.x, o.y), 4.0).r
 		+ textureLod(coast_map, uv + vec2(o.x, -o.y), 4.0).r + textureLod(coast_map, uv - o, 4.0).r);
 	float lake = smoothstep(1.0, 4.0, (wide * 255.0 - 128.0) / 8.0);
-	color = mix(color, shallows, (0.9 - 0.65 * lake) * exp(-2.0 * shore / max(0.6, 6.0 * footprint)));
+	color = mix(color, shallows, shallow_tint * (1.0 - 0.7 * lake) * exp(-2.5 * shore / max(0.4, 4.0 * footprint)));
+	// The land's shadow on the water, down from the sun: land a short way toward the sun darkens the water here.
+	float reach = max(0.25, 2.5 * footprint);
+	vec2 toward = map_xz + normalize(SUN.xz) * reach;
+	float land_there = smoothstep(0.0, 0.3, (texture(coast_map, vec2(toward.x / map_size.x, clamp(toward.y / map_size.y, 0.0, 1.0))).r * 255.0 - 128.0) / 8.0);
+	color *= 1.0 - land_shadow * land_there * exp(-1.5 * shore / reach) * (1.0 - smoothstep(2.0, 4.0, footprint));
 
 	// Water lines up close: three, further apart and fainter outward, each about a screen pixel thick.
 	if (near > 0.0) {
