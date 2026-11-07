@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "venice",
   "name": "Republic of Venice",
-  "color": "#8e2a4f",
+  "color": "#7d1775",
   "capital": "venice",
   "playable": true,
   "government": {

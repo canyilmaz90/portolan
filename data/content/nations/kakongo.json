@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "kakongo",
   "name": "Kingdom of Kakongo",
-  "color": "#6a5fc0",
+  "color": "#b889ff",
   "capital": "kakongo",
   "playable": false,
   "overlord": "kongo",

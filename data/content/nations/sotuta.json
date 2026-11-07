@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "sotuta",
   "name": "Sotuta (Cocom)",
-  "color": "#a23b72",
+  "color": "#db6ec5",
   "capital": "sotuta",
   "playable": false,
   "government": {

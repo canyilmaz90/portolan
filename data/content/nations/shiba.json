@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "shiba",
   "name": "Shiba",
-  "color": "#5230cf",
+  "color": "#e25b4f",
   "capital": "owari",
   "playable": false,
   "overlord": "japan",

@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "ogasawara",
   "name": "Ogasawara",
-  "color": "#8730cf",
+  "color": "#1abb6b",
   "capital": "chushin",
   "playable": false,
   "overlord": "japan",

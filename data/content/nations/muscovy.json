@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "muscovy",
   "name": "Grand Principality of Moscow",
-  "color": "#3b8ea5",
+  "color": "#2490aa",
   "capital": "moscow",
   "playable": true,
   "government": {

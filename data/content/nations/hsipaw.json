@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "hsipaw",
   "name": "Shan State of Hsipaw",
-  "color": "#8a9a2a",
+  "color": "#30aa4d",
   "capital": "hsipaw",
   "playable": false,
   "government": {

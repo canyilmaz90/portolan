@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "lucca",
   "name": "Republic of Lucca",
-  "color": "#8fbf2a",
+  "color": "#fe9e11",
   "capital": "lucca",
   "overlord": "hre",
   "playable": false,

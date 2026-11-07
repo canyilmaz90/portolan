@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "shaki",
   "name": "Principality of Shaki",
-  "color": "#8b6b2e",
+  "color": "#674900",
   "capital": "sheki",
   "playable": false,
   "government": {

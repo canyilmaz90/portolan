@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "kara-del",
   "name": "Kara Del (Hami)",
-  "color": "#c2487a",
+  "color": "#cd5ea6",
   "capital": "hami",
   "overlord": "ming",
   "playable": false,

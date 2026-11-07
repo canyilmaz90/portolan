@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "gajapatis",
   "name": "Gajapati Kingdom of Orissa",
-  "color": "#b83232",
+  "color": "#e370c0",
   "capital": "cuttack",
   "playable": false,
   "government": {

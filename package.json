@@ -25,6 +25,7 @@
     "content:check": "cargo run -q --release -p portolan-content -- check && node scripts/content/check.ts",
     "content:schemas": "cargo run -q --release -p portolan-content -- schemas",
     "content:icons": "node scripts/content/icons.ts",
+    "content:colors": "node scripts/content/colors.ts",
     "flags:download": "node scripts/map/download.ts data/flags/charges.json data/raw/flags",
     "flags:build": "node scripts/flags/build.ts",
     "ui:download": "node scripts/map/download.ts data/ui/sources.json data/raw/ui",

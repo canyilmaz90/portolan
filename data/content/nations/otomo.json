@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "otomo",
   "name": "Ōtomo",
-  "color": "#a730cf",
+  "color": "#2e3da8",
   "capital": "bungo",
   "playable": false,
   "overlord": "japan",

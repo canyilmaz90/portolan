@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "courland-bishopric",
   "name": "Bishopric of Courland",
-  "color": "#6f7a3f",
+  "color": "#745e42",
   "capital": "piltene",
   "playable": false,
   "government": {

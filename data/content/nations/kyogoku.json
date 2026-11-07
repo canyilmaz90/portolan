@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "kyogoku",
   "name": "Kyōgoku",
-  "color": "#cf30a0",
+  "color": "#3492f4",
   "capital": "izumo",
   "playable": false,
   "overlord": "japan",

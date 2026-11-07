@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "austria",
   "name": "Archduchy of Austria",
-  "color": "#c8102e",
+  "color": "#fa6f6f",
   "capital": "vienna",
   "playable": false,
   "overlord": "hre",

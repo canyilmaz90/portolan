@@ -1,7 +1,7 @@
 // The flat maps' land (political and resources modes): each county's shape filled flat, from the same shapes as the
 // borders (world_map.gd), so colors and borders meet exactly at every zoom. CUSTOM0.x is the county's number.
 // - political: its holder's color washed over the portolan chart's vellum (the map's own color, which unheld land
-//   keeps), a subject paler, the selected nation, province and hovered province lit;
+//   keeps), a subject paler; what's picked washed stronger (map.gdshaderinc's county_color);
 // - resources: the color of its chief resource, or a pale ground where it has none.
 // Occupied land is striped in its occupier's color, and land the selected army can't march to is dimmed.
 // The land rises from the sea: its edge shaded as a slope to the sun or away (the sea takes its shadow, sea.gdshader),
@@ -35,7 +35,7 @@ uniform float relief_scale = 0.006;
 // The political map's paper, uneven, and how strongly a holder's color is washed over it.
 uniform vec3 vellum : source_color = vec3(0.92, 0.86, 0.72);
 uniform vec3 aged : source_color = vec3(0.84, 0.74, 0.56);
-uniform float wash = 0.5;
+uniform float wash = 0.6;
 
 const vec3 SUN = vec3(-0.55, 0.68, -0.48);
 const float NOISE_PX = 48.0;
@@ -67,8 +67,7 @@ void fragment() {
 	vec3 paper = mix(vellum, aged, smoothstep(0.3, 0.8, tone) * 0.5);
 	vec3 color;
 	if (political) {
-		int holder = holder_of(county);
-		color = holder == 0 ? paper : mix(paper, county_color(county), wash);
+		color = county_color(county, paper, wash);
 	} else {
 		int chief = chief_resource_of(county);
 		color = chief == 0 ? no_resource : texelFetch(resource_colors, ivec2(chief, 0), 0).rgb;

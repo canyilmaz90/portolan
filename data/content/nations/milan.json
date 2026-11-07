@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "milan",
   "name": "Duchy of Milan",
-  "color": "#d17a3a",
+  "color": "#5d8dfa",
   "capital": "milan",
   "overlord": "hre",
   "playable": false,

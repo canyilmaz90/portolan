@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "mamluks",
   "name": "Mamluk Sultanate",
-  "color": "#b5835a",
+  "color": "#c27b5b",
   "capital": "cairo",
   "playable": true,
   "government": {

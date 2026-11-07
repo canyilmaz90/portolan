@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "air",
   "name": "Sultanate of Aïr",
-  "color": "#bc6c25",
+  "color": "#c58626",
   "capital": "air",
   "playable": false,
   "government": {

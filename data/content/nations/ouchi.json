@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "ouchi",
   "name": "Ōuchi",
-  "color": "#5ba527",
+  "color": "#81cb55",
   "capital": "suo",
   "playable": false,
   "overlord": "japan",

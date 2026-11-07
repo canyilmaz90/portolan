@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "ashina",
   "name": "Ashina",
-  "color": "#3130cf",
+  "color": "#602a98",
   "capital": "aizu",
   "playable": false,
   "overlord": "japan",

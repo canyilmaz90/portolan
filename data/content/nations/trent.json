@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "trent",
   "name": "Prince-Bishopric of Trent",
-  "color": "#006d77",
+  "color": "#3eaf4e",
   "capital": "trento",
   "overlord": "hre",
   "playable": false,

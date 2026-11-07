@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "mazandaran",
   "name": "Mar'ashi Mazandaran",
-  "color": "#7a8f2a",
+  "color": "#d4b180",
   "capital": "sari",
   "overlord": "aq-qoyunlu",
   "playable": false,

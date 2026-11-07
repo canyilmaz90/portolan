@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "uesugi",
   "name": "Yamanouchi Uesugi",
-  "color": "#2795a5",
+  "color": "#36b5fe",
   "capital": "joetsu",
   "playable": false,
   "overlord": "japan",

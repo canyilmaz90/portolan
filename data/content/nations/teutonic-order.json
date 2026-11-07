@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "teutonic-order",
   "name": "State of the Teutonic Order",
-  "color": "#1f3a5f",
+  "color": "#303da8",
   "capital": "kaliningrad",
   "overlord": "poland",
   "playable": false,

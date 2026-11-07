@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "pattani",
   "name": "Sultanate of Pattani",
-  "color": "#2e8b57",
+  "color": "#83ac0d",
   "capital": "pattani",
   "playable": false,
   "government": {

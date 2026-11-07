@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "genoa",
   "name": "Republic of Genoa",
-  "color": "#1d8fc9",
+  "color": "#5ed476",
   "capital": "genoa",
   "overlord": "hre",
   "playable": false,

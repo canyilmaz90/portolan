@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "rokkaku",
   "name": "Rokkaku",
-  "color": "#a5279a",
+  "color": "#285b09",
   "capital": "omi",
   "playable": false,
   "overlord": "japan",

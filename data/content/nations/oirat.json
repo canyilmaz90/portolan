@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "oirat",
   "name": "Oirat Confederation",
-  "color": "#8a5f3f",
+  "color": "#65461a",
   "capital": "khovd",
   "playable": false,
   "government": {

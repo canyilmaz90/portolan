@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "khandesh",
   "name": "Khandesh Sultanate",
-  "color": "#9acd32",
+  "color": "#73d267",
   "capital": "burhanpur",
   "playable": false,
   "government": {

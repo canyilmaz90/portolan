@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "mohnyin",
   "name": "Shan State of Mohnyin",
-  "color": "#b04fa0",
+  "color": "#c461b3",
   "capital": "mohnyin",
   "playable": false,
   "government": {

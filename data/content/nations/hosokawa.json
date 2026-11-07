@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "hosokawa",
   "name": "Hosokawa",
-  "color": "#a7cf30",
+  "color": "#49d682",
   "capital": "sanuki",
   "playable": false,
   "overlord": "japan",

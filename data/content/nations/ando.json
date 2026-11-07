@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "ando",
   "name": "Andō",
-  "color": "#9627a5",
+  "color": "#818aff",
   "capital": "akita",
   "playable": false,
   "overlord": "japan",

@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "saluzzo",
   "name": "Marquisate of Saluzzo",
-  "color": "#0b6e4f",
+  "color": "#3e92f6",
   "capital": "saluzzo",
   "overlord": "hre",
   "playable": false,

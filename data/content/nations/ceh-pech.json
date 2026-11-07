@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "ceh-pech",
   "name": "Ceh Pech",
-  "color": "#e07a3f",
+  "color": "#ea7324",
   "capital": "ceh-pech",
   "playable": false,
   "government": {

@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "akamatsu",
   "name": "Akamatsu",
-  "color": "#7230cf",
+  "color": "#329afa",
   "capital": "harima",
   "playable": false,
   "overlord": "japan",

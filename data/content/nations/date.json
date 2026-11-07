@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "date",
   "name": "Date",
-  "color": "#a54c27",
+  "color": "#ec7e03",
   "capital": "okitama",
   "playable": false,
   "overlord": "japan",

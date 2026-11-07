@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "canpech",
   "name": "Canpech",
-  "color": "#3b6ea5",
+  "color": "#2d91f2",
   "capital": "canpech",
   "playable": false,
   "government": {

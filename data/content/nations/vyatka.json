@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "vyatka",
   "name": "Vyatka Land",
-  "color": "#7a5a3a",
+  "color": "#875416",
   "capital": "kirov",
   "playable": false,
   "government": {

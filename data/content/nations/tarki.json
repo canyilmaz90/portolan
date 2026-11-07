@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "tarki",
   "name": "Shamkhalate of Tarki",
-  "color": "#8a6aa0",
+  "color": "#6b6bcf",
   "capital": "tarki",
   "playable": false,
   "government": {

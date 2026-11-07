@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "kathiri",
   "name": "Kathiri Sultanate",
-  "color": "#b04a4a",
+  "color": "#be51a4",
   "capital": "seiyun",
   "overlord": "tahirids",
   "playable": false,

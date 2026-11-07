@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "koga-kubo",
   "name": "Koga Kubō",
-  "color": "#4ba527",
+  "color": "#48d683",
   "capital": "koga",
   "playable": false,
   "overlord": "japan",

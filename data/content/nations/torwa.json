@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "torwa",
   "name": "Torwa State of Butua",
-  "color": "#c9803a",
+  "color": "#f1844d",
   "capital": "matabeleland-south",
   "playable": false,
   "government": {

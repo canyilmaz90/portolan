@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "mahra",
   "name": "Mahra Sultanate",
-  "color": "#4a6fb0",
+  "color": "#1cc477",
   "capital": "al-mahrah",
   "overlord": "tahirids",
   "playable": false,

@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "bunyoro-kitara",
   "name": "Bunyoro-Kitara",
-  "color": "#8a5a3a",
+  "color": "#6e6848",
   "capital": "bunyoro",
   "playable": false,
   "government": {

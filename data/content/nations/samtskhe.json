@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "samtskhe",
   "name": "Samtskhe-Saatabago",
-  "color": "#0f8b8d",
+  "color": "#658ec5",
   "capital": "samtskhe",
   "playable": false,
   "government": {

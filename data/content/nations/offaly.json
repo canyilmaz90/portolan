@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "offaly",
   "name": "Lordship of Offaly",
-  "color": "#c08a3a",
+  "color": "#acc62c",
   "capital": "offaly",
   "playable": false,
   "government": {

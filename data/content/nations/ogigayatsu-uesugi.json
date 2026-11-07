@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "ogigayatsu-uesugi",
   "name": "Ōgigayatsu Uesugi",
-  "color": "#cf308c",
+  "color": "#f89090",
   "capital": "edo",
   "playable": false,
   "overlord": "japan",

@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "swiss",
   "name": "Swiss Confederacy",
-  "color": "#0b8a8a",
+  "color": "#2acd97",
   "capital": "bern",
   "playable": false,
   "overlord": "hre",

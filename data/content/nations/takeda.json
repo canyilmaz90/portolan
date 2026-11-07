@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "takeda",
   "name": "Takeda",
-  "color": "#31a527",
+  "color": "#792d54",
   "capital": "kai",
   "playable": false,
   "overlord": "japan",

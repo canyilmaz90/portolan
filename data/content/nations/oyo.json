@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "oyo",
   "name": "Oyo Empire",
-  "color": "#3a5ac0",
+  "color": "#2a89e5",
   "capital": "oyo",
   "playable": false,
   "government": {

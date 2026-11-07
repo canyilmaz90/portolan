@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "clanricarde",
   "name": "Lordship of Clanricarde",
-  "color": "#9b6bc4",
+  "color": "#c38df1",
   "capital": "galway",
   "playable": false,
   "overlord": "england",

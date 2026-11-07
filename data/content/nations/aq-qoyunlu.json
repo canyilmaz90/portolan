@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "aq-qoyunlu",
   "name": "Aq Qoyunlu",
-  "color": "#c9c27a",
+  "color": "#90cc63",
   "capital": "tabriz",
   "playable": true,
   "government": {

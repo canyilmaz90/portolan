@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "yamana",
   "name": "Yamana",
-  "color": "#27a5a5",
+  "color": "#fb7081",
   "capital": "inaba",
   "playable": false,
   "overlord": "japan",

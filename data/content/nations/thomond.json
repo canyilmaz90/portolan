@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "thomond",
   "name": "Kingdom of Thomond",
-  "color": "#e0d040",
+  "color": "#34af53",
   "capital": "clare",
   "playable": false,
   "government": {

@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "montferrat",
   "name": "Marquisate of Montferrat",
-  "color": "#6a3d9a",
+  "color": "#525004",
   "capital": "casale-monferrato",
   "overlord": "hre",
   "playable": false,

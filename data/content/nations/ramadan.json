@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "ramadan",
   "name": "Ramadanid Beylik",
-  "color": "#e07b00",
+  "color": "#f58e2a",
   "capital": "adana",
   "overlord": "mamluks",
   "playable": false,

@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "multan",
   "name": "Langah Sultanate of Multan",
-  "color": "#c0773a",
+  "color": "#ac6526",
   "capital": "multan",
   "playable": false,
   "government": {

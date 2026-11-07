@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "florence",
   "name": "Republic of Florence",
-  "color": "#d6322e",
+  "color": "#822c26",
   "capital": "florence",
   "overlord": "hre",
   "playable": false,

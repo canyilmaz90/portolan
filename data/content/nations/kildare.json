@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "kildare",
   "name": "Earldom of Kildare",
-  "color": "#e07a9a",
+  "color": "#f488c6",
   "capital": "kildare",
   "overlord": "england",
   "playable": false,

@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "ferrara",
   "name": "Duchy of Ferrara",
-  "color": "#2f3f9f",
+  "color": "#5d76db",
   "capital": "ferrara",
   "playable": false,
   "government": {

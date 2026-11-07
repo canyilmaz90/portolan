@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "lan-xang",
   "name": "Kingdom of Lan Xang",
-  "color": "#8b4a2b",
+  "color": "#57661c",
   "capital": "luang-prabang",
   "playable": false,
   "government": {

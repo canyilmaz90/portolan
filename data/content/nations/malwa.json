@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "malwa",
   "name": "Malwa Sultanate",
-  "color": "#2f80c0",
+  "color": "#4393d4",
   "capital": "dhar",
   "playable": true,
   "government": {

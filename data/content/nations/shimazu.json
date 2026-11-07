@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "shimazu",
   "name": "Shimazu",
-  "color": "#a0a527",
+  "color": "#81af1e",
   "capital": "satsuma",
   "playable": false,
   "overlord": "japan",

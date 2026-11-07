@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "brittany",
   "name": "Duchy of Brittany",
-  "color": "#2a2a2a",
+  "color": "#a31e13",
   "capital": "nantes",
   "playable": false,
   "government": {

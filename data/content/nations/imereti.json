@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "imereti",
   "name": "Kingdom of Imereti",
-  "color": "#8a4fb0",
+  "color": "#672b8a",
   "capital": "imereti",
   "playable": false,
   "government": {

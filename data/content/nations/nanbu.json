@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "nanbu",
   "name": "Nanbu",
-  "color": "#30cf8d",
+  "color": "#23d891",
   "capital": "morioka",
   "playable": false,
   "overlord": "japan",

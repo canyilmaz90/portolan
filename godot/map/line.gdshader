@@ -33,6 +33,9 @@ uniform float selected_band_width = 7.0;
 uniform float band_scale = 2.2;
 uniform float band_min = 2.0;
 uniform float band_max = 5.0;
+// Every line and band widens as the view closes in, up to this many times its width at the closest zoom, so borders
+// keep their weight against the land they cross.
+uniform float close_widening = 2.4;
 // Distance from the line's middle in screen pixels (positive on the plus side), its half width and color, and the
 // bands on each side: outer and inner (rgb, alpha; alpha 0 for none) and where each ends (screen pixels from the
 // line).
@@ -53,7 +56,7 @@ vec3 deepen(vec3 c) {
 }
 
 // The bands on a county's side of a line with `other` (0 for water), `unit` screen pixels being a band's width.
-void bands(int county, int other, float unit, out vec4 outer, out vec4 inner, out vec2 ends) {
+void bands(int county, int other, float unit, float grow, out vec4 outer, out vec4 inner, out vec2 ends) {
 	outer = vec4(0.0);
 	inner = vec4(0.0);
 	ends = vec2(0.0);
@@ -81,10 +84,10 @@ void bands(int county, int other, float unit, out vec4 outer, out vec4 inner, ou
 		}
 	} else if (lit) {
 		outer = vec4(gold, 0.55);
-		ends = vec2(selected_band_width);
+		ends = vec2(selected_band_width * grow);
 	} else if (overlord != 0) {
 		outer = vec4(color_of(overlord), 0.9);
-		ends = vec2(band_width);
+		ends = vec2(band_width * grow);
 	}
 }
 
@@ -98,6 +101,7 @@ void vertex() {
 	// County and province borders fade out as they shrink on screen.
 	float county_fade = 1.0 - smoothstep(0.35, 0.7, map_px);
 	float province_fade = 1.0 - smoothstep(1.2, 2.5, map_px);
+	float grow = mix(1.0, close_widening, 1.0 - smoothstep(0.03, 0.6, map_px));
 
 	int hp = plus == 0 ? 0 : holder_of(plus);
 	int hm = minus == 0 ? 0 : holder_of(minus);
@@ -146,20 +150,20 @@ void vertex() {
 		line_color = vec4(gold, 0.9);
 	}
 
-	float unit = clamp(band_scale * inversesqrt(map_px), band_min, band_max);
+	float unit = clamp(band_scale * inversesqrt(map_px), band_min, band_max) * mix(1.0, grow, 0.6);
 	// Varyings can't be out parameters.
 	vec4 outer;
 	vec4 inner;
 	vec2 ends;
-	bands(plus, minus, unit, outer, inner, ends);
+	bands(plus, minus, unit, grow, outer, inner, ends);
 	plus_outer = outer;
 	plus_inner = inner;
 	plus_ends = ends;
-	bands(minus, plus, unit, outer, inner, ends);
+	bands(minus, plus, unit, grow, outer, inner, ends);
 	minus_outer = outer;
 	minus_inner = inner;
 	minus_ends = ends;
-	half_width = 0.5 * width;
+	half_width = 0.5 * width * grow;
 	// This vertex's side: even vertices are pushed to the plus side. One more pixel past the line or bands for a soft
 	// edge.
 	bool plus_side = VERTEX_ID % 2 == 0;

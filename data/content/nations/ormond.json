@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "ormond",
   "name": "Earldom of Ormond",
-  "color": "#6e3b2a",
+  "color": "#684417",
   "capital": "kilkenny",
   "overlord": "england",
   "playable": false,

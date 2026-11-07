@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "imagawa",
   "name": "Imagawa",
-  "color": "#309acf",
+  "color": "#50a6fb",
   "capital": "suruga",
   "playable": false,
   "overlord": "japan",

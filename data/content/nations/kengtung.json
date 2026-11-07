@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "kengtung",
   "name": "Shan State of Kengtung",
-  "color": "#1d3f6e",
+  "color": "#a14a97",
   "capital": "kengtung",
   "overlord": "lan-na",
   "playable": false,

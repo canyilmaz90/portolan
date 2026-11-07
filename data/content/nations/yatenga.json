@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "yatenga",
   "name": "Mossi Kingdom of Yatenga",
-  "color": "#6b4423",
+  "color": "#365a1b",
   "capital": "yatenga",
   "playable": false,
   "government": {

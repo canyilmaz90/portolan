@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "katsina",
   "name": "Kingdom of Katsina",
-  "color": "#f4a261",
+  "color": "#fd94a0",
   "capital": "katsina",
   "playable": false,
   "government": {

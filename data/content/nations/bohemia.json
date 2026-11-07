@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "bohemia",
   "name": "Kingdom of Bohemia",
-  "color": "#c8a46a",
+  "color": "#7bd060",
   "capital": "prague",
   "playable": false,
   "overlord": "hre",

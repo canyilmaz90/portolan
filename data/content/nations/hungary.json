@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "hungary",
   "name": "Kingdom of Hungary",
-  "color": "#c0603a",
+  "color": "#d14c45",
   "capital": "budapest",
   "playable": true,
   "government": {

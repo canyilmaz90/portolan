@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "aru",
   "name": "Kingdom of Aru",
-  "color": "#6d4c41",
+  "color": "#2d632f",
   "capital": "medan",
   "playable": false,
   "government": {

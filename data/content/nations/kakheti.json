@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "kakheti",
   "name": "Kingdom of Kakheti",
-  "color": "#e6a817",
+  "color": "#a08f49",
   "capital": "kakheti",
   "playable": false,
   "government": {

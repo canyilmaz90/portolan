@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "toki",
   "name": "Toki",
-  "color": "#a56627",
+  "color": "#5a9bf6",
   "capital": "mino",
   "playable": false,
   "overlord": "japan",

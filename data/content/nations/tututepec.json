@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "tututepec",
   "name": "Kingdom of Tututepec",
-  "color": "#2e86ab",
+  "color": "#5693c6",
   "capital": "tututepec",
   "playable": false,
   "government": {

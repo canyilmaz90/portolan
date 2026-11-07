@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "hatakeyama",
   "name": "Hatakeyama",
-  "color": "#27a537",
+  "color": "#f36a65",
   "capital": "kii",
   "playable": false,
   "overlord": "japan",

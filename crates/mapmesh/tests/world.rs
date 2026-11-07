@@ -199,6 +199,8 @@ fn rivers_run_over_the_land() {
     }
     assert!(rivers.len() > 2000, "{} rivers", rivers.len());
     assert!(land * 100 > all * 95, "{land} of {all} river points on land");
+    // Smoothed, a river has more points, a pair of vertices each; not so many more as to weigh on a phone.
     let tiles = portolan_mapmesh::build_rivers(&rivers, MAP_WIDTH, 1024.0);
-    assert_eq!(tiles.iter().map(|(_, m)| m.positions.len()).sum::<usize>(), 2 * all);
+    let vertices = tiles.iter().map(|(_, m)| m.positions.len()).sum::<usize>();
+    assert!(vertices > 2 * all && vertices < 4 * all, "{vertices} vertices for {all} points");
 }

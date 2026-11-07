@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "mombasa",
   "name": "Sultanate of Mombasa",
-  "color": "#1f5f8f",
+  "color": "#0b5180",
   "capital": "mombasa",
   "playable": false,
   "government": {

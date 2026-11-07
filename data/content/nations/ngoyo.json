@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "ngoyo",
   "name": "Kingdom of Ngoyo",
-  "color": "#c04f8a",
+  "color": "#884635",
   "capital": "ngoyo",
   "playable": false,
   "overlord": "kongo",

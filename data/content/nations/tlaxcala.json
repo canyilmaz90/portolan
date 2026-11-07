@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "tlaxcala",
   "name": "Tlaxcala Confederacy",
-  "color": "#d9822b",
+  "color": "#ed9542",
   "capital": "tlaxcala",
   "playable": false,
   "government": {

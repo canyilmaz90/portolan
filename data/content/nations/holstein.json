@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "holstein",
   "name": "Duchy of Holstein",
-  "color": "#6a994e",
+  "color": "#47b289",
   "capital": "kiel",
   "playable": false,
   "overlord": "hre",

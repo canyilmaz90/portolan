@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "piombino",
   "name": "Lordship of Piombino",
-  "color": "#c9a100",
+  "color": "#a8c732",
   "capital": "piombino",
   "overlord": "hre",
   "playable": false,

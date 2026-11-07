@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "moghulistan",
   "name": "Moghulistan",
-  "color": "#7a45b0",
+  "color": "#b94485",
   "capital": "almaty",
   "playable": false,
   "government": {

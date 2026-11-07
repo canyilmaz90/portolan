@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "gilan",
   "name": "Kar-Kiya Gilan",
-  "color": "#2a9d8f",
+  "color": "#06489c",
   "capital": "lahijan",
   "overlord": "aq-qoyunlu",
   "playable": false,

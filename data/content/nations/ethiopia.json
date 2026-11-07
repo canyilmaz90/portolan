@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "ethiopia",
   "name": "Ethiopian Empire",
-  "color": "#5a8a3a",
+  "color": "#3c8e51",
   "capital": "north-shewa",
   "playable": true,
   "government": {

@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "salzburg",
   "name": "Archbishopric of Salzburg",
-  "color": "#d97706",
+  "color": "#8ace53",
   "capital": "salzburg",
   "playable": false,
   "overlord": "hre",

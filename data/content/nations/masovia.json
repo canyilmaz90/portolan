@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "masovia",
   "name": "Duchy of Masovia",
-  "color": "#e08a5f",
+  "color": "#f67b37",
   "capital": "warsaw",
   "overlord": "poland",
   "playable": false,

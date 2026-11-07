@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "togashi",
   "name": "Togashi",
-  "color": "#7a3fa5",
+  "color": "#49ae48",
   "capital": "kaga",
   "playable": false,
   "overlord": "japan",

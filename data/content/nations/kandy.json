@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "kandy",
   "name": "Hill Country of Kandy",
-  "color": "#6a994e",
+  "color": "#69aa9d",
   "capital": "kandy",
   "overlord": "kotte",
   "playable": false,

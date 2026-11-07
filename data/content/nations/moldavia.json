@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "moldavia",
   "name": "Principality of Moldavia",
-  "color": "#4c6da0",
+  "color": "#486da6",
   "capital": "suceava",
   "overlord": "ottomans",
   "playable": false,

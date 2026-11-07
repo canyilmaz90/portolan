@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "kikuchi",
   "name": "Kikuchi",
-  "color": "#27a561",
+  "color": "#fc8ec6",
   "capital": "kikuchi",
   "playable": false,
   "overlord": "japan",

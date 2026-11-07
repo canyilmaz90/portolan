@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "luxembourg",
   "name": "Duchy of Luxembourg",
-  "color": "#3fa7d6",
+  "color": "#3bc5b9",
   "capital": "luxembourg",
   "playable": false,
   "overlord": "hre",

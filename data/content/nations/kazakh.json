@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "kazakh",
   "name": "Kazakh Khanate",
-  "color": "#1ea4d8",
+  "color": "#5893fe",
   "capital": "zhambyl",
   "playable": false,
   "government": {

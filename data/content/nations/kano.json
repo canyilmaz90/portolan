@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "kano",
   "name": "Kingdom of Kano",
-  "color": "#1b4332",
+  "color": "#058234",
   "capital": "kano",
   "playable": false,
   "government": {
