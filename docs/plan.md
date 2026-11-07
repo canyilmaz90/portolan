@@ -238,6 +238,7 @@ Result (7 November):
 - **Flat maps:** the political and resources modes draw the counties' shapes filled (`map/fill.gdshader`) over a flat sea (`map/sea.gdshader`), with no relief, forests, houses or soldiers; colors and borders meet exactly. They cost a fifth of the terrain's GPU time up close.
 - **The portolan mode is gone,** with the chart's hills, castles and port names; its sheet (`map/chart.gdshader`) is kept for the fog of war.
 - **Content:** Balvi's seat was in Gulbene's land; it's at the town now (the export now lists any seat off its county's land).
+- **Then, the flat maps' look** (the user, on seeing them: "too simple"; they asked for a little more map up close, and for coasts of earth going under the water instead of a black line): the land's rim is earthy and the sea goes on with it as a brown shallow fading into clear water; up close a soft relief, a paper's grain and three water lines along the coast (read as a B-spline of the coast field, so they curve smoothly) come in. From afar the maps stay flat and clean; they still cost about a quarter of the terrain's GPU time.
 
 ## Step 14 (next): The fog of war
 

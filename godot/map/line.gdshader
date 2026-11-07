@@ -18,7 +18,7 @@ render_mode unshaded, cull_disabled, fog_disabled, depth_test_disabled, blend_mi
 #include "res://map/terrain.gdshaderinc"
 
 uniform vec3 border_color : source_color = vec3(0.12, 0.1, 0.09);
-uniform vec3 coast_color : source_color = vec3(0.09, 0.15, 0.22);
+uniform vec3 coast_color : source_color = vec3(0.3, 0.22, 0.14);
 uniform vec3 gold : source_color = vec3(1.0, 0.82, 0.4);
 uniform vec3 light : source_color = vec3(1.0, 0.96, 0.86);
 // Widths in screen pixels.
@@ -111,7 +111,7 @@ void vertex() {
 	if (plus == 0 || minus == 0) {
 		// Coasts and lake shores: drawn on the flat maps, the ground's own shore on the terrain.
 		width = coast_width;
-		line_color = vec4(coast_color, flat_map ? 0.85 : 0.0);
+		line_color = vec4(coast_color, flat_map ? 0.55 : 0.0);
 	} else if (hp != hm) {
 		bool realms = realm_of(hp) != realm_of(hm);
 		width = terrain ? 1.0 : (realms ? realm_width : holder_width);

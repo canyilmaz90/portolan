@@ -27,6 +27,8 @@ var material := ShaderMaterial.new()
 var height_texture: ImageTexture
 var coast_texture: ImageTexture
 var depth_texture: Texture2D
+## The tiling noise the ground's patterns read (the flat maps' grain too).
+var noise_texture: ImageTexture
 ## The coast field's bytes, for placing the chart's port names.
 var coast_bytes: PackedByteArray
 ## Chunks drawn now.
@@ -63,7 +65,8 @@ func load_terrain(map_size: Vector2, lat_top: float) -> void:
 	material.set_shader_parameter("lat_top", lat_top)
 	var noise := Image.create_from_data(NOISE_SIZE, NOISE_SIZE, false, Image.FORMAT_RGBA8, MapMeshes.noise(NOISE_SIZE, 1483))
 	noise.generate_mipmaps()
-	material.set_shader_parameter("noise_map", ImageTexture.create_from_image(noise))
+	noise_texture = ImageTexture.create_from_image(noise)
+	material.set_shader_parameter("noise_map", noise_texture)
 
 	_multimesh.transform_format = MultiMesh.TRANSFORM_3D
 	_multimesh.mesh = _grid()
