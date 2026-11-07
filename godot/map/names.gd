@@ -7,11 +7,9 @@ extends Node3D
 ## fading in from the first to the second, out from the third to the fourth), and the shader hides a name whose
 ## letters are too small or too large on screen. Realms' and provinces' names are placed again when their land
 ## changes: the curves on a thread of the bridge's, the glyphs a few milliseconds a frame, so a batch of conquests
-## doesn't stall the map. On the portolan chart, counties go unnamed and the ports are named instead, as the charts
-## named them: square to the coast and running inland in IM Fell English, the great ones in red (place_ports), in three
-## sizes of letters for three bands of camera heights.
+## doesn't stall the map. The resources map leaves counties unnamed, for their goods' symbols.
 
-enum Kind { REALM, PROVINCE, COUNTY, PORT_FAR, PORT_MID, PORT_NEAR }
+enum Kind { REALM, PROVINCE, COUNTY }
 
 const STYLE := {
 	Kind.REALM: {font = "res://fonts/Cinzel.ttf", weight = 600, spacing = 0.18, fill = 0.55, max_height = 70.0,
@@ -23,25 +21,13 @@ const STYLE := {
 	Kind.COUNTY: {font = "res://fonts/EBGaramond.ttf", weight = 450, spacing = 0.03, fill = 0.45, max_height = 1.4,
 		min_px = 10.0, max_px = 60.0, ink = Color(0.22, 0.16, 0.12), halo_alpha = 0.4,
 		heights = [0.0, 0.0, 120.0, 210.0]},
-	Kind.PORT_FAR: {font = "res://fonts/IMFellEnglish-Italic.ttf", weight = 500, spacing = 0.02, fill = 1.0,
-		max_height = INF, min_px = 7.0, max_px = 60.0, ink = Color(0.2, 0.14, 0.1), halo_alpha = 0.0,
-		heights = [340.0, 420.0, 3000.0, 3600.0], letters = 5.0},
-	Kind.PORT_MID: {font = "res://fonts/IMFellEnglish-Italic.ttf", weight = 500, spacing = 0.02, fill = 1.0,
-		max_height = INF, min_px = 7.0, max_px = 60.0, ink = Color(0.2, 0.14, 0.1), halo_alpha = 0.0,
-		heights = [130.0, 170.0, 340.0, 420.0], letters = 2.0},
-	Kind.PORT_NEAR: {font = "res://fonts/IMFellEnglish-Italic.ttf", weight = 500, spacing = 0.02, fill = 1.0,
-		max_height = INF, min_px = 7.0, max_px = 60.0, ink = Color(0.2, 0.14, 0.1), halo_alpha = 0.0,
-		heights = [0.0, 0.0, 130.0, 170.0], letters = 0.8},
 }
 ## Kinds of names each mode shows (WorldMap.Mode's order).
 const SHOWN := [
 	[Kind.REALM, Kind.PROVINCE, Kind.COUNTY],
 	[Kind.REALM, Kind.PROVINCE, Kind.COUNTY],
-	[Kind.REALM, Kind.PROVINCE, Kind.PORT_FAR, Kind.PORT_MID, Kind.PORT_NEAR],
 	[Kind.REALM, Kind.PROVINCE],
 ]
-## Ports this big get their names in red.
-const GREAT_PORT := 40000
 ## The MSDF fonts' glyph size and distance range, in atlas pixels.
 const MSDF_SIZE := 48
 const MSDF_RANGE := 8
@@ -113,38 +99,6 @@ func setup(map: WorldMap, height_texture: Texture2D) -> void:
 ## Shows the kinds of names the map's mode calls for.
 func set_mode(mode: WorldMap.Mode) -> void:
 	_mode = mode
-
-
-## Names the ports on the chart: each county's harbor ({names, seat, port, pop}, SimHost.seats) the coast field
-## (`coast`, as Terrain reads it) has room for, at each of the three sizes.
-func place_ports(map: WorldMap, seats: Dictionary, coast: PackedByteArray) -> void:
-	var error := placer.load_coast(coast, map.width, map.height, Terrain.COAST_ZERO, Terrain.COAST_STEPS)
-	if error:
-		push_error("names: " + error)
-		return
-	var town_names: PackedStringArray = seats.names
-	var pops: PackedInt32Array = seats.pop
-	var lon_lat: PackedVector2Array = seats.port
-	var which := PackedInt32Array()
-	var at := PackedVector2Array()
-	var lengths := PackedFloat32Array()
-	var weights := PackedFloat32Array()
-	var cap: float = _fonts[Kind.PORT_NEAR].get_ascent(MSDF_SIZE) * 0.68
-	for i in pops.size():
-		if is_nan(lon_lat[i].x):
-			continue
-		which.append(i)
-		at.append(map.project(lon_lat[i].x, lon_lat[i].y))
-		lengths.append(_shape(Kind.PORT_NEAR, town_names[i])[1] / cap)
-		weights.append(pops[i])
-	for kind in [Kind.PORT_FAR, Kind.PORT_MID, Kind.PORT_NEAR]:
-		var letters: float = STYLE[kind].letters
-		for name in placer.ports(at, lengths, weights, letters):
-			var town := which[name.port]
-			var label := {origin = name.origin, axis = name.axis, bend = 0.0, slope = 0.0, length = INF,
-				thickness = letters, red = 1.0 if pops[town] >= GREAT_PORT else 0.0}
-			_set_quads(kind, town + 1, town_names[town], label)
-		_rebuild(kind)
 
 
 ## Sets how high the ground stands, as for the terrain, and which kinds of names show from the camera's height.

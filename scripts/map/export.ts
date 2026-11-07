@@ -32,12 +32,17 @@ import { join } from "node:path";
 import { crc32, deflateSync, zstdCompressSync } from "node:zlib";
 import mapshaper from "mapshaper";
 import { loadContent } from "../content/load.ts";
+import { contours, landPolygons, type Ring as PixelRing, simplifyRing } from "./conform.ts";
+import { DETAIL_LEVELS, FINEST_SCALE } from "./detail.ts";
 import { haversineKm } from "./lib.ts";
 import { ADJACENCY_OVERRIDES, CONTENT_DIR, OUT_DIR, OUT_META, OUT_TOPO, ROOT } from "./paths.ts";
+import { WORLD_WIDTH } from "./projection.ts";
 
 const WIDTH = 8192;
 const HEIGHT = 4096;
 const LAT_TOP = 84;
+/** The shapes files' grid: points per pixel. */
+const POINTS_PER_PIXEL = 256;
 /** Stateless land in the preview, as on the map. */
 const STATELESS = [214, 211, 204];
 const WATER = [38, 62, 88];
@@ -253,6 +258,170 @@ const coast = new Uint8Array(WIDTH * HEIGHT);
 for (let i = 0; i < coast.length; i++) coast[i] = Math.max(0, Math.min(255, Math.round(128 + COAST_STEPS * coastDistance[i]!)));
 const coastMs = performance.now() - t1;
 
+// --- The counties cut to the coast ------------------------------------------------------------------------------
+
+/**
+ * The terrain draws the shore where the coast field, read bilinearly, crosses 0; up close a pixel spans a hundred
+ * screen pixels, and the counties' own coasts, finer than a pixel, wander off it (thin capes over the sea, inlets
+ * over land). So the counties are cut to the field's outlines (conform.ts), traced on a grid OUTLINE_SUB times finer
+ * than the pixels and simplified to OUTLINE_TOLERANCE pixels, and land the field has that no county covers goes to
+ * the county nearest it. Borders, fills and the terrain then share one coast in every mode.
+ */
+const OUTLINE_SUB = 4;
+const OUTLINE_TOLERANCE = 0.01;
+const unproject = ([x, y]: [number, number]): [number, number] => [
+  x / SCALE / RAD - 180,
+  (Math.atan(Math.exp((Y_TOP - y / SCALE) / 1.25)) - Math.PI / 4) / 0.4 / RAD,
+];
+type Polygonal = { type: "Polygon"; coordinates: [number, number][][] } | { type: "MultiPolygon"; coordinates: [number, number][][][] };
+type Features = { type: "FeatureCollection"; features: { type: "Feature"; properties: Record<string, unknown>; geometry: Polygonal | null }[] };
+
+async function conformCounties(): Promise<{ text: string; outlines: number; leftovers: number; dropped: number; lost: string[] }> {
+  const outlines = contours((x, y) => (coast[y * WIDTH + x]! - 128) / COAST_STEPS, WIDTH, HEIGHT, OUTLINE_SUB).map((r) =>
+    simplifyRing(r, OUTLINE_TOLERANCE),
+  );
+  const polygons = landPolygons(outlines);
+  // A polygon running past the seam also goes in a copy a map's width over, to cut the counties on the other side.
+  const shifted = polygons.flatMap((p) => {
+    const xs = p[0]!.map((q) => q[0]);
+    return [0, ...(Math.min(...xs) < 0 ? [WIDTH] : []), ...(Math.max(...xs) > WIDTH ? [-WIDTH] : [])].map((dx) =>
+      p.map((r) => r.map(([x, y]): [number, number] => [x + dx, y])),
+    );
+  });
+  const closed = (r: PixelRing) => [...r, r[0]!].map(unproject);
+  const land: Features = {
+    type: "FeatureCollection",
+    features: shifted.map((p) => ({ type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: p.map(closed) } })),
+  };
+  const cut = await mapshaper.applyCommands(
+    "-i in.json land.json combine-files -clean gap-fill-area=0 target=subregions " +
+      "-clip land target=subregions + name=clipped -erase subregions target=land + name=leftover " +
+      "-clip bbox=-180,-90,180,90 target=leftover -explode target=leftover " +
+      "-o format=geojson target=clipped clipped.json -o format=geojson geojson-type=FeatureCollection target=leftover leftover.json",
+    { "in.json": readFileSync(OUT_TOPO("max"), "utf8"), "land.json": land },
+  );
+  const clipped = JSON.parse(String(cut["clipped.json"])) as Features;
+  const leftover = JSON.parse(String(cut["leftover.json"])) as Features;
+  // Each piece of land no county covered goes to the county most pixels around its edge belong to.
+  let dropped = 0;
+  const pieces = leftover.features.flatMap((f) => {
+    if (!f.geometry) return [];
+    const rings = (f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates).flat();
+    const votes = new Map<number, number>();
+    for (const r of rings) {
+      for (const lonLat of r) {
+        const [x, y] = project(lonLat);
+        for (let dy = -1; dy <= 1; dy++) {
+          for (let dx = -1; dx <= 1; dx++) {
+            const py = Math.floor(y - 0.5 + dy);
+            if (py < 0 || py >= HEIGHT) continue;
+            const v = ids[py * WIDTH + ((Math.floor(x - 0.5 + dx) % WIDTH) + WIDTH) % WIDTH]!;
+            if (v) votes.set(v, (votes.get(v) ?? 0) + 1);
+          }
+        }
+      }
+    }
+    const best = [...votes].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0];
+    if (!best) {
+      dropped++;
+      return [];
+    }
+    return [{ ...f, properties: { id: counties[best[0] - 1]!.id } }];
+  });
+  const joined = await mapshaper.applyCommands(
+    "-i clipped.json pieces.json combine-files -merge-layers target=clipped,pieces name=subregions force " +
+      "-dissolve2 id -clean gap-fill-area=0 -o format=topojson no-quantization target=subregions out.json",
+    { "clipped.json": clipped, "pieces.json": { type: "FeatureCollection", features: pieces } },
+  );
+  const text = String(joined["out.json"]);
+  const kept = new Set((JSON.parse(text) as Topology).objects.subregions!.geometries.map((g) => g.properties.id));
+  return { text, outlines: outlines.length, leftovers: pieces.length, dropped, lost: counties.filter((c) => !kept.has(c.id)).map((c) => c.id) };
+}
+
+/**
+ * The cut counties at each detail level: the finest as cut, the others simplified from it to about a pixel where
+ * the next level takes over (as build.ts simplifies its levels). In the image's own pixels, snapped to the shapes
+ * files' grid before they're cleaned: simplifying elsewhere left thin spikes that crossed themselves once snapped.
+ */
+async function conformedLevels(max: string): Promise<Record<(typeof LEVELS)[number], Topology>> {
+  const snap = (v: number) => Math.round(v * POINTS_PER_PIXEL) / POINTS_PER_PIXEL;
+  const toPixels = (p: [number, number]): [number, number] => project(p).map(snap) as [number, number];
+  const mapArcs = (text: string, f: (p: [number, number]) => [number, number]): string => {
+    const topo = JSON.parse(text) as Topology;
+    topo.arcs = topo.arcs.map((arc) => arc.map(f));
+    return JSON.stringify(topo);
+  };
+  const intervalFor = (level: number) => WIDTH / 360 / ((DETAIL_LEVELS[level + 1]?.from ?? FINEST_SCALE) * (WORLD_WIDTH / 360));
+  const out: Partial<Record<(typeof LEVELS)[number], Topology>> = { max: JSON.parse(max) as Topology };
+  let source = mapArcs(max, toPixels);
+  for (let level = DETAIL_LEVELS.length - 2; level >= 0; level--) {
+    const simplified = await mapshaper.applyCommands(
+      `-i in.json -simplify planar interval=${intervalFor(level)} keep-shapes -o format=topojson no-quantization out.json`,
+      { "in.json": source },
+    );
+    source = mapArcs(String(simplified["out.json"]), ([x, y]) => [snap(x), snap(y)]);
+    const cleaned = await mapshaper.applyCommands(
+      "-i in.json -clean gap-fill-area=0 target=subregions -o format=topojson no-quantization target=subregions out.json",
+      { "in.json": source },
+    );
+    out[DETAIL_LEVELS[level]!.name] = JSON.parse(mapArcs(String(cleaned["out.json"]), unproject)) as Topology;
+  }
+  return out as Record<(typeof LEVELS)[number], Topology>;
+}
+
+const t2 = performance.now();
+const conformed = await conformCounties();
+const levels = await conformedLevels(conformed.text);
+// The county image again, from the cut counties: its land is the field's.
+{
+  const cutTopo = levels.max;
+  const cutArcs = cutTopo.arcs;
+  const cutRing = (indices: number[]): Ring => {
+    const out: Ring = [];
+    for (const i of indices) {
+      const arc = i < 0 ? cutArcs[~i]!.slice().reverse() : cutArcs[i]!;
+      out.push(...(out.length ? arc.slice(1) : arc));
+    }
+    return out;
+  };
+  const cutShapes = new Map(cutTopo.objects.subregions!.geometries.map((g) => [g.properties.id, polygonsOf(g).flatMap((p) => p.map(cutRing))]));
+  ids.fill(0);
+  counties.forEach((c, i) => fill(cutShapes.get(c.id) ?? [], i + 1));
+  pixels.fill(0);
+  for (const v of ids) pixels[v]!++;
+  counties.forEach((c, i) => {
+    if (pixels[i + 1]! > 0) return;
+    const [x, y] = project(c.label).map(Math.floor) as [number, number];
+    ids[Math.min(HEIGHT - 1, y) * WIDTH + (x % WIDTH)] = i + 1;
+    pixels[i + 1] = 1;
+    if (!forced.includes(c.id)) forced.push(c.id);
+  });
+}
+const conformMs = performance.now() - t2;
+// Seats the cut left off their county's land: within a pixel of it is near enough for its houses (which stand on
+// its land: settlements.gd).
+const countyNumber = new Map(counties.map((c, i) => [c.id, i + 1]));
+const offLand: string[] = [];
+for (const id of content.countyIds) {
+  const [x, y] = project(content.counties[id]!.seat).map(Math.floor) as [number, number];
+  let near = false;
+  for (let dy = -1; dy <= 1 && !near; dy++) {
+    for (let dx = -1; dx <= 1 && !near; dx++) {
+      const py = Math.min(HEIGHT - 1, Math.max(0, y + dy));
+      near = ids[py * WIDTH + (((x + dx) % WIDTH) + WIDTH) % WIDTH] === countyNumber.get(id);
+    }
+  }
+  if (!near) offLand.push(id);
+}
+let offCoast = 0;
+for (let i = 0; i < ids.length; i++) if ((ids[i] !== 0) !== (coast[i]! > 128)) offCoast++;
+console.log(
+  `coast: ${conformed.outlines} outlines; ${conformed.leftovers} pieces of land no county covered joined the nearest, ` +
+    `${conformed.dropped} with none near dropped; ${offCoast} pixels whose county disagrees with the coast field; ` +
+    `in ${(conformMs / 1000).toFixed(1)} s` + (conformed.lost.length ? `; counties with no land left: ${conformed.lost.join(", ")}` : "") +
+    (offLand.length ? `; seats more than a pixel off their county's land: ${offLand.join(", ")}` : ""),
+);
+
 // --- Output ----------------------------------------------------------------------------------------------------
 
 mkdirSync(outDir, { recursive: true });
@@ -341,16 +510,16 @@ console.log(`links: ${writeLinks()} between counties`);
 
 // --- Shapes ----------------------------------------------------------------------------------------------------
 
-const POINTS_PER_PIXEL = 256;
 
 /** Writes a level's shapes file (format above); returns its size, its arc and point counts, and missing counties. */
-async function writeShapes(level: (typeof LEVELS)[number]) {
-  const { topo, arcs } = await loadTopology(level);
+function writeShapes(level: (typeof LEVELS)[number]) {
+  // The cut counties: their coasts include the lakes' shores, so no lakes of their own.
+  const topo = levels[level];
+  const arcs = topo.arcs;
   const byId = new Map(topo.objects.subregions!.geometries.map((g) => [g.properties.id, g]));
   const missing = counties.filter((c) => !byId.has(c.id)).map((c) => c.id);
   const none: Geometry = { type: "MultiPolygon", arcs: [], properties: { id: "" } };
   const shapes = counties.map((c) => byId.get(c.id) ?? none);
-  shapes.push(...topo.objects.lakes!.geometries);
 
   // Only the arcs the shapes use, renumbered in order of first use.
   const renumbered = new Map<number, number>();
@@ -401,7 +570,7 @@ async function writeShapes(level: (typeof LEVELS)[number]) {
 
 const shapeFiles: Record<string, { file: string; bytes: number }> = {};
 for (const level of LEVELS) {
-  const { raw, bytes, arcs, points, missing } = await writeShapes(level);
+  const { raw, bytes, arcs, points, missing } = writeShapes(level);
   shapeFiles[level] = { file: `shapes_${level}.bin.zst`, bytes: raw };
   console.log(
     `shapes_${level}: ${arcs} arcs, ${points} points, ${(bytes / 1e6).toFixed(1)} MB zstd` +

@@ -229,6 +229,20 @@ The user's verdict (5 November): "better, but not close to the quality I imagine
 - **The menus:** an opening screen over Uccello's Battle of San Romano, New Game with a realm picker, saves and loading, settings (full screen by default), credits, and a game menu.
 - **Content:** every nation's government, house, religion and culture of 1483.
 
+## Step 13: One coast, and flat maps
+
+The user's call after step 12 (6 November), with four screenshots of an island at the closest zoom: borders didn't follow the coasts, and the political and resources colors were blocky and pale where they met the coast and at borders. They asked for the portolan mode to go (its look to come back as the fog of war over what a nation doesn't know), and for every mode but the terrain to be a plain flat map, lighter to draw.
+
+Result (7 November):
+- **One coast.** The terrain's shore is where the coast field (a pixel is about 5 km) crosses 0, and the counties' shapes were finer than that, so up close they wandered off it, and the colors came from the county image's square pixels. `npm run map:export` now traces the field's outline (`scripts/map/conform.ts`) and cuts the counties to it, giving land the field has that no county covered to the nearest county; the coarser levels are simplified from the cut shapes. Borders, fills and the terrain's shore are now one line at every zoom.
+- **Flat maps:** the political and resources modes draw the counties' shapes filled (`map/fill.gdshader`) over a flat sea (`map/sea.gdshader`), with no relief, forests, houses or soldiers; colors and borders meet exactly. They cost a fifth of the terrain's GPU time up close.
+- **The portolan mode is gone,** with the chart's hills, castles and port names; its sheet (`map/chart.gdshader`) is kept for the fog of war.
+- **Content:** Balvi's seat was in Gulbene's land; it's at the town now (the export now lists any seat off its county's land).
+
+## Step 14 (next): The fog of war
+
+What a nation doesn't know lies under a faded portolan chart: each nation's knowledge of the world in 1483, and how it grows. Brought forward from M9's terra incognita at the user's word.
+
 ## v1
 
 - **M6: Pops and unrest.** Culture and religion groups per county, growth, migration, conversion, assimilation, revolts. New content: each county's culture and religion in 1483, written with checkers and reviewed by the user.

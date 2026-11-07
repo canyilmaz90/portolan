@@ -18,7 +18,7 @@ extends Node3D
 ## Days per second at each speed.
 const SPEEDS := [1, 3, 10, 30, 100]
 ## How the ground rises with the camera's height (map pixels): from flat at RELIEF_FLAT to its full height at
-## RELIEF_FULL. The portolan chart stays flat.
+## RELIEF_FULL. The political and resources maps stay flat.
 const RELIEF_FLAT := 2000.0
 const RELIEF_FULL := 300.0
 ## World units a metre at full height: a map pixel is about 4.9 km at the equator, and heights stand 12 times taller.
@@ -38,7 +38,6 @@ const TAP_SLOP := 20.0
 @onready var map: WorldMap = $Map
 @onready var terrain: Terrain = $Terrain
 @onready var names: Names = $Names
-@onready var marks: Marks = $Marks
 var settlements := Settlements.new()
 var resource_icons := ResourceIcons.new()
 var army_figures := ArmyFigures.new()
@@ -341,7 +340,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			_change_speed(1)
 		KEY_MINUS, KEY_KP_SUBTRACT:
 			_change_speed(-1)
-		KEY_1, KEY_2, KEY_3, KEY_4:
+		KEY_1, KEY_2, KEY_3:
 			_set_mode((event.keycode - KEY_1) as WorldMap.Mode)
 		KEY_C:
 			if event.shift_pressed:
@@ -672,7 +671,6 @@ func _setup_resources() -> void:
 	var colors := ResourceIcons.colors_of(resources)
 	var chief: PackedInt32Array = resources.county
 	map.set_resources(chief, colors)
-	terrain.material.set_shader_parameter("resource_colors", map.resource_colors)
 	resource_icons.map = map
 	resource_icons.cam = cam
 	resource_icons.terrain = terrain
@@ -685,12 +683,6 @@ func _setup_resources() -> void:
 func _set_mode(new_mode: WorldMap.Mode) -> void:
 	mode = new_mode
 	RenderingServer.global_shader_parameter_set("map_mode", mode)
-	var chart := mode == WorldMap.Mode.PORTOLAN
-	if chart and not marks.built:
-		# Built the first time the chart shows (about a second, mostly the ports' names).
-		marks.build(terrain.heights, map, sim)
-		names.place_ports(map, sim.seats(), terrain.coast_bytes)
-	marks.visible = chart
 	resource_icons.visible = mode == WorldMap.Mode.RESOURCES
 	map.set_mode(mode)
 	names.set_mode(mode)
@@ -698,19 +690,18 @@ func _set_mode(new_mode: WorldMap.Mode) -> void:
 	_picked_for = Transform3D()
 
 
-## The ground rises as the camera comes down, except on the chart.
+## The ground rises as the camera comes down, except on the flat maps.
 func _update_view() -> void:
-	var flat := mode == WorldMap.Mode.PORTOLAN
+	var flat := WorldMap.is_flat(mode)
 	var scale := 0.0 if flat else RELIEF_SCALE * (1.0 - smoothstep(RELIEF_FULL, RELIEF_FLAT, cam.height))
 	terrain.visible = not flat
 	terrain.set_height_scale(scale)
 	names.set_view(cam.height, scale)
-	marks.set_view(cam.height)
 	settlements.set_view(cam.height, scale, flat)
 	army_figures.update(cam.height, scale, flat)
 	markers.height_scale = scale
 	resource_icons.height_scale = scale
-	terrain.material.set_shader_parameter("stripe_period", 10.0 / cam.pixels_per_map_pixel())
+	map.set_stripes(10.0 / cam.pixels_per_map_pixel())
 	map.set_view(scale)
 	cam.set_height_scale(scale)
 	if terrain.visible and cam.transform != _picked_for:
@@ -817,6 +808,10 @@ func _bench(dir: String, views_only: bool) -> void:
 		["poland", map.project(19.5, 52.2), 220.0],
 		["japan", map.project(136.0, 35.6), 260.0],
 		["nile", map.project(31.0, 30.3), 160.0],
+		# The closest zoom, where a pixel of the county image spans a hundred screen pixels: the coasts, borders and
+		# colors must still agree.
+		["krk", map.project(14.62, 45.08), 25.0],
+		["chios", map.project(26.0, 38.4), 25.0],
 	]
 	var bursa := 0
 	for c in map.counties.size():

@@ -73,3 +73,23 @@ vec3 color_of(int holder) {
 	}
 	return texelFetch(holder_colors, ivec2(holder % 256, holder / 256), 0).rgb;
 }
+
+// A county's color on the political map: its holder's, a subject paler, the selected nation and its subjects lit,
+// the selected province lit, the hovered one a little.
+vec3 county_color(int county) {
+	int holder = holder_of(county);
+	vec3 color = color_of(holder);
+	if (overlord_of(holder) != 0) {
+		color = mix(color, vec3(0.93, 0.91, 0.86), 0.42);
+	}
+	if (selected_nation != 0 && under(holder, selected_nation)) {
+		color = mix(color, vec3(1.0, 0.97, 0.89), 0.2);
+	}
+	int province = province_of(county);
+	if (province != 0 && province == selected_province) {
+		color = mix(color, vec3(1.0, 0.96, 0.85), 0.22);
+	} else if (province != 0 && province == hovered_province) {
+		color = mix(color, vec3(1.0, 0.96, 0.86), 0.1);
+	}
+	return color;
+}

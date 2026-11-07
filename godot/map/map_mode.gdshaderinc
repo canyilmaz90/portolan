@@ -6,7 +6,6 @@ global uniform int map_mode;
 
 const int MODE_TERRAIN = 0;
 const int MODE_POLITICAL = 1;
-const int MODE_PORTOLAN = 2;
-const int MODE_RESOURCES = 3;
+const int MODE_RESOURCES = 2;
 
 #endif

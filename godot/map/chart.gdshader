@@ -1,4 +1,5 @@
-// The portolan mode's sheet, after the sea charts of the 1300s and 1400s (Vesconte, Dulcert, the Catalan Atlas,
+// Not drawn for now: the portolan mode is gone, and the fog of war is to lay this sheet over the lands and seas a
+// nation doesn't know yet. The portolan sheet, after the sea charts of the 1300s and 1400s (Vesconte, Dulcert, the Catalan Atlas,
 // Benincasa): one vellum for land and sea, aged and uneven, with its grain, fibres, foxing and stains; land left blank
 // but for a wash along its coasts; small islands painted red, gold or blue, lakes blue-green, the Red Sea red,
 // shoals marked by red dots. Over it, networks of rhumb lines: in each, sixteen roses on a hidden circle and one at its center, every rose

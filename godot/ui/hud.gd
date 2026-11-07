@@ -45,9 +45,8 @@ const NEWS_SECONDS := 14.0
 ## The map's modes in WorldMap.Mode's order: name, key, symbol, what it shows.
 const MODES := [
 	["Terrain", "1", "mountains", "The land as it lies, with each realm's border in its colors"],
-	["Political", "2", "flying-flag", "Each realm's land in its color"],
-	["Portolan", "3", "compass", "A sea chart of the age"],
-	["Resources", "4", "wheat", "What each county's land yields, and its chief good"],
+	["Political", "2", "flying-flag", "Each realm's land in its color, on a flat map"],
+	["Resources", "3", "wheat", "What each county's land yields, and its chief good, on a flat map"],
 ]
 ## The realm's tabs: id, symbol, name.
 const REALM_TABS := [

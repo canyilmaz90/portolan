@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://main.gd" id="1_main"]
 [ext_resource type="Script" path="res://map/world_map.gd" id="2_map"]
@@ -6,7 +6,6 @@
 [ext_resource type="Script" path="res://map/terrain.gd" id="4_terrain"]
 [ext_resource type="Script" path="res://map/names.gd" id="5_names"]
 [ext_resource type="Script" path="res://ui/hud.gd" id="6_hud"]
-[ext_resource type="Script" path="res://map/marks.gd" id="7_marks"]
 
 [sub_resource type="Environment" id="Environment_sea"]
 background_mode = 1
@@ -23,9 +22,6 @@ script = ExtResource("4_terrain")
 
 [node name="Map" type="Node3D" parent="."]
 script = ExtResource("2_map")
-
-[node name="Marks" type="Node3D" parent="."]
-script = ExtResource("7_marks")
 
 [node name="Names" type="Node3D" parent="."]
 script = ExtResource("5_names")

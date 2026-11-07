@@ -1,39 +1,22 @@
 class_name WorldMap
 extends Node3D
-## The political map, drawn from the counties' shapes in four detail levels (built by crates/mapmesh through the
-## bridge): borders and coasts (line.gdshader), rivers (river.gdshader) and the portolan chart (chart.gdshader). What
-## shows depends on the map's mode (set_mode): the terrain mode draws the borders as thick bands in the holders'
-## colors; in the political mode the terrain paints each county in its holder's color from the county image
-## (terrain.gdshader), and the lines band the subjects and the selection; the portolan mode lays the chart under the
-## lines. Colors and borders come from small textures (map.gdshaderinc): each county's holder, province and occupier,
-## each holder's color, overlord and realm, so a conquest only rewrites a few bytes. One world unit is one pixel of
-## the county-id image, which is also kept for picking; x runs east and wraps, z runs south from the image's top edge.
-## Three copies of the map side by side keep the wrap seamless.
+## The map's shapes: the counties of 1483 in four detail levels (built by crates/mapmesh through the bridge), cut to
+## the coast the terrain draws (scripts/map/export.ts). Their borders and coasts are lines (line.gdshader) in every
+## mode, with the rivers (river.gdshader). The terrain mode draws them on the terrain (terrain.gd), as thick bands in
+## the holders' colors; the political and resources modes are flat maps: the counties' shapes filled (fill.gdshader)
+## over a flat sea (sea.gdshader), with no relief. Colors and borders come from small textures (map.gdshaderinc):
+## each county's holder, province and occupier, each holder's color, overlord and realm, so a conquest only rewrites a
+## few bytes. One world unit is one pixel of the county-id image, which is also kept for picking; x runs east and
+## wraps, z runs south from the image's top edge. Three copies of the map side by side keep the wrap seamless.
 
 ## The map's modes, as map_mode.gdshaderinc numbers them.
-enum Mode { TERRAIN, POLITICAL, PORTOLAN, RESOURCES }
+enum Mode { TERRAIN, POLITICAL, RESOURCES }
 
 const DATA := "res://data/map/"
 const LEVELS := ["lo", "mid", "hi", "max"]
 ## The screen pixels per map pixel from which each level shows: learn-cc's detail levels in this map's pixels.
 const LEVEL_FROM := [0.0, 0.35, 1.1, 3.5]
 const TILE := 1024.0
-## The chart's rhumb-line networks (chart.gdshader): the hidden circle's center (longitude, latitude) and radius (map
-## pixels).
-const NETWORKS := [
-	[18.0, 35.0, 560.0], # the Mediterranean
-	[-28.0, 42.0, 900.0], # the North Atlantic
-	[-14.0, 2.0, 820.0], # the Gulf of Guinea
-	[-28.0, -32.0, 900.0], # the South Atlantic
-	[-72.0, 20.0, 650.0], # the Antilles
-	[72.0, 2.0, 1100.0], # the Indian Ocean
-	[132.0, 18.0, 950.0], # the western Pacific
-	[-140.0, 4.0, 1300.0], # the eastern Pacific
-]
-## The Red Sea, painted red on the chart: west, north, east, south (longitude, latitude).
-const RED_SEA := [32.2, 30.2, 43.6, 12.4]
-## The scale of leagues: its left end (longitude, latitude) and length (map pixels).
-const SCALE_BAR := [-44.0, 14.0, 300.0]
 ## Counties per row of the county texture, and holders per row of the holders' textures (as in map.gdshaderinc).
 const COUNTY_ROW := 128
 const HOLDER_ROW := 256
@@ -70,8 +53,11 @@ var _ties_bytes: PackedByteArray
 var _ties_texture: ImageTexture
 var _color_texture: ImageTexture
 var _levels: Array[Node3D] = []
+## Each level's fills, shown in the flat modes.
+var _fills: Array[Node3D] = []
 var _materials := {}
-var _chart: MeshInstance3D
+var _sea: MeshInstance3D
+var _mode := Mode.TERRAIN
 
 
 func load_map() -> void:
@@ -106,6 +92,11 @@ func load_map() -> void:
 	set_overlords(start_overlords.slice(1))
 
 	var materials := _materials
+	materials.fills = ShaderMaterial.new()
+	materials.fills.shader = load("res://map/fill.gdshader")
+	share_politics(materials.fills)
+	# Over the sea, under the rivers.
+	materials.fills.render_priority = -1
 	materials.lines = ShaderMaterial.new()
 	materials.lines.shader = load("res://map/line.gdshader")
 	share_politics(materials.lines)
@@ -141,9 +132,13 @@ func load_map() -> void:
 		node.name = name
 		node.visible = false
 		add_child(node)
+		var fills := Node3D.new()
+		fills.name = "fills"
+		fills.visible = false
+		node.add_child(fills)
 		for part in MapMeshes.build(shapes, width, TILE):
-			# Lakes are the ground's (the coast field holds their shores), and so are the counties' colors.
-			if part.kind != "lines":
+			# The lakes are holes in the counties (their shores are the counties' coasts).
+			if part.kind == "lakes":
 				continue
 			var mesh := _mesh(part)
 			for copy in [-1, 0, 1]:
@@ -152,8 +147,9 @@ func load_map() -> void:
 				instance.material_override = materials[part.kind]
 				instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 				instance.position.x = copy * width
-				node.add_child(instance)
+				(fills if part.kind == "fills" else node).add_child(instance)
 		_levels.append(node)
+		_fills.append(fills)
 		build_ms[name] = Time.get_ticks_msec() - start
 
 
@@ -170,8 +166,8 @@ func show_level_for(pixels_per_map_pixel: float) -> void:
 		level = wanted
 
 
-## Lays the lines and rivers on the terrain's ground (terrain.gdshaderinc), gives the terrain who holds what for the
-## political mode, and spreads the chart (chart.gdshader) by the terrain's coast and depths.
+## Lays the lines and rivers on the terrain's ground (terrain.gdshaderinc), gives the terrain who holds what (for
+## occupied land's stripes), and spreads the flat maps' sea (sea.gdshader) by the terrain's coast and depths.
 func set_ground(terrain: Terrain) -> void:
 	_materials.ground = terrain.material
 	share_politics(terrain.material)
@@ -180,35 +176,23 @@ func set_ground(terrain: Terrain) -> void:
 	for kind in ["lines", "rivers"]:
 		_materials[kind].set_shader_parameter("height_map", terrain.height_texture)
 		_materials[kind].set_shader_parameter("map_size", Vector2(width, height))
-	var material := ShaderMaterial.new()
-	material.shader = load("res://map/chart.gdshader")
-	material.set_shader_parameter("coast_map", terrain.coast_texture)
-	material.set_shader_parameter("depth_map", terrain.depth_texture)
-	material.set_shader_parameter("map_size", Vector2(width, height))
-	var networks := PackedVector3Array()
-	for network in NETWORKS:
-		var at := project(network[0], network[1])
-		networks.append(Vector3(at.x, at.y, network[2]))
-	material.set_shader_parameter("networks", networks)
-	material.set_shader_parameter("network_count", networks.size())
-	material.set_shader_parameter("rose_map", load("res://map/art/rose.svg"))
-	material.set_shader_parameter("scale_map", load("res://map/art/scale.svg"))
-	var north_west := project(RED_SEA[0], RED_SEA[1])
-	var south_east := project(RED_SEA[2], RED_SEA[3])
-	material.set_shader_parameter("red_sea", Vector4(north_west.x, north_west.y, south_east.x, south_east.y))
-	var bar := project(SCALE_BAR[0], SCALE_BAR[1])
-	material.set_shader_parameter("scale_bar", Vector3(bar.x, bar.y, SCALE_BAR[2]))
-	# Under the lines.
-	material.render_priority = -1
-	_materials.chart = material
+	var sea := ShaderMaterial.new()
+	sea.shader = load("res://map/sea.gdshader")
+	sea.set_shader_parameter("coast_map", terrain.coast_texture)
+	sea.set_shader_parameter("depth_map", terrain.depth_texture)
+	sea.set_shader_parameter("map_size", Vector2(width, height))
+	# Under the fills.
+	sea.render_priority = -2
+	_materials.sea = sea
 	var plane := PlaneMesh.new()
 	plane.size = Vector2(3.0 * width, height)
-	_chart = MeshInstance3D.new()
-	_chart.mesh = plane
-	_chart.material_override = material
-	_chart.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	_chart.position = Vector3(0.5 * width, 0.0, 0.5 * height)
-	add_child(_chart)
+	_sea = MeshInstance3D.new()
+	_sea.mesh = plane
+	_sea.material_override = sea
+	_sea.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_sea.position = Vector3(0.5 * width, 0.0, 0.5 * height)
+	_sea.visible = false
+	add_child(_sea)
 
 
 ## Gives another material (map.gdshaderinc's) who holds each county, each holder's color and ties.
@@ -219,10 +203,24 @@ func share_politics(material: ShaderMaterial) -> void:
 	material.set_shader_parameter("holder_ties", _ties_texture)
 
 
-## Shows what the map's mode draws: the chart in the portolan mode; lines always.
+## Shows what the map's mode draws: the fills and the sea in the flat modes; lines always.
 func set_mode(mode: Mode) -> void:
-	if _chart:
-		_chart.visible = mode == Mode.PORTOLAN
+	_mode = mode
+	if _sea:
+		_sea.visible = is_flat(mode)
+	for i in _fills.size():
+		_fills[i].visible = is_flat(mode)
+
+
+## Whether a mode is a flat map (no terrain, no relief).
+static func is_flat(mode: Mode) -> bool:
+	return mode != Mode.TERRAIN
+
+
+## The spacing of occupied land's stripes, in map pixels.
+func set_stripes(period: float) -> void:
+	for kind in ["ground", "fills"]:
+		_materials[kind].set_shader_parameter("stripe_period", period)
 
 
 ## Stands the lines and rivers on ground `height_scale` world units a metre high.
@@ -258,6 +256,7 @@ func set_resources(chief: PackedInt32Array, colors: PackedColorArray) -> void:
 	for r in colors.size():
 		palette.set_pixel(r + 1, 0, colors[r])
 	resource_colors = ImageTexture.create_from_image(palette)
+	_materials.fills.set_shader_parameter("resource_colors", resource_colors)
 
 
 ## Marks where the selected army may march, from SimHost.reach (county 1 first): land it can reach stays as it is,
@@ -320,7 +319,7 @@ func apply_changes(changes: Dictionary) -> void:
 ## Lights a nation with its subjects, a province and its county picked, and the province under the pointer (0 for
 ## none).
 func set_highlight(nation: int, province: int, hovered: int, county := 0) -> void:
-	for kind in ["ground", "lines"]:
+	for kind in ["ground", "fills", "lines"]:
 		var material: ShaderMaterial = _materials[kind]
 		material.set_shader_parameter("selected_nation", nation)
 		material.set_shader_parameter("selected_province", province)
@@ -342,6 +341,7 @@ func project(lon: float, lat: float) -> Vector2:
 	return Vector2((lon + 180.0) / 360.0 * width, (_miller(lat_top) - _miller(lat)) * scale)
 
 
+## A mesh from MapMeshes.build's part: CUSTOM0 holds a fill's county (one float) or a line's push and sides (four).
 func _mesh(part: Dictionary) -> ArrayMesh:
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)
@@ -349,8 +349,8 @@ func _mesh(part: Dictionary) -> ArrayMesh:
 	arrays[Mesh.ARRAY_INDEX] = part.indices
 	arrays[Mesh.ARRAY_CUSTOM0] = part.custom
 	var mesh := ArrayMesh.new()
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {},
-		Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
+	var custom := Mesh.ARRAY_CUSTOM_R_FLOAT if part.kind == "fills" else Mesh.ARRAY_CUSTOM_RGBA_FLOAT
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, custom << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
 	return mesh
 
 

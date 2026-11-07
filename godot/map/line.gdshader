@@ -1,14 +1,14 @@
 // Lines along borders, coasts and lake shores, lying on the terrain's ground, styled by the map's mode. Each line is a
 // strip of vertex pairs; CUSTOM0 holds the direction to push each vertex out (xy) and the counties either side (zw:
-// the one the push points into, then the one behind; 0 for water, both 0 for a lake shore). What a line is (a realm's
+// the one the push points into, then the one behind; 0 for water). What a line is (a realm's
 // border, a holder's, a province's, a county's, a coast) and its bands are decided here from county_data, so a
 // conquest redraws borders with no new geometry. Each side of a border can carry two bands, an outer one at the line
 // and an inner one past it:
 // - terrain: each holder's side a thick band in its color; a subject's side its overlord's color outside its own
 //   (only its own where it meets its overlord, whose band lies across the line);
-// - political: a subject's side a band in its overlord's color;
-// - portolan: ink lines, with a watercolor wash along the inside of each holder's edge and coast, a subject's edged
-//   in its overlord's color.
+// - resources: as the terrain, over the flat map's resource colors;
+// - political: a subject's side a band in its overlord's color.
+// Coasts are drawn on the flat maps; on the terrain its own shore shows, on the same line (the shapes are cut to it).
 // In every mode the selected nation's edge is gold, and the selected and hovered provinces' edges light; inside the
 // selected province its counties' borders show clearly, and the picked county's edge is lit.
 shader_type spatial;
@@ -19,8 +19,6 @@ render_mode unshaded, cull_disabled, fog_disabled, depth_test_disabled, blend_mi
 
 uniform vec3 border_color : source_color = vec3(0.12, 0.1, 0.09);
 uniform vec3 coast_color : source_color = vec3(0.09, 0.15, 0.22);
-uniform vec3 ink : source_color = vec3(0.22, 0.16, 0.11);
-uniform vec3 vellum : source_color = vec3(0.86, 0.8, 0.66);
 uniform vec3 gold : source_color = vec3(1.0, 0.82, 0.4);
 uniform vec3 light : source_color = vec3(1.0, 0.96, 0.86);
 // Widths in screen pixels.
@@ -35,11 +33,6 @@ uniform float selected_band_width = 7.0;
 uniform float band_scale = 2.2;
 uniform float band_min = 2.0;
 uniform float band_max = 5.0;
-// The portolan's washes: wash_scale map pixels, kept between wash_min and wash_max screen pixels.
-uniform float wash_scale = 5.0;
-uniform float wash_min = 3.0;
-uniform float wash_max = 18.0;
-
 // Distance from the line's middle in screen pixels (positive on the plus side), its half width and color, and the
 // bands on each side: outer and inner (rgb, alpha; alpha 0 for none) and where each ends (screen pixels from the
 // line).
@@ -57,12 +50,6 @@ varying flat vec2 minus_ends;
 vec3 deepen(vec3 c) {
 	float grey = dot(c, vec3(0.299, 0.587, 0.114));
 	return clamp(mix(vec3(grey), c, 1.25) * 0.9, 0.0, 1.0);
-}
-
-// A holder's color as a watercolor on vellum.
-vec3 wash(vec3 c) {
-	float grey = dot(c, vec3(0.299, 0.587, 0.114));
-	return mix(mix(vec3(grey), c, 0.75), vellum, 0.25);
 }
 
 // The bands on a county's side of a line with `other` (0 for water), `unit` screen pixels being a band's width.
@@ -92,23 +79,12 @@ void bands(int county, int other, float unit, out vec4 outer, out vec4 inner, ou
 		} else {
 			ends = vec2(0.0, unit);
 		}
-	} else if (map_mode == MODE_POLITICAL) {
-		if (lit) {
-			outer = vec4(gold, 0.55);
-			ends = vec2(selected_band_width);
-		} else if (overlord != 0) {
-			outer = vec4(color_of(overlord), 0.9);
-			ends = vec2(band_width);
-		}
-	} else {
-		vec3 own = wash(color_of(holder));
-		inner = vec4(lit ? mix(own, gold, 0.5) : own, 0.6);
-		if (overlord != 0 && other_holder != overlord) {
-			outer = vec4(wash(color_of(overlord)), 0.75);
-			ends = vec2(0.3 * unit, unit);
-		} else {
-			ends = vec2(0.0, unit);
-		}
+	} else if (lit) {
+		outer = vec4(gold, 0.55);
+		ends = vec2(selected_band_width);
+	} else if (overlord != 0) {
+		outer = vec4(color_of(overlord), 0.9);
+		ends = vec2(band_width);
 	}
 }
 
@@ -127,27 +103,25 @@ void vertex() {
 	int hm = minus == 0 ? 0 : holder_of(minus);
 	int pp = plus == 0 ? 0 : province_of(plus);
 	int pm = minus == 0 ? 0 : province_of(minus);
-	bool portolan = map_mode == MODE_PORTOLAN;
+	// The terrain's way of banding borders (the resources map's too), and whether the map is flat.
 	bool terrain = map_mode == MODE_TERRAIN || map_mode == MODE_RESOURCES;
-	vec3 dark = portolan ? ink : border_color;
+	bool flat_map = map_mode != MODE_TERRAIN;
+	vec3 dark = border_color;
 	float width;
 	if (plus == 0 || minus == 0) {
-		// Coasts and lake shores: inked on the chart, left to the ground's own shore on the terrain.
-		width = portolan ? 1.4 : coast_width;
-		line_color = vec4(portolan ? ink : coast_color, terrain ? 0.0 : 0.85);
-		if (plus == 0 && minus == 0) {
-			width *= 0.8;
-		}
+		// Coasts and lake shores: drawn on the flat maps, the ground's own shore on the terrain.
+		width = coast_width;
+		line_color = vec4(coast_color, flat_map ? 0.85 : 0.0);
 	} else if (hp != hm) {
 		bool realms = realm_of(hp) != realm_of(hm);
-		width = terrain ? 1.0 : (realms ? realm_width : holder_width) * (portolan ? 0.6 : 1.0);
+		width = terrain ? 1.0 : (realms ? realm_width : holder_width);
 		line_color = vec4(dark, terrain ? 0.5 : (realms ? 0.9 : 0.75));
 	} else if (pp != pm) {
 		width = terrain ? 1.0 : province_width;
-		line_color = vec4(dark, (terrain ? 0.4 : (portolan ? 0.3 : 0.6)) * province_fade);
+		line_color = vec4(dark, (terrain ? 0.4 : 0.6) * province_fade);
 	} else {
 		width = county_width;
-		line_color = vec4(dark, (terrain ? 0.32 : (portolan ? 0.0 : 0.45)) * county_fade);
+		line_color = vec4(dark, (terrain ? 0.32 : 0.45) * county_fade);
 		if (pp == selected_province && selected_province != 0) {
 			// The selected province's counties, from further out than the rest.
 			width = 1.2;
@@ -172,7 +146,7 @@ void vertex() {
 		line_color = vec4(gold, 0.9);
 	}
 
-	float unit = portolan ? clamp(wash_scale / map_px, wash_min, wash_max) : clamp(band_scale * inversesqrt(map_px), band_min, band_max);
+	float unit = clamp(band_scale * inversesqrt(map_px), band_min, band_max);
 	// Varyings can't be out parameters.
 	vec4 outer;
 	vec4 inner;
@@ -202,7 +176,7 @@ void fragment() {
 	vec2 ends = across > 0.0 ? plus_ends : minus_ends;
 	vec4 band = vec4(0.0);
 	if (ends.y > 0.0) {
-		// Antialiased where each band ends; the political band and the portolan's wash fade inward.
+		// Antialiased where each band ends; the political band fades inward.
 		float in_outer = ends.x > 0.0 ? 1.0 - smoothstep(ends.x - 0.5, ends.x + 0.5, off) : 0.0;
 		float in_bands = 1.0 - smoothstep(ends.y - 0.75, ends.y + 0.25, off);
 		float fading = map_mode == MODE_TERRAIN || map_mode == MODE_RESOURCES ? 1.0 : mix(1.0, 0.25, clamp(off / ends.y, 0.0, 1.0));

@@ -1,12 +1,12 @@
-// The ground in the terrain and political modes. Heights from the height map. The land's colors from space (Blue
-// Marble), graded toward a painted palette: warmer and less green. Land cover on top: forests as a canopy of crowns
-// with their shade, fields as a patchwork of strips, rock on steep slopes, sand where the land is bare, and snow above
-// a snowline that falls with latitude. Lit softly from the north-west, with valleys in shadow and ridges catching the
-// light (ambient occlusion from the heights' mips). Water by depth, with waves and foam at the shore; a beach
-// along low coasts. Haze with distance when the camera tilts. Each pattern fades into its average once it's finer
-// than a few screen pixels (footprint: map pixels a screen pixel). In the political mode the land is painted in its
-// holders' colors, with its light and shade. Each instance is one square chunk of a unit grid mesh (terrain.gd);
-// its skirt vertices (y = -1) hang below the edge to hide cracks between chunks of different detail.
+// The ground in the terrain mode (the political and resources modes are flat maps: world_map.gd). Heights from the
+// height map. The land's colors from space (Blue Marble), graded toward a painted palette: warmer and less green. Land
+// cover on top: forests as a canopy of crowns with their shade, fields as a patchwork of strips, rock on steep slopes,
+// sand where the land is bare, and snow above a snowline that falls with latitude. Lit softly from the north-west,
+// with valleys in shadow and ridges catching the light (ambient occlusion from the heights' mips). Water by depth,
+// with waves and foam at the shore; a beach along low coasts. Haze with distance when the camera tilts. Each pattern
+// fades into its average once it's finer than a few screen pixels (footprint: map pixels a screen pixel). Occupied
+// land is striped in its occupier's color. Each instance is one square chunk of a unit grid mesh (terrain.gd); its
+// skirt vertices (y = -1) hang below the edge to hide cracks between chunks of different detail.
 shader_type spatial;
 render_mode unshaded, world_vertex_coords, cull_disabled;
 
@@ -23,13 +23,10 @@ uniform sampler2D depth_map : filter_linear_mipmap, repeat_enable;
 uniform sampler2D coast_map : filter_linear_mipmap, repeat_enable;
 // Four independent tiling noises, one a channel (MapMeshes.noise), NOISE_PX map pixels across.
 uniform sampler2D noise_map : filter_linear_mipmap, repeat_enable;
-// For the political mode: the county image, a county's number a pixel (low byte, high byte).
+// The county image, a county's number a pixel (low byte, high byte), for occupied land's stripes.
 uniform sampler2D county_ids : filter_nearest, repeat_enable;
-uniform vec3 pale : source_color = vec3(0.93, 0.91, 0.86);
 // The spacing of the stripes on occupied land, in map pixels (set as the camera moves).
 uniform float stripe_period = 4.0;
-// Resource n's color at (n, 0), for the resources mode.
-uniform sampler2D resource_colors : source_color, filter_nearest;
 // Height exaggeration for shading only, so relief shows before the ground rises.
 uniform float shade_relief = 0.0042;
 uniform float lat_top = 84.0;
@@ -188,46 +185,6 @@ vec3 fields(vec2 xz, float footprint) {
 	return mix(vec3(1.0), toward, 0.5 + 0.4 * fract(tone * 7.3)) * (1.0 - 0.16 * hedge);
 }
 
-// A county's color in the political mode: its holder's, a subject paler, the selected nation and its subjects lit,
-// the selected province lit, the hovered one a little.
-vec3 county_color(int county) {
-	int holder = holder_of(county);
-	vec3 color = color_of(holder);
-	if (overlord_of(holder) != 0) {
-		color = mix(color, pale, 0.42);
-	}
-	if (selected_nation != 0 && under(holder, selected_nation)) {
-		color = mix(color, vec3(1.0, 0.97, 0.89), 0.2);
-	}
-	int province = province_of(county);
-	if (province != 0 && province == selected_province) {
-		color = mix(color, vec3(1.0, 0.96, 0.85), 0.22);
-	} else if (province != 0 && province == hovered_province) {
-		color = mix(color, vec3(1.0, 0.96, 0.86), 0.1);
-	}
-	return color;
-}
-
-// The political colors at a point: the four nearest pixels' counties' colors, blended over a screen pixel where they
-// differ, so edges stay crisp up close and soft from afar.
-vec3 political(vec2 xz, float footprint) {
-	vec2 p = xz - 0.5;
-	vec2 base = floor(p);
-	vec2 f = p - base;
-	float w = clamp(0.5 * footprint, 0.02, 0.5);
-	vec2 t = smoothstep(0.5 - w, 0.5 + w, f);
-	ivec2 size = textureSize(county_ids, 0);
-	vec3 c[4];
-	for (int k = 0; k < 4; k++) {
-		ivec2 at = ivec2(base) + ivec2(k % 2, k / 2);
-		at = ivec2((at.x % size.x + size.x) % size.x, clamp(at.y, 0, size.y - 1));
-		vec2 rg = texelFetch(county_ids, at, 0).rg;
-		int county = pair(rg);
-		c[k] = county == 0 ? stateless_color : county_color(county);
-	}
-	return mix(mix(c[0], c[1], t.x), mix(c[2], c[3], t.x), t.y);
-}
-
 void fragment() {
 	vec2 uv = map_uv(map_xz);
 	float footprint = length(fwidth(map_xz));
@@ -338,9 +295,6 @@ void fragment() {
 
 	vec3 land_color = mix(base * light, canopy * forest_light, mass);
 	land_color = mix(land_color, snow * (0.5 + 0.42 * sun) * mix(1.0, occlusion, 0.5), snowy * 0.92);
-	if (map_mode == MODE_POLITICAL) {
-		land_color = political(map_xz, footprint) * (0.58 + 0.42 * sun) * mix(1.0, occlusion, 0.6) * (1.0 - 0.1 * mass);
-	}
 	// Occupied land: stripes of the occupier's color, about ten screen pixels apart where the camera looks.
 	ivec2 size = textureSize(county_ids, 0);
 	ivec2 here = ivec2(floor(map_xz));
@@ -353,14 +307,7 @@ void fragment() {
 		// Where the stripes would shimmer (far off in a tilted view), their average.
 		float stripe = mix(1.0 - smoothstep(0.22 - aa, 0.22 + aa, band), 0.44, smoothstep(0.15, 0.4, aa));
 		vec3 ink = color_of(occupier) * (0.58 + 0.42 * sun);
-		land_color = mix(land_color, ink, stripe * (map_mode == MODE_POLITICAL ? 0.85 : 0.6));
-	}
-	// The resources mode: the land greyed, washed in the color of its county's chief resource.
-	if (map_mode == MODE_RESOURCES) {
-		float grey = dot(land_color, vec3(0.3, 0.59, 0.11));
-		int chief = county == 0 ? 0 : chief_resource_of(county);
-		vec3 wash = chief == 0 ? vec3(0.62) : texelFetch(resource_colors, ivec2(chief, 0), 0).rgb;
-		land_color = mix(vec3(grey), wash * (0.55 + 0.6 * grey), chief == 0 ? 0.2 : 0.62);
+		land_color = mix(land_color, ink, stripe * 0.6);
 	}
 	// Where the selected army can't march, the land is dimmed and greyed.
 	if (county != 0 && reach_of(county) >= 2) {
