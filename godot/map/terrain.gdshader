@@ -309,6 +309,23 @@ void fragment() {
 		vec3 ink = color_of(occupier) * (0.58 + 0.42 * sun);
 		land_color = mix(land_color, ink, stripe * 0.6);
 	}
+	// What's picked, lit on the land itself: blended between the four nearest pixels of the county image, so its edge
+	// is soft, not stepped (water takes the light of the land beside it).
+	if (selected_nation != 0 || selected_province != 0 || hovered_province != 0) {
+		float own = county == 0 ? 1.0 : picked_light(county);
+		vec2 at = map_xz - 0.5;
+		ivec2 corner = ivec2(floor(at));
+		vec2 f = smoothstep(0.0, 1.0, fract(at));
+		vec4 lights;
+		for (int i = 0; i < 4; i++) {
+			ivec2 p = corner + ivec2(i % 2, i / 2);
+			p = ivec2((p.x % size.x + size.x) % size.x, clamp(p.y, 0, size.y - 1));
+			int c = pair(texelFetch(county_ids, p, 0).rg);
+			lights[i] = c == 0 ? own : picked_light(c);
+		}
+		float lit = mix(mix(lights.x, lights.y, f.x), mix(lights.z, lights.w, f.x), f.y);
+		land_color = land_color * lit + (lit - 1.0) * 0.1;
+	}
 	// Where the selected army can't march, the land is dimmed and greyed.
 	if (county != 0 && reach_of(county) >= 2) {
 		float grey = dot(land_color, vec3(0.3, 0.59, 0.11));

@@ -71,6 +71,7 @@ void fragment() {
 	} else {
 		int chief = chief_resource_of(county);
 		color = chief == 0 ? no_resource : texelFetch(resource_colors, ivec2(chief, 0), 0).rgb;
+		color *= picked_light(county);
 	}
 	int occupier = occupier_of(county);
 	if (occupier != 0) {

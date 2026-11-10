@@ -113,9 +113,10 @@ func load_map() -> void:
 		arrays[Mesh.ARRAY_VERTEX] = part.positions
 		arrays[Mesh.ARRAY_INDEX] = part.indices
 		arrays[Mesh.ARRAY_CUSTOM0] = part.custom
+		arrays[Mesh.ARRAY_CUSTOM1] = part.custom1
 		var mesh := ArrayMesh.new()
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {},
-			Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
+			Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT | Mesh.ARRAY_CUSTOM_RG_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM1_SHIFT)
 		for copy in [-1, 0, 1]:
 			var instance := MeshInstance3D.new()
 			instance.mesh = mesh
@@ -176,6 +177,8 @@ func set_ground(terrain: Terrain) -> void:
 	for kind in ["lines", "rivers"]:
 		_materials[kind].set_shader_parameter("height_map", terrain.height_texture)
 		_materials[kind].set_shader_parameter("map_size", Vector2(width, height))
+		_materials[kind].set_shader_parameter("noise_map", terrain.noise_texture)
+	_materials.rivers.set_shader_parameter("coast_map", terrain.coast_texture)
 	var sea := ShaderMaterial.new()
 	sea.shader = load("res://map/sea.gdshader")
 	sea.set_shader_parameter("coast_map", terrain.coast_texture)

@@ -13,6 +13,8 @@ pub struct Mesh {
     /// counties on either side (lines: dx, dy, plus, minus: the county the push direction points into, then the one
     /// behind it; 0 for water on that side, both 0 for a lake shore).
     pub custom: Vec<f32>,
+    /// Rivers only, two per vertex: how far along the river it is from either end (`build_rivers`).
+    pub custom1: Vec<f32>,
     pub indices: Vec<u32>,
 }
 

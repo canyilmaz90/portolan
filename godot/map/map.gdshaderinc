@@ -98,7 +98,24 @@ vec3 county_color(int county, vec3 paper, float wash) {
 	}
 	color = mix(paper, color, amount);
 	if (province != 0 && province == selected_province) {
-		color = mix(color, vec3(1.0, 0.97, 0.88), county == selected_county ? 0.35 : 0.12);
+		color = mix(color, vec3(1.0, 0.97, 0.88), county == selected_county ? 0.22 : 0.08);
 	}
 	return color;
+}
+
+// How the land shows a county for what's picked, as a factor on its color (1 for nothing), for the maps that don't
+// wash colors (the terrain, the resources): the hovered province a little lighter, the selected one more, its picked
+// county most; with a nation selected, the rest of the world a little darker.
+float picked_light(int county) {
+	float light = 1.0;
+	if (selected_nation != 0 && !under(holder_of(county), selected_nation)) {
+		light = 0.86;
+	}
+	int province = province_of(county);
+	if (province != 0 && province == selected_province) {
+		light = county == selected_county ? 1.5 : 1.3;
+	} else if (province != 0 && province == hovered_province) {
+		light *= 1.18;
+	}
+	return light;
 }

@@ -1185,7 +1185,8 @@ struct MapMeshes;
 #[godot_api]
 impl MapMeshes {
     /// One dictionary per tile with rivers: {tile, positions, custom (per vertex: the push direction, the river's
-    /// stroke weight, 0), indices}. Empty if the file can't be read.
+    /// stroke weight, 0), custom1 (per vertex: how far from either end, build_rivers), indices}. Empty if the file
+    /// can't be read.
     #[func]
     fn rivers(bytes: PackedByteArray, map_width: f32, tile_size: f32) -> Array<VarDictionary> {
         let rivers = match portolan_mapmesh::parse_rivers(bytes.as_slice()) {
@@ -1203,6 +1204,7 @@ impl MapMeshes {
                 "tile" => &(tile as i64).to_variant(),
                 "positions" => &positions.to_variant(),
                 "custom" => &PackedFloat32Array::from(mesh.custom.as_slice()).to_variant(),
+                "custom1" => &PackedFloat32Array::from(mesh.custom1.as_slice()).to_variant(),
                 "indices" => &indices.to_variant(),
             });
         }
