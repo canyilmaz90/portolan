@@ -808,6 +808,8 @@ func _bench(dir: String, views_only: bool) -> void:
 		["poland", map.project(19.5, 52.2), 220.0],
 		["japan", map.project(136.0, 35.6), 260.0],
 		["nile", map.project(31.0, 30.3), 160.0],
+		# River mouths up close: the Axios and the Aliakmon into the Thermaic Gulf.
+		["thermaic", map.project(22.75, 40.55), 30.0],
 		# The closest zoom, where a pixel of the county image spans a hundred screen pixels: the coasts, borders and
 		# colors must still agree.
 		["krk", map.project(14.62, 45.08), 25.0],

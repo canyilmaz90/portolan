@@ -40,9 +40,9 @@ uniform float coast_width = 1.3;
 uniform float band_width = 4.5;
 uniform float selected_band_width = 7.0;
 // The terrain's bands: band_scale / sqrt(map pixels a screen pixel), kept between band_min and band_max.
-uniform float band_scale = 2.2;
-uniform float band_min = 2.0;
-uniform float band_max = 5.0;
+uniform float band_scale = 6.0;
+uniform float band_min = 5.0;
+uniform float band_max = 14.0;
 // Distance from the line's middle in screen pixels (positive on the plus side), its half width and color, and the
 // bands on each side: outer and inner (rgb, alpha; alpha 0 for none) and where each ends (screen pixels from the
 // line).
@@ -205,7 +205,9 @@ void fragment() {
 		float in_outer = ends.x > 0.0 ? 1.0 - smoothstep(ends.x - 0.75, ends.x + 0.75, off) : 0.0;
 		float in_bands = 1.0 - smoothstep(ends.y - 1.25, ends.y + 0.5, off);
 		bool terrain = map_mode == MODE_TERRAIN || map_mode == MODE_RESOURCES;
-		float fading = mix(1.0, terrain ? 0.55 : 0.2, clamp(off / ends.y, 0.0, 1.0));
+		// From afar, where a band is a few pixels, it fades less, so it still reads.
+		float faded = terrain ? mix(0.55, 0.85, smoothstep(0.5, 2.0, footprint)) : 0.2;
+		float fading = mix(1.0, faded, clamp(off / ends.y, 0.0, 1.0));
 		band = mix(inner.a > 0.0 ? inner : vec4(outer.rgb, 0.0), outer, in_outer);
 		band.rgb = dye(band.rgb, footprint);
 		band.a *= in_bands * fading * mix(1.0, ink, 0.6);

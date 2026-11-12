@@ -46,8 +46,9 @@ pub fn parse_rivers(bytes: &[u8]) -> Result<Vec<River>, String> {
 /// on one into the next (Natural Earth cuts a river where its weight changes) are drawn as one, so its course has no
 /// seams. Per vertex, `custom`: the push direction, the stroke weight (eased from one stretch's to the next, and
 /// toward a river it joins or that joins it), 0; `custom1`: how far along it is from the river's first point and from
-/// its last, in map pixels, with `JOINED` added at an end that joins another river. A free end (a spring, or a mouth
-/// on the sea or a lake: the shader tells them apart by the coast) runs on `RUN_ON` past its point, where the
+/// its last, in map pixels, with `JOINED` added at an end that joins another river; how many meanders along it is; and
+/// how far its meanders swing, in map pixels (none where rivers meet, so they meet still). A free end (a spring, or a
+/// mouth on the sea or a lake: the shader tells them apart by the coast) runs on `RUN_ON` past its point, where the
 /// distance is negative.
 pub fn build_rivers(rivers: &[River], map_width: f32, tile_size: f32) -> Vec<(usize, Mesh)> {
     let columns = (map_width / tile_size).ceil() as usize;
@@ -136,18 +137,22 @@ pub fn build_rivers(rivers: &[River], map_width: f32, tile_size: f32) -> Vec<(us
     }
     let segments = Segments::new(courses.iter().map(|c| c.points.as_slice()));
 
-    let heaviest = |at: Option<&Vec<usize>>| at.and_then(|v| v.iter().map(|&i| rivers[i].weight).reduce(f32::max));
-    let mut tiles: BTreeMap<usize, Mesh> = BTreeMap::new();
+    // Each course's ends: an end at another river's point stays on it where the relaxing moved it; an end shared with
+    // no other river's point may still lie on another river between its points: there it joins, drawn on to the river
+    // it meets, which gains a point there (so its meanders calm there). Ends that meet no river are free.
+    struct Ends {
+        points: Vec<[f32; 2]>,
+        free_start: bool,
+        free_end: bool,
+        // Points put on before the course's own (1 where its start was drawn on to a river).
+        shift: usize,
+    }
+    let mut ends: Vec<Ends> = Vec::with_capacity(courses.len());
+    let mut met: Vec<Vec<(usize, f32, [f32; 2])>> = vec![Vec::new(); courses.len()];
     for (index, course) in courses.iter().enumerate() {
-        let chain = &course.chain;
-        let (head, tail) = (chain[0], *chain.last().unwrap());
-        let (first, last) = (rivers[head].points[0], *rivers[tail].points.last().unwrap());
-        if first == last {
-            continue;
-        }
+        let (first, last) =
+            (rivers[course.chain[0]].points[0], *rivers[*course.chain.last().unwrap()].points.last().unwrap());
         let mut points = course.points.clone();
-        // An end at another river's point stays on it where the relaxing moved it; an end shared with no other river's
-        // point may still lie on another river between its points: there it joins, drawn on to the river it meets.
         if let Some(&p) = moved.get(&key(first)) {
             points[0] = p;
         }
@@ -159,19 +164,72 @@ pub fn build_rivers(rivers: &[River], map_width: f32, tile_size: f32) -> Vec<(us
         let (start_meets, end_meets) = (meets(first), meets(last));
         let free_start = through.get(&key(first)) == Some(&1) && start_meets.is_none();
         let free_end = through.get(&key(last)) == Some(&1) && end_meets.is_none();
-        if let Some(q) = start_meets {
-            points.insert(0, q);
+        if let Some(m) = start_meets {
+            points.insert(0, m.point);
+            met[m.course].push((m.stretch, m.t, m.point));
         }
-        if let Some(q) = end_meets {
-            points.push(q);
+        if let Some(m) = end_meets {
+            points.push(m.point);
+            met[m.course].push((m.stretch, m.t, m.point));
         }
+        ends.push(Ends { points, free_start, free_end, shift: usize::from(start_meets.is_some()) });
+    }
+    // The points where a tributary was drawn on, put into the river it meets, last first so the stretches' numbers
+    // hold.
+    for (index, mut at) in met.into_iter().enumerate() {
+        at.sort_by(|a, b| (b.0, b.1).partial_cmp(&(a.0, a.1)).unwrap_or(std::cmp::Ordering::Equal));
+        let shift = ends[index].shift;
+        for (stretch, _, q) in at {
+            let points = &mut ends[index].points;
+            let i = stretch + 1 + shift;
+            if points[i - 1] != q && points[i] != q {
+                points.insert(i, q);
+            }
+        }
+    }
+    // Where rivers meet: every end that isn't free.
+    let mut meetings: HashMap<(i64, i64), Vec<[f32; 2]>> = HashMap::new();
+    let cell = |p: [f32; 2]| ((p[0] / MEETING_CELL).floor() as i64, (p[1] / MEETING_CELL).floor() as i64);
+    for end in &ends {
+        let (Some(&a), Some(&b)) = (end.points.first(), end.points.last()) else { continue };
+        if !end.free_start {
+            meetings.entry(cell(a)).or_default().push(a);
+        }
+        if !end.free_end {
+            meetings.entry(cell(b)).or_default().push(b);
+        }
+    }
+    let nearest_meeting = |p: [f32; 2]| {
+        let (cx, cy) = cell(p);
+        let mut best = f32::INFINITY;
+        for x in cx - 1..=cx + 1 {
+            for y in cy - 1..=cy + 1 {
+                for q in meetings.get(&(x, y)).into_iter().flatten() {
+                    best = best.min(gap(p, *q));
+                }
+            }
+        }
+        best
+    };
+
+    let heaviest = |at: Option<&Vec<usize>>| at.and_then(|v| v.iter().map(|&i| rivers[i].weight).reduce(f32::max));
+    let mut tiles: BTreeMap<usize, Mesh> = BTreeMap::new();
+    for (index, course) in courses.iter().enumerate() {
+        let chain = &course.chain;
+        let (head, tail) = (chain[0], *chain.last().unwrap());
+        let (first, last) = (rivers[head].points[0], *rivers[tail].points.last().unwrap());
+        if first == last {
+            continue;
+        }
+        let Ends { points, free_start, free_end, .. } = &ends[index];
+        let (free_start, free_end) = (*free_start, *free_end);
         // The weight eases toward a river this one joins or that joins it.
         let (weight_in, weight_out) = (rivers[head].weight, rivers[tail].weight);
         let upstream = if free_start { None } else { heaviest(ending.get(&key(first))).map(|w| 0.5 * (w + weight_in)) };
         let downstream =
             if free_end { None } else { heaviest(starting.get(&key(last))).map(|w| 0.5 * (w + weight_out)) };
 
-        let mut path = smooth(&points, STEP);
+        let mut path = smooth(points, STEP);
         path.dedup();
         if path.len() < 2 {
             continue;
@@ -186,18 +244,25 @@ pub fn build_rivers(rivers: &[River], map_width: f32, tile_size: f32) -> Vec<(us
         let length = s;
         let join_at: Vec<(f32, f32, f32)> =
             course.joins.iter().map(|&(share, before, after)| (share * length, before, after)).collect();
-        let run_on = |from: [f32; 2], toward: [f32; 2]| {
-            let d = gap(from, toward).max(1e-6);
-            [from[0] + (from[0] - toward[0]) / d * RUN_ON, from[1] + (from[1] - toward[1]) / d * RUN_ON]
+        // A free end runs straight on, in short pieces (a mouth opens along them as it nears the shore).
+        let run_on = |from: [f32; 2], toward: [f32; 2], k: usize| {
+            let d = gap(from, toward).max(1e-6) / (RUN_ON * k as f32 / RUN_ON_PIECES as f32);
+            [from[0] + (from[0] - toward[0]) / d, from[1] + (from[1] - toward[1]) / d]
         };
         if free_start {
-            path.insert(0, run_on(path[0], path[1]));
-            along.insert(0, -RUN_ON);
+            let (from, toward) = (path[0], path[1]);
+            for k in 1..=RUN_ON_PIECES {
+                path.insert(0, run_on(from, toward, k));
+                along.insert(0, -RUN_ON * k as f32 / RUN_ON_PIECES as f32);
+            }
         }
         if free_end {
             let n = path.len();
-            path.push(run_on(path[n - 1], path[n - 2]));
-            along.push(length + RUN_ON);
+            let (from, toward) = (path[n - 1], path[n - 2]);
+            for k in 1..=RUN_ON_PIECES {
+                path.push(run_on(from, toward, k));
+                along.push(length + RUN_ON * k as f32 / RUN_ON_PIECES as f32);
+            }
         }
 
         let mesh = tiles.entry(tile_of(first, tile_size, columns)).or_default();
@@ -213,6 +278,9 @@ pub fn build_rivers(rivers: &[River], map_width: f32, tile_size: f32) -> Vec<(us
             }
         }
         let ease = EASE.min(0.5 * length);
+        // Each river's meanders start at a phase of their own.
+        let mut phase = (index as f32 * 0.618_034).fract() * 64.0;
+        let mut last: Option<(f32, f32)> = None;
         for (k, &s) in along.iter().enumerate() {
             let e = length - s;
             let mut weight = weight_in;
@@ -225,13 +293,34 @@ pub fn build_rivers(rivers: &[River], map_width: f32, tile_size: f32) -> Vec<(us
             weight += toward(s, upstream, weight_in) + toward(e, downstream, weight_out);
             let from_start = if free_start { s } else { s + JOINED };
             let from_end = if free_end { e } else { e + JOINED };
+            // Meanders some widths apart, swinging less where rivers meet and none at the meeting.
+            let wavelength = (MEANDER * weight).min(MOST_MEANDER);
+            if let Some((s0, w0)) = last {
+                phase += (s - s0) / (0.5 * (w0 + wavelength));
+            }
+            last = Some((s, wavelength));
+            let calm = smoothstep(0.25 * wavelength, 1.25 * wavelength, nearest_meeting(path[k]));
+            let swing = SWING * wavelength * calm;
             for side in 0..2 {
                 mesh.custom[(base + 2 * k + side) * 4 + 2] = weight;
-                mesh.custom1.extend([from_start, from_end]);
+                mesh.custom1.extend([from_start, from_end, phase, swing]);
             }
         }
     }
     tiles.into_iter().collect()
+}
+
+/// A river's meanders: how far apart (map pixels per unit of stroke weight, some fifteen of its widths as drawn), at
+/// most, and how far they swing to either side, as a share of that.
+const MEANDER: f32 = 10.0;
+const MOST_MEANDER: f32 = 4.0;
+const SWING: f32 = 0.2;
+/// The cells, in map pixels, in which the points where rivers meet are found: at least the furthest a meander calms.
+const MEETING_CELL: f32 = 5.0;
+
+fn smoothstep(from: f32, to: f32, x: f32) -> f32 {
+    let t = ((x - from) / (to - from)).clamp(0.0, 1.0);
+    t * t * (3.0 - 2.0 * t)
 }
 
 /// How far a vertex of a river may be pushed out at a turn, in half widths.
@@ -263,8 +352,17 @@ struct Segments {
     cells: HashMap<(i64, i64), Vec<Stretch>>,
 }
 
-/// A course's number and a stretch of it, from point to point.
-type Stretch = (usize, [f32; 2], [f32; 2]);
+/// A course's number, and a stretch of it (its number, and from point to point).
+type Stretch = (usize, usize, [f32; 2], [f32; 2]);
+
+/// Where an end meets another course: that course, the stretch of it, how far along the stretch, and the point.
+#[derive(Clone, Copy)]
+struct Meeting {
+    course: usize,
+    stretch: usize,
+    t: f32,
+    point: [f32; 2],
+}
 
 impl Segments {
     const CELL: f32 = 2.0;
@@ -272,13 +370,13 @@ impl Segments {
     fn new<'a>(courses: impl Iterator<Item = &'a [[f32; 2]]>) -> Self {
         let mut cells: HashMap<_, Vec<_>> = HashMap::new();
         for (index, points) in courses.enumerate() {
-            for w in points.windows(2) {
+            for (stretch, w) in points.windows(2).enumerate() {
                 let cell = |v: f32| (v / Self::CELL).floor() as i64;
                 let (x0, x1) = (cell(w[0][0].min(w[1][0])), cell(w[0][0].max(w[1][0])));
                 let (y0, y1) = (cell(w[0][1].min(w[1][1])), cell(w[0][1].max(w[1][1])));
                 for x in x0..=x1 {
                     for y in y0..=y1 {
-                        cells.entry((x, y)).or_default().push((index, w[0], w[1]));
+                        cells.entry((x, y)).or_default().push((index, stretch, w[0], w[1]));
                     }
                 }
             }
@@ -287,12 +385,12 @@ impl Segments {
     }
 
     /// The nearest point of another course than `own` within `JOIN_GAP` of `p`.
-    fn nearest(&self, p: [f32; 2], own: usize) -> Option<[f32; 2]> {
+    fn nearest(&self, p: [f32; 2], own: usize) -> Option<Meeting> {
         let (cx, cy) = ((p[0] / Self::CELL).floor() as i64, (p[1] / Self::CELL).floor() as i64);
-        let mut best: Option<(f32, [f32; 2])> = None;
+        let mut best: Option<(f32, Meeting)> = None;
         for x in cx - 1..=cx + 1 {
             for y in cy - 1..=cy + 1 {
-                for &(index, a, b) in self.cells.get(&(x, y)).into_iter().flatten() {
+                for &(index, stretch, a, b) in self.cells.get(&(x, y)).into_iter().flatten() {
                     if index == own {
                         continue;
                     }
@@ -301,13 +399,13 @@ impl Segments {
                         (((p[0] - a[0]) * vx + (p[1] - a[1]) * vy) / (vx * vx + vy * vy).max(1e-12)).clamp(0.0, 1.0);
                     let q = [a[0] + t * vx, a[1] + t * vy];
                     let d = ((q[0] - p[0]).powi(2) + (q[1] - p[1]).powi(2)).sqrt();
-                    if d < JOIN_GAP && best.is_none_or(|(e, _)| d < e) {
-                        best = Some((d, q));
+                    if d < JOIN_GAP && best.as_ref().is_none_or(|(e, _)| d < *e) {
+                        best = Some((d, Meeting { course: index, stretch, t, point: q }));
                     }
                 }
             }
         }
-        best.map(|(_, q)| q)
+        best.map(|(_, m)| m)
     }
 }
 
@@ -317,8 +415,10 @@ fn tile_of(p: [f32; 2], tile_size: f32, columns: usize) -> usize {
     row * columns + column
 }
 
-/// How far a free end runs on past its point, in map pixels: a mouth then reaches the shore, where the shader cuts it.
-const RUN_ON: f32 = 1.0;
+/// How far a free end runs on past its point, in map pixels, and in how many pieces: a mouth then reaches the shore
+/// (Natural Earth's rivers often end short of the coast drawn), where the shader cuts it; a spring's run-on is hidden.
+const RUN_ON: f32 = 3.0;
+const RUN_ON_PIECES: usize = 12;
 /// Added to the distance from an end that joins another river: never near enough to taper or widen.
 const JOINED: f32 = 1.0e4;
 /// The stretch, in map pixels, over which a river's width eases toward the river it continues or that continues it.
@@ -411,10 +511,10 @@ mod tests {
         let mesh = &tiles[0].1;
         // A pair of vertices per point of the smoothed river and its two run-on ends (both are free), two triangles
         // per stretch between points.
-        let points = smooth(&relax(&rivers[0].points), STEP).len() + 2;
+        let points = smooth(&relax(&rivers[0].points), STEP).len() + 2 * RUN_ON_PIECES;
         assert_eq!(mesh.positions.len(), 2 * points);
         assert_eq!(mesh.indices.len(), 6 * (points - 1));
-        assert_eq!(mesh.custom1.len(), 2 * mesh.positions.len());
+        assert_eq!(mesh.custom1.len(), 4 * mesh.positions.len());
         // Each pair is pushed apart across the river, and carries its weight.
         for pair in mesh.custom.chunks(8) {
             assert_eq!((pair[0], pair[1]), (-pair[4], -pair[5]));
@@ -426,10 +526,14 @@ mod tests {
         assert!((mesh.custom[0] * along[0] + mesh.custom[1] * along[1]).abs() < 1e-4, "{:?}", &mesh.custom[..2]);
         // From either end: the run-on before the first point, then along the river (its curve cuts the corner of its
         // 30 pixels).
-        let (start, n) = (&mesh.custom1[..2], mesh.custom1.len());
+        let (start, n) = (&mesh.custom1[..4], mesh.custom1.len());
         assert_eq!(start[0], -RUN_ON);
         assert!(start[1] > 20.0 && start[1] < 30.0 + RUN_ON, "{start:?}");
-        assert!((mesh.custom1[n - 2] - start[1]).abs() < 1e-3 && mesh.custom1[n - 1] == -RUN_ON);
+        assert!((mesh.custom1[n - 4] - start[1]).abs() < 1e-3 && mesh.custom1[n - 3] == -RUN_ON);
+        // Meanders a few map pixels apart (10 a unit of weight, 4 at most), swinging freely: no river meets this one.
+        let (phase_end, swing) = (mesh.custom1[n - 2], start[3]);
+        assert!(((phase_end - start[2]) - (start[1] + RUN_ON) / MOST_MEANDER).abs() < 1e-3, "{phase_end} {start:?}");
+        assert_eq!(swing, SWING * MOST_MEANDER);
         assert!(parse_rivers(&bytes[..bytes.len() - 4]).is_err());
     }
 
@@ -444,7 +548,8 @@ mod tests {
         ]);
         let rivers = parse_rivers(&bytes).unwrap();
         let mesh = &build_rivers(&rivers, 2048.0, 512.0)[0].1;
-        let along: Vec<[f32; 2]> = mesh.custom1.chunks(2).map(|c| [c[0], c[1]]).collect();
+        let along: Vec<[f32; 2]> = mesh.custom1.chunks(4).map(|c| [c[0], c[1]]).collect();
+        let swing: Vec<f32> = mesh.custom1.chunks(4).map(|c| c[3]).collect();
         let weight: Vec<f32> = mesh.custom.chunks(4).map(|c| c[2]).collect();
         // The brook: a spring, run on before it; its end joins the river's middle, so no run-on there.
         assert_eq!(along[0][0], -RUN_ON);
@@ -459,6 +564,14 @@ mod tests {
         assert_eq!(along[along.len() - 1][1], -RUN_ON);
         assert_eq!((weight[brook], weight[weight.len() - 1]), (1.0, 2.0));
         assert!(weight[brook..].windows(2).all(|w| w[1] >= w[0]));
+        // Neither meanders where they meet: the brook's end, and the river where the brook meets it.
+        assert_eq!(swing[brook - 1], 0.0);
+        let at_brook = (brook..mesh.positions.len()).step_by(2).find(|&k| {
+            let p = mesh.positions[k];
+            (p[0] - 50.0).abs() < 1.0 && (p[2] - 75.0).abs() < 1e-3
+        });
+        assert_eq!(at_brook.map(|k| swing[k]), Some(0.0));
+        assert!(swing[brook..].contains(&(SWING * MOST_MEANDER)));
     }
 
     #[test]
