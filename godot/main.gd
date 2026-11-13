@@ -17,12 +17,10 @@ extends Node3D
 
 ## Days per second at each speed.
 const SPEEDS := [1, 3, 10, 30, 100]
-## How the ground rises with the camera's height (map pixels): from flat at RELIEF_FLAT to its full height at
-## RELIEF_FULL. The political and resources maps stay flat.
-const RELIEF_FLAT := 2000.0
-const RELIEF_FULL := 300.0
-## World units a metre at full height: a map pixel is about 4.9 km at the equator, and heights stand 12 times taller.
-const RELIEF_SCALE := 12.0 / 4900.0
+## World units a metre the ground stands: none. The map is flat in every mode, so borders, bands, rivers, lakes and
+## towns lie true to their shapes from any angle; the terrain shows its relief by light and shade alone
+## (terrain.gdshader).
+const RELIEF_SCALE := 0.0
 const BATCH := 500
 const CONTENT := "res://data/content.bin"
 ## The nation played at the start (the side panel's button plays another, or watches); `-- --watch` starts watching.
@@ -690,10 +688,10 @@ func _set_mode(new_mode: WorldMap.Mode) -> void:
 	_picked_for = Transform3D()
 
 
-## The ground rises as the camera comes down, except on the flat maps.
+## Shows the terrain or the flat maps, and what stands on them, for where the camera is.
 func _update_view() -> void:
 	var flat := WorldMap.is_flat(mode)
-	var scale := 0.0 if flat else RELIEF_SCALE * (1.0 - smoothstep(RELIEF_FULL, RELIEF_FLAT, cam.height))
+	var scale := RELIEF_SCALE
 	terrain.visible = not flat
 	terrain.set_height_scale(scale)
 	names.set_view(cam.height, scale)
@@ -828,9 +826,12 @@ func _bench(dir: String, views_only: bool) -> void:
 		["hongze", map.project(118.6, 33.2), 40.0],
 		["anqing", map.project(116.8, 30.3), 30.0],
 		["pearl", map.project(113.4, 22.9), 40.0],
-		# Bands on winding borders: Wallachia's with Transylvania and Moldavia, and its corner by the Iron Gates.
+		# Bands on winding borders: Wallachia's with Transylvania and Moldavia, and its corner by the Iron Gates; where
+		# Venice, Milan and the Empire's subjects meet in the mountains by Brescia; the Swiss among the Empire's subjects.
 		["buzau", map.project(26.4, 45.5), 25.0],
 		["iron-gates", map.project(22.6, 44.7), 25.0],
+		["brescia", map.project(10.35, 45.85), 30.0],
+		["swiss", map.project(8.6, 47.2), 70.0],
 		# The closest zoom, where a pixel of the county image spans a hundred screen pixels: the coasts, borders and
 		# colors must still agree.
 		["krk", map.project(14.62, 45.08), 25.0],

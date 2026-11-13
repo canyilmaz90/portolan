@@ -2,9 +2,9 @@ class_name WorldMap
 extends Node3D
 ## The map's shapes: the counties of 1483 in four detail levels (built by crates/mapmesh through the bridge), cut to
 ## the coast the terrain draws (scripts/map/export.ts). Their borders and coasts are lines (line.gdshader) in every
-## mode, with the rivers (river.gdshader). The terrain mode draws them on the terrain (terrain.gd), as thick bands in
-## the holders' colors; the political and resources modes are flat maps: the counties' shapes filled (fill.gdshader)
-## over a flat sea (sea.gdshader), with no relief. Colors and borders come from small textures (map.gdshaderinc):
+## mode, with the rivers (river.gdshader), and along the borders between holders bands in their colors
+## (band.gdshader). The terrain mode draws them on the terrain (terrain.gd); the political and resources modes are flat
+## maps: the counties' shapes filled (fill.gdshader) over a flat sea (sea.gdshader), with no relief. Colors and borders come from small textures (map.gdshaderinc):
 ## each county's holder, province and occupier, each holder's color, overlord and realm, so a conquest only rewrites a
 ## few bytes. One world unit is one pixel of the county-id image, which is also kept for picking; x runs east and
 ## wraps, z runs south from the image's top edge. Three copies of the map side by side keep the wrap seamless.
@@ -100,12 +100,16 @@ func load_map() -> void:
 	materials.lines = ShaderMaterial.new()
 	materials.lines.shader = load("res://map/line.gdshader")
 	share_politics(materials.lines)
-	# Rivers over the lines: a river drawn on the border it runs along hides the border's line, its bands showing on
-	# either bank.
-	materials.lines.render_priority = 1
+	materials.bands = ShaderMaterial.new()
+	materials.bands.shader = load("res://map/band.gdshader")
+	share_politics(materials.bands)
+	# The bands over the ground, the lines over the bands, the rivers over the lines: a river drawn on the border it
+	# runs along hides the border's line, its bands showing on either bank.
+	materials.bands.render_priority = 1
+	materials.lines.render_priority = 2
 	var rivers := ShaderMaterial.new()
 	rivers.shader = load("res://map/river.gdshader")
-	rivers.render_priority = 2
+	rivers.render_priority = 3
 	materials.rivers = rivers
 	var river_bytes := FileAccess.get_file_as_bytes(DATA + table.rivers.file).decompress(int(table.rivers.bytes), FileAccess.COMPRESSION_ZSTD)
 	var finest: Dictionary = table.shapes[LEVELS[-1]]
@@ -177,11 +181,12 @@ func set_ground(terrain: Terrain) -> void:
 	share_politics(terrain.material)
 	var image := Image.create_from_data(width, height, false, Image.FORMAT_RG8, ids)
 	terrain.material.set_shader_parameter("county_ids", ImageTexture.create_from_image(image))
-	for kind in ["lines", "rivers"]:
+	for kind in ["lines", "bands", "rivers"]:
 		_materials[kind].set_shader_parameter("height_map", terrain.height_texture)
 		_materials[kind].set_shader_parameter("map_size", Vector2(width, height))
 	_materials.rivers.set_shader_parameter("noise_map", terrain.noise_texture)
-	for kind in ["lines", "rivers"]:
+	_materials.rivers.set_shader_parameter("depth_map", terrain.depth_texture)
+	for kind in ["bands", "rivers"]:
 		_materials[kind].set_shader_parameter("coast_map", terrain.coast_texture)
 	var sea := ShaderMaterial.new()
 	sea.shader = load("res://map/sea.gdshader")
@@ -236,9 +241,9 @@ func set_stripes(period: float) -> void:
 		_materials[kind].set_shader_parameter("stripe_period", period)
 
 
-## Stands the lines and rivers on ground `height_scale` world units a metre high.
+## Stands the lines, bands and rivers on ground `height_scale` world units a metre high.
 func set_view(height_scale: float) -> void:
-	for kind in ["lines", "rivers"]:
+	for kind in ["lines", "bands", "rivers"]:
 		_materials[kind].set_shader_parameter("height_scale", height_scale)
 
 
@@ -332,7 +337,7 @@ func apply_changes(changes: Dictionary) -> void:
 ## Lights a nation with its subjects, a province and its county picked, and the province under the pointer (0 for
 ## none).
 func set_highlight(nation: int, province: int, hovered: int, county := 0) -> void:
-	for kind in ["ground", "fills", "lines"]:
+	for kind in ["ground", "fills", "lines", "bands"]:
 		var material: ShaderMaterial = _materials[kind]
 		material.set_shader_parameter("selected_nation", nation)
 		material.set_shader_parameter("selected_province", province)
@@ -354,7 +359,8 @@ func project(lon: float, lat: float) -> Vector2:
 	return Vector2((lon + 180.0) / 360.0 * width, (_miller(lat_top) - _miller(lat)) * scale)
 
 
-## A mesh from MapMeshes.build's part: CUSTOM0 holds a fill's county (one float) or a line's push and sides (four).
+## A mesh from MapMeshes.build's part: CUSTOM0 holds a fill's county (one float), or a line's or a band's push and
+## sides (four).
 func _mesh(part: Dictionary) -> ArrayMesh:
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)
@@ -363,12 +369,7 @@ func _mesh(part: Dictionary) -> ArrayMesh:
 	arrays[Mesh.ARRAY_CUSTOM0] = part.custom
 	var mesh := ArrayMesh.new()
 	var custom := Mesh.ARRAY_CUSTOM_R_FLOAT if part.kind == "fills" else Mesh.ARRAY_CUSTOM_RGBA_FLOAT
-	var format := custom << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT
-	# A line's vertices: how far each may be pushed before its strip folds, and at an end its other push (line.gdshader).
-	if part.kind == "lines":
-		arrays[Mesh.ARRAY_CUSTOM1] = part.custom1
-		format |= Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM1_SHIFT
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, format)
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, custom << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
 	return mesh
 
 

@@ -106,6 +106,23 @@ describe("dropStrays", () => {
     expect((await dropStrays(parts, { realms: new Map([["a", "x"], ["b", "x"]]) })).strays).toHaveLength(1);
   });
 
+  it("cuts a spike off where it hangs by a thread, and hands it to a neighbor", async () => {
+    // West runs half a kilometre wide and 40 km long between east's two halves.
+    const spiked = {
+      type: "Polygon" as const,
+      coordinates: [[[30, 38], [31, 38], [31, 38.5], [31.5, 38.5], [31.5, 38.505], [31, 38.505], [31, 39], [30, 39], [30, 38]]],
+    };
+    const south = { type: "Polygon" as const, coordinates: [[[31, 38], [32, 38], [32, 38.5], [31, 38.5], [31, 38]]] };
+    const north = { type: "Polygon" as const, coordinates: [[[31, 38.505], [31.5, 38.505], [31.5, 38.5], [32, 38.5], [32, 39], [31, 39], [31, 38.505]]] };
+    const { parts, strays } = await dropStrays([part("west", "a", spiked), part("south", "b", south), part("north", "b", north)]);
+    expect(strays).toHaveLength(1);
+    expect(strays[0]!.from).toBe("west");
+    // The spike's 24 km² went; the rest of west stayed.
+    expect(strays[0]!.km2).toBe(24);
+    const km2 = (id: string) => parts.filter((p) => p.properties.id === id).reduce((sum, p) => sum + areaKm2(p.geometry), 0);
+    expect(areaKm2(spiked) - km2("west")).toBeCloseTo(24, 0);
+  });
+
   it("never moves the piece with a subregion's seat", async () => {
     const seats = new Map([["west", [[31.55, 38.55] as [number, number]]]]);
     const { strays } = await dropStrays([part("west", "a", west), part("west", "a", scrap), part("east", "b", east)], { seats });

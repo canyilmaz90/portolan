@@ -7,7 +7,10 @@
 // (the Azores) is cut by distance, keyed by its region id.
 // Cutting leaves strays: a seed's share of land the districts don't cover, or a district nearest a seed whose other
 // land lies elsewhere, can fall inside a neighbor's land. A stray goes to the subregion it borders most (strays),
-// before regions are made of the subregions, so a region never has a scrap of land inside another.
+// before regions are made of the subregions, so a region never has a scrap of land inside another. A piece is also
+// what hangs on its subregion by a thread: a spike or lobe joined to the rest across less than PINCH_KM (districts
+// and admin-1 units were drawn apart, and where their lines disagree a unit runs a hair's breadth into its
+// neighbors), cut off there (splitPinches) and judged as any other piece.
 // The shapes are then fitted to the land the map draws: cut to their region's final land (islands dropped, remote
 // land moved away), and land no subregion covers (an atoll group's outline, remote land joining this region) goes
 // to the nearest subregion of its region, then to the one it borders most if that left it astray.
@@ -44,6 +47,20 @@ const SLIVER_KM2 = 50;
 const MAX_STRAY_KM2 = 1000;
 /** A piece this near one of its subregion's seats (km) has it: content places its seats to the map's finest lines. */
 const SEAT_KM = 3;
+/**
+ * Two stretches of a polygon's outline this near each other (km), with at least PINCH_APART_KM of outline between
+ * them either way round, pinch it: it is cut in two there.
+ */
+const PINCH_KM = 1.2;
+const PINCH_APART_KM = 6;
+/**
+ * What a pinch cuts off is a piece of its own only if it is thinner than this (km: twice its area over its outline):
+ * a spike or a sliver. A lobe behind a narrow waist is its subregion's land as before, and so is a thin bridge
+ * between two lobes.
+ */
+const THIN_KM = 2.5;
+/** The most cuts one polygon takes (each round cuts every polygon once). */
+const PINCH_ROUNDS = 6;
 
 export interface SubregionSeed {
   id: string;
@@ -166,12 +183,146 @@ function withinKm(g: Shape, at: readonly number[], km: number): boolean {
   return false;
 }
 
+const pointKey = (p: Position) => `${p[0]},${p[1]}`;
+
+/**
+ * Where a ring is pinched most, between stretches of border (`border` holds the points polygons share: a coast
+ * pinched by an inlet or a spit is the land's own shape): a vertex `p`, and the point `q` nearest it on the stretch
+ * from `a` to `b` across the pinch, the way from `p` to `q` running inside the ring.
+ */
+function pinchOf(ring: Position[], border: Set<string>): { p: Position; a: Position; b: Position; q: Position } | null {
+  const n = ring.length - 1;
+  if (n < 4) return null;
+  const shared = ring.map((p) => border.has(pointKey(p)));
+  if (shared.filter(Boolean).length < 4) return null;
+  const k = Math.cos(ring[0]![1]! * RAD) * KM_PER_DEG;
+  const xy = ring.map(([lon, lat]) => [lon! * k, lat! * KM_PER_DEG] as [number, number]);
+  const along = [0];
+  let turning = 0;
+  for (let i = 0; i < n; i++) {
+    along.push(along[i]! + Math.hypot(xy[i + 1]![0] - xy[i]![0], xy[i + 1]![1] - xy[i]![1]));
+    turning += xy[i]![0] * xy[i + 1]![1] - xy[i + 1]![0] * xy[i]![1];
+  }
+  const total = along[n]!;
+  if (total < 2 * PINCH_APART_KM) return null;
+  // Each stretch of border in the cells it runs through.
+  const cells = new Map<number, number[]>();
+  const cell = (x: number, y: number) => Math.floor((x - xy[0]![0]) / PINCH_KM) * 100_003 + Math.floor((y - xy[0]![1]) / PINCH_KM);
+  for (let j = 0; j < n; j++) {
+    if (!shared[j] || !shared[j + 1]) continue;
+    const steps = Math.max(1, Math.ceil((along[j + 1]! - along[j]!) / (PINCH_KM / 2)));
+    let last = Number.NaN;
+    for (let step = 0; step <= steps; step++) {
+      const t = step / steps;
+      const key = cell(xy[j]![0] + t * (xy[j + 1]![0] - xy[j]![0]), xy[j]![1] + t * (xy[j + 1]![1] - xy[j]![1]));
+      if (key === last) continue;
+      last = key;
+      const list = cells.get(key);
+      if (list) {
+        if (list[list.length - 1] !== j) list.push(j);
+      } else cells.set(key, [j]);
+    }
+  }
+  // The angle from `u` round to `v`, the way the ring's inside lies as it runs.
+  const round = (ux: number, uy: number, vx: number, vy: number) => {
+    const angle = Math.atan2(ux * vy - uy * vx, ux * vx + uy * vy) * (turning > 0 ? 1 : -1);
+    return angle < 0 ? angle + 2 * Math.PI : angle;
+  };
+  let best: { i: number; j: number; t: number; apart: number } | null = null;
+  for (let i = 0; i < n; i++) {
+    if (!shared[i]) continue;
+    const [px, py] = xy[i]!;
+    const [before, after] = [xy[(i + n - 1) % n]!, xy[i + 1]!];
+    for (let dx = -1; dx <= 1; dx++) {
+      for (let dy = -1; dy <= 1; dy++) {
+        for (const j of cells.get(cell(px + dx * PINCH_KM, py + dy * PINCH_KM)) ?? []) {
+          const [ax, ay] = xy[j]!;
+          const [ex, ey] = [xy[j + 1]![0] - ax, xy[j + 1]![1] - ay];
+          const t = Math.max(0, Math.min(1, ((px - ax) * ex + (py - ay) * ey) / (ex * ex + ey * ey || 1)));
+          const [qx, qy] = [ax + t * ex - px, ay + t * ey - py];
+          const gap = Math.hypot(qx, qy);
+          if (gap >= PINCH_KM) continue;
+          const between = Math.abs(along[j]! + t * (along[j + 1]! - along[j]!) - along[i]!);
+          const apart = Math.min(between, total - between);
+          if (apart < PINCH_APART_KM || (best !== null && apart <= best.apart)) continue;
+          // Across the ring's inside, not across a notch in it: between the way on and the way back, at `p`.
+          const inside = gap === 0 || round(after[0] - px, after[1] - py, qx, qy) < round(after[0] - px, after[1] - py, before[0] - px, before[1] - py);
+          if (inside) best = { i, j, t, apart };
+        }
+      }
+    }
+  }
+  if (best === null) return null;
+  const [a, b] = [ring[best.j]!, ring[best.j + 1]!];
+  const q = best.t === 0 ? a : best.t === 1 ? b : [a[0]! + best.t * (b[0]! - a[0]!), a[1]! + best.t * (b[1]! - a[1]!)];
+  return { p: ring[best.i]!, a, b, q };
+}
+
+/**
+ * The parts' polygons, each cut in two wherever its outline pinches between borders (pinchOf; `border` holds the
+ * points polygons share), again until none does. A cut runs from a vertex to the nearest point across the pinch;
+ * that point becomes a vertex of every polygon with that stretch in its outline, so neighbors keep sharing their
+ * borders point for point. Null if nothing is pinched.
+ */
+export function splitPinches(parts: Part[], border: Set<string>): Part[] | null {
+  let polygons = parts.flatMap((part) => polygonsOf(part.geometry).map((rings) => ({ properties: part.properties, rings })));
+  const same = (u: Position, v: Position) => u[0] === v[0] && u[1] === v[1];
+  const stretch = (u: Position, v: Position) => (u[0]! < v[0]! || (u[0] === v[0] && u[1]! < v[1]!) ? `${u[0]},${u[1]},${v[0]},${v[1]}` : `${v[0]},${v[1]},${u[0]},${u[1]}`);
+  let cuts = 0;
+  for (let round = 0; round < PINCH_ROUNDS; round++) {
+    const pinches = polygons.map(({ rings }) => pinchOf(rings[0]!, border));
+    if (pinches.every((pinch) => pinch === null)) break;
+    const added = new Map<string, Position[]>();
+    for (const pinch of pinches) {
+      if (pinch === null || same(pinch.q, pinch.a) || same(pinch.q, pinch.b)) continue;
+      const key = stretch(pinch.a, pinch.b);
+      added.set(key, [...(added.get(key) ?? []), pinch.q]);
+      border.add(pointKey(pinch.q));
+    }
+    const withAdded = (ring: Position[]): Position[] => {
+      const out: Position[] = [ring[0]!];
+      for (let i = 1; i < ring.length; i++) {
+        const [u, v] = [ring[i - 1]!, ring[i]!];
+        const points = added.get(stretch(u, v));
+        if (points) {
+          const from = (q: Position) => Math.hypot(q[0]! - u[0]!, q[1]! - u[1]!);
+          for (const q of [...points].sort((a, b) => from(a) - from(b))) if (!same(q, out[out.length - 1]!) && !same(q, v)) out.push(q);
+        }
+        out.push(v);
+      }
+      return out;
+    };
+    polygons = polygons.flatMap(({ properties, rings }, index) => {
+      const [outer, ...holes] = added.size ? rings.map(withAdded) : rings;
+      const pinch = pinches[index];
+      if (!pinch) return [{ properties, rings: [outer!, ...holes] }];
+      const open = outer!.slice(0, -1);
+      const [i, j] = [open.findIndex((v) => same(v, pinch.p)), open.findIndex((v) => same(v, pinch.q))].sort((a, b) => a - b) as [number, number];
+      if (i < 0 || i === j) return [{ properties, rings: [outer!, ...holes] }];
+      cuts++;
+      const halves = [
+        [...open.slice(i, j + 1), open[i]!],
+        [...open.slice(j), ...open.slice(0, i + 1), open[j]!],
+      ];
+      // Each hole to the half it lies in.
+      return halves.map((half, side) => ({
+        properties,
+        rings: [half, ...holes.filter((hole) => containsPoint({ type: "Polygon", coordinates: [halves[0]!] }, hole[0]!) === (side === 0))],
+      }));
+    });
+  }
+  if (cuts === 0) return null;
+  return polygons.map(({ properties, rings }) => ({ type: "Feature", properties, geometry: { type: "Polygon", coordinates: rings } }));
+}
+
 const arcsOf = (g: GeometryObject) => ("arcs" in g ? (g.arcs as number[][] | number[][][]).flat(2) : []).map((a) => (a < 0 ? ~a : a));
 
 /**
  * Hands each subregion's stray pieces (see ENCLOSED and the rest) to the neighbor it shares the most border with:
  * with `sameRegion`, only to one of its own region, which leaves the regions' land as it was. Islands, which border
- * no one, stay. Pieces of one subregion that touch count as one, whichever parts they came in. `seats` are the
+ * no one, stay. Polygons of one subregion that share a border count as one piece, whichever parts they came in,
+ * unless all they share is a pinch and one of them is thin (THIN_KM) and touches nothing else of its subregion: a
+ * spike's end (splitPinches cuts every polygon at its pinches first). `seats` are the
  * subregions' seed points: the piece with one is never a stray. `realms` gives each region's holder, for big pieces.
  */
 export async function dropStrays(
@@ -182,10 +333,20 @@ export async function dropStrays(
     realms = new Map<string, string>(),
   }: { sameRegion?: boolean; seats?: Map<string, [number, number][]>; realms?: Map<string, string> } = {},
 ): Promise<{ parts: Part[]; strays: Stray[] }> {
-  const out = await mapshaper.applyCommands("-i parts.json snap -explode -o format=topojson no-quantization out.json", {
-    "parts.json": { type: "FeatureCollection", features: parts },
-  });
-  const topo = JSON.parse(String(out["out.json"])) as Topology;
+  const topology = async (features: Part[]) => {
+    const out = await mapshaper.applyCommands("-i parts.json snap -explode -o format=topojson no-quantization out.json", {
+      "parts.json": { type: "FeatureCollection", features },
+    });
+    return JSON.parse(String(out["out.json"])) as Topology;
+  };
+  let topo = await topology(parts);
+  // Cut at the pinches between borders (the arcs two polygons share), and built again if any were.
+  const uses = new Map<number, number>();
+  for (const g of (Object.values(topo.objects)[0] as GeometryCollection).geometries) for (const a of new Set(arcsOf(g))) uses.set(a, (uses.get(a) ?? 0) + 1);
+  const border = new Set<string>();
+  for (const [a, count] of uses) if (count > 1) for (const p of topo.arcs[a]!) border.add(pointKey(p));
+  const split = splitPinches(parts, border);
+  if (split) topo = await topology(split);
   const geoms = (Object.values(topo.objects)[0] as GeometryCollection<{ id: string; region: string }>).geometries.filter((g) => g.type);
   const shapes = geoms.map((g) => (feature(topo, g) as Part).geometry);
   const area = shapes.map(areaKm2);
@@ -214,12 +375,28 @@ export async function dropStrays(
   const regionOf = new Map(props.map((p) => [p.id, p.region]));
   const was = [...id];
   const seated = shapes.map((g, i) => (seats.get(id[i]!) ?? []).some((at) => withinKm(g, at, SEAT_KM)));
+  const thin = shapes.map((_, i) => (2 * area[i]!) / (outline[i]! || 1) < THIN_KM);
+  // A polygon that has moved is one with whatever it touches of the subregion it's in, pinch or no pinch (it can
+  // only move on with it, never back and forth).
+  const hasMoved = geoms.map(() => false);
   for (let changed = true; changed; ) {
     changed = false;
     // Pieces: polygons of one subregion joined by their borders.
     const piece = geoms.map((_, i) => i);
     const root = (i: number): number => (piece[i] === i ? i : (piece[i] = root(piece[i]!)));
-    for (const [i, j] of pairs.values()) if (id[i] === id[j]) piece[root(i)] = root(j);
+    // A thin polygon that hangs on one other of its subregion by a pinch is a piece of its own: a spike's end (cut
+    // off, it leaves the next stretch of the spike as the end). One between two others is a bridge, and stays.
+    const ties = geoms.map(() => 0);
+    for (const [i, j] of pairs.values()) {
+      if (id[i] === id[j]) {
+        ties[i]!++;
+        ties[j]!++;
+      }
+    }
+    const end = (i: number) => thin[i]! && ties[i]! <= 1 && !hasMoved[i];
+    for (const [i, j, km] of pairs.values()) {
+      if (id[i] === id[j] && (km > PINCH_KM || !(end(i) || end(j)))) piece[root(i)] = root(j);
+    }
     const members = new Map<number, number[]>();
     geoms.forEach((_, i) => members.set(root(i), [...(members.get(root(i)) ?? []), i]));
     const pieceArea = new Map([...members].map(([r, list]) => [r, list.reduce((sum, i) => sum + area[i]!, 0)]));
@@ -258,7 +435,10 @@ export async function dropStrays(
         .filter(([other]) => !big || realm(other) === realm(sub))
         .sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0]?.[0];
       if (!to) continue;
-      for (const i of list) id[i] = to;
+      for (const i of list) {
+        id[i] = to;
+        hasMoved[i] = true;
+      }
       changed = true;
     }
   }

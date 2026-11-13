@@ -1,9 +1,9 @@
-//! Shapes to meshes: fills by ear clipping, and lines as strips two vertices wide whose width the line shader sets
-//! (`lines.rs`).
+//! Shapes to meshes: fills by ear clipping, lines as strips two vertices wide whose width the line shader sets, and
+//! the bands along the borders between counties (`bands.rs`).
 
 use std::collections::BTreeMap;
 
-use crate::lines::{Junctions, line_strip};
+use crate::bands::{Junctions, band};
 use crate::shapes::Shapes;
 
 /// Triangles in the map's pixels on the plane y = 0.
@@ -12,10 +12,9 @@ pub struct Mesh {
     pub positions: Vec<[f32; 3]>,
     /// Per vertex: the county (fills), the lake (lakes, from 1), or the direction to push the vertex out and the
     /// counties on either side (lines: dx, dy, plus, minus: the county the push direction points into, then the one
-    /// behind it; 0 for water on that side, both 0 for a lake shore).
+    /// behind it; 0 for water on that side, both 0 for a lake shore; bands: `bands.rs`).
     pub custom: Vec<f32>,
-    /// Lines, one per vertex: how far it may be pushed, in map pixels, before the strip folds (`line_strip`). Rivers,
-    /// four per vertex: how far along the river it is from either end, and its meanders' phase and swing
+    /// Rivers, four per vertex: how far along the river it is from either end, and its meanders' phase and swing
     /// (`build_rivers`).
     pub custom1: Vec<f32>,
     pub indices: Vec<u32>,
@@ -35,6 +34,8 @@ pub struct Tile {
     pub fills: Mesh,
     pub lakes: Mesh,
     pub lines: Mesh,
+    /// The bands along the borders between counties (`bands.rs`).
+    pub bands: Mesh,
 }
 
 /// Builds the meshes of every tile that has any, in tile order. `map_width` is the image's width in pixels, where
@@ -82,29 +83,30 @@ pub fn build(shapes: &Shapes, map_width: f32, tile_size: f32) -> Vec<Tile> {
         }
     }
 
-    // Borders and coasts: each arc a county uses, once, with the county on each side of it; joined to each other
-    // around their junctions.
-    let sides = sides(shapes);
-    let drawn: Vec<(&Vec<[f32; 2]>, [u32; 2])> = shapes
-        .arcs
-        .iter()
-        .zip(sides)
-        .filter(|(arc, [plus, minus])| {
-            // Not a county's, the same county on both sides, or the antimeridian, where the map wraps.
-            let unused = *plus == 0 && *minus == 0;
-            !(unused || plus == minus || arc.iter().all(|p| p[0] <= 0.0) || arc.iter().all(|p| p[0] >= map_width))
-        })
-        .collect();
-    let junctions =
-        Junctions::new(drawn.iter().map(|(arc, [plus, minus])| (arc.as_slice(), *plus as f32, *minus as f32)));
-    for (arc, [plus, minus]) in drawn {
-        line_strip(&mut tile(&mut tiles, tile_of(arc[0])).lines, arc, false, plus as f32, minus as f32, &junctions);
+    // Borders and coasts: each arc a county uses, once, with the county on each side of it; and along the borders
+    // between counties, their bands, with every county's corner where borders meet.
+    let mut junctions = Junctions::default();
+    for (arc, [plus, minus]) in shapes.arcs.iter().zip(sides(shapes)) {
+        // Not a county's, the same county on both sides, or the antimeridian, where the map wraps.
+        let unused = plus == 0 && minus == 0;
+        if unused || plus == minus || arc.iter().all(|p| p[0] <= 0.0) || arc.iter().all(|p| p[0] >= map_width) {
+            continue;
+        }
+        let t = tile(&mut tiles, tile_of(arc[0]));
+        strip(&mut t.lines, arc, false, plus as f32, minus as f32);
+        if plus != 0 && minus != 0 {
+            band(&mut t.bands, arc, plus as f32, minus as f32);
+        }
+        junctions.add(arc, plus as f32, minus as f32);
+    }
+    for junction in junctions.on_borders() {
+        junction.fans(&mut tile(&mut tiles, tile_of(junction.at)).bands);
     }
     // Lake shores.
     for refs in shapes.lakes.iter().flatten().flatten() {
         shapes.ring(refs, &mut ring);
         if let Some(&first) = ring.first() {
-            line_strip(&mut tile(&mut tiles, tile_of(first)).lines, &ring, true, 0.0, 0.0, &junctions);
+            strip(&mut tile(&mut tiles, tile_of(first)).lines, &ring, true, 0.0, 0.0);
         }
     }
 
@@ -145,8 +147,11 @@ pub fn borders(shapes: &Shapes) -> Vec<Vec<[f32; 2]>> {
         .collect()
 }
 
-/// How many times the borders between counties are relaxed, each point toward its neighbours.
+/// How many times the borders between counties are relaxed, each point toward its neighbours; and how far along its
+/// border, in map pixels, a neighbour pulls from at most: the next point of a border ruled straight across the land
+/// lies many pixels off, and would drag a point (and the borders that meet there) far along it.
 const RELAXING: usize = 6;
+const RELAX_REACH: f32 = 0.6;
 
 /// `shapes` with the borders between counties smoothed: they were traced from districts drawn for another scale, in
 /// steps and zigzags that a band along them (the terrain's) would fold over. Each point is relaxed toward its
@@ -174,7 +179,14 @@ pub fn smooth_borders(shapes: &mut Shapes) {
     }
     let junctions: Vec<Vec<(usize, bool)>> =
         junctions.into_values().filter(|(ends, fixed)| !fixed && ends.len() >= 2).map(|(ends, _)| ends).collect();
+    // Toward `q` from `p`, no further than `RELAX_REACH`.
+    let near = |p: [f32; 2], q: [f32; 2]| {
+        let d = [q[0] - p[0], q[1] - p[1]];
+        let k = (RELAX_REACH / (d[0] * d[0] + d[1] * d[1]).sqrt().max(1e-12)).min(1.0);
+        [p[0] + k * d[0], p[1] + k * d[1]]
+    };
     let relax = |a: [f32; 2], p: [f32; 2], b: [f32; 2]| {
+        let (a, b) = (near(p, a), near(p, b));
         [0.25 * a[0] + 0.5 * p[0] + 0.25 * b[0], 0.25 * a[1] + 0.5 * p[1] + 0.25 * b[1]]
     };
     for _ in 0..RELAXING {
@@ -363,14 +375,24 @@ mod tests {
             assert!(sides.iter().filter(|s| **s == pair).count() >= 4, "{pair:?}");
         }
         assert!(sides.iter().all(|s| expected.contains(s)));
-        assert_eq!(tiles[0].lines.custom1.len(), 4 * sides.len());
-        // Along the shared border (x = 10), the plus side's vertices are pushed west, into the left county.
+        // Along the shared border (x = 10, running south), the plus side's vertices are pushed west, into the left
+        // county.
         let lines = &tiles[0].lines;
         let plus: Vec<usize> = (0..lines.positions.len())
             .step_by(2)
             .filter(|&v| lines.custom[4 * v + 2] == 1.0 && lines.custom[4 * v + 3] == 2.0)
             .collect();
         assert!(!plus.is_empty() && plus.iter().all(|&v| lines.custom[4 * v] < 0.0));
+    }
+
+    #[test]
+    fn only_borders_between_counties_get_bands() {
+        let tiles = build(&two_counties(), 64.0, 64.0);
+        let bands = &tiles[0].bands;
+        // The shared border's band, and at each of its ends (on the coast) each county's corner for the other.
+        assert!(!bands.is_empty());
+        assert!(bands.custom.chunks(4).all(|c| (c[2] == 1.0 && c[3] == 2.0) || (c[2] == 2.0 && c[3] == 1.0)));
+        assert!(bands.positions.iter().all(|p| p[0] == 10.0));
     }
 
     #[test]
@@ -396,8 +418,9 @@ mod tests {
         let tiles = build(&shapes, 64.0, 64.0);
         let coast = &shapes.arcs[1];
         let mut alone = Mesh::default();
-        line_strip(&mut alone, coast, false, 0.0, 1.0, &Junctions::new([(coast.as_slice(), 0.0, 1.0)].into_iter()));
+        strip(&mut alone, coast, false, 0.0, 1.0);
         assert_eq!(tiles[0].lines.positions, alone.positions);
+        assert!(tiles[0].bands.is_empty());
     }
 
     #[test]
@@ -416,10 +439,35 @@ mod tests {
         let coast = shapes.arcs[1].clone();
         smooth_borders(&mut shapes);
         let border = &shapes.arcs[0];
-        // Its ends on the coast stay; its zigzag is a quarter of what it was, at most.
+        // Its ends on the coast stay; its zigzag is half of what it was, at most (its points lie two pixels apart, and
+        // each is pulled from no further than `RELAX_REACH`).
         assert_eq!((border[0], border[5]), ([10.0, 0.0], [10.0, 10.0]));
-        assert!(border.iter().all(|p| (p[0] - 10.0).abs() < 0.25), "{border:?}");
+        assert!(border.iter().all(|p| (p[0] - 10.0).abs() < 0.5), "{border:?}");
         assert_eq!(shapes.arcs[1], coast);
+    }
+
+    #[test]
+    fn a_junction_on_a_long_straight_border_stays_by_it() {
+        // Three counties: the west one's border with the two east ones runs north to south through (10, 10), where
+        // their own border, a single stretch 10 pixels long, runs off east.
+        let mut shapes = parse(&file(
+            &[
+                &[[10, 0], [10, 5], [10, 10]],
+                &[[10, 10], [10, 15], [10, 20]],
+                &[[10, 10], [20, 10]],
+                &[[10, 20], [0, 20], [0, 0], [10, 0]],
+                &[[10, 0], [20, 0], [20, 10]],
+                &[[20, 10], [20, 20], [10, 20]],
+            ],
+            &[vec![vec![vec![0, 1, 3]]], vec![vec![vec![4, !2, !0]]], vec![vec![vec![5, !1, 2]]]],
+            &[],
+        ))
+        .unwrap();
+        smooth_borders(&mut shapes);
+        // The junction stays on the straight border through it, not dragged east along the long one.
+        let junction = shapes.arcs[2][0];
+        assert!((junction[0] - 10.0).abs() < 1e-3 && (junction[1] - 10.0).abs() < 1e-3, "{junction:?}");
+        assert_eq!(shapes.arcs[0][2], junction);
     }
 
     #[test]

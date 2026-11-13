@@ -1229,9 +1229,8 @@ impl MapMeshes {
     }
 
     /// One dictionary per tile and kind of mesh, the borders between counties smoothed (smooth_borders): {tile, kind
-    /// ("fills", "lakes" or "lines"), positions, custom (per vertex: 1 float for fills, none for lakes, 4 for lines),
-    /// custom1 (lines, 4 per vertex: its fold limits and its other push at an end, lines.rs), indices}. Empty if the
-    /// file can't be read.
+    /// ("fills", "lakes", "lines" or "bands"), positions, custom (per vertex: 1 float for fills, none for lakes, 4 for
+    /// lines and for bands: bands.rs), indices}. Empty if the file can't be read.
     #[func]
     fn build(shapes: PackedByteArray, map_width: f32, tile_size: f32) -> Array<VarDictionary> {
         let shapes = match portolan_mapmesh::parse(shapes.as_slice()) {
@@ -1246,7 +1245,9 @@ impl MapMeshes {
         };
         let mut out = Array::new();
         for tile in portolan_mapmesh::build(&shapes, map_width, tile_size) {
-            for (kind, mesh) in [("fills", &tile.fills), ("lakes", &tile.lakes), ("lines", &tile.lines)] {
+            for (kind, mesh) in
+                [("fills", &tile.fills), ("lakes", &tile.lakes), ("lines", &tile.lines), ("bands", &tile.bands)]
+            {
                 if mesh.is_empty() {
                     continue;
                 }
@@ -1258,7 +1259,6 @@ impl MapMeshes {
                     "kind" => &kind.to_variant(),
                     "positions" => &positions.to_variant(),
                     "custom" => &PackedFloat32Array::from(mesh.custom.as_slice()).to_variant(),
-                    "custom1" => &PackedFloat32Array::from(mesh.custom1.as_slice()).to_variant(),
                     "indices" => &indices.to_variant(),
                 });
             }
