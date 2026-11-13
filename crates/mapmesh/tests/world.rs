@@ -199,8 +199,18 @@ fn rivers_run_over_the_land() {
     }
     assert!(rivers.len() > 2000, "{} rivers", rivers.len());
     assert!(land * 100 > all * 95, "{land} of {all} river points on land");
-    // Smoothed, a river has more points, a pair of vertices each; not so many more as to weigh on a phone.
-    let tiles = portolan_mapmesh::build_rivers(&rivers, MAP_WIDTH, 1024.0);
+    // Smoothed, a river has more points, a pair of vertices each; not so many more as to weigh on a phone. Drawn on the
+    // borders they run along (the finest level's), quickly enough for the map's loading.
+    let path = format!("{}/../../godot/data/map/shapes_max.bin.zst", env!("CARGO_MANIFEST_DIR"));
+    let mut shapes = Vec::new();
+    ruzstd::decoding::StreamingDecoder::new(std::fs::File::open(&path).unwrap())
+        .unwrap()
+        .read_to_end(&mut shapes)
+        .unwrap();
+    let borders = portolan_mapmesh::borders(&portolan_mapmesh::parse(&shapes).unwrap());
+    let start = std::time::Instant::now();
+    let tiles = portolan_mapmesh::build_rivers(&rivers, &borders, MAP_WIDTH, 1024.0);
+    eprintln!("rivers built in {:?} with {} borders", start.elapsed(), borders.len());
     let vertices = tiles.iter().map(|(_, m)| m.positions.len()).sum::<usize>();
     assert!(vertices > 2 * all && vertices < 4 * all, "{vertices} vertices for {all} points");
 }

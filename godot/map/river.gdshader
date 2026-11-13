@@ -1,13 +1,16 @@
-// Rivers, lying on the terrain's ground: strips (crates/mapmesh/src/rivers.rs, smoothed into curves) as wide as their
-// stroke weight says (CUSTOM0.z, growing downstream and eased where rivers join), wider than true as maps draw them,
-// and never thinner than three screen pixels; a river shows once it's wide enough on screen, so brooks appear only up
-// close. It meanders: its course swings from side to side, bends some fifteen of its widths apart, each its own (CUSTOM1.zw:
-// the meanders' phase along it and how far they swing, none where rivers meet), and they show once they're wide
-// enough on screen. On them its course wanders a little and each bank is uneven on its own (noise along the river).
-// A spring thins to nothing and fades into the ground; a mouth on the sea or a lake widens a little over its last
-// widths, its water nearer the coast's, and stops at the waterline the terrain draws, cutting through the beach
-// (CUSTOM1.xy: how far from either end, an end joined to another river far away). Water as it looks from above: darker
-// down the middle, lighter toward the banks, with a thin bank of wet earth.
+// Rivers, lying on the ground: strips (crates/mapmesh/src/rivers.rs, smoothed into curves, drawn on the borders they
+// run along) about as wide as a river truly is, a little wider for a small one (CUSTOM0.z, the stroke weight, growing
+// downstream and eased where rivers join), never thinner than three screen pixels; how soon a river shows as the
+// camera comes in goes by its weight, so brooks appear only up close. It meanders: its course swings from side to
+// side, bends some fifteen of its widths apart, each its own (CUSTOM1.zw: the meanders' phase along it and how far
+// they swing, none where rivers meet or along a border), shown once they're wide enough on screen; on that its course
+// wanders a little and each bank is uneven on its own (noise along it). A spring thins to nothing and fades into the
+// ground; a mouth on the sea or a lake widens a little over its last widths and stops at the waterline the terrain
+// draws, cutting through the beach (CUSTOM1.xy: how far from either end, an end joined to another river far away).
+// At a tight bend no vertex is pushed further in than the bend allows (CUSTOM0.w), so the strip never folds.
+// Its water is the map's own: on the terrain, the terrain's water by the shore, deeper down the middle, with its waves
+// and its foam at the banks and a sandy bank, as a lake has; on the flat maps, the flat sea's coastal water with the
+// coasts' brown shore line, as the lakes have there.
 shader_type spatial;
 render_mode unshaded, cull_disabled, fog_disabled, depth_test_disabled, blend_mix;
 
@@ -17,12 +20,21 @@ render_mode unshaded, cull_disabled, fog_disabled, depth_test_disabled, blend_mi
 uniform sampler2D coast_map : filter_linear_mipmap, repeat_enable;
 // The terrain's tiling noise, NOISE_PX map pixels across.
 uniform sampler2D noise_map : filter_linear_mipmap, repeat_enable;
-uniform vec3 deep_water : source_color = vec3(0.13, 0.3, 0.35);
-uniform vec3 shallow_water : source_color = vec3(0.22, 0.42, 0.44);
-// The terrain's water by the coast.
-uniform vec3 mouth_water : source_color = vec3(0.24, 0.48, 0.5);
-uniform vec3 bank : source_color = vec3(0.3, 0.31, 0.22);
-// Map pixels of width per unit of stroke weight: about six times a great river's true width.
+// The terrain's water (terrain.gdshader): its shallows, its water along the coast, its foam, its beach.
+uniform vec3 shallow_water : source_color = vec3(0.18, 0.41, 0.47);
+uniform vec3 coastal_water : source_color = vec3(0.32, 0.6, 0.58);
+uniform vec3 foam_color : source_color = vec3(0.78, 0.83, 0.8);
+uniform vec3 sand : source_color = vec3(0.78, 0.68, 0.5);
+// The flat maps' water (sea.gdshader) and their coasts' line (line.gdshader).
+uniform vec3 flat_coastal : source_color = vec3(0.5, 0.68, 0.71);
+uniform vec3 flat_shelf : source_color = vec3(0.43, 0.6, 0.66);
+uniform vec3 flat_shallows : source_color = vec3(0.68, 0.66, 0.53);
+uniform vec3 coast_color : source_color = vec3(0.3, 0.22, 0.14);
+// A river's width in map pixels (a map pixel is some 5 km): least_width, and width_per_weight more per unit of stroke
+// weight (a great river of weight 2 about 1.7 km, a brook some 650 m).
+uniform float least_width = 0.1;
+uniform float width_per_weight = 0.12;
+// How soon a river shows: once width_scale map pixels a unit of weight are a screen pixel or so.
 uniform float width_scale = 0.65;
 // Map pixels over which a river grows from its spring (at least some screen pixels); the widths over which it opens
 // into its mouth, and how much wider it is there.
@@ -30,18 +42,17 @@ uniform float spring_length = 3.0;
 uniform float mouth_length = 5.0;
 uniform float mouth_opening = 0.7;
 // How far the course wanders from the curve, and each bank from the course, at most, in half widths.
-uniform float wander = 0.35;
-uniform float unevenness = 0.25;
+uniform float wander = 0.3;
+uniform float unevenness = 0.2;
 
 const float NOISE_PX = 48.0;
 
-// Screen pixels from the curve (positive on the side the even vertices are pushed to), and the half width there.
+// Screen pixels from the curve (positive on the side the even vertices are pushed to), and the half width there; map
+// pixels along the river, for the noise along it; map pixels a screen pixel; how much of the mouth this is; how much
+// shows (thin rivers far off and springs fade); the meanders' phase, and their swing in screen pixels.
 varying float across;
 varying float half_width;
-// The point of the curve, in map pixels, for the noise along the river; map pixels a screen pixel; how much of the
-// mouth this is; how much shows (thin rivers far off and springs fade); the meanders' phase, and their swing in
-// screen pixels.
-varying vec2 course;
+varying float along_river;
 varying float map_px;
 varying float mouth;
 varying float shown;
@@ -53,19 +64,19 @@ float shore_at(vec2 xz, float lod) {
 }
 
 void vertex() {
-	course = VERTEX.xz;
-	VERTEX.y = ground_height(VERTEX.xz, 0.0) + 0.01;
+	vec2 course = VERTEX.xz;
+	VERTEX.y = ground_height(course, 0.0) + 0.01;
 	// Map pixels per screen pixel at this depth (the projection's y is flipped on Vulkan, hence abs).
 	float depth = -(MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).z;
 	map_px = 2.0 * depth / (abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y);
-	float wide = width_scale * CUSTOM0.z / map_px;
-	shown = smoothstep(0.3, 1.0, wide);
-	float half_w = 0.5 * max(wide, 3.0);
+	shown = smoothstep(0.3, 1.0, width_scale * CUSTOM0.z / map_px);
+	float half_w = 0.5 * max((least_width + width_per_weight * CUSTOM0.z) / map_px, 3.0);
 
 	// An end at the water: this point about as near the shore as it is to the end (a spring or an inland end is far
 	// nearer its end than the shore).
 	float from_start = CUSTOM1.x;
 	float from_end = CUSTOM1.y;
+	along_river = from_start;
 	float shore = shore_at(course, 1.0);
 	float wet_start = 1.0 - smoothstep(0.75, 2.5, shore - max(from_start, 0.0));
 	float wet_end = 1.0 - smoothstep(0.75, 2.5, shore - max(from_end, 0.0));
@@ -92,9 +103,12 @@ void vertex() {
 	swing *= smoothstep(0.0, 1.5, shore);
 	swing *= smoothstep(2.0, 6.0, swing);
 
-	// Room for the meanders, the wandering and the banks, and a pixel for the soft edge.
-	float reach = half_w * (1.0 + wander + unevenness) + 1.25 * swing + 1.5;
+	// Room for the meanders, the wandering, the banks and their sand, and a pixel for the soft edge; never past what
+	// the bend allows on its inside.
+	float reach = half_w * (1.0 + wander + unevenness) + 1.25 * swing + max(1.2, 0.3 * half_w) + 1.5;
+	reach = min(reach, CUSTOM0.w / map_px);
 	VERTEX.xz += CUSTOM0.xy * reach * map_px;
+	VERTEX.y = ground_height(VERTEX.xz, 0.0) + 0.01;
 	across = (VERTEX_ID % 2 == 0 ? 1.0 : -1.0) * reach;
 }
 
@@ -121,15 +135,10 @@ float meander(float p) {
 	return size * (sin(turn) + 0.22 * sin(2.0 * turn + 1.2));
 }
 
-// Noise along the river at a wavelength of `cells` map pixels, from -1 to 1 (about), in channel `c`; 0 where its
+// Noise along the river at a wavelength of `cells` map pixels, from -1 to 1, its own for each `seed`; 0 where its
 // waves would be finer than some screen pixels.
-float along(float cells, int c) {
-	float shows = smoothstep(5.0, 14.0, cells / map_px);
-	if (shows <= 0.0) {
-		return 0.0;
-	}
-	vec4 n = texture(noise_map, course * (6.0 / cells) / NOISE_PX + float(c) * 0.31);
-	return shows * 2.0 * (n[c] - 0.5);
+float along(float cells, float seed) {
+	return smoothstep(5.0, 14.0, cells / map_px) * noise1(along_river / cells + seed);
 }
 
 void fragment() {
@@ -143,29 +152,62 @@ void fragment() {
 	float cells = 4.0;
 	for (int i = 0; i < 3; i++) {
 		float wave = cells / map_px;
-		shift += min(wander * half_width, 0.12 * wave) * along(cells, 0) * (i == 0 ? 1.0 : 0.5);
-		bank_plus += min(unevenness * half_width, 0.08 * wave) * along(cells * 0.7, 1);
-		bank_minus += min(unevenness * half_width, 0.08 * wave) * along(cells * 0.7, 2);
+		float o = float(i) * 7.3;
+		shift += min(wander * half_width, 0.12 * wave) * along(cells, o) * (i == 0 ? 1.0 : 0.5);
+		bank_plus += min(unevenness * half_width, 0.08 * wave) * along(cells * 0.7, o + 31.1);
+		bank_minus += min(unevenness * half_width, 0.08 * wave) * along(cells * 0.7, o + 57.9);
 		cells *= 0.3;
 	}
-	// Screen pixels from the course as it meanders and wanders: across, less where it is, over how fast that changes
-	// on screen (so where it swings at a slant, it's as wide as anywhere).
-	float g = across - swing * meander(phase) - shift;
-	float x = g / clamp(length(vec2(dFdx(g), dFdy(g))), 1.0, 3.0);
+	// Screen pixels from the course as it meanders and wanders: across, less where it is, shortened where the course
+	// swings at a slant (so it's as wide there as anywhere). The meander's slope: its change per phase, the phase's per
+	// map pixel along the river (the two change together, so their ratio holds however the strip is drawn), and map
+	// pixels a screen pixel.
+	float per_map_px = length(vec2(dFdx(phase), dFdy(phase))) / max(length(vec2(dFdx(along_river), dFdy(along_river))), 1e-6);
+	float slope = swing * (meander(phase + 0.01) - meander(phase - 0.01)) * 50.0 * per_map_px * map_px;
+	float x = (across - swing * meander(phase) - shift) / sqrt(1.0 + min(slope * slope, 4.0));
 	float edge = max(half_width + (x > 0.0 ? bank_plus : bank_minus), 0.5);
 	float off = abs(x);
-	float inside = 1.0 - smoothstep(edge - 0.6, edge + 0.6, off);
-	// Across the river, 0 in the middle and 1 at the bank.
-	float t = clamp(off / edge, 0.0, 1.0);
-	// A thin river is one color; a wide one deep in the middle and shallow at the banks.
-	vec3 color = mix(mix(deep_water, shallow_water, 0.35), mix(deep_water, shallow_water, smoothstep(0.1, 0.95, t)), smoothstep(2.0, 5.0, edge));
-	color = mix(color, mouth_water, 0.4 * mouth);
-	// The bank: the last pixel or so, where the river is wide enough to have one.
-	float rim = smoothstep(max(edge - 1.2, edge * 0.75), edge, off) * smoothstep(2.0, 5.0, edge) * (1.0 - mouth);
-	ALBEDO = mix(color, bank, rim * 0.4);
-	// Only on land: it stops where the terrain draws the sea's or a lake's waterline, as sharp as the terrain's.
+	float water = 1.0 - smoothstep(edge - 0.6, edge + 0.6, off);
+	// Across the river, 0 in the middle and 1 at the bank; a thin river is all bank water.
+	float t = mix(0.6, clamp(off / edge, 0.0, 1.0), smoothstep(2.0, 6.0, edge));
 	vec2 here = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xz;
+	float footprint = length(fwidth(here));
+
+	vec3 color;
+	float alpha;
+	if (map_mode == MODE_TERRAIN) {
+		// The terrain's water by the shore: its shallows down the middle, deeper the wider the river; lighter toward
+		// the banks, as the coast's water is.
+		vec3 middle = shallow_water * mix(1.0, 0.85, smoothstep(4.0, 30.0, edge));
+		vec3 by_bank = mix(shallow_water, coastal_water, 0.45);
+		color = mix(middle, by_bank, smoothstep(0.2, 1.0, t));
+		color = mix(color, by_bank, 0.5 * mouth);
+		// Its waves, as the terrain's.
+		vec2 drift = TIME * vec2(0.004, 0.0025);
+		vec4 w1 = texture(noise_map, here * 6.0 / NOISE_PX + drift);
+		vec4 w2 = texture(noise_map, here * 15.0 / NOISE_PX - drift * 1.7);
+		vec3 wn = normalize(vec3((w1.r - 0.5) + 0.5 * (w2.g - 0.5), 3.0, (w1.b - 0.5) + 0.5 * (w2.a - 0.5)));
+		color *= 0.95 + 0.12 * dot(wn.xz, vec2(0.7, 0.7)) * (1.0 - smoothstep(0.04, 0.2, footprint));
+		// Foam along the banks where it's wide enough to show.
+		float foam = smoothstep(0.8, 1.0, t) * smoothstep(3.0, 8.0, edge) * (0.6 + 0.4 * w2.r);
+		color = mix(color, foam_color, foam * 0.18);
+		// A sandy bank outside the water, as a beach along a low coast.
+		float bank_width = max(1.2, 0.3 * half_width);
+		float bank = 1.0 - smoothstep(edge + 0.4 * bank_width, edge + bank_width, off);
+		color = mix(sand * (0.88 + 0.12 * w1.g), color, water);
+		alpha = max(water, bank * 0.6 * smoothstep(2.0, 5.0, edge));
+	} else {
+		// The flat sea's coastal water, a little deeper down a wide river's middle, the earth barely under it at the
+		// banks (as in a lake), and the coasts' brown line along them.
+		color = mix(mix(flat_shelf, flat_coastal, 0.5), flat_coastal, smoothstep(0.3, 1.0, t));
+		color = mix(color, flat_shallows, 0.18 * smoothstep(0.7, 1.0, t));
+		float shore_line = 0.55 * (1.0 - smoothstep(0.45, 1.1, abs(off - edge))) * smoothstep(2.0, 4.0, edge);
+		alpha = shore_line + water * (1.0 - shore_line);
+		color = (coast_color * shore_line + color * water * (1.0 - shore_line)) / max(alpha, 1e-4);
+	}
+	ALBEDO = color;
+	// Only on land: it stops where the terrain draws the sea's or a lake's waterline, as sharp as the terrain's.
 	float d = (texture(coast_map, map_uv(here)).r * 255.0 - 128.0) / 8.0;
 	float waterline = max(fwidth(d), 1e-4);
-	ALPHA = inside * 0.95 * shown * smoothstep(-waterline, waterline, d);
+	ALPHA = alpha * shown * smoothstep(-waterline, waterline, d);
 }

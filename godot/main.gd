@@ -810,6 +810,12 @@ func _bench(dir: String, views_only: bool) -> void:
 		["nile", map.project(31.0, 30.3), 160.0],
 		# River mouths up close: the Axios and the Aliakmon into the Thermaic Gulf.
 		["thermaic", map.project(22.75, 40.55), 30.0],
+		# Where rivers went wrong before: the Yangtze by Huanggang, the Yellow River's mouth, the Mekong and the Salween
+		# along the Shan states' borders, the Rhine through Lake Constance.
+		["yangtze", map.project(114.9, 30.45), 25.0],
+		["huanghe", map.project(118.9, 37.7), 30.0],
+		["kengtung", map.project(99.8, 21.2), 90.0],
+		["constance", map.project(9.3, 47.6), 30.0],
 		# The closest zoom, where a pixel of the county image spans a hundred screen pixels: the coasts, borders and
 		# colors must still agree.
 		["krk", map.project(14.62, 45.08), 25.0],

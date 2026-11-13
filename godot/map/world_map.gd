@@ -100,14 +100,17 @@ func load_map() -> void:
 	materials.lines = ShaderMaterial.new()
 	materials.lines.shader = load("res://map/line.gdshader")
 	share_politics(materials.lines)
-	# Lines over the rivers.
-	materials.lines.render_priority = 2
+	# Rivers over the lines: a river drawn on the border it runs along hides the border's line, its bands showing on
+	# either bank.
+	materials.lines.render_priority = 1
 	var rivers := ShaderMaterial.new()
 	rivers.shader = load("res://map/river.gdshader")
-	rivers.render_priority = 1
+	rivers.render_priority = 2
 	materials.rivers = rivers
 	var river_bytes := FileAccess.get_file_as_bytes(DATA + table.rivers.file).decompress(int(table.rivers.bytes), FileAccess.COMPRESSION_ZSTD)
-	for part in MapMeshes.rivers(river_bytes, width, TILE):
+	var finest: Dictionary = table.shapes[LEVELS[-1]]
+	var finest_bytes := FileAccess.get_file_as_bytes(DATA + finest.file).decompress(int(finest.bytes), FileAccess.COMPRESSION_ZSTD)
+	for part in MapMeshes.rivers(river_bytes, finest_bytes, width, TILE):
 		var arrays := []
 		arrays.resize(Mesh.ARRAY_MAX)
 		arrays[Mesh.ARRAY_VERTEX] = part.positions
@@ -177,7 +180,7 @@ func set_ground(terrain: Terrain) -> void:
 	for kind in ["lines", "rivers"]:
 		_materials[kind].set_shader_parameter("height_map", terrain.height_texture)
 		_materials[kind].set_shader_parameter("map_size", Vector2(width, height))
-		_materials[kind].set_shader_parameter("noise_map", terrain.noise_texture)
+	_materials.rivers.set_shader_parameter("noise_map", terrain.noise_texture)
 	_materials.rivers.set_shader_parameter("coast_map", terrain.coast_texture)
 	var sea := ShaderMaterial.new()
 	sea.shader = load("res://map/sea.gdshader")

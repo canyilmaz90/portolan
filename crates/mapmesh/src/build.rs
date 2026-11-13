@@ -80,23 +80,8 @@ pub fn build(shapes: &Shapes, map_width: f32, tile_size: f32) -> Vec<Tile> {
         }
     }
 
-    // Borders and coasts: each arc a county uses, once, with the county on each side of it. A ring that turns
-    // clockwise on the map (y south) has its inside on its right; a hole's county lies outside the hole.
-    let mut sides = vec![[0u32; 2]; shapes.arcs.len()];
-    for (i, shape) in shapes.counties.iter().enumerate() {
-        for polygon in shape {
-            for (k, refs) in polygon.iter().enumerate() {
-                shapes.ring(refs, &mut ring);
-                let inside_right = (signed_area(&ring) > 0.0) != (k > 0);
-                for &r in refs {
-                    let forward = r >= 0;
-                    let arc = if forward { r as usize } else { !r as usize };
-                    // The right of the arc's own direction is where `strip` pushes its plus side.
-                    sides[arc][usize::from(inside_right != forward)] = (i + 1) as u32;
-                }
-            }
-        }
-    }
+    // Borders and coasts: each arc a county uses, once, with the county on each side of it.
+    let sides = sides(shapes);
     for (arc, &[plus, minus]) in shapes.arcs.iter().zip(&sides) {
         // Not a county's, the same county on both sides, or the antimeridian, where the map wraps.
         let unused = plus == 0 && minus == 0;
@@ -114,6 +99,40 @@ pub fn build(shapes: &Shapes, map_width: f32, tile_size: f32) -> Vec<Tile> {
     }
 
     tiles.into_values().collect()
+}
+
+/// The counties on either side of each arc (from 1; 0 for water or nothing): the one on its right as it runs (where
+/// `strip` pushes its plus side), then the one on its left. A ring that turns clockwise on the map (y south) has its
+/// inside on its right; a hole's county lies outside the hole.
+fn sides(shapes: &Shapes) -> Vec<[u32; 2]> {
+    let mut sides = vec![[0u32; 2]; shapes.arcs.len()];
+    let mut ring = Vec::new();
+    for (i, shape) in shapes.counties.iter().enumerate() {
+        for polygon in shape {
+            for (k, refs) in polygon.iter().enumerate() {
+                shapes.ring(refs, &mut ring);
+                let inside_right = (signed_area(&ring) > 0.0) != (k > 0);
+                for &r in refs {
+                    let forward = r >= 0;
+                    let arc = if forward { r as usize } else { !r as usize };
+                    sides[arc][usize::from(inside_right != forward)] = (i + 1) as u32;
+                }
+            }
+        }
+    }
+    sides
+}
+
+/// The borders between counties (of any rank: a county's, a province's or a realm's), each an arc's points: what a
+/// river running along a border is drawn on (`build_rivers`).
+pub fn borders(shapes: &Shapes) -> Vec<Vec<[f32; 2]>> {
+    shapes
+        .arcs
+        .iter()
+        .zip(sides(shapes))
+        .filter(|(arc, [plus, minus])| *plus != 0 && *minus != 0 && plus != minus && arc.len() > 1)
+        .map(|(arc, _)| arc.clone())
+        .collect()
 }
 
 fn tile(tiles: &mut BTreeMap<usize, Tile>, index: usize) -> &mut Tile {

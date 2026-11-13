@@ -1185,10 +1185,11 @@ struct MapMeshes;
 #[godot_api]
 impl MapMeshes {
     /// One dictionary per tile with rivers: {tile, positions, custom (per vertex: the push direction, the river's
-    /// stroke weight, 0), custom1 (per vertex: how far from either end, and its meanders' phase and swing:
-    /// build_rivers), indices}. Empty if the file can't be read.
+    /// stroke weight, how far it may be pushed inward at a bend), custom1 (per vertex: how far from either end, and its meanders' phase and swing:
+    /// build_rivers), indices}. A river running along a border of `shapes` (the finest detail level's file) is drawn
+    /// on it. Empty if the rivers file can't be read.
     #[func]
-    fn rivers(bytes: PackedByteArray, map_width: f32, tile_size: f32) -> Array<VarDictionary> {
+    fn rivers(bytes: PackedByteArray, shapes: PackedByteArray, map_width: f32, tile_size: f32) -> Array<VarDictionary> {
         let rivers = match portolan_mapmesh::parse_rivers(bytes.as_slice()) {
             Ok(rivers) => rivers,
             Err(e) => {
@@ -1196,8 +1197,15 @@ impl MapMeshes {
                 return Array::new();
             }
         };
+        let borders = match portolan_mapmesh::parse(shapes.as_slice()) {
+            Ok(shapes) => portolan_mapmesh::borders(&shapes),
+            Err(e) => {
+                godot_error!("rivers: the borders: {e}");
+                Vec::new()
+            }
+        };
         let mut out = Array::new();
-        for (tile, mesh) in portolan_mapmesh::build_rivers(&rivers, map_width, tile_size) {
+        for (tile, mesh) in portolan_mapmesh::build_rivers(&rivers, &borders, map_width, tile_size) {
             let positions: PackedVector3Array = mesh.positions.iter().map(|p| Vector3::new(p[0], p[1], p[2])).collect();
             let indices: PackedInt32Array = mesh.indices.iter().map(|&i| i as i32).collect();
             out.push(&vdict! {

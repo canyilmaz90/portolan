@@ -14,7 +14,7 @@ mod ports;
 mod rivers;
 mod shapes;
 
-pub use build::{Mesh, Tile, build};
+pub use build::{Mesh, Tile, borders, build};
 pub use heights::{HeightField, f16_bits};
 pub use hills::{Hill, hills};
 pub use labels::{Label, LabelMap};

@@ -50,7 +50,8 @@ pub fn parse_rivers(bytes: &[u8]) -> Result<Vec<River>, String> {
 /// how far its meanders swing, in map pixels (none where rivers meet, so they meet still). A free end (a spring, or a
 /// mouth on the sea or a lake: the shader tells them apart by the coast) runs on `RUN_ON` past its point, where the
 /// distance is negative.
-pub fn build_rivers(rivers: &[River], map_width: f32, tile_size: f32) -> Vec<(usize, Mesh)> {
+pub fn build_rivers(rivers: &[River], borders: &[Vec<[f32; 2]>], map_width: f32, tile_size: f32) -> Vec<(usize, Mesh)> {
+    let borders = Borders::new(borders);
     let columns = (map_width / tile_size).ceil() as usize;
     let key = |p: [f32; 2]| ((p[0] * 64.0).round() as i64, (p[1] * 64.0).round() as i64);
     // How many rivers pass through each point, and which start and end at each.
@@ -100,15 +101,18 @@ pub fn build_rivers(rivers: &[River], map_width: f32, tile_size: f32) -> Vec<(us
     }
 
     let gap = |a: [f32; 2], b: [f32; 2]| ((b[0] - a[0]).powi(2) + (b[1] - a[1]).powi(2)).sqrt();
-    // Each chain's points, relaxed (its ends kept), and where along it one river runs into the next: as a share of its
-    // length, with the weights before and after.
+    // Each chain's points, relaxed (its ends kept), then drawn on to the borders it runs along (`points`; `at` gives
+    // where each relaxed point went in it), and where along it one river runs into the next: as a share of its length,
+    // with the weights before and after.
     struct Course {
         chain: Vec<usize>,
+        relaxed: Vec<[f32; 2]>,
         points: Vec<[f32; 2]>,
+        at: Vec<usize>,
         joins: Vec<(f32, f32, f32)>,
     }
     let mut courses: Vec<Course> = Vec::new();
-    // Where the relaxing moved the points other rivers meet, so they meet it there still.
+    // Where the relaxing and the borders moved the points other rivers meet, so they meet it there still.
     let mut moved: HashMap<(i64, i64), [f32; 2]> = HashMap::new();
     for chain in chains {
         let mut points: Vec<[f32; 2]> = Vec::new();
@@ -128,14 +132,33 @@ pub fn build_rivers(rivers: &[River], map_width: f32, tile_size: f32) -> Vec<(us
             join.0 /= length.max(1e-6);
         }
         let relaxed = relax(&points);
+        let (followed, at) = borders.follow(&relaxed);
         for i in 1..points.len().saturating_sub(1) {
             if through.get(&key(points[i])).is_some_and(|&n| n > 1) {
-                moved.insert(key(points[i]), relaxed[i]);
+                moved.insert(key(points[i]), followed[at[i]]);
             }
         }
-        courses.push(Course { chain, points: relaxed, joins });
+        courses.push(Course { chain, relaxed, points: followed, at, joins });
     }
-    let segments = Segments::new(courses.iter().map(|c| c.points.as_slice()));
+    // Where an end meets another river is found on the rivers as relaxed, then put where that stretch went: the
+    // stretch of the course as drawn, how far along it, and the point.
+    let segments = Segments::new(courses.iter().map(|c| c.relaxed.as_slice()));
+    let drawn = |m: Meeting| {
+        let course = &courses[m.course];
+        let (a, b) = (course.at[m.stretch], course.at[m.stretch + 1]);
+        let along: f32 = course.points[a..=b].windows(2).map(|w| gap(w[0], w[1])).sum();
+        let mut left = m.t * along;
+        for j in a..b {
+            let (p, q) = (course.points[j], course.points[j + 1]);
+            let d = gap(p, q);
+            if left <= d || j + 1 == b {
+                let t = if d > 0.0 { (left / d).clamp(0.0, 1.0) } else { 0.0 };
+                return (j, t, [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]);
+            }
+            left -= d;
+        }
+        (a, 0.0, course.points[a])
+    };
 
     // Each course's ends: an end at another river's point stays on it where the relaxing moved it; an end shared with
     // no other river's point may still lie on another river between its points: there it joins, drawn on to the river
@@ -165,12 +188,14 @@ pub fn build_rivers(rivers: &[River], map_width: f32, tile_size: f32) -> Vec<(us
         let free_start = through.get(&key(first)) == Some(&1) && start_meets.is_none();
         let free_end = through.get(&key(last)) == Some(&1) && end_meets.is_none();
         if let Some(m) = start_meets {
-            points.insert(0, m.point);
-            met[m.course].push((m.stretch, m.t, m.point));
+            let (stretch, t, q) = drawn(m);
+            points.insert(0, q);
+            met[m.course].push((stretch, t, q));
         }
         if let Some(m) = end_meets {
-            points.push(m.point);
-            met[m.course].push((m.stretch, m.t, m.point));
+            let (stretch, t, q) = drawn(m);
+            points.push(q);
+            met[m.course].push((stretch, t, q));
         }
         ends.push(Ends { points, free_start, free_end, shift: usize::from(start_meets.is_some()) });
     }
@@ -231,6 +256,7 @@ pub fn build_rivers(rivers: &[River], map_width: f32, tile_size: f32) -> Vec<(us
 
         let mut path = smooth(points, STEP);
         path.dedup();
+        unkink(&mut path);
         if path.len() < 2 {
             continue;
         }
@@ -277,6 +303,22 @@ pub fn build_rivers(rivers: &[River], map_width: f32, tile_size: f32) -> Vec<(us
                 push[1] *= MOST_STRETCH / stretch;
             }
         }
+        // On the inside of a bend, a vertex pushed further than the bend's radius would cross its neighbours and fold
+        // the strip over (spikes): how far each may go, in map pixels (the shader holds it there).
+        let inner = folds(&path);
+        for k in 0..path.len() {
+            for side in 0..2 {
+                let v = (base + 2 * k + side) * 4;
+                let push = [mesh.custom[v], mesh.custom[v + 1]];
+                let stretch = (push[0] * push[0] + push[1] * push[1]).sqrt().max(1e-6);
+                let (from, to) = (k.saturating_sub(FOLD_REACH), (k + FOLD_REACH).min(path.len() - 1));
+                let most = (from..=to)
+                    .filter_map(|j| inner[j].filter(|&(toward, _)| push[0] * toward[0] + push[1] * toward[1] > 0.0))
+                    .map(|(_, radius)| radius)
+                    .fold(f32::INFINITY, f32::min);
+                mesh.custom[v + 3] = (most / stretch).min(UNFOLDED);
+            }
+        }
         let ease = EASE.min(0.5 * length);
         // Each river's meanders start at a phase of their own.
         let mut phase = (index as f32 * 0.618_034).fract() * 64.0;
@@ -299,8 +341,16 @@ pub fn build_rivers(rivers: &[River], map_width: f32, tile_size: f32) -> Vec<(us
                 phase += (s - s0) / (0.5 * (w0 + wavelength));
             }
             last = Some((s, wavelength));
-            let calm = smoothstep(0.25 * wavelength, 1.25 * wavelength, nearest_meeting(path[k]));
-            let swing = SWING * wavelength * calm;
+            // Calm where rivers meet, and along a border (the river lies on it).
+            let (before, after) = (path[k.saturating_sub(1)], path[(k + 1).min(path.len() - 1)]);
+            let on_border = borders.distance(path[k], [after[0] - before[0], after[1] - before[1]]);
+            let calm = smoothstep(0.25 * wavelength, 1.25 * wavelength, nearest_meeting(path[k]))
+                * smoothstep(0.1, 0.8, on_border);
+            // Never more than half the bends' radius about it: a meander swung into a tight bend runs off its strip.
+            let tightest = (k.saturating_sub(FOLD_REACH)..=(k + FOLD_REACH).min(path.len() - 1))
+                .filter_map(|j| inner[j].map(|(_, radius)| radius))
+                .fold(f32::INFINITY, f32::min);
+            let swing = (SWING * wavelength).min(MOST_SWING).min(0.5 * tightest) * calm;
             for side in 0..2 {
                 mesh.custom[(base + 2 * k + side) * 4 + 2] = weight;
                 mesh.custom1.extend([from_start, from_end, phase, swing]);
@@ -315,12 +365,68 @@ pub fn build_rivers(rivers: &[River], map_width: f32, tile_size: f32) -> Vec<(us
 const MEANDER: f32 = 10.0;
 const MOST_MEANDER: f32 = 4.0;
 const SWING: f32 = 0.2;
+/// The most a meander swings, in map pixels: a great river's course is in its points already, and swung as far as a
+/// brook's (for its width) it would cut the land into islands.
+const MOST_SWING: f32 = 0.4;
 /// The cells, in map pixels, in which the points where rivers meet are found: at least the furthest a meander calms.
 const MEETING_CELL: f32 = 5.0;
 
 fn smoothstep(from: f32, to: f32, x: f32) -> f32 {
     let t = ((x - from) / (to - from)).clamp(0.0, 1.0);
     t * t * (3.0 - 2.0 * t)
+}
+
+/// The sharpest a smoothed river may turn at a vertex: past this (about 107°) it's a step back in the source's points,
+/// not a bend, and the strip would fold into spikes there.
+const SHARPEST: f32 = -0.3;
+
+/// `path` without its steps back: each vertex but the ends where it turns back sharper than `SHARPEST`, again until
+/// none is left.
+fn unkink(path: &mut Vec<[f32; 2]>) {
+    loop {
+        let before = path.len();
+        let mut k = 1;
+        while k + 1 < path.len() {
+            let (a, b, c) = (path[k - 1], path[k], path[k + 1]);
+            let (u, v) = ([b[0] - a[0], b[1] - a[1]], [c[0] - b[0], c[1] - b[1]]);
+            let lengths = ((u[0] * u[0] + u[1] * u[1]) * (v[0] * v[0] + v[1] * v[1])).sqrt();
+            if lengths < 1e-12 || (u[0] * v[0] + u[1] * v[1]) / lengths < SHARPEST {
+                path.remove(k);
+            } else {
+                k += 1;
+            }
+        }
+        path.dedup();
+        if path.len() == before {
+            return;
+        }
+    }
+}
+
+/// How many vertices either way a bend's radius holds a vertex in; and the push in map pixels that stands for none.
+const FOLD_REACH: usize = 3;
+const UNFOLDED: f32 = 1.0e4;
+
+/// At each vertex of `path` that turns: toward the inside of the turn, and the radius of the bend there (how far a
+/// vertex may be pushed inward before it crosses its neighbours' pushes).
+fn folds(path: &[[f32; 2]]) -> Vec<Option<([f32; 2], f32)>> {
+    let mut out = vec![None; path.len()];
+    for k in 1..path.len().saturating_sub(1) {
+        let (a, b, c) = (path[k - 1], path[k], path[k + 1]);
+        let (u, v) = ([b[0] - a[0], b[1] - a[1]], [c[0] - b[0], c[1] - b[1]]);
+        let (lu, lv) = ((u[0] * u[0] + u[1] * u[1]).sqrt(), (v[0] * v[0] + v[1] * v[1]).sqrt());
+        if lu < 1e-6 || lv < 1e-6 {
+            continue;
+        }
+        let cos = ((u[0] * v[0] + u[1] * v[1]) / (lu * lv)).clamp(-1.0, 1.0);
+        let turn = cos.acos();
+        if turn < 1e-3 {
+            continue;
+        }
+        let toward = [v[0] / lv - u[0] / lu, v[1] / lv - u[1] / lu];
+        out[k] = Some((toward, lu.min(lv) / (2.0 * (0.5 * turn).tan())));
+    }
+    out
 }
 
 /// How far a vertex of a river may be pushed out at a turn, in half widths.
@@ -344,6 +450,207 @@ fn relax(points: &[[f32; 2]]) -> Vec<[f32; 2]> {
     out
 }
 
+/// How near a border a river must run to be drawn on it, in map pixels, and for how long, at least; how nearly the
+/// same way (the cosine of the angle between them); the cells the borders' stretches are kept in (at least `SNAP`).
+const SNAP: f32 = 0.8;
+const LEAST_RUN: f32 = 1.5;
+const ALIGNED: f32 = 0.7;
+const BORDER_CELL: f32 = 1.0;
+/// The most points of a border put in between two of a river's.
+const MOST_BETWEEN: usize = 64;
+
+/// Where a river's point lies on a border: the border, its stretch, how far along it, the point, and how far.
+#[derive(Clone, Copy)]
+struct OnBorder {
+    border: u32,
+    stretch: u32,
+    t: f32,
+    point: [f32; 2],
+    distance: f32,
+}
+
+/// Walking a border: which, how far along it (stretch and share of it), and which way, once known.
+struct Walk {
+    border: u32,
+    at: f32,
+    forward: Option<bool>,
+}
+
+/// The borders between counties, their stretches kept in cells, to draw a river that runs along one on it: county
+/// and realm borders were drawn from other sources than the rivers, so a river and the border that follows it cross
+/// and recross each other.
+struct Borders<'a> {
+    arcs: &'a [Vec<[f32; 2]>],
+    cells: HashMap<(i64, i64), Vec<(u32, u32)>>,
+}
+
+impl<'a> Borders<'a> {
+    fn new(arcs: &'a [Vec<[f32; 2]>]) -> Self {
+        let mut cells: HashMap<_, Vec<_>> = HashMap::new();
+        let cell = |v: f32| (v / BORDER_CELL).floor() as i64;
+        for (b, arc) in arcs.iter().enumerate() {
+            for (s, w) in arc.windows(2).enumerate() {
+                for x in cell(w[0][0].min(w[1][0]))..=cell(w[0][0].max(w[1][0])) {
+                    for y in cell(w[0][1].min(w[1][1]))..=cell(w[0][1].max(w[1][1])) {
+                        cells.entry((x, y)).or_default().push((b as u32, s as u32));
+                    }
+                }
+            }
+        }
+        Self { arcs, cells }
+    }
+
+    /// The nearest point within `SNAP` of `p` on a border running about the way `dir` does.
+    fn nearest(&self, p: [f32; 2], dir: [f32; 2]) -> Option<OnBorder> {
+        self.nearest_on(p, dir, None)
+    }
+
+    /// The same, on border `only` if given.
+    fn nearest_on(&self, p: [f32; 2], dir: [f32; 2], only: Option<u32>) -> Option<OnBorder> {
+        let ld = (dir[0] * dir[0] + dir[1] * dir[1]).sqrt();
+        if ld < 1e-9 {
+            return None;
+        }
+        let (cx, cy) = ((p[0] / BORDER_CELL).floor() as i64, (p[1] / BORDER_CELL).floor() as i64);
+        let mut best: Option<OnBorder> = None;
+        for x in cx - 1..=cx + 1 {
+            for y in cy - 1..=cy + 1 {
+                for &(b, s) in self.cells.get(&(x, y)).into_iter().flatten() {
+                    if only.is_some_and(|o| o != b) {
+                        continue;
+                    }
+                    let (a, c) = (self.arcs[b as usize][s as usize], self.arcs[b as usize][s as usize + 1]);
+                    let (vx, vy) = (c[0] - a[0], c[1] - a[1]);
+                    let lv = (vx * vx + vy * vy).sqrt();
+                    if lv < 1e-9 || ((vx * dir[0] + vy * dir[1]) / (lv * ld)).abs() < ALIGNED {
+                        continue;
+                    }
+                    let t = (((p[0] - a[0]) * vx + (p[1] - a[1]) * vy) / (lv * lv)).clamp(0.0, 1.0);
+                    let q = [a[0] + t * vx, a[1] + t * vy];
+                    let distance = ((q[0] - p[0]).powi(2) + (q[1] - p[1]).powi(2)).sqrt();
+                    if distance < SNAP && best.is_none_or(|o| distance < o.distance) {
+                        best = Some(OnBorder { border: b, stretch: s, t, point: q, distance });
+                    }
+                }
+            }
+        }
+        best
+    }
+
+    /// How far `p` is from a border running about the way `dir` does (infinite beyond `SNAP`).
+    fn distance(&self, p: [f32; 2], dir: [f32; 2]) -> f32 {
+        self.nearest(p, dir).map_or(f32::INFINITY, |o| o.distance)
+    }
+
+    /// `points` with each run of them along a border (at least `LEAST_RUN` long, its ends kept) put on it, and the
+    /// border's own points between theirs; and where each of `points` went.
+    fn follow(&self, points: &[[f32; 2]]) -> (Vec<[f32; 2]>, Vec<usize>) {
+        let n = points.len();
+        let mut on: Vec<Option<OnBorder>> = vec![None; n];
+        for i in 1..n.saturating_sub(1) {
+            let dir = [points[i + 1][0] - points[i - 1][0], points[i + 1][1] - points[i - 1][1]];
+            on[i] = self.nearest(points[i], dir);
+        }
+        // Too short a run is a river crossing a border, or passing near one.
+        let gap = |a: [f32; 2], b: [f32; 2]| ((b[0] - a[0]).powi(2) + (b[1] - a[1]).powi(2)).sqrt();
+        let mut i = 1;
+        while i + 1 < n {
+            if on[i].is_none() {
+                i += 1;
+                continue;
+            }
+            let mut j = i;
+            while j + 2 < n && on[j + 1].is_some() {
+                j += 1;
+            }
+            let run: f32 = (i.saturating_sub(1)..=j).map(|k| gap(points[k], points[k + 1])).sum();
+            if run < LEAST_RUN {
+                on[i..=j].fill(None);
+            }
+            i = j + 1;
+        }
+        // Walked along the border it lies on, one way only (a point that would turn back along it is left out), on to
+        // another border only where the two meet; a river leaves its border where it strays to one that doesn't.
+        let mut walk: Option<Walk> = None;
+        let mut out: Vec<[f32; 2]> = Vec::with_capacity(n);
+        let mut at = Vec::with_capacity(n);
+        for i in 0..n {
+            let mut point = points[i];
+            if let Some(hit) = on[i] {
+                let dir = [points[i + 1][0] - points[i - 1][0], points[i + 1][1] - points[i - 1][1]];
+                let hit = walk.as_ref().and_then(|w| self.nearest_on(points[i], dir, Some(w.border))).unwrap_or(hit);
+                let here = hit.stretch as f32 + hit.t;
+                match walk.take() {
+                    Some(w) if w.border == hit.border => {
+                        let forward = here > w.at;
+                        if here == w.at || w.forward.is_some_and(|f| f != forward) {
+                            walk = Some(w);
+                            at.push(out.len() - 1);
+                            continue;
+                        }
+                        self.put(&mut out, hit.border, w.at, here);
+                        point = hit.point;
+                        walk = Some(Walk { border: hit.border, at: here, forward: Some(forward) });
+                    }
+                    Some(w) => {
+                        if let Some((leave, enter)) = self.junction(&w, hit.border) {
+                            self.put(&mut out, w.border, w.at, leave);
+                            self.put(&mut out, hit.border, enter, here);
+                            point = hit.point;
+                            walk = Some(Walk { border: hit.border, at: here, forward: Some(enter == 0.0) });
+                        }
+                    }
+                    None => {
+                        point = hit.point;
+                        walk = Some(Walk { border: hit.border, at: here, forward: None });
+                    }
+                }
+            } else {
+                walk = None;
+            }
+            if out.last() != Some(&point) {
+                out.push(point);
+            }
+            at.push(out.len() - 1);
+        }
+        (out, at)
+    }
+
+    /// Where the border being walked meets `other`, at an end of each, reached without turning back: how far along
+    /// the walked border it leaves it, and where on the other it enters.
+    fn junction(&self, walk: &Walk, other: u32) -> Option<(f32, f32)> {
+        let (a, b) = (&self.arcs[walk.border as usize], &self.arcs[other as usize]);
+        let ends_a = [(a[0], 0.0), (a[a.len() - 1], (a.len() - 1) as f32)];
+        let ends_b = [(b[0], 0.0), (b[b.len() - 1], (b.len() - 1) as f32)];
+        ends_a
+            .iter()
+            .filter(|(_, leave)| walk.forward.is_none_or(|f| f == (*leave >= walk.at)))
+            .find_map(|(p, leave)| ends_b.iter().find(|(q, _)| q == p).map(|(_, enter)| (*leave, *enter)))
+    }
+
+    /// Puts the points of border `border` strictly between positions `from` and `to` along it (stretch and share of
+    /// it) on `out`, unless there are too many (a jump, not a walk).
+    fn put(&self, out: &mut Vec<[f32; 2]>, border: u32, from: f32, to: f32) {
+        let arc = &self.arcs[border as usize];
+        let between: Vec<usize> = if to > from {
+            (from.floor() as usize + 1..=(to.ceil() as usize).min(arc.len() - 1)).filter(|&k| (k as f32) < to).collect()
+        } else {
+            (to.floor() as usize + 1..=(from.ceil() as usize).min(arc.len() - 1))
+                .rev()
+                .filter(|&k| (k as f32) < from)
+                .collect()
+        };
+        if between.len() > MOST_BETWEEN {
+            return;
+        }
+        for k in between {
+            if out.last() != Some(&arc[k]) {
+                out.push(arc[k]);
+            }
+        }
+    }
+}
+
 /// How near another river an end must lie to join it, in map pixels.
 const JOIN_GAP: f32 = 0.5;
 
@@ -355,13 +662,12 @@ struct Segments {
 /// A course's number, and a stretch of it (its number, and from point to point).
 type Stretch = (usize, usize, [f32; 2], [f32; 2]);
 
-/// Where an end meets another course: that course, the stretch of it, how far along the stretch, and the point.
+/// Where an end meets another course: that course, the stretch of it, and how far along the stretch.
 #[derive(Clone, Copy)]
 struct Meeting {
     course: usize,
     stretch: usize,
     t: f32,
-    point: [f32; 2],
 }
 
 impl Segments {
@@ -400,7 +706,7 @@ impl Segments {
                     let q = [a[0] + t * vx, a[1] + t * vy];
                     let d = ((q[0] - p[0]).powi(2) + (q[1] - p[1]).powi(2)).sqrt();
                     if d < JOIN_GAP && best.as_ref().is_none_or(|(e, _)| d < *e) {
-                        best = Some((d, Meeting { course: index, stretch, t, point: q }));
+                        best = Some((d, Meeting { course: index, stretch, t }));
                     }
                 }
             }
@@ -506,7 +812,7 @@ mod tests {
         assert_eq!(rivers[0], River { weight: 0.5, points: vec![[10.0, 10.0], [20.0, 10.0], [20.0, 30.0]] });
         assert_eq!(rivers[1].points, vec![[1000.0, 2.0], [1025.0, 2.0]]);
 
-        let tiles = build_rivers(&rivers, 2048.0, 512.0);
+        let tiles = build_rivers(&rivers, &[], 2048.0, 512.0);
         assert_eq!(tiles.iter().map(|(i, _)| *i).collect::<Vec<_>>(), [0, 1]);
         let mesh = &tiles[0].1;
         // A pair of vertices per point of the smoothed river and its two run-on ends (both are free), two triangles
@@ -533,7 +839,7 @@ mod tests {
         // Meanders a few map pixels apart (10 a unit of weight, 4 at most), swinging freely: no river meets this one.
         let (phase_end, swing) = (mesh.custom1[n - 2], start[3]);
         assert!(((phase_end - start[2]) - (start[1] + RUN_ON) / MOST_MEANDER).abs() < 1e-3, "{phase_end} {start:?}");
-        assert_eq!(swing, SWING * MOST_MEANDER);
+        assert_eq!(swing, MOST_SWING);
         assert!(parse_rivers(&bytes[..bytes.len() - 4]).is_err());
     }
 
@@ -547,7 +853,7 @@ mod tests {
             (2000, &[[200, 400], [200, 800]]),
         ]);
         let rivers = parse_rivers(&bytes).unwrap();
-        let mesh = &build_rivers(&rivers, 2048.0, 512.0)[0].1;
+        let mesh = &build_rivers(&rivers, &[], 2048.0, 512.0)[0].1;
         let along: Vec<[f32; 2]> = mesh.custom1.chunks(4).map(|c| [c[0], c[1]]).collect();
         let swing: Vec<f32> = mesh.custom1.chunks(4).map(|c| c[3]).collect();
         let weight: Vec<f32> = mesh.custom.chunks(4).map(|c| c[2]).collect();
@@ -571,7 +877,38 @@ mod tests {
             (p[0] - 50.0).abs() < 1.0 && (p[2] - 75.0).abs() < 1e-3
         });
         assert_eq!(at_brook.map(|k| swing[k]), Some(0.0));
-        assert!(swing[brook..].contains(&(SWING * MOST_MEANDER)));
+        assert!(swing[brook..].contains(&MOST_SWING));
+    }
+
+    #[test]
+    fn a_river_along_a_border_is_drawn_on_it_and_a_crossing_one_is_not() {
+        // A border along y = 20 with a kink, and one across at x = 30.
+        let borders = vec![
+            vec![[0.0, 20.0], [12.0, 20.0], [13.0, 20.3], [14.0, 20.0], [40.0, 20.0]],
+            vec![[30.0, 0.0], [30.0, 40.0]],
+        ];
+        // A river wandering half a pixel either side of the first border for 20 pixels, then turning away across the
+        // second.
+        let points: Vec<[f32; 2]> = (0..=20)
+            .map(|i| [i as f32, 20.0 + if i % 2 == 0 { 0.4 } else { -0.4 }])
+            .chain([[25.0, 30.0], [35.0, 32.0]])
+            .collect();
+        let index = Borders::new(&borders);
+        let (out, at) = index.follow(&points);
+        assert_eq!(at.len(), points.len());
+        assert!(at.windows(2).all(|w| w[1] >= w[0]));
+        // Its ends stay; between them it lies on the border, kink and all.
+        assert_eq!(out[0], points[0]);
+        for i in 1..20 {
+            let p = out[at[i]];
+            assert!(p[1] >= 20.0 - 1e-4 && p[1] <= 20.3 + 1e-4, "{i}: {p:?}");
+        }
+        assert!(out.contains(&[13.0, 20.3]));
+        // The stretch across the second border keeps its own course.
+        assert_eq!(&out[out.len() - 2..], &[[25.0, 30.0], [35.0, 32.0]]);
+        // Meanders calm on a border, not where a river crosses one.
+        assert!(index.distance([13.0, 20.2], [1.0, 0.0]) < 0.2);
+        assert!(index.distance([30.1, 10.0], [1.0, 0.0]).is_infinite());
     }
 
     #[test]
