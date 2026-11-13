@@ -1186,8 +1186,8 @@ struct MapMeshes;
 impl MapMeshes {
     /// One dictionary per tile with rivers: {tile, positions, custom (per vertex: the push direction, the river's
     /// stroke weight, how far it may be pushed inward at a bend), custom1 (per vertex: how far from either end, and its meanders' phase and swing:
-    /// build_rivers), indices}. A river running along a border of `shapes` (the finest detail level's file) is drawn
-    /// on it. Empty if the rivers file can't be read.
+    /// build_rivers), indices}. Rivers are cut to the land of `shapes` (the finest detail level's file), reach its
+    /// shores, and are drawn on the borders they run along. Empty if the rivers file can't be read.
     #[func]
     fn rivers(bytes: PackedByteArray, shapes: PackedByteArray, map_width: f32, tile_size: f32) -> Array<VarDictionary> {
         let rivers = match portolan_mapmesh::parse_rivers(bytes.as_slice()) {
@@ -1197,15 +1197,18 @@ impl MapMeshes {
                 return Array::new();
             }
         };
-        let borders = match portolan_mapmesh::parse(shapes.as_slice()) {
-            Ok(shapes) => portolan_mapmesh::borders(&shapes),
+        let (borders, shores) = match portolan_mapmesh::parse(shapes.as_slice()) {
+            Ok(mut shapes) => {
+                portolan_mapmesh::smooth_borders(&mut shapes);
+                (portolan_mapmesh::borders(&shapes), portolan_mapmesh::shores(&shapes))
+            }
             Err(e) => {
-                godot_error!("rivers: the borders: {e}");
-                Vec::new()
+                godot_error!("rivers: the shapes: {e}");
+                (Vec::new(), Vec::new())
             }
         };
         let mut out = Array::new();
-        for (tile, mesh) in portolan_mapmesh::build_rivers(&rivers, &borders, map_width, tile_size) {
+        for (tile, mesh) in portolan_mapmesh::build_rivers(&rivers, &borders, &shores, map_width, tile_size) {
             let positions: PackedVector3Array = mesh.positions.iter().map(|p| Vector3::new(p[0], p[1], p[2])).collect();
             let indices: PackedInt32Array = mesh.indices.iter().map(|&i| i as i32).collect();
             out.push(&vdict! {
@@ -1225,12 +1228,17 @@ impl MapMeshes {
         PackedByteArray::from(portolan_mapmesh::tiling_noise(size.max(1) as usize, seed as u32).as_slice())
     }
 
-    /// One dictionary per tile and kind of mesh: {tile, kind ("fills", "lakes" or "lines"), positions, custom (per
-    /// vertex: 1 float for fills, none for lakes, 4 for lines), indices}. Empty if the file can't be read.
+    /// One dictionary per tile and kind of mesh, the borders between counties smoothed (smooth_borders): {tile, kind
+    /// ("fills", "lakes" or "lines"), positions, custom (per vertex: 1 float for fills, none for lakes, 4 for lines),
+    /// custom1 (lines, 4 per vertex: its fold limits and its other push at an end, lines.rs), indices}. Empty if the
+    /// file can't be read.
     #[func]
     fn build(shapes: PackedByteArray, map_width: f32, tile_size: f32) -> Array<VarDictionary> {
         let shapes = match portolan_mapmesh::parse(shapes.as_slice()) {
-            Ok(shapes) => shapes,
+            Ok(mut shapes) => {
+                portolan_mapmesh::smooth_borders(&mut shapes);
+                shapes
+            }
             Err(e) => {
                 godot_error!("map shapes: {e}");
                 return Array::new();
@@ -1250,6 +1258,7 @@ impl MapMeshes {
                     "kind" => &kind.to_variant(),
                     "positions" => &positions.to_variant(),
                     "custom" => &PackedFloat32Array::from(mesh.custom.as_slice()).to_variant(),
+                    "custom1" => &PackedFloat32Array::from(mesh.custom1.as_slice()).to_variant(),
                     "indices" => &indices.to_variant(),
                 });
             }

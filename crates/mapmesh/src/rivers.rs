@@ -5,7 +5,8 @@
 
 use std::collections::{BTreeMap, HashMap};
 
-use crate::build::{Mesh, strip};
+use crate::build::{Mesh, Shore, strip};
+use crate::water::{self, Water};
 
 /// "RIV1" read as a little-endian i32.
 const MAGIC: i32 = 0x3156_4952;
@@ -49,9 +50,19 @@ pub fn parse_rivers(bytes: &[u8]) -> Result<Vec<River>, String> {
 /// its last, in map pixels, with `JOINED` added at an end that joins another river; how many meanders along it is; and
 /// how far its meanders swing, in map pixels (none where rivers meet, so they meet still). A free end (a spring, or a
 /// mouth on the sea or a lake: the shader tells them apart by the coast) runs on `RUN_ON` past its point, where the
-/// distance is negative.
-pub fn build_rivers(rivers: &[River], borders: &[Vec<[f32; 2]>], map_width: f32, tile_size: f32) -> Vec<(usize, Mesh)> {
+/// distance is negative. Rivers are first cut to the land as the map draws it (`shores`: no river runs on into the
+/// sea or across a lake), and a free end that stops short of the water is drawn on to its shore.
+pub fn build_rivers(
+    rivers: &[River],
+    borders: &[Vec<[f32; 2]>],
+    shores: &[Shore],
+    map_width: f32,
+    tile_size: f32,
+) -> Vec<(usize, Mesh)> {
     let borders = Borders::new(borders);
+    let water = Water::new(shores);
+    let rivers = water::cut(rivers, &water);
+    let rivers = rivers.as_slice();
     let columns = (map_width / tile_size).ceil() as usize;
     let key = |p: [f32; 2]| ((p[0] * 64.0).round() as i64, (p[1] * 64.0).round() as i64);
     // How many rivers pass through each point, and which start and end at each.
@@ -212,6 +223,30 @@ pub fn build_rivers(rivers: &[River], borders: &[Vec<[f32; 2]>], map_width: f32,
             }
         }
     }
+    // A free end that stops short of the water (Natural Earth's shore lay elsewhere) is drawn on to it, unless the
+    // water lies back the way the river came.
+    let to_shore = |end: [f32; 2], inner: [f32; 2]| {
+        let (q, d) = water.nearest(end, SHORE_REACH)?;
+        let (out, to) = ([end[0] - inner[0], end[1] - inner[1]], [q[0] - end[0], q[1] - end[1]]);
+        let lengths = ((out[0] * out[0] + out[1] * out[1]) * (to[0] * to[0] + to[1] * to[1])).sqrt();
+        (d > 0.02 && out[0] * to[0] + out[1] * to[1] >= SHORE_TURN * lengths).then_some(q)
+    };
+    for end in &mut ends {
+        let n = end.points.len();
+        if n < 2 {
+            continue;
+        }
+        if end.free_end
+            && let Some(q) = to_shore(end.points[n - 1], end.points[n - 2])
+        {
+            end.points.push(q);
+        }
+        if end.free_start
+            && let Some(q) = to_shore(end.points[0], end.points[1])
+        {
+            end.points.insert(0, q);
+        }
+    }
     // Where rivers meet: every end that isn't free.
     let mut meetings: HashMap<(i64, i64), Vec<[f32; 2]>> = HashMap::new();
     let cell = |p: [f32; 2]| ((p[0] / MEETING_CELL).floor() as i64, (p[1] / MEETING_CELL).floor() as i64);
@@ -368,6 +403,10 @@ const SWING: f32 = 0.2;
 /// The most a meander swings, in map pixels: a great river's course is in its points already, and swung as far as a
 /// brook's (for its width) it would cut the land into islands.
 const MOST_SWING: f32 = 0.4;
+/// How near the water a free end must stop, in map pixels, to be drawn on to its shore; and how far back from the way
+/// the river runs the shore may lie (the cosine of the angle between them).
+const SHORE_REACH: f32 = 1.5;
+const SHORE_TURN: f32 = -0.3;
 /// The cells, in map pixels, in which the points where rivers meet are found: at least the furthest a meander calms.
 const MEETING_CELL: f32 = 5.0;
 
@@ -812,7 +851,7 @@ mod tests {
         assert_eq!(rivers[0], River { weight: 0.5, points: vec![[10.0, 10.0], [20.0, 10.0], [20.0, 30.0]] });
         assert_eq!(rivers[1].points, vec![[1000.0, 2.0], [1025.0, 2.0]]);
 
-        let tiles = build_rivers(&rivers, &[], 2048.0, 512.0);
+        let tiles = build_rivers(&rivers, &[], &[], 2048.0, 512.0);
         assert_eq!(tiles.iter().map(|(i, _)| *i).collect::<Vec<_>>(), [0, 1]);
         let mesh = &tiles[0].1;
         // A pair of vertices per point of the smoothed river and its two run-on ends (both are free), two triangles
@@ -853,7 +892,7 @@ mod tests {
             (2000, &[[200, 400], [200, 800]]),
         ]);
         let rivers = parse_rivers(&bytes).unwrap();
-        let mesh = &build_rivers(&rivers, &[], 2048.0, 512.0)[0].1;
+        let mesh = &build_rivers(&rivers, &[], &[], 2048.0, 512.0)[0].1;
         let along: Vec<[f32; 2]> = mesh.custom1.chunks(4).map(|c| [c[0], c[1]]).collect();
         let swing: Vec<f32> = mesh.custom1.chunks(4).map(|c| c[3]).collect();
         let weight: Vec<f32> = mesh.custom.chunks(4).map(|c| c[2]).collect();

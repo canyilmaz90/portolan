@@ -7,10 +7,163 @@
     "Southern Indian Lake",
     "Cedar Lake",
     "Lake Abitibi",
-    "Lake Kovdozero"
+    "Lake Kovdozero",
+    "Manych Reservoir"
+  ],
+  "reservoirs": [
+    {
+      "name": "La Grande reservoirs (1980s)",
+      "at": [-70.99, 53.48]
+    },
+    {
+      "name": "La Grande reservoirs (1980s), upstream",
+      "at": [-71.9, 53.48]
+    },
+    {
+      "name": "Manicouagan reservoirs (1960s)",
+      "at": [-68.4, 49.54]
+    },
+    {
+      "name": "Presa Solís (1949), on the Lerma",
+      "at": [-100.61, 20.07]
+    },
+    {
+      "name": "Cerrón Grande (1976), on the Lempa",
+      "at": [-89.04, 14.04]
+    },
+    {
+      "name": "Pong Dam's lake (1974), on the Beas",
+      "at": [76.03, 32.02]
+    },
+    {
+      "name": "Iriklinskoye Reservoir (1966), on the Ural",
+      "at": [58.77, 51.79]
+    },
+    {
+      "name": "Verkhneuralsk Reservoir (1960s), on the Ural",
+      "at": [59.25, 53.68]
+    },
+    {
+      "name": "Valdecañas (1964), on the Tagus",
+      "at": [-5.45, 39.83]
+    },
+    {
+      "name": "Narva Reservoir (1955)",
+      "at": [28.15, 59.31]
+    },
+    {
+      "name": "Kaniv Reservoir (1970s), on the Dnieper",
+      "at": [31.5, 49.92]
+    },
+    {
+      "name": "Pongolapoort Dam's lake (1973)",
+      "at": [32.0, -27.44]
+    },
+    {
+      "name": "Mangla Dam's lake (1967), on the Jhelum",
+      "at": [73.68, 33.17]
+    },
+    {
+      "name": "Kossou and Taabo (1970s), on the Bandama",
+      "at": [-5.1, 6.22]
+    },
+    {
+      "name": "Gandhi Sagar (1960), on the Chambal",
+      "at": [75.59, 24.79]
+    },
+    {
+      "name": "Vileyka Reservoir (1975), on the Neris",
+      "at": [27.14, 54.49]
+    },
+    {
+      "name": "Włocławek Reservoir (1970), on the Vistula",
+      "at": [19.27, 52.64]
+    },
+    {
+      "name": "Dniester Reservoir (1980s)",
+      "at": [27.25, 48.59]
+    },
+    {
+      "name": "Dubăsari Reservoir (1954), on the Dniester",
+      "at": [29.09, 47.35]
+    },
+    {
+      "name": "Lipno (1959), on the Vltava",
+      "at": [14.06, 48.73]
+    },
+    {
+      "name": "Stânca–Costești (1978), on the Prut",
+      "at": [27.17, 47.94]
+    },
+    {
+      "name": "Fierza (1978), on the Drin",
+      "at": [20.39, 42.08]
+    },
+    {
+      "name": "Ricobayo (1935), on the Esla",
+      "at": [-5.97, 41.6]
+    },
+    {
+      "name": "Ebro Reservoir (1945)",
+      "at": [-3.91, 43.02]
+    },
+    {
+      "name": "La Serena and Orellana (1960s), on the Guadiana",
+      "at": [-5.46, 39.02]
+    },
+    {
+      "name": "Polyfytos (1974), on the Haliacmon",
+      "at": [21.89, 40.18]
+    },
+    {
+      "name": "Vyshny Volochyok Reservoir (1719), on the Msta",
+      "at": [34.47, 57.58]
+    },
+    {
+      "name": "Sura Reservoir (1978)",
+      "at": [45.34, 53.02]
+    },
+    {
+      "name": "Pechenihy Reservoir (1962), on the Donets",
+      "at": [36.96, 49.91]
+    },
+    {
+      "name": "Altınkaya and Derbent (1980s), on the Kızılırmak",
+      "at": [35.51, 41.3]
+    },
+    {
+      "name": "Aras Reservoir (1971)",
+      "at": [45.35, 39.15]
+    },
+    {
+      "name": "Hirfanlı (1959), on the Kızılırmak",
+      "at": [33.56, 39.22]
+    },
+    {
+      "name": "Mosul Dam's lake (1986), on the Tigris",
+      "at": [42.88, 36.67]
+    },
+    {
+      "name": "Birecik, Karkamış and Tishrin (1990s), on the Euphrates",
+      "at": [38.27, 36.53]
+    },
+    {
+      "name": "Lake Qadisiyah (1987), on the Euphrates",
+      "at": [42.26, 34.31]
+    },
+    {
+      "name": "Harlan County Reservoir (1952)",
+      "at": [-99.3, 40.05]
+    },
+    {
+      "name": "Lake of the Ozarks (1931)",
+      "at": [-93.0, 38.21]
+    },
+    {
+      "name": "Dale Hollow Reservoir (1943)",
+      "at": [-85.37, 36.6]
+    }
   ],
   "rename": {},
-  "ignore": [
-    "Whitefish Bay"
-  ]
+  "ignore": ["Whitefish Bay"]
 }

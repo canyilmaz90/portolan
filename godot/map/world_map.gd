@@ -181,7 +181,8 @@ func set_ground(terrain: Terrain) -> void:
 		_materials[kind].set_shader_parameter("height_map", terrain.height_texture)
 		_materials[kind].set_shader_parameter("map_size", Vector2(width, height))
 	_materials.rivers.set_shader_parameter("noise_map", terrain.noise_texture)
-	_materials.rivers.set_shader_parameter("coast_map", terrain.coast_texture)
+	for kind in ["lines", "rivers"]:
+		_materials[kind].set_shader_parameter("coast_map", terrain.coast_texture)
 	var sea := ShaderMaterial.new()
 	sea.shader = load("res://map/sea.gdshader")
 	sea.set_shader_parameter("coast_map", terrain.coast_texture)
@@ -362,7 +363,12 @@ func _mesh(part: Dictionary) -> ArrayMesh:
 	arrays[Mesh.ARRAY_CUSTOM0] = part.custom
 	var mesh := ArrayMesh.new()
 	var custom := Mesh.ARRAY_CUSTOM_R_FLOAT if part.kind == "fills" else Mesh.ARRAY_CUSTOM_RGBA_FLOAT
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, custom << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
+	var format := custom << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT
+	# A line's vertices: how far each may be pushed before its strip folds, and at an end its other push (line.gdshader).
+	if part.kind == "lines":
+		arrays[Mesh.ARRAY_CUSTOM1] = part.custom1
+		format |= Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM1_SHIFT
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, format)
 	return mesh
 
 

@@ -25,6 +25,11 @@ const SAME_RIVER_DEG = 0.03;
 export interface LakeRules {
   /** Reservoirs that were lakes before their dam (Lake Zaysan): kept. */
   naturalReservoirs: string[];
+  /**
+   * Dam reservoirs the sources file as lakes, mostly unnamed (the Dnieper's at Kaniv, the Euphrates' at Birecik):
+   * the lake holding `at` (lon, lat) is left out, and its river runs on where it ran before the dam.
+   */
+  reservoirs: { name: string; at: [number, number] }[];
   /** Display names by source name. */
   rename: Record<string, string>;
   /** Source names of lakes to leave out: parts of a bigger lake that Natural Earth also has on their own. */
@@ -79,10 +84,17 @@ const insideAny = (lake: Feature<Shape>, others: Feature<Shape>[]) => {
   return others.some((o) => containsPoint(o.geometry, at));
 };
 
+/** A name that says the lake is a dam's: "Presa Miguel Hidalgo", "Koka Reservoir". */
+const RESERVOIR_NAME = /\b(reservoir|presa|embalse|barrage|vodokhranilishche)\b/i;
+
 /** The lakes to draw, before cutting to land: historic extents first, then Natural Earth's lakes, then the extra European and North American ones. */
 async function sourceLakes(rules: LakeRules): Promise<Feature<Shape, LakeProps>[]> {
-  const isLake = (f: Feature<Shape, SourceProps>) =>
-    (f.properties.featurecla !== "Reservoir" || rules.naturalReservoirs.includes(f.properties.name ?? "")) && !rules.ignore.includes(f.properties.name ?? "");
+  const isLake = (f: Feature<Shape, SourceProps>) => {
+    const name = f.properties.name ?? "";
+    if (rules.naturalReservoirs.includes(name)) return true;
+    const dam = f.properties.featurecla === "Reservoir" || RESERVOIR_NAME.test(name) || rules.reservoirs.some((r) => containsPoint(f.geometry, r.at));
+    return !dam && !rules.ignore.includes(name);
+  };
   const historic = await read<Shape>(LAKES_HISTORIC, "name,ne_id");
   // Natural Earth also has parts of some lakes as lakes of their own (Georgian Bay in Lake Huron): biggest first, those are left out.
   const main = (await read<Shape>(LAKES, "name,name_en,featurecla,ne_id"))

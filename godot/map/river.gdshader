@@ -5,8 +5,10 @@
 // side, bends some fifteen of its widths apart, each its own (CUSTOM1.zw: the meanders' phase along it and how far
 // they swing, none where rivers meet or along a border), shown once they're wide enough on screen; on that its course
 // wanders a little and each bank is uneven on its own (noise along it). A spring thins to nothing and fades into the
-// ground; a mouth on the sea or a lake widens a little over its last widths and stops at the waterline the terrain
-// draws, cutting through the beach (CUSTOM1.xy: how far from either end, an end joined to another river far away).
+// ground; a mouth on the sea or a lake widens a little over its last widths and runs into the water there as one
+// piece with it: its water turns to the water's own at the shore, its banks run on into the coast's (CUSTOM1.xy: how
+// far from either end, an end joined to another river far away). Rivers are cut to the land as the map draws it and
+// drawn on to the shores they stop short of (rivers.rs).
 // At a tight bend no vertex is pushed further in than the bend allows (CUSTOM0.w), so the strip never folds.
 // Its water is the map's own: on the terrain, the terrain's water by the shore, deeper down the middle, with its waves
 // and its foam at the banks and a sandy bank, as a lake has; on the flat maps, the flat sea's coastal water with the
@@ -29,6 +31,7 @@ uniform vec3 sand : source_color = vec3(0.78, 0.68, 0.5);
 uniform vec3 flat_coastal : source_color = vec3(0.5, 0.68, 0.71);
 uniform vec3 flat_shelf : source_color = vec3(0.43, 0.6, 0.66);
 uniform vec3 flat_shallows : source_color = vec3(0.68, 0.66, 0.53);
+uniform float flat_shallow_tint = 0.6;
 uniform vec3 coast_color : source_color = vec3(0.3, 0.22, 0.14);
 // A river's width in map pixels (a map pixel is some 5 km): least_width, and width_per_weight more per unit of stroke
 // weight (a great river of weight 2 about 1.7 km, a brook some 650 m).
@@ -172,6 +175,10 @@ void fragment() {
 	float t = mix(0.6, clamp(off / edge, 0.0, 1.0), smoothstep(2.0, 6.0, edge));
 	vec2 here = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xz;
 	float footprint = length(fwidth(here));
+	// How far the shore is (map pixels, positive on land), and how near the water's own color lies: at the waterline,
+	// fading over the water's rim (as wide as the flat sea's earthy rim).
+	float d = (texture(coast_map, map_uv(here)).r * 255.0 - 128.0) / 8.0;
+	float at_shore = exp(-2.5 * max(d, 0.0) / max(0.4, 4.0 * footprint));
 
 	vec3 color;
 	float alpha;
@@ -181,7 +188,8 @@ void fragment() {
 		vec3 middle = shallow_water * mix(1.0, 0.85, smoothstep(4.0, 30.0, edge));
 		vec3 by_bank = mix(shallow_water, coastal_water, 0.45);
 		color = mix(middle, by_bank, smoothstep(0.2, 1.0, t));
-		color = mix(color, by_bank, 0.5 * mouth);
+		// At the mouth, the water's own by the shore (as the terrain draws it there).
+		color = mix(color, by_bank, mouth * at_shore);
 		// Its waves, as the terrain's.
 		vec2 drift = TIME * vec2(0.004, 0.0025);
 		vec4 w1 = texture(noise_map, here * 6.0 / NOISE_PX + drift);
@@ -201,13 +209,23 @@ void fragment() {
 		// banks (as in a lake), and the coasts' brown line along them.
 		color = mix(mix(flat_shelf, flat_coastal, 0.5), flat_coastal, smoothstep(0.3, 1.0, t));
 		color = mix(color, flat_shallows, 0.18 * smoothstep(0.7, 1.0, t));
+		// At the mouth, the flat water's own at the shore (sea.gdshader): the earth going under it, less in a lake (land
+		// all around: the coast field's average over some 32 pixels around is on land).
+		vec2 uv = map_uv(here);
+		vec2 o = 8.0 / map_size;
+		float wide = 0.25 * (textureLod(coast_map, uv + vec2(o.x, o.y), 4.0).r + textureLod(coast_map, uv + vec2(-o.x, o.y), 4.0).r
+			+ textureLod(coast_map, uv + vec2(o.x, -o.y), 4.0).r + textureLod(coast_map, uv - o, 4.0).r);
+		float lake = smoothstep(1.0, 4.0, (wide * 255.0 - 128.0) / 8.0);
+		vec3 shore_water = mix(flat_coastal, flat_shallows, flat_shallow_tint * (1.0 - 0.7 * lake));
+		color = mix(color, shore_water, mouth * at_shore);
 		float shore_line = 0.55 * (1.0 - smoothstep(0.45, 1.1, abs(off - edge))) * smoothstep(2.0, 4.0, edge);
 		alpha = shore_line + water * (1.0 - shore_line);
 		color = (coast_color * shore_line + color * water * (1.0 - shore_line)) / max(alpha, 1e-4);
 	}
 	ALBEDO = color;
-	// Only on land: it stops where the terrain draws the sea's or a lake's waterline, as sharp as the terrain's.
-	float d = (texture(coast_map, map_uv(here)).r * 255.0 - 128.0) / 8.0;
+	// Only on land: it stops where the terrain draws the sea's or a lake's waterline, as sharp as the terrain's; on the
+	// flat maps a screen pixel or two past it, over the coast's line, fading into the water.
 	float waterline = max(fwidth(d), 1e-4);
-	ALPHA = alpha * shown * smoothstep(-waterline, waterline, d);
+	float past = map_mode == MODE_TERRAIN ? waterline : max(1.5 * footprint, waterline);
+	ALPHA = alpha * shown * smoothstep(-past, map_mode == MODE_TERRAIN ? waterline : 0.0, d);
 }

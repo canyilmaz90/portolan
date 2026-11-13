@@ -207,10 +207,11 @@ fn rivers_run_over_the_land() {
         .unwrap()
         .read_to_end(&mut shapes)
         .unwrap();
-    let borders = portolan_mapmesh::borders(&portolan_mapmesh::parse(&shapes).unwrap());
+    let shapes = portolan_mapmesh::parse(&shapes).unwrap();
+    let (borders, shores) = (portolan_mapmesh::borders(&shapes), portolan_mapmesh::shores(&shapes));
     let start = std::time::Instant::now();
-    let tiles = portolan_mapmesh::build_rivers(&rivers, &borders, MAP_WIDTH, 1024.0);
-    eprintln!("rivers built in {:?} with {} borders", start.elapsed(), borders.len());
+    let tiles = portolan_mapmesh::build_rivers(&rivers, &borders, &shores, MAP_WIDTH, 1024.0);
+    eprintln!("rivers built in {:?} with {} borders and {} shores", start.elapsed(), borders.len(), shores.len());
     let vertices = tiles.iter().map(|(_, m)| m.positions.len()).sum::<usize>();
     assert!(vertices > 2 * all && vertices < 4 * all, "{vertices} vertices for {all} points");
 }

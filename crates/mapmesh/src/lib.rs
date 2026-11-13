@@ -9,12 +9,14 @@ mod build;
 mod heights;
 mod hills;
 mod labels;
+mod lines;
 mod noise;
 mod ports;
 mod rivers;
 mod shapes;
+mod water;
 
-pub use build::{Mesh, Tile, borders, build};
+pub use build::{Mesh, Shore, Tile, borders, build, shores, smooth_borders};
 pub use heights::{HeightField, f16_bits};
 pub use hills::{Hill, hills};
 pub use labels::{Label, LabelMap};

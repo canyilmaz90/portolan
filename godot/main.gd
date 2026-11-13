@@ -816,6 +816,21 @@ func _bench(dir: String, views_only: bool) -> void:
 		["huanghe", map.project(118.9, 37.7), 30.0],
 		["kengtung", map.project(99.8, 21.2), 90.0],
 		["constance", map.project(9.3, 47.6), 30.0],
+		# Rivers into lakes and the sea, and lakes that were no lakes in 1483: the Nile's delta, the lakes by Toropets,
+		# the Dnieper at Cherkasy, Lake Burdur, the Euphrates by Ruha, Lakes Dongting and Hongze, the Yangtze by Anqing,
+		# the Pearl River's delta.
+		["nile-delta", map.project(31.3, 31.3), 40.0],
+		["toropets", map.project(31.3, 56.4), 40.0],
+		["cherkasy", map.project(32.2, 49.3), 40.0],
+		["burdur", map.project(30.2, 37.7), 30.0],
+		["ruha", map.project(38.3, 37.1), 40.0],
+		["dongting", map.project(112.8, 29.3), 40.0],
+		["hongze", map.project(118.6, 33.2), 40.0],
+		["anqing", map.project(116.8, 30.3), 30.0],
+		["pearl", map.project(113.4, 22.9), 40.0],
+		# Bands on winding borders: Wallachia's with Transylvania and Moldavia, and its corner by the Iron Gates.
+		["buzau", map.project(26.4, 45.5), 25.0],
+		["iron-gates", map.project(22.6, 44.7), 25.0],
 		# The closest zoom, where a pixel of the county image spans a hundred screen pixels: the coasts, borders and
 		# colors must still agree.
 		["krk", map.project(14.62, 45.08), 25.0],
@@ -825,12 +840,20 @@ func _bench(dir: String, views_only: bool) -> void:
 	for c in map.counties.size():
 		if map.counties[c].id == "bursa":
 			bursa = c + 1
+	# --only a,b: just those views (in each mode), nothing else.
+	var only := PackedStringArray()
+	var args := OS.get_cmdline_user_args()
+	if args.has("--only"):
+		only = args[args.find("--only") + 1].split(",")
+		views = views.filter(func(v: Array) -> bool: return v[0] in only)
 	for m in WorldMap.Mode.values():
 		_set_mode(m)
 		var prefix: String = WorldMap.Mode.keys()[m].to_lower() + "-"
 		for view in views:
 			cam.look_at_map(view[1], view[2])
 			await _shoot(dir, prefix + view[0])
+		if not only.is_empty():
+			continue
 		# Selecting: the Ottomans with their subjects, then one of their provinces.
 		cam.look_at_map(map.project(27.0, 42.0), 1300.0)
 		_select_nation(map.holder_of(bursa))
@@ -839,6 +862,9 @@ func _bench(dir: String, views_only: bool) -> void:
 		_select_county(bursa)
 		await _shoot(dir, prefix + "selected-province")
 		_clear_selection()
+	if not only.is_empty():
+		get_tree().quit()
+		return
 	await _gpu_by_mode()
 	if views_only:
 		get_tree().quit()
