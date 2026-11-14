@@ -95,6 +95,7 @@ var _moved_provinces := {}
 var _names_at := 0
 ## Where a press started, for telling a click from a drag.
 var _press_at = null
+var _right_press_at = null
 var _started := Time.get_ticks_msec()
 ## The date of the last autosave.
 var _autosaved := ""
@@ -315,9 +316,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif _press_at != null and event.position.distance_to(_press_at) < CLICK_SLOP:
 			_select_at(event.position)
 			_press_at = null
-	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
-		if not _march_to(event.position):
-			_step_back()
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT:
+		# A right click (a right drag turns and tilts the camera).
+		if event.pressed:
+			_right_press_at = event.position
+		elif _right_press_at != null and event.position.distance_to(_right_press_at) < CLICK_SLOP:
+			_right_press_at = null
+			if not _march_to(event.position):
+				_step_back()
 
 
 func _notification(what: int) -> void:
@@ -844,6 +850,10 @@ func _bench(dir: String, views_only: bool) -> void:
 		# colors must still agree.
 		["krk", map.project(14.62, 45.08), 25.0],
 		["chios", map.project(26.0, 38.4), 25.0],
+		# The camera turned and tilted (degrees from north, and the tilt at the lowest height): the Alps from the
+		# south-east at the flattest tilt, and the mountains by Brescia from the west.
+		["alps-turned", map.project(9.5, 46.3), 110.0, 135.0, MapCamera.MIN_PITCH],
+		["brescia-turned", map.project(10.35, 45.85), 30.0, -90.0, MapCamera.MIN_PITCH],
 	]
 	var bursa := 0
 	for c in map.counties.size():
@@ -859,8 +869,12 @@ func _bench(dir: String, views_only: bool) -> void:
 		_set_mode(m)
 		var prefix: String = WorldMap.Mode.keys()[m].to_lower() + "-"
 		for view in views:
+			cam.yaw = deg_to_rad(view[3]) if view.size() > 3 else 0.0
+			cam.near_pitch = view[4] if view.size() > 4 else MapCamera.NEAR_PITCH
 			cam.look_at_map(view[1], view[2])
 			await _shoot(dir, prefix + view[0])
+		cam.yaw = 0.0
+		cam.near_pitch = MapCamera.NEAR_PITCH
 		if not only.is_empty():
 			continue
 		# Selecting: the Ottomans with their subjects, then one of their provinces.

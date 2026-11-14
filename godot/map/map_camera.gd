@@ -1,8 +1,11 @@
 class_name MapCamera
 extends Camera3D
 ## Looks at a point of the map from a height above the ground there, straight down when far and tilted when near. Pans
-## by dragging, with the keys or one finger; zooms toward the cursor with the wheel, or with two fingers. Wraps east and
-## west. With the terrain's heights set, it finds the ground it sees on the relief rather than at sea level.
+## by dragging, with the keys or one finger; zooms toward the cursor with the wheel, or with two fingers. Turns around
+## the point looked at and tilts by dragging with the right button (sideways turns, up and down tilts), or with two
+## fingers (twisting turns; dragging both up or down tilts); Home brings back north and the tilt it started with, and
+## a view turned only a little from north settles on north. Wraps east and west. With the terrain's heights set, it
+## finds the ground it sees on the relief rather than at sea level.
 
 const MIN_HEIGHT := 25.0
 const MAX_HEIGHT := 6500.0
@@ -10,6 +13,22 @@ const MAX_HEIGHT := 6500.0
 const NEAR_PITCH := 52.0
 const FAR_PITCH := 88.0
 const TILT_HEIGHT := 2500.0
+## The least and most tilt the player may set at the lowest height. No flatter: the ground hides nothing drawn on it
+## (lines, bands, rivers and names are drawn without asking), which holds while the view is steeper than the slopes.
+const MIN_PITCH := 35.0
+const MAX_PITCH := 80.0
+## Degrees turned and tilted for a screen pixel dragged with the right button (a finger's pixel tilts as much).
+const TURN_PER_PX := 0.25
+const TILT_PER_PX := 0.2
+## A right drag turns the view once it has moved this far, so a right click doesn't.
+const TURN_SLOP := 6.0
+## A view left within this many degrees of north settles on north.
+const NORTH_SNAP := 8.0
+## Two fingers twist this many degrees before the view turns with them, so a pinch doesn't turn it.
+const TWIST_FREE := 10.0
+## Two fingers show what they are doing (pinching or tilting) once they have moved this share of the screen's
+## shorter side.
+const DECIDE_SHARE := 0.015
 ## Pan keys: WASD, by their place on the keyboard (so any layout), and the arrows.
 const PAN_KEYS := {
 	"pan_left": [KEY_A, KEY_LEFT], "pan_right": [KEY_D, KEY_RIGHT], "pan_up": [KEY_W, KEY_UP], "pan_down": [KEY_S, KEY_DOWN],
@@ -30,6 +49,26 @@ var _zoom_anchor := Vector2.ZERO
 var _grab = null
 var _touches := {}
 var _pinch_distance := 0.0
+
+## What two fingers are doing: pinching (zooming, turning and panning) or tilting.
+enum Two { UNDECIDED, PINCH, TILT }
+
+## How far the view is turned from north (radians, counter-clockwise seen from above).
+var yaw := 0.0
+## The tilt at the lowest height (degrees below the horizon); it eases to FAR_PITCH with the height.
+var near_pitch := NEAR_PITCH
+## Where the right button went down, and whether the drag has begun to turn the view.
+var _turn_from = null
+var _turning := false
+## Home was pressed: north and the first tilt are on their way back.
+var _homing := false
+var _two := Two.UNDECIDED
+## The two fingers' places when the second came down, the angle of the line between them, the twist not yet turned
+## into a turn (degrees; past TWIST_FREE the view turns with the fingers), and their mean height on screen.
+var _two_start: Array = []
+var _pinch_angle := 0.0
+var _twist := 0.0
+var _tilt_y := 0.0
 
 
 func _ready() -> void:
@@ -83,7 +122,7 @@ func view_rect() -> Rect2:
 	var rect := Rect2(focus, Vector2.ZERO)
 	for corner in [Vector2.ZERO, Vector2(size.x, 0.0), Vector2(0.0, size.y), size]:
 		var point = _sea_level_at(project_ray_origin(corner), project_ray_normal(corner))
-		rect = rect.expand(point if point != null else focus + Vector2(0.0, -4.0 * height))
+		rect = rect.expand(point if point != null else focus - Vector2(sin(yaw), cos(yaw)) * 4.0 * height)
 	return rect.grow(0.15 * height + 10.0)
 
 
@@ -108,7 +147,20 @@ func _sea_level_at(origin: Vector3, dir: Vector3):
 func _process(delta: float) -> void:
 	var keys := Input.get_vector("pan_left", "pan_right", "pan_up", "pan_down")
 	if keys != Vector2.ZERO:
-		focus += keys * height * 0.9 * delta
+		focus += keys.rotated(-yaw) * height * 0.9 * delta
+		_apply()
+	# North again: on Home, or when the view is left turned only a little.
+	var held := _turning or _touches.size() >= 2
+	if _homing or (not held and yaw != 0.0 and absf(yaw) < deg_to_rad(NORTH_SNAP)):
+		var ease := 1.0 - exp(-10.0 * delta)
+		yaw = lerpf(yaw, 0.0, ease)
+		if absf(yaw) < 0.002:
+			yaw = 0.0
+		if _homing:
+			near_pitch = lerpf(near_pitch, NEAR_PITCH, ease)
+			if absf(near_pitch - NEAR_PITCH) < 0.05:
+				near_pitch = NEAR_PITCH
+			_homing = yaw != 0.0 or near_pitch != NEAR_PITCH
 		_apply()
 	if absf(_target_height - height) > height * 0.001:
 		var before = ground_at(_zoom_anchor)
@@ -133,10 +185,23 @@ func _unhandled_input(event: InputEvent) -> void:
 					var factor := 0.8 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1.25
 					_target_height = clampf(_target_height * factor, MIN_HEIGHT, MAX_HEIGHT)
 					_zoom_anchor = event.position
-			MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT, MOUSE_BUTTON_MIDDLE:
+			MOUSE_BUTTON_LEFT, MOUSE_BUTTON_MIDDLE:
 				_grab = ground_at(event.position) if event.pressed else null
+			MOUSE_BUTTON_RIGHT:
+				_turn_from = event.position if event.pressed else null
+				_turning = false
+	elif event is InputEventMouseMotion and _turn_from != null:
+		if not _turning and event.position.distance_to(_turn_from) > TURN_SLOP:
+			_turning = true
+		if _turning:
+			_homing = false
+			yaw = wrapf(yaw - deg_to_rad(event.relative.x * TURN_PER_PX), -PI, PI)
+			_tilt_by(event.relative.y * TILT_PER_PX)
+			_apply()
 	elif event is InputEventMouseMotion and _grab != null:
 		_drag_to(event.position)
+	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_HOME:
+		_homing = true
 	elif event is InputEventScreenTouch:
 		if event.pressed:
 			_touches[event.index] = event.position
@@ -148,28 +213,73 @@ func _unhandled_input(event: InputEvent) -> void:
 		if _touches.size() == 1 and _grab != null:
 			_drag_to(event.position)
 		elif _touches.size() == 2:
-			_pinch()
+			_two_fingers()
 
 
 func _start_touch_gesture() -> void:
 	var points := _touches.values()
 	_grab = ground_at(points[0]) if points.size() == 1 else null
 	if points.size() == 2:
+		_two = Two.UNDECIDED
+		_two_start = points.duplicate()
 		_pinch_distance = points[0].distance_to(points[1])
+		_pinch_angle = (points[1] - points[0]).angle()
+		_twist = 0.0
 		_grab = ground_at((points[0] + points[1]) / 2.0)
 
 
-func _pinch() -> void:
+## Two fingers moved: once they have shown what they are doing, they pinch (zoom by their distance, turn by their
+## twist, pan by their middle) or tilt (both dragged up or down together).
+func _two_fingers() -> void:
 	var points := _touches.values()
 	var middle: Vector2 = (points[0] + points[1]) / 2.0
+	if _two == Two.UNDECIDED:
+		var moves: Array[Vector2] = [points[0] - _two_start[0], points[1] - _two_start[1]]
+		var least := minf(moves[0].length(), moves[1].length())
+		var most := maxf(moves[0].length(), moves[1].length())
+		var size := get_viewport().get_visible_rect().size
+		var decide := DECIDE_SHARE * minf(size.x, size.y)
+		var upright := moves.all(func(m: Vector2) -> bool: return absf(m.y) > 2.0 * absf(m.x))
+		var spread := absf(points[0].distance_to(points[1]) - _two_start[0].distance_to(_two_start[1]))
+		if least > decide and upright and moves[0].y * moves[1].y > 0.0 and spread < least:
+			_two = Two.TILT
+			_tilt_y = middle.y
+		elif least > decide or most > 2.0 * decide:
+			_two = Two.PINCH
+		else:
+			return
+	_homing = false
+	if _two == Two.TILT:
+		_tilt_by((middle.y - _tilt_y) * TILT_PER_PX)
+		_tilt_y = middle.y
+		_apply()
+		return
 	var distance: float = points[0].distance_to(points[1])
 	if _pinch_distance > 0.0 and distance > 0.0:
 		height = clampf(height * _pinch_distance / distance, MIN_HEIGHT, MAX_HEIGHT)
 		_target_height = height
 	_pinch_distance = distance
+	# On screen y runs down, so a growing angle is a clockwise twist, and the map turns with the fingers.
+	var angle: float = (points[1] - points[0]).angle()
+	var twisted := rad_to_deg(wrapf(angle - _pinch_angle, -PI, PI))
+	_pinch_angle = angle
+	if absf(_twist) < TWIST_FREE:
+		_twist += twisted
+	else:
+		yaw = wrapf(yaw + deg_to_rad(twisted), -PI, PI)
 	_apply()
 	if _grab != null:
 		_drag_to(middle)
+
+
+## Tilts the view by `degrees` (less is flatter) at the height it is at: the tilt at the lowest height is set to what
+## gives it, within its limits. From far up the view looks straight down whatever is set.
+func _tilt_by(degrees: float) -> void:
+	var eased := sqrt(clampf(inverse_lerp(MIN_HEIGHT, TILT_HEIGHT, height), 0.0, 1.0))
+	if eased > 0.95:
+		return
+	var pitch := lerpf(near_pitch, FAR_PITCH, eased) + degrees
+	near_pitch = clampf((pitch - FAR_PITCH * eased) / (1.0 - eased), MIN_PITCH, MAX_PITCH)
 
 
 ## Moves the camera so the grabbed map point sits under `screen`.
@@ -189,6 +299,7 @@ func _apply() -> void:
 	focus.y = clampf(focus.y, 0.0, map_size.y)
 	_ground = _ground_near(focus) * height_scale if heights != null and height_scale > 0.0 else 0.0
 	var t := clampf(inverse_lerp(MIN_HEIGHT, TILT_HEIGHT, height), 0.0, 1.0)
-	var pitch := deg_to_rad(lerpf(NEAR_PITCH, FAR_PITCH, sqrt(t)))
-	position = Vector3(focus.x, _ground + height, focus.y + height / tan(pitch))
-	rotation = Vector3(-pitch, 0.0, 0.0)
+	var pitch := deg_to_rad(lerpf(near_pitch, FAR_PITCH, sqrt(t)))
+	var back := height / tan(pitch)
+	position = Vector3(focus.x + sin(yaw) * back, _ground + height, focus.y + cos(yaw) * back)
+	rotation = Vector3(-pitch, yaw, 0.0)
