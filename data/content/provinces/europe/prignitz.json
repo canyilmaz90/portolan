@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "prignitz",
   "name": "Prignitz and Ruppin",
-  "holder": "hre",
+  "holder": "brandenburg",
   "capital": "oberhavel",
   "counties": [
     {

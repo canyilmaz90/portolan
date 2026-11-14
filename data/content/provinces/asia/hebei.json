@@ -292,39 +292,6 @@
       "pop": 2000,
       "slots": 3,
       "resources": []
-    },
-    {
-      "id": "zhangjiakou",
-      "name": "Zhangjiakou",
-      "terrain": "plateau",
-      "seat": [
-        114.88,
-        40.82
-      ],
-      "pop": 478700,
-      "slots": 7,
-      "resources": [
-        {
-          "id": "livestock",
-          "richness": 3
-        },
-        {
-          "id": "horses",
-          "richness": 3
-        },
-        {
-          "id": "grain",
-          "richness": 3
-        },
-        {
-          "id": "iron",
-          "richness": 2
-        },
-        {
-          "id": "wool",
-          "richness": 2
-        }
-      ]
     }
   ]
 }

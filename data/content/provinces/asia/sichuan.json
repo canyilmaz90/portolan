@@ -113,35 +113,6 @@
       ]
     },
     {
-      "id": "garze",
-      "name": "Garze",
-      "terrain": "plateau",
-      "seat": [
-        99.99,
-        31.62
-      ],
-      "pop": 64600,
-      "slots": 8,
-      "resources": [
-        {
-          "id": "livestock",
-          "richness": 4
-        },
-        {
-          "id": "horses",
-          "richness": 3
-        },
-        {
-          "id": "timber",
-          "richness": 3
-        },
-        {
-          "id": "gold",
-          "richness": 2
-        }
-      ]
-    },
-    {
       "id": "guangyuan",
       "name": "Guangyuan",
       "terrain": "plains",

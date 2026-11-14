@@ -3,7 +3,7 @@
   "id": "oirat",
   "name": "Oirat Confederation",
   "color": "#65461a",
-  "capital": "khovd",
+  "capital": "altai-krai",
   "playable": false,
   "government": {
     "form": "tribal",

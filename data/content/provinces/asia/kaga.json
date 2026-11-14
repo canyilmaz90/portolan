@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "kaga",
   "name": "Kaga",
-  "holder": "togashi",
+  "holder": "japan",
   "capital": "kaga",
   "counties": [
     {

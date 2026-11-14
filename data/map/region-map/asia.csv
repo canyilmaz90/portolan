@@ -41,8 +41,8 @@ ARM-1672,Gegharkunik,Armenia,erivan,Erivan,gegharkunik,Gegharkunik
 ARM-1673,Kotayk,Armenia,erivan,Erivan,yerevan,Yerevan
 ARM-1675,Erevan,Armenia,erivan,Erivan,yerevan,Yerevan
 ARM-1555,Shirak,Armenia,kartli,Kartli,split,split
-ARM-1670,Tavush,Armenia,kartli,Kartli,lori,Lori
-ARM-1674,Lori,Armenia,kartli,Kartli,lori,Lori
+ARM-1670,Tavush,Armenia,erivan,Erivan,lori,Lori
+ARM-1674,Lori,Armenia,erivan,Erivan,lori,Lori
 ARM-1732,Syunik,Armenia,syunik,Syunik and Nakhchivan,syunik,Syunik
 ARM-1733,Vayots Dzor,Armenia,syunik,Syunik and Nakhchivan,vayots-dzor,Vayots Dzor
 AZE-1677,Daşkəsən,Azerbaijan,arran,Arran,ganja,Ganja
@@ -90,9 +90,9 @@ AZE-5566,Yevlakh,Azerbaijan,arran,Arran,barda,Barda
 AZE-1723,Balakən,Azerbaijan,kakheti,Kakheti,hereti,Hereti
 AZE-1726,Qax,Azerbaijan,kakheti,Kakheti,hereti,Hereti
 AZE-1731,Zaqatala,Azerbaijan,kakheti,Kakheti,hereti,Hereti
-AZE-1676,Ağstafa,Azerbaijan,kartli,Kartli,gazakh,Gazakh
-AZE-1684,Qazax,Azerbaijan,kartli,Kartli,gazakh,Gazakh
-AZE-1687,Tovuz,Azerbaijan,kartli,Kartli,gazakh,Gazakh
+AZE-1676,Ağstafa,Azerbaijan,erivan,Erivan,gazakh,Gazakh
+AZE-1684,Qazax,Azerbaijan,erivan,Erivan,gazakh,Gazakh
+AZE-1687,Tovuz,Azerbaijan,erivan,Erivan,gazakh,Gazakh
 AZE-1724,Qəbələ,Azerbaijan,shaki,Shaki,sheki,Shaki
 AZE-1725,Oğuz,Azerbaijan,shaki,Shaki,sheki,Shaki
 AZE-1727,Şəki,Azerbaijan,shaki,Shaki,sheki,Shaki
@@ -458,7 +458,7 @@ KAZ-3206,East Kazakhstan,Kazakhstan,irtysh,Irtysh,split,split
 KAZ-3195,Aqtöbe,Kazakhstan,kipchak-steppe,Nogai Steppe,split,split
 KAZ-3198,Atyrau,Kazakhstan,kipchak-steppe,Nogai Steppe,split,split
 KAZ-3201,West Kazakhstan,Kazakhstan,kipchak-steppe,Nogai Steppe,split,split
-KAZ-3236,Mangghystau,Kazakhstan,kipchak-steppe,Nogai Steppe,mangystau,Mangystau
+KAZ-3236,Mangghystau,Kazakhstan,ustyurt,Ustyurt and Aralia,mangystau,Mangystau
 KAZ-3202,Aqmola,Kazakhstan,saryarka,Saryarka,split,split
 KAZ-3203,Qaraghandy,Kazakhstan,saryarka,Saryarka,split,split
 KAZ-4830,Astana,Kazakhstan,saryarka,Saryarka,akmola,Akmola
@@ -474,9 +474,9 @@ KWT-1665,Al Ahmadi,Kuwait,kuwait,Kuwait,kuwait,Kuwait
 KWT-1666,Mubarak Al-Kabeer,Kuwait,kuwait,Kuwait,kuwait,Kuwait
 KWT-1667,Al Jahrah,Kuwait,kuwait,Kuwait,kuwait,Kuwait
 KWT-3506,Hawalli,Kuwait,kuwait,Kuwait,kuwait,Kuwait
-KGZ-1115,Bishkek,Kyrgyzstan,chu-talas,Chu and Talas,chuy,Chuy
+KGZ-1115,Bishkek,Kyrgyzstan,osh,Osh and Alay,chuy,Chuy
 KGZ-1116,Chuy,Kyrgyzstan,chu-talas,Chu and Talas,split,split
-KGZ-1121,Talas,Kyrgyzstan,chu-talas,Chu and Talas,talas,Talas
+KGZ-1121,Talas,Kyrgyzstan,osh,Osh and Alay,talas,Talas
 KGZ-1119,Batken,Kyrgyzstan,osh,Osh and Alay,batken,Batken
 KGZ-1120,Jalal-Abad,Kyrgyzstan,osh,Osh and Alay,split,split
 KGZ-1122,Osh,Kyrgyzstan,osh,Osh and Alay,osh,Osh
@@ -563,7 +563,7 @@ MNG-3322,Uvs,Mongolia,khangai,Khangai,uvs,Uvs
 MNG-3323,Bulgan,Mongolia,khangai,Khangai,bulgan,Bulgan
 MNG-3324,Orhon,Mongolia,khangai,Khangai,bulgan,Bulgan
 MNG-3327,Övörhangay,Mongolia,khangai,Khangai,ovorkhangai,Övörkhangai
-MNG-3208,Bayan-Ölgiy,Mongolia,oirat,Oirat Lands,bayan-olgii,Bayan-Ölgii
+MNG-3208,Bayan-Ölgiy,Mongolia,khangai,Khangai,bayan-olgii,Bayan-Ölgii
 MNG-3320,Hovd,Mongolia,oirat,Oirat Lands,khovd,Khovd
 MMR-3273,Rakhine,Myanmar,arakan,Arakan,split,split
 MMR-3267,Mandalay,Myanmar,ava,Ava,split,split
@@ -751,7 +751,7 @@ QAT-1107,Umm Salal,Qatar,al-hasa,Al-Hasa,qatar,Qatar
 QAT-5487,Al Daayen,Qatar,al-hasa,Al-Hasa,qatar,Qatar
 RUS-2399,Altay,Russia,altai,Altai,altai-krai,Altai Krai
 RUS-2400,Gorno-Altay,Russia,altai,Altai,gorno-altai,Gorno-Altai
-RUS-2401,Kemerovo,Russia,altai,Altai,kuzbass,Kuzbass
+RUS-2401,Kemerovo,Russia,yenisei,Yenisei,kuzbass,Kuzbass
 RUS-2609,Amur,Russia,amur,Amur,split,split
 RUS-2613,Yevrey,Russia,amur,Amur,birobidzhan,Birobidzhan
 RUS-2614,Khabarovsk,Russia,amur,Amur,split,split
@@ -1066,7 +1066,7 @@ UZB-370,Jizzakh,Uzbekistan,transoxiana,Transoxiana,jizzakh,Jizzakh
 UZB-356,Karakalpakstan,Uzbekistan,ustyurt,Ustyurt and Aralia,split,split
 VNM-477,Đắk Lắk,Vietnam,central-highlands,Central Highlands,dak-lak,Đắk Lắk
 VNM-478,Gia Lai,Vietnam,central-highlands,Central Highlands,gia-lai,Gia Lai
-VNM-480,Lâm Đồng,Vietnam,central-highlands,Central Highlands,lam-dong,Lâm Đồng
+VNM-480,Lâm Đồng,Vietnam,northeast-cambodia,Northeast Cambodia,lam-dong,Lâm Đồng
 VNM-486,Kon Tum,Vietnam,central-highlands,Central Highlands,kon-tum,Kon Tum
 VNM-460,Hải Dương,Vietnam,hai-duong,Hải Dương,hai-duong,Hải Dương
 VNM-4600,Hải Phòng,Vietnam,hai-duong,Hải Dương,hai-duong,Hải Dương

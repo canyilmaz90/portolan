@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "suo",
   "name": "Suō",
-  "holder": "ouchi",
+  "holder": "japan",
   "capital": "suo",
   "counties": [
     {

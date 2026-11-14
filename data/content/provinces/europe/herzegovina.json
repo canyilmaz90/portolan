@@ -6,27 +6,6 @@
   "capital": "foca",
   "counties": [
     {
-      "id": "cetina",
-      "name": "Cetina",
-      "terrain": "mountains",
-      "seat": [
-        16.64,
-        43.7
-      ],
-      "pop": 10900,
-      "slots": 3,
-      "resources": [
-        {
-          "id": "livestock",
-          "richness": 3
-        },
-        {
-          "id": "grain",
-          "richness": 2
-        }
-      ]
-    },
-    {
       "id": "foca",
       "name": "Foča",
       "terrain": "mountains",

@@ -61,6 +61,35 @@
       ]
     },
     {
+      "id": "gazakh",
+      "name": "Gazakh",
+      "terrain": "hills",
+      "seat": [
+        45.37,
+        41.1
+      ],
+      "pop": 47300,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        }
+      ]
+    },
+    {
       "id": "gegharkunik",
       "name": "Gegharkunik",
       "terrain": "mountains",
@@ -112,6 +141,102 @@
             40.37
           ],
           "note": "Cross-stone cemetery by Lake Sevan"
+        }
+      ]
+    },
+    {
+      "id": "lori",
+      "name": "Lori",
+      "terrain": "hills",
+      "seat": [
+        44.49,
+        40.81
+      ],
+      "pop": 97700,
+      "slots": 10,
+      "resources": [
+        {
+          "id": "copper",
+          "richness": 4
+        },
+        {
+          "id": "timber",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        },
+        {
+          "id": "horses",
+          "richness": 1
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "haghpat",
+          "name": "Haghpat Monastery",
+          "kind": "built",
+          "lonLat": [
+            44.71,
+            41.09
+          ],
+          "note": "Founded 976, a centre of Armenian learning"
+        },
+        {
+          "id": "sanahin",
+          "name": "Sanahin Monastery",
+          "kind": "built",
+          "lonLat": [
+            44.66,
+            41.09
+          ],
+          "note": "Tenth-century monastery of scribes"
+        }
+      ]
+    },
+    {
+      "id": "shuregel",
+      "name": "Şüregel",
+      "terrain": "hills",
+      "seat": [
+        43.85,
+        40.79
+      ],
+      "pop": 67900,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 3
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "marmashen",
+          "name": "Marmashen Monastery",
+          "kind": "built",
+          "lonLat": [
+            43.85,
+            40.68
+          ],
+          "note": "Built 988-1029 on the Akhurian"
         }
       ]
     },
@@ -192,43 +317,6 @@
             40.14
           ],
           "note": "Monastery carved partly from a cliff"
-        }
-      ]
-    },
-    {
-      "id": "shuregel",
-      "name": "Şüregel",
-      "terrain": "hills",
-      "seat": [
-        43.85,
-        40.79
-      ],
-      "pop": 67900,
-      "slots": 7,
-      "resources": [
-        {
-          "id": "grain",
-          "richness": 3
-        },
-        {
-          "id": "livestock",
-          "richness": 3
-        },
-        {
-          "id": "stone",
-          "richness": 3
-        }
-      ],
-      "landmarks": [
-        {
-          "id": "marmashen",
-          "name": "Marmashen Monastery",
-          "kind": "built",
-          "lonLat": [
-            43.85,
-            40.68
-          ],
-          "note": "Built 988-1029 on the Akhurian"
         }
       ]
     }

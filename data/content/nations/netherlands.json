@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "netherlands",
+  "name": "Habsburg Netherlands",
+  "color": "#eb7b50",
+  "capital": "mechelen",
+  "playable": false,
+  "overlord": "hre",
+  "government": {
+    "form": "monarchy",
+    "title": "Duchy"
+  },
+  "house": "Habsburg",
+  "religion": "catholic",
+  "culture": "dutch",
+  "flag": {
+    "field": "or",
+    "division": {
+      "kind": "bendy",
+      "tincture": "azure",
+      "count": 6
+    },
+    "ordinaries": [
+      {
+        "kind": "bordure",
+        "tincture": "gules"
+      }
+    ],
+    "source": "Burgundy ancient, which Philip the Handsome bore as Duke of Burgundy: bendy of six or and azure, a bordure gules"
+  }
+}

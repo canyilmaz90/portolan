@@ -2,9 +2,59 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "qinghai",
   "name": "Qinghai",
-  "holder": null,
+  "holder": "rinpungpa",
   "capital": "guoluo",
   "counties": [
+    {
+      "id": "gannan",
+      "name": "Gannan",
+      "terrain": "hills",
+      "seat": [
+        102.91,
+        34.99
+      ],
+      "pop": 40300,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 4
+        },
+        {
+          "id": "horses",
+          "richness": 3
+        }
+      ]
+    },
+    {
+      "id": "garze",
+      "name": "Garze",
+      "terrain": "plateau",
+      "seat": [
+        99.99,
+        31.62
+      ],
+      "pop": 64600,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 4
+        },
+        {
+          "id": "horses",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "gold",
+          "richness": 2
+        }
+      ]
+    },
     {
       "id": "golmud",
       "name": "Golmud",

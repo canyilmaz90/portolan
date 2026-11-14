@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "kirat",
   "name": "Kirat",
-  "holder": null,
+  "holder": "nepal",
   "capital": "sagarmatha",
   "counties": [
     {

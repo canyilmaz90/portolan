@@ -136,43 +136,6 @@
       ]
     },
     {
-      "id": "marsa-alam",
-      "name": "Marsa Alam",
-      "terrain": "desert",
-      "seat": [
-        34.89,
-        25.07
-      ],
-      "pop": 52100,
-      "slots": 7,
-      "port": [
-        36.695,
-        22.185
-      ],
-      "resources": [
-        {
-          "id": "fish",
-          "richness": 3
-        },
-        {
-          "id": "gems",
-          "richness": 3
-        },
-        {
-          "id": "gold",
-          "richness": 3
-        },
-        {
-          "id": "livestock",
-          "richness": 3
-        },
-        {
-          "id": "salt",
-          "richness": 2
-        }
-      ]
-    },
-    {
       "id": "northern-red-sea",
       "name": "Northern Red Sea",
       "terrain": "plateau",

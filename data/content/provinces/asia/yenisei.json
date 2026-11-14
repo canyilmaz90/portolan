@@ -100,6 +100,39 @@
       ]
     },
     {
+      "id": "kuzbass",
+      "name": "Kuzbass",
+      "terrain": "hills",
+      "seat": [
+        86.09,
+        55.36
+      ],
+      "pop": 38200,
+      "slots": 9,
+      "resources": [
+        {
+          "id": "coal",
+          "richness": 5
+        },
+        {
+          "id": "iron",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "furs",
+          "richness": 2
+        }
+      ]
+    },
+    {
       "id": "tuva",
       "name": "Tuva",
       "terrain": "mountains",

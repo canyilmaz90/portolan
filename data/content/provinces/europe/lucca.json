@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "lucca",
   "name": "Lucca",
-  "holder": "lucca",
+  "holder": "florence",
   "capital": "lucca",
   "counties": [
     {

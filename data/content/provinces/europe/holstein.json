@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "holstein",
   "name": "Duchy of Holstein",
-  "holder": "holstein",
+  "holder": "denmark",
   "capital": "kiel",
   "counties": [
     {

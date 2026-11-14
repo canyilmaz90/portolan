@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "lauenburg",
   "name": "Lauenburg and the Hanse cities",
-  "holder": "holstein",
+  "holder": "hre",
   "capital": "hamburg",
   "counties": [
     {

@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "san-marino",
   "name": "San Marino",
-  "holder": "san-marino",
+  "holder": "papal-states",
   "capital": "san-marino",
   "counties": [
     {

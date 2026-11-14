@@ -2,8 +2,8 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "baluchestan",
   "name": "Baluchistan",
-  "holder": "timurids",
-  "capital": "sistan-zabol",
+  "holder": "aq-qoyunlu",
+  "capital": "baluchestan",
   "counties": [
     {
       "id": "baluchestan",
@@ -94,71 +94,6 @@
             25.6
           ],
           "note": "Cone-shaped mud mounds on the coast"
-        }
-      ]
-    },
-    {
-      "id": "sistan-zabol",
-      "name": "Zabol",
-      "terrain": "marsh",
-      "seat": [
-        61.5,
-        31.03
-      ],
-      "pop": 63000,
-      "slots": 7,
-      "resources": [
-        {
-          "id": "grain",
-          "richness": 3
-        },
-        {
-          "id": "livestock",
-          "richness": 3
-        },
-        {
-          "id": "fish",
-          "richness": 2
-        },
-        {
-          "id": "flax",
-          "richness": 2
-        },
-        {
-          "id": "stone",
-          "richness": 2
-        }
-      ],
-      "landmarks": [
-        {
-          "id": "shahr-i-sokhta",
-          "name": "Shahr-i Sokhta",
-          "kind": "built",
-          "lonLat": [
-            61.4,
-            30.59
-          ],
-          "note": "The Burnt City, Bronze Age metropolis"
-        },
-        {
-          "id": "kuh-e-khajeh",
-          "name": "Kuh-e Khajeh",
-          "kind": "built",
-          "lonLat": [
-            61.2,
-            30.92
-          ],
-          "note": "Rock fort and fire temple on the lake island"
-        },
-        {
-          "id": "hamun-lake",
-          "name": "Hamun Lake",
-          "kind": "natural",
-          "lonLat": [
-            61.475,
-            31.405
-          ],
-          "note": "Shifting lagoons of the Helmand delta"
         }
       ]
     },

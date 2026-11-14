@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "lusatia",
   "name": "Lusatia",
-  "holder": "hre",
+  "holder": "bohemia",
   "capital": "bautzen",
   "counties": [
     {
@@ -52,6 +52,31 @@
         {
           "id": "timber",
           "richness": 3
+        }
+      ]
+    },
+    {
+      "id": "dahme",
+      "name": "Dahme",
+      "terrain": "forest",
+      "seat": [
+        13.88,
+        51.94
+      ],
+      "pop": 21700,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "flax",
+          "richness": 2
         }
       ]
     },

@@ -6,43 +6,6 @@
   "capital": "kakheti",
   "counties": [
     {
-      "id": "dusheti",
-      "name": "Dusheti",
-      "terrain": "mountains",
-      "seat": [
-        44.7,
-        42.08
-      ],
-      "pop": 21500,
-      "slots": 6,
-      "resources": [
-        {
-          "id": "livestock",
-          "richness": 3
-        },
-        {
-          "id": "timber",
-          "richness": 2
-        },
-        {
-          "id": "stone",
-          "richness": 1
-        }
-      ],
-      "landmarks": [
-        {
-          "id": "kazbek",
-          "name": "Mount Kazbek",
-          "kind": "natural",
-          "lonLat": [
-            44.52,
-            42.7
-          ],
-          "note": "A glaciated peak of the Caucasus"
-        }
-      ]
-    },
-    {
       "id": "hereti",
       "name": "Hereti",
       "terrain": "mountains",

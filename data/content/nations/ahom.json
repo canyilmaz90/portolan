@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "ahom",
   "name": "Ahom Kingdom",
-  "color": "#8b4513",
+  "color": "#ce4e2b",
   "capital": "sivasagar",
   "playable": false,
   "government": {

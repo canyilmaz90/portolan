@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "luxembourg",
   "name": "Duchy of Luxembourg",
-  "holder": "luxembourg",
+  "holder": "netherlands",
   "capital": "luxembourg",
   "counties": [
     {
@@ -26,6 +26,27 @@
         },
         {
           "id": "grain",
+          "richness": 3
+        }
+      ]
+    },
+    {
+      "id": "bitburg",
+      "name": "Bitburg",
+      "terrain": "hills",
+      "seat": [
+        6.42,
+        50.21
+      ],
+      "pop": 53300,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
           "richness": 3
         }
       ]
@@ -90,6 +111,35 @@
       "pop": 2000,
       "slots": 3,
       "resources": []
+    },
+    {
+      "id": "verviers",
+      "name": "Verviers",
+      "terrain": "hills",
+      "seat": [
+        5.93,
+        50.39
+      ],
+      "pop": 63200,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 4
+        },
+        {
+          "id": "wool",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        }
+      ]
     }
   ]
 }

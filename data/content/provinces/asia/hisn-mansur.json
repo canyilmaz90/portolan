@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "hisn-mansur",
   "name": "Hısn-ı Mansur",
-  "holder": "ottomans",
+  "holder": "mamluks",
   "capital": "hisn-mansur",
   "counties": [
     {
@@ -68,6 +68,43 @@
             37.98
           ],
           "note": "Colossal statues on the tomb of Antiochus I of Commagene"
+        }
+      ]
+    },
+    {
+      "id": "malatya",
+      "name": "Malatya",
+      "terrain": "hills",
+      "seat": [
+        38.31,
+        38.35
+      ],
+      "pop": 63400,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "aslantepe",
+          "name": "Aslantepe",
+          "kind": "built",
+          "lonLat": [
+            38.36,
+            38.38
+          ],
+          "note": "A mound with a Hittite lion gate, no longer remembered"
         }
       ]
     }

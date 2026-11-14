@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "silesia-opava",
   "name": "Opava and Teschen",
-  "holder": "hungary",
+  "holder": "bohemia",
   "capital": "opava",
   "counties": [
     {

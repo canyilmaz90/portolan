@@ -6,6 +6,31 @@
   "capital": "tyumen",
   "counties": [
     {
+      "id": "beryozovo",
+      "name": "Beryozovo",
+      "terrain": "forest",
+      "seat": [
+        65.04,
+        63.93
+      ],
+      "pop": 14000,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "furs",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
+    },
+    {
       "id": "irbit",
       "name": "Irbit",
       "terrain": "plains",

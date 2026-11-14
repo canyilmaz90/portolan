@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "tambov-steppe",
   "name": "Tambov Steppe",
-  "holder": null,
+  "holder": "great-horde",
   "capital": "borisoglebsk",
   "counties": [
     {
@@ -31,6 +31,39 @@
         {
           "id": "timber",
           "richness": 2
+        }
+      ]
+    },
+    {
+      "id": "lipetsk",
+      "name": "Lipetsk",
+      "terrain": "plains",
+      "seat": [
+        39.6,
+        52.6
+      ],
+      "pop": 86300,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 1
         }
       ]
     },

@@ -2,30 +2,9 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "erzincan",
   "name": "Erzincan",
-  "holder": "ottomans",
+  "holder": "aq-qoyunlu",
   "capital": "erzincan",
   "counties": [
-    {
-      "id": "erzincan",
-      "name": "Erzincan",
-      "terrain": "plateau",
-      "seat": [
-        39.49,
-        39.75
-      ],
-      "pop": 27500,
-      "slots": 4,
-      "resources": [
-        {
-          "id": "grain",
-          "richness": 3
-        },
-        {
-          "id": "wine",
-          "richness": 2
-        }
-      ]
-    },
     {
       "id": "bayburt",
       "name": "Bayburt",
@@ -60,6 +39,27 @@
             40.258
           ],
           "note": "Walls of an old Byzantine fortress"
+        }
+      ]
+    },
+    {
+      "id": "erzincan",
+      "name": "Erzincan",
+      "terrain": "plateau",
+      "seat": [
+        39.49,
+        39.75
+      ],
+      "pop": 27500,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 2
         }
       ]
     },

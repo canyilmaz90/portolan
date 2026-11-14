@@ -70,31 +70,6 @@
           "note": "Cave shrine of the Hingol river, a great Hindu pilgrimage"
         }
       ]
-    },
-    {
-      "id": "zhob",
-      "name": "Zhob",
-      "terrain": "mountains",
-      "seat": [
-        69.45,
-        31.34
-      ],
-      "pop": 140800,
-      "slots": 5,
-      "resources": [
-        {
-          "id": "livestock",
-          "richness": 3
-        },
-        {
-          "id": "timber",
-          "richness": 1
-        },
-        {
-          "id": "grain",
-          "richness": 1
-        }
-      ]
     }
   ]
 }

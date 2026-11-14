@@ -2,9 +2,67 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "caspian-steppe",
   "name": "Caspian Steppe",
-  "holder": null,
+  "holder": "great-horde",
   "capital": "oral",
   "counties": [
+    {
+      "id": "akzhaik",
+      "name": "Akzhaik",
+      "terrain": "steppe",
+      "seat": [
+        50.77,
+        50.42
+      ],
+      "pop": 7700,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 1
+        }
+      ]
+    },
+    {
+      "id": "atyrau",
+      "name": "Atyrau",
+      "terrain": "desert",
+      "seat": [
+        51.92,
+        47.12
+      ],
+      "pop": 18500,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "salt",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "saraichik",
+          "name": "Saraichik",
+          "kind": "built",
+          "lonLat": [
+            51.85,
+            47.5
+          ],
+          "note": "Later Golden Horde city, on the Ural"
+        }
+      ]
+    },
     {
       "id": "bokey-orda",
       "name": "Bokey Orda",

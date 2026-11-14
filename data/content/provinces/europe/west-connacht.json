@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "west-connacht",
   "name": "West Connacht",
-  "holder": "clanricarde",
+  "holder": "england",
   "capital": "galway",
   "counties": [
     {

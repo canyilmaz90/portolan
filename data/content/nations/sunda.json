@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "sunda",
   "name": "Kingdom of Sunda",
-  "color": "#ef6c00",
+  "color": "#fe843c",
   "capital": "bogor",
   "playable": false,
   "government": {

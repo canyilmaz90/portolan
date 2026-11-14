@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "modena",
   "name": "Duchy of Modena and Reggio",
-  "color": "#06d6ad",
+  "color": "#f490da",
   "capital": "modena",
   "overlord": "hre",
   "playable": false,

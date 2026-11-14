@@ -105,6 +105,53 @@
       ]
     },
     {
+      "id": "datong",
+      "name": "Datong",
+      "terrain": "plateau",
+      "seat": [
+        113.3,
+        40.09
+      ],
+      "pop": 373100,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "horses",
+          "richness": 3
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "yungang-grottoes",
+          "name": "Yungang Grottoes",
+          "kind": "built",
+          "lonLat": [
+            113.13,
+            40.11
+          ],
+          "note": "Buddhist cave temples carved by the Northern Wei"
+        },
+        {
+          "id": "hanging-temple",
+          "name": "Hanging Temple",
+          "kind": "built",
+          "lonLat": [
+            113.69,
+            39.67
+          ],
+          "note": "Temple clinging to a cliff face"
+        }
+      ]
+    },
+    {
       "id": "hohhot",
       "name": "Hohhot",
       "terrain": "steppe",
@@ -179,35 +226,6 @@
       ]
     },
     {
-      "id": "ordos",
-      "name": "Ordos",
-      "terrain": "steppe",
-      "seat": [
-        109.98,
-        39.82
-      ],
-      "pop": 147900,
-      "slots": 6,
-      "resources": [
-        {
-          "id": "coal",
-          "richness": 5
-        },
-        {
-          "id": "livestock",
-          "richness": 4
-        },
-        {
-          "id": "salt",
-          "richness": 3
-        },
-        {
-          "id": "grain",
-          "richness": 2
-        }
-      ]
-    },
-    {
       "id": "tongliao",
       "name": "Tongliao",
       "terrain": "steppe",
@@ -266,6 +284,102 @@
             43.3
           ],
           "note": "A large lake on the steppe"
+        }
+      ]
+    },
+    {
+      "id": "yinchuan",
+      "name": "Yinchuan",
+      "terrain": "plains",
+      "seat": [
+        106.23,
+        38.49
+      ],
+      "pop": 231900,
+      "slots": 9,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "coal",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "horses",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 1
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "helan-rock-art",
+          "name": "Helan Mountain Rock Carvings",
+          "kind": "built",
+          "lonLat": [
+            106.03,
+            38.76
+          ],
+          "note": "Thousands of petroglyphs of herders and hunters"
+        },
+        {
+          "id": "western-xia-tombs",
+          "name": "Western Xia Imperial Tombs",
+          "kind": "built",
+          "lonLat": [
+            106.05,
+            38.4
+          ],
+          "note": "Pyramid-like tombs, built a generation after 1000"
+        }
+      ]
+    },
+    {
+      "id": "zhangjiakou",
+      "name": "Zhangjiakou",
+      "terrain": "plateau",
+      "seat": [
+        114.88,
+        40.82
+      ],
+      "pop": 478700,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "horses",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        },
+        {
+          "id": "wool",
+          "richness": 2
         }
       ]
     }

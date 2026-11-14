@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "delhi",
   "name": "Delhi Sultanate",
-  "color": "#7b3f98",
+  "color": "#b555b3",
   "capital": "delhi",
   "playable": true,
   "government": {

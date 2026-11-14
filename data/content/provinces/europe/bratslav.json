@@ -6,27 +6,6 @@
   "capital": "vinnytsia",
   "counties": [
     {
-      "id": "khmelnytskyi",
-      "name": "Khmelnytskyi",
-      "terrain": "plains",
-      "seat": [
-        26.99,
-        49.42
-      ],
-      "pop": 42600,
-      "slots": 5,
-      "resources": [
-        {
-          "id": "grain",
-          "richness": 3
-        },
-        {
-          "id": "livestock",
-          "richness": 2
-        }
-      ]
-    },
-    {
       "id": "transnistria",
       "name": "Transnistria",
       "terrain": "hills",

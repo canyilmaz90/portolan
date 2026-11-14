@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "ngari",
   "name": "Ngari and Changtang",
-  "holder": null,
+  "holder": "rinpungpa",
   "capital": "ngari",
   "counties": [
     {

@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "kola",
   "name": "Kola and Northern Karelia",
-  "holder": null,
+  "holder": "muscovy",
   "capital": "kostamus",
   "counties": [
     {

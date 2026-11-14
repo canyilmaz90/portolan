@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "aceh",
   "name": "Aceh",
-  "holder": null,
+  "holder": "pasai",
   "capital": "aceh-besar",
   "counties": [
     {

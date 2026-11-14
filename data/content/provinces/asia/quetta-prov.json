@@ -107,6 +107,31 @@
           "note": "Neolithic settlement site of 9,000 years ago"
         }
       ]
+    },
+    {
+      "id": "zhob",
+      "name": "Zhob",
+      "terrain": "mountains",
+      "seat": [
+        69.45,
+        31.34
+      ],
+      "pop": 140800,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 1
+        },
+        {
+          "id": "grain",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

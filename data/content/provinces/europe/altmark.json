@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "altmark",
   "name": "Altmark",
-  "holder": "hre",
+  "holder": "brandenburg",
   "capital": "stendal",
   "counties": [
     {

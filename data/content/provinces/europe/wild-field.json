@@ -2,46 +2,9 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "wild-field",
   "name": "Wild Field",
-  "holder": "crimea",
+  "holder": "lithuania",
   "capital": "kharkiv",
   "counties": [
-    {
-      "id": "donetsk",
-      "name": "Donetsk",
-      "terrain": "steppe",
-      "seat": [
-        37.8,
-        48
-      ],
-      "pop": 23700,
-      "slots": 7,
-      "port": [
-        37.55,
-        47.1
-      ],
-      "resources": [
-        {
-          "id": "coal",
-          "richness": 5
-        },
-        {
-          "id": "fish",
-          "richness": 4
-        },
-        {
-          "id": "salt",
-          "richness": 4
-        },
-        {
-          "id": "livestock",
-          "richness": 3
-        },
-        {
-          "id": "grain",
-          "richness": 3
-        }
-      ]
-    },
     {
       "id": "kharkiv",
       "name": "Kharkiv",
@@ -76,31 +39,6 @@
             49.1
           ],
           "note": "Chalk bluffs above the Donets, border of Rus and the steppe"
-        }
-      ]
-    },
-    {
-      "id": "luhansk",
-      "name": "Luhansk",
-      "terrain": "steppe",
-      "seat": [
-        39.3,
-        48.57
-      ],
-      "pop": 31600,
-      "slots": 6,
-      "resources": [
-        {
-          "id": "grain",
-          "richness": 3
-        },
-        {
-          "id": "coal",
-          "richness": 3
-        },
-        {
-          "id": "livestock",
-          "richness": 3
         }
       ]
     }

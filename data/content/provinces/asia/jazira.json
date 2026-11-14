@@ -6,6 +6,72 @@
   "capital": "mosul",
   "counties": [
     {
+      "id": "baaj",
+      "name": "Baaj",
+      "terrain": "plains",
+      "seat": [
+        41.59,
+        35.39
+      ],
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
+    },
+    {
+      "id": "hasakah",
+      "name": "Hasakah",
+      "terrain": "plains",
+      "seat": [
+        40.75,
+        36.5
+      ],
+      "pop": 25400,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "cotton",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "tell-brak",
+          "name": "Tell Brak",
+          "kind": "built",
+          "lonLat": [
+            41.06,
+            36.67
+          ],
+          "note": "Mound of one of the earliest cities in the world"
+        }
+      ]
+    },
+    {
+      "id": "hatra",
+      "name": "Hatra",
+      "terrain": "plains",
+      "seat": [
+        42.72,
+        35.59
+      ],
+      "pop": 2200,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
+    },
+    {
       "id": "mosul",
       "name": "Mosul",
       "terrain": "plains",
@@ -49,23 +115,6 @@
             36.49
           ],
           "note": "Syriac Orthodox monastery on Mount Maqlub"
-        }
-      ]
-    },
-    {
-      "id": "hatra",
-      "name": "Hatra",
-      "terrain": "plains",
-      "seat": [
-        42.72,
-        35.59
-      ],
-      "pop": 2200,
-      "slots": 3,
-      "resources": [
-        {
-          "id": "livestock",
-          "richness": 2
         }
       ]
     },

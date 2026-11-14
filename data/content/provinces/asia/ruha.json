@@ -2,52 +2,9 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "ruha",
   "name": "Ruha",
-  "holder": "mamluks",
+  "holder": "aq-qoyunlu",
   "capital": "ruha",
   "counties": [
-    {
-      "id": "ruha",
-      "name": "Ruha",
-      "terrain": "plains",
-      "seat": [
-        38.79,
-        37.16
-      ],
-      "pop": 28700,
-      "slots": 4,
-      "resources": [
-        {
-          "id": "grain",
-          "richness": 3
-        },
-        {
-          "id": "cotton",
-          "richness": 2
-        }
-      ],
-      "landmarks": [
-        {
-          "id": "gobeklitepe",
-          "name": "Göbekli Tepe",
-          "kind": "built",
-          "lonLat": [
-            38.92,
-            37.22
-          ],
-          "note": "A buried hilltop of carved stone pillars, forgotten"
-        },
-        {
-          "id": "pool-of-abraham",
-          "name": "Pool of Abraham",
-          "kind": "built",
-          "lonLat": [
-            38.78,
-            37.15
-          ],
-          "note": "Sacred carp pools under the citadel"
-        }
-      ]
-    },
     {
       "id": "harran",
       "name": "Harran",
@@ -95,23 +52,45 @@
       ]
     },
     {
-      "id": "suruc",
-      "name": "Suruç",
-      "terrain": "plateau",
+      "id": "ruha",
+      "name": "Ruha",
+      "terrain": "plains",
       "seat": [
-        38.43,
-        36.98
+        38.79,
+        37.16
       ],
-      "pop": 26100,
-      "slots": 5,
+      "pop": 28700,
+      "slots": 4,
       "resources": [
         {
           "id": "grain",
           "richness": 3
         },
         {
-          "id": "livestock",
-          "richness": 3
+          "id": "cotton",
+          "richness": 2
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "gobeklitepe",
+          "name": "Göbekli Tepe",
+          "kind": "built",
+          "lonLat": [
+            38.92,
+            37.22
+          ],
+          "note": "A buried hilltop of carved stone pillars, forgotten"
+        },
+        {
+          "id": "pool-of-abraham",
+          "name": "Pool of Abraham",
+          "kind": "built",
+          "lonLat": [
+            38.78,
+            37.15
+          ],
+          "note": "Sacred carp pools under the citadel"
         }
       ]
     }

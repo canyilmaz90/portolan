@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "iwashiro",
   "name": "Iwashiro",
-  "holder": "ashina",
+  "holder": "japan",
   "capital": "aizu",
   "counties": [
     {

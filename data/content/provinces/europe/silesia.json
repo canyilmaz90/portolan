@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "silesia",
   "name": "Silesia",
-  "holder": "hungary",
+  "holder": "bohemia",
   "capital": "wroclaw",
   "counties": [
     {

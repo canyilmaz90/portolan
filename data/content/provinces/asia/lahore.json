@@ -6,27 +6,6 @@
   "capital": "lahore",
   "counties": [
     {
-      "id": "amritsar",
-      "name": "Amritsar",
-      "terrain": "plains",
-      "seat": [
-        74.87,
-        31.63
-      ],
-      "pop": 413600,
-      "slots": 5,
-      "resources": [
-        {
-          "id": "grain",
-          "richness": 4
-        },
-        {
-          "id": "livestock",
-          "richness": 2
-        }
-      ]
-    },
-    {
       "id": "faisalabad",
       "name": "Faisalabad",
       "terrain": "plains",

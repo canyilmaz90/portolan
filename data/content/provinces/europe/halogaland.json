@@ -6,6 +6,27 @@
   "capital": "helgeland",
   "counties": [
     {
+      "id": "finnmarksvidda",
+      "name": "Finnmarksvidda",
+      "terrain": "tundra",
+      "seat": [
+        25.51,
+        69.47
+      ],
+      "pop": 2300,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "furs",
+          "richness": 2
+        }
+      ]
+    },
+    {
       "id": "hammerfest",
       "name": "Hammerfest",
       "terrain": "tundra",

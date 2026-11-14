@@ -211,6 +211,28 @@
   ]
  },
  {
+  "id": "griffin",
+  "name": "griffin",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Meuble_h%C3%A9raldique_Griffon.svg",
+  "sha256": "98192b3fa58d9924fafc18e33643fa3bf5b4caea16a5c1378a86332966f7754b",
+  "file": "griffin.svg",
+  "title": "Meuble héraldique Griffon.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_Griffon.svg",
+  "author": "Jpgibert (uploader)",
+  "license": "Public domain",
+  "body": [
+   "#2b5df2"
+  ],
+  "armed": [
+   "#e20909",
+   "#e60000",
+   "#fcef3c"
+  ],
+  "outline": [
+   "#000000"
+  ]
+ },
+ {
   "id": "gyoyo",
   "name": "gyoyo",
   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Japanese_Crest_daki_Gyouyou.svg",

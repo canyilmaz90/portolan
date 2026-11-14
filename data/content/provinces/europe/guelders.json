@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "guelders",
   "name": "Guelders and Limburg",
-  "holder": "hre",
+  "holder": "netherlands",
   "capital": "nijmegen",
   "counties": [
     {
@@ -35,47 +35,6 @@
         {
           "id": "fruit",
           "richness": 2
-        }
-      ]
-    },
-    {
-      "id": "maastricht",
-      "name": "Maastricht",
-      "terrain": "hills",
-      "seat": [
-        5.69,
-        50.85
-      ],
-      "pop": 63500,
-      "slots": 6,
-      "resources": [
-        {
-          "id": "coal",
-          "richness": 5
-        },
-        {
-          "id": "grain",
-          "richness": 3
-        },
-        {
-          "id": "livestock",
-          "richness": 3
-        },
-        {
-          "id": "stone",
-          "richness": 2
-        }
-      ],
-      "landmarks": [
-        {
-          "id": "sint-pietersberg-caves",
-          "name": "Sint-Pietersberg caves",
-          "kind": "natural",
-          "lonLat": [
-            5.69,
-            50.82
-          ],
-          "note": "Chalk quarry caves"
         }
       ]
     },

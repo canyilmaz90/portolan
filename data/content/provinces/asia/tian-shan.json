@@ -109,47 +109,6 @@
       ]
     },
     {
-      "id": "murghab",
-      "name": "Murghab",
-      "terrain": "plateau",
-      "seat": [
-        73.97,
-        38.17
-      ],
-      "pop": 8000,
-      "slots": 5,
-      "resources": [
-        {
-          "id": "livestock",
-          "richness": 3
-        },
-        {
-          "id": "horses",
-          "richness": 3
-        },
-        {
-          "id": "fish",
-          "richness": 1
-        },
-        {
-          "id": "gems",
-          "richness": 1
-        }
-      ],
-      "landmarks": [
-        {
-          "id": "pamir-highway",
-          "name": "Pamir Highway",
-          "kind": "natural",
-          "lonLat": [
-            73.5,
-            38.5
-          ],
-          "note": "The roof of the world road"
-        }
-      ]
-    },
-    {
       "id": "naryn",
       "name": "Naryn",
       "terrain": "mountains",

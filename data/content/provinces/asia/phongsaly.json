@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "phongsaly",
   "name": "Phongsaly",
-  "holder": null,
+  "holder": "lan-xang",
   "capital": "phongsaly",
   "counties": [
     {

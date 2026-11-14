@@ -2,34 +2,9 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "volga-steppe",
   "name": "Volga Steppe",
-  "holder": null,
+  "holder": "great-horde",
   "capital": "saratov",
   "counties": [
-    {
-      "id": "akhtuba",
-      "name": "Akhtuba",
-      "terrain": "marsh",
-      "seat": [
-        46.19,
-        48.28
-      ],
-      "pop": 24000,
-      "slots": 5,
-      "resources": [
-        {
-          "id": "salt",
-          "richness": 5
-        },
-        {
-          "id": "fish",
-          "richness": 3
-        },
-        {
-          "id": "livestock",
-          "richness": 3
-        }
-      ]
-    },
     {
       "id": "balakovo",
       "name": "Balakovo",
@@ -106,18 +81,6 @@
       ]
     },
     {
-      "id": "otradny",
-      "name": "Otradny",
-      "terrain": "plains",
-      "seat": [
-        51.5,
-        53.97
-      ],
-      "pop": 2000,
-      "slots": 3,
-      "resources": []
-    },
-    {
       "id": "pallasovka",
       "name": "Pallasovka",
       "terrain": "plains",
@@ -128,6 +91,27 @@
       "pop": 2000,
       "slots": 3,
       "resources": []
+    },
+    {
+      "id": "remontnoe",
+      "name": "Remontnoe",
+      "terrain": "steppe",
+      "seat": [
+        43.6,
+        46.56
+      ],
+      "pop": 3600,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "horses",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "samara",
@@ -179,6 +163,35 @@
         },
         {
           "id": "fish",
+          "richness": 2
+        }
+      ]
+    },
+    {
+      "id": "tsaritsyn",
+      "name": "Tsaritsyn",
+      "terrain": "steppe",
+      "seat": [
+        44.52,
+        48.71
+      ],
+      "pop": 14600,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "horses",
           "richness": 2
         }
       ]

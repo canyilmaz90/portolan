@@ -6,139 +6,39 @@
   "capital": "tbilisi",
   "counties": [
     {
-      "id": "tbilisi",
-      "name": "Tbilisi",
-      "terrain": "plains",
+      "id": "dusheti",
+      "name": "Dusheti",
+      "terrain": "mountains",
       "seat": [
-        44.79,
-        41.72
+        44.7,
+        42.08
       ],
-      "pop": 102300,
-      "slots": 8,
+      "pop": 21500,
+      "slots": 6,
       "resources": [
-        {
-          "id": "grain",
-          "richness": 3
-        },
         {
           "id": "livestock",
           "richness": 3
-        },
-        {
-          "id": "wine",
-          "richness": 2
-        },
-        {
-          "id": "silk",
-          "richness": 2
-        },
-        {
-          "id": "copper",
-          "richness": 2
         },
         {
           "id": "timber",
           "richness": 2
-        }
-      ],
-      "landmarks": [
-        {
-          "id": "dmanisi",
-          "name": "Dmanisi",
-          "kind": "built",
-          "lonLat": [
-            44.2,
-            41.34
-          ],
-          "note": "Fortified town above the gorge, with older human remains below"
-        }
-      ]
-    },
-    {
-      "id": "gazakh",
-      "name": "Gazakh",
-      "terrain": "hills",
-      "seat": [
-        45.37,
-        41.1
-      ],
-      "pop": 47300,
-      "slots": 7,
-      "resources": [
-        {
-          "id": "grain",
-          "richness": 3
         },
         {
-          "id": "livestock",
-          "richness": 3
-        },
-        {
-          "id": "fruit",
-          "richness": 2
-        },
-        {
-          "id": "wine",
-          "richness": 2
-        }
-      ]
-    },
-    {
-      "id": "lori",
-      "name": "Lori",
-      "terrain": "hills",
-      "seat": [
-        44.49,
-        40.81
-      ],
-      "pop": 97700,
-      "slots": 10,
-      "resources": [
-        {
-          "id": "copper",
-          "richness": 4
-        },
-        {
-          "id": "timber",
-          "richness": 4
-        },
-        {
-          "id": "grain",
-          "richness": 3
-        },
-        {
-          "id": "livestock",
-          "richness": 3
-        },
-        {
-          "id": "wine",
-          "richness": 2
-        },
-        {
-          "id": "horses",
+          "id": "stone",
           "richness": 1
         }
       ],
       "landmarks": [
         {
-          "id": "haghpat",
-          "name": "Haghpat Monastery",
-          "kind": "built",
+          "id": "kazbek",
+          "name": "Mount Kazbek",
+          "kind": "natural",
           "lonLat": [
-            44.71,
-            41.09
+            44.52,
+            42.7
           ],
-          "note": "Founded 976, a centre of Armenian learning"
-        },
-        {
-          "id": "sanahin",
-          "name": "Sanahin Monastery",
-          "kind": "built",
-          "lonLat": [
-            44.66,
-            41.09
-          ],
-          "note": "Tenth-century monastery of scribes"
+          "note": "A glaciated peak of the Caucasus"
         }
       ]
     },
@@ -219,6 +119,55 @@
             41.97
           ],
           "note": "Cave city on the Mtkvari, a great pagan and Christian town"
+        }
+      ]
+    },
+    {
+      "id": "tbilisi",
+      "name": "Tbilisi",
+      "terrain": "plains",
+      "seat": [
+        44.79,
+        41.72
+      ],
+      "pop": 102300,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        },
+        {
+          "id": "silk",
+          "richness": 2
+        },
+        {
+          "id": "copper",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "dmanisi",
+          "name": "Dmanisi",
+          "kind": "built",
+          "lonLat": [
+            44.2,
+            41.34
+          ],
+          "note": "Fortified town above the gorge, with older human remains below"
         }
       ]
     }

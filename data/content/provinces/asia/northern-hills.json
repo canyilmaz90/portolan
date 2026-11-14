@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "northern-hills",
   "name": "Northern Hills",
-  "holder": null,
+  "holder": "ava",
   "capital": "hkamti",
   "counties": [
     {

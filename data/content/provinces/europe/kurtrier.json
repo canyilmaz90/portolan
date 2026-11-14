@@ -23,27 +23,6 @@
       ]
     },
     {
-      "id": "bitburg",
-      "name": "Bitburg",
-      "terrain": "hills",
-      "seat": [
-        6.42,
-        50.21
-      ],
-      "pop": 53300,
-      "slots": 3,
-      "resources": [
-        {
-          "id": "timber",
-          "richness": 4
-        },
-        {
-          "id": "livestock",
-          "richness": 3
-        }
-      ]
-    },
-    {
       "id": "eifel",
       "name": "Daun",
       "terrain": "plains",

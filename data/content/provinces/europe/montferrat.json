@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "montferrat",
   "name": "Montferrat",
-  "holder": "montferrat",
+  "holder": "savoy",
   "capital": "casale-monferrato",
   "counties": [
     {

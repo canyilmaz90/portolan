@@ -36,8 +36,8 @@ AUT-2323,Steiermark,Austria,styria,Styria,split,split
 AUT-2329,Tirol,Austria,tyrol,Tyrol,split,split
 AUT-2326,Oberösterreich,Austria,upper-austria,Upper Austria,split,split
 AUT-2320,Vorarlberg,Austria,vorarlberg,Vorarlberg,split,split
-AUT-2322,Burgenland,Austria,western-hungary,Western Hungary,split,split
-AUT-2330,Niederösterreich,Austria,western-hungary,Western Hungary,split,split
+AUT-2322,Burgenland,Austria,western-hungary,Eastern March,split,split
+AUT-2330,Niederösterreich,Austria,western-hungary,Eastern March,split,split
 BLR-2344,Grodno,Belarus,black-ruthenia,Black Ruthenia,split,split
 BLR-2345,Minsk,Belarus,black-ruthenia,Black Ruthenia,split,split
 BLR-4825,City of Minsk,Belarus,black-ruthenia,Black Ruthenia,minsk,Minsk
@@ -414,7 +414,7 @@ ITA-5378,Cagliari,Italy,campidano,Campidano and Cagliari,cagliari,Cagliari
 ITA-5404,Foggia,Italy,capitanata,Capitanata,split,split
 ITA-5360,Parma,Italy,cremonese,"Cremona, Parma and Lunigiana",parma,Parma
 ITA-5361,Piacenza,Italy,cremonese,"Cremona, Parma and Lunigiana",piacenza,Piacenza
-ITA-5382,Massa-Carrara,Italy,cremonese,"Cremona, Parma and Lunigiana",massa-carrara,Massa-Carrara
+ITA-5382,Massa-Carrara,Italy,riviera-di-levante,Riviera di Levante,massa-carrara,Massa-Carrara
 ITA-5447,Cremona,Italy,cremonese,"Cremona, Parma and Lunigiana",split,split
 ITA-5441,Cuneo,Italy,cuneese,Cuneese,split,split
 ITA-5461,Venezia,Italy,dogado,"Dogado, Padua and Polesine",venice,Venice
@@ -651,17 +651,17 @@ LVA-5738,Rundales,Latvia,zemgale,Semigallia,jelgava,Jelgava
 LVA-5739,Tervetes,Latvia,zemgale,Semigallia,dobele,Dobele
 LVA-5740,Auces,Latvia,zemgale,Semigallia,dobele,Dobele
 LVA-5766,Keguma,Latvia,zemgale,Semigallia,split,split
-LIE-4892,Triesenberg,Liechtenstein,upper-swabia,Upper Swabia and Lake Constance,vaduz,Vaduz
-LIE-4893,Triesen,Liechtenstein,upper-swabia,Upper Swabia and Lake Constance,vaduz,Vaduz
-LIE-4894,Balzers,Liechtenstein,upper-swabia,Upper Swabia and Lake Constance,vaduz,Vaduz
-LIE-4895,Vaduz,Liechtenstein,upper-swabia,Upper Swabia and Lake Constance,vaduz,Vaduz
-LIE-4896,Schaan,Liechtenstein,upper-swabia,Upper Swabia and Lake Constance,vaduz,Vaduz
-LIE-4897,Gamprin,Liechtenstein,upper-swabia,Upper Swabia and Lake Constance,vaduz,Vaduz
-LIE-4898,Ruggell,Liechtenstein,upper-swabia,Upper Swabia and Lake Constance,vaduz,Vaduz
-LIE-4899,Schellenberg,Liechtenstein,upper-swabia,Upper Swabia and Lake Constance,vaduz,Vaduz
-LIE-4900,Mauren,Liechtenstein,upper-swabia,Upper Swabia and Lake Constance,vaduz,Vaduz
-LIE-4901,Planken,Liechtenstein,upper-swabia,Upper Swabia and Lake Constance,vaduz,Vaduz
-LIE-4902,Eschen,Liechtenstein,upper-swabia,Upper Swabia and Lake Constance,vaduz,Vaduz
+LIE-4892,Triesenberg,Liechtenstein,swiss-east,Eastern Switzerland,vaduz,Vaduz
+LIE-4893,Triesen,Liechtenstein,swiss-east,Eastern Switzerland,vaduz,Vaduz
+LIE-4894,Balzers,Liechtenstein,swiss-east,Eastern Switzerland,vaduz,Vaduz
+LIE-4895,Vaduz,Liechtenstein,swiss-east,Eastern Switzerland,vaduz,Vaduz
+LIE-4896,Schaan,Liechtenstein,swiss-east,Eastern Switzerland,vaduz,Vaduz
+LIE-4897,Gamprin,Liechtenstein,swiss-east,Eastern Switzerland,vaduz,Vaduz
+LIE-4898,Ruggell,Liechtenstein,swiss-east,Eastern Switzerland,vaduz,Vaduz
+LIE-4899,Schellenberg,Liechtenstein,swiss-east,Eastern Switzerland,vaduz,Vaduz
+LIE-4900,Mauren,Liechtenstein,swiss-east,Eastern Switzerland,vaduz,Vaduz
+LIE-4901,Planken,Liechtenstein,swiss-east,Eastern Switzerland,vaduz,Vaduz
+LIE-4902,Eschen,Liechtenstein,swiss-east,Eastern Switzerland,vaduz,Vaduz
 LTU-1067,Alytaus,Lithuania,lithuania,Lithuania Proper,alytus,Alytus
 LTU-1069,Kauno,Lithuania,lithuania,Lithuania Proper,kaunas,Kaunas
 LTU-1070,Marijampoles,Lithuania,lithuania,Lithuania Proper,marijampole,Marijampolė
@@ -1030,7 +1030,7 @@ RUS-2390,Kalmyk,Russia,astrakhan,Astrakhan,split,split
 RUS-2367,Rostov,Russia,azov,Azov Steppe,split,split
 RUS-2378,Bashkortostan,Russia,bashkiria,Bashkiria,split,split
 RUS-2379,Chelyabinsk,Russia,bashkiria,Bashkiria,chelyabinsk,Chelyabinsk
-RUS-2391,Orenburg,Russia,bashkiria,Bashkiria,orenburg,Orenburg
+RUS-2391,Orenburg,Russia,orenburg,Orenburg,orenburg,Orenburg
 RUS-2359,Vologda,Russia,beloozero,Beloozero and Vologda,split,split
 RUS-5482,Sevastopol,Russia,caffa,Caffa,theodoro,Theodoro
 RUS-283,Crimea,Russia,crimea,Crimean Khanate,split,split
@@ -1055,8 +1055,8 @@ RUS-2381,Nenets,Russia,nenets,Nenets,naryan-mar,Naryan-Mar
 RUS-2357,Nizhegorod,Russia,nizhny-novgorod,Nizhny Novgorod,split,split
 RUS-2280,Karachay-Cherkess,Russia,north-caucasus,North Caucasus,karachay-cherkessia,Karachay-Cherkessia
 RUS-2303,Ingush,Russia,north-caucasus,North Caucasus,ingushetia,Ingushetia
-RUS-2304,Kabardin-Balkar,Russia,north-caucasus,North Caucasus,kabardino-balkaria,Kabardino-Balkaria
-RUS-2305,North Ossetia,Russia,north-caucasus,North Caucasus,north-ossetia,North Ossetia
+RUS-2304,Kabardin-Balkar,Russia,north-ossetia,North Ossetia,kabardino-balkaria,Kabardino-Balkaria
+RUS-2305,North Ossetia,Russia,north-ossetia,North Ossetia,north-ossetia,North Ossetia
 RUS-2306,Stavropol',Russia,north-caucasus,North Caucasus,split,split
 RUS-2416,Chechnya,Russia,north-caucasus,North Caucasus,split,split
 RUS-2334,Novgorod,Russia,novgorod,Novgorod Land,split,split
@@ -1156,7 +1156,7 @@ SVN-937,Borovnica,Slovenia,carniola,Carniola,notranjska,Inner Carniola
 SVN-940,Brezovica,Slovenia,carniola,Carniola,ljubljana,Ljubljana
 SVN-942,Cerklje na Gorenjskem,Slovenia,carniola,Carniola,kranj,Kranj
 SVN-943,Cerknica,Slovenia,carniola,Carniola,notranjska,Inner Carniola
-SVN-945,Crnomelj,Slovenia,carniola,Carniola,bela-krajina,Bela Krajina
+SVN-945,Crnomelj,Slovenia,croatia,Croatia,bela-krajina,Bela Krajina
 SVN-946,Dol pri Ljubljani,Slovenia,carniola,Carniola,ljubljana,Ljubljana
 SVN-950,Grosuplje,Slovenia,carniola,Carniola,ljubljana,Ljubljana
 SVN-953,Ig,Slovenia,carniola,Carniola,ljubljana,Ljubljana
@@ -1168,11 +1168,11 @@ SVN-965,Loški Potok,Slovenia,carniola,Carniola,kocevje,Kočevje
 SVN-966,Lukovica,Slovenia,carniola,Carniola,ljubljana,Ljubljana
 SVN-967,Medvode,Slovenia,carniola,Carniola,ljubljana,Ljubljana
 SVN-968,Mengeš,Slovenia,carniola,Carniola,ljubljana,Ljubljana
-SVN-969,Metlika,Slovenia,carniola,Carniola,bela-krajina,Bela Krajina
+SVN-969,Metlika,Slovenia,croatia,Croatia,bela-krajina,Bela Krajina
 SVN-972,Moravce,Slovenia,carniola,Carniola,ljubljana,Ljubljana
 SVN-977,Pivka,Slovenia,carniola,Carniola,notranjska,Inner Carniola
 SVN-978,Postojna,Slovenia,carniola,Carniola,notranjska,Inner Carniola
-SVN-984,Semic,Slovenia,carniola,Carniola,bela-krajina,Bela Krajina
+SVN-984,Semic,Slovenia,croatia,Croatia,bela-krajina,Bela Krajina
 SVN-985,Šenčur,Slovenia,carniola,Carniola,kranj,Kranj
 SVN-987,Šentjernej,Slovenia,carniola,Carniola,novo-mesto,Novo Mesto
 SVN-990,Škofljica,Slovenia,carniola,Carniola,ljubljana,Ljubljana
@@ -1274,26 +1274,26 @@ SVN-1027,Izola,Slovenia,venetian-istria,Venetian Istria and the Isonzo,koper,Kop
 SVN-1029,Kobarid,Slovenia,venetian-istria,Venetian Istria and the Isonzo,tolmin,Tolmin
 SVN-1031,Koper,Slovenia,venetian-istria,Venetian Istria and the Isonzo,koper,Koper
 SVN-1033,Piran,Slovenia,venetian-istria,Venetian Istria and the Isonzo,koper,Koper
-SVN-1039,Beltinci,Slovenia,western-hungary,Western Hungary,murska-sobota,Murska Sobota
-SVN-1043,Kobilje,Slovenia,western-hungary,Western Hungary,murska-sobota,Murska Sobota
-SVN-1044,Moravske Toplice,Slovenia,western-hungary,Western Hungary,murska-sobota,Murska Sobota
-SVN-1045,Murska Sobota,Slovenia,western-hungary,Western Hungary,murska-sobota,Murska Sobota
-SVN-1046,Odranci,Slovenia,western-hungary,Western Hungary,murska-sobota,Murska Sobota
-SVN-1048,Sveti Jurij,Slovenia,western-hungary,Western Hungary,murska-sobota,Murska Sobota
-SVN-1049,Turnišče,Slovenia,western-hungary,Western Hungary,murska-sobota,Murska Sobota
-SVN-196,Šalovci,Slovenia,western-hungary,Western Hungary,murska-sobota,Murska Sobota
-SVN-197,Kuzma,Slovenia,western-hungary,Western Hungary,murska-sobota,Murska Sobota
-SVN-201,Hodoš,Slovenia,western-hungary,Western Hungary,murska-sobota,Murska Sobota
-SVN-202,Grad,Slovenia,western-hungary,Western Hungary,murska-sobota,Murska Sobota
-SVN-263,Črenšovci,Slovenia,western-hungary,Western Hungary,murska-sobota,Murska Sobota
-SVN-264,Lendava,Slovenia,western-hungary,Western Hungary,murska-sobota,Murska Sobota
-SVN-266,Križevci,Slovenia,western-hungary,Western Hungary,murska-sobota,Murska Sobota
-SVN-270,Velika Polana,Slovenia,western-hungary,Western Hungary,murska-sobota,Murska Sobota
-SVN-271,Dobrovnik,Slovenia,western-hungary,Western Hungary,murska-sobota,Murska Sobota
-SVN-926,Cankova,Slovenia,western-hungary,Western Hungary,murska-sobota,Murska Sobota
-SVN-928,Gornji Petrovci,Slovenia,western-hungary,Western Hungary,murska-sobota,Murska Sobota
-SVN-929,Puconci,Slovenia,western-hungary,Western Hungary,murska-sobota,Murska Sobota
-SVN-931,Rogašovci,Slovenia,western-hungary,Western Hungary,murska-sobota,Murska Sobota
+SVN-1039,Beltinci,Slovenia,western-transdanubia,Western Transdanubia,murska-sobota,Murska Sobota
+SVN-1043,Kobilje,Slovenia,western-transdanubia,Western Transdanubia,murska-sobota,Murska Sobota
+SVN-1044,Moravske Toplice,Slovenia,western-transdanubia,Western Transdanubia,murska-sobota,Murska Sobota
+SVN-1045,Murska Sobota,Slovenia,western-transdanubia,Western Transdanubia,murska-sobota,Murska Sobota
+SVN-1046,Odranci,Slovenia,western-transdanubia,Western Transdanubia,murska-sobota,Murska Sobota
+SVN-1048,Sveti Jurij,Slovenia,western-transdanubia,Western Transdanubia,murska-sobota,Murska Sobota
+SVN-1049,Turnišče,Slovenia,western-transdanubia,Western Transdanubia,murska-sobota,Murska Sobota
+SVN-196,Šalovci,Slovenia,western-transdanubia,Western Transdanubia,murska-sobota,Murska Sobota
+SVN-197,Kuzma,Slovenia,western-transdanubia,Western Transdanubia,murska-sobota,Murska Sobota
+SVN-201,Hodoš,Slovenia,western-transdanubia,Western Transdanubia,murska-sobota,Murska Sobota
+SVN-202,Grad,Slovenia,western-transdanubia,Western Transdanubia,murska-sobota,Murska Sobota
+SVN-263,Črenšovci,Slovenia,western-transdanubia,Western Transdanubia,murska-sobota,Murska Sobota
+SVN-264,Lendava,Slovenia,western-transdanubia,Western Transdanubia,murska-sobota,Murska Sobota
+SVN-266,Križevci,Slovenia,western-transdanubia,Western Transdanubia,murska-sobota,Murska Sobota
+SVN-270,Velika Polana,Slovenia,western-transdanubia,Western Transdanubia,murska-sobota,Murska Sobota
+SVN-271,Dobrovnik,Slovenia,western-transdanubia,Western Transdanubia,murska-sobota,Murska Sobota
+SVN-926,Cankova,Slovenia,western-transdanubia,Western Transdanubia,murska-sobota,Murska Sobota
+SVN-928,Gornji Petrovci,Slovenia,western-transdanubia,Western Transdanubia,murska-sobota,Murska Sobota
+SVN-929,Puconci,Slovenia,western-transdanubia,Western Transdanubia,murska-sobota,Murska Sobota
+SVN-931,Rogašovci,Slovenia,western-transdanubia,Western Transdanubia,murska-sobota,Murska Sobota
 ESP-5818,Cuenca,Spain,alcarria,Cuenca and Alcarria,split,split
 ESP-5822,Guadalajara,Spain,alcarria,Cuenca and Alcarria,split,split
 ESP-5804,Almería,Spain,almeria,Almería,split,split
@@ -1386,9 +1386,9 @@ CHE-3426,Solothurn,Switzerland,swiss-north,Aargau and Solothurn,solothurn,Soloth
 CHE-165,Valais,Switzerland,swiss-west,Fribourg and Valais,split,split
 CHE-3421,Fribourg,Switzerland,swiss-west,Fribourg and Valais,fribourg,Fribourg
 CHE-168,Ticino,Switzerland,ticino,Ticino,split,split
-CHE-166,Appenzell Ausserrhoden,Switzerland,upper-swabia,Upper Swabia and Lake Constance,appenzell,Appenzell
+CHE-166,Appenzell Ausserrhoden,Switzerland,swiss-east,Eastern Switzerland,appenzell,Appenzell
 CHE-171,Schaffhausen,Switzerland,upper-swabia,Upper Swabia and Lake Constance,schaffhausen,Schaffhausen
-CHE-3473,Appenzell Innerrhoden,Switzerland,upper-swabia,Upper Swabia and Lake Constance,appenzell,Appenzell
+CHE-3473,Appenzell Innerrhoden,Switzerland,swiss-east,Eastern Switzerland,appenzell,Appenzell
 CHE-159,Genève,Switzerland,vaud,Pays de Vaud,geneva,Geneva
 CHE-3422,Vaud,Switzerland,vaud,Pays de Vaud,split,split
 UKR-323,Vinnytsya,Ukraine,bratslav,Bratslav,split,split
@@ -1411,9 +1411,9 @@ UKR-293,Transcarpathia,Ukraine,subcarpathia,Subcarpathia,split,split
 UKR-288,Chernivtsi,Ukraine,upper-moldavia,Upper Moldavia,chernivtsi,Chernivtsi
 UKR-286,Rivne,Ukraine,volhynia,Volhynia,split,split
 UKR-318,Volyn,Ukraine,volhynia,Volhynia,split,split
-UKR-327,Donets'k,Ukraine,wild-field,Wild Field,donetsk,Donetsk
+UKR-327,Donets'k,Ukraine,azov,Azov Steppe,donetsk,Donetsk
 UKR-328,Kharkiv,Ukraine,wild-field,Wild Field,kharkiv,Kharkiv
-UKR-329,Luhans'k,Ukraine,wild-field,Wild Field,luhansk,Luhansk
+UKR-329,Luhans'k,Ukraine,voronezh-steppe,Voronezh Steppe,luhansk,Luhansk
 UKR-284,Mykolayiv,Ukraine,yedisan,Yedisan,split,split
 UKR-322,Odessa,Ukraine,yedisan,Yedisan,split,split
 GBR-2015,Falkirk,United Kingdom,alba,Alba,stirlingshire,Stirlingshire

@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "siena",
   "name": "Republic of Siena",
-  "color": "#9887fd",
+  "color": "#da89f3",
   "capital": "siena",
   "overlord": "hre",
   "playable": false,

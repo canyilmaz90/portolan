@@ -31,6 +31,31 @@
       ]
     },
     {
+      "id": "kovel",
+      "name": "Kovel",
+      "terrain": "marsh",
+      "seat": [
+        24.32,
+        50.85
+      ],
+      "pop": 65700,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        }
+      ]
+    },
+    {
       "id": "lublin",
       "name": "Lublin",
       "terrain": "plains",

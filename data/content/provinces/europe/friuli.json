@@ -27,6 +27,27 @@
       ]
     },
     {
+      "id": "pordenone",
+      "name": "Pordenone",
+      "terrain": "plains",
+      "seat": [
+        12.66,
+        45.96
+      ],
+      "pop": 7700,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
+    },
+    {
       "id": "spilimbergo",
       "name": "Spilimbergo",
       "terrain": "mountains",

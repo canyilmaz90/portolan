@@ -2,58 +2,16 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "upper-oka",
   "name": "Upper Oka",
-  "holder": "muscovy",
+  "holder": "ryazan",
   "capital": "tula",
   "counties": [
     {
-      "id": "borovsk",
-      "name": "Borovsk",
-      "terrain": "forest",
-      "seat": [
-        35.88,
-        54.97
-      ],
-      "pop": 12000,
-      "slots": 3,
-      "resources": [
-        {
-          "id": "timber",
-          "richness": 3
-        },
-        {
-          "id": "furs",
-          "richness": 2
-        }
-      ]
-    },
-    {
-      "id": "kaluga",
-      "name": "Kaluga",
-      "terrain": "forest",
-      "seat": [
-        36.26,
-        54.51
-      ],
-      "pop": 28700,
-      "slots": 4,
-      "resources": [
-        {
-          "id": "timber",
-          "richness": 3
-        },
-        {
-          "id": "grain",
-          "richness": 2
-        }
-      ]
-    },
-    {
-      "id": "kashira",
-      "name": "Kashira",
+      "id": "belev",
+      "name": "Belev",
       "terrain": "plains",
       "seat": [
-        38.1,
-        54.49
+        36.49,
+        53.85
       ],
       "pop": 2000,
       "slots": 3,
@@ -76,6 +34,31 @@
         },
         {
           "id": "livestock",
+          "richness": 2
+        }
+      ]
+    },
+    {
+      "id": "novosil",
+      "name": "Novosil",
+      "terrain": "plains",
+      "seat": [
+        37.05,
+        52.97
+      ],
+      "pop": 33600,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "timber",
           "richness": 2
         }
       ]

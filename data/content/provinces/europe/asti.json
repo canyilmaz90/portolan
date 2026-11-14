@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "asti",
   "name": "Asti",
-  "holder": "france",
+  "holder": "savoy",
   "capital": "asti",
   "counties": [
     {

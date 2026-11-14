@@ -2,8 +2,8 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "upper-irtysh",
   "name": "Upper Irtysh",
-  "holder": null,
-  "capital": "zaysan",
+  "holder": "oirat",
+  "capital": "oskemen",
   "counties": [
     {
       "id": "oskemen",
@@ -41,39 +41,6 @@
       "pop": 2000,
       "slots": 3,
       "resources": []
-    },
-    {
-      "id": "zaysan",
-      "name": "Zaysan",
-      "terrain": "steppe",
-      "seat": [
-        84.88,
-        47.47
-      ],
-      "pop": 18500,
-      "slots": 6,
-      "resources": [
-        {
-          "id": "fish",
-          "richness": 3
-        },
-        {
-          "id": "livestock",
-          "richness": 3
-        },
-        {
-          "id": "horses",
-          "richness": 2
-        },
-        {
-          "id": "furs",
-          "richness": 2
-        },
-        {
-          "id": "timber",
-          "richness": 2
-        }
-      ]
     }
   ]
 }

@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "gandaki-hills",
   "name": "Gandaki Hills",
-  "holder": null,
+  "holder": "nepal",
   "capital": "lumbini",
   "counties": [
     {

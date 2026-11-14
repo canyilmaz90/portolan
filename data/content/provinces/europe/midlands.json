@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "midlands",
   "name": "Offaly and the Midlands",
-  "holder": "offaly",
+  "holder": "england",
   "capital": "offaly",
   "counties": [
     {

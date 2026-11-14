@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "tyrconnell",
   "name": "Tír Chonaill",
-  "holder": "tir-conaill",
+  "holder": "england",
   "capital": "donegal",
   "counties": [
     {

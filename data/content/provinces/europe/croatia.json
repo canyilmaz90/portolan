@@ -6,6 +6,27 @@
   "capital": "zagreb",
   "counties": [
     {
+      "id": "bela-krajina",
+      "name": "Bela Krajina",
+      "terrain": "hills",
+      "seat": [
+        15.32,
+        45.64
+      ],
+      "pop": 18800,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "wine",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
+    },
+    {
       "id": "bihac",
       "name": "Bihać",
       "terrain": "hills",

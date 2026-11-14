@@ -39,6 +39,27 @@
       ]
     },
     {
+      "id": "pazin",
+      "name": "Pazin",
+      "terrain": "hills",
+      "seat": [
+        13.93,
+        45.24
+      ],
+      "pop": 7300,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
+    },
+    {
       "id": "vipava",
       "name": "Vipava",
       "terrain": "hills",

@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "rikuchu",
   "name": "Rikuchū",
-  "holder": "nanbu",
+  "holder": "japan",
   "capital": "morioka",
   "counties": [
     {

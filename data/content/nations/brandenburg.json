@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "brandenburg",
+  "name": "Margraviate of Brandenburg",
+  "color": "#13a0e8",
+  "capital": "berlin",
+  "playable": false,
+  "overlord": "hre",
+  "government": {
+    "form": "monarchy",
+    "title": "Margraviate"
+  },
+  "house": "Hohenzollern",
+  "religion": "catholic",
+  "culture": "german",
+  "flag": {
+    "field": "argent",
+    "charges": [
+      {
+        "charge": "eagle",
+        "tincture": "gules"
+      }
+    ],
+    "source": "Brandenburg: argent, an eagle gules (the margraves' eagle since the Ascanians)"
+  }
+}

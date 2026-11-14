@@ -43,6 +43,77 @@
       ]
     },
     {
+      "id": "murska-sobota",
+      "name": "Murska Sobota",
+      "terrain": "plains",
+      "seat": [
+        16.16,
+        46.66
+      ],
+      "pop": 41300,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "wine",
+          "richness": 2
+        }
+      ]
+    },
+    {
+      "id": "neusiedl",
+      "name": "Neusiedl",
+      "terrain": "plains",
+      "seat": [
+        16.52,
+        47.85
+      ],
+      "pop": 67700,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "wine",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        }
+      ]
+    },
+    {
+      "id": "oberwart",
+      "name": "Oberwart",
+      "terrain": "plains",
+      "seat": [
+        16.2,
+        47.29
+      ],
+      "pop": 37600,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
+    },
+    {
       "id": "vas",
       "name": "Vas",
       "terrain": "plains",

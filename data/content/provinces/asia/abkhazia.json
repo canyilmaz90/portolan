@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "abkhazia",
   "name": "Abkhazia",
-  "holder": "abkhazia",
+  "holder": "imereti",
   "capital": "abkhazia",
   "counties": [
     {

@@ -31,31 +31,6 @@
       ]
     },
     {
-      "id": "massa-carrara",
-      "name": "Massa-Carrara",
-      "terrain": "mountains",
-      "seat": [
-        10.1,
-        44.08
-      ],
-      "pop": 30900,
-      "slots": 5,
-      "resources": [
-        {
-          "id": "marble",
-          "richness": 5
-        },
-        {
-          "id": "stone",
-          "richness": 3
-        },
-        {
-          "id": "olive-oil",
-          "richness": 3
-        }
-      ]
-    },
-    {
       "id": "parma",
       "name": "Parma",
       "terrain": "hills",

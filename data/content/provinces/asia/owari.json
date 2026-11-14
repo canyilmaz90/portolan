@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "owari",
   "name": "Owari",
-  "holder": "shiba",
+  "holder": "japan",
   "capital": "owari",
   "counties": [
     {

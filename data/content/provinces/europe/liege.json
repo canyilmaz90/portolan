@@ -2,9 +2,42 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "liege",
   "name": "Prince-Bishopric of Liège",
-  "holder": "liege",
+  "holder": "hre",
   "capital": "liege",
   "counties": [
+    {
+      "id": "dinant",
+      "name": "Dinant",
+      "terrain": "hills",
+      "seat": [
+        4.91,
+        50.26
+      ],
+      "pop": 69500,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "copper",
+          "richness": 5
+        },
+        {
+          "id": "iron",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 3
+        }
+      ]
+    },
     {
       "id": "hasselt",
       "name": "Hasselt",
@@ -85,6 +118,47 @@
       ]
     },
     {
+      "id": "maastricht",
+      "name": "Maastricht",
+      "terrain": "hills",
+      "seat": [
+        5.69,
+        50.85
+      ],
+      "pop": 63500,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "coal",
+          "richness": 5
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "sint-pietersberg-caves",
+          "name": "Sint-Pietersberg caves",
+          "kind": "natural",
+          "lonLat": [
+            5.69,
+            50.82
+          ],
+          "note": "Chalk quarry caves"
+        }
+      ]
+    },
+    {
       "id": "tongeren",
       "name": "Tongeren",
       "terrain": "plains",
@@ -106,35 +180,6 @@
         {
           "id": "fruit",
           "richness": 3
-        }
-      ]
-    },
-    {
-      "id": "verviers",
-      "name": "Verviers",
-      "terrain": "hills",
-      "seat": [
-        5.93,
-        50.39
-      ],
-      "pop": 63200,
-      "slots": 6,
-      "resources": [
-        {
-          "id": "timber",
-          "richness": 4
-        },
-        {
-          "id": "wool",
-          "richness": 4
-        },
-        {
-          "id": "livestock",
-          "richness": 3
-        },
-        {
-          "id": "iron",
-          "richness": 2
         }
       ]
     },

@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "county-of-flanders",
   "name": "Flanders",
-  "holder": "hre",
+  "holder": "netherlands",
   "capital": "kortrijk",
   "counties": [
     {

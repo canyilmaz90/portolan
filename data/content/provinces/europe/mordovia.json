@@ -2,30 +2,9 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "mordovia",
   "name": "Mordovia",
-  "holder": "kazan",
+  "holder": "muscovy",
   "capital": "saransk",
   "counties": [
-    {
-      "id": "kuznetsk",
-      "name": "Kuznetsk",
-      "terrain": "steppe",
-      "seat": [
-        45.94,
-        53.71
-      ],
-      "pop": 14400,
-      "slots": 3,
-      "resources": [
-        {
-          "id": "grain",
-          "richness": 2
-        },
-        {
-          "id": "livestock",
-          "richness": 2
-        }
-      ]
-    },
     {
       "id": "saransk",
       "name": "Saransk",

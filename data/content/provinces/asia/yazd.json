@@ -73,6 +73,39 @@
       ]
     },
     {
+      "id": "tabas",
+      "name": "Tabas",
+      "terrain": "desert",
+      "seat": [
+        56.92,
+        33.6
+      ],
+      "pop": 10500,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "tabas-golestan-garden",
+          "name": "Tabas Golestan Garden",
+          "kind": "natural",
+          "lonLat": [
+            56.92,
+            33.58
+          ],
+          "note": "A green oasis in the central desert"
+        }
+      ]
+    },
+    {
       "id": "yazd",
       "name": "Yazd",
       "terrain": "desert",

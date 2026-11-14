@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "mrauk-u",
   "name": "Kingdom of Mrauk U (Arakan)",
-  "color": "#3786ea",
+  "color": "#5ba1d2",
   "capital": "mrauk-u",
   "playable": false,
   "government": {

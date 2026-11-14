@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "guria",
   "name": "Guria",
-  "holder": "guria",
+  "holder": "imereti",
   "capital": "guria",
   "counties": [
     {

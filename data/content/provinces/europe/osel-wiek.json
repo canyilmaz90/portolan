@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "osel-wiek",
   "name": "Bishopric of Ösel-Wiek",
-  "holder": "osel-wiek",
+  "holder": "livonian-order",
   "capital": "laane",
   "counties": [
     {

@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "sibir",
   "name": "Khanate of Tyumen (Sibir)",
-  "color": "#299a38",
+  "color": "#d4669b",
   "capital": "tyumen",
   "playable": false,
   "government": {

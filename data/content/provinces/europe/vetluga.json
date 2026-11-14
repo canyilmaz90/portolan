@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "vetluga",
   "name": "Vetluga Forests",
-  "holder": null,
+  "holder": "muscovy",
   "capital": "shakhunya",
   "counties": [
     {

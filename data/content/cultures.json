@@ -115,6 +115,11 @@
     "group": "Chinese"
   },
   {
+    "id": "circassian",
+    "name": "Circassian",
+    "group": "Caucasian"
+  },
+  {
     "id": "crimean",
     "name": "Crimean Tatar",
     "group": "Kipchak"
@@ -148,6 +153,11 @@
     "id": "deccani",
     "name": "Deccani",
     "group": "Indo-Aryan"
+  },
+  {
+    "id": "dutch",
+    "name": "Dutch and Flemish",
+    "group": "German"
   },
   {
     "id": "edo",
@@ -473,6 +483,11 @@
     "id": "neapolitan",
     "name": "Neapolitan",
     "group": "Italian"
+  },
+  {
+    "id": "newar",
+    "name": "Newar",
+    "group": "Tibetan"
   },
   {
     "id": "nkore",

@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "moravia",
   "name": "Moravia",
-  "holder": "hungary",
+  "holder": "bohemia",
   "capital": "hodonin",
   "counties": [
     {

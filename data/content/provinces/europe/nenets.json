@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "nenets",
   "name": "Nenets",
-  "holder": null,
+  "holder": "muscovy",
   "capital": "naryan-mar",
   "counties": [
     {

@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "turkestan",
   "name": "Turkestan",
-  "holder": "timurids",
+  "holder": "kazakh",
   "capital": "sayram",
   "counties": [
     {

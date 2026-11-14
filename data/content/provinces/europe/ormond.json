@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "ormond",
   "name": "Earldom of Ormond",
-  "holder": "ormond",
+  "holder": "england",
   "capital": "kilkenny",
   "counties": [
     {

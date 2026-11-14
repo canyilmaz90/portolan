@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "neumark",
   "name": "Neumark",
-  "holder": "hre",
+  "holder": "brandenburg",
   "capital": "choszczno",
   "counties": [
     {

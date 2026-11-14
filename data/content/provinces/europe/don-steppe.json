@@ -2,9 +2,38 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "don-steppe",
   "name": "Don Steppe",
-  "holder": null,
+  "holder": "great-horde",
   "capital": "tsimlyansk",
   "counties": [
+    {
+      "id": "donets",
+      "name": "Donets",
+      "terrain": "steppe",
+      "seat": [
+        40.4,
+        48.92
+      ],
+      "pop": 12700,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "coal",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
+    },
     {
       "id": "gorodovikovsk",
       "name": "Gorodovikovsk",

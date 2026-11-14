@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "uckermark",
   "name": "Uckermark and Barnim",
-  "holder": "hre",
+  "holder": "brandenburg",
   "capital": "uckermark",
   "counties": [
     {

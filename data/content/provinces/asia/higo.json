@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "higo",
   "name": "Higo",
-  "holder": "kikuchi",
+  "holder": "japan",
   "capital": "kikuchi",
   "counties": [
     {

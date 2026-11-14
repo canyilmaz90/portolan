@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "shikoku",
   "name": "Shikoku",
-  "holder": "hosokawa",
+  "holder": "japan",
   "capital": "sanuki",
   "counties": [
     {

@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "barrois",
   "name": "Barrois",
-  "holder": "hre",
+  "holder": "france",
   "capital": "bar-le-duc",
   "counties": [
     {
@@ -30,31 +30,6 @@
         },
         {
           "id": "livestock",
-          "richness": 1
-        }
-      ]
-    },
-    {
-      "id": "verdun",
-      "name": "Verdun",
-      "terrain": "hills",
-      "seat": [
-        5.38,
-        49.16
-      ],
-      "pop": 81000,
-      "slots": 5,
-      "resources": [
-        {
-          "id": "grain",
-          "richness": 2
-        },
-        {
-          "id": "timber",
-          "richness": 2
-        },
-        {
-          "id": "wine",
           "richness": 1
         }
       ]

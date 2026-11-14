@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "mutsu",
   "name": "Mutsu",
-  "holder": "nanbu",
+  "holder": "japan",
   "capital": "hachinohe",
   "counties": [
     {

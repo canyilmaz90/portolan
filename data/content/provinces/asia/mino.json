@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "mino",
   "name": "Mino",
-  "holder": "toki",
+  "holder": "japan",
   "capital": "mino",
   "counties": [
     {

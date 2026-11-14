@@ -43,6 +43,18 @@
       ]
     },
     {
+      "id": "bayan-olgii",
+      "name": "Bayan-Ölgii",
+      "terrain": "mountains",
+      "seat": [
+        89.73,
+        48.84
+      ],
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
+    },
+    {
       "id": "bayankhongor",
       "name": "Bayankhongor",
       "terrain": "steppe",

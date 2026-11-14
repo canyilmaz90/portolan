@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "ava",
   "name": "Kingdom of Ava",
-  "color": "#5b3e96",
+  "color": "#7f5acc",
   "capital": "mandalay",
   "playable": true,
   "government": {

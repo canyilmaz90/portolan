@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "masovia",
   "name": "Masovia",
-  "holder": "masovia",
+  "holder": "poland",
   "capital": "warsaw",
   "counties": [
     {

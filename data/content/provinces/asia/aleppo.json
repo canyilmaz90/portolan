@@ -166,6 +166,27 @@
           "note": "Fortress on a hill above the Euphrates"
         }
       ]
+    },
+    {
+      "id": "suruc",
+      "name": "Suruç",
+      "terrain": "plateau",
+      "seat": [
+        38.43,
+        36.98
+      ],
+      "pop": 26100,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
     }
   ]
 }

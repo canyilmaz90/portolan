@@ -2,42 +2,9 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "surguja-bastar",
   "name": "Surguja and Bastar",
-  "holder": null,
-  "capital": "bastar",
+  "holder": "delhi",
+  "capital": "surguja",
   "counties": [
-    {
-      "id": "bastar",
-      "name": "Bastar",
-      "terrain": "jungle",
-      "seat": [
-        82.03,
-        19.08
-      ],
-      "pop": 228800,
-      "slots": 6,
-      "resources": [
-        {
-          "id": "iron",
-          "richness": 5
-        },
-        {
-          "id": "timber",
-          "richness": 4
-        },
-        {
-          "id": "rice",
-          "richness": 2
-        },
-        {
-          "id": "stone",
-          "richness": 2
-        },
-        {
-          "id": "tin",
-          "richness": 2
-        }
-      ]
-    },
     {
       "id": "kanker",
       "name": "Kanker",

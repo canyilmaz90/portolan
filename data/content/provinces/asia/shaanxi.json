@@ -135,6 +135,35 @@
       ]
     },
     {
+      "id": "ordos",
+      "name": "Ordos",
+      "terrain": "steppe",
+      "seat": [
+        109.98,
+        39.82
+      ],
+      "pop": 147900,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "coal",
+          "richness": 5
+        },
+        {
+          "id": "livestock",
+          "richness": 4
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
+    },
+    {
       "id": "shangluo",
       "name": "Shangluo",
       "terrain": "plains",

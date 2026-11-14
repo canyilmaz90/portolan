@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "doti-prov",
   "name": "Doti",
-  "holder": null,
+  "holder": "nepal",
   "capital": "doti",
   "counties": [
     {

@@ -101,35 +101,67 @@
       ]
     },
     {
-      "id": "tabas",
-      "name": "Tabas",
-      "terrain": "desert",
+      "id": "sistan-zabol",
+      "name": "Zabol",
+      "terrain": "marsh",
       "seat": [
-        56.92,
-        33.6
+        61.5,
+        31.03
       ],
-      "pop": 10500,
-      "slots": 3,
+      "pop": 63000,
+      "slots": 7,
       "resources": [
         {
-          "id": "fruit",
+          "id": "grain",
           "richness": 3
         },
         {
-          "id": "grain",
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "flax",
+          "richness": 2
+        },
+        {
+          "id": "stone",
           "richness": 2
         }
       ],
       "landmarks": [
         {
-          "id": "tabas-golestan-garden",
-          "name": "Tabas Golestan Garden",
+          "id": "shahr-i-sokhta",
+          "name": "Shahr-i Sokhta",
+          "kind": "built",
+          "lonLat": [
+            61.4,
+            30.59
+          ],
+          "note": "The Burnt City, Bronze Age metropolis"
+        },
+        {
+          "id": "kuh-e-khajeh",
+          "name": "Kuh-e Khajeh",
+          "kind": "built",
+          "lonLat": [
+            61.2,
+            30.92
+          ],
+          "note": "Rock fort and fire temple on the lake island"
+        },
+        {
+          "id": "hamun-lake",
+          "name": "Hamun Lake",
           "kind": "natural",
           "lonLat": [
-            56.92,
-            33.58
+            61.475,
+            31.405
           ],
-          "note": "A green oasis in the central desert"
+          "note": "Shifting lagoons of the Helmand delta"
         }
       ]
     }

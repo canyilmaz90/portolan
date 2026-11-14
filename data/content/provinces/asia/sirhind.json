@@ -60,6 +60,31 @@
       "resources": []
     },
     {
+      "id": "kullu",
+      "name": "Kullu",
+      "terrain": "mountains",
+      "seat": [
+        77.1,
+        31.96
+      ],
+      "pop": 184800,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 1
+        }
+      ]
+    },
+    {
       "id": "ludhiana",
       "name": "Ludhiana",
       "terrain": "plains",
@@ -85,6 +110,27 @@
       ]
     },
     {
+      "id": "mandi",
+      "name": "Mandi",
+      "terrain": "mountains",
+      "seat": [
+        76.93,
+        31.71
+      ],
+      "pop": 132000,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
+    },
+    {
       "id": "patiala",
       "name": "Patiala",
       "terrain": "plains",
@@ -102,6 +148,47 @@
         {
           "id": "livestock",
           "richness": 2
+        }
+      ]
+    },
+    {
+      "id": "shimla",
+      "name": "Shimla",
+      "terrain": "mountains",
+      "seat": [
+        77.17,
+        31.1
+      ],
+      "pop": 343200,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "renuka-lake",
+          "name": "Renuka Lake",
+          "kind": "natural",
+          "lonLat": [
+            77.45,
+            30.6
+          ],
+          "note": "Largest lake of the Himachal hills, holy to Parashurama"
         }
       ]
     }

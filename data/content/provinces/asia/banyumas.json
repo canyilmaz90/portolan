@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "banyumas",
   "name": "Banyumas",
-  "holder": null,
+  "holder": "majapahit",
   "capital": "banyumas",
   "counties": [
     {

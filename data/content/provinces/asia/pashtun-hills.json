@@ -2,42 +2,9 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "pashtun-hills",
   "name": "Pashtun Hills",
-  "holder": null,
+  "holder": "timurids",
   "capital": "waziristan",
   "counties": [
-    {
-      "id": "kohat",
-      "name": "Kohat",
-      "terrain": "plains",
-      "seat": [
-        70.6,
-        32.99
-      ],
-      "pop": 457600,
-      "slots": 6,
-      "resources": [
-        {
-          "id": "grain",
-          "richness": 3
-        },
-        {
-          "id": "salt",
-          "richness": 3
-        },
-        {
-          "id": "livestock",
-          "richness": 2
-        },
-        {
-          "id": "stone",
-          "richness": 2
-        },
-        {
-          "id": "horses",
-          "richness": 1
-        }
-      ]
-    },
     {
       "id": "waziristan",
       "name": "Waziristan",

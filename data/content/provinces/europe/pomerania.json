@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "pomerania",
   "name": "Pomerania",
-  "holder": "hre",
+  "holder": "pomerania",
   "capital": "kolobrzeg",
   "counties": [
     {

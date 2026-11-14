@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "mantua",
   "name": "Marquisate of Mantua",
-  "color": "#f57151",
+  "color": "#bfbf05",
   "capital": "mantua",
   "overlord": "hre",
   "playable": false,

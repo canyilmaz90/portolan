@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "aki",
   "name": "Aki",
-  "holder": "ouchi",
+  "holder": "japan",
   "capital": "aki",
   "counties": [
     {

@@ -262,6 +262,121 @@
           "richness": 2
         }
       ]
+    },
+    {
+      "id": "siping",
+      "name": "Siping",
+      "terrain": "plains",
+      "seat": [
+        124.35,
+        43.17
+      ],
+      "pop": 291500,
+      "slots": 9,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ]
+    },
+    {
+      "id": "tonghua",
+      "name": "Tonghua",
+      "terrain": "mountains",
+      "seat": [
+        125.94,
+        41.73
+      ],
+      "pop": 235000,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 5
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        },
+        {
+          "id": "furs",
+          "richness": 2
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "gwanggaeto-stele",
+          "name": "Gwanggaeto Stele",
+          "kind": "built",
+          "lonLat": [
+            126.15,
+            41.16
+          ],
+          "note": "A 6-metre inscribed stele of Goguryeo's greatest king"
+        }
+      ]
+    },
+    {
+      "id": "yanbian",
+      "name": "Yanbian",
+      "terrain": "mountains",
+      "seat": [
+        129.51,
+        42.89
+      ],
+      "pop": 221900,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 5
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "furs",
+          "richness": 3
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "changbai-mountain",
+          "name": "Changbai Mountain",
+          "kind": "natural",
+          "lonLat": [
+            128.175,
+            42.04
+          ],
+          "note": "Heaven Lake's sacred volcano, the Manchu people's holy mountain"
+        }
+      ]
     }
   ]
 }

@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "tripura-prov",
   "name": "Tripura",
-  "holder": null,
+  "holder": "mrauk-u",
   "capital": "tripura",
   "counties": [
     {

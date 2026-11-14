@@ -6,18 +6,6 @@
   "capital": "travnik",
   "counties": [
     {
-      "id": "knin",
-      "name": "Knin",
-      "terrain": "hills",
-      "seat": [
-        16.02,
-        44.32
-      ],
-      "pop": 2000,
-      "slots": 3,
-      "resources": []
-    },
-    {
       "id": "posavina",
       "name": "Posavina",
       "terrain": "plains",

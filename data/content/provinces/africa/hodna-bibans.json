@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "hodna-bibans",
   "name": "Bibans and Hodna",
-  "holder": "tlemcen",
+  "holder": "hafsids",
   "capital": "msila",
   "counties": [
     {
@@ -23,68 +23,6 @@
         {
           "id": "livestock",
           "richness": 3
-        }
-      ]
-    },
-    {
-      "id": "bouira",
-      "name": "Bouira",
-      "terrain": "mountains",
-      "seat": [
-        3.9,
-        36.38
-      ],
-      "pop": 30900,
-      "slots": 3,
-      "resources": [
-        {
-          "id": "grain",
-          "richness": 3
-        },
-        {
-          "id": "livestock",
-          "richness": 2
-        }
-      ],
-      "landmarks": [
-        {
-          "id": "djurdjura",
-          "name": "Djurdjura",
-          "kind": "natural",
-          "lonLat": [
-            4.1,
-            36.46
-          ],
-          "note": "Limestone range, snow into summer"
-        }
-      ]
-    },
-    {
-      "id": "kabylie",
-      "name": "Kabylie",
-      "terrain": "mountains",
-      "seat": [
-        4.05,
-        36.71
-      ],
-      "pop": 49000,
-      "slots": 5,
-      "port": [
-        4.04,
-        36.895
-      ],
-      "resources": [
-        {
-          "id": "olive-oil",
-          "richness": 3
-        },
-        {
-          "id": "fish",
-          "richness": 3
-        },
-        {
-          "id": "fruit",
-          "richness": 2
         }
       ]
     },

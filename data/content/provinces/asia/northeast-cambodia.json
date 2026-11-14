@@ -27,6 +27,35 @@
       ]
     },
     {
+      "id": "lam-dong",
+      "name": "Lâm Đồng",
+      "terrain": "plateau",
+      "seat": [
+        108.44,
+        11.94
+      ],
+      "pop": 26100,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 1
+        },
+        {
+          "id": "tea",
+          "richness": 1
+        },
+        {
+          "id": "livestock",
+          "richness": 1
+        }
+      ]
+    },
+    {
       "id": "mondulkiri",
       "name": "Mondulkiri",
       "terrain": "forest",

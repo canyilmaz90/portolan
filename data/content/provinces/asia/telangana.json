@@ -6,6 +6,39 @@
   "capital": "mahbubnagar",
   "counties": [
     {
+      "id": "bastar",
+      "name": "Bastar",
+      "terrain": "jungle",
+      "seat": [
+        82.03,
+        19.08
+      ],
+      "pop": 228800,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "iron",
+          "richness": 5
+        },
+        {
+          "id": "timber",
+          "richness": 4
+        },
+        {
+          "id": "rice",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        },
+        {
+          "id": "tin",
+          "richness": 2
+        }
+      ]
+    },
+    {
       "id": "hyderabad",
       "name": "Hyderabad",
       "terrain": "plateau",

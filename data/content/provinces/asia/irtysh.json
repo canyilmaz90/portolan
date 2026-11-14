@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "irtysh",
   "name": "Irtysh",
-  "holder": "kazakh",
+  "holder": "oirat",
   "capital": "semey",
   "counties": [
     {
@@ -23,60 +23,6 @@
         {
           "id": "grain",
           "richness": 1
-        }
-      ]
-    },
-    {
-      "id": "ekibastuz",
-      "name": "Ekibastuz",
-      "terrain": "steppe",
-      "seat": [
-        75.32,
-        51.72
-      ],
-      "pop": 8400,
-      "slots": 4,
-      "resources": [
-        {
-          "id": "coal",
-          "richness": 5
-        },
-        {
-          "id": "livestock",
-          "richness": 2
-        },
-        {
-          "id": "salt",
-          "richness": 1
-        },
-        {
-          "id": "grain",
-          "richness": 1
-        }
-      ]
-    },
-    {
-      "id": "pavlodar",
-      "name": "Pavlodar",
-      "terrain": "steppe",
-      "seat": [
-        76.97,
-        52.29
-      ],
-      "pop": 10100,
-      "slots": 4,
-      "resources": [
-        {
-          "id": "livestock",
-          "richness": 3
-        },
-        {
-          "id": "salt",
-          "richness": 2
-        },
-        {
-          "id": "fish",
-          "richness": 2
         }
       ]
     },

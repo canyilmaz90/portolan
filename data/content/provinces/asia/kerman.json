@@ -166,6 +166,18 @@
       ]
     },
     {
+      "id": "rigan",
+      "name": "Rigan",
+      "terrain": "hills",
+      "seat": [
+        58.52,
+        26.52
+      ],
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
+    },
+    {
       "id": "sirjan",
       "name": "Sirjan",
       "terrain": "plateau",

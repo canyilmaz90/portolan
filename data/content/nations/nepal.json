@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "nepal",
+  "name": "Kingdom of Nepal",
+  "color": "#d55238",
+  "capital": "kathmandu",
+  "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "house": "Malla",
+  "religion": "hindu",
+  "culture": "newar",
+  "flag": {
+    "field": "gules",
+    "charges": [
+      {
+        "charge": "sun-and-moon",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: the sun and moon of the Malla kings, as Nepal's later banner bears them"
+  }
+}

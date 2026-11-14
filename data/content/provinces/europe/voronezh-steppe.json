@@ -2,48 +2,31 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "voronezh-steppe",
   "name": "Voronezh Steppe",
-  "holder": "crimea",
-  "capital": "belgorod",
+  "holder": "great-horde",
+  "capital": "ostrogozhsk",
   "counties": [
     {
-      "id": "belgorod",
-      "name": "Belgorod",
-      "terrain": "plains",
+      "id": "luhansk",
+      "name": "Luhansk",
+      "terrain": "steppe",
       "seat": [
-        36.6,
-        50.6
+        39.3,
+        48.57
       ],
-      "pop": 45600,
-      "slots": 5,
+      "pop": 31600,
+      "slots": 6,
       "resources": [
         {
           "id": "grain",
           "richness": 3
         },
         {
-          "id": "livestock",
-          "richness": 2
-        }
-      ]
-    },
-    {
-      "id": "oboyan",
-      "name": "Oboyan",
-      "terrain": "plains",
-      "seat": [
-        36.28,
-        51.21
-      ],
-      "pop": 14400,
-      "slots": 3,
-      "resources": [
-        {
-          "id": "grain",
+          "id": "coal",
           "richness": 3
         },
         {
           "id": "livestock",
-          "richness": 2
+          "richness": 3
         }
       ]
     },

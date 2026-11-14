@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "mezen",
   "name": "Northern Forests",
-  "holder": null,
+  "holder": "muscovy",
   "capital": "mezen",
   "counties": [
     {

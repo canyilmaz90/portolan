@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "lower-austria",
   "name": "Lower Austria",
-  "holder": "hungary",
+  "holder": "austria",
   "capital": "vienna",
   "counties": [
     {

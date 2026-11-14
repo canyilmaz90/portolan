@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "piltene",
   "name": "Bishopric of Courland",
-  "holder": "courland-bishopric",
+  "holder": "livonian-order",
   "capital": "piltene",
   "counties": [
     {

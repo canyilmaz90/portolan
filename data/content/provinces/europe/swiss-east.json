@@ -6,6 +6,18 @@
   "capital": "st-gallen",
   "counties": [
     {
+      "id": "appenzell",
+      "name": "Appenzell",
+      "terrain": "hills",
+      "seat": [
+        9.37,
+        47.33
+      ],
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
+    },
+    {
       "id": "st-gallen",
       "name": "St. Gallen",
       "terrain": "hills",
@@ -70,6 +82,18 @@
           "richness": 2
         }
       ]
+    },
+    {
+      "id": "vaduz",
+      "name": "Vaduz",
+      "terrain": "mountains",
+      "seat": [
+        9.55,
+        47.1
+      ],
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "zurich",

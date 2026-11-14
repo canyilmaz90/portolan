@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "western-pomerania",
   "name": "Western Pomerania",
-  "holder": "hre",
+  "holder": "pomerania",
   "capital": "greifswald",
   "counties": [
     {

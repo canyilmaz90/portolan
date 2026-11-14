@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "astrakhan",
+  "name": "Astrakhan Khanate",
+  "color": "#5ea03b",
+  "capital": "astrakhan",
+  "playable": false,
+  "government": {
+    "form": "tribal",
+    "title": "Khanate"
+  },
+  "house": "Juchid",
+  "religion": "sunni",
+  "culture": "tatar",
+  "flag": {
+    "field": "azure",
+    "charges": [
+      {
+        "charge": "tamga-horde",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: the Juchids' tamga, as on the Golden Horde's banner, on blue; no banner of Astrakhan's khans is known"
+  }
+}

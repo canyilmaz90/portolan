@@ -2,30 +2,9 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "erzurum",
   "name": "Erzurum",
-  "holder": "ottomans",
+  "holder": "aq-qoyunlu",
   "capital": "erzurum",
   "counties": [
-    {
-      "id": "erzurum",
-      "name": "Erzurum",
-      "terrain": "plateau",
-      "seat": [
-        41.27,
-        39.9
-      ],
-      "pop": 26800,
-      "slots": 5,
-      "resources": [
-        {
-          "id": "livestock",
-          "richness": 3
-        },
-        {
-          "id": "grain",
-          "richness": 2
-        }
-      ]
-    },
     {
       "id": "askale",
       "name": "Aşkale",
@@ -48,23 +27,23 @@
       ]
     },
     {
-      "id": "ispir",
-      "name": "İspir",
-      "terrain": "mountains",
+      "id": "erzurum",
+      "name": "Erzurum",
+      "terrain": "plateau",
       "seat": [
-        40.99,
-        40.48
+        41.27,
+        39.9
       ],
-      "pop": 6600,
-      "slots": 3,
+      "pop": 26800,
+      "slots": 5,
       "resources": [
         {
           "id": "livestock",
-          "richness": 2
+          "richness": 3
         },
         {
-          "id": "iron",
-          "richness": 1
+          "id": "grain",
+          "richness": 2
         }
       ]
     }

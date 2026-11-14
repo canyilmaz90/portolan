@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "stanovoy",
   "name": "Stanovoy",
-  "holder": null,
+  "holder": "northern-yuan",
   "capital": "kalar-transbaikalia",
   "counties": [
     {

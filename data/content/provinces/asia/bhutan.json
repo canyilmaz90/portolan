@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "bhutan",
   "name": "Bhutan",
-  "holder": null,
+  "holder": "rinpungpa",
   "capital": "trashigang",
   "counties": [
     {

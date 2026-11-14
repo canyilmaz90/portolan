@@ -1,0 +1,91 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "north-ossetia",
+  "name": "North Ossetia",
+  "holder": "kabarda",
+  "capital": "kabardino-balkaria",
+  "counties": [
+    {
+      "id": "kabardino-balkaria",
+      "name": "Kabardino-Balkaria",
+      "terrain": "mountains",
+      "seat": [
+        43.62,
+        43.5
+      ],
+      "pop": 40100,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "horses",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 1
+        }
+      ]
+    },
+    {
+      "id": "north-ossetia",
+      "name": "North Ossetia",
+      "terrain": "mountains",
+      "seat": [
+        44.67,
+        43.03
+      ],
+      "pop": 41900,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 3
+        },
+        {
+          "id": "horses",
+          "richness": 2
+        },
+        {
+          "id": "silver",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 2
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "dargavs-necropolis",
+          "name": "Dargavs Necropolis",
+          "kind": "built",
+          "lonLat": [
+            44.58,
+            42.82
+          ],
+          "note": "City of the dead, stone crypts of the Ossetian highlands"
+        }
+      ]
+    }
+  ]
+}

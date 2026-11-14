@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "saluzzo",
   "name": "Marquisate of Saluzzo",
-  "holder": "saluzzo",
+  "holder": "savoy",
   "capital": "saluzzo",
   "counties": [
     {

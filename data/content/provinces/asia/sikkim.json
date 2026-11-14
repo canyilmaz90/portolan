@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "sikkim",
   "name": "Sikkim",
-  "holder": null,
+  "holder": "rinpungpa",
   "capital": "sikkim",
   "counties": [
     {

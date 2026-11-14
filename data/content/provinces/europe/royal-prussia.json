@@ -101,6 +101,27 @@
       ]
     },
     {
+      "id": "ostroda",
+      "name": "Ostróda",
+      "terrain": "forest",
+      "seat": [
+        19.97,
+        53.7
+      ],
+      "pop": 12000,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        }
+      ]
+    },
+    {
       "id": "starogard",
       "name": "Starogard",
       "terrain": "plains",

@@ -3,45 +3,8 @@
   "id": "malatya",
   "name": "Malatya",
   "holder": "ottomans",
-  "capital": "malatya",
+  "capital": "darende",
   "counties": [
-    {
-      "id": "malatya",
-      "name": "Malatya",
-      "terrain": "hills",
-      "seat": [
-        38.31,
-        38.35
-      ],
-      "pop": 63400,
-      "slots": 6,
-      "resources": [
-        {
-          "id": "fruit",
-          "richness": 3
-        },
-        {
-          "id": "grain",
-          "richness": 2
-        },
-        {
-          "id": "livestock",
-          "richness": 2
-        }
-      ],
-      "landmarks": [
-        {
-          "id": "aslantepe",
-          "name": "Aslantepe",
-          "kind": "built",
-          "lonLat": [
-            38.36,
-            38.38
-          ],
-          "note": "A mound with a Hittite lion gate, no longer remembered"
-        }
-      ]
-    },
     {
       "id": "arapgir",
       "name": "Arapgir",

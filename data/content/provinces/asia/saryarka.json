@@ -31,6 +31,27 @@
       ]
     },
     {
+      "id": "arkalyk",
+      "name": "Arkalyk",
+      "terrain": "steppe",
+      "seat": [
+        66.92,
+        50.25
+      ],
+      "pop": 8700,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "horses",
+          "richness": 2
+        }
+      ]
+    },
+    {
       "id": "balkhash",
       "name": "Balkhash",
       "terrain": "desert",
@@ -118,6 +139,43 @@
         {
           "id": "timber",
           "richness": 1
+        }
+      ]
+    },
+    {
+      "id": "turgay",
+      "name": "Turgay",
+      "terrain": "steppe",
+      "seat": [
+        65.2,
+        50.15
+      ],
+      "pop": 12600,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 1
+        },
+        {
+          "id": "furs",
+          "richness": 1
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "turgay-hollow",
+          "name": "Turgay hollow",
+          "kind": "natural",
+          "lonLat": [
+            64.5,
+            50
+          ],
+          "note": "The grassy corridor between the Urals and Kazakh uplands, a path for nomad armies"
         }
       ]
     },

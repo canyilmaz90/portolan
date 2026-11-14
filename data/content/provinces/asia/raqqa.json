@@ -3,45 +3,8 @@
   "id": "raqqa",
   "name": "Raqqa",
   "holder": "mamluks",
-  "capital": "hasakah",
+  "capital": "deir-ez-zor",
   "counties": [
-    {
-      "id": "hasakah",
-      "name": "Hasakah",
-      "terrain": "plains",
-      "seat": [
-        40.75,
-        36.5
-      ],
-      "pop": 25400,
-      "slots": 4,
-      "resources": [
-        {
-          "id": "grain",
-          "richness": 3
-        },
-        {
-          "id": "cotton",
-          "richness": 2
-        },
-        {
-          "id": "livestock",
-          "richness": 2
-        }
-      ],
-      "landmarks": [
-        {
-          "id": "tell-brak",
-          "name": "Tell Brak",
-          "kind": "built",
-          "lonLat": [
-            41.06,
-            36.67
-          ],
-          "note": "Mound of one of the earliest cities in the world"
-        }
-      ]
-    },
     {
       "id": "anah",
       "name": "Anah",
@@ -66,18 +29,6 @@
           "richness": 2
         }
       ]
-    },
-    {
-      "id": "baaj",
-      "name": "Baaj",
-      "terrain": "plains",
-      "seat": [
-        41.59,
-        35.39
-      ],
-      "pop": 2000,
-      "slots": 3,
-      "resources": []
     },
     {
       "id": "deir-ez-zor",

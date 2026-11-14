@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "east-tyrol",
   "name": "East Tyrol",
-  "holder": "hre",
+  "holder": "austria",
   "capital": "lienz",
   "counties": [
     {

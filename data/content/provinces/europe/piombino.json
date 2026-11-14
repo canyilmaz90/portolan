@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "piombino",
   "name": "Lordship of Piombino",
-  "holder": "piombino",
+  "holder": "florence",
   "capital": "piombino",
   "counties": [
     {

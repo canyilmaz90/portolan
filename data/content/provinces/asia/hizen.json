@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "hizen",
   "name": "Hizen",
-  "holder": "shoni",
+  "holder": "japan",
   "capital": "saga",
   "counties": [
     {

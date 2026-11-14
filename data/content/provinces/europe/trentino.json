@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "trentino",
   "name": "Trentino",
-  "holder": "trent",
+  "holder": "austria",
   "capital": "trento",
   "counties": [
     {

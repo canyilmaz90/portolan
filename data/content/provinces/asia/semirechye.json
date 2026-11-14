@@ -59,6 +59,31 @@
       ]
     },
     {
+      "id": "balkhash-shore",
+      "name": "Balkhash Shore",
+      "terrain": "desert",
+      "seat": [
+        75.4,
+        45.7
+      ],
+      "pop": 29300,
+      "slots": 7,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
+    },
+    {
       "id": "urdzhar",
       "name": "Urdzhar",
       "terrain": "steppe",

@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "salzburg",
   "name": "Archbishopric of Salzburg",
-  "holder": "salzburg",
+  "holder": "hre",
   "capital": "salzburg",
   "counties": [
     {

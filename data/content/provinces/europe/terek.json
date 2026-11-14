@@ -6,27 +6,6 @@
   "capital": "prikumye",
   "counties": [
     {
-      "id": "kizlyar",
-      "name": "Kizlyar",
-      "terrain": "mountains",
-      "seat": [
-        46.72,
-        43.85
-      ],
-      "pop": 12800,
-      "slots": 3,
-      "resources": [
-        {
-          "id": "grain",
-          "richness": 3
-        },
-        {
-          "id": "horses",
-          "richness": 2
-        }
-      ]
-    },
-    {
       "id": "prikumye",
       "name": "Prikumye",
       "terrain": "steppe",

@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "harima",
   "name": "Harima",
-  "holder": "akamatsu",
+  "holder": "japan",
   "capital": "harima",
   "counties": [
     {

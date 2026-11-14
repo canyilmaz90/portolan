@@ -6,6 +6,27 @@
   "capital": "zadar",
   "counties": [
     {
+      "id": "cetina",
+      "name": "Cetina",
+      "terrain": "mountains",
+      "seat": [
+        16.64,
+        43.7
+      ],
+      "pop": 10900,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
+    },
+    {
       "id": "cres-rab",
       "name": "Kvarner Islands",
       "terrain": "mountains",
@@ -62,6 +83,18 @@
           "richness": 2
         }
       ]
+    },
+    {
+      "id": "knin",
+      "name": "Knin",
+      "terrain": "hills",
+      "seat": [
+        16.02,
+        44.32
+      ],
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "sibenik",

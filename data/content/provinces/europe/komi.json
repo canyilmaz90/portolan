@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "komi",
   "name": "Komi",
-  "holder": null,
+  "holder": "muscovy",
   "capital": "syktyvkar",
   "counties": [
     {

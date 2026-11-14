@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "riga",
   "name": "Archbishopric of Riga",
-  "holder": "riga",
+  "holder": "livonian-order",
   "capital": "riga",
   "counties": [
     {

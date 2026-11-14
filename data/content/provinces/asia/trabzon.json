@@ -6,55 +6,6 @@
   "capital": "trabzon",
   "counties": [
     {
-      "id": "trabzon",
-      "name": "Trabzon",
-      "terrain": "mountains",
-      "seat": [
-        39.72,
-        41
-      ],
-      "pop": 54000,
-      "slots": 7,
-      "port": [
-        39.72,
-        41
-      ],
-      "resources": [
-        {
-          "id": "fish",
-          "richness": 2
-        },
-        {
-          "id": "grain",
-          "richness": 2
-        },
-        {
-          "id": "fruit",
-          "richness": 2
-        },
-        {
-          "id": "timber",
-          "richness": 2
-        },
-        {
-          "id": "livestock",
-          "richness": 2
-        }
-      ],
-      "landmarks": [
-        {
-          "id": "sumela-monastery",
-          "name": "Sumela Monastery",
-          "kind": "built",
-          "lonLat": [
-            39.66,
-            40.69
-          ],
-          "note": "A cliffside monastery of the Virgin, founded in the 4th century"
-        }
-      ]
-    },
-    {
       "id": "canca",
       "name": "Canca",
       "terrain": "mountains",
@@ -101,6 +52,27 @@
         {
           "id": "fish",
           "richness": 2
+        }
+      ]
+    },
+    {
+      "id": "ispir",
+      "name": "İspir",
+      "terrain": "mountains",
+      "seat": [
+        40.99,
+        40.48
+      ],
+      "pop": 6600,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "iron",
+          "richness": 1
         }
       ]
     },
@@ -220,6 +192,55 @@
         {
           "id": "fruit",
           "richness": 2
+        }
+      ]
+    },
+    {
+      "id": "trabzon",
+      "name": "Trabzon",
+      "terrain": "mountains",
+      "seat": [
+        39.72,
+        41
+      ],
+      "pop": 54000,
+      "slots": 7,
+      "port": [
+        39.72,
+        41
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "sumela-monastery",
+          "name": "Sumela Monastery",
+          "kind": "built",
+          "lonLat": [
+            39.66,
+            40.69
+          ],
+          "note": "A cliffside monastery of the Virgin, founded in the 4th century"
         }
       ]
     },

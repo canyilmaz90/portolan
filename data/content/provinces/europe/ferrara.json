@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "ferrara",
   "name": "Ferrara",
-  "holder": "ferrara",
+  "holder": "modena",
   "capital": "ferrara",
   "counties": [
     {

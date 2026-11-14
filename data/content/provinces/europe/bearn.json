@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "bearn",
   "name": "Béarn and Bigorre",
-  "holder": "navarre",
+  "holder": "france",
   "capital": "pau",
   "counties": [
     {
@@ -16,31 +16,6 @@
       "pop": 2000,
       "slots": 3,
       "resources": []
-    },
-    {
-      "id": "basse-navarre",
-      "name": "Basse-Navarre",
-      "terrain": "mountains",
-      "seat": [
-        -1.24,
-        43.16
-      ],
-      "pop": 30600,
-      "slots": 4,
-      "resources": [
-        {
-          "id": "livestock",
-          "richness": 3
-        },
-        {
-          "id": "grain",
-          "richness": 3
-        },
-        {
-          "id": "iron",
-          "richness": 2
-        }
-      ]
     },
     {
       "id": "oloron",

@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "hyuga",
   "name": "Hyūga",
-  "holder": "shimazu",
+  "holder": "japan",
   "capital": "hyuga",
   "counties": [
     {

@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "foix",
   "name": "Foix",
-  "holder": "navarre",
+  "holder": "france",
   "capital": "foix",
   "counties": [
     {

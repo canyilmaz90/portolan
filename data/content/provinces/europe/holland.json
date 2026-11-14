@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "holland",
   "name": "Holland",
-  "holder": "hre",
+  "holder": "netherlands",
   "capital": "zeeland",
   "counties": [
     {

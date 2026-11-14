@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "khasi-hills",
   "name": "Meghalaya Hills",
-  "holder": null,
+  "holder": "ahom",
   "capital": "meghalaya",
   "counties": [
     {

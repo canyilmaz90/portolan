@@ -6,6 +6,97 @@
   "capital": "simferopol",
   "counties": [
     {
+      "id": "henichesk",
+      "name": "Henichesk",
+      "terrain": "steppe",
+      "seat": [
+        34.81,
+        46.17
+      ],
+      "pop": 2400,
+      "slots": 3,
+      "port": [
+        34.81,
+        46.17
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        }
+      ]
+    },
+    {
+      "id": "kherson",
+      "name": "Kherson",
+      "terrain": "steppe",
+      "seat": [
+        33.37,
+        46.76
+      ],
+      "pop": 7300,
+      "slots": 4,
+      "port": [
+        32.91,
+        46.12
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
+    },
+    {
+      "id": "melitopol",
+      "name": "Melitopol",
+      "terrain": "steppe",
+      "seat": [
+        35.37,
+        46.84
+      ],
+      "pop": 9100,
+      "slots": 4,
+      "port": [
+        36.79,
+        46.75
+      ],
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
+    },
+    {
       "id": "perekop",
       "name": "Perekop",
       "terrain": "steppe",
@@ -56,6 +147,43 @@
         {
           "id": "livestock",
           "richness": 2
+        }
+      ]
+    },
+    {
+      "id": "zaporizhzhia",
+      "name": "Zaporizhzhia",
+      "terrain": "steppe",
+      "seat": [
+        35.14,
+        47.84
+      ],
+      "pop": 9100,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "khortytsia",
+          "name": "Khortytsia",
+          "kind": "natural",
+          "lonLat": [
+            35.08,
+            47.82
+          ],
+          "note": "Dnieper island at the rapids"
         }
       ]
     }

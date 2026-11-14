@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "mogami",
   "name": "Mogami",
-  "holder": "date",
+  "holder": "japan",
   "capital": "okitama",
   "counties": [
     {

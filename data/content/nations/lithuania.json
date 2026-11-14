@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "lithuania",
   "name": "Grand Duchy of Lithuania",
-  "color": "#8aa14a",
+  "color": "#9cb45d",
   "capital": "vilnius",
   "playable": true,
   "government": {

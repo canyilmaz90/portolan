@@ -2,60 +2,9 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "kars",
   "name": "Kars",
-  "holder": "samtskhe",
-  "capital": "kars",
+  "holder": "aq-qoyunlu",
+  "capital": "pasin",
   "counties": [
-    {
-      "id": "kars",
-      "name": "Kars",
-      "terrain": "plateau",
-      "seat": [
-        43.09,
-        40.6
-      ],
-      "pop": 72300,
-      "slots": 7,
-      "resources": [
-        {
-          "id": "livestock",
-          "richness": 3
-        },
-        {
-          "id": "timber",
-          "richness": 3
-        },
-        {
-          "id": "grain",
-          "richness": 2
-        },
-        {
-          "id": "silk",
-          "richness": 1
-        }
-      ],
-      "landmarks": [
-        {
-          "id": "ani-cathedral",
-          "name": "Ani Cathedral",
-          "kind": "built",
-          "lonLat": [
-            43.571,
-            40.508
-          ],
-          "note": "Trdat's great church, begun in 989"
-        },
-        {
-          "id": "ani-walls",
-          "name": "Walls of Ani",
-          "kind": "built",
-          "lonLat": [
-            43.57,
-            40.51
-          ],
-          "note": "Smbat II's double walls across the neck of the city"
-        }
-      ]
-    },
     {
       "id": "kagizman",
       "name": "Kağızman",

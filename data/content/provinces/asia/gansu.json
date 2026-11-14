@@ -27,27 +27,6 @@
       ]
     },
     {
-      "id": "gannan",
-      "name": "Gannan",
-      "terrain": "hills",
-      "seat": [
-        102.91,
-        34.99
-      ],
-      "pop": 40300,
-      "slots": 3,
-      "resources": [
-        {
-          "id": "livestock",
-          "richness": 4
-        },
-        {
-          "id": "horses",
-          "richness": 3
-        }
-      ]
-    },
-    {
       "id": "guyuan",
       "name": "Guyuan",
       "terrain": "plateau",
@@ -93,69 +72,6 @@
             36.2
           ],
           "note": "Buddhist cave temples cut from the 5th century"
-        }
-      ]
-    },
-    {
-      "id": "jiuquan",
-      "name": "Jiuquan",
-      "terrain": "desert",
-      "seat": [
-        98.36,
-        39.795
-      ],
-      "pop": 232100,
-      "slots": 9,
-      "resources": [
-        {
-          "id": "grain",
-          "richness": 3
-        },
-        {
-          "id": "livestock",
-          "richness": 3
-        },
-        {
-          "id": "petroleum",
-          "richness": 3
-        },
-        {
-          "id": "silk",
-          "richness": 2
-        },
-        {
-          "id": "fruit",
-          "richness": 2
-        },
-        {
-          "id": "stone",
-          "richness": 2
-        },
-        {
-          "id": "horses",
-          "richness": 2
-        }
-      ],
-      "landmarks": [
-        {
-          "id": "mogao-caves",
-          "name": "Mogao Caves",
-          "kind": "built",
-          "lonLat": [
-            94.8,
-            40.04
-          ],
-          "note": "Buddhist grottoes with a hidden library"
-        },
-        {
-          "id": "crescent-lake",
-          "name": "Crescent Lake",
-          "kind": "natural",
-          "lonLat": [
-            94.67,
-            40.09
-          ],
-          "note": "Spring-fed oasis lake beneath the Singing Sand Dunes"
         }
       ]
     },
@@ -382,69 +298,6 @@
             36.9
           ],
           "note": "China's largest lake, the Kokonor of the steppe"
-        }
-      ]
-    },
-    {
-      "id": "yinchuan",
-      "name": "Yinchuan",
-      "terrain": "plains",
-      "seat": [
-        106.23,
-        38.49
-      ],
-      "pop": 231900,
-      "slots": 9,
-      "resources": [
-        {
-          "id": "grain",
-          "richness": 4
-        },
-        {
-          "id": "coal",
-          "richness": 3
-        },
-        {
-          "id": "livestock",
-          "richness": 2
-        },
-        {
-          "id": "horses",
-          "richness": 2
-        },
-        {
-          "id": "salt",
-          "richness": 2
-        },
-        {
-          "id": "stone",
-          "richness": 2
-        },
-        {
-          "id": "fish",
-          "richness": 1
-        }
-      ],
-      "landmarks": [
-        {
-          "id": "helan-rock-art",
-          "name": "Helan Mountain Rock Carvings",
-          "kind": "built",
-          "lonLat": [
-            106.03,
-            38.76
-          ],
-          "note": "Thousands of petroglyphs of herders and hunters"
-        },
-        {
-          "id": "western-xia-tombs",
-          "name": "Western Xia Imperial Tombs",
-          "kind": "built",
-          "lonLat": [
-            106.05,
-            38.4
-          ],
-          "note": "Pyramid-like tombs, built a generation after 1000"
         }
       ]
     },

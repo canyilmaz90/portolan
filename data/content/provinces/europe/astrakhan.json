@@ -2,9 +2,34 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "astrakhan",
   "name": "Astrakhan",
-  "holder": "great-horde",
+  "holder": "astrakhan",
   "capital": "astrakhan",
   "counties": [
+    {
+      "id": "akhtuba",
+      "name": "Akhtuba",
+      "terrain": "marsh",
+      "seat": [
+        46.19,
+        48.28
+      ],
+      "pop": 24000,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "salt",
+          "richness": 5
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        }
+      ]
+    },
     {
       "id": "astrakhan",
       "name": "Astrakhan",
@@ -72,48 +97,19 @@
       ]
     },
     {
-      "id": "remontnoe",
-      "name": "Remontnoe",
-      "terrain": "steppe",
+      "id": "kizlyar",
+      "name": "Kizlyar",
+      "terrain": "mountains",
       "seat": [
-        43.6,
-        46.56
+        46.72,
+        43.85
       ],
-      "pop": 3600,
+      "pop": 12800,
       "slots": 3,
       "resources": [
         {
-          "id": "livestock",
-          "richness": 3
-        },
-        {
-          "id": "horses",
-          "richness": 2
-        }
-      ]
-    },
-    {
-      "id": "tsaritsyn",
-      "name": "Tsaritsyn",
-      "terrain": "steppe",
-      "seat": [
-        44.52,
-        48.71
-      ],
-      "pop": 14600,
-      "slots": 4,
-      "resources": [
-        {
-          "id": "fish",
-          "richness": 3
-        },
-        {
-          "id": "livestock",
-          "richness": 3
-        },
-        {
           "id": "grain",
-          "richness": 2
+          "richness": 3
         },
         {
           "id": "horses",

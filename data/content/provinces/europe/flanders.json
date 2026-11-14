@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "flanders",
   "name": "French Flanders",
-  "holder": "hre",
+  "holder": "netherlands",
   "capital": "hainaut-french",
   "counties": [
     {

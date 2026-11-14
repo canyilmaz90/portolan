@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "kara-del",
   "name": "Kara Del",
-  "holder": "kara-del",
+  "holder": "northern-yuan",
   "capital": "hami",
   "counties": [
     {
@@ -31,6 +31,69 @@
         {
           "id": "grain",
           "richness": 2
+        }
+      ]
+    },
+    {
+      "id": "jiuquan",
+      "name": "Jiuquan",
+      "terrain": "desert",
+      "seat": [
+        98.36,
+        39.795
+      ],
+      "pop": 232100,
+      "slots": 9,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "petroleum",
+          "richness": 3
+        },
+        {
+          "id": "silk",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "stone",
+          "richness": 2
+        },
+        {
+          "id": "horses",
+          "richness": 2
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "mogao-caves",
+          "name": "Mogao Caves",
+          "kind": "built",
+          "lonLat": [
+            94.8,
+            40.04
+          ],
+          "note": "Buddhist grottoes with a hidden library"
+        },
+        {
+          "id": "crescent-lake",
+          "name": "Crescent Lake",
+          "kind": "natural",
+          "lonLat": [
+            94.67,
+            40.09
+          ],
+          "note": "Spring-fed oasis lake beneath the Singing Sand Dunes"
         }
       ]
     }

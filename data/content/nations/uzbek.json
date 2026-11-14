@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "uzbek",
+  "name": "Uzbek Khanate",
+  "color": "#b08a3a",
+  "capital": "kungrad",
+  "playable": false,
+  "government": {
+    "form": "tribal",
+    "title": "Khanate"
+  },
+  "house": "Shaybanid",
+  "religion": "sunni",
+  "culture": "kazakh",
+  "flag": {
+    "field": "gules",
+    "charges": [
+      {
+        "charge": "crescent",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: a crescent on red; no banner of the Shaybanids before 1500 is known"
+  }
+}

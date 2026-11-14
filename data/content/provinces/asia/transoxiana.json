@@ -159,43 +159,6 @@
       ]
     },
     {
-      "id": "nurata",
-      "name": "Nurata",
-      "terrain": "desert",
-      "seat": [
-        65.68,
-        40.57
-      ],
-      "pop": 34600,
-      "slots": 4,
-      "resources": [
-        {
-          "id": "livestock",
-          "richness": 3
-        },
-        {
-          "id": "gold",
-          "richness": 3
-        },
-        {
-          "id": "grain",
-          "richness": 2
-        }
-      ],
-      "landmarks": [
-        {
-          "id": "sarmish-gorge-petroglyphs",
-          "name": "Sarmish Gorge petroglyphs",
-          "kind": "built",
-          "lonLat": [
-            65.42,
-            40.5
-          ],
-          "note": "Rock art over several millennia"
-        }
-      ]
-    },
-    {
       "id": "samarkand",
       "name": "Samarkand",
       "terrain": "plains",

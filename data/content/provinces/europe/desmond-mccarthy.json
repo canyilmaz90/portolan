@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "desmond-mccarthy",
   "name": "Desmond (MacCarthy Mór)",
-  "holder": "mccarthy-mor",
+  "holder": "england",
   "capital": "killarney",
   "counties": [
     {

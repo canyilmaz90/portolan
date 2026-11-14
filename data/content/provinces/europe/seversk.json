@@ -6,6 +6,27 @@
   "capital": "chernihiv",
   "counties": [
     {
+      "id": "belgorod",
+      "name": "Belgorod",
+      "terrain": "plains",
+      "seat": [
+        36.6,
+        50.6
+      ],
+      "pop": 45600,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
+    },
+    {
       "id": "bryansk",
       "name": "Bryansk",
       "terrain": "forest",
@@ -133,6 +154,27 @@
       "pop": 2000,
       "slots": 3,
       "resources": []
+    },
+    {
+      "id": "oboyan",
+      "name": "Oboyan",
+      "terrain": "plains",
+      "seat": [
+        36.28,
+        51.21
+      ],
+      "pop": 14400,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
     },
     {
       "id": "rylsk",

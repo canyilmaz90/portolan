@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "thomond",
   "name": "Thomond",
-  "holder": "thomond",
+  "holder": "england",
   "capital": "clare",
   "counties": [
     {

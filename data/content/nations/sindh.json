@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "sindh",
   "name": "Samma Sultanate of Sindh",
-  "color": "#e07fa0",
+  "color": "#f96e81",
   "capital": "thatta",
   "playable": false,
   "government": {

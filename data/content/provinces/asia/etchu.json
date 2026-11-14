@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "etchu",
   "name": "Etchū",
-  "holder": "hatakeyama",
+  "holder": "japan",
   "capital": "imizu",
   "counties": [
     {

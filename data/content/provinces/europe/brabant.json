@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "brabant",
   "name": "Brabant",
-  "holder": "hre",
+  "holder": "netherlands",
   "capital": "brussels",
   "counties": [
     {

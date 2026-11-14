@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "shinano",
   "name": "Shinano",
-  "holder": "ogasawara",
+  "holder": "japan",
   "capital": "chushin",
   "counties": [
     {

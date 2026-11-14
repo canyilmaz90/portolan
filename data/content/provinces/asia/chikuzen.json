@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "chikuzen",
   "name": "Chikuzen",
-  "holder": "ouchi",
+  "holder": "japan",
   "capital": "chikuzen",
   "counties": [
     {

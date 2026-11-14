@@ -62,9 +62,6 @@
     }
   },
   "nations": {
-    "abkhazia": {
-      "template": "islamic"
-    },
     "adal": {
       "template": "africa"
     },
@@ -77,17 +74,11 @@
     "ajuran": {
       "template": "africa"
     },
-    "akamatsu": {
-      "template": "east-asia"
-    },
     "allada": {
       "template": "africa"
     },
     "alwa": {
       "template": "africa"
-    },
-    "ando": {
-      "template": "east-asia"
     },
     "ankole": {
       "template": "africa"
@@ -118,11 +109,8 @@
     "aru": {
       "template": "southeast-asia"
     },
-    "asakura": {
-      "template": "east-asia"
-    },
-    "ashina": {
-      "template": "east-asia"
+    "astrakhan": {
+      "template": "steppe"
     },
     "austria": {
       "template": "europe"
@@ -203,6 +191,9 @@
       },
       "note": "Ali Gaji's armoured horse and levies"
     },
+    "brandenburg": {
+      "template": "europe"
+    },
     "brittany": {
       "template": "europe"
     },
@@ -245,15 +236,6 @@
     "chetumal": {
       "template": "americas"
     },
-    "clanricarde": {
-      "template": "europe"
-    },
-    "connacht": {
-      "template": "europe"
-    },
-    "courland-bishopric": {
-      "template": "europe"
-    },
     "crimea": {
       "template": "steppe"
     },
@@ -279,9 +261,6 @@
     "darfur": {
       "template": "africa"
     },
-    "date": {
-      "template": "east-asia"
-    },
     "delhi": {
       "template": "india",
       "forces": {
@@ -302,12 +281,6 @@
         "pikemen": 1
       },
       "note": "The Kalmar king's retinues and German mercenaries"
-    },
-    "desmond": {
-      "template": "europe"
-    },
-    "dorpat": {
-      "template": "islamic"
     },
     "dulkadir": {
       "template": "islamic"
@@ -330,9 +303,6 @@
         "archers": 5
       },
       "note": "The negus's regiments (chewa) and provincial levies"
-    },
-    "ferrara": {
-      "template": "europe"
     },
     "florence": {
       "template": "europe"
@@ -389,9 +359,6 @@
       },
       "note": "Mahmud Begada's army, fresh from taking Champaner (1484)"
     },
-    "guria": {
-      "template": "islamic"
-    },
     "gurma": {
       "template": "africa"
     },
@@ -408,17 +375,8 @@
     "hanthawaddy": {
       "template": "southeast-asia"
     },
-    "hatakeyama": {
-      "template": "east-asia"
-    },
-    "holstein": {
-      "template": "europe"
-    },
     "hormuz": {
       "template": "islamic"
-    },
-    "hosokawa": {
-      "template": "east-asia"
     },
     "hospitallers": {
       "template": "islamic"
@@ -461,9 +419,6 @@
     "igala": {
       "template": "africa"
     },
-    "imagawa": {
-      "template": "east-asia"
-    },
     "imereti": {
       "template": "islamic"
     },
@@ -475,9 +430,6 @@
         "pikemen": 10
       },
       "note": "Topa Inca's levies by the mit'a, with slingers counted as archers"
-    },
-    "isles": {
-      "template": "europe"
     },
     "itza": {
       "template": "americas"
@@ -512,6 +464,9 @@
       },
       "note": "Seongjong's Five Garrisons"
     },
+    "kabarda": {
+      "template": "steppe"
+    },
     "kaffa": {
       "template": "africa"
     },
@@ -529,9 +484,6 @@
     },
     "kaqchikel": {
       "template": "americas"
-    },
-    "kara-del": {
-      "template": "east-asia"
     },
     "kartli": {
       "template": "islamic"
@@ -570,20 +522,8 @@
     "khandesh": {
       "template": "india"
     },
-    "kikuchi": {
-      "template": "east-asia"
-    },
-    "kildare": {
-      "template": "europe"
-    },
     "kilwa": {
       "template": "africa"
-    },
-    "kitabatake": {
-      "template": "east-asia"
-    },
-    "koga-kubo": {
-      "template": "east-asia"
     },
     "kongo": {
       "template": "africa",
@@ -599,17 +539,11 @@
     "kwararafa": {
       "template": "africa"
     },
-    "kyogoku": {
-      "template": "east-asia"
-    },
     "lan-na": {
       "template": "southeast-asia"
     },
     "lan-xang": {
       "template": "southeast-asia"
-    },
-    "liege": {
-      "template": "europe"
     },
     "lithuania": {
       "template": "europe",
@@ -627,14 +561,8 @@
     "loango": {
       "template": "africa"
     },
-    "lucca": {
-      "template": "europe"
-    },
     "luwu": {
       "template": "southeast-asia"
-    },
-    "luxembourg": {
-      "template": "europe"
     },
     "mahra": {
       "template": "islamic"
@@ -698,14 +626,8 @@
     "mantua": {
       "template": "europe"
     },
-    "masovia": {
-      "template": "europe"
-    },
     "mazandaran": {
       "template": "islamic"
-    },
-    "mccarthy-mor": {
-      "template": "europe"
     },
     "mecca": {
       "template": "islamic"
@@ -750,9 +672,6 @@
     "mong-nai": {
       "template": "southeast-asia"
     },
-    "montferrat": {
-      "template": "europe"
-    },
     "morocco": {
       "template": "islamic",
       "forces": {
@@ -790,9 +709,6 @@
     "mutapa": {
       "template": "africa"
     },
-    "nanbu": {
-      "template": "east-asia"
-    },
     "naples": {
       "template": "europe",
       "forces": {
@@ -811,11 +727,14 @@
     "ndongo": {
       "template": "africa"
     },
+    "nepal": {
+      "template": "india"
+    },
+    "netherlands": {
+      "template": "europe"
+    },
     "ngoyo": {
       "template": "africa"
-    },
-    "nogai": {
-      "template": "steppe"
     },
     "northern-yuan": {
       "template": "east-asia"
@@ -826,29 +745,11 @@
     "nupe": {
       "template": "africa"
     },
-    "offaly": {
-      "template": "europe"
-    },
-    "ogasawara": {
-      "template": "east-asia"
-    },
-    "ogigayatsu-uesugi": {
-      "template": "east-asia"
-    },
     "oirat": {
       "template": "steppe"
     },
     "oman": {
       "template": "islamic"
-    },
-    "ormond": {
-      "template": "europe"
-    },
-    "osel-wiek": {
-      "template": "europe"
-    },
-    "otomo": {
-      "template": "east-asia"
     },
     "ottomans": {
       "template": "islamic",
@@ -861,9 +762,6 @@
         "bombards": 3
       },
       "note": "Janissaries about 10,000; the Porte's and the timar sipahis about 25,000 under arms; akıncı raiders, azaps and the Porte's guns"
-    },
-    "ouchi": {
-      "template": "east-asia"
     },
     "oyo": {
       "template": "africa"
@@ -894,9 +792,6 @@
     "phagmodrupa": {
       "template": "india"
     },
-    "piombino": {
-      "template": "europe"
-    },
     "poland": {
       "template": "europe",
       "forces": {
@@ -907,6 +802,9 @@
         "handgunners": 1
       },
       "note": "The standing guard of the south-east (obrona potoczna) and the crown's retinues; the general levy is not standing"
+    },
+    "pomerania": {
+      "template": "europe"
     },
     "portugal": {
       "template": "europe",
@@ -940,14 +838,8 @@
     "ramadan": {
       "template": "islamic"
     },
-    "riga": {
-      "template": "europe"
-    },
     "rinpungpa": {
       "template": "india"
-    },
-    "rokkaku": {
-      "template": "east-asia"
     },
     "rwanda": {
       "template": "africa"
@@ -958,17 +850,8 @@
     "ryukyu": {
       "template": "east-asia"
     },
-    "saluzzo": {
-      "template": "europe"
-    },
-    "salzburg": {
-      "template": "europe"
-    },
     "samtskhe": {
       "template": "islamic"
-    },
-    "san-marino": {
-      "template": "europe"
     },
     "savoy": {
       "template": "europe"
@@ -986,17 +869,8 @@
     "shaki": {
       "template": "islamic"
     },
-    "shiba": {
-      "template": "east-asia"
-    },
-    "shimazu": {
-      "template": "east-asia"
-    },
     "shirvan": {
       "template": "islamic"
-    },
-    "shoni": {
-      "template": "east-asia"
     },
     "sibir": {
       "template": "steppe"
@@ -1042,9 +916,6 @@
     "tahirids": {
       "template": "africa"
     },
-    "takeda": {
-      "template": "east-asia"
-    },
     "tarki": {
       "template": "islamic"
     },
@@ -1052,9 +923,6 @@
       "template": "southeast-asia"
     },
     "teutonic-order": {
-      "template": "europe"
-    },
-    "thomond": {
       "template": "europe"
     },
     "tidore": {
@@ -1070,23 +938,11 @@
       },
       "note": "Sultan Husayn Bayqara's horse in Khorasan"
     },
-    "tir-conaill": {
-      "template": "europe"
-    },
-    "tir-eoghain": {
-      "template": "europe"
-    },
     "tlaxcala": {
       "template": "americas"
     },
     "tlemcen": {
       "template": "islamic"
-    },
-    "togashi": {
-      "template": "east-asia"
-    },
-    "toki": {
-      "template": "east-asia"
     },
     "tondo": {
       "template": "southeast-asia"
@@ -1094,14 +950,11 @@
     "torwa": {
       "template": "africa"
     },
-    "trent": {
-      "template": "europe"
-    },
     "tututepec": {
       "template": "americas"
     },
-    "uesugi": {
-      "template": "east-asia"
+    "uzbek": {
+      "template": "steppe"
     },
     "venice": {
       "template": "europe",
@@ -1130,9 +983,6 @@
     },
     "wogodogo": {
       "template": "africa"
-    },
-    "yamana": {
-      "template": "east-asia"
     },
     "yatenga": {
       "template": "africa"

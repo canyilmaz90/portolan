@@ -1,0 +1,46 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "oshima",
+  "name": "Oshima",
+  "holder": "japan",
+  "capital": "oshima",
+  "counties": [
+    {
+      "id": "oshima",
+      "name": "Oshima",
+      "terrain": "hills",
+      "seat": [
+        140.73,
+        41.77
+      ],
+      "pop": 24000,
+      "slots": 7,
+      "port": [
+        140.73,
+        41.77
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "komagatake",
+          "name": "Mount Komagatake",
+          "kind": "natural",
+          "lonLat": [
+            140.68,
+            42.07
+          ],
+          "note": "A volcano above Uchiura Bay"
+        }
+      ]
+    }
+  ]
+}

@@ -188,6 +188,39 @@
       "resources": []
     },
     {
+      "id": "kuznetsk",
+      "name": "Kuznetsk",
+      "terrain": "steppe",
+      "seat": [
+        45.94,
+        53.71
+      ],
+      "pop": 14400,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
+    },
+    {
+      "id": "otradny",
+      "name": "Otradny",
+      "terrain": "plains",
+      "seat": [
+        51.5,
+        53.97
+      ],
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
+    },
+    {
       "id": "ulyanovsk",
       "name": "Ulyanovsk",
       "terrain": "hills",

@@ -6,6 +6,60 @@
   "capital": "moscow",
   "counties": [
     {
+      "id": "borovsk",
+      "name": "Borovsk",
+      "terrain": "forest",
+      "seat": [
+        35.88,
+        54.97
+      ],
+      "pop": 12000,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "furs",
+          "richness": 2
+        }
+      ]
+    },
+    {
+      "id": "kaluga",
+      "name": "Kaluga",
+      "terrain": "forest",
+      "seat": [
+        36.26,
+        54.51
+      ],
+      "pop": 28700,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
+    },
+    {
+      "id": "kashira",
+      "name": "Kashira",
+      "terrain": "plains",
+      "seat": [
+        38.1,
+        54.49
+      ],
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
+    },
+    {
       "id": "kolomna",
       "name": "Kolomna",
       "terrain": "plains",

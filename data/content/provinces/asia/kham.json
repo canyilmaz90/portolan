@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "kham",
   "name": "Kham",
-  "holder": null,
+  "holder": "rinpungpa",
   "capital": "chamdo",
   "counties": [
     {

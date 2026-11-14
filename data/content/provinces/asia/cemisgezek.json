@@ -2,9 +2,30 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "cemisgezek",
   "name": "Çemişgezek",
-  "holder": "ottomans",
+  "holder": "aq-qoyunlu",
   "capital": "cemisgezek",
   "counties": [
+    {
+      "id": "capakcur",
+      "name": "Çapakçur",
+      "terrain": "mountains",
+      "seat": [
+        40.5,
+        38.88
+      ],
+      "pop": 13300,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "wool",
+          "richness": 2
+        }
+      ]
+    },
     {
       "id": "cemisgezek",
       "name": "Çemişgezek",
@@ -105,27 +126,6 @@
         },
         {
           "id": "livestock",
-          "richness": 2
-        }
-      ]
-    },
-    {
-      "id": "capakcur",
-      "name": "Çapakçur",
-      "terrain": "mountains",
-      "seat": [
-        40.5,
-        38.88
-      ],
-      "pop": 13300,
-      "slots": 3,
-      "resources": [
-        {
-          "id": "livestock",
-          "richness": 3
-        },
-        {
-          "id": "wool",
           "richness": 2
         }
       ]

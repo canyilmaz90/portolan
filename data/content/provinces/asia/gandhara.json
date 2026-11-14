@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "gandhara",
   "name": "Gandhara",
-  "holder": null,
+  "holder": "timurids",
   "capital": "hazara",
   "counties": [
     {

@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "hill-tracts",
   "name": "Chittagong Hill Tracts",
-  "holder": null,
+  "holder": "mrauk-u",
   "capital": "chittagong-hill-tracts",
   "counties": [
     {

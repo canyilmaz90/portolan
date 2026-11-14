@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/nation.schema.json",
   "id": "livonian-order",
-  "name": "Livonian Order",
+  "name": "Livonian Confederation",
   "color": "#653eae",
   "capital": "cesis",
   "playable": false,

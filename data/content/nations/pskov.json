@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "pskov",
   "name": "Pskov Republic",
-  "color": "#e0c040",
+  "color": "#f79154",
   "capital": "pskov",
   "playable": false,
   "government": {

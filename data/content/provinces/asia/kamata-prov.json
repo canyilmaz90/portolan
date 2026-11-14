@@ -6,6 +6,27 @@
   "capital": "koch-bihar",
   "counties": [
     {
+      "id": "barpeta",
+      "name": "Barpeta",
+      "terrain": "plains",
+      "seat": [
+        91,
+        26.32
+      ],
+      "pop": 158400,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "rice",
+          "richness": 3
+        },
+        {
+          "id": "silk",
+          "richness": 2
+        }
+      ]
+    },
+    {
       "id": "koch-bihar",
       "name": "Koch Bihar",
       "terrain": "plains",
@@ -25,6 +46,18 @@
           "richness": 3
         }
       ]
+    },
+    {
+      "id": "kokrajhar",
+      "name": "Kokrajhar",
+      "terrain": "plains",
+      "seat": [
+        90.53,
+        26.57
+      ],
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
     },
     {
       "id": "rangpur",

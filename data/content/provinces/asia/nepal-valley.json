@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "nepal-valley",
   "name": "Nepal Valley",
-  "holder": null,
+  "holder": "nepal",
   "capital": "kathmandu",
   "counties": [
     {

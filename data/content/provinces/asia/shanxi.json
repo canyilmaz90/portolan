@@ -43,53 +43,6 @@
       ]
     },
     {
-      "id": "datong",
-      "name": "Datong",
-      "terrain": "plateau",
-      "seat": [
-        113.3,
-        40.09
-      ],
-      "pop": 373100,
-      "slots": 8,
-      "resources": [
-        {
-          "id": "grain",
-          "richness": 3
-        },
-        {
-          "id": "livestock",
-          "richness": 3
-        },
-        {
-          "id": "horses",
-          "richness": 3
-        }
-      ],
-      "landmarks": [
-        {
-          "id": "yungang-grottoes",
-          "name": "Yungang Grottoes",
-          "kind": "built",
-          "lonLat": [
-            113.13,
-            40.11
-          ],
-          "note": "Buddhist cave temples carved by the Northern Wei"
-        },
-        {
-          "id": "hanging-temple",
-          "name": "Hanging Temple",
-          "kind": "built",
-          "lonLat": [
-            113.69,
-            39.67
-          ],
-          "note": "Temple clinging to a cliff face"
-        }
-      ]
-    },
-    {
       "id": "linfen",
       "name": "Linfen",
       "terrain": "plains",

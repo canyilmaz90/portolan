@@ -92,6 +92,18 @@
       "resources": []
     },
     {
+      "id": "teltow",
+      "name": "Teltow",
+      "terrain": "plains",
+      "seat": [
+        13.21,
+        52.06
+      ],
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
+    },
+    {
       "id": "torgau",
       "name": "Torgau",
       "terrain": "plains",

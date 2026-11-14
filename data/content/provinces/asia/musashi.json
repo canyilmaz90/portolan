@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "musashi",
   "name": "Musashi and Sagami",
-  "holder": "ogigayatsu-uesugi",
+  "holder": "japan",
   "capital": "edo",
   "counties": [
     {

@@ -6,31 +6,39 @@
   "capital": "temryuk",
   "counties": [
     {
-      "id": "donets",
-      "name": "Donets",
+      "id": "donetsk",
+      "name": "Donetsk",
       "terrain": "steppe",
       "seat": [
-        40.4,
-        48.92
+        37.8,
+        48
       ],
-      "pop": 12700,
-      "slots": 5,
+      "pop": 23700,
+      "slots": 7,
+      "port": [
+        37.55,
+        47.1
+      ],
       "resources": [
         {
-          "id": "grain",
-          "richness": 3
+          "id": "coal",
+          "richness": 5
+        },
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "salt",
+          "richness": 4
         },
         {
           "id": "livestock",
           "richness": 3
         },
         {
-          "id": "coal",
+          "id": "grain",
           "richness": 3
-        },
-        {
-          "id": "fish",
-          "richness": 2
         }
       ]
     },

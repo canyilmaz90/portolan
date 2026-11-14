@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "clandeboye",
   "name": "Clandeboye and the Glens",
-  "holder": "tir-eoghain",
+  "holder": "england",
   "capital": "antrim",
   "counties": [
     {

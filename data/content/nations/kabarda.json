@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "kabarda",
+  "name": "Principality of Kabarda",
+  "color": "#9c81c1",
+  "capital": "kabardino-balkaria",
+  "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Principality"
+  },
+  "house": "Inalid",
+  "religion": "folk",
+  "culture": "circassian",
+  "flag": {
+    "field": "vert",
+    "charges": [
+      {
+        "charge": "mullet",
+        "tincture": "or",
+        "count": 3,
+        "arrangement": "2-1"
+      }
+    ],
+    "source": "devised: gold stars on green, after later Circassian banners; none of 1490 is known"
+  }
+}

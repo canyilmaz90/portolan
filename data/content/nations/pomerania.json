@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "pomerania",
+  "name": "Duchy of Pomerania",
+  "color": "#76d165",
+  "capital": "szczecin",
+  "playable": false,
+  "overlord": "hre",
+  "government": {
+    "form": "monarchy",
+    "title": "Duchy"
+  },
+  "house": "Griffin",
+  "religion": "catholic",
+  "culture": "german",
+  "flag": {
+    "field": "argent",
+    "charges": [
+      {
+        "charge": "griffin",
+        "tincture": "gules"
+      }
+    ],
+    "source": "Pomerania: argent, a griffin gules (the House of Griffin; Bogislaw X united the duchy in 1478)"
+  }
+}

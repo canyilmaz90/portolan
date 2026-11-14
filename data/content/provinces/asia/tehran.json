@@ -238,6 +238,72 @@
       ]
     },
     {
+      "id": "semnan",
+      "name": "Semnan",
+      "terrain": "plateau",
+      "seat": [
+        53.39,
+        35.58
+      ],
+      "pop": 35000,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 1
+        }
+      ]
+    },
+    {
+      "id": "shahrud",
+      "name": "Shahrud",
+      "terrain": "plateau",
+      "seat": [
+        54.97,
+        36.42
+      ],
+      "pop": 51100,
+      "slots": 6,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "tomb-of-bayazid-bastami",
+          "name": "Tomb of Bayazid Bastami",
+          "kind": "built",
+          "lonLat": [
+            54.99,
+            36.48
+          ],
+          "note": "Shrine of the ninth-century Sufi master"
+        }
+      ]
+    },
+    {
       "id": "tehran",
       "name": "Tehran",
       "terrain": "plains",

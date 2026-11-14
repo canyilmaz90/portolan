@@ -2,8 +2,8 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "great-horde",
   "name": "Great Horde",
-  "color": "#7b5b3a",
-  "capital": "astrakhan",
+  "color": "#885516",
+  "capital": "tsaritsyn",
   "playable": true,
   "government": {
     "form": "tribal",

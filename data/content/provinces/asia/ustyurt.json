@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "ustyurt",
   "name": "Ustyurt and Aralia",
-  "holder": "timurids",
+  "holder": "uzbek",
   "capital": "nukus",
   "counties": [
     {
@@ -27,6 +27,51 @@
         {
           "id": "grain",
           "richness": 2
+        }
+      ]
+    },
+    {
+      "id": "mangystau",
+      "name": "Mangystau",
+      "terrain": "desert",
+      "seat": [
+        51.15,
+        43.65
+      ],
+      "pop": 29000,
+      "slots": 6,
+      "port": [
+        51.15,
+        43.65
+      ],
+      "resources": [
+        {
+          "id": "petroleum",
+          "richness": 4
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 1
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "beket-ata",
+          "name": "Beket-Ata",
+          "kind": "built",
+          "lonLat": [
+            55.03,
+            44.53
+          ],
+          "note": "Underground mosque of the Sufi saint, a steppe pilgrimage"
         }
       ]
     },
@@ -72,6 +117,43 @@
             41.78
           ],
           "note": "Ruins of an older Khorezm capital"
+        }
+      ]
+    },
+    {
+      "id": "nurata",
+      "name": "Nurata",
+      "terrain": "desert",
+      "seat": [
+        65.68,
+        40.57
+      ],
+      "pop": 34600,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "gold",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "sarmish-gorge-petroglyphs",
+          "name": "Sarmish Gorge petroglyphs",
+          "kind": "built",
+          "lonLat": [
+            65.42,
+            40.5
+          ],
+          "note": "Rock art over several millennia"
         }
       ]
     },

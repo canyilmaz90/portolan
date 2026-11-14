@@ -162,6 +162,31 @@
           "richness": 2
         }
       ]
+    },
+    {
+      "id": "verdun",
+      "name": "Verdun",
+      "terrain": "hills",
+      "seat": [
+        5.38,
+        49.16
+      ],
+      "pop": 81000,
+      "slots": 5,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "timber",
+          "richness": 2
+        },
+        {
+          "id": "wine",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

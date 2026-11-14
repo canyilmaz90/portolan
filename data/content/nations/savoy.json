@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "savoy",
   "name": "Duchy of Savoy",
-  "color": "#f87f90",
+  "color": "#f78fd1",
   "capital": "chambery",
   "overlord": "hre",
   "playable": false,

@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "hainaut",
   "name": "Hainaut and Namur",
-  "holder": "hre",
+  "holder": "netherlands",
   "capital": "namur",
   "counties": [
     {
@@ -26,39 +26,6 @@
         },
         {
           "id": "iron",
-          "richness": 3
-        }
-      ]
-    },
-    {
-      "id": "dinant",
-      "name": "Dinant",
-      "terrain": "hills",
-      "seat": [
-        4.91,
-        50.26
-      ],
-      "pop": 69500,
-      "slots": 6,
-      "resources": [
-        {
-          "id": "copper",
-          "richness": 5
-        },
-        {
-          "id": "iron",
-          "richness": 3
-        },
-        {
-          "id": "livestock",
-          "richness": 3
-        },
-        {
-          "id": "grain",
-          "richness": 3
-        },
-        {
-          "id": "timber",
           "richness": 3
         }
       ]

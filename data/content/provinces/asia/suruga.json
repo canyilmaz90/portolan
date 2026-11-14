@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "suruga",
   "name": "Suruga",
-  "holder": "imagawa",
+  "holder": "japan",
   "capital": "suruga",
   "counties": [
     {

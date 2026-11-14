@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "rinpungpa",
   "name": "Rinpungpa Princes of Tsang",
-  "color": "#714bac",
+  "color": "#673a65",
   "capital": "shigatse",
   "playable": false,
   "government": {

@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "mittelmark",
   "name": "Mittelmark",
-  "holder": "hre",
+  "holder": "brandenburg",
   "capital": "havelland",
   "counties": [
     {
@@ -23,31 +23,6 @@
         {
           "id": "timber",
           "richness": 3
-        }
-      ]
-    },
-    {
-      "id": "dahme",
-      "name": "Dahme",
-      "terrain": "forest",
-      "seat": [
-        13.88,
-        51.94
-      ],
-      "pop": 21700,
-      "slots": 4,
-      "resources": [
-        {
-          "id": "fish",
-          "richness": 3
-        },
-        {
-          "id": "grain",
-          "richness": 3
-        },
-        {
-          "id": "flax",
-          "richness": 2
         }
       ]
     },
@@ -125,18 +100,6 @@
           "richness": 3
         }
       ]
-    },
-    {
-      "id": "teltow",
-      "name": "Teltow",
-      "terrain": "plains",
-      "seat": [
-        13.21,
-        52.06
-      ],
-      "pop": 2000,
-      "slots": 3,
-      "resources": []
     }
   ]
 }

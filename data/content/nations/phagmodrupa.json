@@ -2,7 +2,7 @@
   "$schema": "../../schemas/nation.schema.json",
   "id": "phagmodrupa",
   "name": "Phagmodrupa Dynasty of Tibet",
-  "color": "#b0532f",
+  "color": "#c46541",
   "capital": "lhokha",
   "playable": false,
   "government": {

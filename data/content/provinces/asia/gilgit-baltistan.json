@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "gilgit-baltistan",
   "name": "Gilgit-Baltistan",
-  "holder": null,
+  "holder": "timurids",
   "capital": "gilgit",
   "counties": [
     {

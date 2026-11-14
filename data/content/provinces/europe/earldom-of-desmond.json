@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "earldom-of-desmond",
   "name": "Earldom of Desmond",
-  "holder": "desmond",
+  "holder": "england",
   "capital": "limerick",
   "counties": [
     {

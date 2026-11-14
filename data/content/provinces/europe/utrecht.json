@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "utrecht",
   "name": "Utrecht and Overijssel",
-  "holder": "hre",
+  "holder": "netherlands",
   "capital": "zwolle",
   "counties": [
     {

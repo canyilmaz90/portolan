@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "kildare",
   "name": "Earldom of Kildare",
-  "holder": "kildare",
+  "holder": "england",
   "capital": "kildare",
   "counties": [
     {

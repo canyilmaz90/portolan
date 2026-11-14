@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "bashkiria",
   "name": "Bashkiria",
-  "holder": "nogai",
+  "holder": "sibir",
   "capital": "ufa",
   "counties": [
     {
@@ -59,43 +59,6 @@
             52.65
           ],
           "note": "Bronze Age fortified settlement of the Sintashta culture"
-        }
-      ]
-    },
-    {
-      "id": "orenburg",
-      "name": "Orenburg",
-      "terrain": "steppe",
-      "seat": [
-        55.1,
-        51.77
-      ],
-      "pop": 35500,
-      "slots": 8,
-      "resources": [
-        {
-          "id": "salt",
-          "richness": 5
-        },
-        {
-          "id": "copper",
-          "richness": 4
-        },
-        {
-          "id": "livestock",
-          "richness": 3
-        },
-        {
-          "id": "horses",
-          "richness": 3
-        },
-        {
-          "id": "grain",
-          "richness": 3
-        },
-        {
-          "id": "petroleum",
-          "richness": 2
         }
       ]
     },

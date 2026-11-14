@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "dorpat",
   "name": "Bishopric of Dorpat",
-  "holder": "dorpat",
+  "holder": "livonian-order",
   "capital": "tartu",
   "counties": [
     {

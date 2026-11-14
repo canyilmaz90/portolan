@@ -511,7 +511,8 @@
       "districts": [
         "60910142B34664375079844",
         "60910142B45158711902694"
-      ]
+      ],
+      "region": "erivan"
     }
   ],
   "AUS-2650": [
@@ -976,8 +977,7 @@
         16.2709,
         47.3049
       ],
-      "region": "western-hungary",
-      "region_name": "Western Hungary",
+      "region": "western-transdanubia",
       "owner": "hungary",
       "districts": [
         "14549572B95513222830775",
@@ -993,8 +993,7 @@
         16.9093,
         47.8835
       ],
-      "region": "western-hungary",
-      "region_name": "Western Hungary",
+      "region": "western-transdanubia",
       "owner": "hungary",
       "districts": [
         "14549572B42773382597279",
@@ -1087,7 +1086,7 @@
         47.2803
       ],
       "region": "western-hungary",
-      "region_name": "Western Hungary",
+      "region_name": "Eastern March",
       "owner": "hungary",
       "districts": [
         "14549572B55609752698856"
@@ -1130,7 +1129,7 @@
         46.8779
       ],
       "region": "western-hungary",
-      "region_name": "Western Hungary",
+      "region_name": "Eastern March",
       "owner": "hungary",
       "districts": [
         "14549572B2105693319096"
@@ -1470,7 +1469,7 @@
         48.6111
       ],
       "region": "western-hungary",
-      "region_name": "Western Hungary",
+      "region_name": "Eastern March",
       "owner": "hungary",
       "districts": [
         "14549572B11117294773802",
@@ -1623,7 +1622,7 @@
         48.0465
       ],
       "region": "western-hungary",
-      "region_name": "Western Hungary",
+      "region_name": "Eastern March",
       "owner": "hungary",
       "districts": [
         "14549572B44160776014902"
@@ -1714,8 +1713,7 @@
         4.95,
         50.25
       ],
-      "region": "hainaut",
-      "region_name": "Hainaut and Namur",
+      "region": "liege",
       "owner": "hre",
       "more": [
         [
@@ -1868,8 +1866,7 @@
         5.9,
         50.6
       ],
-      "region": "liege",
-      "region_name": "Prince-Bishopric of Liège",
+      "region": "luxembourg",
       "owner": "liege",
       "more": [
         [
@@ -4033,7 +4030,9 @@
       "at": [
         96,
         40.2
-      ]
+      ],
+      "region": "kara-del",
+      "region_name": "Kara Del"
     },
     {
       "id": "wuwei",
@@ -4065,7 +4064,8 @@
       "at": [
         102.9,
         34.98
-      ]
+      ],
+      "region": "qinghai"
     }
   ],
   "CHN-1151": [
@@ -4691,7 +4691,8 @@
       "at": [
         106.2,
         38.5
-      ]
+      ],
+      "region": "inner-mongolia"
     },
     {
       "id": "guyuan",
@@ -4783,7 +4784,8 @@
       "at": [
         113.3,
         40.1
-      ]
+      ],
+      "region": "inner-mongolia"
     },
     {
       "id": "linfen",
@@ -5013,7 +5015,8 @@
       "at": [
         100,
         30.5
-      ]
+      ],
+      "region": "qinghai"
     },
     {
       "id": "aba",
@@ -5251,7 +5254,8 @@
       "at": [
         114.88,
         40.77
-      ]
+      ],
+      "region": "inner-mongolia"
     },
     {
       "id": "chengde",
@@ -5841,7 +5845,8 @@
       "at": [
         129.5,
         42.9
-      ]
+      ],
+      "region": "liaodong"
     },
     {
       "id": "tonghua",
@@ -5855,7 +5860,8 @@
           126.4,
           41.95
         ]
-      ]
+      ],
+      "region": "liaodong"
     },
     {
       "id": "songyuan",
@@ -5883,7 +5889,8 @@
           125.14,
           42.9
         ]
-      ]
+      ],
+      "region": "liaodong"
     }
   ],
   "CHN-1838": [
@@ -5921,7 +5928,8 @@
       "at": [
         109.8,
         39.6
-      ]
+      ],
+      "region": "shaanxi"
     },
     {
       "id": "alxa",
@@ -8963,8 +8971,7 @@
         6.4005,
         50.0561
       ],
-      "region": "kurtrier",
-      "region_name": "Electorate of Trier",
+      "region": "luxembourg",
       "owner": "hre",
       "districts": [
         "21775719B56085368038685",
@@ -10295,8 +10302,7 @@
         13.807,
         52.0056
       ],
-      "region": "mittelmark",
-      "region_name": "Mittelmark",
+      "region": "lusatia",
       "owner": "hre",
       "districts": [
         "24449704B94239435360674"
@@ -10337,12 +10343,12 @@
         13.2679,
         52.0793
       ],
-      "region": "mittelmark",
-      "region_name": "Mittelmark",
+      "region": "osterland",
       "owner": "hre",
       "districts": [
         "24449704B5291041153406"
-      ]
+      ],
+      "region_name": "Osterland"
     },
     {
       "id": "havelland",
@@ -10896,7 +10902,7 @@
         34,
         25.8
       ],
-      "region": "beja-lands",
+      "region": "sa-id",
       "owner": "none"
     }
   ],
@@ -13968,7 +13974,8 @@
       "at": [
         5.38,
         49.16
-      ]
+      ],
+      "region": "lorraine"
     }
   ],
   "FRA-5327": [
@@ -14181,7 +14188,8 @@
       "at": [
         -1.3,
         43.2
-      ]
+      ],
+      "region": "navarre"
     },
     {
       "id": "labourd",
@@ -14827,8 +14835,7 @@
         "92138335B46195092344531",
         "92138335B14041872176832",
         "92138335B62221031654939"
-      ],
-      "region": "kakheti"
+      ]
     }
   ],
   "GEO-3038": [
@@ -15576,8 +15583,6 @@
           43.9
         ]
       ],
-      "region": "herzegovina",
-      "region_name": "Herzegovina",
       "owner": "ottomans",
       "districts": [
         "41942358B99862173550734",
@@ -15669,8 +15674,6 @@
         16.24,
         44.1
       ],
-      "region": "bosnia",
-      "region_name": "Bosnia",
       "owner": "ottomans",
       "districts": [
         "41942358B27131449987537",
@@ -15856,8 +15859,7 @@
         13.92,
         45.25
       ],
-      "region": "austrian-littoral",
-      "region_name": "Austrian Littoral",
+      "region": "gorizia-county",
       "owner": "hre",
       "districts": [
         "41942358B9507377140986",
@@ -17593,7 +17595,8 @@
       "districts": [
         "76128533B23735146933631",
         "76128533B85695392289827"
-      ]
+      ],
+      "region": "sirhind"
     },
     {
       "id": "kullu",
@@ -17604,7 +17607,8 @@
       ],
       "districts": [
         "76128533B97425778881707"
-      ]
+      ],
+      "region": "sirhind"
     },
     {
       "id": "shimla",
@@ -17627,7 +17631,8 @@
         "76128533B77537928419507",
         "76128533B58569599021232",
         "76128533B11802210119774"
-      ]
+      ],
+      "region": "sirhind"
     },
     {
       "id": "spiti",
@@ -19225,7 +19230,8 @@
         "76128533B91480770176940",
         "76128533B56012535339305",
         "76128533B46490409917345"
-      ]
+      ],
+      "region": "kamata-prov"
     },
     {
       "id": "barpeta",
@@ -19248,7 +19254,8 @@
         "76128533B47772746709007",
         "76128533B40995085026980",
         "76128533B8221925175605"
-      ]
+      ],
+      "region": "kamata-prov"
     },
     {
       "id": "kamrup",
@@ -19549,7 +19556,7 @@
         "76128533B51331331726928",
         "76128533B19630094725383"
       ],
-      "region": "lahore"
+      "region": "hill-states"
     },
     {
       "id": "jalandhar",
@@ -21637,7 +21644,8 @@
         "76128533B66145460152555",
         "76128533B14292125820380",
         "76128533B53316015271969"
-      ]
+      ],
+      "region": "telangana"
     }
   ],
   "IND-3261": [
@@ -23312,7 +23320,6 @@
         53.8,
         35.05
       ],
-      "region": "khorasan",
       "districts": [
         "26516999B19292811735522",
         "26516999B25202377970453"
@@ -23325,7 +23332,6 @@
         55.6,
         35.4
       ],
-      "region": "khorasan",
       "districts": [
         "26516999B87370079738370"
       ]
@@ -23388,7 +23394,6 @@
         56.54,
         33.27
       ],
-      "region": "quhistan",
       "districts": [
         "26516999B91230303463917"
       ]
@@ -23924,7 +23929,8 @@
       "at": [
         61.5,
         31
-      ]
+      ],
+      "region": "quhistan"
     },
     {
       "id": "zahedan",
@@ -24029,7 +24035,6 @@
         58.84,
         28.53
       ],
-      "region": "sistan",
       "districts": [
         "26516999B1886777602600",
         "26516999B99171203420730",
@@ -24098,8 +24103,6 @@
       "districts": [
         "34846034B31604409144822"
       ],
-      "region": "raqqa",
-      "region_name": "Raqqa",
       "owner": "mamluks"
     }
   ],
@@ -25064,8 +25067,7 @@
           12.69,
           45.99
         ]
-      ],
-      "region": "gorizia"
+      ]
     },
     {
       "id": "spilimbergo",
@@ -25718,7 +25720,9 @@
       "at": [
         140.73,
         41.77
-      ]
+      ],
+      "region": "oshima",
+      "region_name": "Oshima"
     },
     {
       "id": "ishikari",
@@ -26524,7 +26528,8 @@
       "at": [
         64.5,
         50
-      ]
+      ],
+      "region": "saryarka"
     },
     {
       "id": "arkalyk",
@@ -26532,7 +26537,8 @@
       "at": [
         66.9,
         50.3
-      ]
+      ],
+      "region": "saryarka"
     }
   ],
   "KAZ-3197": [
@@ -26608,7 +26614,9 @@
         "9891525B83767949590461",
         "9891525B40189279728767",
         "9891525B74968886197951"
-      ]
+      ],
+      "region": "caspian-steppe",
+      "region_name": "Caspian Steppe"
     },
     {
       "id": "kzylkoga",
@@ -26661,7 +26669,9 @@
       "districts": [
         "9891525B29412221680291",
         "9891525B46477269808436"
-      ]
+      ],
+      "region": "caspian-steppe",
+      "region_name": "Caspian Steppe"
     },
     {
       "id": "syrym",
@@ -26828,7 +26838,8 @@
         "9891525B57881818520678",
         "9891525B2073414560970",
         "9891525B72174949992008"
-      ]
+      ],
+      "region": "baraba"
     },
     {
       "id": "ekibastuz",
@@ -26842,7 +26853,8 @@
         "9891525B3395793098905",
         "9891525B30775471295398",
         "9891525B7015158273764"
-      ]
+      ],
+      "region": "baraba"
     },
     {
       "id": "uspenka",
@@ -26913,15 +26925,15 @@
         84.9,
         47.5
       ],
-      "region": "upper-irtysh",
+      "region": "dzungaria",
       "districts": [
         "9891525B43029270255856",
         "9891525B49183104731371",
         "9891525B39771874668253",
         "9891525B85756403891366"
       ],
-      "region_name": "Upper Irtysh",
-      "owner": "none"
+      "owner": "none",
+      "region_name": "Dzungaria"
     },
     {
       "id": "urdzhar",
@@ -26987,7 +26999,6 @@
         75.4,
         45.6
       ],
-      "region": "chu-talas",
       "districts": [
         "9891525B86925875973875",
         "9891525B73915717472079",
@@ -27284,7 +27295,8 @@
         "92254566B67186126103124",
         "92254566B95692459438099",
         "92254566B35271705363117"
-      ]
+      ],
+      "region": "osh"
     },
     {
       "id": "issyk-kul",
@@ -33013,8 +33025,7 @@
         5.8277,
         51.0047
       ],
-      "region": "guelders",
-      "region_name": "Guelders and Limburg",
+      "region": "liege",
       "owner": "hre",
       "districts": [
         "6326949B53909920900869",
@@ -33159,8 +33170,6 @@
     {
       "id": "finnmarksvidda",
       "name": "Finnmarksvidda",
-      "region": "sapmi",
-      "region_name": "Sápmi",
       "owner": "none",
       "at": [
         29.4913,
@@ -33344,8 +33353,6 @@
         "60131773B5489538040587",
         "60131773B23239720560539"
       ],
-      "region": "balochistan",
-      "region_name": "Balochistan",
       "owner": "none"
     },
     {
@@ -34205,7 +34212,7 @@
         "60131773B17299889022075",
         "60131773B15772684086405"
       ],
-      "region": "pashtun-hills"
+      "region": "potohar-prov"
     },
     {
       "id": "dera-ismail-khan",
@@ -34849,7 +34856,8 @@
         "97123803B23237357317037",
         "97123803B75984633326845",
         "97123803B35658247686923"
-      ]
+      ],
+      "region": "royal-prussia"
     }
   ],
   "POL-3140": [
@@ -38762,8 +38770,7 @@
         "50074027B72625958167548",
         "50074027B20110747351222"
       ],
-      "region": "upper-oka",
-      "region_name": "Upper Oka"
+      "region": "muscovy"
     },
     {
       "id": "kaluga",
@@ -38778,8 +38785,7 @@
         "50074027B50735791430679",
         "50074027B2892628221094"
       ],
-      "region": "upper-oka",
-      "region_name": "Upper Oka"
+      "region": "muscovy"
     },
     {
       "id": "kozelsk",
@@ -38870,9 +38876,7 @@
         "50074027B32449678742282",
         "50074027B97793723887224",
         "50074027B82795249676876"
-      ],
-      "region": "voronezh-steppe",
-      "region_name": "Voronezh Steppe"
+      ]
     }
   ],
   "RUS-2363": [
@@ -38893,7 +38897,8 @@
         "50074027B4109205398278",
         "50074027B92054036106311",
         "50074027B55232682824043"
-      ]
+      ],
+      "region": "tambov-steppe"
     },
     {
       "id": "yelets",
@@ -39136,7 +39141,8 @@
         "50074027B2569930763183",
         "50074027B88897948274968",
         "50074027B96977469246759"
-      ]
+      ],
+      "region": "upper-oka"
     },
     {
       "id": "livny",
@@ -39220,7 +39226,9 @@
         "50074027B36318854676634",
         "50074027B54706574675580",
         "50074027B33024478162838"
-      ]
+      ],
+      "region": "don-steppe",
+      "region_name": "Don Steppe"
     },
     {
       "id": "remontnoe",
@@ -39229,8 +39237,7 @@
         43.5,
         46.8
       ],
-      "region": "astrakhan",
-      "region_name": "Astrakhan",
+      "region": "volga-steppe",
       "owner": "great-horde",
       "districts": [
         "50074027B38321108376859",
@@ -39297,7 +39304,8 @@
         "50074027B81825421899732",
         "50074027B3712621076023",
         "50074027B37042575240117"
-      ]
+      ],
+      "region": "muscovy"
     },
     {
       "id": "tula",
@@ -39339,9 +39347,7 @@
         "50074027B97726544276204",
         "50074027B96436280638251",
         "50074027B43424705439755"
-      ],
-      "region": "novosil",
-      "region_name": "Novosil and Odoev"
+      ]
     },
     {
       "id": "skopin",
@@ -39373,7 +39379,8 @@
         "50074027B44154738908147",
         "50074027B66955592022274",
         "50074027B4882309977182"
-      ]
+      ],
+      "region": "volga-steppe"
     },
     {
       "id": "uryupinsk",
@@ -39500,7 +39507,8 @@
         "50074027B86997164394113",
         "50074027B23655919603928",
         "50074027B59167521890578"
-      ]
+      ],
+      "region": "seversk"
     }
   ],
   "RUS-2371": [
@@ -39739,8 +39747,7 @@
         "50074027B10047375179422",
         "50074027B24654117261804"
       ],
-      "region": "mordovia",
-      "region_name": "Mordovia"
+      "region": "kazan"
     },
     {
       "id": "penza",
@@ -39921,9 +39928,7 @@
         "50074027B11280571906421",
         "50074027B63245115489451",
         "50074027B61355742422522"
-      ],
-      "region": "ryazan",
-      "region_name": "Ryazan"
+      ]
     }
   ],
   "RUS-2376": [
@@ -40383,8 +40388,6 @@
         47,
         48.28
       ],
-      "region": "volga-steppe",
-      "region_name": "Volga Steppe",
       "owner": "none",
       "districts": [
         "50074027B81882539182238",
@@ -40527,7 +40530,8 @@
         "50074027B18672352117044",
         "50074027B94750114415436",
         "50074027B16822435870965"
-      ]
+      ],
+      "region": "kazan"
     },
     {
       "id": "samara",
@@ -40594,8 +40598,7 @@
       "districts": [
         "50074027B27498645809538"
       ],
-      "region": "mordovia",
-      "region_name": "Mordovia"
+      "region": "kazan"
     }
   ],
   "RUS-2393": [
@@ -40768,9 +40771,7 @@
       ],
       "districts": [
         "50074027B7558433719033"
-      ],
-      "region": "volga-steppe",
-      "region_name": "Volga Steppe"
+      ]
     }
   ],
   "RUS-2395": [
@@ -40879,7 +40880,8 @@
       "at": [
         64.9,
         63.9
-      ]
+      ],
+      "region": "sibir"
     }
   ],
   "RUS-2398": [
@@ -40941,8 +40943,7 @@
         45.9,
         43.7
       ],
-      "region": "terek",
-      "region_name": "Terek and Kuma",
+      "region": "astrakhan",
       "owner": "great-horde",
       "districts": [
         "50074027B51311162419153",
@@ -40958,8 +40959,7 @@
         46.9,
         44.1
       ],
-      "region": "terek",
-      "region_name": "Terek and Kuma",
+      "region": "astrakhan",
       "owner": "great-horde",
       "districts": [
         "50074027B94455479493874",
@@ -42598,9 +42598,7 @@
       ],
       "districts": [
         "27442178B6640625460328"
-      ],
-      "region": "ruha",
-      "region_name": "Ruha"
+      ]
     },
     {
       "id": "aleppo",
@@ -42733,8 +42731,6 @@
       "districts": [
         "27442178B13029247631939"
       ],
-      "region": "raqqa",
-      "region_name": "Raqqa",
       "owner": "mamluks"
     }
   ],
@@ -42866,7 +42862,6 @@
         73.45,
         38.17
       ],
-      "region": "tian-shan",
       "districts": [
         "16282066B16686410577714"
       ]
@@ -44743,8 +44738,7 @@
         "54988432B57660440186005",
         "54988432B75263721717029"
       ],
-      "region": "malatya",
-      "region_name": "Malatya"
+      "region": "hisn-mansur"
     }
   ],
   "TUR-2285": [
@@ -45642,8 +45636,7 @@
       "districts": [
         "54988432B22127329253106"
       ],
-      "region": "erzurum",
-      "region_name": "Erzurum"
+      "region": "trabzon"
     },
     {
       "id": "oltisi",
@@ -46552,8 +46545,7 @@
       "districts": [
         "54988432B91196125429368"
       ],
-      "region": "ruha",
-      "region_name": "Ruha"
+      "region": "aleppo"
     },
     {
       "id": "viransehir",
@@ -46838,8 +46830,7 @@
         "54988432B54705083603952",
         "54988432B91755987711190"
       ],
-      "region": "kars",
-      "region_name": "Kars"
+      "region": "tao-klarjeti"
     },
     {
       "id": "shuregel",
@@ -47443,8 +47434,6 @@
         27,
         49.42
       ],
-      "region": "bratslav",
-      "region_name": "Bratslav",
       "owner": "lithuania",
       "districts": [
         "74538382B5461763089897",
@@ -47568,7 +47557,8 @@
       "at": [
         24.4,
         51.3
-      ]
+      ],
+      "region": "lublin"
     }
   ],
   "UKR-319": [
@@ -48075,7 +48065,8 @@
       "at": [
         35.15,
         47.85
-      ]
+      ],
+      "region": "crimea"
     },
     {
       "id": "melitopol",
@@ -48089,7 +48080,8 @@
           36.8,
           46.75
         ]
-      ]
+      ],
+      "region": "crimea"
     }
   ],
   "UKR-4827": [
@@ -48112,7 +48104,8 @@
         "74538382B87705908812983",
         "74538382B43795583594371",
         "74538382B36897928857836"
-      ]
+      ],
+      "region": "crimea"
     },
     {
       "id": "henichesk",
@@ -48131,7 +48124,8 @@
         "74538382B42205538030067",
         "74538382B62779126534418",
         "74538382B33781793273381"
-      ]
+      ],
+      "region": "crimea"
     },
     {
       "id": "beryslav",
@@ -49040,7 +49034,8 @@
       "at": [
         65.6,
         40.55
-      ]
+      ],
+      "region": "ustyurt"
     }
   ],
   "UZB-361": [

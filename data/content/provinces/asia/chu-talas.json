@@ -6,76 +6,6 @@
   "capital": "zhambyl",
   "counties": [
     {
-      "id": "balkhash-shore",
-      "name": "Balkhash Shore",
-      "terrain": "desert",
-      "seat": [
-        75.4,
-        45.7
-      ],
-      "pop": 29300,
-      "slots": 7,
-      "resources": [
-        {
-          "id": "livestock",
-          "richness": 3
-        },
-        {
-          "id": "fish",
-          "richness": 3
-        },
-        {
-          "id": "grain",
-          "richness": 2
-        }
-      ]
-    },
-    {
-      "id": "chuy",
-      "name": "Chuy",
-      "terrain": "plains",
-      "seat": [
-        75.25,
-        42.75
-      ],
-      "pop": 68500,
-      "slots": 8,
-      "resources": [
-        {
-          "id": "grain",
-          "richness": 4
-        },
-        {
-          "id": "livestock",
-          "richness": 3
-        },
-        {
-          "id": "silk",
-          "richness": 2
-        },
-        {
-          "id": "horses",
-          "richness": 2
-        },
-        {
-          "id": "fruit",
-          "richness": 2
-        }
-      ],
-      "landmarks": [
-        {
-          "id": "burana-tower",
-          "name": "Burana Tower",
-          "kind": "built",
-          "lonLat": [
-            75.25,
-            42.74
-          ],
-          "note": "Minaret of Balasagun"
-        }
-      ]
-    },
-    {
       "id": "moiynkum",
       "name": "Moiynkum",
       "terrain": "plains",
@@ -111,18 +41,6 @@
           "richness": 2
         }
       ]
-    },
-    {
-      "id": "talas",
-      "name": "Talas",
-      "terrain": "mountains",
-      "seat": [
-        71.8,
-        42.49
-      ],
-      "pop": 2000,
-      "slots": 3,
-      "resources": []
     },
     {
       "id": "zhambyl",
