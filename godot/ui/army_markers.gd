@@ -105,7 +105,7 @@ func _where(i: int) -> Vector2:
 ## A map point on screen, on the ground, taking the copy of the map nearest the camera; null if behind it.
 func _screen(point: Vector2):
 	point.x = cam.focus.x + wrapf(point.x - cam.focus.x, -map.width / 2.0, map.width / 2.0)
-	var ground := terrain.heights.surface_at(posmod(point.x, map.width), point.y) * height_scale if terrain else 0.0
+	var ground := terrain.relief.surface_at(posmod(point.x, map.width), point.y) * height_scale if terrain else 0.0
 	var world := Vector3(point.x, ground, point.y)
 	if cam.is_position_behind(world):
 		return null

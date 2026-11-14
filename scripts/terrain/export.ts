@@ -8,6 +8,10 @@
 //                  the pixel before it in its row (the first of a row as it is): land's height, 0 at sea, and a lake's
 //                  surface over the whole lake. Near the shore the land is eased down to the water it meets, so the
 //                  drawn shore (where the coast field crosses 0) lies at the water's edge.
+//   relief.i16.zst the ground as Godot raises it, packed as the heights, at half the map's size: the heights smoothed
+//                  until their slopes are gentle, high ground pressed down, and level along every shore (the land
+//                  within two pixels of the water lies at the water's level), so that coasts, lakes, borders and
+//                  rivers keep their shapes on it.
 //   depth.webp     a quarter of the map's size: the sea's depth, as 255 x sqrt(metres / MAX_DEPTH_M) (grey).
 //   ground.webp    the land's colors from space: NASA's Blue Marble Next Generation for July 2004 (Reto Stöckli,
 //                  NASA Earth Observatory; public domain), without its water (today's reservoirs and shrunken lakes
@@ -178,6 +182,81 @@ for (let i = 0; i < W * H; i++) {
     seaDepth[i] = Math.max(-e, SHORE_RISE_M * Math.max(0.1, -d));
   }
 }
+
+// --- Relief ------------------------------------------------------------------------------------------------------
+
+// The ground Godot raises: the heights smoothed, so that slopes are gentle and nothing drawn on them is pulled out of
+// shape, and level at the water: the land within RELIEF_SHORE_PX of a shore lies at its water's level and rises from
+// there to the smoothed heights over RELIEF_EASE_PX. High ground is pressed down (relieved), so that hills show
+// beside the Alps and the Alps beside Tibet: a height h stands as RELIEF_KNEE_M x (1 - exp(-h / RELIEF_KNEE_M)),
+// 850 m for 1,000, 1,900 for 3,000, 2,400 for 5,000. Half the map's size, which is finer than anything left in it.
+const RELIEF_SIGMA_PX = 2.5;
+const RELIEF_KNEE_M = 3000;
+const RELIEF_SHORE_PX = 2;
+const RELIEF_EASE_PX = 8;
+/** Map pixels a cell of the relief. */
+const RELIEF_CELL = 2;
+
+/** A Gaussian blur of `src` (wrapping east-west), each value weighed by `weight` (all 1 without it). */
+function blur(src: Float32Array, sigma: number, weight?: Uint8Array): Float32Array {
+  const radius = Math.ceil(3 * sigma);
+  const kernel = Float64Array.from({ length: 2 * radius + 1 }, (_, k) => Math.exp(-((k - radius) ** 2) / (2 * sigma * sigma)));
+  const total = kernel.reduce((a, b) => a + b, 0);
+  for (let k = 0; k < kernel.length; k++) kernel[k] = kernel[k]! / total;
+  const rows = new Float32Array(W * H);
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      let sum = 0;
+      for (let k = -radius; k <= radius; k++) {
+        const j = y * W + ((x + k + W) % W);
+        sum += kernel[k + radius]! * (weight ? weight[j]! * src[j]! : src[j]!);
+      }
+      rows[y * W + x] = sum;
+    }
+  }
+  const out = new Float32Array(W * H);
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      let sum = 0;
+      for (let k = -radius; k <= radius; k++) sum += kernel[k + radius]! * rows[Math.max(0, Math.min(H - 1, y + k)) * W + x]!;
+      out[y * W + x] = sum;
+    }
+  }
+  return out;
+}
+
+t0 = performance.now();
+const surface = new Float32Array(W * H);
+for (let i = 0; i < W * H; i++) surface[i] = RELIEF_KNEE_M * (1 - Math.exp(-Math.max(height[i]!, 0) / RELIEF_KNEE_M));
+const wet = new Uint8Array(W * H);
+for (let i = 0; i < W * H; i++) wet[i] = ids[i] === 0 ? 1 : 0;
+const smooth = blur(surface, RELIEF_SIGMA_PX);
+// The level of the waters near each pixel: their levels' mean, the nearer the heavier, so that between two waters of
+// different levels the ground passes from one to the other without a step.
+const waterLevels = blur(surface, RELIEF_EASE_PX / 3, wet);
+const waterShare = blur(Float32Array.from(wet), RELIEF_EASE_PX / 3);
+const relief = new Float32Array(W * H);
+for (let i = 0; i < W * H; i++) {
+  const d = coast(i);
+  if (wet[i]) relief[i] = surface[i]!;
+  else if (d >= RELIEF_EASE_PX || waterShare[i]! < 1e-6) relief[i] = smooth[i]!;
+  else {
+    const near = waterLevels[i]! / waterShare[i]!;
+    relief[i] = near + (smooth[i]! - near) * smoothstep(RELIEF_SHORE_PX, RELIEF_EASE_PX, d);
+  }
+}
+const [RW, RH] = [W / RELIEF_CELL, H / RELIEF_CELL];
+const reliefOut = new Int16Array(RW * RH);
+for (let y = 0; y < RH; y++) {
+  for (let x = 0; x < RW; x++) {
+    let sum = 0;
+    for (let j = 0; j < RELIEF_CELL; j++) for (let i = 0; i < RELIEF_CELL; i++) sum += relief[(RELIEF_CELL * y + j) * W + RELIEF_CELL * x + i]!;
+    reliefOut[y * RW + x] = Math.round(sum / (RELIEF_CELL * RELIEF_CELL));
+  }
+}
+for (let y = 0; y < RH; y++) for (let x = RW - 1; x > 0; x--) reliefOut[y * RW + x] = reliefOut[y * RW + x]! - reliefOut[y * RW + x - 1]!;
+time("relief smoothed", t0);
+
 // Rows as differences, which pack far smaller.
 for (let y = 0; y < H; y++) for (let x = W - 1; x > 0; x--) height[y * W + x] = height[y * W + x]! - height[y * W + x - 1]!;
 // The depth at a quarter size: the mean over each 4 x 4 block's sea.
@@ -264,6 +343,8 @@ for (let i = 0; i < coverMean.length; i++) coverOut[i] = Math.round(coverMean[i]
 mkdirSync(OUT, { recursive: true });
 const heightPacked = zstdCompressSync(Buffer.from(height.buffer), { params: { [constants.ZSTD_c_compressionLevel]: 19 } });
 writeFileSync(join(OUT, "height.i16.zst"), heightPacked);
+const reliefPacked = zstdCompressSync(Buffer.from(reliefOut.buffer), { params: { [constants.ZSTD_c_compressionLevel]: 19 } });
+writeFileSync(join(OUT, "relief.i16.zst"), reliefPacked);
 const depthFile = await sharp(depth, { raw: { width: W / 4, height: H / 4, channels: 1 } }).webp({ quality: 90 }).toBuffer();
 writeFileSync(join(OUT, "depth.webp"), depthFile);
 const groundFile = await sharp(ground, { raw: { width: W, height: H, channels: 3 } }).webp({ quality: 85 }).toBuffer();

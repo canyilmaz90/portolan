@@ -3,6 +3,8 @@
 // rises from it as the camera comes close (fade). Lit as the terrain is, softly from the north-west.
 shader_type spatial;
 render_mode unshaded, world_vertex_coords, cull_back;
+// Marked in the stencil, so that the bands along the borders (band.gdshader) are not painted over them.
+stencil_mode write, compare_always, 2;
 
 #include "res://map/terrain.gdshaderinc"
 

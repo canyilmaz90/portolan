@@ -18,10 +18,13 @@
 //
 // The pieces overlap (inside a sharp turn, around a junction, across a narrow neck of land), and one side's piece can
 // lie over the other side's land. Each pixel keeps the piece nearest its border: DEPTH is set from the distance to
-// the border, the realm's band always in front of a subject's own. A side with no band is still drawn, unseen, to
-// keep its land from the other side's pieces.
+// the border alone, the realm's band always in front of a subject's own. A side with no band is still drawn, unseen,
+// to keep its land from the other side's pieces. So the ground never hides a band, however it rises between the
+// bands' vertices and the terrain's (as it never hides a line or a river); what stands on the ground (houses,
+// soldiers) marks its pixels in the stencil, and the bands keep off them.
 shader_type spatial;
 render_mode unshaded, cull_disabled, fog_disabled, depth_draw_always, blend_mix;
+stencil_mode read, compare_not_equal, 2;
 
 #include "res://map/map.gdshaderinc"
 #include "res://map/terrain.gdshaderinc"
@@ -44,8 +47,6 @@ uniform float rim_dark = 0.15;
 // The flat political map's bands, in screen pixels.
 uniform float political_band = 4.5;
 uniform float selected_band = 7.0;
-// How much nearer than the ground the bands are drawn, in depth, at most.
-uniform float lift = 2.4e-5;
 
 // Map pixels from the border, positive on the plus side; map pixels a screen pixel; the width all bands here are
 // measured in (map pixels).
@@ -195,6 +196,7 @@ void fragment() {
 	band.a *= smoothstep(-0.5, 0.5, shore / max(fwidth(shore), 1e-4));
 	ALBEDO = band.rgb;
 	ALPHA = band.a;
-	// Nearest its border in front; a realm's band (from 0) in front of the bands inside it (from ends.w).
-	DEPTH = FRAGCOORD.z + lift * (1.0 - 0.4 * clamp((ends.w + off) / max(unit, 1e-5), 0.0, 2.5));
+	// Nearest its border in front; a realm's band (from 0) in front of the bands inside it (from ends.w). The depths
+	// are the bands' own, nearer than anything on the map (1 is the near plane, and the ground lies far beyond 0.5).
+	DEPTH = 0.5 + 0.4 * (1.0 - 0.4 * clamp((ends.w + off) / max(unit, 1e-5), 0.0, 2.5));
 }

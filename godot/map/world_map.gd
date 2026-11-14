@@ -182,7 +182,7 @@ func set_ground(terrain: Terrain) -> void:
 	var image := Image.create_from_data(width, height, false, Image.FORMAT_RG8, ids)
 	terrain.material.set_shader_parameter("county_ids", ImageTexture.create_from_image(image))
 	for kind in ["lines", "bands", "rivers"]:
-		_materials[kind].set_shader_parameter("height_map", terrain.height_texture)
+		_materials[kind].set_shader_parameter("relief_map", terrain.relief_texture)
 		_materials[kind].set_shader_parameter("map_size", Vector2(width, height))
 	_materials.rivers.set_shader_parameter("noise_map", terrain.noise_texture)
 	_materials.rivers.set_shader_parameter("depth_map", terrain.depth_texture)

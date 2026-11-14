@@ -27,10 +27,10 @@ var houses := 0
 var _meshes := {}
 
 
-func build(map: WorldMap, sim: SimHost, heights_texture: Texture2D) -> void:
+func build(map: WorldMap, sim: SimHost, relief_texture: Texture2D) -> void:
 	material = ShaderMaterial.new()
 	material.shader = load("res://map/settlements.gdshader")
-	material.set_shader_parameter("height_map", heights_texture)
+	material.set_shader_parameter("relief_map", relief_texture)
 	material.set_shader_parameter("map_size", Vector2(map.width, map.height))
 	for model in HOUSES + [WALL, KEEP]:
 		_meshes[model] = load("res://map/models/%s.res" % model)

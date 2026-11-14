@@ -58,7 +58,7 @@ func _draw() -> void:
 		point.x = cam.focus.x + wrapf(point.x - cam.focus.x, -map.width / 2.0, map.width / 2.0)
 		if not view.has_point(point):
 			continue
-		var ground := terrain.heights.surface_at(posmod(point.x, map.width), point.y) * height_scale
+		var ground := terrain.relief.surface_at(posmod(point.x, map.width), point.y) * height_scale
 		var world := Vector3(point.x, ground, point.y)
 		if cam.is_position_behind(world):
 			continue

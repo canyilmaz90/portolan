@@ -17,10 +17,12 @@ extends Node3D
 
 ## Days per second at each speed.
 const SPEEDS := [1, 3, 10, 30, 100]
-## World units a metre the ground stands: none. The map is flat in every mode, so borders, bands, rivers, lakes and
-## towns lie true to their shapes from any angle; the terrain shows its relief by light and shade alone
-## (terrain.gdshader).
-const RELIEF_SCALE := 0.0
+## World units a metre of the relief the terrain's ground stands: a map pixel is about 4.9 km at the equator, so low
+## hills stand some 17 times taller than life, and high ground less (the relief presses it down). It is the smoothed
+## relief that is raised (terrain.gdshaderinc), gently and level along every shore, so borders, bands, rivers, lakes
+## and towns keep their shapes on it; the fine heights only shade the ground. The political and resources maps stay
+## flat.
+const RELIEF_SCALE := 0.0035
 const BATCH := 500
 const CONTENT := "res://data/content.bin"
 ## The nation played at the start (the side panel's button plays another, or watches); `-- --watch` starts watching.
@@ -111,7 +113,7 @@ func _ready() -> void:
 	terrain.load_terrain(Vector2(map.width, map.height), map.lat_top)
 	terrain_ms = Time.get_ticks_msec() - terrain_start
 	map.set_ground(terrain)
-	cam.heights = terrain.heights
+	cam.heights = terrain.relief
 	cam.map_size = Vector2(map.width, map.height)
 	cam.look_at_map(map.project(18.0, 46.0), 1800.0)
 	# The world of 1490 stands behind the menu, paused, until a game begins.
@@ -122,7 +124,7 @@ func _ready() -> void:
 	map.set_overlords(sim.overlords())
 	Banners.setup(sim.flags())
 	var settlements_start := Time.get_ticks_msec()
-	settlements.build(map, sim, terrain.height_texture)
+	settlements.build(map, sim, terrain.relief_texture)
 	add_child(settlements)
 	print("settlements: %d models placed in %d ms" % [settlements.houses, Time.get_ticks_msec() - settlements_start])
 	markers.map = map
@@ -132,12 +134,12 @@ func _ready() -> void:
 	$Hud.add_child(markers)
 	$Hud.move_child(markers, 0)
 	_setup_resources()
-	army_figures.build(map, markers, terrain.height_texture)
+	army_figures.build(map, markers, terrain.relief_texture)
 	add_child(army_figures)
 	_update_field()
 
 	var names_start := Time.get_ticks_msec()
-	names.setup(map, terrain.height_texture)
+	names.setup(map, terrain.relief_texture)
 	var realms := {}
 	for h in range(1, map.holders.size() + 1):
 		realms[h] = map.holders[h - 1].name
@@ -691,7 +693,7 @@ func _set_mode(new_mode: WorldMap.Mode) -> void:
 ## Shows the terrain or the flat maps, and what stands on them, for where the camera is.
 func _update_view() -> void:
 	var flat := WorldMap.is_flat(mode)
-	var scale := RELIEF_SCALE
+	var scale := 0.0 if flat else RELIEF_SCALE
 	terrain.visible = not flat
 	terrain.set_height_scale(scale)
 	names.set_view(cam.height, scale)

@@ -60,7 +60,7 @@ mod tests {
                 if (100.0..160.0).contains(&x) { (1500.0 + 1500.0 * (x * 0.4).sin()) as i16 } else { 100 }
             })
             .collect();
-        let field = HeightField { width: w, height: h, metres };
+        let field = HeightField { width: w, height: h, cell: 1.0, metres };
         let list = hills(&field, 8.0, 1);
         assert!(list.len() > 20, "{} hills", list.len());
         // On the ridge, or within half a spacing of it, where the ridge is in sight.

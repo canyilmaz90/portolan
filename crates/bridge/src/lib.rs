@@ -1277,10 +1277,11 @@ struct Heights {
 
 #[godot_api]
 impl Heights {
-    /// Reads data/terrain/height.i16.zst after zstd. Returns what went wrong, or "".
+    /// Reads data/terrain/height.i16.zst or relief.i16.zst after zstd: `width` x `height` cells of `cell` map pixels.
+    /// Returns what went wrong, or "".
     #[func]
-    fn load(&mut self, bytes: PackedByteArray, width: i32, height: i32) -> GString {
-        match portolan_mapmesh::HeightField::from_row_deltas(bytes.as_slice(), width as usize, height as usize) {
+    fn load(&mut self, bytes: PackedByteArray, width: i32, height: i32, cell: f32) -> GString {
+        match portolan_mapmesh::HeightField::from_row_deltas(bytes.as_slice(), width as usize, height as usize, cell) {
             Ok(field) => {
                 self.field = Some(field);
                 GString::new()

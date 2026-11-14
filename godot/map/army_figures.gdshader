@@ -3,6 +3,8 @@
 // comes close (fade), and bobs while its army marches (custom alpha 1 or more; its hundredths stagger the steps).
 shader_type spatial;
 render_mode unshaded, world_vertex_coords, cull_disabled;
+// Marked in the stencil, so that the bands along the borders (band.gdshader) are not painted over them.
+stencil_mode write, compare_always, 2;
 
 #include "res://map/terrain.gdshaderinc"
 

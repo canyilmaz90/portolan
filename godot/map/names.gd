@@ -57,7 +57,7 @@ var _ts: TextServer
 var _mode := WorldMap.Mode.TERRAIN
 
 
-func setup(map: WorldMap, height_texture: Texture2D) -> void:
+func setup(map: WorldMap, relief_texture: Texture2D) -> void:
 	_ts = TextServerManager.get_primary_interface()
 	for kind in Kind.values():
 		_quads[kind] = {}
@@ -80,7 +80,7 @@ func setup(map: WorldMap, height_texture: Texture2D) -> void:
 		_fonts[kind] = font
 		var material := ShaderMaterial.new()
 		material.shader = preload("res://map/label.gdshader")
-		material.set_shader_parameter("height_map", height_texture)
+		material.set_shader_parameter("relief_map", relief_texture)
 		material.set_shader_parameter("map_size", Vector2(map.width, map.height))
 		material.set_shader_parameter("pixel_range", float(MSDF_RANGE))
 		material.set_shader_parameter("min_px", style.min_px)

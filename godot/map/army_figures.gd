@@ -25,12 +25,12 @@ var material: ShaderMaterial
 var _multimeshes: Array[MultiMesh] = []
 
 
-func build(world_map: WorldMap, army_markers: ArmyMarkers, heights_texture: Texture2D) -> void:
+func build(world_map: WorldMap, army_markers: ArmyMarkers, relief_texture: Texture2D) -> void:
 	map = world_map
 	markers = army_markers
 	material = ShaderMaterial.new()
 	material.shader = load("res://map/army_figures.gdshader")
-	material.set_shader_parameter("height_map", heights_texture)
+	material.set_shader_parameter("relief_map", relief_texture)
 	material.set_shader_parameter("map_size", Vector2(map.width, map.height))
 	for kind in Kind.values():
 		var multimesh := MultiMesh.new()
