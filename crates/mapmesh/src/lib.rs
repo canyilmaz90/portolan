@@ -14,6 +14,7 @@ mod noise;
 mod ports;
 mod rivers;
 mod shapes;
+mod towns;
 mod water;
 
 pub use build::{Mesh, Shore, Tile, borders, build, shores, smooth_borders};
@@ -24,3 +25,4 @@ pub use noise::tiling_noise;
 pub use ports::{CoastField, Port, PortName};
 pub use rivers::{River, build_rivers, parse_rivers};
 pub use shapes::{Shape, Shapes, parse};
+pub use towns::{Ground as TownGround, Kind as TownKind, Piece as TownPiece, Site as TownSite, Town, buildings, town};

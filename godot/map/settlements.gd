@@ -6,6 +6,10 @@ extends Node3D
 ## middle. Houses are drawn many times life size, as the reference pictures draw them, and only up close (CLOSE_UP_TO). The map is cut
 ## into square blocks, each drawn as one MultiMesh per model, so the camera's view leaves out the rest and each block
 ## takes the simpler versions of its models from afar.
+##
+## On trial in one region (TRIAL): towns that belong to the land (crates/mapmesh's towns, through the bridge): many
+## small buildings on lots along streets, grown over the flat ground of their county in an outline of their own,
+## inside walls that follow it, on ground they have cleared (town_ground.gdshader), with trees among and around them.
 
 ## The models, by how big a house is, smallest first; the walls' and the keep's.
 const HOUSES := ["cottage", "cottage-long", "house", "townhouse", "merchant", "hall", "manor"]
@@ -22,30 +26,94 @@ const DETAIL := 0.05
 ## Camera heights over which settlements fade out.
 const CLOSE_UP_TO := [260.0, 380.0]
 
+## The region where the new towns are tried: longitudes and latitudes (northern Italy, from the Alps to the
+## Apennines).
+const TRIAL := Rect2(6.6, 43.9, 7.2, 3.3)
+
 var material: ShaderMaterial
+## The ground the new towns have cleared.
+var ground_material: ShaderMaterial
 var houses := 0
 var _meshes := {}
 
 
-func build(map: WorldMap, sim: SimHost, relief_texture: Texture2D) -> void:
+func build(map: WorldMap, sim: SimHost, terrain: Terrain) -> void:
 	material = ShaderMaterial.new()
 	material.shader = load("res://map/settlements.gdshader")
-	material.set_shader_parameter("relief_map", relief_texture)
+	material.set_shader_parameter("relief_map", terrain.relief_texture)
 	material.set_shader_parameter("map_size", Vector2(map.width, map.height))
+	ground_material = ShaderMaterial.new()
+	ground_material.shader = load("res://map/town_ground.gdshader")
+	ground_material.set_shader_parameter("relief_map", terrain.relief_texture)
+	ground_material.set_shader_parameter("height_map", terrain.height_texture)
+	ground_material.set_shader_parameter("coast_map", terrain.coast_texture)
+	ground_material.set_shader_parameter("noise_map", terrain.noise_texture)
+	ground_material.set_shader_parameter("map_size", Vector2(map.width, map.height))
 	for model in HOUSES + [WALL, KEEP]:
 		_meshes[model] = load("res://map/models/%s.res" % model)
+	var town_models := TownModels.build()
+	for kind in town_models.size():
+		_meshes[kind] = town_models[kind]
 	var seats: PackedVector2Array = sim.seats().seat
+	var ports: PackedVector2Array = sim.seats().port
 	var sizes := sim.county_sizes()
 	var pops: PackedInt32Array = sizes.pop
 	var walls: PackedInt32Array = sizes.walls
 	# Instances by block and model: [Transform3D, roof Color] lists.
 	var blocks := {}
+	# The new towns' sites (seven floats each, as the bridge takes them) and their counties.
+	var sites := PackedFloat32Array()
+	var trial: Array[int] = []
 	for i in pops.size():
 		var at := map.project(seats[i].x, seats[i].y)
+		if TRIAL.has_point(seats[i]):
+			sites.append_array([at.x, at.y, i + 1, pops[i], walls[i], 0.0 if is_nan(ports[i].x) else 1.0, i])
+			trial.append(i)
+			continue
 		var key := Vector2i(floori(at.x / BLOCK), floori(at.y / BLOCK))
 		if not blocks.has(key):
 			blocks[key] = {}
 		_settlement(blocks[key], map, at, i + 1, pops[i], walls[i], _roof(seats[i]), i)
+	var towns := MapMeshes.towns(map.ids, terrain.coast_bytes, map.width, map.height, Terrain.COAST_ZERO, Terrain.COAST_STEPS, terrain.heights, sites)
+	# The cleared ground of each block's towns: [vertices, how much of a town each is, indices].
+	var grounds := {}
+	for t in towns.size():
+		var roof := _roof(seats[trial[t]])
+		var pieces: PackedFloat32Array = towns[t].pieces
+		for k in range(0, pieces.size(), 8):
+			var at := Vector3(pieces[k + 1], 0.0, pieces[k + 2])
+			var key := Vector2i(floori(at.x / BLOCK), floori(at.z / BLOCK))
+			if not blocks.has(key):
+				blocks[key] = {}
+			var basis := Basis(Vector3.UP, -pieces[k + 3]) * Basis.from_scale(Vector3(pieces[k + 4], pieces[k + 5], pieces[k + 6]))
+			_add(blocks[key], int(pieces[k]), Transform3D(basis, at), Color(roof.r, roof.g, roof.b, pieces[k + 7]))
+		var ground: PackedFloat32Array = towns[t].ground
+		if ground.is_empty():
+			continue
+		var block := Vector2i(floori(ground[0] / BLOCK), floori(ground[1] / BLOCK))
+		if not grounds.has(block):
+			grounds[block] = [PackedVector3Array(), PackedVector2Array(), PackedInt32Array()]
+		var first: int = grounds[block][0].size()
+		for k in range(0, ground.size(), 3):
+			grounds[block][0].append(Vector3(ground[k], 0.0, ground[k + 1]))
+			grounds[block][1].append(Vector2(ground[k + 2], 0.0))
+		for index in towns[t].indices:
+			grounds[block][2].append(first + index)
+	for block in grounds:
+		var arrays := []
+		arrays.resize(Mesh.ARRAY_MAX)
+		arrays[Mesh.ARRAY_VERTEX] = grounds[block][0]
+		arrays[Mesh.ARRAY_TEX_UV] = grounds[block][1]
+		arrays[Mesh.ARRAY_INDEX] = grounds[block][2]
+		var mesh := ArrayMesh.new()
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		var instance := MeshInstance3D.new()
+		instance.mesh = mesh
+		instance.material_override = ground_material
+		instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var aabb := mesh.get_aabb()
+		instance.custom_aabb = AABB(aabb.position - Vector3(0, 10, 0), aabb.size + Vector3(0, 60, 0))
+		add_child(instance)
 	for key in blocks:
 		for model in blocks[key]:
 			var list: Array = blocks[key][model]
@@ -111,7 +179,7 @@ func _settlement(block: Dictionary, map: WorldMap, at: Vector2, county: int, pop
 			_add(block, KEEP, Transform3D(tangent.scaled(Vector3.ONE * SCALE * 0.8), Vector3(p.x, 0.0, p.y)), roof)
 
 
-func _add(block: Dictionary, model: String, where: Transform3D, roof: Color) -> void:
+func _add(block: Dictionary, model: Variant, where: Transform3D, roof: Color) -> void:
 	if not block.has(model):
 		block[model] = []
 	block[model].append([where, roof])
@@ -143,3 +211,5 @@ func set_view(camera_height: float, height_scale: float, chart: bool) -> void:
 	if visible:
 		material.set_shader_parameter("height_scale", height_scale)
 		material.set_shader_parameter("fade", fade)
+		ground_material.set_shader_parameter("height_scale", height_scale)
+		ground_material.set_shader_parameter("fade", fade)

@@ -17,7 +17,8 @@ void vertex() {
 	vec3 origin = MODEL_MATRIX[3].xyz;
 	float ground = ground_height(origin.xz, 0.0);
 	VERTEX.y = ground + (VERTEX.y - origin.y) * fade;
-	tint = mix(COLOR.rgb, COLOR.rgb * INSTANCE_CUSTOM.rgb * 1.6, COLOR.a);
+	// The instance's shade (custom alpha, 0 to 1) tells neighbors apart: 1 is the color as it is.
+	tint = mix(COLOR.rgb, COLOR.rgb * INSTANCE_CUSTOM.rgb * 1.6, COLOR.a) * (0.8 + 0.2 * INSTANCE_CUSTOM.a);
 	world_normal = normalize(NORMAL);
 }
 

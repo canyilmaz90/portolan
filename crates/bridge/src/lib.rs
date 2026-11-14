@@ -1222,6 +1222,69 @@ impl MapMeshes {
         out
     }
 
+    /// The towns at `sites` (crates/mapmesh's towns), seven floats a site: x and z in map pixels, the county's
+    /// number, its people, its walls (0 to 3), 1 if it has a harbor and a seed. They stand on the county image (`ids`: county_ids.rg8), off the
+    /// water of the coast field (`coast`: coast.r8, `zero` + `steps` x the distance to the shore) and off steep
+    /// ground (`heights`). One dictionary a site: {pieces (eight floats a model: its kind, x, z, the angle its length
+    /// runs at, its size along its length, height and width, its shade), ground (three floats a vertex: x, z, and how
+    /// much of a town the ground is there), indices}.
+    #[func]
+    #[allow(clippy::too_many_arguments)]
+    fn towns(
+        ids: PackedByteArray,
+        coast: PackedByteArray,
+        width: i32,
+        height: i32,
+        zero: f32,
+        steps: f32,
+        heights: Gd<Heights>,
+        sites: PackedFloat32Array,
+    ) -> Array<VarDictionary> {
+        let (width, height) = (width as usize, height as usize);
+        let heights = heights.bind();
+        let Some(field) = &heights.field else { return Array::new() };
+        if ids.len() != width * height * 2 || coast.len() != width * height {
+            godot_error!("towns: the county image or the coast field isn't {width} x {height}");
+            return Array::new();
+        }
+        let ground = portolan_mapmesh::TownGround {
+            width,
+            height,
+            ids: ids.as_slice(),
+            coast: coast.as_slice(),
+            zero,
+            steps,
+            heights: field,
+        };
+        let mut out = Array::new();
+        for s in sites.as_slice().as_chunks::<7>().0 {
+            let site = portolan_mapmesh::TownSite {
+                at: [s[0], s[1]],
+                county: s[2] as u16,
+                pop: s[3] as u32,
+                walls: s[4] as u32,
+                port: s[5] > 0.5,
+                seed: s[6] as u32,
+            };
+            let town = portolan_mapmesh::town(&ground, &site);
+            let pieces: PackedFloat32Array = town
+                .pieces
+                .iter()
+                .flat_map(|p| {
+                    [p.kind as u8 as f32, p.at[0], p.at[1], p.angle, p.size[0], p.size[1], p.size[2], p.shade]
+                })
+                .collect();
+            let vertices: PackedFloat32Array = town.ground.iter().flatten().copied().collect();
+            let indices: PackedInt32Array = town.indices.iter().map(|&i| i as i32).collect();
+            out.push(&vdict! {
+                "pieces" => &pieces.to_variant(),
+                "ground" => &vertices.to_variant(),
+                "indices" => &indices.to_variant(),
+            });
+        }
+        out
+    }
+
     /// A `size` x `size` RGBA8 tile of four independent noises that repeat across its edges, for the terrain.
     #[func]
     fn noise(size: i32, seed: i32) -> PackedByteArray {
