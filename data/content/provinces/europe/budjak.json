@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "budjak",
   "name": "Budjak",
-  "holder": "moldavia",
+  "holder": "ottomans",
   "capital": "akkerman",
   "counties": [
     {

@@ -1,6 +1,6 @@
-//! Sim time: days since 1 January 1483 on a 365-day calendar with no leap years, so date math is integer math.
+//! Sim time: days since 1 January 1490 on a 365-day calendar with no leap years, so date math is integer math.
 
-pub const START_YEAR: u32 = 1483;
+pub const START_YEAR: u32 = 1490;
 pub const DAYS_PER_YEAR: u32 = 365;
 
 const MONTH_LENGTHS: [u32; 12] = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
@@ -40,7 +40,7 @@ pub fn is_first_of_year(days: u32) -> bool {
     days.is_multiple_of(DAYS_PER_YEAR)
 }
 
-/// For example "1 Feb 1483".
+/// For example "1 Feb 1490".
 pub fn format(days: u32) -> String {
     let d = date_of(days);
     format!("{} {} {}", d.day, MONTH_NAMES[d.month as usize - 1], d.year)
@@ -51,12 +51,12 @@ mod tests {
     use super::*;
 
     #[test]
-    fn counts_from_the_first_of_january_1483() {
-        assert_eq!(date_of(0), Date { year: 1483, month: 1, day: 1 });
-        assert_eq!(format(31), "1 Feb 1483");
-        assert_eq!(format(364), "31 Dec 1483");
-        assert_eq!(format(365), "1 Jan 1484");
-        assert_eq!(format(365 * 17 + 59), "1 Mar 1500");
+    fn counts_from_the_first_of_january_1490() {
+        assert_eq!(date_of(0), Date { year: 1490, month: 1, day: 1 });
+        assert_eq!(format(31), "1 Feb 1490");
+        assert_eq!(format(364), "31 Dec 1490");
+        assert_eq!(format(365), "1 Jan 1491");
+        assert_eq!(format(365 * 10 + 59), "1 Mar 1500");
     }
 
     #[test]

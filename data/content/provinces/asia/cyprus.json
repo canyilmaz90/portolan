@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "cyprus",
   "name": "Cyprus",
-  "holder": "cyprus",
+  "holder": "venice",
   "capital": "nicosia",
   "counties": [
     {

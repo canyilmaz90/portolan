@@ -2,9 +2,30 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "malaga",
   "name": "Málaga",
-  "holder": "granada",
+  "holder": "castile",
   "capital": "ronda",
   "counties": [
+    {
+      "id": "loja-spain",
+      "name": "Loja",
+      "terrain": "mountains",
+      "seat": [
+        -4.15,
+        37.17
+      ],
+      "pop": 39400,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
+    },
     {
       "id": "malaga",
       "name": "Málaga",

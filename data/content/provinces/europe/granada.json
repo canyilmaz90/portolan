@@ -51,27 +51,6 @@
       ]
     },
     {
-      "id": "baza",
-      "name": "Baza",
-      "terrain": "mountains",
-      "seat": [
-        -2.77,
-        37.49
-      ],
-      "pop": 49600,
-      "slots": 3,
-      "resources": [
-        {
-          "id": "grain",
-          "richness": 3
-        },
-        {
-          "id": "livestock",
-          "richness": 3
-        }
-      ]
-    },
-    {
       "id": "granada",
       "name": "Granada",
       "terrain": "mountains",
@@ -92,48 +71,6 @@
         },
         {
           "id": "grain",
-          "richness": 2
-        }
-      ]
-    },
-    {
-      "id": "guadix",
-      "name": "Guadix",
-      "terrain": "mountains",
-      "seat": [
-        -3.14,
-        37.3
-      ],
-      "pop": 78800,
-      "slots": 4,
-      "resources": [
-        {
-          "id": "grain",
-          "richness": 3
-        },
-        {
-          "id": "livestock",
-          "richness": 3
-        }
-      ]
-    },
-    {
-      "id": "loja-spain",
-      "name": "Loja",
-      "terrain": "mountains",
-      "seat": [
-        -4.15,
-        37.17
-      ],
-      "pop": 39400,
-      "slots": 3,
-      "resources": [
-        {
-          "id": "grain",
-          "richness": 3
-        },
-        {
-          "id": "livestock",
           "richness": 2
         }
       ]

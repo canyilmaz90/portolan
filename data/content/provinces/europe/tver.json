@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "tver",
   "name": "Tver",
-  "holder": "tver",
+  "holder": "muscovy",
   "capital": "tver",
   "counties": [
     {

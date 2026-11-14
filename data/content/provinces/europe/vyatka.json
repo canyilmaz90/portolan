@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "vyatka",
   "name": "Vyatka Land",
-  "holder": "vyatka",
+  "holder": "muscovy",
   "capital": "kirov",
   "counties": [
     {

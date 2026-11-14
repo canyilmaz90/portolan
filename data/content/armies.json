@@ -1,6 +1,6 @@
 {
   "$schema": "../schemas/armies.schema.json",
-  "note": "What each nation had under arms on 1 January 1483, in regiments of 1,000: estimates for the playable nations, with what they stand for; the rest raise as many as their manpower and tax allow, in their region's mix. The AI keeps to its template when it trains.",
+  "note": "What each nation had under arms on 1 January 1490, in regiments of 1,000: estimates for the playable nations, with what they stand for; the rest raise as many as their manpower and tax allow, in their region's mix. The AI keeps to its template when it trains.",
   "templates": {
     "europe": {
       "levy-spearmen": 35,
@@ -145,7 +145,7 @@
         "men-at-arms": 4,
         "light-cavalry": 2
       },
-      "note": "Trailokanat's corvée levies and elephants"
+      "note": "Borommaracha III's corvée levies and elephants"
     },
     "aztecs": {
       "template": "americas",
@@ -234,7 +234,7 @@
         "levy-spearmen": 10,
         "bombards": 2
       },
-      "note": "The Santa Hermandad's companies, royal guards and jinetes, gathering for the war on Granada (1482-1492)"
+      "note": "The Santa Hermandad's companies, royal guards and jinetes, with the siege train that took Málaga (1487) and Baza (1489) in the war on Granada (1482-1492)"
     },
     "ceh-pech": {
       "template": "americas"
@@ -263,9 +263,6 @@
     "cuzcatlan": {
       "template": "americas"
     },
-    "cyprus": {
-      "template": "islamic"
-    },
     "dagbon": {
       "template": "africa"
     },
@@ -293,7 +290,7 @@
         "archers": 10,
         "levy-spearmen": 20
       },
-      "note": "Bahlul Lodi's Afghan horse, war elephants and foot"
+      "note": "Sikandar Lodi's Afghan horse, war elephants and foot"
     },
     "denmark": {
       "template": "europe",
@@ -351,7 +348,7 @@
         "levy-spearmen": 5,
         "bombards": 4
       },
-      "note": "Louis XI's compagnies d'ordonnance (about 3,000 lances), francs-archers, Swiss pikes in pay, Europe's best artillery"
+      "note": "Charles VIII's compagnies d'ordonnance (about 3,000 lances), francs-archers, Swiss pikes in pay, Europe's best artillery"
     },
     "gajapatis": {
       "template": "india"
@@ -437,7 +434,7 @@
         "archers": 4,
         "bombards": 2
       },
-      "note": "The Emperor's and the princes' contingents; the Landsknechte come from 1487"
+      "note": "The Emperor's and the princes' contingents, and Maximilian's first Landsknechte (from 1487)"
     },
     "hsenwi": {
       "template": "east-asia"
@@ -456,7 +453,7 @@
         "levy-spearmen": 6,
         "bombards": 2
       },
-      "note": "Matthias Corvinus's Black Army, about 20,000 to 28,000, one man in four with a handgun"
+      "note": "Matthias Corvinus's Black Army, about 20,000 to 28,000, one man in four with a handgun; it took Vienna in 1485"
     },
     "ife": {
       "template": "africa"
@@ -594,7 +591,7 @@
         "levy-spearmen": 20,
         "archers": 5
       },
-      "note": "The manikongo's levies, before the Portuguese came (1483)"
+      "note": "The manikongo's levies; the Portuguese first came in 1483"
     },
     "kotte": {
       "template": "india"
@@ -693,7 +690,7 @@
         "handgunners": 1,
         "bombards": 1
       },
-      "note": "Qaitbay's mamluks, about 10,000 to 15,000, with Bedouin horse and the halqa"
+      "note": "Qaitbay's mamluks, about 10,000 to 15,000, with Bedouin horse and the halqa, at war with the Ottomans over Cilicia (1485-1491)"
     },
     "mani": {
       "template": "americas"
@@ -785,7 +782,7 @@
         "handgunners": 1,
         "bombards": 1
       },
-      "note": "Ivan III's pomestie horse after the stand on the Ugra (1480), with the first guns cast by Italians"
+      "note": "Ivan III's pomestie horse after the stand on the Ugra (1480) and the taking of Tver (1485), with guns cast by Italians"
     },
     "mushasha": {
       "template": "islamic"
@@ -806,7 +803,7 @@
         "handgunners": 1,
         "bombards": 1
       },
-      "note": "Ferrante's army in the War of Ferrara, after retaking Otranto in 1481"
+      "note": "Ferrante's army, after retaking Otranto (1481) and putting down the barons (1485-1486)"
     },
     "navarre": {
       "template": "europe"
@@ -883,7 +880,7 @@
         "levy-spearmen": 3,
         "handgunners": 1
       },
-      "note": "Sixtus IV's condottieri"
+      "note": "Innocent VIII's condottieri"
     },
     "pasai": {
       "template": "southeast-asia"
@@ -1103,9 +1100,6 @@
     "tututepec": {
       "template": "americas"
     },
-    "tver": {
-      "template": "islamic"
-    },
     "uesugi": {
       "template": "east-asia"
     },
@@ -1119,7 +1113,7 @@
         "levy-spearmen": 3,
         "bombards": 2
       },
-      "note": "Condottieri in the Republic's pay during the War of Ferrara (1482-1484), and Albanian and Greek stradiots"
+      "note": "Condottieri in the Republic's pay after the wars of Ferrara (1482-1484) and Rovereto (1487), and Albanian and Greek stradiots"
     },
     "vijayanagara": {
       "template": "india",
@@ -1130,9 +1124,6 @@
         "levy-spearmen": 40
       },
       "note": "The rayas' great host of foot, with elephants and imported horse"
-    },
-    "vyatka": {
-      "template": "islamic"
     },
     "wallachia": {
       "template": "islamic"

@@ -11338,7 +11338,8 @@
       "at": [
         -4.2,
         37.15
-      ]
+      ],
+      "region": "malaga"
     },
     {
       "id": "guadix",
@@ -11346,7 +11347,9 @@
       "at": [
         -3.1,
         37.3
-      ]
+      ],
+      "region": "guadix",
+      "region_name": "Guadix and Baza"
     },
     {
       "id": "baza",
@@ -11354,7 +11357,9 @@
       "at": [
         -2.75,
         37.55
-      ]
+      ],
+      "region": "guadix",
+      "region_name": "Guadix and Baza"
     },
     {
       "id": "alpujarras",
@@ -11511,8 +11516,7 @@
       "at": [
         -15.6,
         27.95
-      ],
-      "region": "guanche-canaries"
+      ]
     }
   ],
   "ESP-5830": [

@@ -1,6 +1,6 @@
 class_name WorldMap
 extends Node3D
-## The map's shapes: the counties of 1483 in four detail levels (built by crates/mapmesh through the bridge), cut to
+## The map's shapes: the counties of 1490 in four detail levels (built by crates/mapmesh through the bridge), cut to
 ## the coast the terrain draws (scripts/map/export.ts). Their borders and coasts are lines (line.gdshader) in every
 ## mode, with the rivers (river.gdshader), and along the borders between holders bands in their colors
 ## (band.gdshader). The terrain mode draws them on the terrain (terrain.gd); the political and resources modes are flat

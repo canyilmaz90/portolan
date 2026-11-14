@@ -64,7 +64,7 @@ func _ready() -> void:
 		add_child(pusher)
 
 
-## The date as SimHost.date gives it ("6 Jan 1483"), whether paused, and the speed out of `speeds`.
+## The date as SimHost.date gives it ("6 Jan 1490"), whether paused, and the speed out of `speeds`.
 func set_status(date: String, paused: bool, speed: int, speeds: int) -> void:
 	if date != _date:
 		_date = date

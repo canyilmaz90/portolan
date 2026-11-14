@@ -4,39 +4,43 @@ The source of truth for what Portolan is and how it's built. Made with the user 
 
 ## The game
 
-A grand strategy game on the real world map, in real time with pause, from 1 January 1483 until one nation holds the world. A realm is run the way Europa Universalis runs one: war is one tool among equals, beside the economy, trade, diplomacy, subjects and stability. The world is the one of 1483 as it was. Each nation knows only its part of it, and who can cross an ocean depends on ships and knowledge. History is likely, not certain. Its terrain is painted, in the spirit of EU5's map or Total War's campaign map, beside plain flat maps; what a nation doesn't know lies under a sailing chart of the age. Battles resolve on the map.
+A grand strategy game on the real world map, in real time with pause, from 1 January 1490 until one nation holds the world. A realm is run the way Europa Universalis runs one: war is one tool among equals, beside the economy, trade, diplomacy, subjects and stability. The world is the one of 1490 as it was. Each nation knows only its part of it, and who can cross an ocean depends on ships and knowledge. History is likely, not certain. Its terrain is painted, in the spirit of EU5's map or Total War's campaign map, beside plain flat maps; what a nation doesn't know lies under a sailing chart of the age. Battles resolve on the map.
 
 | Topic | Decision |
 |---|---|
-| Start | 1 January 1483, a single start |
+| Start | 1 January 1490, a single start |
 | Time | Real time with pause: daily ticks at several speeds, pause at any time; open-ended, with no end date |
 | Players | Single player against the AI. The sim is deterministic, so multiplayer stays possible |
 | Victory | World domination: one nation controls every land county. Whether its subjects' land counts is settled with the diplomacy rules |
 | Core loop | A balanced realm: economy, trade, diplomacy, subjects, stability and war each take real attention |
-| Nations | The 249 states of 1483. A country is one realm with all its land, and its vassals and tributaries are subject nations inside it. Only the major countries (46) are playable |
+| Nations | The 246 states of 1490. A country is one realm with all its land, and its vassals and tributaries are subject nations inside it. Only the major countries (45) are playable |
 | Unowned land | Peoples with no state live on land no one holds, named by their people. It can be explored, settled and conquered |
-| Known world | Terra incognita: each nation knows its own region and the lands it dealt with in 1483. The rest is blank until explorers, ships and contact reveal it. The AI plays by the same rule |
+| Known world | Terra incognita: each nation knows its own region and the lands it dealt with in 1490. The rest is blank until explorers, ships and contact reveal it. The AI plays by the same rule |
 | Economy | The nation's, on two levels: each province runs a market, and its counties contribute their people, resources, production and taxes. The nation draws its own provinces, of any size |
 | People | Pops: each county's people form a few groups by culture and religion |
-| Knowledge | A graph of fields shaped like modern disciplines. Each nation starts with its 1483 endowment and can grow in any direction its choices take it; new fields (engineering, chemistry, statistics, electricity...) emerge as their parents grow; no region is fated to lead |
+| Knowledge | A graph of fields shaped like modern disciplines. Each nation starts with its 1490 endowment and can grow in any direction its choices take it; new fields (engineering, chemistry, statistics, electricity...) emerge as their parents grow; no region is fated to lead |
 | History | Big movements emerge from conditions; historical events add flavor and choices when their conditions hold |
 | Battles | Resolved on the map over days; no tactical battle screen |
 | Look | Painted terrain and plain flat maps, with a portolan chart over what a nation doesn't know; the desktop UI comes first |
 | First version (v1) | Economy, war and diplomacy, plus pops and unrest, markets and trade, and seas and discovery. Rulers and heirs, and movements and events, come after it |
 
-## The world of 1483
+## The world of 1490
 
 - **Counties** (4,650) are the smallest piece of the world (step 11, the user's call: towns are gone): what changes hands, conquered, ceded, settled or revolting one by one. Each has its seat, its people, its land's resources, a harbor if it lies on the sea, and its own buildings, walls and garrison.
-- **Provinces** (1,270 in 1483) are the unit a player runs: a province's panel lists its counties, and each county builds and trains from there. Each province runs a market. They aren't independent: the economy is the nation's.
+- **Provinces** (1,271 in 1490) are the unit a player runs: a province's panel lists its counties, and each county builds and trains from there. Each province runs a market. They aren't independent: the economy is the nation's.
   - The nation draws its provinces as it likes, with no limit on size or shape. The whole country can be one province, every county run directly by the central government, or it can be cut into many small ones.
   - It can move a county to another of its provinces, make a new province, rename one, or choose its capital (as learn-cc did).
-  - The game starts with the provinces of 1483.
+  - The game starts with the provinces of 1490.
   - What each layout costs comes from the systems, not from a rule (proposed): a province's capital reaches its far counties less well, and goods pay transport by distance to its market. One big province is cheap to run but loose; many small ones cost more administration but hold tighter.
 - **Nations:**
-  - 249 of them, from learn-cc's `data/content/nations/`: name, color, capital, overlord, playable or not, banner.
-  - **Banners** are each nation's arms of 1483, blazoned in content (crates/content's `Arms`) with the source that attests them: armorials (Grünenberg 1483, Gelre), seals and coins for Europe; the flags 14th–15th-century portolan charts and the Book of Knowledge of All Kingdoms set over Islamic, African and Asian cities; Kashgari's tamgas for the Turkmen; the clans' mon for Japan. Where no banner of the time is known the source says "devised:" and from what, and the field takes the nation's colour, dyed down. `scripts/flags/` draws them from free heraldic figures (Wikimedia Commons, credited in `godot/ui/flags/CREDITS.md`; banners using CC BY-SA figures share that licence) and figures drawn for the game; the sim never reads them.
+  - 246 of them, from learn-cc's `data/content/nations/`: name, color, capital, overlord, playable or not, banner.
+  - **Banners** are each nation's arms of 1490, blazoned in content (crates/content's `Arms`) with the source that attests them: armorials (Grünenberg 1483, Gelre), seals and coins for Europe; the flags 14th–15th-century portolan charts and the Book of Knowledge of All Kingdoms set over Islamic, African and Asian cities; Kashgari's tamgas for the Turkmen; the clans' mon for Japan. Where no banner of the time is known the source says "devised:" and from what, and the field takes the nation's colour, dyed down. `scripts/flags/` draws them from free heraldic figures (Wikimedia Commons, credited in `godot/ui/flags/CREDITS.md`; banners using CC BY-SA figures share that licence) and figures drawn for the game; the sim never reads them.
   - The Holy Roman Empire is one nation on its main soil; the members drawn apart (Austria, Bohemia, Milan, the Swiss...) are its subjects. The Ottomans' vassals and tributaries (Wallachia, Moldavia, Crimea, Ragusa) are subjects too.
-- **Unowned land:** 315 of the 1,270 provinces of 1483 belong to no state: most of North America, Siberia, Australia, and much of Africa and the Amazon. Their people are there and are named.
+- **The start was 1 January 1483 until 13 November 2026** (the user's call: 1490). What changed between the two dates, in content:
+  - **Land:** Tver (1485) and Vyatka (1489) are Moscow's, and Kazan its subject (the khan Moscow's army set up in 1487); Cyprus is Venice's (1489); Kilia and Akkerman are the Ottomans' (1484); Lower Austria with Vienna is Matthias Corvinus's (1485–1487; Austria's capital is Linz); Granada is down to its city and the Alpujarras: Zahara, Ronda, Loja, Málaga, Vera, Baza, Almería and Guadix fell from 1483 to December 1489 (Guadix and Baza are a new Castilian province); Gran Canaria is Castile's (April 1483).
+  - **Houses:** Tudor in England (1485), Cybo in Rome (Innocent VIII, 1484), the Habshi sultans in Bengal (1487), Saluva in Vijayanagara (1485).
+  - **Left as they were:** what changed later in 1490 (Matthias's death in April and Austria's recovery; the Deccan sultanates leaving the Bahmanis from May), and Tashkent, the Moghul khans' since 1485, which would stand cut off from their land on this map.
+- **Unowned land:** 315 of the 1,271 provinces of 1490 belong to no state: most of North America, Siberia, Australia, and much of Africa and the Amazon. Their people are there and are named.
 - **Accuracy matters to the user.** Borders are checked against several sources. Departures from the reference map are argued in learn-cc's lessons, and its open calls (Corvinus's Austrian conquests, Astrakhan in the Great Horde, the Lordship of the Isles) wait for the user.
 
 ## Systems
@@ -50,10 +54,10 @@ Each system says what v1 has. Numbers are tuned when the system is built.
 - **Provinces trade.** Each province's market, at its capital county, buys its counties' output and sells them what they need; the farther a county, the more its goods pay to get there. Prices follow supply and demand. Market buildings raise what a market can handle.
 - **Counties are state** (step 7 for towns, step 11 for counties, `crates/sim/src/counties.rs`):
   - **People and growth:** a county's people grow each month at peace and fed, faster with each building. They shrink under siege, under occupation and in hunger. A county that grows gains building slots.
-  - **Buildings:** they're built in a county's slots (2 to 12 in 1483), one at a time, for money and needs (timber, stone, iron), and done after their days.
+  - **Buildings:** they're built in a county's slots (2 to 12 in 1490), one at a time, for money and needs (timber, stone, iron), and done after their days.
     - A province's buildings (a university, a senate) stand in its capital county.
     - Walls (three levels) take no slot.
-    - The game starts with what such a place had in 1483: about half its slots, by its people, what it leads and its land.
+    - The game starts with what such a place had in 1490: about half its slots, by its people, what it leads and its land.
   - **Walls and garrisons:** a walled county holds a garrison (men for each level, plus a share of its people) that fills up monthly. A siege is of the county: each level of walls lengthens it, the besiegers must outnumber the garrison three to one, and the garrison wears down as the siege goes on.
 - **Step 7's lean economy** (`crates/sim/src/economy.rs`), from the counties up:
   - **Tax and manpower:** each county a nation holds and controls pays tax and gives manpower by its people, raised by its own and its province's buildings (a city hall, a university, barracks).
@@ -82,7 +86,7 @@ Each system says what v1 has. Numbers are tuned when the system is built.
   - assimilate toward the ruling culture over time;
   - pay taxes and fill armies.
 - **Unrest** rises with foreign rule, a different religion, taxes, occupation and war exhaustion. Revolts raise rebel armies, and a county can break away.
-- **New content:** each county's culture and religion in 1483, authored with checkers and reviewed by the user. The peoples of unowned land are already in learn-cc's content.
+- **New content:** each county's culture and religion in 1490, authored with checkers and reviewed by the user. The peoples of unowned land are already in learn-cc's content.
 - **Later:** classes and needs.
 
 ### War
@@ -113,7 +117,7 @@ Each system says what v1 has. Numbers are tuned when the system is built.
   - sieges of a month and more, longer for rough ground and capitals; attrition in enemy land and beyond what a county can feed;
   - the war score from occupation and battles; peace (counties, or making the other leader a subject) when the terms are worth no more than the score, moved by war exhaustion; then a five-year truce;
   - **reasons for war** (step 9, `crates/sim/src/claims.rs`):
-    - a war is declared for a claim: a nation's 1483 land it has lost (its cores, for a hundred years), or a county bordering its realm it fabricates a claim to, for 100 ducats and a year (good for 25 years);
+    - a war is declared for a claim: a nation's 1490 land it has lost (its cores, for a hundred years), or a county bordering its realm it fabricates a claim to, for 100 ducats and a year (good for 25 years);
     - a war with no claim starts its attacker 15% weary of war;
     - claimed counties cost half in a peace;
     - the AI declares only for claims, fabricates them on its weaker neighbors' richest counties, and has a temperament from the seed;
@@ -131,7 +135,7 @@ Each system says what v1 has. Numbers are tuned when the system is built.
 
 ### Seas and discovery
 
-The starting point is 1483 as it was: Portugal is working down Africa's coast in ships that could cross the Atlantic, the Indian Ocean already trades from Africa to Malacca, and Ming China has stopped sailing far. What happens next is played, not scripted.
+The starting point is 1490 as it was: Portugal is working down Africa's coast in ships that could cross the Atlantic, the Indian Ocean already trades from Africa to Malacca, and Ming China has stopped sailing far. What happens next is played, not scripted.
 
 - **Seas:** learn-cc's sea zones and coastal waters, ported with the map pipeline. Each coastal province owns the waters within 50 km of its coast.
 - **Fleets:**
@@ -140,7 +144,7 @@ The starting point is 1483 as it was: Portugal is working down Africa's coast in
   - fleets carry armies and fight battles resolved like those on land;
   - ports and coasts can be blockaded.
 - **Map knowledge per nation:**
-  - the counties and sea zones a nation knows, set for 1483 by sphere: Christendom, the Islamic world, the Indian Ocean, East Asia, Mesoamerica, the Andes...;
+  - the counties and sea zones a nation knows, set for 1490 by sphere: Christendom, the Islamic world, the Indian Ocean, East Asia, Mesoamerica, the Andes...;
   - widened by exploring fleets and armies, by contact and by trade.
 - **Colonies:**
   - a nation settles an unowned county it can reach by land or sea;
@@ -149,10 +153,10 @@ The starting point is 1483 as it was: Portugal is working down Africa's coast in
 
 ### Knowledge and infrastructure
 
-The user's model: every nation starts with the knowledge and infrastructure it really had in 1483, such as Portugal's navigation, the Ottomans' artillery, or Ming China's manufacturing and administration. Any nation can develop in any area, and the player's choices set the direction: an Asian port can become an industrial hub before any in Europe.
+The user's model: every nation starts with the knowledge and infrastructure it really had in 1490, such as Portugal's navigation, the Ottomans' artillery, or Ming China's manufacturing and administration. Any nation can develop in any area, and the player's choices set the direction: an Asian port can become an industrial hub before any in Europe.
 
 - **Knowledge is a graph of fields**, shaped like modern disciplines. Each nation has its own level in each field it knows.
-- **The fields of 1483:** navigation, shipbuilding, metallurgy, fortification, agriculture, administration, commerce and manufacturing. Astronomy, mathematics and medicine join them (proposed), since they were sciences already: Portugal's pilots steered by astronomers' tables.
+- **The fields of 1490:** navigation, shipbuilding, metallurgy, fortification, agriculture, administration, commerce and manufacturing. Astronomy, mathematics and medicine join them (proposed), since they were sciences already: Portugal's pilots steered by astronomers' tables.
 - **New fields emerge** from their parents as those grow. For example:
   - engineering from fortification, manufacturing and mathematics;
   - chemistry from metallurgy and medicine;
@@ -165,14 +169,14 @@ The user's model: every nation starts with the knowledge and infrastructure it r
 - **It grows** by investment (patronage, schools, academies) and by practice: building ships raises shipbuilding, and wars raise the military fields.
 - **Infrastructure** is the buildings in each county and province.
 - **Advances unlock** when a field reaches its level and the infrastructure is there. Ships that cross oceans need a shipyard; bastion forts need fortification; factories need a manufactory first.
-- **v1 is lean:** the fields of 1483 with their endowments, investment and practice, and the advances the v1 systems need. The fields that emerge later, and the eras beyond the age of sail, come version by version.
+- **v1 is lean:** the fields of 1490 with their endowments, investment and practice, and the advances the v1 systems need. The fields that emerge later, and the eras beyond the age of sail, come version by version.
 
 ### After v1
 
 - **Rulers and heirs:**
   - a ruler has a few skills, an heir and a dynasty;
   - successions, regencies and royal marriages;
-  - personal unions, such as Poland–Lithuania, already joined in 1483;
+  - personal unions, such as Poland–Lithuania, already joined in 1490;
   - admirals lead fleets beside the generals.
 - **Movements and events:**
   - big currents arise from conditions in plausible places rather than on fixed dates: a reformation where the church is rich and the printing press has spread, a new dynasty where a realm is weak;
@@ -233,13 +237,13 @@ The user's model: every nation starts with the knowledge and infrastructure it r
   - **The time:** one small instrument in the top right corner (`ui/clock.gd`): an astrolabe after Chaucer's plate, a little larger than the map modes' medallion, its rete and alidade turning with the year; a click pauses or plays. Small gilt pushers at its sides slow and quicken time, gems around the foot of its rim show the speed from the slowest on the left (a click on one sets it), and the date is on a banderole hung beneath it.
   - **The map's modes** fold out of a medallion in the bottom right corner; the game menu's medallion (the cog) is in the bottom left. The news comes as slips at the foot of the screen; frame times show with F3.
   - **The menus** (`ui/menu.gd`): the game opens on Uccello's Battle of San Romano (also the boot splash) behind a column of vellum: Continue, New Game (pick a realm from the list or its land on the map, see its card, begin as it or watch), Load, Settings (full screen, the default; the interface's scale; vsync: `ui/settings.gd`), Credits, Quit. Escape or the cog opens the game menu: resume, save, load, settings, back to the opening screen. Saves (`ui/saves.gd`) are the sim's in user://saves/, with an autosave each New Year's Day, three kept.
-  - **Content behind the panes:** each nation's government (form and title), ruling house, religion and culture of 1483 (`religions.json`, `cultures.json`), shown only for now; `SimHost.realm(n)` gathers a realm's goods and buildings.
+  - **Content behind the panes:** each nation's government (form and title), ruling house, religion and culture of 1490 (`religions.json`, `cultures.json`), shown only for now; `SimHost.realm(n)` gathers a realm's goods and buildings.
   - touch layouts come after v1, and Android keeps building as a check.
 
 ## Architecture
 
 - **The sim** (`crates/sim`) is a Rust library with no Godot in it, ported from learn-cc's design:
-  - **Content and state are separate.** Content (the world of 1483 and the rules) is compiled at build time into a compact file the sim loads, never validated at start-up. State is what changes, and with the day's pending orders it is the save.
+  - **Content and state are separate.** Content (the world of 1490 and the rules) is compiled at build time into a compact file the sim loads, never validated at start-up. State is what changes, and with the day's pending orders it is the save.
   - **State holds integers only:** money in hundredths, shares in basis points; content holds no floats either (coordinates in millionths of a degree). Ids are dense indices into vectors, each kind sorted by its string id in content, so the same content always numbers things the same way; collections are walked in id order, never in hash order.
   - **Orders are commands.** Each has a `validate` and an `apply` and is queued as (day, issuer, sequence). The UI calls the same `validate` to grey out a button and show the reason, checked against the day's state with the issuer's earlier orders applied.
   - **A day's step** applies that day's commands, then the systems in a fixed order, each on its own cadence (daily, monthly, yearly).

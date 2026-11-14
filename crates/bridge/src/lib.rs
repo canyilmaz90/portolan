@@ -518,7 +518,7 @@ impl SimHost {
         }
     }
 
-    /// A county as it stands now, asked of the sim, for its province's panel: {number, name, pop, pop_1483, slots,
+    /// A county as it stands now, asked of the sim, for its province's panel: {number, name, pop, pop_start, slots,
     /// used (slots taken), port, walls (0 to 3), garrison, garrison_cap, buildings ([{name, icon, level, province (true
     /// for a province's building)}]), building ({name, days, total}, or empty), training ({name, count, days, total},
     /// or empty), resources ([{name, icon, richness}]), output ([{name, icon, amount}] a month), options ([{building
@@ -599,7 +599,7 @@ impl SimHost {
     }
 
     /// Where each county stands, in the content's order: {names, seat (lon, lat in degrees), port (its harbor; NAN
-    /// for none), pop (in 1483)}.
+    /// for none), pop (in 1490)}.
     #[func]
     fn seats(&self) -> VarDictionary {
         let Some(world) = &self.world else { return VarDictionary::new() };
@@ -790,7 +790,7 @@ impl SimHost {
             .collect()
     }
 
-    /// The sim's date as of the last poll, for example "1 Feb 1483".
+    /// The sim's date as of the last poll, for example "1 Feb 1490".
     #[func]
     fn date(&self) -> GString {
         GString::from(&calendar::format(self.day))
@@ -1087,7 +1087,7 @@ fn county_dict(content: &Content, id: CountyId, view: &CountyView, issuer: Optio
         "number" => &number(id.0).to_variant(),
         "name" => &county.name.to_variant(),
         "pop" => &view.pop.to_variant(),
-        "pop_1483" => &(county.pop as i64).to_variant(),
+        "pop_start" => &(county.pop as i64).to_variant(),
         "slots" => &view.slots.to_variant(),
         "used" => &view.used.to_variant(),
         "port" => &county.port.is_some().to_variant(),

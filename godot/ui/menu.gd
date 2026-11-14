@@ -1,7 +1,7 @@
 class_name Menu
 extends Control
 ## The game's menus, over everything. The opening screen: Uccello's Battle of San Romano behind a column of vellum
-## with the title and its entries (Continue, New Game, Load, Settings, Credits, Quit). New Game shows the world of 1483
+## with the title and its entries (Continue, New Game, Load, Settings, Credits, Quit). New Game shows the world of 1490
 ## and lets the player pick a realm from the list or on the map, see what it is, and begin as it or watch. Load lists
 ## the saves; Settings sets full screen, the interface's scale and vsync; Credits names where the art came from. In a
 ## game, the game menu (Esc) resumes, saves, loads, sets, or goes back to the opening screen.
@@ -89,7 +89,7 @@ func _main() -> void:
 	var title := Style.label("PORTOLAN", "heading", 54)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(title)
-	var when := Style.label("the first of January, 1483", "date", 22)
+	var when := Style.label("the first of January, 1490", "date", 22)
 	when.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(when)
 	box.add_child(_rule())
@@ -113,7 +113,7 @@ func _main() -> void:
 		box.add_child(_button("Quit", func(): get_tree().quit()))
 
 
-## Choosing a realm: the world of 1483 shows; the list on the left, the chosen realm's card below it.
+## Choosing a realm: the world of 1490 shows; the list on the left, the chosen realm's card below it.
 func _new() -> void:
 	var column := _sheet(Vector2(24, 24), Vector2(470, get_viewport_rect().size.y - 48), false)
 	var box := _box(column, 8)
@@ -305,7 +305,7 @@ func _credits() -> void:
 	text.custom_minimum_size = Vector2(700, 460)
 	text.add_theme_color_override("default_color", Style.INK)
 	text.add_theme_font_size_override("normal_font_size", 15)
-	var lines := ["[b]Portolan[/b]: a grand strategy game from 1483, made with Godot (MIT) and Rust.",
+	var lines := ["[b]Portolan[/b]: a grand strategy game from 1490, made with Godot (MIT) and Rust.",
 		"Fonts: Cinzel, EB Garamond and IM Fell English, under the SIL Open Font License.",
 		"Settlements: Quaternius's Medieval Village MegaKit, CC0.",
 		"The map: Natural Earth and geoBoundaries data; terrain from public elevation and land-cover data.", ""]

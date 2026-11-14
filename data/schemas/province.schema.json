@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Province",
-  "description": "A province as it was on 1 January 1483: its holder's grouping of counties, which the holder can redraw in the\ngame. The same id as on the map, where it's a region.",
+  "description": "A province as it was on 1 January 1490: its holder's grouping of counties, which the holder can redraw in the\ngame. The same id as on the map, where it's a region.",
   "type": "object",
   "properties": {
     "$schema": {
@@ -22,7 +22,7 @@
       }
     },
     "holder": {
-      "description": "Who held it in 1483; null where no state did.",
+      "description": "Who held it in 1490; null where no state did.",
       "type": [
         "string",
         "null"
@@ -61,14 +61,14 @@
           "type": "string"
         },
         "people": {
-          "description": "Who lived there, where no state held it in 1483: \"Haudenosaunee\", \"Sámi\".",
+          "description": "Who lived there, where no state held it in 1490: \"Haudenosaunee\", \"Sámi\".",
           "type": [
             "string",
             "null"
           ]
         },
         "pop": {
-          "description": "Its people in 1483.",
+          "description": "Its people in 1490.",
           "type": "integer",
           "format": "uint32",
           "minimum": 0

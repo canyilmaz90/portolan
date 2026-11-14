@@ -1,5 +1,5 @@
 //! One sim day. The day's commands apply first, then the clock moves on and the systems due on the new day run, in
-//! a fixed order. So a game's first monthly tick is on 1 February 1483, and a year has exactly twelve.
+//! a fixed order. So a game's first monthly tick is on 1 February 1490, and a year has exactly twelve.
 
 use crate::calendar;
 use crate::command::{self, Queued};

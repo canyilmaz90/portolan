@@ -1,9 +1,9 @@
-// The map Godot draws: the built counties of 1483 (build/map, from build.ts) as shapes to draw, a county-id image to
+// The map Godot draws: the built counties of 1490 (build/map, from build.ts) as shapes to draw, a county-id image to
 // pick with, and a table of counties and holders.
 //
 //   npm run map:export [-- --preview <png>]
 //
-// Reads build/map/world-{lo,mid,hi,max}.topo.json and meta.json, and the 1483 content (data/content/), and writes
+// Reads build/map/world-{lo,mid,hi,max}.topo.json and meta.json, and the 1490 content (data/content/), and writes
 // godot/data/map/: shapes_<level>.bin.zst, county_ids.rg8.zst, coast.r8.zst and counties.json; for the terrain's
 // export (scripts/terrain/export.ts), build/map/lake_ids.r16.zst; and for the sim, data/content/links.json: which
 // counties an army can march between, by land or across a strait.
@@ -441,7 +441,7 @@ const holderOf = (countyId: string): number | null => {
 };
 const table = {
   format: 2,
-  source: "the map and content of 1483",
+  source: "the map and content of 1490",
   image: {
     file: "county_ids.rg8.zst",
     width: WIDTH,

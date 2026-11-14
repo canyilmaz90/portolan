@@ -71,7 +71,7 @@
       "format": "int64"
     },
     "popPerSlot": {
-      "description": "A county gains a building slot for each this many people it grows beyond its size in 1483, up to `maxNewSlots`.",
+      "description": "A county gains a building slot for each this many people it grows beyond its size in 1490, up to `maxNewSlots`.",
       "type": "integer",
       "format": "uint32",
       "minimum": 0
@@ -93,7 +93,7 @@
       "format": "int64"
     },
     "startingArmyPct": {
-      "description": "Percent of its manpower each nation has under arms on 1 January 1483, as far as half its tax pays for them.",
+      "description": "Percent of its manpower each nation has under arms on 1 January 1490, as far as half its tax pays for them.",
       "type": "integer",
       "format": "int64"
     },

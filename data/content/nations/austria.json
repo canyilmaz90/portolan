@@ -3,7 +3,7 @@
   "id": "austria",
   "name": "Archduchy of Austria",
   "color": "#fa6f6f",
-  "capital": "vienna",
+  "capital": "linz",
   "playable": false,
   "overlord": "hre",
   "government": {

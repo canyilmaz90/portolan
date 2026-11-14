@@ -1,5 +1,5 @@
 extends Node3D
-## The map of 1483 and the game running on the sim's own thread (the bridge's SimHost), the AI playing every nation
+## The map of 1490 and the game running on the sim's own thread (the bridge's SimHost), the AI playing every nation
 ## but the player's. It opens on the menu (ui/menu.gd) over Uccello's painting, the world loaded behind it; a game
 ## begins (as a nation, or watching) or loads from a save, and the menu returns with Escape. Selecting goes country first: a click picks the nation holding the county (lit with its
 ## subjects), a second click on its land picks the province and the county; a click on a banner picks an army, and
@@ -114,7 +114,7 @@ func _ready() -> void:
 	cam.heights = terrain.heights
 	cam.map_size = Vector2(map.width, map.height)
 	cam.look_at_map(map.project(18.0, 46.0), 1800.0)
-	# The world of 1483 stands behind the menu, paused, until a game begins.
+	# The world of 1490 stands behind the menu, paused, until a game begins.
 	var error := sim.start(FileAccess.get_file_as_bytes(CONTENT), 1483, SPEEDS[speed], true)
 	if error:
 		push_error(error)
@@ -542,7 +542,7 @@ func _play(nation: int) -> void:
 	_show_selection()
 
 
-## A new game from 1 January 1483, as `nation` (0: watching), paused.
+## A new game from 1 January 1490, as `nation` (0: watching), paused.
 func _begin_new(nation: int) -> void:
 	var error := sim.start(FileAccess.get_file_as_bytes(CONTENT), 1483, SPEEDS[speed], true)
 	if error:
@@ -814,7 +814,7 @@ func _bench(dir: String, views_only: bool) -> void:
 		["huanghe", map.project(118.9, 37.7), 30.0],
 		["kengtung", map.project(99.8, 21.2), 90.0],
 		["constance", map.project(9.3, 47.6), 30.0],
-		# Rivers into lakes and the sea, and lakes that were no lakes in 1483: the Nile's delta, the lakes by Toropets,
+		# Rivers into lakes and the sea, and lakes that were no lakes in 1490: the Nile's delta, the lakes by Toropets,
 		# the Dnieper at Cherkasy, Lake Burdur, the Euphrates by Ruha, Lakes Dongting and Hongze, the Yangtze by Anqing,
 		# the Pearl River's delta.
 		["nile-delta", map.project(31.3, 31.3), 40.0],
@@ -832,6 +832,12 @@ func _bench(dir: String, views_only: bool) -> void:
 		["iron-gates", map.project(22.6, 44.7), 25.0],
 		["brescia", map.project(10.35, 45.85), 30.0],
 		["swiss", map.project(8.6, 47.2), 70.0],
+		# What changed by 1490: Granada down to its city, Vienna Matthias's, Tver and Vyatka Moscow's; and the Empire
+		# with its neighbors, for the plainness of the borders.
+		["granada", map.project(-3.6, 37.0), 110.0],
+		["vienna", map.project(16.4, 47.8), 200.0],
+		["moscow", map.project(42.0, 57.0), 500.0],
+		["empire", map.project(12.0, 49.0), 600.0],
 		# The closest zoom, where a pixel of the county image spans a hundred screen pixels: the coasts, borders and
 		# colors must still agree.
 		["krk", map.project(14.62, 45.08), 25.0],

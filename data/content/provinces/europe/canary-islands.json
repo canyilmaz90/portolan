@@ -39,6 +39,35 @@
       ]
     },
     {
+      "id": "gran-canaria",
+      "name": "Gran Canaria",
+      "terrain": "hills",
+      "seat": [
+        -15.42,
+        27.99
+      ],
+      "pop": 24200,
+      "slots": 6,
+      "port": [
+        -15.415,
+        28.12
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "grain",
+          "richness": 2
+        }
+      ]
+    },
+    {
       "id": "la-gomera",
       "name": "La Gomera",
       "terrain": "mountains",

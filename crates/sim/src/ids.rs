@@ -29,7 +29,7 @@ macro_rules! ids {
 
 ids! {
     NationId;
-    /// The provinces of 1483 first, in content order; provinces made in the game follow, and their ids never return.
+    /// The provinces of 1490 first, in content order; provinces made in the game follow, and their ids never return.
     ProvinceId;
     CountyId;
     LandmarkId;

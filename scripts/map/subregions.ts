@@ -1,6 +1,6 @@
 // Subregions: the parts of a region. Owned one by one, each has its own land, people and resources (game
 // content). A subregion is a group of its region's admin-1 units (the region-map CSVs' subregion columns), or, where
-// a unit is too big to be one or a border of 1483 runs through it, a share of it: a unit marked "split" is cut between
+// a unit is too big to be one or a border of the start date runs through it, a share of it: a unit marked "split" is cut between
 // named seed points (data/map/subregion-splits.json), each taking the part nearest it. Where the unit has districts
 // (districts.ts), each district goes whole to its nearest seed, or to the seed that names it, so the cut follows
 // district borders; only land no district covers is cut by distance alone. Remote land with no units of its own
@@ -72,7 +72,7 @@ export interface SubregionSeed {
   /** Districts (geoBoundaries shapeIDs) it takes whatever the distance. */
   districts?: string[];
   /**
-   * The region (a starting province) it belongs to, where a border of 1481 runs through the unit; otherwise its
+   * The region (a starting province) it belongs to, where a border of the start date runs through the unit; otherwise its
    * unit's row's. A region only seeds make up takes its name, and its owner (staging only), from them.
    */
   region?: string;

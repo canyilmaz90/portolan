@@ -7,7 +7,7 @@
   },
   "$defs": {
     "Religion": {
-      "description": "religions.json: the faiths the nations of 1483 held.",
+      "description": "religions.json: the faiths the nations of 1490 held.",
       "type": "object",
       "properties": {
         "color": {

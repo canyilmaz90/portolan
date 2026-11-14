@@ -5,7 +5,7 @@
 //!   rules.json, resources.json, buildings.json   one file each
 //!   religions.json, cultures.json               the nations' faiths and peoples
 //!   nations/<id>.json                            one nation per file
-//!   provinces/<continent>/<id>.json              one province of 1483 (its holder, counties, landmarks) per file
+//!   provinces/<continent>/<id>.json              one province of 1490 (its holder, counties, landmarks) per file
 //!   links.json                                   which counties an army can march between, written by the map
 //!                                                export (`npm run map:export`) from the map's borders and straits
 //!
@@ -43,7 +43,7 @@ pub struct Rules {
     pub manpower_refill_months: i64,
     /// Men in a regiment at full strength.
     pub regiment_men: u32,
-    /// Percent of its manpower each nation has under arms on 1 January 1483, as far as half its tax pays for them.
+    /// Percent of its manpower each nation has under arms on 1 January 1490, as far as half its tax pays for them.
     pub starting_army_pct: i64,
     /// How far an army marches in a day on open ground, in km.
     pub march_km_per_day: u32,
@@ -60,7 +60,7 @@ pub struct Rules {
     pub siege_loss_bp: i64,
     pub occupation_loss_bp: i64,
     pub hunger_loss_bp: i64,
-    /// A county gains a building slot for each this many people it grows beyond its size in 1483, up to `maxNewSlots`.
+    /// A county gains a building slot for each this many people it grows beyond its size in 1490, up to `maxNewSlots`.
     pub pop_per_slot: u32,
     pub max_new_slots: u32,
     /// A walled county's garrison at full strength: men for each level of its walls, plus basis points of its people.
@@ -252,7 +252,7 @@ pub struct LocalName {
     pub nations: Vec<String>,
 }
 
-/// armies.json: what each nation had under arms on 1 January 1483, and the mix of regiments it keeps.
+/// armies.json: what each nation had under arms on 1 January 1490, and the mix of regiments it keeps.
 #[derive(Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct Armies {
@@ -269,7 +269,7 @@ pub struct Armies {
 #[serde(deny_unknown_fields)]
 pub struct NationArmy {
     pub template: String,
-    /// Regiments of each unit at its capital on 1 January 1483; without them, its manpower and tax decide.
+    /// Regiments of each unit at its capital on 1 January 1490; without them, its manpower and tax decide.
     #[serde(default)]
     pub forces: BTreeMap<String, u32>,
     /// What the forces stand for, and the sources' word on them.
@@ -361,12 +361,12 @@ pub struct County {
     pub id: String,
     /// Its seat's name today (İzmir, not Smyrna).
     pub name: String,
-    /// Who lived there, where no state held it in 1483: "Haudenosaunee", "Sámi".
+    /// Who lived there, where no state held it in 1490: "Haudenosaunee", "Sámi".
     pub people: Option<String>,
     pub terrain: Terrain,
     /// Where its seat stands, [lon, lat]: its walls, its settlement on the map.
     pub seat: [f64; 2],
-    /// Its people in 1483.
+    /// Its people in 1490.
     pub pop: u32,
     /// Building capacity, 1 to 12.
     pub slots: u32,
@@ -378,7 +378,7 @@ pub struct County {
     pub landmarks: Vec<Landmark>,
 }
 
-/// A province as it was on 1 January 1483: its holder's grouping of counties, which the holder can redraw in the
+/// A province as it was on 1 January 1490: its holder's grouping of counties, which the holder can redraw in the
 /// game. The same id as on the map, where it's a region.
 #[derive(Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
@@ -387,7 +387,7 @@ pub struct Province {
     pub schema: Option<String>,
     pub id: String,
     pub name: String,
-    /// Who held it in 1483; null where no state did.
+    /// Who held it in 1490; null where no state did.
     pub holder: Option<String>,
     /// The county that leads the province.
     pub capital: String,
@@ -542,7 +542,7 @@ pub enum PartsKind {
     Quarterly,
 }
 
-/// religions.json: the faiths the nations of 1483 held.
+/// religions.json: the faiths the nations of 1490 held.
 #[derive(Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct Religion {
@@ -566,7 +566,7 @@ pub struct Culture {
     pub group: String,
 }
 
-/// How a nation was ruled in 1483, and what it called itself.
+/// How a nation was ruled in 1490, and what it called itself.
 #[derive(Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct Government {
@@ -596,15 +596,15 @@ pub struct Nation {
     pub color: String,
     pub flag: Arms,
     pub government: Government,
-    /// Its ruling house in 1483 (Osman, Trastámara, Habsburg); none for most republics, or where it isn't known.
+    /// Its ruling house in 1490 (Osman, Trastámara, Habsburg); none for most republics, or where it isn't known.
     pub house: Option<String>,
     /// Its state religion's id (religions.json).
     pub religion: String,
     /// Its people's culture's id (cultures.json).
     pub culture: String,
-    /// The county of its capital in 1483.
+    /// The county of its capital in 1490.
     pub capital: String,
-    /// The nation it was subject to in 1483: a vassal, a tributary that was truly subject (Wallachia to the
+    /// The nation it was subject to in 1490: a vassal, a tributary that was truly subject (Wallachia to the
     /// Ottomans), a member of the Holy Roman Empire, a daimyo of the shogunate.
     pub overlord: Option<String>,
     /// A major country a player may choose; never a subject.

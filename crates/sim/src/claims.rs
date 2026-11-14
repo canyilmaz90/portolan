@@ -1,6 +1,6 @@
 //! Reasons for war and the anger of conquest.
 //!
-//! - **Claims:** a nation has a claim on the land its realm held on 1 January 1483 and has lost (its cores, for
+//! - **Claims:** a nation has a claim on the land its realm held on 1 January 1490 and has lost (its cores, for
 //!   `CORE_YEARS`), and on counties it fabricates a claim to: a county of another realm bordering its own, for money
 //!   and a year's work, good for `CLAIM_YEARS`. A war is declared for a claim; one declared without starts its
 //!   attacker tired of war. A claimed county costs half as much in a peace.
@@ -14,7 +14,7 @@ use crate::event::Event;
 use crate::ids::{CountyId, NationId};
 use crate::state::State;
 
-/// Years a nation's 1483 land stays its core.
+/// Years a nation's 1490 land stays its core.
 pub const CORE_YEARS: u32 = 100;
 /// What fabricating a claim costs (hundredths) and how long it takes.
 pub const FABRICATE_COST: i64 = 10_000;
@@ -51,7 +51,7 @@ pub struct Anger {
     pub bp: i64,
 }
 
-/// Who held a county on 1 January 1483.
+/// Who held a county on 1 January 1490.
 pub fn core_of(content: &Content, county: CountyId) -> Option<NationId> {
     content.provinces[content.counties[county.index()].province.index()].holder
 }

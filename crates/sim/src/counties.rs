@@ -9,7 +9,7 @@
 //! - **Garrisons** hold walled counties: men for each level of walls and a share of the people, filling up month by
 //!   month and worn down by a siege.
 //!
-//! The game starts with what such a place had built in 1483, by its size, what it leads and its land, as the
+//! The game starts with what such a place had built in 1490, by its size, what it leads and its land, as the
 //! buildings' start rules say: about half its slots, so there's room to build.
 
 use crate::content::{BuildingScope, Capital, Content, Era};

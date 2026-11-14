@@ -12,10 +12,10 @@ use crate::ids::{ArmyId, BuildingId, CountyId, NationId, ProvinceId, UnitId, War
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct State {
     pub seed: u64,
-    /// Days since 1 January 1483 (calendar.rs).
+    /// Days since 1 January 1490 (calendar.rs).
     pub day: u32,
     pub nations: Vec<NationState>,
-    /// The provinces of 1483, then those made in the game; a province left with no county is gone (`None`).
+    /// The provinces of 1490, then those made in the game; a province left with no county is gone (`None`).
     pub provinces: Vec<Option<ProvinceState>>,
     pub counties: Vec<CountyState>,
     /// Every army in the field, by id.
@@ -208,7 +208,7 @@ impl War {
 }
 
 impl State {
-    /// The world as it stood on 1 January 1483: each nation with a year's tax in its treasury, an army at its capital
+    /// The world as it stood on 1 January 1490: each nation with a year's tax in its treasury, an army at its capital
     /// as big as its manpower and half its tax allow, and the rest of its manpower to call up.
     pub fn start(content: &Content, seed: u64) -> Self {
         let rules = &content.rules;
@@ -277,7 +277,7 @@ impl State {
             n.budget = ledgers[i].budget;
             n.manpower_cap = manpower;
             n.treasury = tax * rules.starting_treasury_months;
-            // Its forces of 1483 where content gives them; else as many as its manpower and half its tax allow, in
+            // Its forces of 1490 where content gives them; else as many as its manpower and half its tax allow, in
             // its template's mix.
             let units = nation.forces.clone().unwrap_or_else(|| {
                 let upkeep = crate::military::template_upkeep(content, &nation.template).max(1);
@@ -528,7 +528,7 @@ mod tests {
     use crate::testing::{tiny, tiny_id};
 
     #[test]
-    fn starts_as_1483_was() {
+    fn starts_as_1490_was() {
         let world = tiny();
         let state = State::start(&world.content, 7);
         let alba = tiny_id::nation(&world, "alba");

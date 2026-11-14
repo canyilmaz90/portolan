@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "almeria",
   "name": "Almería",
-  "holder": "granada",
+  "holder": "castile",
   "capital": "almeria",
   "counties": [
     {

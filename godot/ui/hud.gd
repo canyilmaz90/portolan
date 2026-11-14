@@ -932,8 +932,8 @@ func _counties_page(body: VBoxContainer, province: Dictionary, views: Array, sel
 func _buildings_page(body: VBoxContainer, v: Dictionary, mine: bool) -> void:
 	body.add_child(Style.section(v.name))
 	var chips := _flow(14)
-	var grown: int = v.pop - v.pop_1483
-	chips.add_child(Style.chip("person", _number(v.pop), "%s people%s" % [_number(v.pop), " (%s since 1483)" % _signed(grown) if grown != 0 else ""]))
+	var grown: int = v.pop - v.pop_start
+	chips.add_child(Style.chip("person", _number(v.pop), "%s people%s" % [_number(v.pop), " (%s since 1490)" % _signed(grown) if grown != 0 else ""]))
 	chips.add_child(Style.chip("hammer-nails", "%d of %d slots" % [v.used, v.slots], "Slots built of its slots"))
 	if v.tax or v.manpower:
 		chips.add_child(Style.chip("receive-money", "%s a month" % _number(v.tax / 100), "Tax a month"))

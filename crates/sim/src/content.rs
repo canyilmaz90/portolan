@@ -1,9 +1,9 @@
-//! Content: the world of 1 January 1483 and the rules, compiled at build time from `data/content/` (crates/content)
+//! Content: the world of 1 January 1490 and the rules, compiled at build time from `data/content/` (crates/content)
 //! into one file the sim loads without validating. Never saved; state refers to it by id.
 //!
 //! Nations hold counties, the smallest piece of the world: each has its seat, its people, who pay tax, and its land's
 //! resources. A nation groups its counties into provinces, which it can reorganize in the game; content gives the
-//! provinces as they were in 1483. Each list is sorted by its string id, and an entity's id is its index in that list.
+//! provinces as they were in 1490. Each list is sorted by its string id, and an entity's id is its index in that list.
 //!
 //! Money is in hundredths and coordinates in millionths of a degree: content holds no floats, so nothing the sim
 //! computes from it depends on floating point.
@@ -32,7 +32,7 @@ pub struct Content {
     pub buildable: Vec<Vec<BuildingId>>,
 }
 
-/// The game starts on 1 January 1483, in the renaissance: gunpowder, printing, the ocean-going ship.
+/// The game starts on 1 January 1490, in the renaissance: gunpowder, printing, the ocean-going ship.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 pub enum Era {
     Renaissance,
@@ -90,7 +90,7 @@ pub struct Rules {
     pub manpower_refill_months: i64,
     /// Men in a regiment at full strength.
     pub regiment_men: u32,
-    /// Percent of its manpower each nation has under arms on 1 January 1483, as far as half its tax pays for them.
+    /// Percent of its manpower each nation has under arms on 1 January 1490, as far as half its tax pays for them.
     pub starting_army_pct: i64,
     /// How far an army marches in a day on open ground, in km.
     pub march_km_per_day: u32,
@@ -107,7 +107,7 @@ pub struct Rules {
     pub siege_loss_bp: i64,
     pub occupation_loss_bp: i64,
     pub hunger_loss_bp: i64,
-    /// A county gains a building slot for each this many people it grows beyond its size in 1483, up to
+    /// A county gains a building slot for each this many people it grows beyond its size in 1490, up to
     /// `max_new_slots`.
     pub pop_per_slot: u32,
     pub max_new_slots: u32,
@@ -249,14 +249,14 @@ pub struct Nation {
     pub id: String,
     pub name: String,
     pub color: Rgb,
-    /// The county of its capital in 1483.
+    /// The county of its capital in 1490.
     pub capital: CountyId,
-    /// The nation it was subject to in 1483: a vassal, a tributary that was truly subject, a member of the Holy Roman
+    /// The nation it was subject to in 1490: a vassal, a tributary that was truly subject, a member of the Holy Roman
     /// Empire.
     pub overlord: Option<NationId>,
     /// A major country a player may choose; never a subject.
     pub playable: bool,
-    /// How it was ruled in 1483 (monarchy, republic, theocracy or tribal), its title and its ruling house.
+    /// How it was ruled in 1490 (monarchy, republic, theocracy or tribal), its title and its ruling house.
     pub government: GovernmentForm,
     pub title: String,
     pub house: Option<String>,
@@ -265,7 +265,7 @@ pub struct Nation {
     pub culture: u16,
     /// The share of each unit it keeps, in percent, by unit id.
     pub template: Vec<u32>,
-    /// Regiments of each unit at its capital on 1 January 1483, by unit id; without them its manpower and tax decide.
+    /// Regiments of each unit at its capital on 1 January 1490, by unit id; without them its manpower and tax decide.
     pub forces: Option<Vec<u32>>,
 }
 
@@ -293,12 +293,12 @@ pub struct Culture {
     pub group: String,
 }
 
-/// A province as it was on 1 January 1483.
+/// A province as it was on 1 January 1490.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Province {
     pub id: String,
     pub name: String,
-    /// Who held it in 1483; `None` where no state did.
+    /// Who held it in 1490; `None` where no state did.
     pub holder: Option<NationId>,
     /// The county that led it.
     pub capital: CountyId,
@@ -312,16 +312,16 @@ pub struct County {
     pub id: String,
     /// Its seat's name today (İzmir, not Smyrna).
     pub name: String,
-    /// The province it was in in 1483.
+    /// The province it was in in 1490.
     pub province: ProvinceId,
     pub terrain: Terrain,
     /// Where its seat stands: longitude and latitude in millionths of a degree.
     pub seat: [i32; 2],
     /// Its harbor, if it has one on the sea.
     pub port: Option<[i32; 2]>,
-    /// Its people in 1483.
+    /// Its people in 1490.
     pub pop: u32,
-    /// Building capacity in 1483.
+    /// Building capacity in 1490.
     pub slots: u32,
     /// Each resource with its richness, 1 to 5, the richest first.
     pub resources: Vec<(ResourceId, u32)>,

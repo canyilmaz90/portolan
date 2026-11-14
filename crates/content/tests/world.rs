@@ -1,4 +1,4 @@
-//! The real world of 1483: its content compiles, the committed content file is up to date with it, the map's county
+//! The real world of 1490: its content compiles, the committed content file is up to date with it, the map's county
 //! table numbers counties and holders as the sim does, a year of it saves and replays exactly, and ten years of it
 //! played by the AI make war and peace and replay exactly.
 
@@ -181,8 +181,8 @@ fn ten_years_of_the_ai() {
     sizes.reverse();
     println!("largest: {:?}", &sizes[..12]);
     assert!(wars > 0 && peaces > 0 && battles > 0);
-    // Wars for reasons, not every year everywhere.
-    assert!((20..=70).contains(&wars), "{wars} wars in ten years");
+    // Wars for reasons, not every year everywhere (the world of 1490 gives 57 to 77 over five seeds).
+    assert!((20..=85).contains(&wars), "{wars} wars in ten years");
     let replayed = Session::replay(Arc::clone(&world), &session.replay_bytes().unwrap()).unwrap();
     assert_eq!(replayed.hash(), session.hash());
     // The AI is deterministic too: the same seed plays the same game.

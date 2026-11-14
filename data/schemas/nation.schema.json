@@ -11,7 +11,7 @@
       "default": null
     },
     "capital": {
-      "description": "The county of its capital in 1483.",
+      "description": "The county of its capital in 1490.",
       "type": "string"
     },
     "color": {
@@ -29,7 +29,7 @@
       "$ref": "#/$defs/Government"
     },
     "house": {
-      "description": "Its ruling house in 1483 (Osman, Trastámara, Habsburg); none for most republics, or where it isn't known.",
+      "description": "Its ruling house in 1490 (Osman, Trastámara, Habsburg); none for most republics, or where it isn't known.",
       "type": [
         "string",
         "null"
@@ -42,7 +42,7 @@
       "type": "string"
     },
     "overlord": {
-      "description": "The nation it was subject to in 1483: a vassal, a tributary that was truly subject (Wallachia to the\nOttomans), a member of the Holy Roman Empire, a daimyo of the shogunate.",
+      "description": "The nation it was subject to in 1490: a vassal, a tributary that was truly subject (Wallachia to the\nOttomans), a member of the Holy Roman Empire, a daimyo of the shogunate.",
       "type": [
         "string",
         "null"
@@ -248,7 +248,7 @@
       ]
     },
     "Government": {
-      "description": "How a nation was ruled in 1483, and what it called itself.",
+      "description": "How a nation was ruled in 1490, and what it called itself.",
       "type": "object",
       "properties": {
         "form": {

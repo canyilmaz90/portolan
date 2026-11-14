@@ -4,7 +4,8 @@
   "name": "Khanate of Kazan",
   "color": "#50aa54",
   "capital": "kazan",
-  "playable": true,
+  "overlord": "muscovy",
+  "playable": false,
   "government": {
     "form": "monarchy",
     "title": "Khanate"
