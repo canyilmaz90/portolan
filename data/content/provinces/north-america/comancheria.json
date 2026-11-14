@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "comancheria",
   "name": "Comanchería",
-  "holder": null,
+  "holder": "wichita",
   "capital": "oklahoma",
   "counties": [
     {

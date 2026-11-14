@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "iroquois",
+  "name": "Iroquois Confederacy",
+  "color": "#7a5fb0",
+  "capital": "mohawk-valley",
+  "playable": false,
+  "government": {
+    "form": "tribal",
+    "title": "Confederacy"
+  },
+  "religion": "folk",
+  "culture": "iroquois",
+  "flag": {
+    "field": "#4b3a8c",
+    "charges": [
+      {
+        "charge": "square",
+        "tincture": "argent",
+        "count": 5,
+        "arrangement": "in-fess",
+        "size": 0.5
+      }
+    ],
+    "source": "devised: five white squares for the Five Nations, after the Hiawatha wampum belt"
+  }
+}

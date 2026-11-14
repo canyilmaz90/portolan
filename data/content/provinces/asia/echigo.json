@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "echigo",
   "name": "Echigo",
-  "holder": "japan",
+  "holder": "uesugi",
   "capital": "joetsu",
   "counties": [
     {

@@ -93,27 +93,6 @@
       "resources": []
     },
     {
-      "id": "remontnoe",
-      "name": "Remontnoe",
-      "terrain": "steppe",
-      "seat": [
-        43.6,
-        46.56
-      ],
-      "pop": 3600,
-      "slots": 3,
-      "resources": [
-        {
-          "id": "livestock",
-          "richness": 3
-        },
-        {
-          "id": "horses",
-          "richness": 2
-        }
-      ]
-    },
-    {
       "id": "samara",
       "name": "Samara",
       "terrain": "steppe",
@@ -163,35 +142,6 @@
         },
         {
           "id": "fish",
-          "richness": 2
-        }
-      ]
-    },
-    {
-      "id": "tsaritsyn",
-      "name": "Tsaritsyn",
-      "terrain": "steppe",
-      "seat": [
-        44.52,
-        48.71
-      ],
-      "pop": 14600,
-      "slots": 4,
-      "resources": [
-        {
-          "id": "fish",
-          "richness": 3
-        },
-        {
-          "id": "livestock",
-          "richness": 3
-        },
-        {
-          "id": "grain",
-          "richness": 2
-        },
-        {
-          "id": "horses",
           "richness": 2
         }
       ]

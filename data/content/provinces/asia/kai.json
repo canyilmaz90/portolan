@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "kai",
   "name": "Kai",
-  "holder": "japan",
+  "holder": "takeda",
   "capital": "kai",
   "counties": [
     {

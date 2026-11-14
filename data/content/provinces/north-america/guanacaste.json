@@ -1,0 +1,66 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "guanacaste",
+  "name": "Guanacaste",
+  "holder": "nicarao",
+  "capital": "guanacaste",
+  "counties": [
+    {
+      "id": "guanacaste",
+      "name": "Guanacaste",
+      "terrain": "plains",
+      "seat": [
+        -85.44,
+        10.63
+      ],
+      "pop": 234000,
+      "slots": 10,
+      "port": [
+        -85.7,
+        10.55
+      ],
+      "resources": [
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "maize",
+          "richness": 3
+        },
+        {
+          "id": "cocoa",
+          "richness": 3
+        },
+        {
+          "id": "cotton",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 3
+        },
+        {
+          "id": "fruit",
+          "richness": 2
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "nicoya-peninsula",
+          "name": "Nicoya Peninsula",
+          "kind": "natural",
+          "lonLat": [
+            -85.35,
+            10
+          ],
+          "note": "Gulf peninsula of dry forest"
+        }
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "iroquoia",
   "name": "Iroquoia",
-  "holder": null,
+  "holder": "iroquois",
   "capital": "finger-lakes",
   "counties": [
     {

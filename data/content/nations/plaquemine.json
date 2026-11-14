@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "plaquemine",
+  "name": "Plaquemine Chiefdoms",
+  "color": "#b0a040",
+  "capital": "acadiana",
+  "playable": false,
+  "government": {
+    "form": "tribal",
+    "title": "Chiefdoms"
+  },
+  "religion": "folk",
+  "culture": "natchez",
+  "flag": {
+    "field": "#8e8030",
+    "charges": [
+      {
+        "charge": "sun",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: the sun of the Natchez's Great Sun, heirs of the Plaquemine mounds; no banner is known"
+  }
+}

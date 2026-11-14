@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "north-connacht",
   "name": "North Connacht",
-  "holder": "england",
+  "holder": "connacht",
   "capital": "roscommon",
   "counties": [
     {

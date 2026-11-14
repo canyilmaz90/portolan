@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "sonoran-desert",
+  "name": "Sonoran Desert",
+  "holder": "hohokam",
+  "capital": "sonoran-desert",
+  "counties": [
+    {
+      "id": "sonoran-desert",
+      "name": "Sonoran Desert",
+      "terrain": "desert",
+      "seat": [
+        -112.07,
+        33.45
+      ],
+      "pop": 89500,
+      "slots": 10,
+      "resources": [
+        {
+          "id": "maize",
+          "richness": 3
+        },
+        {
+          "id": "copper",
+          "richness": 3
+        },
+        {
+          "id": "cotton",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 1
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "snaketown",
+          "name": "Snaketown",
+          "kind": "built",
+          "lonLat": [
+            -111.9,
+            33.2
+          ],
+          "note": "Hohokam capital of ball courts and canals"
+        }
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "picunche",
   "name": "Picunche",
-  "holder": null,
+  "holder": "mapuche",
   "capital": "maule",
   "counties": [
     {

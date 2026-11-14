@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "nanbu",
+  "name": "Nanbu",
+  "color": "#23d891",
+  "capital": "morioka",
+  "playable": false,
+  "overlord": "japan",
+  "government": {
+    "form": "monarchy",
+    "title": "Daimyo"
+  },
+  "house": "Nanbu",
+  "religion": "shinto",
+  "culture": "japanese",
+  "flag": {
+    "field": "#259d6b",
+    "charges": [
+      {
+        "charge": "nanbu-tsuru",
+        "tincture": "argent"
+      }
+    ],
+    "source": "the Nanbu's mon (family crest); the banner's colour is the game's"
+  }
+}

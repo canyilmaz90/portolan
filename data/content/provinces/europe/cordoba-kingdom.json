@@ -6,18 +6,6 @@
   "capital": "cordoba-spain",
   "counties": [
     {
-      "id": "alhama",
-      "name": "Alhama",
-      "terrain": "plateau",
-      "seat": [
-        -3.91,
-        37
-      ],
-      "pop": 2000,
-      "slots": 3,
-      "resources": []
-    },
-    {
       "id": "cordoba-spain",
       "name": "Córdoba",
       "terrain": "plains",

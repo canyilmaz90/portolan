@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "thomond",
+  "name": "Kingdom of Thomond",
+  "color": "#34af53",
+  "capital": "clare",
+  "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Kingdom"
+  },
+  "house": "O'Brien",
+  "religion": "catholic",
+  "culture": "irish",
+  "flag": {
+    "field": "gules",
+    "charges": [
+      {
+        "charge": "lion-passant",
+        "tincture": "or",
+        "count": 3,
+        "arrangement": "in-pale"
+      }
+    ],
+    "source": "O'Brien of Thomond: gules, three lions passant guardant in pale"
+  }
+}

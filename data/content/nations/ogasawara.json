@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "ogasawara",
+  "name": "Ogasawara",
+  "color": "#1abb6b",
+  "capital": "chushin",
+  "playable": false,
+  "overlord": "japan",
+  "government": {
+    "form": "monarchy",
+    "title": "Daimyo"
+  },
+  "house": "Ogasawara",
+  "religion": "shinto",
+  "culture": "japanese",
+  "flag": {
+    "field": "#67259d",
+    "charges": [
+      {
+        "charge": "mon-sangai-bishi",
+        "tincture": "argent"
+      }
+    ],
+    "source": "the Ogasawara's mon (family crest); the banner's colour is the game's"
+  }
+}

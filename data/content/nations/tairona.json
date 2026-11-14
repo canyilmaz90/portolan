@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "tairona",
+  "name": "Tairona",
+  "color": "#c06080",
+  "capital": "magdalena",
+  "playable": false,
+  "government": {
+    "form": "tribal",
+    "title": "Chiefdoms"
+  },
+  "religion": "folk",
+  "culture": "tairona",
+  "flag": {
+    "field": "#9c4866",
+    "charges": [
+      {
+        "charge": "sun",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised: gold, the Tairona's craft; no banner is known"
+  }
+}

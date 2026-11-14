@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "lenca",
+  "name": "Lenca",
+  "color": "#6eadc4",
+  "capital": "lempira",
+  "playable": false,
+  "government": {
+    "form": "tribal",
+    "title": "Chiefdoms"
+  },
+  "religion": "mesoamerican",
+  "culture": "lenca",
+  "flag": {
+    "field": "#557f3a",
+    "charges": [
+      {
+        "charge": "roundel",
+        "tincture": "argent",
+        "size": 0.6
+      }
+    ],
+    "source": "devised; no banner is known"
+  }
+}

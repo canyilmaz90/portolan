@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "inaba",
   "name": "Inaba",
-  "holder": "japan",
+  "holder": "yamana",
   "capital": "inaba",
   "counties": [
     {

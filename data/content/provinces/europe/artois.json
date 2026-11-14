@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "artois",
   "name": "Artois",
-  "holder": "france",
+  "holder": "netherlands",
   "capital": "saint-omer",
   "counties": [
     {
@@ -44,35 +44,6 @@
         {
           "id": "grain",
           "richness": 3
-        }
-      ]
-    },
-    {
-      "id": "boulogne",
-      "name": "Boulogne",
-      "terrain": "plains",
-      "seat": [
-        1.61,
-        50.73
-      ],
-      "pop": 79700,
-      "slots": 6,
-      "port": [
-        1.61,
-        50.73
-      ],
-      "resources": [
-        {
-          "id": "fish",
-          "richness": 4
-        },
-        {
-          "id": "grain",
-          "richness": 3
-        },
-        {
-          "id": "salt",
-          "richness": 2
         }
       ]
     },

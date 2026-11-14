@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "kii",
   "name": "Kii",
-  "holder": "japan",
+  "holder": "hatakeyama",
   "capital": "kii",
   "counties": [
     {

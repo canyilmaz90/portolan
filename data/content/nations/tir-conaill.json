@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "tir-conaill",
+  "name": "Tír Chonaill",
+  "color": "#8a2f6e",
+  "capital": "donegal",
+  "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Lordship"
+  },
+  "house": "O'Donnell",
+  "religion": "catholic",
+  "culture": "irish",
+  "flag": {
+    "field": "or",
+    "charges": [
+      {
+        "charge": "cross-fitchee",
+        "tincture": "gules"
+      }
+    ],
+    "source": "O'Donnell of Tír Chonaill: or, a cross fitchée gules (held by an arm)"
+  }
+}

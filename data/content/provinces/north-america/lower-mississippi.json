@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "lower-mississippi",
   "name": "Lower Mississippi",
-  "holder": null,
+  "holder": "plaquemine",
   "capital": "mississippi-hills",
   "counties": [
     {

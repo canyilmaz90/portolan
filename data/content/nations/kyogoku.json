@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "kyogoku",
+  "name": "Kyōgoku",
+  "color": "#3492f4",
+  "capital": "izumo",
+  "playable": false,
+  "overlord": "japan",
+  "government": {
+    "form": "monarchy",
+    "title": "Daimyo"
+  },
+  "house": "Kyōgoku",
+  "religion": "shinto",
+  "culture": "japanese",
+  "flag": {
+    "field": "#9d2579",
+    "charges": [
+      {
+        "charge": "mon-yotsume",
+        "tincture": "argent"
+      }
+    ],
+    "source": "the Kyōgoku (Sasaki)'s mon (family crest); the banner's colour is the game's"
+  }
+}

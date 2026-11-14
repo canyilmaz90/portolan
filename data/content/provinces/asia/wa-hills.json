@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "wa-hills",
   "name": "Wa Hills",
-  "holder": null,
+  "holder": "hsenwi",
   "capital": "wa-hills",
   "counties": [
     {

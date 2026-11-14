@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "nicarao",
+  "name": "Nicarao",
+  "color": "#d0607a",
+  "capital": "managua",
+  "playable": false,
+  "government": {
+    "form": "tribal",
+    "title": "Chiefdom"
+  },
+  "religion": "mesoamerican",
+  "culture": "pipil",
+  "flag": {
+    "field": "#ad4660",
+    "charges": [
+      {
+        "charge": "lozenge",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised; no banner is known"
+  }
+}

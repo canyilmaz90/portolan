@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "uesugi",
+  "name": "Yamanouchi Uesugi",
+  "color": "#36b5fe",
+  "capital": "joetsu",
+  "playable": false,
+  "overlord": "japan",
+  "government": {
+    "form": "monarchy",
+    "title": "Daimyo"
+  },
+  "house": "Yamanouchi Uesugi",
+  "religion": "shinto",
+  "culture": "japanese",
+  "flag": {
+    "field": "#258e9d",
+    "charges": [
+      {
+        "charge": "uesugi-sasa",
+        "tincture": "argent"
+      }
+    ],
+    "source": "the Uesugi's mon (family crest); the banner's colour is the game's"
+  }
+}

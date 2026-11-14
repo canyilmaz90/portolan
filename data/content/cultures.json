@@ -95,6 +95,16 @@
     "group": "Burmese"
   },
   {
+    "id": "caddoan",
+    "name": "Caddoan",
+    "group": "Caddoan"
+  },
+  {
+    "id": "calusa",
+    "name": "Calusa",
+    "group": "Floridian"
+  },
+  {
     "id": "castilian",
     "name": "Castilian",
     "group": "Iberian"
@@ -240,6 +250,11 @@
     "group": "Chadic"
   },
   {
+    "id": "hawaiian",
+    "name": "Hawaiian",
+    "group": "Polynesian"
+  },
+  {
     "id": "hejazi",
     "name": "Hejazi",
     "group": "Arab"
@@ -268,6 +283,11 @@
     "id": "irish",
     "name": "Irish",
     "group": "British"
+  },
+  {
+    "id": "iroquois",
+    "name": "Iroquois",
+    "group": "Iroquoian"
   },
   {
     "id": "italian",
@@ -370,6 +390,11 @@
     "group": "Baltic"
   },
   {
+    "id": "lenca",
+    "name": "Lenca",
+    "group": "Mesoamerican"
+  },
+  {
     "id": "ligurian",
     "name": "Ligurian",
     "group": "Italian"
@@ -418,6 +443,11 @@
     "id": "mande",
     "name": "Malinke",
     "group": "Mande"
+  },
+  {
+    "id": "mapuche",
+    "name": "Mapuche",
+    "group": "Araucanian"
   },
   {
     "id": "maya",
@@ -475,6 +505,11 @@
     "group": "Mesoamerican"
   },
   {
+    "id": "natchez",
+    "name": "Natchez",
+    "group": "Mississippian"
+  },
+  {
     "id": "navarrese",
     "name": "Navarrese",
     "group": "Iberian"
@@ -530,6 +565,11 @@
     "group": "Arab"
   },
   {
+    "id": "oodham",
+    "name": "O'odham",
+    "group": "Southwestern"
+  },
+  {
     "id": "persian",
     "name": "Persian",
     "group": "Iranian"
@@ -553,6 +593,11 @@
     "id": "portuguese",
     "name": "Portuguese",
     "group": "Iberian"
+  },
+  {
+    "id": "puebloan",
+    "name": "Puebloan",
+    "group": "Southwestern"
   },
   {
     "id": "punjabi",
@@ -668,6 +713,11 @@
     "id": "tagalog",
     "name": "Tagalog",
     "group": "Filipino"
+  },
+  {
+    "id": "tairona",
+    "name": "Tairona",
+    "group": "Chibchan"
   },
   {
     "id": "tamil",

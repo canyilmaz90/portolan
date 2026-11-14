@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "hohokam",
+  "name": "Hohokam",
+  "color": "#a36fa9",
+  "capital": "sonoran-desert",
+  "playable": false,
+  "government": {
+    "form": "tribal",
+    "title": "Villages"
+  },
+  "religion": "folk",
+  "culture": "oodham",
+  "flag": {
+    "field": "#93506e",
+    "charges": [
+      {
+        "charge": "annulet",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised; no banner is known"
+  }
+}

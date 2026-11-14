@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "caddo",
+  "name": "Caddo",
+  "color": "#a86ddd",
+  "capital": "east-texas",
+  "playable": false,
+  "government": {
+    "form": "tribal",
+    "title": "Confederacy"
+  },
+  "religion": "folk",
+  "culture": "caddoan",
+  "flag": {
+    "field": "#6c5fae",
+    "charges": [
+      {
+        "charge": "sun",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised: the sun the Caddo's mound temples faced; no banner is known"
+  }
+}

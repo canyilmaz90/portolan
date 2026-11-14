@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "rokkaku",
+  "name": "Rokkaku",
+  "color": "#285b09",
+  "capital": "omi",
+  "playable": false,
+  "overlord": "japan",
+  "government": {
+    "form": "monarchy",
+    "title": "Daimyo"
+  },
+  "house": "Rokkaku",
+  "religion": "shinto",
+  "culture": "japanese",
+  "flag": {
+    "field": "#9d2592",
+    "charges": [
+      {
+        "charge": "mon-hira-yotsume",
+        "tincture": "argent"
+      }
+    ],
+    "source": "the Rokkaku (Sasaki)'s mon (family crest); the banner's colour is the game's"
+  }
+}

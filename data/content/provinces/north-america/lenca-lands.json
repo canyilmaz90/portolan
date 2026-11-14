@@ -3,7 +3,7 @@
   "id": "lenca-lands",
   "name": "Lenca Lands",
   "holder": null,
-  "capital": "lempira",
+  "capital": "tegucigalpa",
   "counties": [
     {
       "id": "copan",
@@ -100,59 +100,6 @@
       ]
     },
     {
-      "id": "lempira",
-      "name": "Lempira",
-      "terrain": "mountains",
-      "seat": [
-        -88.58,
-        14.58
-      ],
-      "pop": 321200,
-      "slots": 10,
-      "resources": [
-        {
-          "id": "maize",
-          "richness": 3
-        },
-        {
-          "id": "livestock",
-          "richness": 3
-        },
-        {
-          "id": "timber",
-          "richness": 3
-        },
-        {
-          "id": "silver",
-          "richness": 2
-        },
-        {
-          "id": "coffee",
-          "richness": 2
-        },
-        {
-          "id": "cotton",
-          "richness": 2
-        },
-        {
-          "id": "gold",
-          "richness": 2
-        }
-      ],
-      "landmarks": [
-        {
-          "id": "cerro-celaque",
-          "name": "Celaque",
-          "kind": "natural",
-          "lonLat": [
-            -88.65,
-            14.55
-          ],
-          "note": "Cloud forest, source of many rivers"
-        }
-      ]
-    },
-    {
       "id": "north-coast-honduras",
       "name": "North Coast",
       "terrain": "plains",
@@ -230,47 +177,6 @@
         },
         {
           "id": "rubber",
-          "richness": 2
-        }
-      ]
-    },
-    {
-      "id": "san-miguel",
-      "name": "San Miguel",
-      "terrain": "plains",
-      "seat": [
-        -88.18,
-        13.48
-      ],
-      "pop": 229400,
-      "slots": 8,
-      "port": [
-        -87.84,
-        13.34
-      ],
-      "resources": [
-        {
-          "id": "fish",
-          "richness": 4
-        },
-        {
-          "id": "cotton",
-          "richness": 3
-        },
-        {
-          "id": "maize",
-          "richness": 3
-        },
-        {
-          "id": "salt",
-          "richness": 3
-        },
-        {
-          "id": "gold",
-          "richness": 2
-        },
-        {
-          "id": "livestock",
           "richness": 2
         }
       ]

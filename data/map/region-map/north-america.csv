@@ -72,8 +72,8 @@ CRI-1328,Heredia,Costa Rica,chibcha-lands,Chibchan Lands,san-jose-costa-rica,San
 CRI-1329,Limón,Costa Rica,chibcha-lands,Chibchan Lands,san-jose-costa-rica,San José
 CRI-1330,Puntarenas,Costa Rica,chibcha-lands,Chibchan Lands,chiriqui,Chiriquí
 CRI-1331,San José,Costa Rica,chibcha-lands,Chibchan Lands,san-jose-costa-rica,San José
-CRI-1333,Alajuela,Costa Rica,chibcha-lands,Chibchan Lands,guanacaste,Guanacaste
-CRI-1334,Guanacaste,Costa Rica,chibcha-lands,Chibchan Lands,guanacaste,Guanacaste
+CRI-1333,Alajuela,Costa Rica,guanacaste,Guanacaste,guanacaste,Guanacaste
+CRI-1334,Guanacaste,Costa Rica,guanacaste,Guanacaste,guanacaste,Guanacaste
 CUB-1319,Cienfuegos,Cuba,cuba,Cuba,central-cuba,Central Cuba
 CUB-1320,Isla de la Juventud,Cuba,cuba,Cuba,pinar-del-rio,Pinar del Río
 CUB-1321,Pinar del Río,Cuba,cuba,Cuba,pinar-del-rio,Pinar del Río
@@ -142,10 +142,10 @@ SLV-1349,San Salvador,El Salvador,cuzcatlan,Cuzcatlán,cuzcatlan,Cuzcatlán
 SLV-1353,San Vicente,El Salvador,cuzcatlan,Cuzcatlán,cuzcatlan,Cuzcatlán
 SLV-1357,Chalatenango,El Salvador,cuzcatlan,Cuzcatlán,cuzcatlan,Cuzcatlán
 SLV-1358,Santa Ana,El Salvador,cuzcatlan,Cuzcatlán,izalcos,Izalcos
-SLV-1350,La Unión,El Salvador,lenca-lands,Lenca Lands,san-miguel,San Miguel
-SLV-1351,Morazán,El Salvador,lenca-lands,Lenca Lands,san-miguel,San Miguel
-SLV-1352,San Miguel,El Salvador,lenca-lands,Lenca Lands,san-miguel,San Miguel
-SLV-1354,Usulután,El Salvador,lenca-lands,Lenca Lands,san-miguel,San Miguel
+SLV-1350,La Unión,El Salvador,lempira,Lempira,san-miguel,San Miguel
+SLV-1351,Morazán,El Salvador,lempira,Lempira,san-miguel,San Miguel
+SLV-1352,San Miguel,El Salvador,lempira,Lempira,san-miguel,San Miguel
+SLV-1354,Usulután,El Salvador,lempira,Lempira,san-miguel,San Miguel
 FRA-1442,Martinique,France,lesser-antilles,Lesser Antilles,windward-islands,Windward Islands
 FRA-4603,Guadeloupe,France,lesser-antilles,Lesser Antilles,leeward-islands,Leeward Islands
 GRL-2738,Pituffik,Greenland,greenland,Greenland,disko-bay,Disko Bay
@@ -201,13 +201,13 @@ HND-641,Islas de la Bahía,Honduras,lenca-lands,Lenca Lands,north-coast-honduras
 HND-642,Olancho,Honduras,lenca-lands,Lenca Lands,olancho,Olancho
 HND-643,Yoro,Honduras,lenca-lands,Lenca Lands,north-coast-honduras,North Coast
 HND-645,Valle,Honduras,lenca-lands,Lenca Lands,tegucigalpa,Tegucigalpa
-HND-646,Comayagua,Honduras,lenca-lands,Lenca Lands,lempira,Lempira
+HND-646,Comayagua,Honduras,lempira,Lempira,lempira,Lempira
 HND-647,Cortés,Honduras,lenca-lands,Lenca Lands,north-coast-honduras,North Coast
-HND-648,Intibucá,Honduras,lenca-lands,Lenca Lands,lempira,Lempira
-HND-649,La Paz,Honduras,lenca-lands,Lenca Lands,lempira,Lempira
+HND-648,Intibucá,Honduras,lempira,Lempira,lempira,Lempira
+HND-649,La Paz,Honduras,lempira,Lempira,lempira,Lempira
 HND-650,Santa Bárbara,Honduras,lenca-lands,Lenca Lands,copan,Copán
 HND-651,Copán,Honduras,lenca-lands,Lenca Lands,copan,Copán
-HND-652,Lempira,Honduras,lenca-lands,Lenca Lands,lempira,Lempira
+HND-652,Lempira,Honduras,lempira,Lempira,lempira,Lempira
 HND-653,Ocotepeque,Honduras,lenca-lands,Lenca Lands,copan,Copán
 HND-661,Choluteca,Honduras,lenca-lands,Lenca Lands,tegucigalpa,Tegucigalpa
 HND-662,El Paraíso,Honduras,lenca-lands,Lenca Lands,tegucigalpa,Tegucigalpa
@@ -266,14 +266,14 @@ NLD-5148,St. Eustatius,Netherlands,lesser-antilles,Lesser Antilles,leeward-islan
 NIC-24,Rivas,Nicaragua,nicaragua,Nicaragua,rivas,Rivas
 NIC-4800,Rio San Juan,Nicaragua,nicaragua,Nicaragua,rivas,Rivas
 NIC-644,Atlántico Sur,Nicaragua,nicaragua,Nicaragua,atlantico-sur,Atlántico Sur
-NIC-654,Carazo,Nicaragua,nicaragua,Nicaragua,managua,Managua
-NIC-655,Granada,Nicaragua,nicaragua,Nicaragua,managua,Managua
+NIC-654,Carazo,Nicaragua,managua,Managua,managua,Managua
+NIC-655,Granada,Nicaragua,managua,Managua,managua,Managua
 NIC-656,Jinotega,Nicaragua,nicaragua,Nicaragua,segovias,Segovias
 NIC-657,Atlántico Norte,Nicaragua,nicaragua,Nicaragua,atlantico-norte,Atlántico Norte
-NIC-658,León,Nicaragua,nicaragua,Nicaragua,leon-nicaragua,León
-NIC-659,Managua,Nicaragua,nicaragua,Nicaragua,managua,Managua
-NIC-660,Masaya,Nicaragua,nicaragua,Nicaragua,managua,Managua
-NIC-663,Chinandega,Nicaragua,nicaragua,Nicaragua,leon-nicaragua,León
+NIC-658,León,Nicaragua,managua,Managua,leon-nicaragua,León
+NIC-659,Managua,Nicaragua,managua,Managua,managua,Managua
+NIC-660,Masaya,Nicaragua,managua,Managua,managua,Managua
+NIC-663,Chinandega,Nicaragua,managua,Managua,leon-nicaragua,León
 NIC-664,Estelí,Nicaragua,nicaragua,Nicaragua,segovias,Segovias
 NIC-665,Madriz,Nicaragua,nicaragua,Nicaragua,segovias,Segovias
 NIC-666,Matagalpa,Nicaragua,nicaragua,Nicaragua,segovias,Segovias

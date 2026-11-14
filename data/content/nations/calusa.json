@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "calusa",
+  "name": "Calusa",
+  "color": "#3fa8a0",
+  "capital": "south-florida",
+  "playable": false,
+  "government": {
+    "form": "tribal",
+    "title": "Chiefdom"
+  },
+  "religion": "folk",
+  "culture": "calusa",
+  "flag": {
+    "field": "#2f8780",
+    "charges": [
+      {
+        "charge": "annulet",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised; no banner is known"
+  }
+}

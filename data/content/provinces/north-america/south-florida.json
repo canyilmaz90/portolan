@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "south-florida",
+  "name": "South Florida",
+  "holder": "calusa",
+  "capital": "south-florida",
+  "counties": [
+    {
+      "id": "south-florida",
+      "name": "South Florida",
+      "terrain": "marsh",
+      "seat": [
+        -80.2,
+        25.77
+      ],
+      "pop": 48300,
+      "slots": 8,
+      "port": [
+        -81.81,
+        26.43
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "timber",
+          "richness": 1
+        },
+        {
+          "id": "pearls",
+          "richness": 1
+        },
+        {
+          "id": "fruit",
+          "richness": 1
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "everglades",
+          "name": "Everglades",
+          "kind": "natural",
+          "lonLat": [
+            -80.9,
+            25.75
+          ],
+          "note": "A broad river of grass"
+        }
+      ]
+    }
+  ]
+}

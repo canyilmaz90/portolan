@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "venetian-morea",
   "name": "Venetian Morea",
-  "holder": "venice",
+  "holder": "ottomans",
   "capital": "nauplia",
   "counties": [
     {

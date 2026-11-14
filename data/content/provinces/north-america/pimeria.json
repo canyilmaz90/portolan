@@ -55,63 +55,6 @@
       ]
     },
     {
-      "id": "rio-sonora",
-      "name": "Río Sonora",
-      "terrain": "plateau",
-      "seat": [
-        -110.96,
-        29.07
-      ],
-      "pop": 57400,
-      "slots": 8,
-      "port": [
-        -111.94,
-        28.82
-      ],
-      "resources": [
-        {
-          "id": "copper",
-          "richness": 4
-        },
-        {
-          "id": "fish",
-          "richness": 4
-        },
-        {
-          "id": "maize",
-          "richness": 3
-        },
-        {
-          "id": "stone",
-          "richness": 2
-        },
-        {
-          "id": "livestock",
-          "richness": 1
-        },
-        {
-          "id": "fruit",
-          "richness": 1
-        },
-        {
-          "id": "salt",
-          "richness": 1
-        }
-      ],
-      "landmarks": [
-        {
-          "id": "cerro-de-trincheras",
-          "name": "Cerro de Trincheras",
-          "kind": "built",
-          "lonLat": [
-            -111.47,
-            30.4
-          ],
-          "note": "A hill covered in stone terraces and walls"
-        }
-      ]
-    },
-    {
       "id": "sinaloa",
       "name": "Sinaloa",
       "terrain": "plains",

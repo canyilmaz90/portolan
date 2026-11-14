@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "ogigayatsu-uesugi",
+  "name": "Ōgigayatsu Uesugi",
+  "color": "#f89090",
+  "capital": "edo",
+  "playable": false,
+  "overlord": "japan",
+  "government": {
+    "form": "monarchy",
+    "title": "Daimyo"
+  },
+  "house": "Ōgigayatsu Uesugi",
+  "religion": "shinto",
+  "culture": "japanese",
+  "flag": {
+    "field": "#9d256a",
+    "charges": [
+      {
+        "charge": "uesugi-sasa",
+        "tincture": "argent"
+      }
+    ],
+    "source": "the Uesugi's mon (family crest); the banner's colour is the game's"
+  }
+}

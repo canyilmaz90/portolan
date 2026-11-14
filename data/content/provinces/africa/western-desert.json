@@ -62,6 +62,35 @@
           "richness": 2
         }
       ]
+    },
+    {
+      "id": "siwa",
+      "name": "Siwa",
+      "terrain": "desert",
+      "seat": [
+        25.52,
+        29.2
+      ],
+      "pop": 17000,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "fruit",
+          "richness": 4
+        },
+        {
+          "id": "livestock",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 1
+        }
+      ]
     }
   ]
 }

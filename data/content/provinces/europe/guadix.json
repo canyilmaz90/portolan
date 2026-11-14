@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "guadix",
   "name": "Guadix and Baza",
-  "holder": "castile",
+  "holder": "granada",
   "capital": "guadix",
   "counties": [
     {

@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "bungo",
   "name": "Bungo",
-  "holder": "japan",
+  "holder": "otomo",
   "capital": "bungo",
   "counties": [
     {

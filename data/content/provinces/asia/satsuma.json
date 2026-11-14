@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "satsuma",
   "name": "Satsuma",
-  "holder": "japan",
+  "holder": "shimazu",
   "capital": "satsuma",
   "counties": [
     {

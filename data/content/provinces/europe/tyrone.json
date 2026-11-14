@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "tyrone",
   "name": "Tír Eoghain",
-  "holder": "england",
+  "holder": "tir-eoghain",
   "capital": "tyrone",
   "counties": [
     {

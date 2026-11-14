@@ -10849,8 +10849,6 @@
         25.5,
         29.2
       ],
-      "region": "egyptian-oases",
-      "region_name": "Egyptian Oases",
       "owner": "none"
     }
   ],
@@ -11382,7 +11380,7 @@
         -3.99,
         36.99
       ],
-      "region": "cordoba-kingdom"
+      "region": "malaga"
     }
   ],
   "ESP-5822": [
@@ -14112,7 +14110,8 @@
       "at": [
         1.65,
         50.65
-      ]
+      ],
+      "region": "picardy"
     },
     {
       "id": "arras",
@@ -25720,9 +25719,7 @@
       "at": [
         140.73,
         41.77
-      ],
-      "region": "oshima",
-      "region_name": "Oshima"
+      ]
     },
     {
       "id": "ishikari",
@@ -28900,7 +28897,8 @@
         "50627088B87528295570068",
         "50627088B25999979244986",
         "50627088B56530364421655"
-      ]
+      ],
+      "region": "chihuahuan-desert"
     },
     {
       "id": "yaqui-and-mayo",
@@ -39237,14 +39235,15 @@
         43.5,
         46.8
       ],
-      "region": "volga-steppe",
+      "region": "don-steppe",
       "owner": "great-horde",
       "districts": [
         "50074027B38321108376859",
         "50074027B10199346430351",
         "50074027B66315412456480",
         "50074027B65693066006745"
-      ]
+      ],
+      "region_name": "Don Steppe"
     },
     {
       "id": "upper-don",
@@ -39380,7 +39379,8 @@
         "50074027B66955592022274",
         "50074027B4882309977182"
       ],
-      "region": "volga-steppe"
+      "region": "don-steppe",
+      "region_name": "Don Steppe"
     },
     {
       "id": "uryupinsk",
@@ -48218,7 +48218,9 @@
       "at": [
         -155.5,
         19.6
-      ]
+      ],
+      "region": "hawaii-island",
+      "region_name": "Hawaii Island"
     },
     {
       "id": "maui",
@@ -48286,7 +48288,9 @@
       "at": [
         -112,
         33
-      ]
+      ],
+      "region": "sonoran-desert",
+      "region_name": "Sonoran Desert"
     }
   ],
   "USA-3521": [
@@ -48426,7 +48430,8 @@
           -104,
           32.5
         ]
-      ]
+      ],
+      "region": "chihuahuan-desert"
     }
   ],
   "USA-3525": [
@@ -48546,7 +48551,9 @@
       "at": [
         -94.7,
         31.8
-      ]
+      ],
+      "region": "east-texas",
+      "region_name": "East Texas"
     },
     {
       "id": "texas-gulf-coast",
@@ -48600,7 +48607,9 @@
       "at": [
         -81,
         26.3
-      ]
+      ],
+      "region": "south-florida",
+      "region_name": "South Florida"
     }
   ],
   "USA-3543": [

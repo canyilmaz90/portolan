@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "omi",
   "name": "Ōmi",
-  "holder": "japan",
+  "holder": "rokkaku",
   "capital": "omi",
   "counties": [
     {

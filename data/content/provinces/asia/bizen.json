@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "bizen",
   "name": "Bizen",
-  "holder": "japan",
+  "holder": "akamatsu",
   "capital": "bizen",
   "counties": [
     {

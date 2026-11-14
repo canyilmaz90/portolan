@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "mapuche",
+  "name": "Mapuche",
+  "color": "#3f8f6a",
+  "capital": "araucania",
+  "playable": false,
+  "government": {
+    "form": "tribal",
+    "title": "Confederation"
+  },
+  "religion": "folk",
+  "culture": "mapuche",
+  "flag": {
+    "field": "#2f6e52",
+    "charges": [
+      {
+        "charge": "mullet",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised: the white star of the Mapuche banners of the Arauco War; none of 1490 is known"
+  }
+}

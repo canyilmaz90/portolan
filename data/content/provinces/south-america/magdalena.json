@@ -1,0 +1,62 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "magdalena",
+  "name": "Magdalena",
+  "holder": "tairona",
+  "capital": "magdalena",
+  "counties": [
+    {
+      "id": "magdalena",
+      "name": "Magdalena",
+      "terrain": "hills",
+      "seat": [
+        -74.2,
+        11.24
+      ],
+      "pop": 146900,
+      "slots": 10,
+      "port": [
+        -74.25,
+        11.01
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 3
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "maize",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        },
+        {
+          "id": "gold",
+          "richness": 2
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "sierra-nevada-de-santa-marta",
+          "name": "Sierra Nevada de Santa Marta",
+          "kind": "natural",
+          "lonLat": [
+            -73.7,
+            10.85
+          ],
+          "note": "The world's highest coastal range, sacred to Tairona descendants"
+        }
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "settsu",
   "name": "Settsu",
-  "holder": "japan",
+  "holder": "hosokawa",
   "capital": "settsu",
   "counties": [
     {

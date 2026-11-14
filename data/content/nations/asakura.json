@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "asakura",
+  "name": "Asakura",
+  "color": "#f96f6a",
+  "capital": "echizen",
+  "playable": false,
+  "overlord": "japan",
+  "government": {
+    "form": "monarchy",
+    "title": "Daimyo"
+  },
+  "house": "Asakura",
+  "religion": "shinto",
+  "culture": "japanese",
+  "flag": {
+    "field": "#259d84",
+    "charges": [
+      {
+        "charge": "kikko",
+        "tincture": "argent"
+      }
+    ],
+    "source": "the Asakura's mon (family crest); the banner's colour is the game's"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "yamana",
+  "name": "Yamana",
+  "color": "#fb7081",
+  "capital": "inaba",
+  "playable": false,
+  "overlord": "japan",
+  "government": {
+    "form": "monarchy",
+    "title": "Daimyo"
+  },
+  "house": "Yamana",
+  "religion": "shinto",
+  "culture": "japanese",
+  "flag": {
+    "field": "#259d9d",
+    "charges": [
+      {
+        "charge": "mon-onakaguro",
+        "tincture": "argent"
+      }
+    ],
+    "source": "the Yamana (Nitta)'s mon (family crest); the banner's colour is the game's"
+  }
+}

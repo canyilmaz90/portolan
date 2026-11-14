@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "toki",
+  "name": "Toki",
+  "color": "#5a9bf6",
+  "capital": "mino",
+  "playable": false,
+  "overlord": "japan",
+  "government": {
+    "form": "monarchy",
+    "title": "Daimyo"
+  },
+  "house": "Toki",
+  "religion": "shinto",
+  "culture": "japanese",
+  "flag": {
+    "field": "#9d6125",
+    "charges": [
+      {
+        "charge": "kikyo",
+        "tincture": "argent"
+      }
+    ],
+    "source": "the Toki's mon (family crest); the banner's colour is the game's"
+  }
+}

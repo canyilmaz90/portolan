@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "comtat-venaissin",
   "name": "Comtat Venaissin",
-  "holder": "papal-states",
+  "holder": "france",
   "capital": "avignon",
   "counties": [
     {

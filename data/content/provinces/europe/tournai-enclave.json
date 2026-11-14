@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "tournai-enclave",
   "name": "Tournaisis",
-  "holder": "france",
+  "holder": "netherlands",
   "capital": "tournai",
   "counties": [
     {

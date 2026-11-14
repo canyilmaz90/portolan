@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "akamatsu",
+  "name": "Akamatsu",
+  "color": "#329afa",
+  "capital": "harima",
+  "playable": false,
+  "overlord": "japan",
+  "government": {
+    "form": "monarchy",
+    "title": "Daimyo"
+  },
+  "house": "Akamatsu",
+  "religion": "shinto",
+  "culture": "japanese",
+  "flag": {
+    "field": "#57259d",
+    "charges": [
+      {
+        "charge": "tomoe",
+        "tincture": "argent"
+      }
+    ],
+    "source": "the Akamatsu's mon (family crest); the banner's colour is the game's"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "hawaii",
+  "name": "Hawaiʻi",
+  "color": "#d08040",
+  "capital": "hawaii-island",
+  "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Chiefdom"
+  },
+  "house": "Pili",
+  "religion": "folk",
+  "culture": "hawaiian",
+  "flag": {
+    "field": "#b02a2a",
+    "charges": [
+      {
+        "charge": "crescent-up",
+        "tincture": "or"
+      }
+    ],
+    "source": "devised: the red and yellow of the chiefs' feather cloaks and the crescent of their helmets; no banner is known"
+  }
+}

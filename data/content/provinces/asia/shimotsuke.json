@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "shimotsuke",
   "name": "Hitachi and Shimotsuke",
-  "holder": "japan",
+  "holder": "koga-kubo",
   "capital": "koga",
   "counties": [
     {

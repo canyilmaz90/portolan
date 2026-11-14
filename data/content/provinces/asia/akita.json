@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "akita",
   "name": "Akita",
-  "holder": "japan",
+  "holder": "ando",
   "capital": "akita",
   "counties": [
     {

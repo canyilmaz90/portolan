@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "kildare",
+  "name": "Earldom of Kildare",
+  "color": "#f488c6",
+  "capital": "kildare",
+  "overlord": "england",
+  "playable": false,
+  "government": {
+    "form": "monarchy",
+    "title": "Earldom"
+  },
+  "house": "FitzGerald",
+  "religion": "catholic",
+  "culture": "irish",
+  "flag": {
+    "field": "argent",
+    "ordinaries": [
+      {
+        "kind": "saltire",
+        "tincture": "gules"
+      }
+    ],
+    "source": "FitzGerald, earls of Kildare: argent, a saltire gules"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "kikuchi",
+  "name": "Kikuchi",
+  "color": "#fc8ec6",
+  "capital": "kikuchi",
+  "playable": false,
+  "overlord": "japan",
+  "government": {
+    "form": "monarchy",
+    "title": "Daimyo"
+  },
+  "house": "Kikuchi",
+  "religion": "shinto",
+  "culture": "japanese",
+  "flag": {
+    "field": "#259d5c",
+    "charges": [
+      {
+        "charge": "takanoha",
+        "tincture": "argent"
+      }
+    ],
+    "source": "the Kikuchi's mon (family crest); the banner's colour is the game's"
+  }
+}

@@ -3,63 +3,8 @@
   "id": "hawaii",
   "name": "Hawaii",
   "holder": null,
-  "capital": "hawaii-island",
+  "capital": "oahu-and-kauai",
   "counties": [
-    {
-      "id": "hawaii-island",
-      "name": "Hawaii Island",
-      "terrain": "mountains",
-      "seat": [
-        -155.09,
-        19.72
-      ],
-      "pop": 112600,
-      "slots": 9,
-      "port": [
-        -155.09,
-        19.72
-      ],
-      "resources": [
-        {
-          "id": "fish",
-          "richness": 4
-        },
-        {
-          "id": "fruit",
-          "richness": 3
-        },
-        {
-          "id": "timber",
-          "richness": 2
-        },
-        {
-          "id": "stone",
-          "richness": 2
-        }
-      ],
-      "landmarks": [
-        {
-          "id": "puuhonua-honaunau",
-          "name": "Pu'uhonua o Hōnaunau",
-          "kind": "built",
-          "lonLat": [
-            -155.91,
-            19.42
-          ],
-          "note": "Sacred refuge on the Kona coast"
-        },
-        {
-          "id": "mauna-kea",
-          "name": "Mauna Kea",
-          "kind": "natural",
-          "lonLat": [
-            -155.47,
-            19.82
-          ],
-          "note": "Sacred summit with a famous adze quarry"
-        }
-      ]
-    },
     {
       "id": "maui",
       "name": "Maui",

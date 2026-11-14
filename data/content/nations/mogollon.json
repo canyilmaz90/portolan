@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "mogollon",
+  "name": "Mogollon Pueblos",
+  "color": "#c98f4a",
+  "capital": "casas-grandes",
+  "playable": false,
+  "government": {
+    "form": "tribal",
+    "title": "Pueblos"
+  },
+  "religion": "folk",
+  "culture": "puebloan",
+  "flag": {
+    "field": "#a8703a",
+    "charges": [
+      {
+        "charge": "lozenge",
+        "tincture": "argent"
+      }
+    ],
+    "source": "devised; no banner is known"
+  }
+}

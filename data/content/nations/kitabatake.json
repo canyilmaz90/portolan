@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "kitabatake",
+  "name": "Kitabatake",
+  "color": "#93cf30",
+  "capital": "ise",
+  "playable": false,
+  "overlord": "japan",
+  "government": {
+    "form": "monarchy",
+    "title": "Daimyo"
+  },
+  "house": "Kitabatake",
+  "religion": "shinto",
+  "culture": "japanese",
+  "flag": {
+    "field": "#709d25",
+    "charges": [
+      {
+        "charge": "sasa-rindo",
+        "tincture": "argent"
+      }
+    ],
+    "source": "the Kitabatake's mon (family crest); the banner's colour is the game's"
+  }
+}

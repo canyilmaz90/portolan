@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "araucania",
   "name": "Araucanía",
-  "holder": null,
+  "holder": "mapuche",
   "capital": "araucania",
   "counties": [
     {

@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "boso",
   "name": "Bōsō",
-  "holder": "japan",
+  "holder": "koga-kubo",
   "capital": "shimosa",
   "counties": [
     {

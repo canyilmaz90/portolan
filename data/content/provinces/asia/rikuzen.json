@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "rikuzen",
   "name": "Rikuzen",
-  "holder": "japan",
+  "holder": "date",
   "capital": "sendai",
   "counties": [
     {

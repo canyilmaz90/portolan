@@ -89,6 +89,35 @@
       ]
     },
     {
+      "id": "boulogne",
+      "name": "Boulogne",
+      "terrain": "plains",
+      "seat": [
+        1.61,
+        50.73
+      ],
+      "pop": 79700,
+      "slots": 6,
+      "port": [
+        1.61,
+        50.73
+      ],
+      "resources": [
+        {
+          "id": "fish",
+          "richness": 4
+        },
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "salt",
+          "richness": 2
+        }
+      ]
+    },
+    {
       "id": "compiegne",
       "name": "Compiègne",
       "terrain": "plains",

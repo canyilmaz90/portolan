@@ -1,0 +1,46 @@
+{
+  "$schema": "../../../schemas/province.schema.json",
+  "id": "east-texas",
+  "name": "East Texas",
+  "holder": "caddo",
+  "capital": "east-texas",
+  "counties": [
+    {
+      "id": "east-texas",
+      "name": "East Texas",
+      "terrain": "forest",
+      "seat": [
+        -94.65,
+        31.6
+      ],
+      "pop": 71300,
+      "slots": 8,
+      "resources": [
+        {
+          "id": "timber",
+          "richness": 4
+        },
+        {
+          "id": "maize",
+          "richness": 3
+        },
+        {
+          "id": "fish",
+          "richness": 1
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "caddo-mounds-state-historic-site",
+          "name": "Caddo Mounds State Historic Site",
+          "kind": "built",
+          "lonLat": [
+            -95.12,
+            31.6
+          ],
+          "note": "Three temple mounds"
+        }
+      ]
+    }
+  ]
+}

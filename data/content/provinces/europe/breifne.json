@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "breifne",
   "name": "Oriel and Breifne",
-  "holder": "england",
+  "holder": "tir-eoghain",
   "capital": "cavan",
   "counties": [
     {

@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "echizen",
   "name": "Echizen",
-  "holder": "japan",
+  "holder": "asakura",
   "capital": "echizen",
   "counties": [
     {

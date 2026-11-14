@@ -2,9 +2,21 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "malaga",
   "name": "Málaga",
-  "holder": "castile",
+  "holder": "granada",
   "capital": "ronda",
   "counties": [
+    {
+      "id": "alhama",
+      "name": "Alhama",
+      "terrain": "plateau",
+      "seat": [
+        -3.91,
+        37
+      ],
+      "pop": 2000,
+      "slots": 3,
+      "resources": []
+    },
     {
       "id": "loja-spain",
       "name": "Loja",

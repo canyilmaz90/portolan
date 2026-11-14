@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "shiba",
+  "name": "Shiba",
+  "color": "#e25b4f",
+  "capital": "owari",
+  "playable": false,
+  "overlord": "japan",
+  "government": {
+    "form": "monarchy",
+    "title": "Daimyo"
+  },
+  "house": "Shiba",
+  "religion": "shinto",
+  "culture": "japanese",
+  "flag": {
+    "field": "#3f259d",
+    "charges": [
+      {
+        "charge": "mon-hikiryo",
+        "tincture": "argent"
+      }
+    ],
+    "source": "the Shiba's mon (family crest); the banner's colour is the game's"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schemas/nation.schema.json",
+  "id": "wichita",
+  "name": "Wichita",
+  "color": "#6a9fc0",
+  "capital": "oklahoma",
+  "playable": false,
+  "government": {
+    "form": "tribal",
+    "title": "Villages"
+  },
+  "religion": "folk",
+  "culture": "caddoan",
+  "flag": {
+    "field": "#4c7f9f",
+    "charges": [
+      {
+        "charge": "roundel",
+        "tincture": "argent",
+        "size": 0.6
+      }
+    ],
+    "source": "devised; no banner is known"
+  }
+}
