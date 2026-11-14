@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "adana",
   "name": "Adana",
-  "holder": "ramadan",
+  "holder": "ottomans",
   "capital": "adana",
   "counties": [
     {

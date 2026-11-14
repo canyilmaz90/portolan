@@ -2,9 +2,30 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "maras",
   "name": "Maraş",
-  "holder": "dulkadir",
+  "holder": "mamluks",
   "capital": "maras",
   "counties": [
+    {
+      "id": "behisni",
+      "name": "Behisni",
+      "terrain": "hills",
+      "seat": [
+        37.86,
+        37.69
+      ],
+      "pop": 21200,
+      "slots": 4,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 2
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
+    },
     {
       "id": "maras",
       "name": "Maraş",
@@ -26,48 +47,6 @@
         },
         {
           "id": "fruit",
-          "richness": 2
-        }
-      ]
-    },
-    {
-      "id": "andirin",
-      "name": "Andırın",
-      "terrain": "hills",
-      "seat": [
-        36.35,
-        37.58
-      ],
-      "pop": 3000,
-      "slots": 3,
-      "resources": [
-        {
-          "id": "timber",
-          "richness": 3
-        },
-        {
-          "id": "livestock",
-          "richness": 2
-        }
-      ]
-    },
-    {
-      "id": "behisni",
-      "name": "Behisni",
-      "terrain": "hills",
-      "seat": [
-        37.86,
-        37.69
-      ],
-      "pop": 21200,
-      "slots": 4,
-      "resources": [
-        {
-          "id": "grain",
-          "richness": 2
-        },
-        {
-          "id": "livestock",
           "richness": 2
         }
       ]

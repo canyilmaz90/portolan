@@ -312,9 +312,6 @@
     "desmond": {
       "template": "europe"
     },
-    "dulkadir": {
-      "template": "islamic"
-    },
     "england": {
       "template": "europe",
       "forces": {
@@ -936,9 +933,6 @@
     },
     "ragusa": {
       "template": "europe"
-    },
-    "ramadan": {
-      "template": "islamic"
     },
     "rinpungpa": {
       "template": "india"

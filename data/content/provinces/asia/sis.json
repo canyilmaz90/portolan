@@ -2,39 +2,56 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "sis",
   "name": "Sis",
-  "holder": "ramadan",
+  "holder": "ottomans",
   "capital": "sis",
   "counties": [
     {
-      "id": "sis",
-      "name": "Sis",
-      "terrain": "plains",
+      "id": "andirin",
+      "name": "Andırın",
+      "terrain": "hills",
       "seat": [
-        35.8,
-        37.45
+        36.35,
+        37.58
       ],
-      "pop": 16400,
+      "pop": 3000,
       "slots": 3,
       "resources": [
         {
+          "id": "timber",
+          "richness": 3
+        },
+        {
+          "id": "livestock",
+          "richness": 2
+        }
+      ]
+    },
+    {
+      "id": "hamdun",
+      "name": "Tell Hamdun",
+      "terrain": "plains",
+      "seat": [
+        36.25,
+        37.07
+      ],
+      "pop": 20500,
+      "slots": 4,
+      "resources": [
+        {
           "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "cotton",
+          "richness": 2
+        },
+        {
+          "id": "fruit",
           "richness": 2
         },
         {
           "id": "timber",
           "richness": 2
-        }
-      ],
-      "landmarks": [
-        {
-          "id": "anavarza",
-          "name": "Anavarza",
-          "kind": "built",
-          "lonLat": [
-            35.9,
-            37.26
-          ],
-          "note": "Anazarbus, a great ruined Cilician city"
         }
       ]
     },
@@ -76,31 +93,60 @@
       ]
     },
     {
-      "id": "hamdun",
-      "name": "Tell Hamdun",
-      "terrain": "plains",
+      "id": "payas",
+      "name": "Payas",
+      "terrain": "hills",
       "seat": [
-        36.25,
-        37.07
+        36.21,
+        36.76
       ],
-      "pop": 20500,
-      "slots": 4,
+      "pop": 5000,
+      "slots": 3,
+      "port": [
+        36.21,
+        36.76
+      ],
       "resources": [
         {
-          "id": "grain",
-          "richness": 3
-        },
-        {
-          "id": "cotton",
+          "id": "fish",
           "richness": 2
         },
         {
           "id": "fruit",
           "richness": 2
+        }
+      ]
+    },
+    {
+      "id": "sis",
+      "name": "Sis",
+      "terrain": "plains",
+      "seat": [
+        35.8,
+        37.45
+      ],
+      "pop": 16400,
+      "slots": 3,
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 2
         },
         {
           "id": "timber",
           "richness": 2
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "anavarza",
+          "name": "Anavarza",
+          "kind": "built",
+          "lonLat": [
+            35.9,
+            37.26
+          ],
+          "note": "Anazarbus, a great ruined Cilician city"
         }
       ]
     }

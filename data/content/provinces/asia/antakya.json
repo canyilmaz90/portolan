@@ -86,31 +86,6 @@
       ]
     },
     {
-      "id": "payas",
-      "name": "Payas",
-      "terrain": "hills",
-      "seat": [
-        36.21,
-        36.76
-      ],
-      "pop": 5000,
-      "slots": 3,
-      "port": [
-        36.21,
-        36.76
-      ],
-      "resources": [
-        {
-          "id": "fish",
-          "richness": 2
-        },
-        {
-          "id": "fruit",
-          "richness": 2
-        }
-      ]
-    },
-    {
       "id": "iskenderun",
       "name": "İskenderun",
       "terrain": "plains",

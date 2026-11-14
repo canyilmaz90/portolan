@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "elbistan",
   "name": "Elbistan",
-  "holder": "dulkadir",
+  "holder": "ottomans",
   "capital": "elbistan",
   "counties": [
     {

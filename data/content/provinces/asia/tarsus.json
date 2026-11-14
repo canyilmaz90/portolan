@@ -2,38 +2,9 @@
   "$schema": "../../../schemas/province.schema.json",
   "id": "tarsus",
   "name": "Tarsus",
-  "holder": "ramadan",
+  "holder": "ottomans",
   "capital": "tarsus",
   "counties": [
-    {
-      "id": "tarsus",
-      "name": "Tarsus",
-      "terrain": "hills",
-      "seat": [
-        34.89,
-        36.92
-      ],
-      "pop": 39400,
-      "slots": 6,
-      "port": [
-        34.64,
-        36.8
-      ],
-      "resources": [
-        {
-          "id": "grain",
-          "richness": 3
-        },
-        {
-          "id": "cotton",
-          "richness": 2
-        },
-        {
-          "id": "fish",
-          "richness": 2
-        }
-      ]
-    },
     {
       "id": "korgos",
       "name": "Korgos",
@@ -68,6 +39,35 @@
             36.52
           ],
           "note": "The Corycian Cave, a sacred chasm"
+        }
+      ]
+    },
+    {
+      "id": "tarsus",
+      "name": "Tarsus",
+      "terrain": "hills",
+      "seat": [
+        34.89,
+        36.92
+      ],
+      "pop": 39400,
+      "slots": 6,
+      "port": [
+        34.64,
+        36.8
+      ],
+      "resources": [
+        {
+          "id": "grain",
+          "richness": 3
+        },
+        {
+          "id": "cotton",
+          "richness": 2
+        },
+        {
+          "id": "fish",
+          "richness": 2
         }
       ]
     }

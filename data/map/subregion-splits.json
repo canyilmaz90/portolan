@@ -44629,8 +44629,7 @@
       "districts": [
         "54988432B31302636835519"
       ],
-      "region": "maras",
-      "region_name": "Maraş"
+      "region": "sis"
     },
     {
       "id": "darbsak",
@@ -45000,8 +44999,7 @@
         "54988432B8670840315207",
         "54988432B95701093255845"
       ],
-      "region": "antakya",
-      "region_name": "Antakya"
+      "region": "sis"
     }
   ],
   "TUR-2290": [
