@@ -86,10 +86,6 @@ const WATERFRONT: f32 = 0.13;
 const SUBURBS: f32 = 1.4;
 /// How far outside the walls (map pixels) the road around them runs: past their towers and their ditch.
 const RING: f32 = 0.27;
-/// How far from the town its roads are drawn, on toward the towns they lead to.
-const REACH: f32 = 14.0;
-/// The people of a great city, which the great roads join.
-const GREAT: f32 = 50_000.0;
 /// How far from a road joining it to a neighbor a town may grow into the neighbor's county.
 const ALONG: f32 = 2.2;
 /// Metres per map pixel of slope nothing is built on.
@@ -98,16 +94,44 @@ const GRADE_MOST: f32 = 1500.0;
 const FURROW: f32 = 0.028;
 const MERLON: f32 = 0.042;
 
-/// A city to build: its seat (map pixels), its county's number, its people and its seed; and the towns around it
-/// that its roads lead to (each where it is on the map, and its people).
+/// A town to build: its seat (map pixels), its county's number, its people, its seed and its walls as the sim has
+/// them (0 none, 1 a town's, 2 and up stone); the network's roads that leave it (`crate::roads`), and its other
+/// roads near it.
 #[derive(Clone, Debug)]
 pub struct Site {
     pub at: [f32; 2],
     pub county: u16,
     pub pop: u32,
     pub seed: u32,
-    pub towns: Vec<[f32; 3]>,
+    pub walls: u8,
+    pub links: Vec<Link>,
+    pub roads: Vec<Vec<[f32; 2]>>,
 }
+
+/// A road of the network that leaves a town: its points (map pixels) from the town's middle outward, and the town at
+/// its far end (none for a lesser town's road where it meets another).
+#[derive(Clone, Debug)]
+pub struct Link {
+    pub points: Vec<[f32; 2]>,
+    pub other: Option<Neighbor>,
+}
+
+/// A town a road leads to: where its seat is (map pixels), its people and its county's number.
+#[derive(Clone, Debug)]
+pub struct Neighbor {
+    pub at: [f32; 2],
+    pub pop: f32,
+    pub county: u16,
+}
+
+/// How far a town of `pop` reaches along its shore each way from its middle (or across, inland), in the layout's
+/// units.
+pub(crate) fn town_half(pop: f32) -> f32 {
+    (0.36 * (pop / 1000.0).sqrt()).clamp(1.3, 3.4)
+}
+
+/// The color of a road's trodden earth.
+pub(crate) const ROAD_COLOR: Rgb = [0.7, 0.6, 0.44];
 
 /// The map a city stands on: the county image (two bytes a pixel, little-endian; 0 is water), the coast field (a
 /// byte a pixel: `zero` + `steps` x the signed distance to the shore, positive on land) and the heights.
@@ -127,12 +151,12 @@ pub struct Ground<'a> {
 
 impl Ground<'_> {
     /// A point of the map in the layout.
-    fn local(&self, p: [f32; 2]) -> [f32; 2] {
+    pub(crate) fn local(&self, p: [f32; 2]) -> [f32; 2] {
         [self.anchor[0] + (p[0] - self.anchor[0]) / self.scale, self.anchor[1] + (p[1] - self.anchor[1]) / self.scale]
     }
 
     /// A point of the layout on the map.
-    fn real(&self, p: [f32; 2]) -> [f32; 2] {
+    pub(crate) fn real(&self, p: [f32; 2]) -> [f32; 2] {
         [self.anchor[0] + (p[0] - self.anchor[0]) * self.scale, self.anchor[1] + (p[1] - self.anchor[1]) * self.scale]
     }
 
@@ -145,7 +169,7 @@ impl Ground<'_> {
     }
 
     /// The signed distance to the shore (map pixels, positive on land), bilinear; x wraps.
-    fn shore(&self, p: [f32; 2]) -> f32 {
+    pub(crate) fn shore(&self, p: [f32; 2]) -> f32 {
         let p = self.real(p);
         let (fx, fy) = (p[0] - 0.5, (p[1] - 0.5).clamp(0.0, (self.height - 1) as f32));
         let (x0, y0) = (fx.floor(), fy.floor());
@@ -191,7 +215,8 @@ impl Ground<'_> {
 
 /// The land a town may build on: its own county; and, once its roads are laid, a neighbor's whose seat one of its
 /// main roads leads to (that county grows toward this one along it too), near its main roads and up to where the
-/// two would meet, each its share of the way by its size.
+/// two would meet, each its share of the way by its size. The neighbor holds the rest of the way, even in this
+/// town's county, so two towns never build on the same ground.
 struct Land<'a> {
     site: &'a Site,
     home: P2,
@@ -222,13 +247,25 @@ impl Land<'_> {
         Land { site, home: site.at, pull: pull(site.pop as f32), shares: Vec::new(), near: HashSet::new() }
     }
 
+    /// Whether the town holds `p` (in county `county`; 0 for a water pixel of the coarse county image). Near its
+    /// main roads it holds what is nearer it than any neighbor it shares that land with (in either's county), each
+    /// nearer by its size; elsewhere its own county.
     fn holds(&self, county: u16, p: P2) -> bool {
-        county == self.site.county
-            || county == 0
-            || (self.near.contains(&Share::cell(p))
-                && self.shares.iter().any(|s| {
-                    s.county == county && length(sub(p, self.home)) * s.pull < length(sub(p, s.seat)) * self.pull
-                }))
+        let own = county == self.site.county || county == 0;
+        if !self.near.contains(&Share::cell(p)) {
+            return own;
+        }
+        let mine = length(sub(p, self.home));
+        let mut shared = false;
+        for s in &self.shares {
+            if own || s.county == county {
+                if length(sub(p, s.seat)) * self.pull < mine * s.pull {
+                    return false;
+                }
+                shared |= s.county == county;
+            }
+        }
+        own || shared
     }
 }
 
@@ -260,33 +297,33 @@ pub struct City {
     pub ground: Geometry,
 }
 
-type P2 = [f32; 2];
+pub(crate) type P2 = [f32; 2];
 type P3 = [f32; 3];
 type Rgb = [f32; 3];
 
-fn add(a: P2, b: P2) -> P2 {
+pub(crate) fn add(a: P2, b: P2) -> P2 {
     [a[0] + b[0], a[1] + b[1]]
 }
-fn sub(a: P2, b: P2) -> P2 {
+pub(crate) fn sub(a: P2, b: P2) -> P2 {
     [a[0] - b[0], a[1] - b[1]]
 }
-fn mul(a: P2, k: f32) -> P2 {
+pub(crate) fn mul(a: P2, k: f32) -> P2 {
     [a[0] * k, a[1] * k]
 }
-fn dot(a: P2, b: P2) -> f32 {
+pub(crate) fn dot(a: P2, b: P2) -> f32 {
     a[0] * b[0] + a[1] * b[1]
 }
-fn length(a: P2) -> f32 {
+pub(crate) fn length(a: P2) -> f32 {
     dot(a, a).sqrt()
 }
-fn unit(a: P2) -> P2 {
+pub(crate) fn unit(a: P2) -> P2 {
     let l = length(a).max(1e-9);
     [a[0] / l, a[1] / l]
 }
-fn lerp(a: P2, b: P2, t: f32) -> P2 {
+pub(crate) fn lerp(a: P2, b: P2, t: f32) -> P2 {
     [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
 }
-fn turn(a: P2) -> P2 {
+pub(crate) fn turn(a: P2) -> P2 {
     [-a[1], a[0]]
 }
 fn middle(points: &[P2]) -> P2 {
@@ -372,7 +409,7 @@ impl Geometry {
 
     /// A piece of ground through `corners`, each with how much of it shows (1 all, 0 none) and its mark (the last
     /// pair for the corners past the list).
-    fn lay(&mut self, corners: &[P2], marks: &[[f32; 2]], color: Rgb, material: f32) {
+    pub(crate) fn lay(&mut self, corners: &[P2], marks: &[[f32; 2]], color: Rgb, material: f32) {
         let first = self.positions.len() as u32;
         for (k, p) in corners.iter().enumerate() {
             let mark = marks[k.min(marks.len() - 1)];
@@ -726,7 +763,7 @@ fn grove(
 }
 
 /// 0 to 1, changing smoothly across the plane.
-fn smooth2(x: f32, y: f32, seed: u32) -> f32 {
+pub(crate) fn smooth2(x: f32, y: f32, seed: u32) -> f32 {
     let (x0, y0) = (x.floor(), y.floor());
     let (tx, ty) = (x - x0, y - y0);
     let (tx, ty) = (tx * tx * (3.0 - 2.0 * tx), ty * ty * (3.0 - 2.0 * ty));
@@ -735,7 +772,7 @@ fn smooth2(x: f32, y: f32, seed: u32) -> f32 {
         + (h(x0, y0 + 1.0) * (1.0 - tx) + h(x0 + 1.0, y0 + 1.0) * tx) * ty
 }
 
-fn smoothstep(low: f32, high: f32, x: f32) -> f32 {
+pub(crate) fn smoothstep(low: f32, high: f32, x: f32) -> f32 {
     let t = ((x - low) / (high - low)).clamp(0.0, 1.0);
     t * t * (3.0 - 2.0 * t)
 }
@@ -770,7 +807,7 @@ fn within(shape: &[P2], p: P2) -> bool {
 }
 
 /// How far `p` is from the line through `points`.
-fn away(points: &[P2], p: P2) -> f32 {
+pub(crate) fn away(points: &[P2], p: P2) -> f32 {
     points
         .windows(2)
         .map(|pair| {
@@ -839,8 +876,26 @@ impl Line {
     }
 }
 
+/// What going from `p` to `q` costs a road for each unit of its length (at least 1), or `None` where no road can
+/// go (the water): the climb, squared, so a road slants up a slope and takes the lowest pass; the steepness of the
+/// ground it crosses, so it keeps off steep sides; rough ground the heights don't show (low noise, so roads bend as
+/// real roads do); and along a road already trodden (`worn`) little but the climb, so roads going the same way share
+/// it and part at a fork.
+pub(crate) fn going(ground: &Ground, p: P2, q: P2, worn: bool, seed: u32) -> Option<f32> {
+    let m = lerp(p, q, 0.5);
+    if ground.shore(q) < 0.06 || ground.shore(m) < 0.06 {
+        return None;
+    }
+    let climb = ((ground.metres(q) - ground.metres(p)).abs() / length(sub(q, p)).max(1e-6) / 160.0).powi(2);
+    if worn {
+        return Some(1.0 + 0.5 * climb);
+    }
+    let rough = 0.7 * smooth2(m[0] * 0.8, m[1] * 0.8, seed ^ 0x5d);
+    Some(1.6 + rough + climb + (ground.grade(m) / 500.0).powi(2))
+}
+
 /// A line with its corners rounded off (cut three times, after Chaikin), its ends kept.
-fn rounded(points: &[P2]) -> Vec<P2> {
+pub(crate) fn rounded(points: &[P2]) -> Vec<P2> {
     let mut line = points.to_vec();
     for _ in 0..3 {
         if line.len() < 3 {
@@ -861,7 +916,7 @@ fn rounded(points: &[P2]) -> Vec<P2> {
 /// `step` (laid the same for every road, so that roads going the same way can share it) by `cost` (what going from
 /// one point to the next costs for each unit of its length, at least 1; `None` where no road can go), as near `to`
 /// as it can get. Its points between its ends are on the grid; `rounded` takes its corners off.
-fn route(from: P2, to: P2, step: f32, cost: impl Fn(P2, P2) -> Option<f32>) -> Vec<P2> {
+pub(crate) fn route(from: P2, to: P2, step: f32, cost: impl Fn(P2, P2) -> Option<f32>) -> Vec<P2> {
     use std::cmp::Reverse;
     use std::collections::BinaryHeap;
     const MOVES: [(i32, i32); 16] = [
@@ -1350,6 +1405,22 @@ struct Frame {
 }
 
 impl Frame {
+    /// How far along the shore each way from the seat the county's land runs (a little and a way inland).
+    fn room(&self, ground: &Ground, county: u16, half: f32) -> (f32, f32) {
+        let own = |p: P2| {
+            let c = ground.county(p);
+            c == county || c == 0
+        };
+        let along = |hand: f32| -> f32 {
+            let mut s = 0.0;
+            while s < 2.0 * half + 1.0 && own(self.at(hand * (s + 0.1), 0.3)) && own(self.at(hand * (s + 0.1), 0.9)) {
+                s += 0.1;
+            }
+            hand * s
+        };
+        (along(-1.0), along(1.0))
+    }
+
     /// Along the shore by `site`, `reach` map pixels each way; `None` if the seat is not by the water.
     fn new(ground: &Ground, at: P2, reach: f32) -> Option<Self> {
         // Down to the water from the seat.
@@ -2032,11 +2103,29 @@ fn village(out: &mut Geometry, soil: &mut Geometry, ground: &Ground, land: &Land
     }
 }
 
+/// Whether a town of `pop` at `at` (map pixels), in `county`, stands by the water with room enough along its own
+/// shore, so that `city` builds it.
+pub fn by_water(ground: &Ground, at: [f32; 2], pop: f32, county: u16) -> bool {
+    let half = town_half(pop);
+    Frame::new(ground, at, 2.0 * half + 2.6).is_some_and(|frame| {
+        let (west, east) = frame.room(ground, county, half);
+        (east - west - 1.0) / 2.0 >= 0.9
+    })
+}
+
+/// Whether the water off `p` is the open sea (it lies far from any shore within some way), not a lake.
+fn open_sea(ground: &Ground, p: P2) -> bool {
+    (0..16).any(|k| {
+        let angle = TAU * k as f32 / 16.0;
+        [3.0, 6.0, 9.0].iter().any(|r| ground.shore(add(p, [r * angle.cos(), r * angle.sin()])) < -2.4)
+    })
+}
+
 /// Builds the port city at `site`; `None` if its seat is not by the water.
 pub fn city(ground: &Ground, site: &Site) -> Option<City> {
     let mut rng = Rng(mix(site.seed ^ 0x9e37_79b9));
     let size = (site.pop as f32 / 1000.0).sqrt();
-    let half = (0.36 * size).clamp(1.3, 3.4);
+    let half = town_half(site.pop as f32);
     let deep = (0.25 * size).clamp(1.0, 2.3);
     let great = site.pop >= 200_000;
     // Its own county, until its roads lead into its neighbors'.
@@ -2051,14 +2140,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
         let county = ground.county(p);
         county == site.county || county == 0
     };
-    let along = |hand: f32| -> f32 {
-        let mut s = 0.0;
-        while s < 2.0 * half + 1.0 && own(frame.at(hand * (s + 0.1), 0.3)) && own(frame.at(hand * (s + 0.1), 0.9)) {
-            s += 0.1;
-        }
-        hand * s
-    };
-    let (west, east) = (along(-1.0), along(1.0));
+    let (west, east) = frame.room(ground, site.county, half);
     let longest = (east - west - 1.0) / 2.0;
     if longest < 0.9 {
         return None;
@@ -2162,11 +2244,21 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
         let (wide, far) = if great { (1.08, 0.76) } else { (0.8, 0.56) };
         let rise = |s: f32| ground.metres(frame.at(s, depth(s) - far / 2.0));
         let high = if rise(-0.27 * half) > rise(0.28 * half) { -0.27 * half } else { 0.28 * half };
-        wants.push((Kind::Citadel, high, depth(high) - far + 0.02, wide, far));
-        wants.push((Kind::Palace, -0.14 * half, 0.2, 0.62, 0.44));
-        wants.push((Kind::Cathedral, 0.18 * half, 0.36 * deep, 0.86, 0.56));
+        // As the town is great: a citadel in a city with stone walls; a palace from 20,000 people, a cathedral from
+        // 30,000 (a bishop's city), a domed church from 36,000; every town its market and a friary.
+        if great || (site.walls >= 2 && size > 6.0) {
+            wants.push((Kind::Citadel, high, depth(high) - far + 0.02, wide, far));
+        }
+        if size > 4.5 {
+            wants.push((Kind::Palace, -0.14 * half, 0.2, 0.62, 0.44));
+        }
+        if size > 5.5 {
+            wants.push((Kind::Cathedral, 0.18 * half, 0.36 * deep, 0.86, 0.56));
+        }
         wants.push((Kind::Market, 0.44 * half, 0.2 * deep + 0.2, 0.5, 0.4));
-        wants.push((Kind::Basilica, -0.42 * half, 0.36 * deep, 0.44, 0.4));
+        if size > 6.0 {
+            wants.push((Kind::Basilica, -0.42 * half, 0.36 * deep, 0.44, 0.4));
+        }
         wants.push((Kind::Friary, -0.7 * half, 0.22 * deep, 0.52, 0.42));
         if size > 5.0 {
             wants.push((Kind::Friary, 0.72 * half, 0.36 * deep, 0.52, 0.42));
@@ -2238,8 +2330,11 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
     if blocks.is_empty() {
         return None;
     }
-    // The arsenal's stretch of waterfront, toward one end.
-    let arsenal = (0.6 * half, 0.6 * half + 0.75);
+    // On the open sea or a lake: a lake's town has its boats, but no great ships, moles or arsenal.
+    let sea = open_sea(ground, frame.at(0.0, -0.3));
+    // The arsenal's stretch of waterfront, toward one end: only a great port has one (none lies anywhere near).
+    let has_arsenal = sea && size > 7.0;
+    let arsenal = if has_arsenal { (0.6 * half, 0.6 * half + 0.75) } else { (half + 9.0, half + 9.75) };
     blocks.retain(|b| !(b.t0 < 0.25 && b.s1 > arsenal.0 - 0.05 && b.s0 < arsenal.1 + 0.05));
 
     // The walls' line: behind the town's back, and out around the citadel.
@@ -2363,166 +2458,71 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
     // Where each gate's street comes out onto it, along it.
     let junctions: Vec<f32> = gates.iter().map(|(at, out)| ring.along(add(*at, mul(*out, RING)))).collect();
 
-    // The roads, as roads were made: the great roads join the great cities, each to those no other great city
-    // stands between (Gabriel's rule), through the towns that lie on their way; a lesser town hangs on them by a
-    // road of its own. Each finds its way over the land as a road does: along the coast, up a valley and over its
-    // lowest pass, slanting up a slope rather than straight at it, keeping off the steep sides, bending round rough
-    // ground, and taking to a road already trodden where one goes its way, so roads that leave together part at a
-    // fork. They are drawn out to REACH, through the towns on their way, and fade beyond.
+    // The roads. The network's (`crate::roads`) come to the town from the towns around, each to its circle; from where
+    // each leaves the circle the town's own way runs in to the gate or the end of the ring that faces it, finding its
+    // way as a road does (`going`) and taking to another where they go the same way. Its streets follow it and the
+    // network's road on out (`mains`); beyond the circle the network draws the road.
     let walls_reach = outline.iter().map(|p| length(sub(*p, center))).fold(0.0, f32::max) + RING + 0.4;
     let tread = |p: P2| ((p[0] / 0.1).round() as i32, (p[1] / 0.1).round() as i32);
     let mut trodden: HashSet<(i32, i32)> = HashSet::new();
     let cost = |p: P2, q: P2, trodden: &HashSet<(i32, i32)>| -> Option<f32> {
         let m = lerp(p, q, 0.5);
-        if ground.shore(q) < 0.06 || ground.shore(m) < 0.06 {
-            return None;
-        }
         let by_walls = length(sub(m, center)) < walls_reach;
         if by_walls && outside(q) < RING - 0.08 {
             return None;
         }
-        let climb = ((ground.metres(q) - ground.metres(p)).abs() / length(sub(q, p)).max(1e-6) / 160.0).powi(2);
         let by_ring = if by_walls && outside(m) < RING + 0.12 { 2.5 } else { 0.0 };
-        if trodden.contains(&tread(p)) && trodden.contains(&tread(q)) {
-            return Some(1.0 + 0.5 * climb + by_ring);
-        }
-        let rough = 0.7 * smooth2(m[0] * 0.8, m[1] * 0.8, site.seed ^ 0x5d);
-        Some(1.6 + rough + climb + (ground.grade(m) / 500.0).powi(2) + by_ring)
+        let worn = trodden.contains(&tread(p)) && trodden.contains(&tread(q));
+        going(ground, p, q, worn, site.seed).map(|c| c + by_ring)
     };
     let tread_all = |path: &[P2], trodden: &mut HashSet<(i32, i32)>| {
         for p in &path[1..path.len().saturating_sub(1)] {
             trodden.insert(tread(*p));
         }
     };
-    // Where the straight way from `from` to `to` leaves what is drawn, back on the land.
-    let drawn_to = |from: P2, to: P2| -> P2 {
-        if length(sub(to, center)) <= REACH {
-            return to;
-        }
-        let (mut low, mut high) = (0.0f32, 1.0f32);
-        for _ in 0..24 {
-            let t = (low + high) / 2.0;
-            if length(sub(lerp(from, to, t), center)) <= REACH { low = t } else { high = t }
-        }
-        while low > 0.02 && ground.shore(lerp(from, to, low)) < 0.3 {
-            low -= 0.02;
-        }
-        lerp(from, to, low)
-    };
-    struct Seat {
-        at: P2,
-        pop: f32,
-        county: u16,
-    }
-    let towns: Vec<Seat> = site
-        .towns
-        .iter()
-        .map(|t| {
-            let at = ground.local([t[0], t[1]]);
-            // Its county: of the land about its seat (which may be on a pixel of the coarse image's water).
-            let mut counts: Vec<(u16, usize)> = Vec::new();
-            for i in -2..=2 {
-                for j in -2..=2 {
-                    let county = ground.county(add(at, [i as f32 * 0.15, j as f32 * 0.15]));
-                    match counts.iter_mut().find(|c| c.0 == county) {
-                        Some(c) => c.1 += 1,
-                        None if county != 0 => counts.push((county, 1)),
-                        None => {}
-                    }
-                }
-            }
-            let county = counts.iter().max_by_key(|c| c.1).map_or(0, |c| c.0);
-            Seat { at, pop: t[2], county }
-        })
-        .collect();
     let home = site.at;
     let gap = |a: P2, b: P2| dot(sub(a, b), sub(a, b));
-    // Each great road: the towns it passes through, in order, to the great city it leads to.
-    let mut courses: Vec<Vec<usize>> = Vec::new();
-    for (m, end) in towns.iter().enumerate() {
-        let between =
-            |x: &Seat| x.pop >= GREAT && gap(home, x.at) + gap(x.at, end.at) < gap(home, end.at) && x.at != end.at;
-        if end.pop < GREAT || towns.iter().any(between) {
-            continue;
-        }
-        let span = length(sub(end.at, home));
-        let mut on: Vec<usize> = (0..towns.len())
-            .filter(|k| {
-                let near = length(sub(towns[*k].at, home));
-                *k != m && near < span && near + length(sub(end.at, towns[*k].at)) < 1.12 * span
-            })
-            .collect();
-        on.sort_by(|a, b| gap(towns[*a].at, home).total_cmp(&gap(towns[*b].at, home)));
-        on.push(m);
-        courses.push(on);
-    }
-    // With no great city near, the nearest towns each way.
-    if courses.is_empty() {
-        let mut near: Vec<usize> = (0..towns.len()).collect();
-        near.sort_by(|a, b| gap(towns[*a].at, home).total_cmp(&gap(towns[*b].at, home)));
-        for k in near {
-            let way = unit(sub(towns[k].at, home));
-            if courses.len() < 4 && courses.iter().all(|w| dot(unit(sub(towns[w[0]].at, home)), way) < 0.82) {
-                courses.push(vec![k]);
-            }
-        }
-    }
-    // The nearest first, so the farther take to them where they go the same way.
-    courses.sort_by(|a, b| gap(towns[a[0]].at, home).total_cmp(&gap(towns[b[0]].at, home)));
+    let circle = crate::roads::reach(site.pop as f32);
     let mut starts: Vec<(f32, P2)> = junctions.iter().map(|j| (*j, ring.at(*j).0)).collect();
     starts.push((0.0, ring.points[0]));
     starts.push((ring.length(), ring.points[ring.points.len() - 1]));
-    // Each: its way, where it leaves the ring (along it), and how far from the town it fades; and the first town
+    // Each: its way, where it leaves the ring (along it), and how far along it the town draws it itself; and the town
     // each leads to.
     let mut mains: Vec<(Line, f32, f32)> = Vec::new();
-    let mut firsts: Vec<usize> = Vec::new();
-    for course in &courses {
-        let first = towns[course[0]].at;
-        let facing = |q: P2| dot(unit(sub(q, center)), unit(sub(first, center)));
+    let mut firsts: Vec<Option<Neighbor>> = Vec::new();
+    for link in &site.links {
+        let line: Vec<P2> = link.points.iter().map(|p| ground.local(*p)).collect();
+        let Some(k) = line.iter().position(|p| length(sub(*p, home)) > circle) else {
+            continue;
+        };
+        let leaves = line[k];
+        let facing = |q: P2| dot(unit(sub(q, center)), unit(sub(leaves, center)));
         let Some((from_a, from)) = starts.iter().copied().max_by(|a, b| facing(a.1).total_cmp(&facing(b.1))) else {
             continue;
         };
-        let mut line: Vec<P2> = Vec::new();
-        let mut at = from;
-        for k in course {
-            let end = drawn_to(at, towns[*k].at);
-            // A town no road reaches over the land (over the sea, say) gets none.
-            let path = route(at, end, 0.1, |p, q| cost(p, q, &trodden));
-            if length(sub(at, center)) > REACH - 0.5 || path.len() < 4 || length(sub(path[path.len() - 1], end)) > 1.0 {
-                break;
-            }
-            tread_all(&path, &mut trodden);
-            let smooth = rounded(&path);
-            line.extend_from_slice(if line.is_empty() { &smooth } else { &smooth[1..] });
-            at = end;
-            if end != towns[*k].at {
-                break;
-            }
-        }
-        if line.len() >= 4 {
-            firsts.push(course[0]);
-            mains.push((Line::new(line), from_a, REACH));
-        }
-    }
-    // A lesser town no great road passes through, near enough to be seen, hangs on the nearest by a road of its own.
-    let mut branches: Vec<Vec<P2>> = Vec::new();
-    for (k, town) in towns.iter().enumerate() {
-        if courses.iter().any(|w| w.contains(&k)) || length(sub(town.at, center)) > REACH + 3.0 {
+        let path = route(from, leaves, 0.1, |p, q| cost(p, q, &trodden));
+        if path.len() < 2 || length(sub(path[path.len() - 1], leaves)) > 0.3 {
             continue;
         }
-        let joins = mains
-            .iter()
-            .flat_map(|(m, _, _)| m.points.iter().copied())
-            .min_by(|a, b| gap(*a, town.at).total_cmp(&gap(*b, town.at)));
-        let Some(joins) = joins else { continue };
-        let path = route(joins, town.at, 0.1, |p, q| cost(p, q, &trodden));
-        if path.len() >= 4 {
-            tread_all(&path, &mut trodden);
-            branches.push(rounded(&path));
+        tread_all(&path, &mut trodden);
+        let mut way = rounded(&path);
+        let own = Line::new(way.clone()).length();
+        // On out along the network's road, as far as the town's streets and villas reach.
+        let mut gone = 0.0;
+        for pair in line[k..].windows(2) {
+            gone += length(sub(pair[1], pair[0]));
+            if gone > 7.0 {
+                break;
+            }
+            way.push(pair[1]);
         }
+        firsts.push(link.other.clone());
+        mains.push((Line::new(way), from_a, own));
     }
-    // The neighbors' counties the town may grow into: those of the first town each main road leads to (which grows
-    // toward this one along it), near the main roads.
+    // The network's other roads near the town, which its lanes may join and its fields keep off.
+    let passing: Vec<Vec<P2>> = site.roads.iter().map(|r| r.iter().map(|p| ground.local(*p)).collect()).collect();
+    // The neighbors' counties the town may grow into: those of the towns its main roads lead to (which grow toward
+    // this one along them too), near the main roads.
     let mut grown = Land::own(site);
     let r = (ALONG / Share::CELL).ceil() as i32;
     for (road, _, _) in &mains {
@@ -2539,10 +2539,9 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
             a += Share::CELL;
         }
     }
-    for k in &firsts {
-        let town = &towns[*k];
-        if town.county != site.county && town.county != 0 && grown.shares.iter().all(|s| s.county != town.county) {
-            grown.shares.push(Share { county: town.county, seat: town.at, pull: pull(town.pop) });
+    for other in firsts.iter().flatten() {
+        if other.county != site.county && grown.shares.iter().all(|s| s.county != other.county) {
+            grown.shares.push(Share { county: other.county, seat: ground.local(other.at), pull: pull(other.pop) });
         }
     }
     let land = &grown;
@@ -2571,11 +2570,27 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
     for ((at, out), j) in gates.iter().zip(&junctions) {
         roads.push((vec![sub(*at, mul(*out, 0.06)), ring.at(*j).0], 0.03, 1e5));
     }
-    for (road, _, fade) in &mains {
-        roads.push((road.points.clone(), 0.034, *fade));
+    // The main roads as far as the town draws them; on beyond, and the network's other roads near, only for room
+    // (drawn by the network: a fade of 0).
+    for (road, _, own) in &mains {
+        let (mut drawn, mut beyond) = (Vec::new(), Vec::new());
+        let mut gone = 0.0;
+        for (k, p) in road.points.iter().enumerate() {
+            if k > 0 {
+                gone += length(sub(*p, road.points[k - 1]));
+            }
+            if gone <= *own + 1e-4 {
+                drawn.push(*p);
+            }
+            if gone >= *own - 1e-4 {
+                beyond.push(*p);
+            }
+        }
+        roads.push((drawn, 0.034, 1e5));
+        roads.push((beyond, 0.034, 0.0));
     }
-    for road in &branches {
-        roads.push((road.clone(), 0.026, REACH));
+    for road in &passing {
+        roads.push((road.clone(), 0.034, 0.0));
     }
     let mut ways: Vec<P2> = villages.iter().map(|v| unit(sub(*v, center))).collect();
     let mut lesser: Vec<Line> = Vec::new();
@@ -2607,7 +2622,6 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
             let nearest = roads
                 .iter()
                 .flat_map(|(road, _, _)| road.iter().copied())
-                .filter(|q| length(sub(*q, center)) < REACH - 3.0)
                 .min_by(|a, b| length(sub(*a, villages[k])).total_cmp(&length(sub(*b, villages[k]))));
             let Some(nearest) = nearest else { continue };
             ways[k] = unit(sub(villages[k], nearest));
@@ -3394,9 +3408,9 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
             }
         }
         // Cypresses along the main roads where their streets end.
-        for (road, _, fade) in &mains {
+        for (road, _, _) in &mains {
             let mut a = 2.8;
-            while a < road.length().min(*fade - 2.0) {
+            while a < road.length() {
                 let (p, u) = road.at(a);
                 if rng.chance(0.3) {
                     let n = mul(turn(u), rng.pick(&[-1.0, 1.0]));
@@ -3416,7 +3430,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
     }
 
     // The arsenal: long sheds side by side, open to the water, behind their own quay.
-    {
+    if has_arsenal {
         let mut s = arsenal.0;
         while s + 0.12 < arsenal.1 {
             let shed = town.deep(s, s + 0.11, 0.08, 0.5);
@@ -3428,8 +3442,10 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
     }
 
     // The walls: a great tower at every turn, the curtain between them, a gatehouse where a street leaves. They
-    // come down to the sea at both ends, where a great round tower stands in the shallows.
-    {
+    // come down to the sea at both ends, where a great round tower stands in the shallows. As the sim has them: none
+    // for an open town; a town's walls lower and thinner, with smaller towers; stone walls as great as Genoa's.
+    if site.walls > 0 {
+        let k = if site.walls >= 2 { 1.0 } else { 0.7 };
         let stands = |p: P2| ground.shore(p) > -0.2;
         for i in 0..nodes.len() {
             let p = nodes[i].at;
@@ -3445,20 +3461,20 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
             let angle = PI / 4.0 + along[1].atan2(along[0]);
             let tone = shade(stone, rng.range(0.94, 1.05));
             if nodes[i].gate || (i > 0 && nodes[i - 1].gate) {
-                standing.great_tower(p, 0.1, 10, 0.0, 0.54, stone, None);
+                standing.great_tower(p, 0.1 * k, 10, 0.0, 0.54 * k, stone, None);
             } else if nodes[i].corner {
-                standing.great_tower(p, 0.115, 10, 0.0, 0.5, tone, Some(town.tiles));
+                standing.great_tower(p, 0.115 * k, 10, 0.0, 0.5 * k, tone, Some(town.tiles));
             } else if rng.chance(0.6) {
                 let roof = if rng.chance(0.25) { Some(town.tiles) } else { None };
-                standing.great_tower(p, 0.095, 4, angle, 0.44, tone, roof);
+                standing.great_tower(p, 0.095 * k, 4, angle, 0.44 * k, tone, roof);
             } else {
-                standing.great_tower(p, 0.082, 10, 0.0, 0.44, tone, None);
+                standing.great_tower(p, 0.082 * k, 10, 0.0, 0.44 * k, tone, None);
             }
             let Some(next) = next else { continue };
             if nodes[i].gate {
-                gatehouse(&mut standing, p, next.at, 0.4, stone, Some(town.tiles));
+                gatehouse(&mut standing, p, next.at, 0.4 * k, stone, Some(town.tiles));
             } else {
-                standing.curtain(p, next.at, 0.3, 0.09, stone);
+                standing.curtain(p, next.at, 0.3 * k, 0.09 * k, stone);
             }
         }
     }
@@ -3489,8 +3505,10 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
         }
         path
     };
-    let outer = arm(blunt, basin, 1.72);
-    let inner = arm(-blunt, basin * 0.7, 1.15);
+    // A small port has no moles: its boats lie along its quay and its jetties, or off the beach.
+    let harbor = sea && size > 6.0;
+    let (outer, inner) =
+        if harbor { (arm(blunt, basin, 1.72), arm(-blunt, basin * 0.7, 1.15)) } else { (vec![], vec![]) };
     let sheltered: Vec<P2> = outer.iter().chain(inner.iter().rev()).copied().collect();
     {
         let middle_of = frame.at(0.0, -0.45 * basin);
@@ -3558,8 +3576,8 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
     // root of every other one and galleys alongside; a timber jetty on piles toward each end, for the boats.
     let mut berths: Vec<[P2; 2]> = Vec::new();
     {
-        let count = 3 + half as usize;
-        let (first, last) = (-0.72 * half, arsenal.0 - 0.3);
+        let count = if harbor { 3 + half as usize } else { 3 };
+        let (first, last) = (-0.72 * half, if has_arsenal { arsenal.0 - 0.3 } else { 0.72 * half });
         for k in 0..count {
             let s = first + (last - first) * (k as f32 + 0.5) / count as f32 + rng.range(-0.08, 0.08);
             let from = frame.shore(s);
@@ -3584,7 +3602,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
                 }
                 for hand in [-1.0, 1.0] {
                     let at = add(lerp(from, end, 0.58), mul(side, hand * 0.1));
-                    if rng.chance(0.7) && in_water(at) {
+                    if sea && rng.chance(0.7) && in_water(at) {
                         galley(
                             &mut standing,
                             at,
@@ -3623,7 +3641,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
     }
     // The arsenal's basin: stone banks out from the shore before its sheds and across, a narrow way in between
     // two small towers, the galleys laid up inside.
-    {
+    if has_arsenal {
         let (a, b) = (arsenal.0 - 0.05, arsenal.1 + 0.05);
         let (pa, pb) = (frame.shore(a), frame.shore(b));
         let out = mul(unit(ground.inland(frame.shore((a + b) / 2.0))), -1.0);
@@ -3651,13 +3669,13 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
     {
         let clear = |p: P2, margin: f32| {
             in_water(p)
-                && within(&sheltered, p)
+                && (!harbor || within(&sheltered, p))
                 && away(&outer, p) > margin
                 && away(&inner, p) > margin
                 && berths.iter().all(|pier| away(pier, p) > margin)
         };
         let wind = rng.range(0.0, TAU);
-        let anchored = 3 + half as usize;
+        let anchored = if harbor { 3 + half as usize } else { usize::from(sea) };
         let mut riding: Vec<P2> = Vec::new();
         for _ in 0..anchored * 12 {
             if riding.len() >= anchored {
@@ -3717,9 +3735,9 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
     for (v, way) in villages.iter().zip(&ways) {
         village(&mut standing, &mut soil, ground, land, *v, *way, &mut rng);
     }
-    for (road, wide, fade) in &roads {
+    for (road, wide, fade) in roads.iter().filter(|(_, _, fade)| *fade > 0.0) {
         let shows = |p: P2| 1.0 - smoothstep(fade - 2.5, *fade, length(sub(p, center)));
-        lay_road(&mut soil, road, *wide, rgb(0.7, 0.6, 0.44), shows);
+        lay_road(&mut soil, road, *wide, ROAD_COLOR, shows);
     }
     let mut mills: Vec<P2> = Vec::new();
     for _ in 0..120 {
@@ -4128,7 +4146,7 @@ mod tests {
     #[test]
     fn a_port_is_built_along_its_shore_with_its_houses_on_the_land_and_its_ships_on_the_water() {
         let parts = coast(40.0);
-        let site = Site { at: [32.0, 39.6], county: 1, pop: 60_000, seed: 11, towns: vec![] };
+        let site = Site { at: [32.0, 39.6], county: 1, pop: 60_000, seed: 11, walls: 2, links: vec![], roads: vec![] };
         let built = city(&ground(&parts), &site).expect("a city by the sea");
         let g = &built.standing;
         assert!(g.indices.len() > 10_000, "{} indices", g.indices.len());
@@ -4147,9 +4165,77 @@ mod tests {
     }
 
     #[test]
+    fn roads_join_the_towns_over_the_land_the_same_every_time() {
+        let parts = coast(40.0);
+        let ground = Ground { anchor: [0.0, 0.0], scale: 1.3, ..ground(&parts) };
+        let seat = |at: [f32; 2], pop: f32, county: u16| crate::roads::Seat { at, pop, county };
+        // Three great cities and a lesser town between two of them, off the way.
+        let seats = [
+            seat([10.0, 20.0], 60_000.0, 1),
+            seat([50.0, 20.0], 60_000.0, 1),
+            seat([30.0, 8.0], 60_000.0, 1),
+            seat([30.0, 30.0], 10_000.0, 1),
+        ];
+        let roads = crate::roads::network(&ground, &seats, &[true; 4]);
+        let joins =
+            |a: usize, b: usize| roads.iter().any(|r| r.ends == [Some(a), Some(b)] || r.ends == [Some(b), Some(a)]);
+        // The third stands between the first two: the great roads go by it, and the lesser town hangs on one.
+        assert!(joins(0, 2) && joins(2, 1) && !joins(0, 1), "{:?}", roads.iter().map(|r| r.ends).collect::<Vec<_>>());
+        assert!(roads.iter().any(|r| r.ends == [Some(3), None] && !r.great));
+        for road in &roads {
+            assert!(road.points.iter().all(|p| ground.shore(ground.local(*p)) > 0.0), "a road goes into the sea");
+        }
+        let again = crate::roads::network(&ground, &seats, &[true; 4]);
+        assert_eq!(
+            roads.iter().map(|r| r.points.clone()).collect::<Vec<_>>(),
+            again.iter().map(|r| r.points.clone()).collect::<Vec<_>>()
+        );
+    }
+
+    #[test]
+    fn two_towns_never_hold_the_same_ground() {
+        let site = |at: [f32; 2], county: u16, pop: u32| Site {
+            at,
+            county,
+            pop,
+            seed: 1,
+            walls: 2,
+            links: vec![],
+            roads: vec![],
+        };
+        let (a, b) = (site([10.0, 10.0], 1, 60_000), site([30.0, 10.0], 2, 15_000));
+        let mut near = HashSet::new();
+        for i in -10..200 {
+            for j in 0..100 {
+                near.insert((i, j));
+            }
+        }
+        fn land<'a>(me: &'a Site, other: &Site, near: &HashSet<(i32, i32)>) -> Land<'a> {
+            Land {
+                site: me,
+                home: me.at,
+                pull: pull(me.pop as f32),
+                shares: vec![Share { county: other.county, seat: other.at, pull: pull(other.pop as f32) }],
+                near: near.clone(),
+            }
+        }
+        let (of_a, of_b) = (land(&a, &b, &near), land(&b, &a, &near));
+        // The border halfway; the greater town holds past it along the road, up to where the two would meet.
+        let county = |p: P2| if p[0] < 20.0 { 1 } else { 2 };
+        let mut held_by_a_in_b = false;
+        for k in 0..400 {
+            let p = [5.0 + k as f32 * 0.075, 10.0 + (k % 7) as f32 * 0.3];
+            let (ha, hb) = (of_a.holds(county(p), p), of_b.holds(county(p), p));
+            assert!(ha != hb, "at {p:?} A holds {ha}, B holds {hb}");
+            held_by_a_in_b |= ha && county(p) == 2;
+        }
+        assert!(held_by_a_in_b, "the greater town's suburbs never cross the border");
+    }
+
+    #[test]
     fn a_seat_far_from_the_water_gets_no_port() {
         let parts = coast(60.0);
-        let site = Site { at: [32.0, 30.0], county: 1, pop: 60_000, seed: 11, towns: vec![] };
+        let site = Site { at: [32.0, 30.0], county: 1, pop: 60_000, seed: 11, walls: 2, links: vec![], roads: vec![] };
         assert!(city(&ground(&parts), &site).is_none());
     }
 }

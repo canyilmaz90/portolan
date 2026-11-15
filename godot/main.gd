@@ -707,6 +707,7 @@ func _update_view() -> void:
 	terrain.set_height_scale(scale)
 	names.set_view(cam.height, scale)
 	settlements.set_view(cam.height, scale, flat)
+	settlements.follow(cam.focus, cam.height)
 	army_figures.update(cam.height, scale, flat)
 	markers.height_scale = scale
 	resource_icons.height_scale = scale
@@ -861,6 +862,12 @@ func _bench(dir: String, views_only: bool) -> void:
 		["genoa-low", map.project(8.95, 44.43), 12.0, 0.0, MapCamera.MIN_PITCH],
 		["genoa-east", map.project(8.95, 44.43), 15.0, 70.0, 42.0],
 		["genoa-far", map.project(8.93, 44.4), 75.0],
+		["savona", map.project(8.48, 44.31), 12.0],
+		["chiavari", map.project(9.33, 44.32), 12.0],
+		["nice", map.project(7.27, 43.70), 12.0],
+		["como", map.project(9.085, 45.81), 12.0],
+		["riviera", map.project(9.1, 44.45), 40.0, 0.0, MapCamera.MIN_PITCH],
+		["roads", map.project(9.1, 44.85), 160.0],
 		["alps-turned", map.project(9.5, 46.3), 110.0, 135.0, MapCamera.MIN_PITCH],
 		["brescia-turned", map.project(10.35, 45.85), 30.0, -90.0, MapCamera.MIN_PITCH],
 	]
@@ -1033,6 +1040,14 @@ func _war_views(dir: String) -> void:
 	get_tree().quit()
 
 
+## Waits (up to 30 seconds) until the towns in view and the roads between them are built.
+func _towns_built() -> void:
+	var start := Time.get_ticks_msec()
+	await get_tree().process_frame
+	while settlements.building() and Time.get_ticks_msec() - start < 30000:
+		await get_tree().process_frame
+
+
 ## Prints the GPU's time in each mode, over Europe from afar, over the Alps up close and over the port city on trial.
 func _gpu_by_mode() -> void:
 	var rid := get_viewport().get_viewport_rid()
@@ -1040,6 +1055,7 @@ func _gpu_by_mode() -> void:
 		cam.look_at_map(view[1], view[2])
 		for m in WorldMap.Mode.values():
 			_set_mode(m)
+			await _towns_built()
 			for i in 10:
 				await get_tree().process_frame
 			var samples := PackedFloat32Array()
@@ -1052,6 +1068,7 @@ func _gpu_by_mode() -> void:
 
 
 func _shoot(dir: String, name: String) -> void:
+	await _towns_built()
 	for i in 8:
 		await get_tree().process_frame
 	await RenderingServer.frame_post_draw

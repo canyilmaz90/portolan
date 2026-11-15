@@ -5,7 +5,7 @@
 
 mod runner;
 
-use std::sync::{Arc, mpsc};
+use std::sync::{Arc, Condvar, Mutex, mpsc};
 
 use godot::prelude::*;
 use portolan_sim::calendar;
@@ -1225,75 +1225,6 @@ impl MapMeshes {
         out
     }
 
-    /// The port city at a seat (crates/mapmesh's city): `site` is x and z in map pixels, the county's number, its
-    /// people and a seed, then x, z and people of each town around that its roads may lead to. It stands on the county image (`ids`: county_ids.rg8), along the shore of the coast field
-    /// (`coast`: coast.r8, `zero` + `steps` x the distance to the shore) and off steep ground (`heights`). Two meshes,
-    /// "standing" (buildings, walls, ships, trees) and "ground" (streets, squares, plots), each {positions, normals,
-    /// colors (what a face is made of in the alpha), uvs, feet (four floats a vertex: x and z of where its piece
-    /// stands, and two spare), indices}; empty if the seat is not by the water.
-    #[func]
-    #[allow(clippy::too_many_arguments)]
-    fn city(
-        ids: PackedByteArray,
-        coast: PackedByteArray,
-        width: i32,
-        height: i32,
-        zero: f32,
-        steps: f32,
-        heights: Gd<Heights>,
-        site: PackedFloat32Array,
-    ) -> VarDictionary {
-        let (width, height) = (width as usize, height as usize);
-        let heights = heights.bind();
-        let (Some(field), [x, z, county, pop, seed, towns @ ..]) = (&heights.field, site.as_slice()) else {
-            return VarDictionary::new();
-        };
-        if ids.len() != width * height * 2 || coast.len() != width * height {
-            godot_error!("city: the county image or the coast field isn't {width} x {height}");
-            return VarDictionary::new();
-        }
-        let ground = portolan_mapmesh::CityGround {
-            width,
-            height,
-            ids: ids.as_slice(),
-            coast: coast.as_slice(),
-            zero,
-            steps,
-            heights: field,
-            anchor: [*x, *z],
-            scale: CITY_SCALE,
-        };
-        let site = portolan_mapmesh::CitySite {
-            at: [*x, *z],
-            county: *county as u16,
-            pop: *pop as u32,
-            seed: *seed as u32,
-            towns: towns.as_chunks::<3>().0.to_vec(),
-        };
-        let Some(city) = portolan_mapmesh::city(&ground, &site) else { return VarDictionary::new() };
-        let mesh = |g: &portolan_mapmesh::CityGeometry| {
-            let positions: PackedVector3Array = g.positions.iter().map(|p| Vector3::new(p[0], p[1], p[2])).collect();
-            let normals: PackedVector3Array = g.normals.iter().map(|p| Vector3::new(p[0], p[1], p[2])).collect();
-            let colors: PackedColorArray = g.colors.iter().map(|c| Color::from_rgba(c[0], c[1], c[2], c[3])).collect();
-            let uvs: PackedVector2Array = g.uvs.iter().map(|p| Vector2::new(p[0], p[1])).collect();
-            let feet: PackedFloat32Array = g.feet.iter().flat_map(|p| *p).collect();
-            let indices: PackedInt32Array = g.indices.iter().map(|&i| i as i32).collect();
-            vdict! {
-                "positions" => &positions.to_variant(),
-                "normals" => &normals.to_variant(),
-                "colors" => &colors.to_variant(),
-                "uvs" => &uvs.to_variant(),
-                "feet" => &feet.to_variant(),
-                "indices" => &indices.to_variant(),
-            }
-        };
-        vdict! {
-            "standing" => &mesh(&city.standing).to_variant(),
-            "ground" => &mesh(&city.ground).to_variant(),
-            "scale" => CITY_SCALE,
-        }
-    }
-
     /// A `size` x `size` RGBA8 tile of four independent noises that repeat across its edges, for the terrain.
     #[func]
     fn noise(size: i32, seed: i32) -> PackedByteArray {
@@ -1344,7 +1275,7 @@ impl MapMeshes {
 #[derive(GodotClass)]
 #[class(base = RefCounted, init)]
 struct Heights {
-    field: Option<portolan_mapmesh::HeightField>,
+    field: Option<Arc<portolan_mapmesh::HeightField>>,
 }
 
 #[godot_api]
@@ -1355,7 +1286,7 @@ impl Heights {
     fn load(&mut self, bytes: PackedByteArray, width: i32, height: i32, cell: f32) -> GString {
         match portolan_mapmesh::HeightField::from_row_deltas(bytes.as_slice(), width as usize, height as usize, cell) {
             Ok(field) => {
-                self.field = Some(field);
+                self.field = Some(Arc::new(field));
                 GString::new()
             }
             Err(e) => GString::from(&e),
@@ -1391,6 +1322,287 @@ impl Heights {
         let hit =
             self.field.as_ref().and_then(|f| f.raycast([origin.x, origin.y, origin.z], [dir.x, dir.y, dir.z], scale));
         hit.map_or_else(Variant::nil, |[x, y, z]| Vector3::new(x, y, z).to_variant())
+    }
+}
+
+/// The towns of a region built the Genoa way (crates/mapmesh's city and roads), for map/settlements.gd: the roads
+/// between the region's seats found once, then each town built on threads of its own when it is wanted, nearest
+/// first, so the camera never waits on one. No Godot object is touched off the main thread: the map's data are copied
+/// in once and shared.
+#[derive(GodotClass)]
+#[class(base = RefCounted, init)]
+struct Towns {
+    work: Option<Arc<TownWork>>,
+}
+
+/// What the towns' threads share: the map, and what is wanted and done.
+struct TownWork {
+    ids: Vec<u8>,
+    coast: Vec<u8>,
+    width: usize,
+    height: usize,
+    zero: f32,
+    steps: f32,
+    heights: Arc<portolan_mapmesh::HeightField>,
+    seats: Vec<portolan_mapmesh::RoadSeat>,
+    state: Mutex<TownState>,
+    wake: Condvar,
+}
+
+#[derive(Default)]
+struct TownState {
+    roads: Option<Arc<Vec<portolan_mapmesh::Road>>>,
+    /// The towns wanted, nearest first: each seat and its walls.
+    wanted: Vec<(usize, u8)>,
+    done: Vec<TownBuilt>,
+    stop: bool,
+}
+
+enum TownBuilt {
+    Roads(portolan_mapmesh::CityGeometry),
+    Town(usize, u8, Option<portolan_mapmesh::City>),
+}
+
+impl TownWork {
+    /// The map read through a town's layout about `anchor` (or the map's corner, for the network).
+    fn ground(&self, anchor: [f32; 2]) -> portolan_mapmesh::CityGround<'_> {
+        portolan_mapmesh::CityGround {
+            width: self.width,
+            height: self.height,
+            ids: &self.ids,
+            coast: &self.coast,
+            zero: self.zero,
+            steps: self.steps,
+            heights: &self.heights,
+            anchor,
+            scale: CITY_SCALE,
+        }
+    }
+
+    /// What seat `k` is built from: the roads that leave it, each from its middle outward and the town at its far end,
+    /// and the others near it.
+    fn site(&self, k: usize, walls: u8, roads: &[portolan_mapmesh::Road]) -> portolan_mapmesh::CitySite {
+        let seat = &self.seats[k];
+        let around = (portolan_mapmesh::town_reach(seat.pop) + 8.0) * CITY_SCALE;
+        let mut links = Vec::new();
+        let mut passing = Vec::new();
+        for road in roads {
+            let other = match road.ends {
+                [Some(a), b] if a == k => Some(b),
+                [a, Some(b)] if b == k => Some(a),
+                _ => None,
+            };
+            match other {
+                Some(other) => {
+                    let mut points = road.points.clone();
+                    if road.ends[0] != Some(k) {
+                        points.reverse();
+                    }
+                    let other = other.map(|j| portolan_mapmesh::CityNeighbor {
+                        at: self.seats[j].at,
+                        pop: self.seats[j].pop,
+                        county: self.seats[j].county,
+                    });
+                    links.push(portolan_mapmesh::CityLink { points, other });
+                }
+                None => {
+                    let near = |p: &[f32; 2]| (p[0] - seat.at[0]).hypot(p[1] - seat.at[1]) < around;
+                    if road.points.iter().any(near) {
+                        passing.push(road.points.clone());
+                    }
+                }
+            }
+        }
+        portolan_mapmesh::CitySite {
+            at: seat.at,
+            county: seat.county,
+            pop: seat.pop as u32,
+            seed: k as u32,
+            walls,
+            links,
+            roads: passing,
+        }
+    }
+
+    /// A builder's work: the next town wanted, until told to stop.
+    fn build_towns(&self) {
+        loop {
+            let (k, walls, roads) = {
+                let mut state = self.state.lock().unwrap_or_else(|e| e.into_inner());
+                loop {
+                    if state.stop {
+                        return;
+                    }
+                    if let Some(roads) = state.roads.clone()
+                        && !state.wanted.is_empty()
+                    {
+                        let (k, walls) = state.wanted.remove(0);
+                        break (k, walls, roads);
+                    }
+                    state = self.wake.wait(state).unwrap_or_else(|e| e.into_inner());
+                }
+            };
+            let site = self.site(k, walls, &roads);
+            let city = portolan_mapmesh::city(&self.ground(site.at), &site);
+            self.state.lock().unwrap_or_else(|e| e.into_inner()).done.push(TownBuilt::Town(k, walls, city));
+        }
+    }
+}
+
+fn geometry_dict(g: &portolan_mapmesh::CityGeometry) -> VarDictionary {
+    let positions: PackedVector3Array = g.positions.iter().map(|p| Vector3::new(p[0], p[1], p[2])).collect();
+    let normals: PackedVector3Array = g.normals.iter().map(|p| Vector3::new(p[0], p[1], p[2])).collect();
+    let colors: PackedColorArray = g.colors.iter().map(|c| Color::from_rgba(c[0], c[1], c[2], c[3])).collect();
+    let uvs: PackedVector2Array = g.uvs.iter().map(|p| Vector2::new(p[0], p[1])).collect();
+    let feet: PackedFloat32Array = g.feet.iter().flat_map(|p| *p).collect();
+    let indices: PackedInt32Array = g.indices.iter().map(|&i| i as i32).collect();
+    vdict! {
+        "positions" => &positions.to_variant(),
+        "normals" => &normals.to_variant(),
+        "colors" => &colors.to_variant(),
+        "uvs" => &uvs.to_variant(),
+        "feet" => &feet.to_variant(),
+        "indices" => &indices.to_variant(),
+    }
+}
+
+#[godot_api]
+impl Towns {
+    /// Starts the work: the county image (`ids`: county_ids.rg8), the coast field (`coast`: coast.r8, `zero` + `steps`
+    /// x the distance to the shore) and the heights; every seat (x and z in map pixels, in the content's order: a
+    /// county's number is its place + 1) with its people, and whether it is in the region (1). The roads between the
+    /// region's seats are found on a thread of their own. Returns, for each seat, whether it is built as a town (1):
+    /// in the region and by the water. Empty if the map's data don't fit.
+    #[func]
+    #[allow(clippy::too_many_arguments)]
+    fn start(
+        &mut self,
+        ids: PackedByteArray,
+        coast: PackedByteArray,
+        width: i32,
+        height: i32,
+        zero: f32,
+        steps: f32,
+        heights: Gd<Heights>,
+        seats: PackedVector2Array,
+        pops: PackedInt32Array,
+        region: PackedByteArray,
+    ) -> PackedByteArray {
+        let (width, height) = (width as usize, height as usize);
+        let Some(field) = heights.bind().field.clone() else { return PackedByteArray::new() };
+        if ids.len() != width * height * 2 || coast.len() != width * height || seats.len() != pops.len() {
+            godot_error!("towns: the county image, the coast field or the seats don't fit");
+            return PackedByteArray::new();
+        }
+        let seats: Vec<portolan_mapmesh::RoadSeat> = seats
+            .as_slice()
+            .iter()
+            .zip(pops.as_slice())
+            .enumerate()
+            .map(|(k, (at, pop))| portolan_mapmesh::RoadSeat {
+                at: [at.x, at.y],
+                pop: *pop as f32,
+                county: k as u16 + 1,
+            })
+            .collect();
+        let wanted: Vec<bool> = (0..seats.len()).map(|k| region.get(k).is_some_and(|r| r != 0)).collect();
+        let work = Arc::new(TownWork {
+            ids: ids.to_vec(),
+            coast: coast.to_vec(),
+            width,
+            height,
+            zero,
+            steps,
+            heights: field,
+            seats,
+            state: Mutex::new(TownState::default()),
+            wake: Condvar::new(),
+        });
+        let built: Vec<bool> = (0..work.seats.len())
+            .map(|k| {
+                let seat = &work.seats[k];
+                wanted[k] && portolan_mapmesh::by_water(&work.ground(seat.at), seat.at, seat.pop, seat.county)
+            })
+            .collect();
+        {
+            let (work, built) = (Arc::clone(&work), built.clone());
+            std::thread::spawn(move || {
+                let ground = work.ground([0.0, 0.0]);
+                let roads = portolan_mapmesh::road_network(&ground, &work.seats, &wanted);
+                let laid = portolan_mapmesh::lay_roads(&ground, &roads, &work.seats, &built);
+                let mut state = work.state.lock().unwrap_or_else(|e| e.into_inner());
+                state.roads = Some(Arc::new(roads));
+                state.done.push(TownBuilt::Roads(laid));
+                work.wake.notify_all();
+            });
+        }
+        let threads = std::thread::available_parallelism().map_or(2, |n| n.get().saturating_sub(1).clamp(1, 4));
+        for _ in 0..threads {
+            let work = Arc::clone(&work);
+            std::thread::spawn(move || work.build_towns());
+        }
+        self.work = Some(work);
+        built.iter().map(|b| u8::from(*b)).collect()
+    }
+
+    /// The towns wanted now, nearest first (seats' places), with their walls (0 to 3); what was wanted before and isn't
+    /// started is forgotten.
+    #[func]
+    fn want(&self, seats: PackedInt32Array, walls: PackedInt32Array) {
+        let Some(work) = &self.work else { return };
+        let mut state = work.state.lock().unwrap_or_else(|e| e.into_inner());
+        state.wanted = seats
+            .as_slice()
+            .iter()
+            .zip(walls.as_slice())
+            .filter(|(k, _)| (**k as usize) < work.seats.len())
+            .map(|(k, w)| (*k as usize, (*w).clamp(0, 255) as u8))
+            .collect();
+        work.wake.notify_all();
+    }
+
+    /// What is done since last asked: {kind: "roads", ground} for the network's roads (once), {kind: "town", seat,
+    /// walls, standing, ground} for a town, {kind: "none", seat, walls} for a seat that can't be built. Each mesh is
+    /// {positions, normals, colors (what a face is made of in the alpha), uvs, feet, indices} (crates/mapmesh's
+    /// city).
+    #[func]
+    fn poll(&self) -> Array<VarDictionary> {
+        let mut out = Array::new();
+        let Some(work) = &self.work else { return out };
+        let done = std::mem::take(&mut work.state.lock().unwrap_or_else(|e| e.into_inner()).done);
+        for built in done {
+            out.push(&match built {
+                TownBuilt::Roads(ground) => {
+                    vdict! { "kind" => "roads", "ground" => &geometry_dict(&ground).to_variant() }
+                }
+                TownBuilt::Town(k, walls, Some(city)) => vdict! {
+                    "kind" => "town",
+                    "seat" => k as i64,
+                    "walls" => walls as i64,
+                    "standing" => &geometry_dict(&city.standing).to_variant(),
+                    "ground" => &geometry_dict(&city.ground).to_variant(),
+                },
+                TownBuilt::Town(k, walls, None) => {
+                    vdict! { "kind" => "none", "seat" => k as i64, "walls" => walls as i64 }
+                }
+            });
+        }
+        out
+    }
+
+    /// The size towns are drawn at, as against the map.
+    #[func]
+    fn scale() -> f32 {
+        CITY_SCALE
+    }
+}
+
+impl Drop for Towns {
+    fn drop(&mut self) {
+        if let Some(work) = &self.work {
+            work.state.lock().unwrap_or_else(|e| e.into_inner()).stop = true;
+            work.wake.notify_all();
+        }
     }
 }
 

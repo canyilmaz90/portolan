@@ -7,10 +7,13 @@ extends Node3D
 ## into square blocks, each drawn as one MultiMesh per model, so the camera's view leaves out the rest and each block
 ## takes the simpler versions of its models from afar.
 ##
-## On trial at one seat (CITY): a great port city drawn as one mesh of its own (crates/mapmesh's city, through the
-## bridge): its fabric of blocks along the shore, its cathedral, palace, citadel, market, churches and walls, its
-## harbor and ships (city.gdshader, with their shadows on the ground: city_shadow.gdshader), on the ground it has
-## made (city_ground.gdshader): its streets and squares, and around it its fields, roads and villages.
+## On trial in a region (REGION, northern Italy): each seat by the water built as a town of its own (crates/mapmesh's
+## city, through the bridge's Towns): its fabric of blocks along the shore, its landmarks as it is great, its walls as
+## the sim has them, its harbor and ships (city.gdshader, with their shadows on the ground: city_shadow.gdshader), on
+## the ground it has made (city_ground.gdshader): its streets and squares, and around it its suburbs, fields, roads
+## and villages; and the roads between the region's seats (crates/mapmesh's roads). The roads are found once at
+## load, and each town is built on the bridge's threads when the camera comes near it, nearest first, and let go when
+## it is far.
 
 ## The models, by how big a house is, smallest first; the walls' and the keep's.
 const HOUSES := ["cottage", "cottage-long", "house", "townhouse", "merchant", "hall", "manor"]
@@ -27,18 +30,37 @@ const DETAIL := 0.05
 ## Camera heights over which settlements fade out.
 const CLOSE_UP_TO := [260.0, 380.0]
 
-## The county whose seat is built as a port city, by its name.
-const CITY := "Genoa"
-## How far (map pixels) the towns are that a city's roads may lead to.
-const TOWNS := 45.0
+## The region whose seats are built as towns, in longitude and latitude (the user, 15 November: "Northern Italy
+## first"), less Tuscany south of the Apennines (OUTSIDE), which waits for its own style.
+const REGION := Rect2(7.0, 43.65, 5.15, 2.4)
+const OUTSIDE := Rect2(10.2, 43.0, 3.0, 1.05)
+## Towns are built within this many map pixels of the view's middle while the camera is low enough to show them, and
+## at most TOWNS_KEPT are kept.
+const BUILD_WITHIN := 60.0
+const TOWNS_KEPT := 24
+## How often (seconds) the sim's walls are asked again, so a town whose walls changed is built anew.
+const WALLS_EVERY := 3.0
 ## The surfaces a city is drawn with, as the shaders count them.
 const SURFACES := ["plaster", "stone", "tiles", "wood", "brick", "cobble", "earth", "grass", "paving"]
 
 var material: ShaderMaterial
-## The city's: what stands, its shadows, its ground.
+## The towns': what stands, its shadows, its ground.
 var city_materials: Array[ShaderMaterial] = []
 var houses := 0
+var towns := Towns.new()
 var _meshes := {}
+var _sim: SimHost
+## Per seat (its place in the content's order): its middle in map pixels, and whether it is built as a town (1).
+var _at := PackedVector2Array()
+var _built := PackedByteArray()
+var _buildable := PackedInt32Array()
+## The towns standing: seat -> {walls, nodes}; and those asked for, nearest first, with their walls.
+var _towns := {}
+var _wanted := PackedInt32Array()
+var _wanted_walls := PackedInt32Array()
+var _roads_laid := false
+var _walls := PackedInt32Array()
+var _walls_asked := -1e9
 
 
 func build(map: WorldMap, sim: SimHost, terrain: Terrain) -> void:
@@ -49,15 +71,26 @@ func build(map: WorldMap, sim: SimHost, terrain: Terrain) -> void:
 	for model in HOUSES + [WALL, KEEP]:
 		_meshes[model] = load("res://map/models/%s.res" % model)
 	var seats: PackedVector2Array = sim.seats().seat
-	var names: PackedStringArray = sim.seats().names
 	var sizes := sim.county_sizes()
 	var pops: PackedInt32Array = sizes.pop
 	var walls: PackedInt32Array = sizes.walls
+	_sim = sim
+	_walls = walls
+	_city_materials(map, terrain)
+	var region := PackedByteArray()
+	for i in pops.size():
+		_at.append(map.project(seats[i].x, seats[i].y))
+		region.append(1 if REGION.has_point(seats[i]) and not OUTSIDE.has_point(seats[i]) else 0)
+	_built = towns.start(map.ids, terrain.coast_bytes, map.width, map.height, Terrain.COAST_ZERO, Terrain.COAST_STEPS, terrain.heights, _at, pops, region)
+	_roads_laid = _built.is_empty()
+	for i in _built.size():
+		if _built[i] == 1:
+			_buildable.append(i)
 	# Instances by block and model: [Transform3D, roof Color] lists.
 	var blocks := {}
 	for i in pops.size():
-		var at := map.project(seats[i].x, seats[i].y)
-		if names[i] == CITY and _city(map, terrain, at, i + 1, pops[i], i, _towns(map, seats, pops, i, at)):
+		var at := _at[i]
+		if i < _built.size() and _built[i] == 1:
 			continue
 		var key := Vector2i(floori(at.x / BLOCK), floori(at.y / BLOCK))
 		if not blocks.has(key):
@@ -128,23 +161,8 @@ func _settlement(block: Dictionary, map: WorldMap, at: Vector2, county: int, pop
 			_add(block, KEEP, Transform3D(tangent.scaled(Vector3.ONE * SCALE * 0.8), Vector3(p.x, 0.0, p.y)), roof)
 
 
-## The seats around seat `i` (at `at`) that a city's roads may lead to: x, z and people of each within TOWNS.
-func _towns(map: WorldMap, seats: PackedVector2Array, pops: PackedInt32Array, i: int, at: Vector2) -> PackedFloat32Array:
-	var out := PackedFloat32Array()
-	for j in seats.size():
-		var q := map.project(seats[j].x, seats[j].y)
-		if j != i and q.distance_to(at) < TOWNS:
-			out.append_array([q.x, q.y, pops[j]])
-	return out
-
-
-## Builds the port city at a seat, its roads toward `towns`; false if the seat is not by the water.
-func _city(map: WorldMap, terrain: Terrain, at: Vector2, county: int, pop: int, seed: int, towns: PackedFloat32Array) -> bool:
-	var site := PackedFloat32Array([at.x, at.y, county, pop, seed])
-	site.append_array(towns)
-	var city := MapMeshes.city(map.ids, terrain.coast_bytes, map.width, map.height, Terrain.COAST_ZERO, Terrain.COAST_STEPS, terrain.heights, site)
-	if city.is_empty():
-		return false
+## The towns' materials, shared by all: what stands, its shadows, its ground.
+func _city_materials(map: WorldMap, terrain: Terrain) -> void:
 	for shader in ["city", "city_shadow", "city_ground"]:
 		var m := ShaderMaterial.new()
 		m.shader = load("res://map/%s.gdshader" % shader)
@@ -156,30 +174,99 @@ func _city(map: WorldMap, terrain: Terrain, at: Vector2, county: int, pop: int, 
 	for k in [0, 2]:
 		city_materials[k].set_shader_parameter("noise_map", terrain.noise_texture)
 		city_materials[k].set_shader_parameter("surfaces", _surfaces(""))
-		city_materials[k].set_shader_parameter("unit", city.scale)
+		city_materials[k].set_shader_parameter("unit", Towns.scale())
 	city_materials[0].set_shader_parameter("reliefs", _surfaces("_n"))
 	# The shadows are drawn after the borders and rivers, the ground before them.
 	city_materials[1].render_priority = 5
 	city_materials[0].next_pass = city_materials[1]
-	for part in ["ground", "standing"]:
-		var arrays := []
-		arrays.resize(Mesh.ARRAY_MAX)
-		arrays[Mesh.ARRAY_VERTEX] = city[part].positions
-		arrays[Mesh.ARRAY_NORMAL] = city[part].normals
-		arrays[Mesh.ARRAY_COLOR] = city[part].colors
-		arrays[Mesh.ARRAY_TEX_UV] = city[part].uvs
-		arrays[Mesh.ARRAY_CUSTOM0] = city[part].feet
-		arrays[Mesh.ARRAY_INDEX] = city[part].indices
-		var mesh := ArrayMesh.new()
-		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
-		var instance := MeshInstance3D.new()
-		instance.mesh = mesh
-		instance.material_override = city_materials[0 if part == "standing" else 2]
-		instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		var aabb := mesh.get_aabb()
-		instance.custom_aabb = AABB(aabb.position - Vector3(2, 10, 2), aabb.size + Vector3(4, 60, 4))
-		add_child(instance)
-	return true
+
+
+## Asks for the towns near `focus` (map pixels) while the camera is low enough to show them, nearest first, and lets
+## go of the farthest beyond TOWNS_KEPT.
+func follow(focus: Vector2, camera_height: float) -> void:
+	if camera_height > CLOSE_UP_TO[1]:
+		return
+	var now := Time.get_ticks_msec() / 1000.0
+	if now - _walls_asked > WALLS_EVERY:
+		_walls_asked = now
+		_walls = _sim.county_sizes().walls
+	var near := []
+	for i in _buildable:
+		if _at[i].distance_to(focus) < BUILD_WITHIN:
+			near.append(i)
+	near.sort_custom(func(a: int, b: int) -> bool: return _at[a].distance_squared_to(focus) < _at[b].distance_squared_to(focus))
+	near = near.slice(0, TOWNS_KEPT)
+	var wanted := PackedInt32Array()
+	var walls := PackedInt32Array()
+	for i in near:
+		if not _towns.has(i) or _towns[i].walls != _walls[i]:
+			wanted.append(i)
+			walls.append(_walls[i])
+	if wanted != _wanted or walls != _wanted_walls:
+		_wanted = wanted
+		_wanted_walls = walls
+		towns.want(wanted, walls)
+	# The farthest go once there are too many.
+	if _towns.size() > TOWNS_KEPT:
+		var standing := _towns.keys()
+		standing.sort_custom(func(a: int, b: int) -> bool: return _at[a].distance_squared_to(focus) > _at[b].distance_squared_to(focus))
+		for i in standing.slice(0, _towns.size() - TOWNS_KEPT):
+			_let_go(i)
+
+
+## Whether a town asked for, or the roads, are still being built.
+func building() -> bool:
+	return not _roads_laid or not _wanted.is_empty()
+
+
+func _process(_delta: float) -> void:
+	for done in towns.poll():
+		match done.kind:
+			"roads":
+				_add_mesh(done.ground, city_materials[2], self)
+				_roads_laid = true
+			"town", "none":
+				var i: int = done.seat
+				var at := _wanted.find(i)
+				if at >= 0:
+					_wanted.remove_at(at)
+					_wanted_walls.remove_at(at)
+				_let_go(i)
+				var node := Node3D.new()
+				add_child(node)
+				_towns[i] = {"walls": done.walls, "node": node}
+				if done.kind == "town":
+					_add_mesh(done.standing, city_materials[0], node)
+					_add_mesh(done.ground, city_materials[2], node)
+
+
+func _let_go(i: int) -> void:
+	if _towns.has(i):
+		_towns[i].node.queue_free()
+		_towns.erase(i)
+
+
+## A mesh of a town's or the roads' (crates/mapmesh's city geometry) under `parent`, drawn with `drawn_with`.
+func _add_mesh(part: Dictionary, drawn_with: ShaderMaterial, parent: Node3D) -> void:
+	if part.positions.is_empty():
+		return
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = part.positions
+	arrays[Mesh.ARRAY_NORMAL] = part.normals
+	arrays[Mesh.ARRAY_COLOR] = part.colors
+	arrays[Mesh.ARRAY_TEX_UV] = part.uvs
+	arrays[Mesh.ARRAY_CUSTOM0] = part.feet
+	arrays[Mesh.ARRAY_INDEX] = part.indices
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
+	var instance := MeshInstance3D.new()
+	instance.mesh = mesh
+	instance.material_override = drawn_with
+	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var aabb := mesh.get_aabb()
+	instance.custom_aabb = AABB(aabb.position - Vector3(2, 10, 2), aabb.size + Vector3(4, 60, 4))
+	parent.add_child(instance)
 
 
 ## The city's surfaces (SURFACES, in the order the shaders count them: `npm run city:build`), their colors ("") or

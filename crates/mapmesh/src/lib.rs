@@ -14,15 +14,20 @@ mod labels;
 mod noise;
 mod ports;
 mod rivers;
+mod roads;
 mod shapes;
 mod water;
 
 pub use build::{Mesh, Shore, Tile, borders, build, shores, smooth_borders};
-pub use city::{City, Geometry as CityGeometry, Ground as CityGround, Site as CitySite, city};
+pub use city::{
+    City, Geometry as CityGeometry, Ground as CityGround, Link as CityLink, Neighbor as CityNeighbor, Site as CitySite,
+    by_water, city,
+};
 pub use heights::{HeightField, f16_bits};
 pub use hills::{Hill, hills};
 pub use labels::{Label, LabelMap};
 pub use noise::tiling_noise;
 pub use ports::{CoastField, Port, PortName};
 pub use rivers::{River, build_rivers, parse_rivers};
+pub use roads::{Road, Seat as RoadSeat, lay as lay_roads, network as road_network, reach as town_reach};
 pub use shapes::{Shape, Shapes, parse};
