@@ -1,0 +1,33 @@
+// The shadows of what stands in a port city, on the ground: city.gdshader's mesh again, each vertex carried along
+// the sun's rays down to the ground it stands over. One coat a pixel, and never on what stands (both through the
+// stencil, which city.gdshader marks); the ground never hides them, as it never hides a border.
+shader_type spatial;
+render_mode unshaded, cull_disabled, fog_disabled, depth_test_disabled, blend_mix;
+stencil_mode read, write, compare_not_equal, 2;
+
+#include "res://map/terrain.gdshaderinc"
+
+uniform float fade = 1.0;
+uniform vec3 dark : source_color = vec3(0.06, 0.07, 0.11);
+uniform float strength = 0.4;
+
+varying float made_of;
+
+const vec3 SUN = vec3(-0.55, 0.68, -0.48);
+
+void vertex() {
+	vec3 sun = normalize(SUN);
+	float height = max(VERTEX.y, 0.0) * fade;
+	VERTEX.xz -= sun.xz * (height / sun.y);
+	VERTEX.y = ground_height(VERTEX.xz, 0.0);
+	made_of = COLOR.a;
+}
+
+void fragment() {
+	// A battlement's gaps let the light through.
+	if (int(made_of * 5.0 + 0.5) == 3 && UV.y > 1.0 && fract(UV.x) < 0.5) {
+		discard;
+	}
+	ALBEDO = dark;
+	ALPHA = strength * fade;
+}

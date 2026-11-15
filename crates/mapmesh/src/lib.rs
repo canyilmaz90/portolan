@@ -7,6 +7,7 @@
 
 mod bands;
 mod build;
+mod city;
 mod heights;
 mod hills;
 mod labels;
@@ -14,10 +15,10 @@ mod noise;
 mod ports;
 mod rivers;
 mod shapes;
-mod towns;
 mod water;
 
 pub use build::{Mesh, Shore, Tile, borders, build, shores, smooth_borders};
+pub use city::{City, Geometry as CityGeometry, Ground as CityGround, Site as CitySite, city};
 pub use heights::{HeightField, f16_bits};
 pub use hills::{Hill, hills};
 pub use labels::{Label, LabelMap};
@@ -25,4 +26,3 @@ pub use noise::tiling_noise;
 pub use ports::{CoastField, Port, PortName};
 pub use rivers::{River, build_rivers, parse_rivers};
 pub use shapes::{Shape, Shapes, parse};
-pub use towns::{Ground as TownGround, Kind as TownKind, Piece as TownPiece, Site as TownSite, Town, buildings, town};

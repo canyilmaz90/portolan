@@ -852,15 +852,12 @@ func _bench(dir: String, views_only: bool) -> void:
 		["chios", map.project(26.0, 38.4), 25.0],
 		# The camera turned and tilted (degrees from north, and the tilt at the lowest height): the Alps from the
 		# south-east at the flattest tilt, and the mountains by Brescia from the west.
-		# Towns: a great city on the plain, a walled town at the mountains' foot, towns on a lake's shore and in a
-		# mountain valley, a city in its lagoon, and the plain's towns from further up.
-		["milan", map.project(9.19, 45.47), 28.0],
-		["brescia-town", map.project(10.22, 45.54), 25.0, 30.0, 42.0],
-		["como", map.project(9.09, 45.81), 25.0],
-		["trento", map.project(11.12, 46.07), 25.0],
-		["venice", map.project(12.3, 45.46), 30.0],
-		["genoa", map.project(8.93, 44.42), 25.0, -20.0, 40.0],
-		["lombardy", map.project(9.9, 45.5), 110.0],
+		# The port city on trial: from above at the closest zoom, from over the sea with the camera low, and from
+		# further up.
+		["genoa", map.project(8.95, 44.43), 16.0],
+		["genoa-low", map.project(8.95, 44.43), 16.0, 0.0, MapCamera.MIN_PITCH],
+		["genoa-east", map.project(8.95, 44.43), 20.0, 70.0, 42.0],
+		["genoa-far", map.project(8.93, 44.4), 75.0],
 		["alps-turned", map.project(9.5, 46.3), 110.0, 135.0, MapCamera.MIN_PITCH],
 		["brescia-turned", map.project(10.35, 45.85), 30.0, -90.0, MapCamera.MIN_PITCH],
 	]

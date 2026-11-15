@@ -7,7 +7,7 @@ extends Camera3D
 ## a view turned only a little from north settles on north. Wraps east and west. With the terrain's heights set, it
 ## finds the ground it sees on the relief rather than at sea level.
 
-const MIN_HEIGHT := 25.0
+const MIN_HEIGHT := 16.0
 const MAX_HEIGHT := 6500.0
 ## The tilt (degrees below the horizon) at the lowest height and from TILT_HEIGHT up.
 const NEAR_PITCH := 52.0
