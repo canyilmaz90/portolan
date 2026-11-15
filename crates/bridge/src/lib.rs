@@ -1226,7 +1226,7 @@ impl MapMeshes {
     }
 
     /// The port city at a seat (crates/mapmesh's city): `site` is x and z in map pixels, the county's number, its
-    /// people and a seed. It stands on the county image (`ids`: county_ids.rg8), along the shore of the coast field
+    /// people and a seed, then x, z and people of each town around that its roads may lead to. It stands on the county image (`ids`: county_ids.rg8), along the shore of the coast field
     /// (`coast`: coast.r8, `zero` + `steps` x the distance to the shore) and off steep ground (`heights`). Two meshes,
     /// "standing" (buildings, walls, ships, trees) and "ground" (streets, squares, plots), each {positions, normals,
     /// colors (what a face is made of in the alpha), uvs, feet (four floats a vertex: x and z of where its piece
@@ -1245,7 +1245,7 @@ impl MapMeshes {
     ) -> VarDictionary {
         let (width, height) = (width as usize, height as usize);
         let heights = heights.bind();
-        let (Some(field), [x, z, county, pop, seed]) = (&heights.field, site.as_slice()) else {
+        let (Some(field), [x, z, county, pop, seed, towns @ ..]) = (&heights.field, site.as_slice()) else {
             return VarDictionary::new();
         };
         if ids.len() != width * height * 2 || coast.len() != width * height {
@@ -1263,8 +1263,13 @@ impl MapMeshes {
             anchor: [*x, *z],
             scale: CITY_SCALE,
         };
-        let site =
-            portolan_mapmesh::CitySite { at: [*x, *z], county: *county as u16, pop: *pop as u32, seed: *seed as u32 };
+        let site = portolan_mapmesh::CitySite {
+            at: [*x, *z],
+            county: *county as u16,
+            pop: *pop as u32,
+            seed: *seed as u32,
+            towns: towns.as_chunks::<3>().0.to_vec(),
+        };
         let Some(city) = portolan_mapmesh::city(&ground, &site) else { return VarDictionary::new() };
         let mesh = |g: &portolan_mapmesh::CityGeometry| {
             let positions: PackedVector3Array = g.positions.iter().map(|p| Vector3::new(p[0], p[1], p[2])).collect();

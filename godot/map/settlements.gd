@@ -29,6 +29,8 @@ const CLOSE_UP_TO := [260.0, 380.0]
 
 ## The county whose seat is built as a port city, by its name.
 const CITY := "Genoa"
+## How far (map pixels) the towns are that a city's roads may lead to.
+const TOWNS := 30.0
 ## The surfaces a city is drawn with, as the shaders count them.
 const SURFACES := ["plaster", "stone", "tiles", "wood", "brick", "cobble", "earth", "grass", "paving"]
 
@@ -55,7 +57,7 @@ func build(map: WorldMap, sim: SimHost, terrain: Terrain) -> void:
 	var blocks := {}
 	for i in pops.size():
 		var at := map.project(seats[i].x, seats[i].y)
-		if names[i] == CITY and _city(map, terrain, at, i + 1, pops[i], i):
+		if names[i] == CITY and _city(map, terrain, at, i + 1, pops[i], i, _towns(map, seats, pops, i, at)):
 			continue
 		var key := Vector2i(floori(at.x / BLOCK), floori(at.y / BLOCK))
 		if not blocks.has(key):
@@ -126,9 +128,20 @@ func _settlement(block: Dictionary, map: WorldMap, at: Vector2, county: int, pop
 			_add(block, KEEP, Transform3D(tangent.scaled(Vector3.ONE * SCALE * 0.8), Vector3(p.x, 0.0, p.y)), roof)
 
 
-## Builds the port city at a seat; false if the seat is not by the water.
-func _city(map: WorldMap, terrain: Terrain, at: Vector2, county: int, pop: int, seed: int) -> bool:
+## The seats around seat `i` (at `at`) that a city's roads may lead to: x, z and people of each within TOWNS.
+func _towns(map: WorldMap, seats: PackedVector2Array, pops: PackedInt32Array, i: int, at: Vector2) -> PackedFloat32Array:
+	var out := PackedFloat32Array()
+	for j in seats.size():
+		var q := map.project(seats[j].x, seats[j].y)
+		if j != i and q.distance_to(at) < TOWNS:
+			out.append_array([q.x, q.y, pops[j]])
+	return out
+
+
+## Builds the port city at a seat, its roads toward `towns`; false if the seat is not by the water.
+func _city(map: WorldMap, terrain: Terrain, at: Vector2, county: int, pop: int, seed: int, towns: PackedFloat32Array) -> bool:
 	var site := PackedFloat32Array([at.x, at.y, county, pop, seed])
+	site.append_array(towns)
 	var city := MapMeshes.city(map.ids, terrain.coast_bytes, map.width, map.height, Terrain.COAST_ZERO, Terrain.COAST_STEPS, terrain.heights, site)
 	if city.is_empty():
 		return false
