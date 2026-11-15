@@ -10,9 +10,7 @@
 
 use std::collections::HashSet;
 
-use crate::city::{
-    Geometry, Ground, P2, ROAD, ROAD_COLOR, add, dot, going, length, mul, rounded, route, sub, town_half, turn, unit,
-};
+use crate::city::{Geometry, Ground, P2, ROAD_COLOR, dot, going, lay_road, length, rounded, route, sub, town_half};
 
 /// The people of a great city, which the great roads join.
 pub const GREAT: f32 = 50_000.0;
@@ -155,50 +153,17 @@ pub fn lay(ground: &Ground, roads: &[Road], seats: &[Seat], built: &[bool]) -> G
         let mut piece: Vec<P2> = Vec::new();
         for p in road.points.iter().map(|p| ground.local(*p)) {
             if circles.iter().any(|(c, r)| length(sub(p, *c)) < *r) {
-                ribbon(&mut out, &piece, wide);
+                lay_road(&mut out, &piece, wide, ROAD_COLOR, |_| 1.0);
                 piece.clear();
             } else {
                 piece.push(p);
             }
         }
-        ribbon(&mut out, &piece, wide);
+        lay_road(&mut out, &piece, wide, ROAD_COLOR, |_| 1.0);
     }
     for p in &mut out.positions {
         let at = ground.real([p[0], p[2]]);
         (p[0], p[2]) = (at[0], at[1]);
     }
     out
-}
-
-/// A road laid as one strip, `wide` each side of `line`: only the points where it turns or that are a way on kept,
-/// each side joined to the next at the bend (the strip never overlaps itself, so the ground is drawn once under it).
-fn ribbon(out: &mut Geometry, line: &[P2], wide: f32) {
-    if line.len() < 2 {
-        return;
-    }
-    let mut kept = vec![line[0]];
-    for k in 1..line.len() - 1 {
-        let last = kept[kept.len() - 1];
-        let (from, to) = (unit(sub(line[k], last)), unit(sub(line[k + 1], line[k])));
-        if dot(from, to) < 0.9995 || length(sub(line[k], last)) > 0.6 {
-            kept.push(line[k]);
-        }
-    }
-    kept.push(line[line.len() - 1]);
-    let side = |k: usize| -> P2 {
-        let before = if k > 0 { unit(sub(kept[k], kept[k - 1])) } else { unit(sub(kept[1], kept[0])) };
-        let after = if k + 1 < kept.len() { unit(sub(kept[k + 1], kept[k])) } else { before };
-        let bisector = unit(add(turn(before), turn(after)));
-        mul(bisector, wide / dot(bisector, turn(before)).max(0.5))
-    };
-    let sides: Vec<P2> = (0..kept.len()).map(side).collect();
-    for k in 0..kept.len() - 1 {
-        let corners = [
-            sub(kept[k], sides[k]),
-            sub(kept[k + 1], sides[k + 1]),
-            add(kept[k + 1], sides[k + 1]),
-            add(kept[k], sides[k]),
-        ];
-        out.lay(&corners, &[[1.0, 0.0]], ROAD_COLOR, ROAD);
-    }
 }

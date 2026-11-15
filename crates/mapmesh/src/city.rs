@@ -131,7 +131,7 @@ pub(crate) fn town_half(pop: f32) -> f32 {
 }
 
 /// The color of a road's trodden earth.
-pub(crate) const ROAD_COLOR: Rgb = [0.7, 0.6, 0.44];
+pub(crate) const ROAD_COLOR: Rgb = [0.52, 0.44, 0.32];
 
 /// The map a city stands on: the county image (two bytes a pixel, little-endian; 0 is water), the coast field (a
 /// byte a pixel: `zero` + `steps` x the signed distance to the shore, positive on land) and the heights.
@@ -1075,18 +1075,44 @@ impl Taken {
 }
 
 /// A road laid on the ground along `line`, `wide` each way from its middle, showing as much as `shows` says.
-fn lay_road(soil: &mut Geometry, line: &[P2], wide: f32, color: Rgb, shows: impl Fn(P2) -> f32) {
-    for (k, pair) in line.windows(2).enumerate() {
-        let side = mul(unit(turn(sub(pair[1], pair[0]))), wide);
-        let corners = [sub(pair[0], side), sub(pair[1], side), add(pair[1], side), add(pair[0], side)];
-        let (a, b) = (shows(pair[0]), shows(pair[1]));
-        soil.lay(&corners, &[[a, 0.0], [b, 0.0], [b, 0.0], [a, 0.0]], color, ROAD);
-        // Where it turns, the corner filled.
-        if let Some(next) = line.get(k + 2)
-            && dot(unit(sub(pair[1], pair[0])), unit(sub(*next, pair[1]))) < 0.985
-        {
-            soil.lay(&ngon(pair[1], wide, 8, 0.0), &[[b, 0.0]], color, ROAD);
+pub(crate) fn lay_road(soil: &mut Geometry, line: &[P2], wide: f32, color: Rgb, shows: impl Fn(P2) -> f32) {
+    if line.len() < 2 {
+        return;
+    }
+    // Only the points where it turns, or that are a way on.
+    let mut kept = vec![line[0]];
+    for k in 1..line.len() - 1 {
+        let last = kept[kept.len() - 1];
+        let (from, to) = (unit(sub(line[k], last)), unit(sub(line[k + 1], line[k])));
+        if dot(from, to) < 0.9995 || length(sub(line[k], last)) > 0.6 {
+            kept.push(line[k]);
         }
+    }
+    kept.push(line[line.len() - 1]);
+    // Its verges thin out over its outer half: laid half again as wide as the road walked.
+    let wide = 1.5 * wide;
+    let side = |k: usize| -> P2 {
+        let before = if k > 0 { unit(sub(kept[k], kept[k - 1])) } else { unit(sub(kept[1], kept[0])) };
+        let after = if k + 1 < kept.len() { unit(sub(kept[k + 1], kept[k])) } else { before };
+        let bisector = unit(add(turn(before), turn(after)));
+        mul(bisector, wide / dot(bisector, turn(before)).max(0.5))
+    };
+    let sides: Vec<P2> = (0..kept.len()).map(side).collect();
+    for k in 0..kept.len() - 1 {
+        let first = soil.positions.len() as u32;
+        for (p, across) in [
+            (sub(kept[k], sides[k]), -1.0),
+            (sub(kept[k + 1], sides[k + 1]), -1.0),
+            (add(kept[k + 1], sides[k + 1]), 1.0),
+            (add(kept[k], sides[k]), 1.0),
+        ] {
+            soil.positions.push(up(p, 0.0));
+            soil.normals.push([0.0, 1.0, 0.0]);
+            soil.colors.push([color[0], color[1], color[2], ROAD]);
+            soil.uvs.push(mul(p, 1.0 / BAY));
+            soil.feet.push([1.0, across, shows(p), 0.0]);
+        }
+        soil.indices.extend([first, first + 1, first + 2, first, first + 2, first + 3]);
     }
 }
 
@@ -1978,11 +2004,8 @@ fn village(out: &mut Geometry, soil: &mut Geometry, ground: &Ground, land: &Land
         let corners = [at, ring[k], ring[(k + 1) % ring.len()]];
         soil.lay(&corners, &[[0.9, 0.45], [0.0, 0.75], [0.0, 0.75]], rgb(0.6, 0.52, 0.37), EARTH);
     }
-    let dust = rgb(0.7, 0.6, 0.44);
-    let lane = |soil: &mut Geometry, from: P2, to: P2, wide: f32| {
-        let half = mul(unit(turn(sub(to, from))), wide / 2.0);
-        soil.lay(&[sub(from, half), sub(to, half), add(to, half), add(from, half)], &[[1.0, 0.0]], dust, ROAD);
-    };
+    let lane =
+        |soil: &mut Geometry, from: P2, to: P2, wide: f32| lay_road(soil, &[from, to], wide / 2.0, ROAD_COLOR, |_| 1.0);
     lane(soil, sub(at, mul(way, 0.42)), add(at, mul(way, 0.36)), 0.045);
     let place = |along: f32, across: f32| add(at, add(mul(way, along), mul(side, across)));
     let fits = |outline: &[P2]| outline.iter().all(|q| ground.buildable(land, *q, 0.12));
@@ -2128,6 +2151,9 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
     let half = town_half(site.pop as f32);
     let deep = (0.25 * size).clamp(1.0, 2.3);
     let great = site.pop >= 200_000;
+    // How far a town has outgrown its walls: a small town has a few houses outside its gates, a city its suburbs
+    // (Genoa's, which the user approved, at 1).
+    let growth = smoothstep(3.5, 7.5, size);
     // Its own county, until its roads lead into its neighbors'.
     let first = Land::own(site);
     let land = &first;
@@ -2209,8 +2235,21 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
     let mut soil = Geometry::default();
     let mut fields = Geometry::default();
 
-    // The town's depth behind each stretch of its shore: uneven, blunt at one end and thin at the other, with a
-    // quarter that bulges out; nothing at its ends.
+    // Where the land begins behind each stretch of the shore (the coast field is coarse, and the shore's line is
+    // smoothed): the waterfront, from which the town's depth is measured.
+    let fronts: Vec<f32> = (0..=(2.0 * half / 0.1) as usize)
+        .map(|k| {
+            let s = -half + 0.1 * k as f32;
+            let mut t = -0.5;
+            while t < 1.5 && ground.shore(frame.at(s, t)) <= WATERFRONT + 0.02 {
+                t += 0.05;
+            }
+            t
+        })
+        .collect();
+    let front_at = |s: f32| fronts[(((s + half) / 0.1).round().max(0.0) as usize).min(fronts.len() - 1)];
+    // The town's depth behind each stretch of its shore, from its waterfront: uneven, blunt at one end and thin at
+    // the other, with a quarter that bulges out; nothing at its ends.
     let lobe = (rng.range(-0.5, 0.5) * half, rng.range(0.1, 0.28) * deep);
     let blunt = if rng.chance(0.5) { 1.0 } else { -1.0 };
     let depth = |s: f32| -> f32 {
@@ -2221,7 +2260,10 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
         let power = if across * blunt > 0.0 { 3.4 } else { 1.8 };
         let outline = (1.0 - across.abs().powf(power)).sqrt();
         let uneven = 0.7 + 0.34 * smooth(s * 0.9 + 40.0, site.seed) + 0.2 * smooth(s * 2.6 + 7.0, site.seed ^ 0x51);
-        ((deep * uneven + lobe.1 * (-((s - lobe.0) / 0.5).powi(2)).exp()) * outline).min(room(s) - 0.45).max(0.0)
+        let shore = front_at(s).max(0.0);
+        (shore + (deep * uneven + lobe.1 * (-((s - lobe.0) / 0.5).powi(2)).exp()) * outline)
+            .min(room(s) - 0.45)
+            .max(0.0)
     };
     // How much in the middle of things a place is: 1 at the harbor's middle, 0 at the town's edge.
     let heart = |s: f32, t: f32| (1.0 - (s / half).abs().max(t.max(0.0) / deep)).clamp(0.0, 1.0);
@@ -2268,6 +2310,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
             wants.push((Kind::Friary, -0.2 * half, 0.66 * deep, 0.52, 0.42));
         }
         for (kind, middle_s, front, width, across) in wants {
+            let front = if kind == Kind::Citadel { front } else { front + front_at(middle_s).max(0.0) };
             'fit: for dt in [0.0, 0.15, -0.15, 0.3] {
                 for ds in [0.0, 0.15, -0.15, 0.3, -0.3, 0.6, -0.6] {
                     let (s0, t0) = (middle_s + ds - width / 2.0, front + dt);
@@ -2290,7 +2333,8 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
     let citadel = precincts.iter().find(|(kind, _)| *kind == Kind::Citadel).map(|(_, b)| *b);
 
     // The blocks, row by row from the water; each row makes way for the streets to the gates and for the precincts
-    // it meets, and the last rows are as shallow as the town's outline leaves them.
+    // it meets, and the last rows are as shallow as the town's outline leaves them. A block begins no nearer the
+    // water than the waterfront, so the first row on the land is whole, however the shore runs.
     let mut blocks: Vec<Block> = Vec::new();
     let mut t = -0.5;
     let mut row = 0;
@@ -2318,8 +2362,9 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
                 }
                 let room = depth(a).min(depth(b)).min(depth((a + b) / 2.0)) + 0.1;
                 let top = (t + row_depth).min(room);
-                if top - t > 0.15 {
-                    blocks.push(Block { s0: a, s1: b, t0: t, t1: top });
+                let front = t.max(front_at(a)).max(front_at(b)).max(front_at((a + b) / 2.0));
+                if top - front > 0.15 {
+                    blocks.push(Block { s0: a, s1: b, t0: front, t1: top });
                 }
             }
             s += width + rng.range(0.03, 0.05);
@@ -2644,7 +2689,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
     }
     let mut estates: Vec<Estate> = Vec::new();
     for _ in 0..600 {
-        if estates.len() >= 3 + (size / 3.0) as usize || mains.is_empty() {
+        if estates.len() > (2.0 * growth + size / 3.0) as usize || mains.is_empty() {
             break;
         }
         let (road, _, _) = &mains[((rng.unit() * mains.len() as f32) as usize).min(mains.len() - 1)];
@@ -3125,7 +3170,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
         // The market before the gate most roads leave from: the road out widens there between rows of shops.
         let mut busiest = junctions.clone();
         busiest.sort_by_key(|j| std::cmp::Reverse(mains.iter().filter(|(_, a, _)| (a - j).abs() < 0.3).count()));
-        for j in busiest {
+        for j in busiest.into_iter().filter(|_| growth > 0.5) {
             let (p, u) = ring.at(j);
             let n = mul(turn(u), ring_hand);
             let out_way =
@@ -3166,7 +3211,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
             }
         }
         // On each main road an inn near the gate and a church of the suburb farther out.
-        for (k, (road, _, _)) in mains.iter().enumerate() {
+        for (k, (road, _, _)) in mains.iter().enumerate().filter(|_| growth > 0.25) {
             for (what, a, hand) in [(0, 0.5 + 0.12 * k as f32, 1.0), (1, 1.0 + 0.1 * k as f32, -1.0)] {
                 let (p, u) = road.at(a);
                 let n = mul(turn(u), hand);
@@ -3231,10 +3276,12 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
         }
 
         // The streets along the main roads: thick on both hands out to a mile or more, then thinning.
-        let main_dense = |a: f32| 0.98 * (1.0 - smoothstep(1.7, 3.6, a));
+        // A small town's: a short street of houses outside each gate, wall to wall; a city's run out a mile or more.
+        let main_dense =
+            |a: f32| (0.8 + 0.18 * growth) * (1.0 - smoothstep(0.25 + 1.45 * growth, 0.7 + 2.9 * growth, a));
         let main_streets: Vec<(usize, Street)> = (0..mains.len())
             .flat_map(|k| {
-                let to = mains[k].0.length().min(3.7);
+                let to = mains[k].0.length().min(0.9 + 2.8 * growth);
                 [-1.0, 1.0].map(|hand| (k, Street { hand, from: 0.07, to, setback: 0.048, plot: 0.3, lanes: true }))
             })
             .collect();
@@ -3246,7 +3293,9 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
             );
         }
         // The street around the walls: its houses face them, thickest by the gates.
-        let ring_dense = |a: f32| 0.97 - 0.17 * smoothstep(0.8, 2.4, from_leave(a));
+        let ring_dense = |a: f32| {
+            0.97 - (0.17 + 0.8 * (1.0 - growth)) * smoothstep(0.2 + 0.6 * growth, 0.8 + 1.6 * growth, from_leave(a))
+        };
         let ring_street =
             Street { hand: ring_hand, from: 0.05, to: ring.length() - 0.05, setback: 0.042, plot: 0.28, lanes: true };
         lanes.extend(
@@ -3266,7 +3315,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
         let away = ring_street.setback + 0.13 + ring_street.plot;
         for lane in back_lanes(&ring, ring_street, away, &ring_dense, &fits) {
             let start = ring.along(lane[0]);
-            let thin = move |a: f32| 0.82 - 0.4 * smoothstep(0.5, 2.0, from_leave(start + a));
+            let thin = move |a: f32| (0.3 + 0.52 * growth - 0.4 * smoothstep(0.5, 2.0, from_leave(start + a))).max(0.0);
             behind.push((Line::new(lane), ring_hand, Box::new(thin)));
         }
         for (lane, _, _) in &behind {
@@ -3286,7 +3335,8 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
             for hand in [-1.0, 1.0] {
                 let street =
                     Street { hand, from: 0.07, to: road.length().min(1.3), setback: 0.04, plot: 0.22, lanes: false };
-                let dense = |a: f32| 0.85 * (1.0 - smoothstep(0.3, 1.1, a));
+                let dense =
+                    |a: f32| (0.75 + 0.1 * growth) * (1.0 - smoothstep(0.15 + 0.15 * growth, 0.5 + 0.6 * growth, a));
                 frontage(&mut standing, &mut soil, &mut taken, &mut rng, road, street, &dense, &fits);
             }
         }
@@ -3294,7 +3344,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
         // More villas between the streets, their gates to the nearest road, an avenue down to it if it is a way off.
         let mut villas = 0;
         for _ in 0..600 {
-            if villas >= 3 + (size / 4.0) as usize {
+            if villas > (2.0 * growth + size / 4.0) as usize {
                 break;
             }
             let p = frame.at(rng.range(-(reach + 1.2), reach + 1.2), rng.range(0.2, deep + 1.6));
@@ -3425,7 +3475,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
             }
         }
         for lane in &lanes {
-            lay_road(&mut soil, lane, 0.013, rgb(0.64, 0.55, 0.41), |_| 1.0);
+            lay_road(&mut soil, lane, 0.013, shade(ROAD_COLOR, 0.95), |_| 1.0);
         }
     }
 

@@ -80,8 +80,15 @@ void fragment() {
 	} else if (material == 3) {
 		color *= mix(vec3(1.0), grain(7.0, 0.5), 0.8);
 	} else if (material == 4) {
-		// A road: its ruts and its dust.
-		color *= mix(vec3(1.0), grain(6.0, 0.4), 0.8) * (0.9 + 0.2 * broad.g);
+		// A road of trodden earth, part of the ground (the user, 15 November: roads "shiny ... artificial", to be
+		// "soil roads as part of the ground"): worn into two ruts, its verges ragged and thinning into what grows
+		// beside it. CUSTOM0.y is where a point is across it (1 at its edges).
+		float across_road = abs(mark.y);
+		float ragged = across_road + 0.35 * (texture(noise_map, map_xz / (unit * 0.3)).b - 0.5);
+		float rut = 1.0 - smoothstep(0.05, 0.14, abs(across_road - 0.36));
+		color *= mix(vec3(1.0), grain(6.0, 0.35), 0.9) * (0.84 + 0.32 * broad.g);
+		color *= 1.0 - 0.16 * rut * shown;
+		alpha = 0.88 * (1.0 - smoothstep(0.42, 0.95, ragged));
 	} else {
 		// The town's own earth: trodden bare where it is walked, green where it is left.
 		float green = smoothstep(0.35, 0.65, mark.w + 0.5 * (broad.r - 0.5));
