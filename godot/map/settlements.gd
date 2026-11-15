@@ -159,7 +159,7 @@ func _city(map: WorldMap, terrain: Terrain, at: Vector2, county: int, pop: int, 
 		city_materials[k].set_shader_parameter("unit", city.scale)
 	city_materials[0].set_shader_parameter("reliefs", _surfaces("_n"))
 	# The shadows are drawn after the borders and rivers, the ground before them.
-	city_materials[1].render_priority = 4
+	city_materials[1].render_priority = 5
 	city_materials[0].next_pass = city_materials[1]
 	for part in ["ground", "standing"]:
 		var arrays := []

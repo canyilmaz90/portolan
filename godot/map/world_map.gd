@@ -100,16 +100,23 @@ func load_map() -> void:
 	materials.lines = ShaderMaterial.new()
 	materials.lines.shader = load("res://map/line.gdshader")
 	share_politics(materials.lines)
+	# The bands in two passes (band.gdshader): where each piece lies, then their colors.
 	materials.bands = ShaderMaterial.new()
 	materials.bands.shader = load("res://map/band.gdshader")
+	materials.bands.set_shader_parameter("depth_only", true)
 	share_politics(materials.bands)
+	materials.band_colors = ShaderMaterial.new()
+	materials.band_colors.shader = materials.bands.shader
+	share_politics(materials.band_colors)
+	materials.bands.next_pass = materials.band_colors
 	# The bands over the ground, the lines over the bands, the rivers over the lines: a river drawn on the border it
 	# runs along hides the border's line, its bands showing on either bank.
 	materials.bands.render_priority = 1
-	materials.lines.render_priority = 2
+	materials.band_colors.render_priority = 2
+	materials.lines.render_priority = 3
 	var rivers := ShaderMaterial.new()
 	rivers.shader = load("res://map/river.gdshader")
-	rivers.render_priority = 3
+	rivers.render_priority = 4
 	materials.rivers = rivers
 	var river_bytes := FileAccess.get_file_as_bytes(DATA + table.rivers.file).decompress(int(table.rivers.bytes), FileAccess.COMPRESSION_ZSTD)
 	var finest: Dictionary = table.shapes[LEVELS[-1]]
@@ -181,12 +188,12 @@ func set_ground(terrain: Terrain) -> void:
 	share_politics(terrain.material)
 	var image := Image.create_from_data(width, height, false, Image.FORMAT_RG8, ids)
 	terrain.material.set_shader_parameter("county_ids", ImageTexture.create_from_image(image))
-	for kind in ["lines", "bands", "rivers"]:
+	for kind in ["lines", "bands", "band_colors", "rivers"]:
 		_materials[kind].set_shader_parameter("relief_map", terrain.relief_texture)
 		_materials[kind].set_shader_parameter("map_size", Vector2(width, height))
 	_materials.rivers.set_shader_parameter("noise_map", terrain.noise_texture)
 	_materials.rivers.set_shader_parameter("depth_map", terrain.depth_texture)
-	for kind in ["bands", "rivers"]:
+	for kind in ["bands", "band_colors", "rivers"]:
 		_materials[kind].set_shader_parameter("coast_map", terrain.coast_texture)
 	var sea := ShaderMaterial.new()
 	sea.shader = load("res://map/sea.gdshader")
@@ -243,7 +250,7 @@ func set_stripes(period: float) -> void:
 
 ## Stands the lines, bands and rivers on ground `height_scale` world units a metre high.
 func set_view(height_scale: float) -> void:
-	for kind in ["lines", "bands", "rivers"]:
+	for kind in ["lines", "bands", "band_colors", "rivers"]:
 		_materials[kind].set_shader_parameter("height_scale", height_scale)
 
 
@@ -337,7 +344,7 @@ func apply_changes(changes: Dictionary) -> void:
 ## Lights a nation with its subjects, a province and its county picked, and the province under the pointer (0 for
 ## none).
 func set_highlight(nation: int, province: int, hovered: int, county := 0) -> void:
-	for kind in ["ground", "fills", "lines", "bands"]:
+	for kind in ["ground", "fills", "lines", "bands", "band_colors"]:
 		var material: ShaderMaterial = _materials[kind]
 		material.set_shader_parameter("selected_nation", nation)
 		material.set_shader_parameter("selected_province", province)

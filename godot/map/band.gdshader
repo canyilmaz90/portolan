@@ -39,7 +39,7 @@ uniform vec3 vellum : source_color = vec3(0.92, 0.86, 0.72);
 uniform float wash = 0.6;
 // A realm's band in map pixels (a map pixel is some 5 km), never under band_least screen pixels; a subject's own, as
 // a share of it; the share of a band its rim takes, and how dark the rim is.
-uniform float band_width = 0.7;
+uniform float band_width = 0.35;
 uniform float band_least = 2.0;
 uniform float subject_share = 0.5;
 uniform float rim_share = 0.2;
@@ -47,6 +47,14 @@ uniform float rim_dark = 0.15;
 // The flat political map's bands, in screen pixels.
 uniform float political_band = 4.5;
 uniform float selected_band = 7.0;
+// On the terrain a band is laid over the ground, which shows through it (the user, 15 November: "make the bands kind
+// of an overlay, paler, so we can see what's beneath it"): how much of a band's color and of its rim's covers it.
+uniform float overlay = 0.4;
+uniform float rim_overlay = 0.85;
+// The bands are drawn twice: first only where each piece lies (its depth, nothing seen), so that each pixel knows the
+// piece nearest its border; then in color, each pixel only by that piece. Drawn once, a see-through piece would be
+// blended over another wherever they overlap, darker there.
+uniform bool depth_only = false;
 
 // Map pixels from the border, positive on the plus side; map pixels a screen pixel; the width all bands here are
 // measured in (map pixels).
@@ -183,20 +191,22 @@ void fragment() {
 	float in_bands = ends.y > 0.0 ? 1.0 - smoothstep(ends.y - soft, ends.y + soft, off) : 0.0;
 	vec4 band = mix(inner.a > 0.0 ? inner : vec4(outer.rgb, 0.0), outer, in_outer);
 	band.a *= in_bands;
-	if (rim.a > 0.0) {
-		band.rgb = mix(band.rgb, rim.rgb, 1.0 - smoothstep(rim.a - soft, rim.a + soft, off));
-	}
+	float on_rim = rim.a > 0.0 ? 1.0 - smoothstep(rim.a - soft, rim.a + soft, off) : 0.0;
+	band.rgb = mix(band.rgb, rim.rgb, on_rim);
 	if (map_mode == MODE_POLITICAL) {
 		// As a wash, fading inward.
 		band.a *= mix(1.0, 0.2, clamp(off / max(ends.y, 1e-5), 0.0, 1.0));
+	} else {
+		band.a *= mix(overlay, rim_overlay, on_rim);
 	}
 	// On the land only, where a border meets the water.
 	vec2 here = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xz;
 	float shore = (texture(coast_map, map_uv(here)).r * 255.0 - 128.0) / 8.0;
 	band.a *= smoothstep(-0.5, 0.5, shore / max(fwidth(shore), 1e-4));
 	ALBEDO = band.rgb;
-	ALPHA = band.a;
+	ALPHA = depth_only ? 0.0 : band.a;
 	// Nearest its border in front; a realm's band (from 0) in front of the bands inside it (from ends.w). The depths
 	// are the bands' own, nearer than anything on the map (1 is the near plane, and the ground lies far beyond 0.5).
-	DEPTH = 0.5 + 0.4 * (1.0 - 0.4 * clamp((ends.w + off) / max(unit, 1e-5), 0.0, 2.5));
+	// The color's a hair nearer than the depth drawn first, so the piece that drew it passes, and no other.
+	DEPTH = 0.5 + 0.4 * (1.0 - 0.4 * clamp((ends.w + off) / max(unit, 1e-5), 0.0, 2.5)) + (depth_only ? 0.0 : 2e-6);
 }
