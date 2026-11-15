@@ -1179,7 +1179,7 @@ fn command_of(d: &VarDictionary) -> Result<Command, String> {
 
 /// Builds the map's meshes from a shapes file (crates/mapmesh) for map/world_map.gd to turn into ArrayMeshes.
 /// How many times its layout's size a port city is drawn: a house's front some 25 screen pixels at the closest zoom.
-const CITY_SCALE: f32 = 1.7;
+const CITY_SCALE: f32 = 1.3;
 
 #[derive(GodotClass)]
 #[class(base = RefCounted, init)]
@@ -1271,7 +1271,7 @@ impl MapMeshes {
             let normals: PackedVector3Array = g.normals.iter().map(|p| Vector3::new(p[0], p[1], p[2])).collect();
             let colors: PackedColorArray = g.colors.iter().map(|c| Color::from_rgba(c[0], c[1], c[2], c[3])).collect();
             let uvs: PackedVector2Array = g.uvs.iter().map(|p| Vector2::new(p[0], p[1])).collect();
-            let feet: PackedFloat32Array = g.feet.iter().flat_map(|p| [p[0], p[1], 0.0, 0.0]).collect();
+            let feet: PackedFloat32Array = g.feet.iter().flat_map(|p| *p).collect();
             let indices: PackedInt32Array = g.indices.iter().map(|&i| i as i32).collect();
             vdict! {
                 "positions" => &positions.to_variant(),
@@ -1285,6 +1285,7 @@ impl MapMeshes {
         vdict! {
             "standing" => &mesh(&city.standing).to_variant(),
             "ground" => &mesh(&city.ground).to_variant(),
+            "scale" => CITY_SCALE,
         }
     }
 

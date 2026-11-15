@@ -1,0 +1,83 @@
+[
+ {
+  "name": "plaster",
+  "url": "https://ambientcg.com/get?file=PaintedPlaster006_1K-JPG.zip",
+  "sha256": "fd622afe5f601f3f31eb5c1ab1484dba99b698b857d70b7820a31d7275f74ded",
+  "title": "PaintedPlaster006",
+  "page": "https://ambientcg.com/view?id=PaintedPlaster006",
+  "author": "ambientCG (Lennart Demes)",
+  "license": "CC0"
+ },
+ {
+  "name": "stone",
+  "url": "https://ambientcg.com/get?file=Bricks110A_1K-JPG.zip",
+  "sha256": "1c09a742c11ce48e6997fe10c2a7592e66f2489a50c99e272026c73c905b1229",
+  "title": "Bricks110A",
+  "page": "https://ambientcg.com/view?id=Bricks110A",
+  "author": "ambientCG (Lennart Demes)",
+  "license": "CC0"
+ },
+ {
+  "name": "tiles",
+  "url": "https://ambientcg.com/get?file=RoofingTiles014C_1K-JPG.zip",
+  "sha256": "023ca5f085a47e16582ae05396a05c32399cd47c35b8f3b0f2e8fdecf93d6711",
+  "title": "RoofingTiles014C",
+  "page": "https://ambientcg.com/view?id=RoofingTiles014C",
+  "author": "ambientCG (Lennart Demes)",
+  "license": "CC0"
+ },
+ {
+  "name": "wood",
+  "url": "https://ambientcg.com/get?file=Planks023A_1K-JPG.zip",
+  "sha256": "0d3e5649dcfd41239c9d34c3214c410faec32175d7d77e7de53fba450e33f669",
+  "title": "Planks023A",
+  "page": "https://ambientcg.com/view?id=Planks023A",
+  "author": "ambientCG (Lennart Demes)",
+  "license": "CC0"
+ },
+ {
+  "name": "brick",
+  "url": "https://ambientcg.com/get?file=Bricks097_1K-JPG.zip",
+  "sha256": "97b5df360161e48bcfed609aef361e8115b680ddc0aea4ad9321d4b00e222ad0",
+  "title": "Bricks097",
+  "page": "https://ambientcg.com/view?id=Bricks097",
+  "author": "ambientCG (Lennart Demes)",
+  "license": "CC0"
+ },
+ {
+  "name": "cobble",
+  "url": "https://ambientcg.com/get?file=PavingStones150_1K-JPG.zip",
+  "sha256": "bcaffad6b5ae522394a740b698dbf1b478ff9daca465a3acca20ddbc45e1442f",
+  "title": "PavingStones150",
+  "page": "https://ambientcg.com/view?id=PavingStones150",
+  "author": "ambientCG (Lennart Demes)",
+  "license": "CC0"
+ },
+ {
+  "name": "earth",
+  "url": "https://ambientcg.com/get?file=Ground103_1K-JPG.zip",
+  "sha256": "735471be048f8c41120c3777a22b1f417bf511897c06f6f473edf0a05254362d",
+  "title": "Ground103",
+  "page": "https://ambientcg.com/view?id=Ground103",
+  "author": "ambientCG (Lennart Demes)",
+  "license": "CC0"
+ },
+ {
+  "name": "grass",
+  "url": "https://ambientcg.com/get?file=Ground037_1K-JPG.zip",
+  "sha256": "4e69db2b7251b1736fa70fe6fe4ab80d64bd220117dd5dd4c7caaead51c2574e",
+  "title": "Ground037",
+  "page": "https://ambientcg.com/view?id=Ground037",
+  "author": "ambientCG (Lennart Demes)",
+  "license": "CC0"
+ },
+ {
+  "name": "paving",
+  "url": "https://ambientcg.com/get?file=PavingStones114_1K-JPG.zip",
+  "sha256": "fd41cca7d0e7e41fa8570dd38e6b254044942af3f45971b0cd81e4fecc9a0e35",
+  "title": "PavingStones114",
+  "page": "https://ambientcg.com/view?id=PavingStones114",
+  "author": "ambientCG (Lennart Demes)",
+  "license": "CC0"
+ }
+]

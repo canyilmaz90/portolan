@@ -29,7 +29,9 @@
     "flags:download": "node scripts/map/download.ts data/flags/charges.json data/raw/flags",
     "flags:build": "node scripts/flags/build.ts",
     "ui:download": "node scripts/map/download.ts data/ui/sources.json data/raw/ui",
-    "ui:build": "node scripts/ui/build.ts"
+    "ui:build": "node scripts/ui/build.ts",
+    "city:download": "node scripts/map/download.ts data/city/sources.json data/raw/city",
+    "city:build": "node scripts/city/build.ts"
   },
   "devDependencies": {
     "@iconify-json/game-icons": "1.2.4",

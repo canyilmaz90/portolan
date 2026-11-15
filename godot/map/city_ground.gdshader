@@ -1,8 +1,11 @@
-// The ground a port city has made (settlements.gd, from crates/mapmesh's city): its streets' cobbles from the water
-// to the walls, its paved squares, its courtyards' grass, and beyond the walls its plots and roads. Each face has
-// its color and, in the color's alpha, what it is: cobbles, paving, a plot (furrows along UV.x), grass or a road.
-// Laid on the terrain's ground and lit as it is; the ground never hides it, and what stands keeps it off through the
-// stencil.
+// The ground a port city has made (settlements.gd, from crates/mapmesh's city): the fields of its country, each
+// against its neighbors with a hedge along its edge, its own earth from the water to a little past its walls, its
+// streets' cobbles, its paved squares, its courtyards' grass and its roads. Each face has its color and, in the
+// color's alpha, what it is; each point how far it is from its field's edge (CUSTOM0.x), how much of it shows
+// (CUSTOM0.z: the farmed land's edges fade into the wild) and its mark (CUSTOM0.w: a field sown, meadow or vines;
+// how green the town's earth is; paving of stone or of brick). Each kind takes its grain from a photograph of the
+// real thing (`surfaces`: the city's, shared with city.gdshader), tinted by the face's color. Laid on the terrain's
+// ground and lit as it is; the ground never hides it, and what stands keeps it off through the stencil.
 shader_type spatial;
 render_mode unshaded, cull_disabled, fog_disabled, depth_test_disabled, blend_mix;
 stencil_mode read, compare_not_equal, 2;
@@ -12,47 +15,75 @@ stencil_mode read, compare_not_equal, 2;
 // 128 + 8 x the signed distance to the shore in map pixels, positive on land: the ground stays on the land.
 uniform sampler2D coast_map : filter_linear_mipmap, repeat_enable;
 uniform sampler2D noise_map : filter_linear_mipmap, repeat_enable;
+uniform sampler2DArray surfaces : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float shade_relief = 0.0042;
 uniform float fade = 1.0;
+// Map pixels to one of the city's own measure (the size it is drawn at).
+uniform float unit = 1.7;
 
 varying vec2 map_xz;
 varying vec3 base;
 varying float made_of;
+varying vec4 mark;
 
 const vec3 SUN = vec3(-0.55, 0.68, -0.48);
+const vec3 HEDGE = vec3(0.03, 0.06, 0.018);
+
+// A surface's grain at this point, around 1.
+vec3 grain(float layer, float size) {
+	return texture(surfaces, vec3(map_xz / (unit * size), layer)).rgb * 2.0;
+}
 
 void vertex() {
 	map_xz = VERTEX.xz;
 	base = COLOR.rgb;
 	made_of = COLOR.a;
+	mark = CUSTOM0;
 	VERTEX.y = ground_height(VERTEX.xz, 0.0);
 }
 
 void fragment() {
-	int material = int(made_of * 5.0 + 0.5);
+	int material = int(made_of * 10.0 + 0.5);
 	vec2 span = fwidth(UV);
 	float shown = 1.0 - smoothstep(0.3, 0.8, max(span.x, span.y));
-	vec4 fine = texture(noise_map, map_xz * 2.3);
-	vec4 broad = texture(noise_map, map_xz / 3.0);
+	vec4 broad = texture(noise_map, map_xz / (unit * 1.7));
 	vec3 color = base;
-	float alpha = 0.96;
+	float alpha = 1.0;
 	if (material == 0) {
-		// Cobbles and trodden earth.
-		color *= 0.86 + 0.2 * fine.r + 0.12 * (broad.g - 0.5);
+		// Cobbles, worn and patched.
+		color *= mix(vec3(1.0), grain(5.0, 0.3), 0.8) * (0.9 + 0.2 * broad.g);
 	} else if (material == 1) {
-		// Paving: slabs.
-		vec2 slab = fract(UV * 0.8);
-		color *= 1.0 - 0.08 * shown * step(0.9, max(slab.x, slab.y));
-		color *= 0.93 + 0.12 * fine.g;
+		// Paving: stone setts, or brick laid herringbone.
+		color *= mark.w > 0.5 ? mix(vec3(1.0), grain(8.0, 0.34), 0.9) : mix(vec3(1.0), grain(5.0, 0.5), 0.7);
+		color *= 0.94 + 0.12 * broad.r;
 	} else if (material == 2) {
-		// A plot: furrows.
-		color *= mix(1.0, 0.86 + 0.24 * smoothstep(0.2, 0.8, abs(fract(UV.x) - 0.5) * 2.0), shown);
-		color *= 0.92 + 0.16 * broad.b;
-		alpha = 0.9;
+		// A field: sown in furrows, a meadow, or rows of vines; its hedge along its edge.
+		vec3 soil = mix(vec3(1.0), grain(6.0, 0.6), 0.6);
+		vec3 sward = mix(vec3(1.0), grain(7.0, 0.7), 0.7);
+		float furrow = smoothstep(0.2, 0.8, abs(fract(UV.x) - 0.5) * 2.0);
+		if (mark.w < 0.5) {
+			color *= mix(soil, sward, 0.5) * mix(1.0, 0.84 + 0.3 * furrow, shown);
+		} else if (mark.w < 1.5) {
+			color *= sward * (0.9 + 0.2 * broad.b);
+		} else {
+			float row = step(0.45, fract(UV.x * 0.5)) * step(0.3, fract(UV.y * 0.7 + floor(UV.x * 0.5) * 0.37));
+			color = mix(color * soil, vec3(0.1, 0.17, 0.05) * sward, row * mix(0.5, 0.9, shown));
+		}
+		color *= 0.9 + 0.2 * broad.r;
+		float hedge = 1.0 - smoothstep(0.012, 0.03, mark.x + 0.012 * (broad.a - 0.5));
+		color = mix(color, HEDGE * (0.7 + 0.8 * texture(noise_map, map_xz * 3.1).g), hedge * 0.92);
+		alpha = 0.94;
 	} else if (material == 3) {
-		color *= 0.85 + 0.3 * fine.b;
+		color *= mix(vec3(1.0), grain(7.0, 0.5), 0.8);
+	} else if (material == 4) {
+		// A road: its ruts and its dust.
+		color *= mix(vec3(1.0), grain(6.0, 0.4), 0.8) * (0.9 + 0.2 * broad.g);
 	} else {
-		color *= 0.9 + 0.2 * fine.r;
+		// The town's own earth: trodden bare where it is walked, green where it is left.
+		float green = smoothstep(0.35, 0.65, mark.w + 0.5 * (broad.r - 0.5));
+		vec3 bare = color * mix(vec3(1.0), grain(6.0, 0.5), 0.85);
+		vec3 grown = vec3(0.13, 0.17, 0.055) * mix(vec3(1.0), grain(7.0, 0.6), 0.8);
+		color = mix(bare, grown, green) * (0.9 + 0.2 * broad.b);
 	}
 	// Lit as the terrain is.
 	float e = max(1.0, length(fwidth(map_xz)));
@@ -65,5 +96,5 @@ void fragment() {
 	float shore = (texture(coast_map, map_uv(map_xz)).r * 255.0 - 128.0) / 8.0;
 	alpha *= smoothstep(-0.5, 0.5, shore / max(fwidth(shore), 1e-4));
 	ALBEDO = color;
-	ALPHA = alpha * fade;
+	ALPHA = alpha * mark.z * fade;
 }

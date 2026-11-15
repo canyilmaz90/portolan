@@ -8,9 +8,9 @@ extends Node3D
 ## takes the simpler versions of its models from afar.
 ##
 ## On trial at one seat (CITY): a great port city drawn as one mesh of its own (crates/mapmesh's city, through the
-## bridge): its fabric of blocks along the shore, its cathedral, palace, castle and walls, its harbor and ships
-## (city.gdshader, with their shadows on the ground: city_shadow.gdshader), on the streets, squares and plots it has
-## made of the ground (city_ground.gdshader).
+## bridge): its fabric of blocks along the shore, its cathedral, palace, citadel, market, churches and walls, its
+## harbor and ships (city.gdshader, with their shadows on the ground: city_shadow.gdshader), on the ground it has
+## made (city_ground.gdshader): its streets and squares, and around it its fields, roads and villages.
 
 ## The models, by how big a house is, smallest first; the walls' and the keep's.
 const HOUSES := ["cottage", "cottage-long", "house", "townhouse", "merchant", "hall", "manor"]
@@ -29,6 +29,8 @@ const CLOSE_UP_TO := [260.0, 380.0]
 
 ## The county whose seat is built as a port city, by its name.
 const CITY := "Genoa"
+## The surfaces a city is drawn with, as the shaders count them.
+const SURFACES := ["plaster", "stone", "tiles", "wood", "brick", "cobble", "earth", "grass", "paving"]
 
 var material: ShaderMaterial
 ## The city's: what stands, its shadows, its ground.
@@ -138,8 +140,11 @@ func _city(map: WorldMap, terrain: Terrain, at: Vector2, county: int, pop: int, 
 		m.set_shader_parameter("map_size", Vector2(map.width, map.height))
 		city_materials.append(m)
 	city_materials[2].set_shader_parameter("coast_map", terrain.coast_texture)
-	city_materials[2].set_shader_parameter("noise_map", terrain.noise_texture)
-	city_materials[0].set_shader_parameter("noise_map", terrain.noise_texture)
+	for k in [0, 2]:
+		city_materials[k].set_shader_parameter("noise_map", terrain.noise_texture)
+		city_materials[k].set_shader_parameter("surfaces", _surfaces(""))
+		city_materials[k].set_shader_parameter("unit", city.scale)
+	city_materials[0].set_shader_parameter("reliefs", _surfaces("_n"))
 	# The shadows are drawn after the borders and rivers, the ground before them.
 	city_materials[1].render_priority = 4
 	city_materials[0].next_pass = city_materials[1]
@@ -162,6 +167,22 @@ func _city(map: WorldMap, terrain: Terrain, at: Vector2, county: int, pop: int, 
 		instance.custom_aabb = AABB(aabb.position - Vector3(2, 10, 2), aabb.size + Vector3(4, 60, 4))
 		add_child(instance)
 	return true
+
+
+## The city's surfaces (SURFACES, in the order the shaders count them: `npm run city:build`), their colors ("") or
+## which way each point of them faces ("_n"), one above the other for the shaders to pick from.
+func _surfaces(suffix: String) -> Texture2DArray:
+	var images: Array[Image] = []
+	for surface in SURFACES:
+		var image: Image = load("res://map/art/city/%s%s.jpg" % [surface, suffix]).get_image()
+		if image.is_compressed():
+			image.decompress()
+		image.convert(Image.FORMAT_RGBA8)
+		image.generate_mipmaps()
+		images.append(image)
+	var array := Texture2DArray.new()
+	array.create_from_images(images)
+	return array
 
 
 func _add(block: Dictionary, model: String, where: Transform3D, roof: Color) -> void:

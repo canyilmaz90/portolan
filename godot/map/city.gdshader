@@ -1,26 +1,36 @@
 // What stands in a port city (settlements.gd, from crates/mapmesh's city): its houses, churches, walls, quays, ships
 // and trees, one mesh. Each vertex carries its height above the ground its piece stands on (VERTEX.y), where that
 // piece stands (CUSTOM0.xy, so a house stands level on a slope), its color, and in the color's alpha what its face
-// is made of; UV is the face's place in that material's pattern, drawn here: windows by bay and storey on plaster,
-// courses on stone, rows of tiles on a roof, merlons cut from a battlement's top, bands on striped marble. Lit as the
-// terrain is. Marked in the stencil, so that what is laid on the ground (bands, shadows, the city's own ground) keeps
-// off it.
+// is made of. Each stuff has its surface, a photograph of the real thing (plaster, masonry, tiles, planks, brick:
+// `surfaces`, with which way each point of it faces in `reliefs`), tinted by the face's color and catching the sun
+// by its own grain; and its pattern, drawn here by UV: windows by bay and storey on plaster, each with its
+// surround, its glass or its shutters, doors at the street (or an arcade's arches); tall windows on striped marble
+// and brick; merlons cut from a battlement's top. The sun is warm and the shade takes the sky's blue. Marked in the
+// stencil, so that what is laid on the ground (bands, shadows, the city's own ground) keeps off it.
 shader_type spatial;
 render_mode unshaded, cull_disabled;
 stencil_mode write, compare_always, 2;
 
 #include "res://map/terrain.gdshaderinc"
 
+uniform sampler2DArray surfaces : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2DArray reliefs : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D noise_map : filter_linear_mipmap, repeat_enable;
 // 1 up close, 0 where the settlements have faded out: the city rises from the ground as the camera comes down.
 uniform float fade = 1.0;
+// Map pixels to one of the city's own measure (the size it is drawn at).
+uniform float unit = 1.7;
 
 varying vec3 normal_w;
 varying vec3 base;
 varying float made_of;
-varying vec2 map_xz;
+varying vec3 at;
+varying float above;
 
 const vec3 SUN = vec3(-0.55, 0.68, -0.48);
+const vec3 SUNLIGHT = vec3(1.0, 0.92, 0.78);
+const vec3 SKYLIGHT = vec3(0.4, 0.48, 0.62);
+const vec3 BOUNCE = vec3(0.36, 0.31, 0.25);
 
 float hash(vec2 cell) {
 	uvec2 q = uvec2(ivec2(floor(cell))) * uvec2(1597334673u, 3812015801u);
@@ -34,54 +44,140 @@ float within(float x, float low, float high, float soft) {
 }
 
 void vertex() {
-	map_xz = VERTEX.xz;
+	above = VERTEX.y;
 	VERTEX.y = ground_height(CUSTOM0.xy, 0.0) + VERTEX.y * fade;
+	at = VERTEX;
 	normal_w = NORMAL;
 	base = COLOR.rgb;
 	made_of = COLOR.a;
 }
 
+// The normal `n` turned by a surface's own (`grain`, in the surface's frame, which runs with `uv`).
+vec3 grained(vec3 n, vec2 uv, vec3 grain) {
+	vec3 dp1 = dFdx(at);
+	vec3 dp2 = dFdy(at);
+	vec2 d1 = dFdx(uv);
+	vec2 d2 = dFdy(uv);
+	vec3 across = cross(dp2, n);
+	vec3 along = cross(n, dp1);
+	vec3 t = across * d1.x + along * d2.x;
+	vec3 b = across * d1.y + along * d2.y;
+	float longest = max(dot(t, t), dot(b, b));
+	if (longest < 1e-20) {
+		return n;
+	}
+	float scale = inversesqrt(longest);
+	return normalize(t * scale * grain.x + b * scale * grain.y + n * grain.z);
+}
+
 void fragment() {
-	int material = int(made_of * 5.0 + 0.5);
+	int material = int(made_of * 10.0 + 0.5);
 	vec2 uv = UV;
 	vec2 span = fwidth(uv);
 	// The patterns go as they shrink under a pixel.
 	float shown = 1.0 - smoothstep(0.3, 0.8, max(span.x, span.y));
+	vec3 n = normalize(normal_w);
 	vec3 color = base;
-	if (material == 0) {
-		// Plaster: a window in each bay of each storey, a door or an arch at the street, a line under each floor.
+	// The face's place on its surface: along a wall and up it, or as its pattern runs on a roof or a top.
+	bool wall = abs(n.y) < 0.6 && material != 2;
+	vec2 run = normalize(vec2(-n.z, n.x) + vec2(1e-5, 0.0));
+	vec2 on = wall ? vec2(dot(at.xz, run), above) / unit : uv * 0.034;
+	float layer = -1.0;
+	float size = 0.4;
+	float grain = 1.0;
+	float gloss = 0.0;
+	if (material == 0 || material == 6) {
+		// Plaster: a window in each bay of each storey, with its stone surround, its dark glass or its shutters
+		// closed; at the street a door or a shop's opening, or an arcade's arches; a line under each floor.
+		layer = 0.0;
+		size = 0.55;
+		vec2 cell = floor(uv);
 		vec2 f = fract(uv);
-		float street = 1.0 - step(1.0, uv.y);
-		float window = within(f.x, 0.3, 0.7, span.x) * within(f.y, mix(0.32, 0.0, street), mix(0.78, 0.66, street), span.y);
-		color = mix(color, color * vec3(0.16, 0.15, 0.17), window * shown * 0.9);
-		color *= 1.0 - 0.14 * shown * smoothstep(0.9, 0.97, f.y);
-		color *= 0.94 + 0.12 * texture(noise_map, uv * 0.11).r;
+		float luck = hash(cell + base.rg * 91.0);
+		bool street = uv.y < 1.0;
+		vec3 dark = vec3(0.045, 0.05, 0.065) * (0.7 + 0.9 * f.y);
+		if (street && material == 6) {
+			float dx = f.x - 0.5;
+			float arch = step(abs(dx), 0.37) * step(f.y, 0.46 + sqrt(max(0.1369 - dx * dx, 0.0)));
+			color = mix(color, color * vec3(0.2, 0.17, 0.15), arch * mix(0.6, 1.0, shown));
+		} else if (street) {
+			float door = within(f.x, 0.28, 0.72, span.x) * (1.0 - smoothstep(0.66, 0.7, f.y));
+			vec3 leaf = luck < 0.5 ? vec3(0.16, 0.1, 0.06) : dark;
+			color = mix(color, leaf, door * shown * step(luck, 0.82));
+		} else if (luck < 0.9) {
+			float surround = within(f.x, 0.24, 0.76, span.x) * within(f.y, 0.24, 0.84, span.y);
+			float pane = within(f.x, 0.31, 0.69, span.x) * within(f.y, 0.3, 0.78, span.y);
+			color = mix(color, color * 1.18 + 0.03, surround * shown * 0.7);
+			vec3 shutter = luck < 0.16 ? vec3(0.1, 0.2, 0.13) : (luck < 0.3 ? vec3(0.22, 0.13, 0.07) : dark);
+			color = mix(color, shutter, pane * shown);
+		}
+		color *= 1.0 - 0.16 * shown * smoothstep(0.9, 0.98, f.y);
+		// Weather: streaks down from the eaves, damp at the foot.
+		color *= 0.9 + 0.2 * texture(noise_map, vec2(on.x * 2.3, on.y * 0.35)).r;
 	} else if (material == 1) {
-		// Stone: courses.
-		color *= 1.0 - 0.1 * shown * smoothstep(0.82, 0.95, fract(uv.y * 3.0));
-		color *= 0.9 + 0.2 * texture(noise_map, uv * 0.13).g;
+		layer = 1.0;
+		size = 0.36;
 	} else if (material == 2) {
-		// Tiles: rows up the slope, each row's tiles a little apart in tone.
+		// Tiles: the rows up the slope, each tile a little apart in tone.
+		layer = 2.0;
+		size = 0.34;
 		vec2 tile = vec2(uv.x * 4.0, uv.y * 3.0);
-		float row = fract(tile.y);
-		color *= mix(1.0, 0.8 + 0.3 * row, shown);
-		color *= 1.0 + shown * 0.16 * (hash(floor(tile)) - 0.5);
-		color *= 0.94 + 0.12 * texture(noise_map, uv * 0.07).b;
+		color *= mix(1.0, 0.84 + 0.26 * fract(tile.y), shown);
+		color *= 1.0 + shown * 0.2 * (hash(floor(tile)) - 0.5);
+		color *= 0.88 + 0.24 * texture(noise_map, uv * 0.05).b;
 	} else if (material == 3) {
 		// A battlement: the gaps between its merlons cut away above the walk.
 		if (uv.y > 1.0 && fract(uv.x) < 0.5) {
 			discard;
 		}
-		color *= 1.0 - 0.1 * shown * smoothstep(0.8, 0.95, fract(uv.y * 5.0));
-		color *= 0.9 + 0.2 * texture(noise_map, uv * vec2(0.05, 0.6)).g;
+		layer = 1.0;
+		size = 0.36;
+		color *= 1.0 - 0.14 * smoothstep(0.93, 1.0, uv.y) * step(uv.y, 1.0);
+		color *= 0.9 + 0.2 * texture(noise_map, vec2(on.x * 1.7, on.y * 0.3)).g;
 	} else if (material == 5) {
-		// Marble in dark and light bands, with tall windows.
-		color = mix(color, color * 0.3, step(0.5, fract(uv.y * 2.0)) * mix(0.5, 1.0, shown));
+		// Marble in light and dark bands, with tall windows.
+		layer = 0.0;
+		size = 0.8;
+		grain = 0.4;
+		float band = step(0.7, fract(uv.y * 1.7));
+		color = mix(color, color * vec3(0.3, 0.36, 0.32), band * mix(0.45, 1.0, shown));
 		vec2 f = fract(uv * vec2(0.5, 0.4));
-		color = mix(color, vec3(0.03, 0.03, 0.04), within(f.x, 0.4, 0.6, span.x) * within(f.y, 0.3, 0.8, span.y) * shown * step(0.6, uv.y));
+		float window = within(f.x, 0.4, 0.6, span.x) * within(f.y, 0.3, 0.8, span.y) * step(0.6, uv.y);
+		color = mix(color, vec3(0.04, 0.045, 0.06), window * shown);
+	} else if (material == 7) {
+		layer = 3.0;
+		size = 0.3;
+	} else if (material == 8) {
+		// Brick, with tall narrow windows.
+		layer = 4.0;
+		size = 0.3;
+		vec2 f = fract(uv * vec2(0.5, 0.36));
+		float window = within(f.x, 0.42, 0.58, span.x) * within(f.y, 0.28, 0.82, span.y) * step(0.5, uv.y);
+		color = mix(color, vec3(0.05, 0.05, 0.06), window * shown);
+	} else if (material == 9) {
+		// Lead or copper: smooth, and it shines.
+		gloss = 0.5;
+	} else if (material == 10) {
+		// Leaves: clumps, light and dark.
+		vec4 leaves = texture(noise_map, at.xz * 1.9 + at.y * 3.0);
+		color *= 0.72 + 0.6 * leaves.r;
+		n = normalize(n + (leaves.gba - 0.5) * 0.9);
 	}
-	vec3 n = normalize(normal_w);
-	float sun = max(dot(n, normalize(SUN)), 0.0);
-	float light = 0.42 + 0.72 * sun + 0.1 * n.y;
-	ALBEDO = color * light;
+	if (layer >= 0.0) {
+		vec3 place = vec3(on / size, layer);
+		vec3 stuff = texture(surfaces, place).rgb * 2.0;
+		color *= mix(vec3(1.0), stuff, 0.85);
+		vec3 facing = texture(reliefs, place).xyz * 2.0 - 1.0;
+		facing.xy *= 1.6 * grain;
+		n = grained(n, on / size, normalize(facing));
+	}
+	vec3 sun_way = normalize(SUN);
+	float sun = max(dot(n, sun_way), 0.0);
+	vec3 light = SUNLIGHT * sun * 1.02 + mix(BOUNCE, SKYLIGHT, n.y * 0.5 + 0.5) * 0.92;
+	vec3 lit = color * light;
+	if (gloss > 0.0) {
+		vec3 eye = normalize(CAMERA_POSITION_WORLD - at);
+		lit += SUNLIGHT * gloss * pow(max(dot(n, normalize(sun_way + eye)), 0.0), 24.0);
+	}
+	ALBEDO = lit;
 }

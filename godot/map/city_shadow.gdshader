@@ -25,7 +25,7 @@ void vertex() {
 
 void fragment() {
 	// A battlement's gaps let the light through.
-	if (int(made_of * 5.0 + 0.5) == 3 && UV.y > 1.0 && fract(UV.x) < 0.5) {
+	if (int(made_of * 10.0 + 0.5) == 3 && UV.y > 1.0 && fract(UV.x) < 0.5) {
 		discard;
 	}
 	ALBEDO = dark;

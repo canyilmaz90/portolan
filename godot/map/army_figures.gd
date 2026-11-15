@@ -25,6 +25,10 @@ var material: ShaderMaterial
 var _multimeshes: Array[MultiMesh] = []
 
 
+## Off until the armies' own step gives them figures in scale with the towns: until then an army is its banner alone.
+const SHOWN := false
+
+
 func build(world_map: WorldMap, army_markers: ArmyMarkers, relief_texture: Texture2D) -> void:
 	map = world_map
 	markers = army_markers
@@ -50,7 +54,7 @@ func build(world_map: WorldMap, army_markers: ArmyMarkers, relief_texture: Textu
 ## world units a metre high.
 func update(camera_height: float, height_scale: float, chart: bool) -> void:
 	var fade := 1.0 - smoothstep(CLOSE_UP_TO[0], CLOSE_UP_TO[1], camera_height)
-	visible = not chart and fade > 0.0 and not markers.armies.is_empty()
+	visible = SHOWN and not chart and fade > 0.0 and not markers.armies.is_empty()
 	if not visible:
 		return
 	material.set_shader_parameter("height_scale", height_scale)
