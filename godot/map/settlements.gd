@@ -30,7 +30,7 @@ const CLOSE_UP_TO := [260.0, 380.0]
 ## The county whose seat is built as a port city, by its name.
 const CITY := "Genoa"
 ## How far (map pixels) the towns are that a city's roads may lead to.
-const TOWNS := 30.0
+const TOWNS := 45.0
 ## The surfaces a city is drawn with, as the shaders count them.
 const SURFACES := ["plaster", "stone", "tiles", "wood", "brick", "cobble", "earth", "grass", "paving"]
 
