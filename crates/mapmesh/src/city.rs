@@ -22,11 +22,13 @@
 //! - **Walls.** From the water, around the town's back, to the water again: straight stretches of a thick curtain
 //!   from tower to tower, turning at each, with a walk behind its battlements; great towers whose crowns stand out
 //!   over their shafts; a gatehouse between two towers where each street leaves. Gardens and orchards lie between
-//!   the houses and the walls.
-//! - **The country.** The land around is cleared and farmed: fields of every shape, each against its neighbors
-//!   with a hedge between (wheat, young crops, fallow, meadow, vines and orchards), thinning into the wild; roads
-//!   from the gates, with houses along them, to the villages a way off, each with its church among its own fields;
-//!   windmills on the rises.
+//!   the houses and the walls, their trees in clumps.
+//! - **Suburbs.** The town has outgrown its walls: rows of lower houses behind them and along the shore beyond
+//!   their ends, thick by the gates and the roads, with kitchen gardens, orchards and a parish church among them.
+//! - **The country.** Beyond the suburbs the land is cleared and farmed: holdings of every shape, each against its
+//!   neighbors with nothing between, ploughland in strips, pasture, olive groves and coppices, clumps of trees,
+//!   thinning into the wild; roads from the gates, with houses along them, to the villages a way off, each with its
+//!   church among its own fields; windmills on the rises.
 //!
 //! Nothing is built on water, on another county's land or on ground too steep. All of it comes from the site and
 //! its seed, so a city is the same every time.
@@ -69,6 +71,8 @@ const BAY: f32 = 0.034;
 const STOREY: f32 = 0.036;
 /// How far from the water (map pixels) the nearest house stands: the quay and the waterfront street lie between.
 const WATERFRONT: f32 = 0.13;
+/// How far beyond the walls (map pixels) the suburbs reach before the fields begin.
+const SUBURBS: f32 = 1.4;
 /// Metres per map pixel of slope nothing is built on.
 const GRADE_MOST: f32 = 1500.0;
 /// Map pixels a furrow of a field, and a merlon of a great wall (as high as it is wide, with as wide a gap).
@@ -627,7 +631,8 @@ impl Geometry {
     }
 }
 
-/// A clump of trees around `at`, `spread` wide: up to `count` of them, of `kinds`, each where it `fits`.
+/// A clump of trees around `at`, `spread` wide: up to `count` of them, of `kinds`, each where it `fits`; crowded,
+/// the tallest in the middle and the younger ones around, so that the clump rises as one crown.
 fn grove(
     out: &mut Geometry,
     at: P2,
@@ -641,7 +646,8 @@ fn grove(
         let (angle, far) = (rng.range(0.0, TAU), spread * rng.unit().sqrt());
         let p = add(at, [far * angle.cos(), far * angle.sin()]);
         if fits(p) {
-            out.tree(p, rng.range(0.6, 1.0), rng.pick(kinds), rng.unit());
+            let size = 1.05 - 0.4 * far / spread.max(1e-6) + rng.range(-0.1, 0.1);
+            out.tree(p, size, rng.pick(kinds), rng.unit());
         }
     }
 }
@@ -1352,7 +1358,7 @@ fn village(out: &mut Geometry, soil: &mut Geometry, ground: &Ground, site: &Site
             let crop = rng.pick(&[(0.44, 0.52, 0.28), (0.55, 0.47, 0.32), (0.5, 0.55, 0.3)]);
             soil.field(middle(&plot), &plot, |_| 1.0, way[1].atan2(way[0]) + PI / 2.0, rgb_of(crop), kind);
         }
-        grove(out, add(yard, mul(side, hand * 0.13)), 0.07, 3, &[1, 1, 3], rng, |p| {
+        grove(out, add(yard, mul(side, hand * 0.13)), 0.08, 6, &[1, 1, 3], rng, |p| {
             ground.buildable(site, p, 0.1) && away(&[yard, yard], p) > 0.12
         });
     }
@@ -1402,10 +1408,10 @@ fn village(out: &mut Geometry, soil: &mut Geometry, ground: &Ground, site: &Site
     if fits(&ngon(mill, 0.08, 4, 0.0)) {
         windmill(out, mill, unit([rng.range(-1.0, 1.0), rng.range(-1.0, 1.0)]));
     }
-    for _ in 0..3 {
-        let p = add(at, [rng.range(-0.5, 0.5), rng.range(-0.5, 0.5)]);
+    for _ in 0..4 {
+        let p = add(at, [rng.range(-0.55, 0.55), rng.range(-0.55, 0.55)]);
         if length(sub(p, at)) > 0.34 {
-            grove(out, p, 0.07, 4, &[1, 1, 3, 2], rng, |q| ground.buildable(site, q, 0.1));
+            grove(out, p, 0.11, 10, &[1, 1, 3, 2], rng, |q| ground.buildable(site, q, 0.1));
         }
     }
 }
@@ -1701,11 +1707,12 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
         if villages.len() >= 3 + (size / 5.0) as usize {
             break;
         }
-        let p = frame.at(rng.range(-(half + 2.4), half + 2.4), rng.range(0.4, deep + 2.8));
+        let p = frame.at(rng.range(-(half + 3.0), half + 3.0), rng.range(0.4, deep + 3.3));
         let level = [[0.0, 0.0], [0.4, 0.0], [-0.4, 0.0], [0.0, 0.4], [0.0, -0.4]]
             .iter()
             .all(|o| ground.buildable(site, add(p, *o), 0.25) && ground.grade(add(p, *o)) < 700.0);
-        if (1.3..2.6).contains(&outside(p)) && level && villages.iter().all(|v| length(sub(*v, p)) > 1.3) {
+        let off = outside(p) - SUBURBS;
+        if (0.55..1.9).contains(&off) && level && villages.iter().all(|v| length(sub(*v, p)) > 1.3) {
             villages.push(p);
         }
     }
@@ -1743,9 +1750,9 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
                     break;
                 }
                 let side = turn(way);
-                if (2..14).contains(&k) {
+                if (2..20).contains(&k) {
                     for hand in [-1.0, 1.0] {
-                        if rng.chance(0.85 - 0.05 * k as f32) {
+                        if rng.chance(0.97 - 0.04 * k as f32) {
                             let at = add(p, mul(side, hand * 0.11));
                             let (u, v) = (mul(way, 0.06), mul(side, 0.045));
                             let outline = [
@@ -1762,7 +1769,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
                             }
                         }
                     }
-                } else if k >= 14 && rng.chance(0.3) {
+                } else if k >= 20 && rng.chance(0.3) {
                     let hand = rng.pick(&[-0.08, 0.08]);
                     for step in [0.0, 0.05] {
                         standing.tree(add(p, add(mul(side, hand), mul(way, step))), rng.range(0.7, 1.0), 0, rng.unit());
@@ -1799,7 +1806,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
     // How much the land is farmed: all of it beyond the suburbs and around the villages, less and less away from
     // them, unevenly.
     let farmed = |p: P2| -> f32 {
-        let mut most = 1.0 - (outside(p) - 0.7).max(0.0) / belt;
+        let mut most = 1.0 - (outside(p) - SUBURBS).max(0.0) / belt;
         for v in &villages {
             most = most.max(0.78 - length(sub(p, *v)) / 1.1);
         }
@@ -1833,7 +1840,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
                 return 0.0;
             }
             smoothstep(0.1, 0.42, farmed(p))
-                * smoothstep(0.55, 0.9, outside(p))
+                * smoothstep(SUBURBS - 0.15, SUBURBS + 0.2, outside(p))
                 * (1.0 - smoothstep(600.0, 1100.0, ground.grade(p)))
         };
         let clear = |p: P2| {
@@ -1842,13 +1849,13 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
                 && roads.iter().all(|road| away(road, p) > 0.07)
                 && villages.iter().all(|v| length(sub(*v, p)) > 0.6)
         };
-        let columns = ((half + belt + 2.0) / cell) as i32;
-        let rows = ((deep + belt + 2.6) / cell) as i32;
+        let columns = ((half + belt + SUBURBS + 1.3) / cell) as i32;
+        let rows = ((deep + belt + SUBURBS + 1.9) / cell) as i32;
         for i in -columns..columns {
             for j in -2..rows {
                 let c = seed_at(i, j);
                 let center = on_map(c);
-                if farmed(center) < 0.2 || outside(center) < 0.6 || !ground.buildable(site, center, 0.05) {
+                if farmed(center) < 0.2 || outside(center) < SUBURBS - 0.1 || !ground.buildable(site, center, 0.05) {
                     continue;
                 }
                 let mut shape: Vec<P2> = vec![
@@ -1881,7 +1888,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
                 let furrows = lie + PI / 2.0;
                 if lot < 0.1 {
                     // A coppice.
-                    grove(&mut standing, center, 0.32, 14, &[1, 1, 3, 3, 2], &mut luck, clear);
+                    grove(&mut standing, center, 0.34, 34, &[1, 1, 3, 3, 2], &mut luck, clear);
                     continue;
                 }
                 if lot < 0.26 {
@@ -1890,7 +1897,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
                     fields.field(center, &corners, shows, furrows, grass, MEADOW);
                     for _ in 0..2 {
                         let at = lerp(center, luck.pick(&corners), luck.range(0.2, 0.7));
-                        grove(&mut standing, at, 0.07, 4, &[1, 1, 3], &mut luck, clear);
+                        grove(&mut standing, at, 0.1, 9, &[1, 1, 3], &mut luck, clear);
                     }
                     continue;
                 }
@@ -1959,7 +1966,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
                     }
                 }
                 if luck.chance(0.45) {
-                    grove(&mut standing, corners[0], 0.07, 5, &[1, 1, 3, 0], &mut luck, clear);
+                    grove(&mut standing, corners[0], 0.11, 11, &[1, 1, 3, 0], &mut luck, clear);
                 }
                 if luck.chance(0.22) {
                     let (a, b) = (corners[1 % corners.len()], corners[2 % corners.len()]);
@@ -1981,14 +1988,14 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
     {
         let earth = rgb(0.6, 0.51, 0.37);
         let cell = 0.2;
-        let edge = half + 0.9;
+        let edge = reach + SUBURBS + 0.5;
         let mut s = -edge;
         while s < edge {
             let (a, b) = (s, (s + cell).min(edge));
             let levels = |s: f32| -> [(f32, f32, f32); 7] {
                 let w = wall_line(s.clamp(-reach, reach));
                 let d = depth(s);
-                let ends = 1.0 - smoothstep(reach + 0.08, edge, s.abs());
+                let ends = 1.0 - smoothstep(reach + SUBURBS - 0.3, edge, s.abs());
                 let green = |t: f32| if t < d { 0.2 } else { 0.75 };
                 [
                     (-0.7, ends, 0.1),
@@ -1996,8 +2003,8 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
                     (0.6 * w, ends, green(0.6 * w)),
                     (0.85 * w, ends, green(0.85 * w)),
                     (w + 0.08, ends, 0.72),
-                    (w + 0.55, ends * 0.9, 0.8),
-                    (w + 1.0, 0.0, 0.85),
+                    (w + SUBURBS - 0.2, ends * 0.9, 0.8),
+                    (w + SUBURBS + 0.4, 0.0, 0.85),
                 ]
             };
             let (la, lb) = (levels(a), levels(b));
@@ -2162,7 +2169,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
         }
     }
     for at in gardens {
-        standing.tree(at, rng.range(0.7, 1.0), rng.pick(&[0, 1, 1]), rng.unit());
+        grove(&mut standing, at, 0.03, 4, &[0, 1, 1], &mut rng, |_| true);
     }
     for (kind, b) in &precincts {
         match kind {
@@ -2175,62 +2182,121 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
         }
     }
     // Trees in clumps where the town has left room: gardens and orchards inside the walls.
-    for _ in 0..(26.0 * half) as usize {
-        let (s, t) = (rng.range(-reach, reach), rng.range(0.3, deep * 1.6));
+    let open = |s: f32, t: f32| {
         let taken = blocks
             .iter()
             .chain(precincts.iter().map(|(_, b)| b))
-            .any(|b| s > b.s0 - 0.07 && s < b.s1 + 0.07 && t > b.t0 - 0.07 && t < b.t1 + 0.07)
-            || radials.iter().any(|r| (s - r).abs() < 0.1)
+            .any(|b| s > b.s0 - 0.06 && s < b.s1 + 0.06 && t > b.t0 - 0.06 && t < b.t1 + 0.06)
+            || radials.iter().any(|r| (s - r).abs() < 0.09)
             || (s > arsenal.0 - 0.1 && s < arsenal.1 + 0.1 && t < 0.6);
         let p = frame.at(s, t);
-        if !taken && t < wall_line(s) - 0.14 && outside(p) < -0.14 && buildable(p) {
-            let count = rng.pick(&[2, 3, 4]);
-            grove(&mut standing, p, 0.05, count, &[0, 1, 1, 2], &mut rng, |_| true);
+        !taken && t < wall_line(s) - 0.1 && outside(p) < -0.1 && buildable(p)
+    };
+    for _ in 0..(26.0 * half) as usize {
+        let (s, t) = (rng.range(-reach, reach), rng.range(0.3, deep * 1.6));
+        if open(s, t) && open(s - 0.06, t) && open(s + 0.06, t) && open(s, t - 0.06) && open(s, t + 0.06) {
+            let count = rng.pick(&[5, 6, 8]);
+            let inland = frame.inland(s);
+            let along = unit(sub(frame.at(s + 0.05, t), frame.at(s - 0.05, t)));
+            grove(&mut standing, frame.at(s, t), 0.075, count, &[0, 1, 1, 2], &mut rng, |p| {
+                let d = sub(p, frame.at(s, t));
+                open(s + dot(d, along), t + dot(d, inland))
+            });
         }
     }
 
-    // The suburbs: the town has outgrown its walls. Rows of lower houses stand outside them, thick by the gates
-    // and along the roads and thinner between, on lanes of trodden earth, with gardens behind.
+    // The suburbs: the town has outgrown its walls. Behind them, rows of lower houses follow the walls' line out
+    // into the country; beyond their ends, rows run along the shore (as Genoa's borghi of Prè and San Teodoro ran
+    // along the coast road). They stand thick by the gates and the roads and thin out away from them, on lanes of
+    // trodden earth, with their kitchen gardens and orchards among them and a parish church of their own.
     {
         let lane = rgb(0.66, 0.57, 0.42);
-        for row in 0..2 {
-            let mut s = -reach + 0.35 + rng.range(0.0, 0.3);
-            while s < reach - 0.75 {
-                let width = rng.range(0.34, 0.66);
-                let gate = radials.iter().map(|r| (s + width / 2.0 - r).abs()).fold(f32::MAX, f32::min);
-                let likely = (1.0 - 0.36 * gate - 0.3 * row as f32).clamp(0.12, 0.95);
-                let wall = wall_line(s).max(wall_line(s + width / 2.0)).max(wall_line(s + width));
-                let t0 = wall + 0.3 + row as f32 * 0.36 + rng.range(0.0, 0.05);
-                let t1 = t0 + rng.range(0.2, 0.28);
-                let free = (0..9).all(|k| {
-                    let p = frame.at(
-                        s - 0.04 + (width + 0.08) * (k % 3) as f32 / 2.0,
-                        t0 - 0.04 + (t1 - t0 + 0.08) * (k / 3) as f32 / 2.0,
-                    );
-                    buildable(p) && outside(p) > 0.2 && roads.iter().all(|road| away(road, p) > 0.075)
-                });
-                if free && rng.chance(likely) {
-                    soil.lay(&town.quad(s - 0.04, s + width + 0.04, t0 - 0.04, t1 + 0.04), &[[1.0, 0.0]], lane, ROAD);
-                    let mid = (t0 + t1) / 2.0;
-                    terrace(&mut standing, &mut rng, (s, s + width), (t0, mid));
-                    if rng.chance(0.55) {
-                        terrace(&mut standing, &mut rng, (s, s + width), (t1, mid));
-                    } else {
-                        let garden = town.quad(s, s + width, mid + 0.01, t1);
-                        soil.lay(&garden, &[[1.0, 0.0]], shade(rgb(0.4, 0.46, 0.25), rng.range(0.85, 1.1)), GRASS);
-                        grove(
-                            &mut standing,
-                            lerp(garden[2], garden[3], rng.range(0.2, 0.8)),
-                            0.05,
-                            3,
-                            &[1, 1, 3],
-                            &mut rng,
-                            |_| true,
-                        );
-                    }
+        let green = |rng: &mut Rng| shade(rgb(0.4, 0.46, 0.25), rng.range(0.85, 1.1));
+        let mut placed: Vec<Block> = Vec::new();
+        let mut churches = 1 + (size / 5.0) as usize;
+        let span = reach + SUBURBS;
+        // Whether a row of houses from s0 to s1 and t0 to t1 has room: on the town's land, clear of the walls and of
+        // the houses along the roads.
+        let fits = |s0: f32, s1: f32, t0: f32, t1: f32| {
+            (0..9).all(|k| {
+                let p = frame.at(
+                    s0 - 0.04 + (s1 - s0 + 0.08) * (k % 3) as f32 / 2.0,
+                    t0 - 0.04 + (t1 - t0 + 0.08) * (k / 3) as f32 / 2.0,
+                );
+                buildable(p) && outside(p) > 0.14 && roads.iter().all(|road| away(road, p) > 0.17)
+            })
+        };
+        for row in 0..8 {
+            let mut s = -span + rng.range(0.0, 0.3);
+            while s < span {
+                let width = rng.range(0.28, 0.52);
+                let (s0, s1) = (s, s + width);
+                s += width + rng.range(0.05, 0.1);
+                let mid_s = (s0 + s1) / 2.0;
+                let base = if mid_s.abs() < reach {
+                    wall_line(s0).max(wall_line(mid_s)).max(wall_line(s1)) + 0.34
+                } else {
+                    0.18
+                };
+                let t0 = base + row as f32 * 0.3 + rng.range(0.0, 0.03);
+                let t1 = t0 + rng.range(0.19, 0.23);
+                let off = outside(frame.at(mid_s, (t0 + t1) / 2.0));
+                if !(0.16..SUBURBS).contains(&off) {
+                    continue;
                 }
-                s += width + rng.range(0.08, 0.3);
+                // Where the whole row has no room, half of it may.
+                let half_way = mid_s - 0.03;
+                let Some((s0, s1)) = [(s0, s1), (s0, half_way), (half_way + 0.06, s1)].into_iter().find(|(a, b)| {
+                    fits(*a, *b, t0, t1)
+                        && placed
+                            .iter()
+                            .all(|o| *b + 0.05 < o.s0 || *a - 0.05 > o.s1 || t1 + 0.05 < o.t0 || t0 - 0.05 > o.t1)
+                }) else {
+                    continue;
+                };
+                let width = s1 - s0;
+                let mid_s = (s0 + s1) / 2.0;
+                let corner = frame.at(mid_s, (t0 + t1) / 2.0);
+                placed.push(Block { s0, s1, t0, t1 });
+                // Thick by the roads out of the gates, thinning away from them and from the walls.
+                let road = roads.iter().map(|road| away(road, corner)).fold(f32::MAX, f32::min);
+                let likely = (1.3 - 0.4 * off / SUBURBS - 0.2 * road.min(1.5)).clamp(0.4, 0.97);
+                if !rng.chance(likely) {
+                    // A kitchen garden or an orchard where no house stands yet.
+                    if rng.chance(0.6) {
+                        let plot = town.quad(s0, s1, t0, t1);
+                        let kind = rng.pick(&[SOWN, VINES, MEADOW]);
+                        let crop = rng.pick(&[(0.44, 0.52, 0.28), (0.53, 0.47, 0.32), (0.5, 0.55, 0.3)]);
+                        let furrows = frame.inland(mid_s);
+                        fields.field(corner, &plot, |_| 1.0, furrows[1].atan2(furrows[0]), rgb_of(crop), kind);
+                        let at = lerp(plot[0], plot[2], rng.range(0.25, 0.75));
+                        grove(&mut standing, at, 0.08, 7, &[1, 1, 3], &mut rng, buildable);
+                    }
+                    continue;
+                }
+                soil.lay(&town.quad(s0 - 0.04, s1 + 0.04, t0 - 0.04, t1 + 0.04), &[[1.0, 0.0]], lane, ROAD);
+                let mid = (t0 + t1) / 2.0;
+                let mut start = s0;
+                // The suburb's parish church, on its own little square at the row's end.
+                if churches > 0 && row < 3 && width > 0.46 && rng.chance(0.4) {
+                    churches -= 1;
+                    soil.lay(&town.quad(s0, s0 + 0.3, t0, t1), &[[1.0, 0.0]], rgb(0.76, 0.66, 0.5), PAVED);
+                    let nave = town.deep(s0 + 0.06, s0 + 0.18, t0 + 0.03, t1 - 0.02);
+                    let wall = rgb_of(rng.pick(&PLASTERS));
+                    standing.hall(&nave, 0.13, wall, STONE, STOREY, rgb_of(rng.pick(&TILES)), false);
+                    let bell = ngon(frame.at(s0 + 0.245, t1 - 0.06), 0.035, 4, town.square(s0));
+                    standing.tower(&bell, 0.27, shade(wall, 0.95), Some((0.08, town.tiles)));
+                    start = s0 + 0.32;
+                }
+                terrace(&mut standing, &mut rng, (start, s1), (t0, mid));
+                if rng.chance(0.55) {
+                    terrace(&mut standing, &mut rng, (start, s1), (t1, mid));
+                } else {
+                    let garden = town.quad(start, s1, mid + 0.01, t1);
+                    soil.lay(&garden, &[[1.0, 0.0]], green(&mut rng), GRASS);
+                    let at = lerp(garden[2], garden[3], rng.range(0.2, 0.8));
+                    grove(&mut standing, at, 0.07, 6, &[1, 1, 3], &mut rng, buildable);
+                }
             }
         }
     }
