@@ -58,10 +58,11 @@ pub const PLOT: f32 = 0.2;
 pub const GRASS: f32 = 0.3;
 pub const ROAD: f32 = 0.4;
 pub const EARTH: f32 = 0.5;
-/// A field's kind, in its mark: sown in furrows, meadow, or rows of vines.
+/// A field's kind, in its mark: sown in furrows, meadow, rows of vines, or an olive grove.
 pub const SOWN: f32 = 0.0;
 pub const MEADOW: f32 = 1.0;
 pub const VINES: f32 = 2.0;
+pub const GROVE: f32 = 3.0;
 
 /// Map pixels a window bay and a storey: what the plaster's u and v count.
 const BAY: f32 = 0.034;
@@ -567,39 +568,81 @@ impl Geometry {
         }
     }
 
-    /// A tree at `at`: a cypress (0: tall and dark), a round crown (1) or a stone pine (2: a flat crown on a bare
-    /// trunk).
+    /// A tree at `at`: a cypress (0: tall and dark), a round crown (1), a stone pine (2: a flat crown on a bare
+    /// trunk) or a bush (3).
     fn tree(&mut self, at: P2, size: f32, kind: u32, tone: f32) {
         let green = match kind {
             0 => rgb(0.17, 0.26, 0.14),
             2 => rgb(0.22, 0.33, 0.16),
+            3 => rgb(0.25, 0.34, 0.16),
             _ => rgb(0.29, 0.38, 0.17),
         };
-        let green = shade(green, 0.8 + 0.4 * tone);
-        let bark = rgb(0.32, 0.24, 0.16);
+        let green = shade(green, 0.78 + 0.44 * tone);
         if kind == 0 {
-            let ring = ngon(at, 0.021 * size, 6, tone * 3.0);
-            self.spire(at, &ring, 0.008, 0.17 * size, green, LEAF);
+            self.spire(at, &ngon(at, 0.021 * size, 5, tone * 3.0), 0.008, 0.17 * size, green, LEAF);
             return;
         }
-        let (radius, low, rise) = if kind == 2 {
-            (0.058 * size, 0.085 * size, 0.032 * size)
-        } else {
-            (0.05 * size, 0.045 * size, 0.062 * size)
+        let (radius, low, rise) = match kind {
+            2 => (0.058 * size, 0.085 * size, 0.03 * size),
+            3 => (0.036 * size, 0.01 * size, 0.042 * size),
+            _ => (0.05 * size, 0.042 * size, 0.062 * size),
         };
-        self.walls(at, &ngon(at, 0.008 * size, 5, 0.0), 0.0, low, bark, PLAIN, (BAY, STOREY, 0.0), 0.8);
-        let ring = ngon(at, radius, 7, tone * 5.0);
-        for k in 0..ring.len() {
+        if kind != 3 {
+            let trunk = ngon(at, 0.008 * size, 3, tone);
+            self.walls(at, &trunk, 0.0, low, rgb(0.32, 0.24, 0.16), PLAIN, (BAY, STOREY, 0.0), 0.8);
+        }
+        let ring = ngon(at, radius, 6, tone * 5.0);
+        let crown = ngon(at, radius * 0.76, 6, tone * 5.0);
+        let mid = low + rise * 0.6;
+        for k in 0..6 {
+            let next = (k + 1) % 6;
+            let out = sub(lerp(ring[k], ring[next], 0.5), at);
+            if kind != 3 {
+                self.face(
+                    &[up(ring[k], low), up(ring[next], low), up(at, low * 0.55)],
+                    &[[0.0, 0.0]],
+                    at,
+                    [0.0, -1.0, 0.0],
+                    &[shade(green, 0.5)],
+                    LEAF,
+                );
+            }
             self.face(
-                &[up(ring[k], low), up(ring[(k + 1) % ring.len()], low), up(at, low * 0.55)],
+                &[up(ring[k], low), up(ring[next], low), up(crown[next], mid), up(crown[k], mid)],
                 &[[0.0, 0.0]],
                 at,
-                [0.0, -1.0, 0.0],
-                &[shade(green, 0.5)],
+                [out[0], radius * 0.4, out[1]],
+                &[shade(green, 0.82)],
+                LEAF,
+            );
+            self.face(
+                &[up(crown[k], mid), up(crown[next], mid), up(at, low + rise)],
+                &[[0.0, 0.0]],
+                at,
+                [out[0], radius * 1.5, out[1]],
+                &[green],
                 LEAF,
             );
         }
-        self.dome(at, at, radius, 7, tone * 5.0, low, rise, green, LEAF);
+    }
+}
+
+/// A clump of trees around `at`, `spread` wide: up to `count` of them, of `kinds`, each where it `fits`.
+fn grove(
+    out: &mut Geometry,
+    at: P2,
+    spread: f32,
+    count: usize,
+    kinds: &[u32],
+    rng: &mut Rng,
+    fits: impl Fn(P2) -> bool,
+) {
+    for _ in 0..count {
+        let (angle, far) = (rng.range(0.0, TAU), spread * rng.unit().sqrt());
+        let p = add(at, [far * angle.cos(), far * angle.sin()]);
+        if fits(p) {
+            out.tree(p, rng.range(0.6, 1.0), rng.pick(kinds), rng.unit());
+        }
     }
 }
 
@@ -1122,7 +1165,7 @@ fn gatehouse(out: &mut Geometry, p: P2, q: P2, tall: f32, stone: Rgb, tiles: Opt
         out.roof(mid, &[sub(c, inner), sub(d, inner), add(d, inner), add(c, inner)], tall, 0.07, tiles, stone, true);
     }
     let wide = mul(along, length(sub(q, p)) * 0.19);
-    let dark = rgb(0.1, 0.08, 0.07);
+    let dark = shade(stone, 0.32);
     for hand in [-1.0f32, 1.0] {
         let face = add(mid, mul(side, hand * 0.078));
         out.face(
@@ -1168,59 +1211,201 @@ fn windmill(out: &mut Geometry, at: P2, way: P2) {
     }
 }
 
-/// A village around `at`, its street along `way`: houses on both sides (thatch among the tiles), its church at the
-/// street's end, on its own trodden ground.
+/// A harbor crane: a round wooden house on the quay (men tread the wheels inside it) under a cap, its jib out over
+/// the water toward `way`, a rope down from its tip.
+fn crane(out: &mut Geometry, at: P2, way: P2) {
+    let wood = rgb(0.56, 0.42, 0.29);
+    out.walls(at, &ngon(at, 0.034, 8, 0.0), 0.0, 0.085, wood, WOOD, (BAY, STOREY, 0.0), 0.7);
+    out.spire(at, &ngon(at, 0.04, 8, 0.0), 0.085, 0.05, rgb_of(TILES[1]), ROOF);
+    let side = mul(turn(way), 0.006);
+    let (root, tip) = (add(at, mul(way, 0.01)), add(at, mul(way, 0.13)));
+    // The jib: a ribbon seen from above and a blade seen from the side.
+    out.face(
+        &[up(sub(root, side), 0.1), up(add(root, side), 0.1), up(add(tip, side), 0.17), up(sub(tip, side), 0.17)],
+        &[[0.0, 0.0]],
+        at,
+        [0.0, 1.0, 0.0],
+        &[wood],
+        PLAIN,
+    );
+    out.face(
+        &[up(root, 0.092), up(root, 0.108), up(tip, 0.178), up(tip, 0.162)],
+        &[[0.0, 0.0]],
+        at,
+        [side[0], 0.0, side[1]],
+        &[shade(wood, 0.8)],
+        PLAIN,
+    );
+    let thin = mul(side, 0.4);
+    out.face(
+        &[up(sub(tip, thin), 0.165), up(add(tip, thin), 0.165), up(add(tip, thin), 0.035), up(sub(tip, thin), 0.035)],
+        &[[0.0, 0.0]],
+        at,
+        [way[0], 0.0, way[1]],
+        &[rgb(0.2, 0.16, 0.12)],
+        PLAIN,
+    );
+}
+
+/// Goods set down around `at`, on a deck `deck` high: barrels, crates and bales.
+fn cargo(out: &mut Geometry, at: P2, deck: f32, rng: &mut Rng) {
+    for _ in 0..rng.pick(&[3, 4, 5]) {
+        let p = add(at, [rng.range(-0.035, 0.035), rng.range(-0.035, 0.035)]);
+        match rng.pick(&[0, 0, 1, 2]) {
+            0 => out.prism(at, &ngon(p, 0.009, 6, 0.0), deck, deck + 0.02, rgb(0.42, 0.3, 0.2), WOOD),
+            1 => out.prism(at, &ngon(p, 0.012, 4, rng.unit()), deck, deck + 0.016, rgb(0.56, 0.43, 0.28), WOOD),
+            _ => out.prism(at, &ngon(p, 0.013, 4, rng.unit()), deck, deck + 0.012, rgb(0.84, 0.78, 0.62), PLAIN),
+        }
+    }
+}
+
+/// A well: a stone ring under a little roof.
+fn well(out: &mut Geometry, at: P2) {
+    let stone = rgb(0.8, 0.73, 0.6);
+    out.walls(at, &ngon(at, 0.014, 8, 0.0), 0.0, 0.014, stone, STONE, (BAY, STOREY, 0.0), 0.8);
+    out.top(at, &ngon(at, 0.014, 8, 0.0), 0.008, rgb(0.12, 0.16, 0.18), PLAIN);
+    out.spire(at, &ngon(at, 0.019, 4, 0.4), 0.034, 0.016, rgb(0.45, 0.32, 0.24), ROOF);
+}
+
+/// A haystack.
+fn haystack(out: &mut Geometry, at: P2, size: f32) {
+    let straw = rgb(0.78, 0.66, 0.36);
+    let ring = ngon(at, 0.02 * size, 7, 0.0);
+    out.walls(at, &ring, 0.0, 0.014 * size, shade(straw, 0.9), PLAIN, (BAY, STOREY, 0.0), 0.75);
+    out.spire(at, &ring, 0.014 * size, 0.026 * size, straw, PLAIN);
+}
+
+/// A village around `at`, its lane along `way`: farmsteads in clusters around their yards (houses, a barn, hay),
+/// a green with its well and its great tree, the church in its yard at the lane's end, a granary, a stable, a
+/// smithy, a mill, garden plots and trees, on its own trodden ground.
 fn village(out: &mut Geometry, soil: &mut Geometry, ground: &Ground, site: &Site, at: P2, way: P2, rng: &mut Rng) {
     let side = turn(way);
-    let ring = ngon(at, 0.62, 10, 0.0);
+    let ring = ngon(at, 0.68, 10, 0.0);
     for k in 0..ring.len() {
         let corners = [at, ring[k], ring[(k + 1) % ring.len()]];
-        soil.lay(&corners, &[[0.85, 0.4], [0.0, 0.7], [0.0, 0.7]], rgb(0.6, 0.52, 0.37), EARTH);
+        soil.lay(&corners, &[[0.9, 0.45], [0.0, 0.75], [0.0, 0.75]], rgb(0.6, 0.52, 0.37), EARTH);
     }
-    let (from, to) = (sub(at, mul(way, 0.42)), add(at, mul(way, 0.42)));
-    let half = mul(side, 0.024);
-    soil.lay(
-        &[sub(from, half), sub(to, half), add(to, half), add(from, half)],
-        &[[1.0, 0.0]],
-        rgb(0.7, 0.6, 0.44),
-        ROAD,
-    );
-    let rect = |c: P2, long: f32, across: f32| -> [P2; 4] {
-        let (u, v) = (mul(way, long), mul(side, across));
+    let dust = rgb(0.7, 0.6, 0.44);
+    let lane = |soil: &mut Geometry, from: P2, to: P2, wide: f32| {
+        let half = mul(unit(turn(sub(to, from))), wide / 2.0);
+        soil.lay(&[sub(from, half), sub(to, half), add(to, half), add(from, half)], &[[1.0, 0.0]], dust, ROAD);
+    };
+    lane(soil, sub(at, mul(way, 0.42)), add(at, mul(way, 0.36)), 0.045);
+    let place = |along: f32, across: f32| add(at, add(mul(way, along), mul(side, across)));
+    let fits = |outline: &[P2]| outline.iter().all(|q| ground.buildable(site, *q, 0.12));
+    // A building `long` by `across` (half sizes) around `c`, its long side the way `lie` points.
+    let rect = |c: P2, lie: P2, long: f32, across: f32| -> [P2; 4] {
+        let (u, v) = (mul(lie, long), mul(turn(lie), across));
         [sub(sub(c, u), v), sub(add(c, u), v), add(add(c, u), v), add(sub(c, u), v)]
     };
-    let fits = |outline: &[P2; 4]| outline.iter().all(|q| ground.buildable(site, *q, 0.12));
-    for k in -3..=3 {
-        for hand in [-1.0f32, 1.0] {
-            if rng.chance(0.2) {
+    let thatch = rgb(0.62, 0.54, 0.36);
+    // The green: its well and its great tree.
+    well(out, place(0.0, 0.035));
+    out.tree(place(-0.05, -0.04), 1.15, 1, rng.unit());
+    // The farmsteads, in clusters around their yards.
+    let clusters = rng.pick(&[2, 3, 3]);
+    for k in 0..clusters {
+        let hand = if k % 2 == 0 { 1.0 } else { -1.0 };
+        let yard =
+            place(-0.26 + 0.52 * (k as f32 + rng.range(0.2, 0.8)) / clusters as f32, hand * rng.range(0.15, 0.24));
+        lane(soil, yard, place(dot(sub(yard, at), way), 0.0), 0.03);
+        let around = ngon(yard, 0.075, 6, rng.unit());
+        soil.lay(&around, &[[0.9, 0.1]], rgb(0.62, 0.53, 0.38), EARTH);
+        let count = rng.pick(&[3, 4, 4, 5]);
+        let turned = rng.range(0.0, TAU);
+        for h in 0..count {
+            let angle = turned + TAU * h as f32 / count as f32 + rng.range(-0.25, 0.25);
+            let out_way = [angle.cos(), angle.sin()];
+            let c = add(yard, mul(out_way, rng.range(0.085, 0.105)));
+            if h == 0 {
+                // The barn: long and low under a great roof of thatch, and its hay beside it.
+                let barn = rect(c, turn(out_way), 0.062, 0.034);
+                if fits(&barn) {
+                    out.hall(
+                        &barn,
+                        0.03,
+                        rgb(0.5, 0.38, 0.26),
+                        WOOD,
+                        STOREY,
+                        shade(thatch, rng.range(0.85, 1.0)),
+                        true,
+                    );
+                    haystack(out, add(c, mul(out_way, 0.07)), rng.range(0.9, 1.3));
+                    haystack(out, add(c, add(mul(out_way, 0.06), mul(turn(out_way), 0.05))), rng.range(0.7, 1.0));
+                }
                 continue;
             }
-            let along = k as f32 * 0.115 + rng.range(-0.02, 0.02);
-            let c = add(at, add(mul(way, along), mul(side, hand * rng.range(0.075, 0.1))));
-            let outline = rect(c, rng.range(0.04, 0.055), hand * rng.range(0.03, 0.04));
+            let outline = rect(c, turn(out_way), rng.range(0.036, 0.05), rng.range(0.026, 0.033));
             if !fits(&outline) {
                 continue;
             }
-            let thatch = rng.chance(0.4);
-            let roof = if thatch { rgb(0.62, 0.54, 0.36) } else { rgb_of(rng.pick(&TILES)) };
+            let straw = rng.chance(0.45);
+            let roof = if straw { thatch } else { rgb_of(rng.pick(&TILES)) };
             let plaster = shade(rgb_of(rng.pick(&PLASTERS)), rng.range(0.8, 1.0));
             let storeys = rng.pick(&[1.0, 1.0, 2.0]);
-            out.hall(&outline, STOREY * storeys, plaster, PLASTER, STOREY, shade(roof, rng.range(0.85, 1.05)), thatch);
+            out.hall(&outline, STOREY * storeys, plaster, PLASTER, STOREY, shade(roof, rng.range(0.85, 1.05)), straw);
         }
+        // A garden plot behind, and its trees.
+        let plot = rect(add(yard, mul(side, hand * 0.19)), way, rng.range(0.07, 0.11), 0.045);
+        if fits(&plot) {
+            let kind = rng.pick(&[SOWN, VINES, SOWN]);
+            let crop = rng.pick(&[(0.44, 0.52, 0.28), (0.55, 0.47, 0.32), (0.5, 0.55, 0.3)]);
+            soil.field(middle(&plot), &plot, |_| 1.0, way[1].atan2(way[0]) + PI / 2.0, rgb_of(crop), kind);
+        }
+        grove(out, add(yard, mul(side, hand * 0.13)), 0.07, 3, &[1, 1, 3], rng, |p| {
+            ground.buildable(site, p, 0.1) && away(&[yard, yard], p) > 0.12
+        });
     }
-    let c = add(at, add(mul(way, 0.52), mul(side, 0.03)));
-    let nave = rect(c, 0.075, 0.04);
+    // The church in its yard, at the lane's end.
+    let c = place(0.47, 0.03);
+    let nave = rect(c, way, 0.075, 0.04);
     if fits(&nave) {
         let wall = rgb(0.85, 0.78, 0.63);
         let tiles = rgb_of(TILES[0]);
+        soil.lay(&ngon(c, 0.15, 8, 0.2), &[[0.9, 0.9]], rgb(0.5, 0.47, 0.3), EARTH);
         out.hall(&nave, 0.11, wall, STONE, STOREY, tiles, false);
-        let bell = add(c, add(mul(way, -0.1), mul(side, 0.05)));
-        out.tower(&ngon(bell, 0.032, 4, PI / 4.0 + way[1].atan2(way[0])), 0.22, wall, Some((0.08, tiles)));
+        let bell = add(c, add(mul(way, -0.1), mul(side, 0.052)));
+        out.tower(&ngon(bell, 0.032, 4, PI / 4.0 + way[1].atan2(way[0])), 0.23, wall, Some((0.08, tiles)));
+        for hand in [-1.0, 1.0] {
+            out.tree(add(c, add(mul(way, 0.11), mul(side, hand * 0.06))), 0.8, 0, rng.unit());
+        }
     }
-    for _ in 0..5 {
-        let p = add(at, [rng.range(-0.45, 0.45), rng.range(-0.45, 0.45)]);
-        if away(&[from, to], p) > 0.16 && ground.buildable(site, p, 0.1) {
-            out.tree(p, rng.range(0.7, 1.0), rng.pick(&[0, 1, 1, 2]), rng.unit());
+    // The granary: square and tall under a pointed roof. The stable: a long low shed. The smithy, with its
+    // chimney.
+    let granary = place(-0.38, -0.085);
+    if fits(&ngon(granary, 0.05, 4, 0.0)) {
+        let angle = PI / 4.0 + way[1].atan2(way[0]);
+        out.walls(
+            granary,
+            &ngon(granary, 0.036, 4, angle),
+            0.0,
+            0.075,
+            rgb(0.8, 0.72, 0.58),
+            STONE,
+            (BAY, STOREY, 0.0),
+            0.7,
+        );
+        out.spire(granary, &ngon(granary, 0.042, 4, angle), 0.075, 0.04, rgb_of(TILES[2]), ROOF);
+    }
+    let stable = rect(place(-0.36, 0.1), way, 0.07, 0.022);
+    if fits(&stable) {
+        out.hall(&stable, 0.026, rgb(0.48, 0.36, 0.25), WOOD, STOREY, shade(thatch, 0.9), false);
+    }
+    let smithy = rect(place(0.2, -0.085), way, 0.04, 0.03);
+    if fits(&smithy) {
+        out.hall(&smithy, STOREY, rgb(0.74, 0.66, 0.54), STONE, STOREY, rgb_of(TILES[5]), false);
+        let chimney = add(middle(&smithy), mul(way, 0.03));
+        out.prism(middle(&smithy), &ngon(chimney, 0.007, 4, 0.0), STOREY, STOREY + 0.045, rgb(0.5, 0.42, 0.36), STONE);
+    }
+    // The mill, at the village's edge.
+    let mill = place(-0.1, -0.4);
+    if fits(&ngon(mill, 0.08, 4, 0.0)) {
+        windmill(out, mill, unit([rng.range(-1.0, 1.0), rng.range(-1.0, 1.0)]));
+    }
+    for _ in 0..3 {
+        let p = add(at, [rng.range(-0.5, 0.5), rng.range(-0.5, 0.5)]);
+        if length(sub(p, at)) > 0.34 {
+            grove(out, p, 0.07, 4, &[1, 1, 3, 2], rng, |q| ground.buildable(site, q, 0.1));
         }
     }
 }
@@ -1467,15 +1652,16 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
             }
             stops.sort_by(|a, b| a.0.total_cmp(&b.0));
         }
+        // An end: from where its line meets the water (a little out in it) up to the corner.
         let end = |hand: f32| -> Vec<P2> {
             let top = wall_line(hand * reach);
-            let count = ((top + 0.3) / 0.55).ceil() as usize;
-            (0..count)
-                .map(|k| {
-                    let f = k as f32 / count as f32;
-                    frame.at(hand * (reach + 0.16 * (1.0 - f)), -0.3 + (top + 0.3) * f)
-                })
-                .collect()
+            let line = |t: f32| frame.at(hand * (reach + 0.16 * (1.0 - t / top).clamp(0.0, 1.6)), t);
+            let mut foot = top.min(0.6);
+            while foot > -2.0 && ground.shore(line(foot)) > -0.08 {
+                foot -= 0.03;
+            }
+            let count = ((top - foot) / 0.55).ceil().max(1.0) as usize;
+            (0..count).map(|k| line(foot + (top - foot) * k as f32 / count as f32)).collect()
         };
         nodes.extend(end(-1.0).into_iter().map(|at| Node { at, gate: false, corner: false }));
         let last = stops.len() - 1;
@@ -1487,6 +1673,9 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
         }
         nodes.extend(end(1.0).into_iter().rev().map(|at| Node { at, gate: false, corner: false }));
     }
+    // The sea towers, at the walls' two ends.
+    let last = nodes.len() - 1;
+    (nodes[0].corner, nodes[last].corner) = (true, true);
     let outline: Vec<P2> = nodes.iter().map(|n| n.at).collect();
     // How far outside the walls a point is (inside them, below zero).
     let outside = |p: P2| -> f32 {
@@ -1494,76 +1683,179 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
         if within(&outline, p) { -d } else { d }
     };
 
-    // The villages, a way off, each on level ground of its own; and how much the land is farmed: all of it by the
-    // walls and around the villages, less and less away from them, unevenly.
+    // The gates, and the way out of each.
+    let center = frame.at(0.0, 0.3);
+    let gates: Vec<(P2, P2)> = (0..nodes.len() - 1)
+        .filter(|i| nodes[*i].gate)
+        .map(|i| {
+            let (p, q) = (nodes[i].at, nodes[i + 1].at);
+            let mid = lerp(p, q, 0.5);
+            let out = turn(unit(sub(q, p)));
+            (mid, if dot(out, sub(mid, center)) > 0.0 { out } else { mul(out, -1.0) })
+        })
+        .collect();
+
+    // The villages, well away from the walls (the suburbs lie between), each on level ground of its own.
     let mut villages: Vec<P2> = Vec::new();
-    for _ in 0..120 {
+    for _ in 0..200 {
         if villages.len() >= 3 + (size / 5.0) as usize {
             break;
         }
-        let p = frame.at(rng.range(-(half + 1.9), half + 1.9), rng.range(0.4, deep + 2.1));
-        let d = outside(p);
-        let level = [[0.0, 0.0], [0.35, 0.0], [-0.35, 0.0], [0.0, 0.35], [0.0, -0.35]]
+        let p = frame.at(rng.range(-(half + 2.4), half + 2.4), rng.range(0.4, deep + 2.8));
+        let level = [[0.0, 0.0], [0.4, 0.0], [-0.4, 0.0], [0.0, 0.4], [0.0, -0.4]]
             .iter()
             .all(|o| ground.buildable(site, add(p, *o), 0.25) && ground.grade(add(p, *o)) < 700.0);
-        if (1.0..2.2).contains(&d) && level && villages.iter().all(|v| length(sub(*v, p)) > 1.2) {
+        if (1.3..2.6).contains(&outside(p)) && level && villages.iter().all(|v| length(sub(*v, p)) > 1.3) {
             villages.push(p);
         }
     }
+    // The roads: one from each gate to the nearest village not yet reached (or out into the country), houses
+    // along it by the gate and cypresses farther out; and a lane from each village no road has reached to the
+    // nearest road.
+    let mut roads: Vec<Vec<P2>> = Vec::new();
+    {
+        let mut reached: Vec<usize> = Vec::new();
+        for (from, out) in &gates {
+            let goal = (0..villages.len())
+                .filter(|k| !reached.contains(k))
+                .min_by(|a, b| length(sub(villages[*a], *from)).total_cmp(&length(sub(villages[*b], *from))));
+            // Where the village's lane begins.
+            let end = goal.map(|k| sub(villages[k], mul(unit(sub(villages[k], center)), 0.42)));
+            let mut path = vec![sub(*from, mul(*out, 0.1))];
+            let mut p = *from;
+            let mut way = *out;
+            for k in 0..if end.is_some() { 90 } else { 24 } {
+                let pull = match end {
+                    Some(e) => mul(unit(sub(e, p)), 0.2 + 0.012 * k as f32),
+                    None => [0.0, 0.0],
+                };
+                way = unit(add(add(way, pull), [rng.range(-0.12, 0.12), rng.range(-0.12, 0.12)]));
+                p = add(p, mul(way, 0.09));
+                if !ground.buildable(site, p, 0.1) {
+                    break;
+                }
+                path.push(p);
+                if let (Some(e), Some(k)) = (end, goal)
+                    && length(sub(e, p)) < 0.14
+                {
+                    path.push(e);
+                    reached.push(k);
+                    break;
+                }
+                let side = turn(way);
+                if (2..14).contains(&k) {
+                    for hand in [-1.0, 1.0] {
+                        if rng.chance(0.85 - 0.05 * k as f32) {
+                            let at = add(p, mul(side, hand * 0.11));
+                            let (u, v) = (mul(way, 0.06), mul(side, 0.045));
+                            let outline = [
+                                sub(sub(at, u), mul(v, hand)),
+                                sub(add(at, u), mul(v, hand)),
+                                add(add(at, u), mul(v, hand)),
+                                add(sub(at, u), mul(v, hand)),
+                            ];
+                            if outline.iter().all(|q| ground.buildable(site, *q, 0.12) && outside(*q) > 0.16) {
+                                let plaster = shade(rgb_of(rng.pick(&PLASTERS)), rng.range(0.85, 1.0));
+                                let tiles = shade(rgb_of(rng.pick(&TILES)), rng.range(0.8, 1.05));
+                                let tall = STOREY * rng.pick(&[1.0, 2.0, 2.0, 3.0]);
+                                standing.hall(&outline, tall, plaster, PLASTER, STOREY, tiles, false);
+                            }
+                        }
+                    }
+                } else if k >= 14 && rng.chance(0.3) {
+                    let hand = rng.pick(&[-0.08, 0.08]);
+                    for step in [0.0, 0.05] {
+                        standing.tree(add(p, add(mul(side, hand), mul(way, step))), rng.range(0.7, 1.0), 0, rng.unit());
+                    }
+                }
+            }
+            roads.push(path);
+        }
+        for (k, village) in villages.iter().enumerate() {
+            if reached.contains(&k) {
+                continue;
+            }
+            let from = sub(*village, mul(unit(sub(*village, center)), 0.42));
+            let goal =
+                roads.iter().flatten().copied().min_by(|a, b| length(sub(*a, from)).total_cmp(&length(sub(*b, from))));
+            let Some(goal) = goal else { continue };
+            let mut path = vec![from];
+            let mut p = from;
+            for _ in 0..70 {
+                let way = unit(add(unit(sub(goal, p)), [rng.range(-0.25, 0.25), rng.range(-0.25, 0.25)]));
+                p = add(p, mul(way, 0.09));
+                if !ground.buildable(site, p, 0.1) || outside(p) < 0.2 {
+                    break;
+                }
+                path.push(p);
+                if length(sub(goal, p)) < 0.12 {
+                    path.push(goal);
+                    break;
+                }
+            }
+            roads.push(path);
+        }
+    }
+    // How much the land is farmed: all of it beyond the suburbs and around the villages, less and less away from
+    // them, unevenly.
     let farmed = |p: P2| -> f32 {
-        let mut most = 1.0 - outside(p) / belt;
+        let mut most = 1.0 - (outside(p) - 0.7).max(0.0) / belt;
         for v in &villages {
             most = most.max(0.78 - length(sub(p, *v)) / 1.1);
         }
         most + 0.5 * (smooth2(p[0] * 0.9, p[1] * 0.9, site.seed ^ 0x3a) - 0.5)
     };
 
-    // The fields: the land cut into pieces of every shape, each against its neighbors, bending a little as land
-    // does. Each is sown, fallow, meadow or vines; a hedge grows along its edge (the shader's), with a tree here
-    // and there, and the fields thin out into the wild.
+    // The fields, as they lie seen from above: the land falls into holdings of every shape (the cells around
+    // scattered points, bent a little as land is), and each holding is its own: ploughland cut into strips of
+    // every width along its lie, some cut across again, each strip its own crop or fallow; or pasture with its
+    // clumps of trees; or an olive grove; or a coppice left to the trees. No hedge parts them: a field ends where
+    // its neighbor's color begins. A clump of trees stands at a corner here, a line of them along a side there,
+    // and the fields thin out into the wild.
     {
-        let (cu, cv) = (0.3, 0.44);
+        let cell = 0.85;
         let origin = frame.at(0.0, 0.0);
         let v_axis = frame.inland(0.0);
         let u_axis = turn(v_axis);
         let on_map = |g: P2| -> P2 {
-            let p = add(origin, add(mul(u_axis, g[0] * cu), mul(v_axis, g[1] * cv)));
+            let p = add(origin, add(mul(u_axis, g[0] * cell), mul(v_axis, g[1] * cell)));
             let bend = |seed: u32| 0.3 * (smooth2(p[0] * 0.7, p[1] * 0.7, site.seed ^ seed) - 0.5);
             add(p, [bend(0x11), bend(0x29)])
         };
         let seed_at = |i: i32, j: i32| -> P2 {
             [
-                i as f32 + 0.5 + 0.8 * (hash(i, j, site.seed ^ 0x61) - 0.5),
-                j as f32 + 0.5 + 0.8 * (hash(i, j, site.seed ^ 0x67) - 0.5),
+                i as f32 + 0.5 + 0.9 * (hash(i, j, site.seed ^ 0x61) - 0.5),
+                j as f32 + 0.5 + 0.9 * (hash(i, j, site.seed ^ 0x67) - 0.5),
             ]
         };
         let shows = |p: P2| -> f32 {
             if !ground.buildable(site, p, 0.0) {
                 return 0.0;
             }
-            smoothstep(0.1, 0.42, farmed(p)) * (1.0 - smoothstep(600.0, 1100.0, ground.grade(p)))
+            smoothstep(0.1, 0.42, farmed(p))
+                * smoothstep(0.55, 0.9, outside(p))
+                * (1.0 - smoothstep(600.0, 1100.0, ground.grade(p)))
         };
-        let columns = ((half + belt + 1.0) / cu) as i32;
-        let rows = ((deep + belt + 1.4) / cv) as i32;
+        let clear = |p: P2| {
+            ground.buildable(site, p, 0.08)
+                && shows(p) > 0.5
+                && roads.iter().all(|road| away(road, p) > 0.07)
+                && villages.iter().all(|v| length(sub(*v, p)) > 0.6)
+        };
+        let columns = ((half + belt + 2.0) / cell) as i32;
+        let rows = ((deep + belt + 2.6) / cell) as i32;
         for i in -columns..columns {
-            for j in -3..rows {
+            for j in -2..rows {
                 let c = seed_at(i, j);
                 let center = on_map(c);
-                let here = farmed(center);
-                let luck = hash(i, j, site.seed ^ 0x77);
-                if here < 0.22
-                    || outside(center) < 0.05
-                    || !ground.buildable(site, center, 0.08)
-                    || ground.grade(center) > 900.0
-                    || (here < 0.55 && luck < 0.15)
-                {
+                if farmed(center) < 0.2 || outside(center) < 0.6 || !ground.buildable(site, center, 0.05) {
                     continue;
                 }
                 let mut shape: Vec<P2> = vec![
-                    [c[0] - 1.6, c[1] - 1.6],
-                    [c[0] + 1.6, c[1] - 1.6],
-                    [c[0] + 1.6, c[1] + 1.6],
-                    [c[0] - 1.6, c[1] + 1.6],
+                    [c[0] - 1.7, c[1] - 1.7],
+                    [c[0] + 1.7, c[1] - 1.7],
+                    [c[0] + 1.7, c[1] + 1.7],
+                    [c[0] - 1.7, c[1] + 1.7],
                 ];
                 for di in -2..=2 {
                     for dj in -2..=2 {
@@ -1577,29 +1869,108 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
                     continue;
                 }
                 let corners: Vec<P2> = shape.iter().map(|g| on_map(*g)).collect();
-                let near = outside(center) < 0.5;
-                let (kind, crop) = match luck {
-                    l if near && l < 0.5 => (VINES, (0.5, 0.44, 0.29)),
-                    l if l < 0.36 => (SOWN, (0.74, 0.65, 0.38)),
-                    l if l < 0.54 => (SOWN, (0.47, 0.54, 0.28)),
-                    l if l < 0.68 => (SOWN, (0.55, 0.45, 0.31)),
-                    l if l < 0.84 => (MEADOW, (0.44, 0.5, 0.27)),
-                    _ => (VINES, (0.5, 0.44, 0.29)),
-                };
-                // Its furrows along its longest side.
+                let mut luck = Rng(mix(site.seed ^ (i as u32).wrapping_mul(7919) ^ (j as u32).wrapping_mul(104_729)));
+                let lot = luck.unit();
+                // The holding's lie: along its longest side, more or less.
                 let longest = (0..corners.len())
                     .map(|k| sub(corners[(k + 1) % corners.len()], corners[k]))
                     .max_by(|a, b| length(*a).total_cmp(&length(*b)))
                     .unwrap_or([1.0, 0.0]);
-                let tone = 0.86 + 0.22 * hash(i, j, site.seed ^ 0x83);
-                fields.field(center, &corners, shows, longest[1].atan2(longest[0]), shade(rgb_of(crop), tone), kind);
-                // A tree in a hedge's corner, a few in a meadow.
-                let tree = hash(i, j, site.seed ^ 0x91);
-                if tree < 0.3 && shows(corners[0]) > 0.6 && outside(corners[0]) > 0.15 {
-                    standing.tree(corners[0], 0.7 + tree, (tree * 40.0) as u32 % 3, luck);
+                let lie = longest[1].atan2(longest[0]) + luck.range(-0.25, 0.25);
+                let (along, across) = ([lie.cos(), lie.sin()], [-lie.sin(), lie.cos()]);
+                let furrows = lie + PI / 2.0;
+                if lot < 0.1 {
+                    // A coppice.
+                    grove(&mut standing, center, 0.32, 14, &[1, 1, 3, 3, 2], &mut luck, clear);
+                    continue;
                 }
-                if kind == MEADOW && shows(center) > 0.6 {
-                    standing.tree(lerp(center, corners[1], 0.4), 0.9, 1, tree);
+                if lot < 0.26 {
+                    // Pasture, with its clumps of trees.
+                    let grass = shade(rgb(0.45, 0.5, 0.29), luck.range(0.9, 1.08));
+                    fields.field(center, &corners, shows, furrows, grass, MEADOW);
+                    for _ in 0..2 {
+                        let at = lerp(center, luck.pick(&corners), luck.range(0.2, 0.7));
+                        grove(&mut standing, at, 0.07, 4, &[1, 1, 3], &mut luck, clear);
+                    }
+                    continue;
+                }
+                if lot < 0.37 {
+                    // An olive grove: its trees dotted over dry grass (the shader's), a few of them standing.
+                    let dry = shade(rgb(0.58, 0.54, 0.35), luck.range(0.92, 1.06));
+                    fields.field(center, &corners, shows, furrows, dry, GROVE);
+                    for _ in 0..7 {
+                        let at = lerp(center, luck.pick(&corners), luck.range(0.1, 0.8));
+                        if clear(at) {
+                            standing.tree(at, luck.range(0.55, 0.8), 3, luck.unit());
+                        }
+                    }
+                    continue;
+                }
+                // Ploughland: strips of every width along the holding's lie, some cut across again.
+                let family = luck.pick(&[
+                    (0.75, 0.66, 0.4),
+                    (0.7, 0.62, 0.42),
+                    (0.5, 0.55, 0.3),
+                    (0.58, 0.56, 0.33),
+                    (0.62, 0.52, 0.36),
+                ]);
+                let extent = |shape: &[P2], way: P2| {
+                    shape
+                        .iter()
+                        .map(|p| dot(sub(*p, center), way))
+                        .fold((f32::MAX, f32::MIN), |(low, high), x| (low.min(x), high.max(x)))
+                };
+                let between = |shape: &[P2], way: P2, from: f32, to: f32| {
+                    clip(&clip(shape, add(center, mul(way, from)), mul(way, -1.0)), add(center, mul(way, to)), way)
+                };
+                let (low, high) = extent(&corners, across);
+                let mut x = low;
+                while x < high - 0.01 {
+                    let mut width = 0.06 + 0.34 * luck.unit().powi(2);
+                    if high - (x + width) < 0.05 {
+                        width = high - x;
+                    }
+                    let strip = between(&corners, across, x, x + width);
+                    x += width;
+                    if strip.len() < 3 {
+                        continue;
+                    }
+                    let (from, to) = extent(&strip, along);
+                    let cuts = if to - from > 0.45 && luck.chance(0.6) { luck.pick(&[2, 2, 3]) } else { 1 };
+                    let mut bounds = vec![from - 1.0];
+                    for k in 1..cuts {
+                        bounds.push(from + (to - from) * (k as f32 + luck.range(-0.25, 0.25)) / cuts as f32);
+                    }
+                    bounds.push(to + 1.0);
+                    for pair in bounds.windows(2) {
+                        let piece = between(&strip, along, pair[0], pair[1]);
+                        if piece.len() < 3 {
+                            continue;
+                        }
+                        let roll = luck.unit();
+                        let (kind, crop) = match roll {
+                            r if r < 0.14 => (SOWN, (0.56, 0.47, 0.34)),
+                            r if r < 0.23 => (VINES, (0.53, 0.47, 0.32)),
+                            r if r < 0.33 => (MEADOW, (0.47, 0.52, 0.3)),
+                            _ => (SOWN, family),
+                        };
+                        let tone = shade(rgb_of(crop), luck.range(0.88, 1.1));
+                        fields.field(middle(&piece), &piece, shows, furrows, tone, kind);
+                    }
+                }
+                if luck.chance(0.45) {
+                    grove(&mut standing, corners[0], 0.07, 5, &[1, 1, 3, 0], &mut luck, clear);
+                }
+                if luck.chance(0.22) {
+                    let (a, b) = (corners[1 % corners.len()], corners[2 % corners.len()]);
+                    let count = (length(sub(b, a)) / 0.1) as usize;
+                    let kind = luck.pick(&[0, 1, 1]);
+                    for k in 0..count {
+                        let at = lerp(a, b, (k as f32 + 0.5) / count as f32);
+                        if clear(at) {
+                            standing.tree(at, luck.range(0.7, 0.95), kind, luck.unit());
+                        }
+                    }
                 }
             }
         }
@@ -1610,11 +1981,11 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
     {
         let earth = rgb(0.6, 0.51, 0.37);
         let cell = 0.2;
-        let edge = half + 0.6;
+        let edge = half + 0.9;
         let mut s = -edge;
         while s < edge {
             let (a, b) = (s, (s + cell).min(edge));
-            let levels = |s: f32| -> [(f32, f32, f32); 6] {
+            let levels = |s: f32| -> [(f32, f32, f32); 7] {
                 let w = wall_line(s.clamp(-reach, reach));
                 let d = depth(s);
                 let ends = 1.0 - smoothstep(reach + 0.08, edge, s.abs());
@@ -1624,12 +1995,13 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
                     (0.3 * w, ends, green(0.3 * w)),
                     (0.6 * w, ends, green(0.6 * w)),
                     (0.85 * w, ends, green(0.85 * w)),
-                    (w + 0.08, ends, 0.75),
-                    (w + 0.4, 0.0, 0.7),
+                    (w + 0.08, ends, 0.72),
+                    (w + 0.55, ends * 0.9, 0.8),
+                    (w + 1.0, 0.0, 0.85),
                 ]
             };
             let (la, lb) = (levels(a), levels(b));
-            for k in 0..5 {
+            for k in 0..6 {
                 let corners =
                     [frame.at(a, la[k].0), frame.at(b, lb[k].0), frame.at(b, lb[k + 1].0), frame.at(a, la[k + 1].0)];
                 let marks =
@@ -1802,8 +2174,8 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
             Kind::Friary => town.friary(&mut standing, &mut soil, *b, &mut rng),
         }
     }
-    // Trees where the town has left room: gardens and orchards inside the walls.
-    for _ in 0..(40.0 * half) as usize {
+    // Trees in clumps where the town has left room: gardens and orchards inside the walls.
+    for _ in 0..(26.0 * half) as usize {
         let (s, t) = (rng.range(-reach, reach), rng.range(0.3, deep * 1.6));
         let taken = blocks
             .iter()
@@ -1813,7 +2185,53 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
             || (s > arsenal.0 - 0.1 && s < arsenal.1 + 0.1 && t < 0.6);
         let p = frame.at(s, t);
         if !taken && t < wall_line(s) - 0.14 && outside(p) < -0.14 && buildable(p) {
-            standing.tree(p, rng.range(0.65, 1.0), rng.pick(&[0, 1, 1, 2]), rng.unit());
+            let count = rng.pick(&[2, 3, 4]);
+            grove(&mut standing, p, 0.05, count, &[0, 1, 1, 2], &mut rng, |_| true);
+        }
+    }
+
+    // The suburbs: the town has outgrown its walls. Rows of lower houses stand outside them, thick by the gates
+    // and along the roads and thinner between, on lanes of trodden earth, with gardens behind.
+    {
+        let lane = rgb(0.66, 0.57, 0.42);
+        for row in 0..2 {
+            let mut s = -reach + 0.35 + rng.range(0.0, 0.3);
+            while s < reach - 0.75 {
+                let width = rng.range(0.34, 0.66);
+                let gate = radials.iter().map(|r| (s + width / 2.0 - r).abs()).fold(f32::MAX, f32::min);
+                let likely = (1.0 - 0.36 * gate - 0.3 * row as f32).clamp(0.12, 0.95);
+                let wall = wall_line(s).max(wall_line(s + width / 2.0)).max(wall_line(s + width));
+                let t0 = wall + 0.3 + row as f32 * 0.36 + rng.range(0.0, 0.05);
+                let t1 = t0 + rng.range(0.2, 0.28);
+                let free = (0..9).all(|k| {
+                    let p = frame.at(
+                        s - 0.04 + (width + 0.08) * (k % 3) as f32 / 2.0,
+                        t0 - 0.04 + (t1 - t0 + 0.08) * (k / 3) as f32 / 2.0,
+                    );
+                    buildable(p) && outside(p) > 0.2 && roads.iter().all(|road| away(road, p) > 0.075)
+                });
+                if free && rng.chance(likely) {
+                    soil.lay(&town.quad(s - 0.04, s + width + 0.04, t0 - 0.04, t1 + 0.04), &[[1.0, 0.0]], lane, ROAD);
+                    let mid = (t0 + t1) / 2.0;
+                    terrace(&mut standing, &mut rng, (s, s + width), (t0, mid));
+                    if rng.chance(0.55) {
+                        terrace(&mut standing, &mut rng, (s, s + width), (t1, mid));
+                    } else {
+                        let garden = town.quad(s, s + width, mid + 0.01, t1);
+                        soil.lay(&garden, &[[1.0, 0.0]], shade(rgb(0.4, 0.46, 0.25), rng.range(0.85, 1.1)), GRASS);
+                        grove(
+                            &mut standing,
+                            lerp(garden[2], garden[3], rng.range(0.2, 0.8)),
+                            0.05,
+                            3,
+                            &[1, 1, 3],
+                            &mut rng,
+                            |_| true,
+                        );
+                    }
+                }
+                s += width + rng.range(0.08, 0.3);
+            }
         }
     }
 
@@ -1829,17 +2247,16 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
         }
     }
 
-    // The walls: a great tower at every turn, the curtain between them, a gatehouse where a street leaves.
-    let on_land = |p: P2| ground.shore(p) > 0.05;
-    let mut gates: Vec<(P2, P2)> = Vec::new();
+    // The walls: a great tower at every turn, the curtain between them, a gatehouse where a street leaves. They
+    // come down to the sea at both ends, where a great round tower stands in the shallows.
     {
-        let center = frame.at(0.0, 0.3);
+        let stands = |p: P2| ground.shore(p) > -0.2;
         for i in 0..nodes.len() {
             let p = nodes[i].at;
-            if !on_land(p) {
+            if !stands(p) {
                 continue;
             }
-            let next = nodes.get(i + 1).filter(|n| on_land(n.at));
+            let next = nodes.get(i + 1).filter(|n| stands(n.at));
             let along = match (next, i) {
                 (Some(n), _) => unit(sub(n.at, p)),
                 (None, 0) => [1.0, 0.0],
@@ -1860,32 +2277,93 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
             let Some(next) = next else { continue };
             if nodes[i].gate {
                 gatehouse(&mut standing, p, next.at, 0.4, stone, Some(town.tiles));
-                let mid = lerp(p, next.at, 0.5);
-                let out = turn(along);
-                gates.push((mid, if dot(out, sub(mid, center)) > 0.0 { out } else { mul(out, -1.0) }));
             } else {
                 standing.curtain(p, next.at, 0.3, 0.09, stone);
             }
         }
     }
 
-    // The harbor. Its quay along the true shore, in short stretches, each level on the water.
-    let quay_half = 0.78 * half;
+    // The harbor (after Genoa's own: its old mole on the rocks with a tower at its head to mark the entrance, the
+    // great light across the bay, the landing piers by the palace that the 15th century rebuilt in stone, the
+    // arsenal's basin behind its own breakwater). Two moles run out from the walls' ends, where the sea towers
+    // stand, and around the bay toward each other: the longer one past the middle, the shorter inside it, so the
+    // mouth between their heads is out of the swell. Stone below, a parapet toward the sea, the great light at
+    // the longer one's head and a tower at the other's.
+    let in_water = |p: P2| ground.shore(p) < -0.06;
+    let basin = (0.62 * half).clamp(1.2, 2.2);
+    let span = reach + 0.16;
+    let colors = rgb(0.74, 0.14, 0.12);
+    let arm = |hand: f32, far: f32, sweep: f32| -> Vec<P2> {
+        let root = if hand < 0.0 { nodes[0].at } else { nodes[nodes.len() - 1].at };
+        let at = |angle: f32| frame.at(hand * span * angle.cos(), -far * angle.sin());
+        let shift = sub(root, at(0.0));
+        let count = (sweep * 14.0) as usize;
+        let mut path = vec![root];
+        for k in 1..=count {
+            let f = k as f32 / count as f32;
+            let p = add(at(sweep * f), mul(shift, (1.0 - f).powi(2)));
+            if k > 2 && !in_water(p) {
+                break;
+            }
+            path.push(p);
+        }
+        path
+    };
+    let outer = arm(blunt, basin, 1.72);
+    let inner = arm(-blunt, basin * 0.7, 1.15);
+    let sheltered: Vec<P2> = outer.iter().chain(inner.iter().rev()).copied().collect();
+    {
+        let middle_of = frame.at(0.0, -0.45 * basin);
+        let rubble = rgb(0.56, 0.5, 0.41);
+        for path in [&outer, &inner] {
+            for pair in path.windows(2) {
+                let along = mul(unit(sub(pair[1], pair[0])), 0.012);
+                let (p, q) = (sub(pair[0], along), add(pair[1], along));
+                let across = unit(turn(sub(q, p)));
+                let foot = lerp(p, q, 0.5);
+                let sea = if dot(across, sub(foot, middle_of)) > 0.0 { across } else { mul(across, -1.0) };
+                let band = |near: f32, far: f32| {
+                    [add(p, mul(sea, near)), add(q, mul(sea, near)), add(q, mul(sea, far)), add(p, mul(sea, far))]
+                };
+                standing.prism(foot, &band(-0.1, 0.11), -0.03, 0.012, rubble, STONE);
+                standing.prism(foot, &band(-0.06, 0.06), -0.03, 0.045, pale_stone, STONE);
+                standing.prism(foot, &band(0.035, 0.06), 0.045, 0.08, shade(pale_stone, 0.95), STONE);
+            }
+        }
+        if outer.len() > 5 {
+            let head = outer[outer.len() - 1];
+            standing.prism(head, &ngon(head, 0.13, 10, 0.0), -0.03, 0.05, pale_stone, STONE);
+            standing.great_tower(head, 0.075, 4, 0.3, 0.46, pale_stone, None);
+            let upper = ngon(head, 0.048, 4, 0.3);
+            standing.walls(head, &upper, 0.46, 0.78 + 0.028, pale_stone, BATTLEMENT, (0.028, 0.32, 0.0), 0.9);
+            standing.top(head, &upper, 0.78, shade(pale_stone, 0.8), STONE);
+            standing.dome(head, head, 0.03, 6, 0.0, 0.78, 0.05, rgb(0.4, 0.55, 0.46), LEAD);
+        }
+        if inner.len() > 4 {
+            let head = inner[inner.len() - 1];
+            standing.prism(head, &ngon(head, 0.1, 10, 0.0), -0.03, 0.05, pale_stone, STONE);
+            standing.tower(&ngon(head, 0.05, 8, 0.0), 0.3, pale_stone, Some((0.07, town.tiles)));
+        }
+    }
+    // The quay along the true shore from wall to wall, in short stretches, each level on the water.
     {
         let step = 0.1;
-        let mut s = -quay_half;
-        while s < quay_half {
+        let mut s = -reach + 0.1;
+        while s < reach - 0.1 {
             let (p, q) = (frame.shore(s), frame.shore(s + step));
             let (np, nq) = (unit(ground.inland(p)), unit(ground.inland(q)));
-            let stretch =
-                [sub(p, mul(np, 0.035)), sub(q, mul(nq, 0.035)), add(q, mul(nq, 0.07)), add(p, mul(np, 0.07))];
+            let stretch = [sub(p, mul(np, 0.04)), sub(q, mul(nq, 0.04)), add(q, mul(nq, 0.09)), add(p, mul(np, 0.09))];
             let foot = lerp(p, q, 0.5);
             standing.walls(foot, &stretch, -0.03, 0.014, pale_stone, STONE, (BAY, STOREY, 0.0), 0.7);
             standing.top(foot, &stretch, 0.014, pale_stone, STONE);
             s += step;
         }
+        for _ in 0..(3.0 * half) as usize {
+            let at = frame.shore(rng.range(-0.8 * half, 0.8 * half));
+            cargo(&mut standing, add(at, mul(unit(ground.inland(at)), 0.045)), 0.014, &mut rng);
+        }
     }
-    // A pier (or a mole): a bank along `path`, `width` wide, standing `high` over the water.
+    // A bank along `path`, `width` wide, standing `high` over the water.
     let bank = |standing: &mut Geometry, path: &[P2], width: f32, high: f32, color: Rgb, material: f32| {
         for pair in path.windows(2) {
             let (p, q) = (pair[0], pair[1]);
@@ -1896,162 +2374,192 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
             standing.top(foot, &stretch, high, color, material);
         }
     };
-    let in_water = |p: P2| ground.shore(p) < -0.06;
-    let mut berths: Vec<(P2, P2)> = Vec::new();
-    let piers = 3 + (half * 1.2) as usize;
-    for k in 0..piers {
-        let s = -quay_half * 0.55 + (k as f32 + 0.5) / piers as f32 * quay_half * 1.25;
-        let from = frame.shore(s);
-        let out = mul(unit(ground.inland(from)), -1.0);
-        let reach = rng.range(0.42, 0.62);
-        let end = add(from, mul(out, reach));
-        if !in_water(end) || !in_water(lerp(from, end, 0.5)) {
-            continue;
-        }
-        bank(&mut standing, &[from, end], 0.06, 0.012, rgb(0.52, 0.4, 0.29), WOOD);
-        berths.push((lerp(from, end, 0.62), out));
-    }
-    // The mole: out from the town's end and around the roadstead, with the harbor light at its head.
+    // The landing piers: stone ones in the middle of the waterfront, with goods set down on them, a crane at the
+    // root of every other one and galleys alongside; a timber jetty on piles toward each end, for the boats.
+    let mut berths: Vec<[P2; 2]> = Vec::new();
     {
-        let from = frame.shore(-quay_half * 0.98);
-        let mut way = mul(unit(ground.inland(from)), -1.0);
-        let around = unit(sub(frame.shore(0.0), from));
-        let mut path = vec![from];
-        let mut p = from;
-        for k in 0..28 {
-            // Out to sea first, then bending along the shore.
-            let bend = (k as f32 / 28.0 - 0.25).clamp(0.0, 1.0);
-            way = unit(lerp(way, around, 0.06 + 0.1 * bend));
-            p = add(p, mul(way, 0.07));
-            if k > 2 && !in_water(p) {
+        let count = 3 + half as usize;
+        let (first, last) = (-0.72 * half, arsenal.0 - 0.3);
+        for k in 0..count {
+            let s = first + (last - first) * (k as f32 + 0.5) / count as f32 + rng.range(-0.08, 0.08);
+            let from = frame.shore(s);
+            let out = mul(unit(ground.inland(from)), -1.0);
+            let side = turn(out);
+            let end = add(from, mul(out, rng.range(0.5, 0.72).min(basin * 0.62)));
+            if !in_water(end) || !in_water(lerp(from, end, 0.5)) {
+                continue;
+            }
+            berths.push([from, end]);
+            if k > 0 && k + 1 < count {
+                bank(&mut standing, &[from, end], 0.085, 0.032, pale_stone, STONE);
+                let steps = ngon(add(end, mul(out, 0.03)), 0.06, 4, PI / 4.0 + out[1].atan2(out[0]));
+                standing.prism(end, &steps, -0.03, 0.016, shade(pale_stone, 0.9), STONE);
+                for f in [0.3, 0.62] {
+                    if rng.chance(0.7) {
+                        cargo(&mut standing, lerp(from, end, f), 0.032, &mut rng);
+                    }
+                }
+                if k % 2 == 1 {
+                    crane(&mut standing, add(from, add(mul(side, 0.1), mul(out, -0.035))), out);
+                }
+                for hand in [-1.0, 1.0] {
+                    let at = add(lerp(from, end, 0.58), mul(side, hand * 0.1));
+                    if rng.chance(0.7) && in_water(at) {
+                        galley(
+                            &mut standing,
+                            at,
+                            mul(out, rng.pick(&[-1.0, 1.0])),
+                            0.36,
+                            false,
+                            false,
+                            colors,
+                            &mut rng,
+                        );
+                    }
+                }
+            } else {
+                let wood = rgb(0.5, 0.39, 0.27);
+                let half_wide = mul(side, 0.026);
+                let deck = [sub(from, half_wide), sub(end, half_wide), add(end, half_wide), add(from, half_wide)];
+                let foot = lerp(from, end, 0.5);
+                standing.walls(foot, &deck, 0.018, 0.03, wood, WOOD, (BAY, STOREY, 0.0), 0.8);
+                standing.top(foot, &deck, 0.03, wood, WOOD);
+                let piles = (length(sub(end, from)) / 0.08) as usize;
+                for pile in 0..=piles {
+                    let at = lerp(from, end, pile as f32 / piles.max(1) as f32);
+                    for hand in [-1.0, 1.0] {
+                        let post = ngon(add(at, mul(side, hand * 0.026)), 0.007, 4, 0.0);
+                        standing.prism(foot, &post, -0.03, 0.038, rgb(0.3, 0.23, 0.17), WOOD);
+                    }
+                }
+                for hand in [-1.0, 1.0] {
+                    let at = add(lerp(from, end, rng.range(0.4, 0.8)), mul(side, hand * 0.06));
+                    if in_water(at) {
+                        boat(&mut standing, at, out, rng.range(0.1, 0.14), Some(false), &mut rng);
+                    }
+                }
+            }
+        }
+    }
+    // The arsenal's basin: stone banks out from the shore before its sheds and across, a narrow way in between
+    // two small towers, the galleys laid up inside.
+    {
+        let (a, b) = (arsenal.0 - 0.05, arsenal.1 + 0.05);
+        let (pa, pb) = (frame.shore(a), frame.shore(b));
+        let out = mul(unit(ground.inland(frame.shore((a + b) / 2.0))), -1.0);
+        let (qa, qb) = (add(pa, mul(out, 0.5)), add(pb, mul(out, 0.5)));
+        if in_water(qa) && in_water(qb) && in_water(lerp(qa, qb, 0.5)) {
+            let (ma, mb) = (lerp(qa, qb, 0.36), lerp(qa, qb, 0.64));
+            for path in [[pa, qa], [pb, qb], [qa, ma], [mb, qb]] {
+                bank(&mut standing, &path, 0.06, 0.03, pale_stone, STONE);
+                berths.push(path);
+            }
+            for at in [ma, mb] {
+                standing.tower(&ngon(at, 0.036, 8, 0.0), 0.13, pale_stone, None);
+            }
+            for k in 0..3 {
+                let at = add(frame.shore(a + (b - a) * (k as f32 + 0.5) / 3.0), mul(out, 0.25));
+                if in_water(at) {
+                    galley(&mut standing, at, out, 0.3, false, false, colors, &mut rng);
+                }
+            }
+        }
+    }
+    // The ships. In the basin, carracks at anchor, their sails furled, all lying to the same wind; boats along
+    // the quay; outside the mouth a carrack coming in under sail, a galley going out under oars, and fishing
+    // boats.
+    {
+        let clear = |p: P2, margin: f32| {
+            in_water(p)
+                && within(&sheltered, p)
+                && away(&outer, p) > margin
+                && away(&inner, p) > margin
+                && berths.iter().all(|pier| away(pier, p) > margin)
+        };
+        let wind = rng.range(0.0, TAU);
+        let anchored = 3 + half as usize;
+        let mut riding: Vec<P2> = Vec::new();
+        for _ in 0..anchored * 12 {
+            if riding.len() >= anchored {
                 break;
             }
-            path.push(p);
+            let at = frame.at(rng.range(-0.7 * span, 0.7 * span), -rng.range(0.6, basin - 0.2));
+            if clear(at, 0.32) && ground.shore(at) < -0.5 && riding.iter().all(|r| length(sub(*r, at)) > 0.6) {
+                riding.push(at);
+                let lying = wind + rng.range(-0.2, 0.2);
+                carrack(&mut standing, at, [lying.cos(), lying.sin()], rng.range(0.34, 0.44), false, colors, &mut rng);
+            }
         }
-        if path.len() > 6 {
-            bank(&mut standing, &path, 0.085, 0.03, pale_stone, STONE);
-            let head = path[path.len() - 1];
-            standing.tower(&ngon(head, 0.07, 8, 0.0), 0.2, pale_stone, None);
-            standing.tower(&ngon(head, 0.045, 8, 0.0), 0.36, pale_stone, Some((0.06, town.tiles)));
+        for _ in 0..(8.0 + 5.0 * half) as usize {
+            let s = rng.range(-0.85 * half, 0.85 * half);
+            let shore = frame.shore(s);
+            let at = add(shore, mul(unit(ground.inland(shore)), -rng.range(0.08, 0.3)));
+            if clear(at, 0.09) && riding.iter().all(|r| length(sub(*r, at)) > 0.3) {
+                let lying = turn(frame.inland(s));
+                let way = unit(add(lying, [rng.range(-0.3, 0.3), rng.range(-0.3, 0.3)]));
+                boat(&mut standing, at, way, rng.range(0.09, 0.13), rng.pick(&[None, None, Some(false)]), &mut rng);
+            }
         }
-    }
-    // The great light on the point at the town's other end.
-    {
-        let at = add(frame.shore(quay_half + 0.25), mul(unit(ground.inland(frame.shore(quay_half + 0.25))), 0.12));
-        if on_land(at) {
-            standing.tower(&ngon(at, 0.085, 4, 0.3), 0.36, pale_stone, None);
-            standing.tower(&ngon(at, 0.058, 4, 0.3), 0.66, pale_stone, None);
-            standing.tower(&ngon(at, 0.03, 8, 0.0), 0.74, pale_stone, Some((0.05, town.tiles)));
-        }
-    }
-    // The ships: galleys at the piers, carracks at anchor in the roadstead, boats along the quay.
-    for (at, out) in &berths {
-        let beside = add(*at, mul(turn(*out), 0.075));
-        if in_water(beside) {
-            ship(&mut standing, beside, *out, 0.34, false, &mut rng);
-        }
-    }
-    let anchored = 4 + (half * 1.5) as usize;
-    let mut riding: Vec<P2> = Vec::new();
-    for _ in 0..anchored * 6 {
-        if riding.len() >= anchored {
-            break;
-        }
-        let s = rng.range(-quay_half * 0.7, quay_half * 0.9);
-        let at = add(frame.shore(s), mul(unit(ground.inland(frame.shore(s))), -rng.range(0.75, 1.5)));
-        if ground.shore(at) < -0.5 && riding.iter().all(|r| length(sub(*r, at)) > 0.45) {
-            riding.push(at);
-            let way = unit(add(turn(frame.inland(s)), [rng.range(-0.4, 0.4), rng.range(-0.4, 0.4)]));
-            ship(&mut standing, at, way, rng.range(0.3, 0.4), true, &mut rng);
-        }
-    }
-    for _ in 0..anchored * 2 {
-        let s = rng.range(-quay_half * 0.8, quay_half * 0.8);
-        let at = add(frame.shore(s), mul(unit(ground.inland(frame.shore(s))), -rng.range(0.1, 0.3)));
-        if in_water(at) {
-            let way = unit([rng.range(-1.0, 1.0), rng.range(-1.0, 1.0)]);
-            ship(&mut standing, at, way, rng.range(0.09, 0.13), false, &mut rng);
+        if outer.len() > 5 && inner.len() > 4 {
+            let mouth = lerp(outer[outer.len() - 1], inner[inner.len() - 1], 0.5);
+            let seaward = unit(sub(mouth, frame.at(0.0, -0.3 * basin)));
+            let coming = add(mouth, add(mul(seaward, 0.95), mul(turn(seaward), 0.25)));
+            if ground.shore(coming) < -0.5 {
+                carrack(&mut standing, coming, unit(sub(mouth, coming)), 0.42, true, colors, &mut rng);
+            }
+            let going = add(mouth, add(mul(seaward, 0.35), mul(turn(seaward), -0.12)));
+            if ground.shore(going) < -0.3 {
+                galley(&mut standing, going, seaward, 0.36, true, false, colors, &mut rng);
+            }
+            for _ in 0..4 {
+                let at = add(mouth, [rng.range(-1.6, 1.6), rng.range(-1.6, 1.6)]);
+                if ground.shore(at) < -0.4
+                    && !within(&sheltered, at)
+                    && away(&outer, at) > 0.3
+                    && away(&inner, at) > 0.3
+                {
+                    let heading = rng.range(0.0, TAU);
+                    boat(
+                        &mut standing,
+                        at,
+                        [heading.cos(), heading.sin()],
+                        rng.range(0.12, 0.16),
+                        Some(true),
+                        &mut rng,
+                    );
+                }
+            }
         }
     }
 
-    // The country: the villages; a road from each gate to the nearest village not yet reached (or out into the
-    // fields), houses along it by the gate and cypresses farther out; windmills on the rises.
-    let center = frame.at(0.0, 0.3);
+    // The country: the villages; the roads laid over the ground, the gates' wider than the lanes; a mill or two
+    // on the rises.
     for v in &villages {
         village(&mut standing, &mut soil, ground, site, *v, unit(sub(*v, center)), &mut rng);
     }
-    let mut reached: Vec<usize> = Vec::new();
-    for (from, out) in &gates {
-        let goal = (0..villages.len())
-            .filter(|k| !reached.contains(k))
-            .min_by(|a, b| length(sub(villages[*a], *from)).total_cmp(&length(sub(villages[*b], *from))));
-        // Where the village's street begins.
-        let end = goal.map(|k| sub(villages[k], mul(unit(sub(villages[k], center)), 0.42)));
-        let mut path = vec![sub(*from, mul(*out, 0.1))];
-        let mut p = *from;
-        let mut way = *out;
-        for k in 0..if end.is_some() { 80 } else { 22 } {
-            let pull = match end {
-                Some(e) => mul(unit(sub(e, p)), 0.2 + 0.012 * k as f32),
-                None => [0.0, 0.0],
-            };
-            way = unit(add(add(way, pull), [rng.range(-0.12, 0.12), rng.range(-0.12, 0.12)]));
-            p = add(p, mul(way, 0.09));
-            if !ground.buildable(site, p, 0.1) {
-                break;
-            }
-            path.push(p);
-            if let (Some(e), Some(k)) = (end, goal)
-                && length(sub(e, p)) < 0.14
-            {
-                path.push(e);
-                reached.push(k);
-                break;
-            }
-            let side = turn(way);
-            if (2..9).contains(&k) {
-                for hand in [-1.0, 1.0] {
-                    if rng.chance(0.6) {
-                        let at = add(p, mul(side, hand * 0.11));
-                        let (u, v) = (mul(way, 0.06), mul(side, 0.045));
-                        let outline = [
-                            sub(sub(at, u), mul(v, hand)),
-                            sub(add(at, u), mul(v, hand)),
-                            add(add(at, u), mul(v, hand)),
-                            add(sub(at, u), mul(v, hand)),
-                        ];
-                        if outline.iter().all(|q| ground.buildable(site, *q, 0.12) && outside(*q) > 0.16) {
-                            let plaster = shade(rgb_of(rng.pick(&PLASTERS)), rng.range(0.85, 1.0));
-                            let tiles = rgb_of(rng.pick(&TILES));
-                            standing.hall(&outline, STOREY * 2.0, plaster, PLASTER, STOREY, tiles, false);
-                        }
-                    }
-                }
-            } else if k >= 9 && rng.chance(0.4) {
-                standing.tree(add(p, mul(side, rng.pick(&[-0.08, 0.08]))), rng.range(0.7, 1.0), 0, rng.unit());
-            }
-        }
-        let dust = rgb(0.7, 0.6, 0.44);
-        for pair in path.windows(2) {
-            let side = mul(unit(turn(sub(pair[1], pair[0]))), 0.03);
+    for (k, road) in roads.iter().enumerate() {
+        let wide = if k < gates.len() { 0.03 } else { 0.02 };
+        for pair in road.windows(2) {
+            let side = mul(unit(turn(sub(pair[1], pair[0]))), wide);
             let corners = [sub(pair[0], side), sub(pair[1], side), add(pair[1], side), add(pair[0], side)];
-            soil.lay(&corners, &[[1.0, 0.0]], dust, ROAD);
+            soil.lay(&corners, &[[1.0, 0.0]], rgb(0.7, 0.6, 0.44), ROAD);
         }
     }
     let mut mills: Vec<P2> = Vec::new();
     for _ in 0..60 {
-        if mills.len() >= 2 + (size / 6.0) as usize {
+        if mills.len() > (size / 8.0) as usize {
             break;
         }
-        let p = frame.at(rng.range(-(half + 1.0), half + 1.0), rng.range(0.4, deep + 1.3));
+        let p = frame.at(rng.range(-(half + 1.2), half + 1.2), rng.range(0.4, deep + 1.8));
         let around =
             [[0.3, 0.0], [-0.3, 0.0], [0.0, 0.3], [0.0, -0.3]].iter().map(|o| ground.metres(add(p, *o))).sum::<f32>()
                 / 4.0;
-        if (0.35..1.2).contains(&outside(p))
+        if (0.8..1.6).contains(&outside(p))
             && ground.buildable(site, p, 0.2)
             && ground.metres(p) >= around
             && mills.iter().all(|m| length(sub(*m, p)) > 0.6)
-            && villages.iter().all(|v| length(sub(*v, p)) > 0.6)
+            && villages.iter().all(|v| length(sub(*v, p)) > 0.7)
+            && roads.iter().all(|road| away(road, p) > 0.1)
         {
             mills.push(p);
             windmill(&mut standing, p, unit([rng.range(-1.0, 1.0), rng.range(-1.0, 1.0)]));
@@ -2077,73 +2585,330 @@ fn rgb_of(c: (f32, f32, f32)) -> Rgb {
     rgb(c.0, c.1, c.2)
 }
 
-/// A ship at `at`, heading `way`, `long` from stem to stern: a carrack (round, with castles, square sails on her
-/// masts) or a galley (long and low under one lateen sail); the small ones are boats with a single sail.
-fn ship(out: &mut Geometry, at: P2, way: P2, long: f32, carrack: bool, rng: &mut Rng) {
-    let side = turn(way);
-    let beam = if carrack { long * 0.3 } else { long * 0.16 };
-    let place = |a: f32, b: f32| add(at, add(mul(way, a * long), mul(side, b * beam)));
-    let wood = shade(rgb(0.36, 0.26, 0.18), rng.range(0.85, 1.15));
-    let free = if carrack { long * 0.16 } else { long * 0.07 };
-    // The hull: pointed at the bow, rounded at the stern.
-    let hull = [
-        place(0.5, 0.0),
-        place(0.28, 0.5),
-        place(-0.3, 0.5),
-        place(-0.5, 0.25),
-        place(-0.5, -0.25),
-        place(-0.3, -0.5),
-        place(0.28, -0.5),
-    ];
-    out.walls(at, &hull, -0.01, free, wood, WOOD, (BAY, STOREY, 0.0), 0.6);
-    out.top(at, &hull, free * 0.8, shade(rgb(0.6, 0.5, 0.36), 0.9), PLAIN);
-    let sail = rgb(0.9, 0.86, 0.74);
-    let mast = |out: &mut Geometry, a: f32, tall: f32| {
-        let pole = ngon(place(a, 0.0), long * 0.012, 4, 0.0);
-        out.walls(at, &pole, free * 0.8, tall, rgb(0.3, 0.22, 0.15), PLAIN, (BAY, STOREY, 0.0), 1.0);
-    };
-    if carrack {
-        // Castles fore and aft.
-        for (from, to, high) in [(0.26, 0.46, 1.5), (-0.5, -0.24, 1.9)] {
-            let deck = [place(to, 0.3), place(from, 0.42), place(from, -0.42), place(to, -0.3)];
-            out.walls(at, &deck, free * 0.8, free * high, wood, PLAIN, (BAY, STOREY, 0.0), 0.9);
-            out.top(at, &deck, free * high, shade(rgb(0.6, 0.5, 0.36), 0.9), PLAIN);
-        }
-        // A square sail on the main and the fore mast, bellied before the wind.
-        for (a, tall, wide) in [(0.02, long * 0.95, 1.5), (0.3, long * 0.7, 1.0)] {
-            mast(out, a, tall);
-            let (low, high) = (free * 2.2, tall * 0.92);
-            let yard = |b: f32, y: f32, belly: f32| up(place(a + 0.03 + belly, b * wide), y);
-            out.face(
-                &[yard(-0.9, low, 0.0), yard(0.0, low, 0.07), yard(0.0, high, 0.03), yard(-0.9, high, 0.0)],
-                &[[0.0, 0.0]],
-                at,
-                [way[0], 0.2, way[1]],
-                &[shade(sail, 0.9), sail, sail, shade(sail, 0.85)],
-                PLAIN,
-            );
-            out.face(
-                &[yard(0.0, low, 0.07), yard(0.9, low, 0.0), yard(0.9, high, 0.0), yard(0.0, high, 0.03)],
-                &[[0.0, 0.0]],
-                at,
-                [way[0], 0.2, way[1]],
-                &[sail, shade(sail, 0.8), shade(sail, 0.8), sail],
-                PLAIN,
-            );
-        }
-        mast(out, -0.36, long * 0.5);
-    } else {
-        // One mast and a lateen sail along the hull.
-        mast(out, 0.08, long * 0.7);
-        let (low, high) = (free * 1.6, long * 0.7);
+/// A hull as built: where it floats, the way it heads, and at each of its stations from stern to bow how far
+/// along it is, its half beam there and its gunwale's height.
+struct Hull {
+    at: P2,
+    way: P2,
+    side: P2,
+    stations: Vec<(f32, f32, f32)>,
+}
+
+impl Hull {
+    /// A point of the hull: `along` it from its middle, `across` to one hand, `y` up.
+    fn point(&self, along: f32, across: f32, y: f32) -> P3 {
+        up(add(self.at, add(mul(self.way, along), mul(self.side, across))), y)
+    }
+
+    /// The gunwale at station `k` on one hand, `wide` times as far out, at `y`.
+    fn rail(&self, k: usize, hand: f32, wide: f32, y: f32) -> P3 {
+        let (along, beam, _) = self.stations[k];
+        self.point(along, hand * beam * wide, y)
+    }
+
+    /// A deckhouse (a castle) over the stations `from..=to`, from `low` to `high`, `wide` times the hull's beam.
+    #[allow(clippy::too_many_arguments)]
+    fn castle(&self, out: &mut Geometry, from: usize, to: usize, low: f32, high: f32, wide: f32, wood: Rgb) {
+        let flat = |p: P3| [p[0], p[2]];
+        let mut outline: Vec<P2> = (from..=to).map(|k| flat(self.rail(k, -1.0, wide, 0.0))).collect();
+        outline.extend((from..=to).rev().map(|k| flat(self.rail(k, 1.0, wide, 0.0))));
+        out.walls(self.at, &outline, low, high, wood, WOOD, (BAY, STOREY, 0.0), 0.85);
+        out.top(self.at, &outline, high * 0.94 + low * 0.06, rgb(0.62, 0.52, 0.38), PLAIN);
+    }
+
+    /// A mast `along` the hull, from `low` to `tall`.
+    fn mast(&self, out: &mut Geometry, along: f32, low: f32, tall: f32, thick: f32) {
+        let p = self.point(along, 0.0, 0.0);
+        let pole = ngon([p[0], p[2]], thick, 4, 0.0);
+        out.walls(self.at, &pole, low, tall, rgb(0.3, 0.22, 0.15), PLAIN, (BAY, STOREY, 0.0), 1.0);
+    }
+
+    /// A spar from `a` to `b`, `thick`: a ribbon seen from above and a blade seen from the side.
+    fn spar(&self, out: &mut Geometry, a: P3, b: P3, thick: f32, color: Rgb) {
+        let run = unit([b[0] - a[0], b[2] - a[2]]);
+        let across = mul(turn(run), thick);
+        let shift = |p: P3, by: P2, y: f32| [p[0] + by[0], p[1] + y, p[2] + by[1]];
         out.face(
-            &[up(place(0.42, 0.1), low), up(place(-0.3, 0.25), low * 1.4), up(place(-0.1, 0.1), high)],
+            &[
+                shift(a, across, 0.0),
+                shift(b, across, 0.0),
+                shift(b, mul(across, -1.0), 0.0),
+                shift(a, mul(across, -1.0), 0.0),
+            ],
             &[[0.0, 0.0]],
-            at,
-            [side[0], 0.3, side[1]],
-            &[shade(sail, 0.9), sail, shade(sail, 0.95)],
+            self.at,
+            [0.0, 1.0, 0.0],
+            &[color],
             PLAIN,
         );
+        out.face(
+            &[
+                shift(a, [0.0, 0.0], -thick),
+                shift(b, [0.0, 0.0], -thick),
+                shift(b, [0.0, 0.0], thick),
+                shift(a, [0.0, 0.0], thick),
+            ],
+            &[[0.0, 0.0]],
+            self.at,
+            [across[0], 0.0, across[1]],
+            &[shade(color, 0.85)],
+            PLAIN,
+        );
+    }
+
+    /// A square sail on the mast `along` the hull, its yard `half` wide each way at `high`: set (bellied before
+    /// the wind, down to `low`) or furled on its yard.
+    fn square_sail(&self, out: &mut Geometry, along: f32, half: f32, low: f32, high: f32, set: bool) {
+        let cloth = rgb(0.9, 0.86, 0.74);
+        let yard = rgb(0.3, 0.22, 0.15);
+        let ahead = 0.04 * half + 0.004;
+        self.spar(
+            out,
+            self.point(along + ahead, -half, high),
+            self.point(along + ahead, half, high),
+            0.006 + 0.01 * half,
+            yard,
+        );
+        if !set {
+            let roll = 0.012 + 0.03 * half;
+            self.spar(
+                out,
+                self.point(along + ahead, -half * 0.92, high - roll),
+                self.point(along + ahead, half * 0.92, high - roll),
+                roll * 0.7,
+                cloth,
+            );
+            return;
+        }
+        let belly = half * 0.5;
+        let column = |b: f32, y: f32, full: f32| {
+            let out_by = belly * full * (1.0 - b * b);
+            self.point(along + ahead + out_by, b * half * (0.9 + 0.1 * full), y)
+        };
+        let across = [-1.0f32, -0.4, 0.4, 1.0];
+        let mid = (low + high) / 2.0;
+        for (y0, y1, f0, f1) in [(low, mid, 0.85, 1.0), (mid, high, 1.0, 0.25)] {
+            for (k, pair) in across.windows(2).enumerate() {
+                let tone = [0.86, 1.0, 0.9][k];
+                out.face(
+                    &[
+                        column(pair[0], y0, f0),
+                        column(pair[1], y0, f0),
+                        column(pair[1], y1, f1),
+                        column(pair[0], y1, f1),
+                    ],
+                    &[[0.0, 0.0]],
+                    self.at,
+                    [self.way[0], 0.25, self.way[1]],
+                    &[shade(cloth, tone * 0.93), shade(cloth, tone * 0.93), shade(cloth, tone), shade(cloth, tone)],
+                    PLAIN,
+                );
+            }
+        }
+    }
+
+    /// A lateen sail on the mast `along` the hull: its long yard slanting from low ahead to `high` astern, `long`
+    /// in all; set, or furled on its yard.
+    fn lateen(&self, out: &mut Geometry, along: f32, long: f32, low: f32, high: f32, set: bool) {
+        let cloth = rgb(0.88, 0.83, 0.7);
+        let (fore, aft) =
+            (self.point(along + long * 0.45, 0.02 * long, low), self.point(along - long * 0.5, 0.05 * long, high));
+        self.spar(out, fore, aft, 0.004 + 0.012 * long, rgb(0.3, 0.22, 0.15));
+        if set {
+            let clew = self.point(along - long * 0.42, 0.22 * long, low * 0.9);
+            out.face(
+                &[fore, aft, clew],
+                &[[0.0, 0.0]],
+                self.at,
+                [self.side[0], 0.3, self.side[1]],
+                &[shade(cloth, 0.92), cloth, shade(cloth, 0.84)],
+                PLAIN,
+            );
+        } else {
+            let drop = 0.03 * long + 0.006;
+            let under = |p: P3| [p[0], p[1] - drop, p[2]];
+            self.spar(out, under(fore), under(aft), drop * 0.6, cloth);
+        }
+    }
+
+    /// A pennant streaming from `along` the hull at `y`.
+    fn pennant(&self, out: &mut Geometry, along: f32, y: f32, long: f32, color: Rgb) {
+        out.face(
+            &[
+                self.point(along, 0.0, y),
+                self.point(along, 0.0, y - 0.22 * long),
+                self.point(along - long, 0.3 * long, y - 0.08 * long),
+            ],
+            &[[0.0, 0.0]],
+            self.at,
+            [self.side[0], 0.2, self.side[1]],
+            &[color, color, shade(color, 0.8)],
+            PLAIN,
+        );
+    }
+}
+
+/// A hull floating at `at`, heading `way`: `long`, `beam` across, its sides `free` above the water amidships and
+/// rising toward the bow and the stern by `lift` (bow, stern) times that; `full` is how broad its stern stays.
+/// Tarred below, bare wood above, its deck inside its rails.
+#[allow(clippy::too_many_arguments)]
+fn hull(
+    out: &mut Geometry,
+    at: P2,
+    way: P2,
+    long: f32,
+    beam: f32,
+    free: f32,
+    lift: (f32, f32),
+    full: f32,
+    tone: f32,
+) -> Hull {
+    let count = 8;
+    let stations: Vec<(f32, f32, f32)> = (0..=count)
+        .map(|k| {
+            let x = k as f32 / count as f32 - 0.5;
+            let wide = if x < 0.0 { 1.0 - (1.0 - full) * (-x * 2.0).powi(3) } else { 1.0 - (x * 2.0).powf(2.4) };
+            let rise = if x < 0.0 { lift.1 * (-x * 2.0).powi(2) } else { lift.0 * (x * 2.0).powi(2) };
+            (x * long, 0.5 * beam * wide.max(0.05), free * (1.0 + rise))
+        })
+        .collect();
+    let hull = Hull { at, way, side: turn(way), stations };
+    let (tar, wood) = (rgb(0.15, 0.11, 0.08), shade(rgb(0.42, 0.3, 0.2), tone));
+    let planks = rgb(0.62, 0.52, 0.38);
+    for k in 0..count {
+        let (g0, g1) = (hull.stations[k].2, hull.stations[k + 1].2);
+        let u = |k: usize| hull.stations[k].0 / BAY;
+        for hand in [-1.0f32, 1.0] {
+            out.face(
+                &[
+                    hull.rail(k, hand, 0.7, -0.012),
+                    hull.rail(k + 1, hand, 0.7, -0.012),
+                    hull.rail(k + 1, hand, 1.0, g1),
+                    hull.rail(k, hand, 1.0, g0),
+                ],
+                &[[u(k), 0.0], [u(k + 1), 0.0], [u(k + 1), 1.0], [u(k), 1.0]],
+                at,
+                [hull.side[0] * hand, 0.3, hull.side[1] * hand],
+                &[tar, tar, wood, wood],
+                WOOD,
+            );
+        }
+        out.face(
+            &[
+                hull.rail(k, -1.0, 0.9, g0 * 0.78),
+                hull.rail(k + 1, -1.0, 0.9, g1 * 0.78),
+                hull.rail(k + 1, 1.0, 0.9, g1 * 0.78),
+                hull.rail(k, 1.0, 0.9, g0 * 0.78),
+            ],
+            &[[0.0, 0.0]],
+            at,
+            [0.0, 1.0, 0.0],
+            &[planks],
+            PLAIN,
+        );
+    }
+    let stern = hull.stations[0].2;
+    out.face(
+        &[
+            hull.rail(0, -1.0, 0.7, -0.012),
+            hull.rail(0, 1.0, 0.7, -0.012),
+            hull.rail(0, 1.0, 1.0, stern),
+            hull.rail(0, -1.0, 1.0, stern),
+        ],
+        &[[0.0, 0.0], [3.0, 0.0], [3.0, 1.0], [0.0, 1.0]],
+        at,
+        [-way[0], 0.2, -way[1]],
+        &[tar, tar, wood, wood],
+        WOOD,
+    );
+    hull
+}
+
+/// A carrack: a round ship with castles fore and aft, three masts (square sails on the fore and the main, with a
+/// top on the main; a lateen on the mizzen), a bowsprit and her colors; under sail, or at anchor with her sails
+/// furled on their yards.
+fn carrack(out: &mut Geometry, at: P2, way: P2, long: f32, set: bool, colors: Rgb, rng: &mut Rng) {
+    let free = long * 0.12;
+    let ship = hull(out, at, way, long, long * 0.3, free, (0.55, 0.75), 0.62, rng.range(0.85, 1.15));
+    let wood = shade(rgb(0.4, 0.29, 0.2), rng.range(0.9, 1.1));
+    let aft = ship.stations[0].2;
+    ship.castle(out, 0, 3, free * 0.78, aft + long * 0.05, 1.0, wood);
+    ship.castle(out, 0, 2, aft + long * 0.05, aft + long * 0.1, 0.92, wood);
+    let bow = ship.stations[7].2;
+    ship.castle(out, 6, 8, bow * 0.8, bow + long * 0.06, 1.25, wood);
+    ship.mast(out, long * 0.03, free * 0.78, long * 0.95, long * 0.013);
+    ship.mast(out, long * 0.3, bow, long * 0.62, long * 0.01);
+    ship.mast(out, -long * 0.34, aft, long * 0.56, long * 0.009);
+    ship.square_sail(out, long * 0.03, long * 0.27, long * 0.3, long * 0.78, set);
+    ship.square_sail(out, long * 0.3, long * 0.17, long * 0.27, long * 0.53, set);
+    ship.lateen(out, -long * 0.34, long * 0.42, long * 0.26, long * 0.52, set);
+    // The top on the main mast, the bowsprit, and her colors.
+    let top = ship.point(long * 0.03, 0.0, 0.0);
+    out.prism(at, &ngon([top[0], top[2]], long * 0.032, 6, 0.0), long * 0.82, long * 0.86, wood, WOOD);
+    ship.spar(
+        out,
+        ship.point(long * 0.46, 0.0, bow),
+        ship.point(long * 0.7, 0.0, bow + long * 0.13),
+        long * 0.008,
+        rgb(0.3, 0.22, 0.15),
+    );
+    ship.pennant(out, long * 0.03, long * 0.97, long * 0.16, colors);
+    ship.pennant(out, -long * 0.34, long * 0.58, long * 0.1, rgb(0.9, 0.87, 0.78));
+}
+
+/// A galley: long, low and narrow, a spur at her bow, an awning over her stern, one mast with a lateen sail (set,
+/// or furled on its long yard), her oars out if she is under way.
+#[allow(clippy::too_many_arguments)]
+fn galley(out: &mut Geometry, at: P2, way: P2, long: f32, oars: bool, set: bool, colors: Rgb, rng: &mut Rng) {
+    let free = long * 0.055;
+    let ship = hull(out, at, way, long, long * 0.15, free, (0.5, 1.3), 0.5, rng.range(0.85, 1.15));
+    let rail = ship.stations[8].2;
+    ship.spar(
+        out,
+        ship.point(long * 0.48, 0.0, rail),
+        ship.point(long * 0.62, 0.0, rail * 0.7),
+        long * 0.006,
+        rgb(0.3, 0.22, 0.15),
+    );
+    // The awning over the stern: cloth over a ridge.
+    let (a, b) = (1usize, 2usize);
+    let high = ship.stations[0].2 + long * 0.035;
+    let ridge = |k: usize| ship.point(ship.stations[k].0, 0.0, high + long * 0.03);
+    for hand in [-1.0f32, 1.0] {
+        out.face(
+            &[ship.rail(a - 1, hand, 1.0, high), ship.rail(b, hand, 1.0, high), ridge(b), ridge(a - 1)],
+            &[[0.0, 0.0]],
+            at,
+            [ship.side[0] * hand, 1.0, ship.side[1] * hand],
+            &[shade(colors, 0.8), shade(colors, 0.8), colors, colors],
+            PLAIN,
+        );
+    }
+    ship.mast(out, long * 0.1, free * 0.78, long * 0.46, long * 0.008);
+    ship.lateen(out, long * 0.1, long * 0.7, long * 0.14, long * 0.5, set);
+    ship.pennant(out, long * 0.1, long * 0.48, long * 0.1, colors);
+    if oars {
+        let blade = rgb(0.6, 0.5, 0.36);
+        for k in 0..11 {
+            let along = long * (-0.28 + 0.056 * k as f32);
+            for hand in [-1.0f32, 1.0] {
+                let (inboard, outboard) = (
+                    ship.point(along, hand * long * 0.07, free),
+                    ship.point(along - long * 0.03, hand * long * 0.2, -0.004),
+                );
+                ship.spar(out, inboard, outboard, long * 0.004, blade);
+            }
+        }
+    }
+}
+
+/// A boat: open, with one short mast if she has a `sail` (set if true, furled if false).
+fn boat(out: &mut Geometry, at: P2, way: P2, long: f32, sail: Option<bool>, rng: &mut Rng) {
+    let free = long * 0.1;
+    let ship = hull(out, at, way, long, long * 0.34, free, (0.5, 0.25), 0.72, rng.range(0.8, 1.2));
+    if let Some(set) = sail {
+        ship.mast(out, long * 0.08, free * 0.78, long * 0.62, long * 0.012);
+        ship.lateen(out, long * 0.08, long * 0.85, long * 0.22, long * 0.66, set);
     }
 }
 

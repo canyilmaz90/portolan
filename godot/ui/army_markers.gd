@@ -27,6 +27,11 @@ var _drawn := {}
 var _font: Font
 
 
+## Off for now (the user's call, 15 November: with the army figures, until the armies' own step): no banners, so
+## no army can be picked on the map.
+const SHOWN := false
+
+
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -53,7 +58,7 @@ func county_point(county: int) -> Vector2:
 
 func _draw() -> void:
 	_drawn.clear()
-	if armies.is_empty() or map == null:
+	if not SHOWN or armies.is_empty() or map == null:
 		return
 	var ids: PackedInt32Array = armies.id
 	var crowded := cam.height > CROWD_HEIGHT

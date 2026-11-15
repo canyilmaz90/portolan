@@ -1,8 +1,8 @@
 // The ground a port city has made (settlements.gd, from crates/mapmesh's city): the fields of its country, each
-// against its neighbors with a hedge along its edge, its own earth from the water to a little past its walls, its
+// against its neighbors with nothing between them but their colors, its own earth from the water to a little past its walls, its
 // streets' cobbles, its paved squares, its courtyards' grass and its roads. Each face has its color and, in the
 // color's alpha, what it is; each point how far it is from its field's edge (CUSTOM0.x), how much of it shows
-// (CUSTOM0.z: the farmed land's edges fade into the wild) and its mark (CUSTOM0.w: a field sown, meadow or vines;
+// (CUSTOM0.z: the farmed land's edges fade into the wild) and its mark (CUSTOM0.w: a field sown, meadow, vines or olive grove;
 // how green the town's earth is; paving of stone or of brick). Each kind takes its grain from a photograph of the
 // real thing (`surfaces`: the city's, shared with city.gdshader), tinted by the face's color. Laid on the terrain's
 // ground and lit as it is; the ground never hides it, and what stands keeps it off through the stencil.
@@ -27,7 +27,6 @@ varying float made_of;
 varying vec4 mark;
 
 const vec3 SUN = vec3(-0.55, 0.68, -0.48);
-const vec3 HEDGE = vec3(0.03, 0.06, 0.018);
 
 // A surface's grain at this point, around 1.
 vec3 grain(float layer, float size) {
@@ -57,22 +56,27 @@ void fragment() {
 		color *= mark.w > 0.5 ? mix(vec3(1.0), grain(8.0, 0.34), 0.9) : mix(vec3(1.0), grain(5.0, 0.5), 0.7);
 		color *= 0.94 + 0.12 * broad.r;
 	} else if (material == 2) {
-		// A field: sown in furrows, a meadow, or rows of vines; its hedge along its edge.
-		vec3 soil = mix(vec3(1.0), grain(6.0, 0.6), 0.6);
-		vec3 sward = mix(vec3(1.0), grain(7.0, 0.7), 0.7);
+		// A field: sown in furrows, a meadow, rows of vines or an olive grove. No hedge: it ends where its
+		// neighbor's color begins, a little worn along the edge.
+		vec3 soil = mix(vec3(1.0), grain(6.0, 0.6), 0.7);
+		vec3 sward = mix(vec3(1.0), grain(7.0, 0.7), 0.8);
 		float furrow = smoothstep(0.2, 0.8, abs(fract(UV.x) - 0.5) * 2.0);
 		if (mark.w < 0.5) {
-			color *= mix(soil, sward, 0.5) * mix(1.0, 0.84 + 0.3 * furrow, shown);
+			color *= mix(soil, sward, 0.5) * mix(1.0, 0.9 + 0.18 * furrow, shown);
 		} else if (mark.w < 1.5) {
 			color *= sward * (0.9 + 0.2 * broad.b);
-		} else {
+		} else if (mark.w < 2.5) {
 			float row = step(0.45, fract(UV.x * 0.5)) * step(0.3, fract(UV.y * 0.7 + floor(UV.x * 0.5) * 0.37));
-			color = mix(color * soil, vec3(0.1, 0.17, 0.05) * sward, row * mix(0.5, 0.9, shown));
+			color = mix(color * soil, vec3(0.1, 0.17, 0.05) * sward, row * mix(0.45, 0.85, shown));
+		} else {
+			vec2 tree = UV * 0.3;
+			vec2 spot = fract(tree) - 0.5 + 0.3 * (texture(noise_map, floor(tree) / 37.0).rg - 0.5);
+			float crown = 1.0 - smoothstep(0.16, 0.3, length(spot));
+			color = mix(color * soil, vec3(0.09, 0.14, 0.06) * sward, crown * mix(0.5, 0.9, shown));
 		}
-		color *= 0.9 + 0.2 * broad.r;
-		float hedge = 1.0 - smoothstep(0.012, 0.03, mark.x + 0.012 * (broad.a - 0.5));
-		color = mix(color, HEDGE * (0.7 + 0.8 * texture(noise_map, map_xz * 3.1).g), hedge * 0.92);
-		alpha = 0.94;
+		color *= 0.82 + 0.36 * broad.r;
+		color *= 1.0 - 0.14 * (1.0 - smoothstep(0.0, 0.01, mark.x));
+		alpha = 0.95;
 	} else if (material == 3) {
 		color *= mix(vec3(1.0), grain(7.0, 0.5), 0.8);
 	} else if (material == 4) {

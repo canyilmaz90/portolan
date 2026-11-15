@@ -34,6 +34,9 @@ const NAMES_EVERY_MS := 500
 ## How far a press may move and still count as a click (screen pixels), with the mouse and with a finger.
 const CLICK_SLOP := 6.0
 const TAP_SLOP := 20.0
+## Whether the pointer over the map shows the county's name and holder: off for now (the user's call, 15 November),
+## while the towns are being looked at.
+const MAP_TIPS := false
 
 @onready var map: WorldMap = $Map
 @onready var terrain: Terrain = $Terrain
@@ -761,7 +764,7 @@ func _show_hover() -> void:
 		map.set_highlight(_choosing if menu.screen == "new" else 0, 0, 0, 0)
 	else:
 		map.set_highlight(selected_nation, selected_province, map.province_of(county) if county else 0, selected_county)
-	if county == 0:
+	if county == 0 or not MAP_TIPS:
 		tips.show_map("", mouse)
 		return
 	var holder := map.holder_of(county)
