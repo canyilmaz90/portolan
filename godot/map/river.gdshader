@@ -17,6 +17,9 @@
 // flat maps, the flat sea's water with the coasts' brown shore line, as the lakes have there.
 shader_type spatial;
 render_mode unshaded, cull_disabled, fog_disabled, depth_test_disabled, blend_mix;
+// What stands on the ground (towns' houses and bridges, soldiers) marks its pixels in the stencil: the water keeps off
+// them, so a bridge stands over its river.
+stencil_mode read, compare_not_equal, 2;
 
 #include "res://map/terrain.gdshaderinc"
 

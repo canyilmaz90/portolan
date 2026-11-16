@@ -37,6 +37,10 @@ var overlords := PackedInt32Array()
 var realms := PackedInt32Array()
 ## The county-id image, two bytes per pixel, for picking.
 var ids: PackedByteArray
+## The rivers' file and the finest shapes' (after zstd), kept for the towns (settlements.gd), which keep off the rivers
+## as they are drawn.
+var river_bytes: PackedByteArray
+var finest_bytes: PackedByteArray
 ## County n's holder at bytes 4n and 4n + 1, its province at 4n + 2 and 4n + 3.
 var _county_bytes: PackedByteArray
 var _county_image: Image
@@ -118,9 +122,9 @@ func load_map() -> void:
 	rivers.shader = load("res://map/river.gdshader")
 	rivers.render_priority = 4
 	materials.rivers = rivers
-	var river_bytes := FileAccess.get_file_as_bytes(DATA + table.rivers.file).decompress(int(table.rivers.bytes), FileAccess.COMPRESSION_ZSTD)
+	river_bytes = FileAccess.get_file_as_bytes(DATA + table.rivers.file).decompress(int(table.rivers.bytes), FileAccess.COMPRESSION_ZSTD)
 	var finest: Dictionary = table.shapes[LEVELS[-1]]
-	var finest_bytes := FileAccess.get_file_as_bytes(DATA + finest.file).decompress(int(finest.bytes), FileAccess.COMPRESSION_ZSTD)
+	finest_bytes = FileAccess.get_file_as_bytes(DATA + finest.file).decompress(int(finest.bytes), FileAccess.COMPRESSION_ZSTD)
 	for part in MapMeshes.rivers(river_bytes, finest_bytes, width, TILE):
 		var arrays := []
 		arrays.resize(Mesh.ARRAY_MAX)

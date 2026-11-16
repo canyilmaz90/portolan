@@ -866,6 +866,13 @@ func _bench(dir: String, views_only: bool) -> void:
 		["chiavari", map.project(9.33, 44.32), 12.0],
 		["nice", map.project(7.27, 43.70), 12.0],
 		["spezia", map.project(9.83, 44.10), 12.0],
+		["milan", map.project(9.19, 45.46), 16.0],
+		["pavia", map.project(9.16, 45.19), 12.0],
+		["turin", map.project(7.69, 45.07), 12.0],
+		["asti", map.project(8.21, 44.90), 12.0],
+		["piacenza", map.project(9.70, 45.05), 12.0],
+		["lodi", map.project(9.50, 45.31), 12.0],
+		["verona", map.project(11.0, 45.44), 12.0],
 		["como", map.project(9.085, 45.81), 12.0],
 		["riviera", map.project(9.1, 44.45), 40.0, 0.0, MapCamera.MIN_PITCH],
 		["roads", map.project(9.1, 44.85), 160.0],
@@ -1052,7 +1059,7 @@ func _towns_built() -> void:
 ## Prints the GPU's time in each mode, over Europe from afar, over the Alps up close and over the port city on trial.
 func _gpu_by_mode() -> void:
 	var rid := get_viewport().get_viewport_rid()
-	for view in [["europe", map.project(16.0, 47.0), 1500.0], ["alps", map.project(9.5, 46.3), 110.0], ["genoa", map.project(8.95, 44.43), 12.0]]:
+	for view in [["europe", map.project(16.0, 47.0), 1500.0], ["alps", map.project(9.5, 46.3), 110.0], ["genoa", map.project(8.95, 44.43), 12.0], ["milan", map.project(9.19, 45.46), 16.0]]:
 		cam.look_at_map(view[1], view[2])
 		for m in WorldMap.Mode.values():
 			_set_mode(m)

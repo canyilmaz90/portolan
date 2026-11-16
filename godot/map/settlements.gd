@@ -38,6 +38,12 @@ const OUTSIDE := Rect2(10.2, 43.0, 3.0, 1.05)
 ## at most TOWNS_KEPT are kept.
 const BUILD_WITHIN := 60.0
 const TOWNS_KEPT := 24
+## How far from the camera (world units, as map pixels) a town is drawn, its ground, its trees and its shadows:
+## further off they are specks, and drawing every town in view at once costs the GPU too dear.
+const TOWN_SEEN_TO := 60.0
+const GROUND_SEEN_TO := 45.0
+const TREES_SEEN_TO := 26.0
+const SHADOWS_SEEN_TO := 25.0
 ## How often (seconds) the sim's walls are asked again, so a town whose walls changed is built anew.
 const WALLS_EVERY := 3.0
 ## The surfaces a city is drawn with, as the shaders count them.
@@ -81,7 +87,7 @@ func build(map: WorldMap, sim: SimHost, terrain: Terrain) -> void:
 	for i in pops.size():
 		_at.append(map.project(seats[i].x, seats[i].y))
 		region.append(1 if REGION.has_point(seats[i]) and not OUTSIDE.has_point(seats[i]) else 0)
-	_built = towns.start(map.ids, terrain.coast_bytes, map.width, map.height, Terrain.COAST_ZERO, Terrain.COAST_STEPS, terrain.heights, _at, pops, region)
+	_built = towns.start(map.ids, terrain.coast_bytes, map.width, map.height, Terrain.COAST_ZERO, Terrain.COAST_STEPS, terrain.heights, _at, pops, region, map.river_bytes, map.finest_bytes)
 	_roads_laid = _built.is_empty()
 	for i in _built.size():
 		if _built[i] == 1:
@@ -176,9 +182,9 @@ func _city_materials(map: WorldMap, terrain: Terrain) -> void:
 		city_materials[k].set_shader_parameter("surfaces", _surfaces(""))
 		city_materials[k].set_shader_parameter("unit", Towns.scale())
 	city_materials[0].set_shader_parameter("reliefs", _surfaces("_n"))
-	# The shadows are drawn after the borders and rivers, the ground before them.
+	# The shadows are drawn after the borders and rivers, the ground before them; each town's its own instance, so
+	# only the near ones cast them.
 	city_materials[1].render_priority = 5
-	city_materials[0].next_pass = city_materials[1]
 
 
 ## Asks for the towns near `focus` (map pixels) while the camera is low enough to show them, nearest first, and lets
@@ -223,7 +229,7 @@ func _process(_delta: float) -> void:
 	for done in towns.poll():
 		match done.kind:
 			"roads":
-				_add_mesh(done.ground, city_materials[2], self)
+				_add_mesh(done.ground, city_materials[2], self, 0.0)
 				_roads_laid = true
 			"town", "none":
 				var i: int = done.seat
@@ -236,8 +242,14 @@ func _process(_delta: float) -> void:
 				add_child(node)
 				_towns[i] = {"walls": done.walls, "node": node}
 				if done.kind == "town":
-					_add_mesh(done.standing, city_materials[0], node)
-					_add_mesh(done.ground, city_materials[2], node)
+					var standing := _add_mesh(done.standing, city_materials[0], node, TOWN_SEEN_TO)
+					if standing:
+						var shadows := standing.duplicate() as MeshInstance3D
+						shadows.material_override = city_materials[1]
+						shadows.visibility_range_end = SHADOWS_SEEN_TO
+						node.add_child(shadows)
+					_add_mesh(done.trees, city_materials[0], node, TREES_SEEN_TO)
+					_add_mesh(done.ground, city_materials[2], node, GROUND_SEEN_TO)
 
 
 func _let_go(i: int) -> void:
@@ -246,10 +258,11 @@ func _let_go(i: int) -> void:
 		_towns.erase(i)
 
 
-## A mesh of a town's or the roads' (crates/mapmesh's city geometry) under `parent`, drawn with `drawn_with`.
-func _add_mesh(part: Dictionary, drawn_with: ShaderMaterial, parent: Node3D) -> void:
+## A mesh of a town's or the roads' (crates/mapmesh's city geometry) under `parent`, drawn with `drawn_with` up to
+## `seen_to` from the camera (0: always); null if there is nothing to draw.
+func _add_mesh(part: Dictionary, drawn_with: ShaderMaterial, parent: Node3D, seen_to: float) -> MeshInstance3D:
 	if part.positions.is_empty():
-		return
+		return null
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = part.positions
@@ -266,7 +279,9 @@ func _add_mesh(part: Dictionary, drawn_with: ShaderMaterial, parent: Node3D) -> 
 	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var aabb := mesh.get_aabb()
 	instance.custom_aabb = AABB(aabb.position - Vector3(2, 10, 2), aabb.size + Vector3(4, 60, 4))
+	instance.visibility_range_end = seen_to
 	parent.add_child(instance)
+	return instance
 
 
 ## The city's surfaces (SURFACES, in the order the shaders count them: `npm run city:build`), their colors ("") or

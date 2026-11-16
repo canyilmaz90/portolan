@@ -1351,7 +1351,8 @@ struct TownWork {
 
 #[derive(Default)]
 struct TownState {
-    roads: Option<Arc<Vec<portolan_mapmesh::Road>>>,
+    /// The roads between the region's seats, and where the rivers run about it.
+    roads: Option<(Arc<Vec<portolan_mapmesh::Road>>, Arc<portolan_mapmesh::Wet>)>,
     /// The towns wanted, nearest first: each seat and its walls.
     wanted: Vec<(usize, u8)>,
     done: Vec<TownBuilt>,
@@ -1360,12 +1361,39 @@ struct TownState {
 
 enum TownBuilt {
     Roads(portolan_mapmesh::CityGeometry),
-    Town(usize, u8, Option<portolan_mapmesh::City>),
+    Town(usize, u8, Option<Box<portolan_mapmesh::City>>),
 }
 
 impl TownWork {
-    /// The map read through a town's layout about `anchor` (or the map's corner, for the network).
-    fn ground(&self, anchor: [f32; 2]) -> portolan_mapmesh::CityGround<'_> {
+    /// Where the rivers run as drawn, over the region's seats and some way around them.
+    fn wet(&self, rivers: &[u8], shapes: &[u8], wanted: &[bool]) -> portolan_mapmesh::Wet {
+        let (mut low, mut high) = ([f32::MAX; 2], [f32::MIN; 2]);
+        for (seat, _) in self.seats.iter().zip(wanted).filter(|(_, w)| **w) {
+            low = [low[0].min(seat.at[0] - 30.0), low[1].min(seat.at[1] - 30.0)];
+            high = [high[0].max(seat.at[0] + 30.0), high[1].max(seat.at[1] + 30.0)];
+        }
+        let bands = match (portolan_mapmesh::parse_rivers(rivers), portolan_mapmesh::parse(shapes)) {
+            (Ok(rivers), Ok(mut shapes)) if low[0] < high[0] => {
+                portolan_mapmesh::smooth_borders(&mut shapes);
+                let (borders, shores) = (portolan_mapmesh::borders(&shapes), portolan_mapmesh::shores(&shapes));
+                let near = |r: &portolan_mapmesh::River| {
+                    r.points.iter().any(|p| p[0] > low[0] && p[0] < high[0] && p[1] > low[1] && p[1] < high[1])
+                };
+                let rivers: Vec<portolan_mapmesh::River> = rivers.into_iter().filter(near).collect();
+                portolan_mapmesh::river_bands(&rivers, &borders, &shores, self.width as f32)
+            }
+            _ => Vec::new(),
+        };
+        portolan_mapmesh::Wet::new(bands, low, high)
+    }
+
+    /// The map read through a town's layout about `anchor` (or the map's corner, for the network), with where the
+    /// rivers run.
+    fn ground<'a>(
+        &'a self,
+        anchor: [f32; 2],
+        wet: Option<&'a portolan_mapmesh::Wet>,
+    ) -> portolan_mapmesh::CityGround<'a> {
         portolan_mapmesh::CityGround {
             width: self.width,
             height: self.height,
@@ -1376,6 +1404,7 @@ impl TownWork {
             heights: &self.heights,
             anchor,
             scale: CITY_SCALE,
+            wet,
         }
     }
 
@@ -1413,6 +1442,14 @@ impl TownWork {
                 }
             }
         }
+        // The seats about it, whose circles may reach its own.
+        let near = self
+            .seats
+            .iter()
+            .enumerate()
+            .filter(|(j, other)| *j != k && (other.at[0] - seat.at[0]).hypot(other.at[1] - seat.at[1]) < 2.0 * around)
+            .map(|(_, other)| portolan_mapmesh::CityNeighbor { at: other.at, pop: other.pop, county: other.county })
+            .collect();
         portolan_mapmesh::CitySite {
             at: seat.at,
             county: seat.county,
@@ -1421,6 +1458,7 @@ impl TownWork {
             walls,
             links,
             roads: passing,
+            near,
         }
     }
 
@@ -1442,9 +1480,14 @@ impl TownWork {
                     state = self.wake.wait(state).unwrap_or_else(|e| e.into_inner());
                 }
             };
+            let (roads, wet) = roads;
             let site = self.site(k, walls, &roads);
-            let city = portolan_mapmesh::city(&self.ground(site.at), &site);
-            self.state.lock().unwrap_or_else(|e| e.into_inner()).done.push(TownBuilt::Town(k, walls, city));
+            let city = portolan_mapmesh::city(&self.ground(site.at, Some(&wet)), &site);
+            self.state.lock().unwrap_or_else(|e| e.into_inner()).done.push(TownBuilt::Town(
+                k,
+                walls,
+                city.map(Box::new),
+            ));
         }
     }
 }
@@ -1470,9 +1513,10 @@ fn geometry_dict(g: &portolan_mapmesh::CityGeometry) -> VarDictionary {
 impl Towns {
     /// Starts the work: the county image (`ids`: county_ids.rg8), the coast field (`coast`: coast.r8, `zero` + `steps`
     /// x the distance to the shore) and the heights; every seat (x and z in map pixels, in the content's order: a
-    /// county's number is its place + 1) with its people, and whether it is in the region (1). The roads between the
-    /// region's seats are found on a thread of their own. Returns, for each seat, whether it is built as a town (1):
-    /// in the region and by the water. Empty if the map's data don't fit.
+    /// county's number is its place + 1) with its people, and whether it is in the region (1); the rivers' file and the
+    /// finest shapes' (after zstd), for where the rivers run as drawn. The rivers about the region and the roads
+    /// between its seats are found on a thread of their own. Returns, for each seat, whether it is built as a town (1):
+    /// every seat in the region. Empty if the map's data don't fit.
     #[func]
     #[allow(clippy::too_many_arguments)]
     fn start(
@@ -1487,6 +1531,8 @@ impl Towns {
         seats: PackedVector2Array,
         pops: PackedInt32Array,
         region: PackedByteArray,
+        rivers: PackedByteArray,
+        shapes: PackedByteArray,
     ) -> PackedByteArray {
         let (width, height) = (width as usize, height as usize);
         let Some(field) = heights.bind().field.clone() else { return PackedByteArray::new() };
@@ -1518,20 +1564,18 @@ impl Towns {
             state: Mutex::new(TownState::default()),
             wake: Condvar::new(),
         });
-        let built: Vec<bool> = (0..work.seats.len())
-            .map(|k| {
-                let seat = &work.seats[k];
-                wanted[k] && portolan_mapmesh::by_water(&work.ground(seat.at), seat.at, seat.pop, seat.county)
-            })
-            .collect();
+        // Every seat of the region: a port by the water, a town inland.
+        let built = wanted.clone();
         {
             let (work, built) = (Arc::clone(&work), built.clone());
+            let (rivers, shapes) = (rivers.to_vec(), shapes.to_vec());
             std::thread::spawn(move || {
-                let ground = work.ground([0.0, 0.0]);
+                let wet = Arc::new(work.wet(&rivers, &shapes, &wanted));
+                let ground = work.ground([0.0, 0.0], Some(&wet));
                 let roads = portolan_mapmesh::road_network(&ground, &work.seats, &wanted);
                 let laid = portolan_mapmesh::lay_roads(&ground, &roads, &work.seats, &built);
                 let mut state = work.state.lock().unwrap_or_else(|e| e.into_inner());
-                state.roads = Some(Arc::new(roads));
+                state.roads = Some((Arc::new(roads), wet));
                 state.done.push(TownBuilt::Roads(laid));
                 work.wake.notify_all();
             });
@@ -1562,7 +1606,7 @@ impl Towns {
     }
 
     /// What is done since last asked: {kind: "roads", ground} for the network's roads (once), {kind: "town", seat,
-    /// walls, standing, ground} for a town, {kind: "none", seat, walls} for a seat that can't be built. Each mesh is
+    /// walls, standing, trees, ground} for a town, {kind: "none", seat, walls} for a seat that can't be built. Each mesh is
     /// {positions, normals, colors (what a face is made of in the alpha), uvs, feet, indices} (crates/mapmesh's
     /// city).
     #[func]
@@ -1580,6 +1624,7 @@ impl Towns {
                     "seat" => k as i64,
                     "walls" => walls as i64,
                     "standing" => &geometry_dict(&city.standing).to_variant(),
+                    "trees" => &geometry_dict(&city.trees).to_variant(),
                     "ground" => &geometry_dict(&city.ground).to_variant(),
                 },
                 TownBuilt::Town(k, walls, None) => {

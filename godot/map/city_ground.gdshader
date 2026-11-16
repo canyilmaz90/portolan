@@ -89,6 +89,9 @@ void fragment() {
 		color *= mix(vec3(1.0), grain(6.0, 0.35), 0.9) * (0.84 + 0.32 * broad.g);
 		color *= 1.0 - 0.16 * rut * shown;
 		alpha = 0.88 * (1.0 - smoothstep(0.42, 0.95, ragged));
+	} else if (material == 6) {
+		// A canal's water (Milan's moat), still and green-brown, rippling a little.
+		color *= 0.85 + 0.3 * texture(noise_map, map_xz / (unit * 0.2)).g;
 	} else {
 		// The town's own earth: trodden bare where it is walked, green where it is left.
 		float green = smoothstep(0.35, 0.65, mark.w + 0.5 * (broad.r - 0.5));

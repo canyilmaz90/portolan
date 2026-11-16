@@ -21,13 +21,13 @@ mod water;
 pub use build::{Mesh, Shore, Tile, borders, build, shores, smooth_borders};
 pub use city::{
     City, Geometry as CityGeometry, Ground as CityGround, Link as CityLink, Neighbor as CityNeighbor, Site as CitySite,
-    by_water, city,
+    Wet, by_water, city,
 };
 pub use heights::{HeightField, f16_bits};
 pub use hills::{Hill, hills};
 pub use labels::{Label, LabelMap};
 pub use noise::tiling_noise;
 pub use ports::{CoastField, Port, PortName};
-pub use rivers::{River, build_rivers, parse_rivers};
+pub use rivers::{River, RiverBand, build_rivers, parse_rivers, river_bands};
 pub use roads::{Road, Seat as RoadSeat, lay as lay_roads, network as road_network, reach as town_reach};
 pub use shapes::{Shape, Shapes, parse};

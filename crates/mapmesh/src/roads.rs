@@ -42,9 +42,10 @@ pub struct Road {
 }
 
 /// How far around its seat a town of `pop` keeps its own streets, in the layout's units: past its walls and the road
-/// around them, with room for its streets to reach the roads.
+/// around them (an inland town may lie off its seat, on its river's bank or its own county's land), with room for its
+/// streets to reach the roads.
 pub fn reach(pop: f32) -> f32 {
-    town_half(pop) + 0.9
+    1.5 * town_half(pop) + 0.9
 }
 
 /// The roads between `seats` (on `ground`, laid out at the size towns are drawn, about the map's corner), each with at

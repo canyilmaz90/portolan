@@ -62,16 +62,39 @@ pub fn build_rivers(
 ) -> Vec<(usize, Mesh)> {
     // Where Natural Earth's line is too coarse, a long straight stretch is given bends first (`bent`).
     let rivers: Vec<River> = rivers.iter().map(|r| River { weight: r.weight, points: bent(&r.points) }).collect();
-    strips(&rivers, borders, shores, map_width, tile_size)
+    strips(&rivers, borders, shores, map_width, tile_size, &mut Vec::new())
 }
 
-/// `build_rivers`, of rivers drawn as their points have them.
+/// Where the rivers run as they are drawn (`build_rivers`), for what stands on the land to keep off them: each one's
+/// course and, at each point of it, how far its water may reach from it (half its width, its banks' wandering and
+/// its meanders' swing), in map pixels.
+pub struct RiverBand {
+    pub points: Vec<[f32; 2]>,
+    pub reach: Vec<f32>,
+}
+
+/// The rivers' bands, as `build_rivers` draws them.
+pub fn river_bands(rivers: &[River], borders: &[Vec<[f32; 2]>], shores: &[Shore], map_width: f32) -> Vec<RiverBand> {
+    let rivers: Vec<River> = rivers.iter().map(|r| River { weight: r.weight, points: bent(&r.points) }).collect();
+    let mut bands = Vec::new();
+    strips(&rivers, borders, shores, map_width, 512.0, &mut bands);
+    bands
+}
+
+/// A river's width in map pixels: at least LEAST_WIDTH, and WIDTH_PER_WEIGHT more per unit of its weight (as
+/// river.gdshader's `least_width` and `width_per_weight` draw it); its banks wander up to BANKS of its half width.
+const LEAST_WIDTH: f32 = 0.1;
+const WIDTH_PER_WEIGHT: f32 = 0.12;
+const BANKS: f32 = 1.3;
+
+/// `build_rivers`, of rivers drawn as their points have them; each one's band into `bands`.
 fn strips(
     rivers: &[River],
     borders: &[Vec<[f32; 2]>],
     shores: &[Shore],
     map_width: f32,
     tile_size: f32,
+    bands: &mut Vec<RiverBand>,
 ) -> Vec<(usize, Mesh)> {
     let borders = Borders::new(borders);
     let water = Water::new(shores);
@@ -400,6 +423,7 @@ fn strips(
             }
         }
         let ease = EASE.min(0.5 * length);
+        let mut band = RiverBand { points: path.clone(), reach: Vec::with_capacity(path.len()) };
         // Each river's meanders start at a phase of their own.
         let mut phase = (index as f32 * 0.618_034).fract() * 64.0;
         let mut last: Option<(f32, f32)> = None;
@@ -447,7 +471,9 @@ fn strips(
                 mesh.custom[(base + 2 * k + side) * 4 + 2] = weight;
                 mesh.custom1.extend([from_start, from_end, phase, swing]);
             }
+            band.reach.push(BANKS * 0.5 * (LEAST_WIDTH + WIDTH_PER_WEIGHT * weight) + swing);
         }
+        bands.push(band);
     }
     tiles.into_iter().collect()
 }
@@ -967,7 +993,7 @@ mod tests {
         assert_eq!(rivers[0], River { weight: 0.5, points: vec![[10.0, 10.0], [20.0, 10.0], [20.0, 30.0]] });
         assert_eq!(rivers[1].points, vec![[1000.0, 2.0], [1025.0, 2.0]]);
 
-        let tiles = strips(&rivers, &[], &[], 2048.0, 512.0);
+        let tiles = strips(&rivers, &[], &[], 2048.0, 512.0, &mut Vec::new());
         assert_eq!(tiles.iter().map(|(i, _)| *i).collect::<Vec<_>>(), [0, 1]);
         let mesh = &tiles[0].1;
         // A pair of vertices per point of the smoothed river, two triangles per stretch between points.
@@ -1025,7 +1051,7 @@ mod tests {
             points: vec![[10.0, 0.0], [20.0, 0.0], [20.0, 10.0], [10.0, 10.0], [10.0, 0.0]],
             water_right: true,
         }];
-        let mesh = &strips(&rivers, &[], &shores, 2048.0, 512.0)[0].1;
+        let mesh = &strips(&rivers, &[], &shores, 2048.0, 512.0, &mut Vec::new())[0].1;
         let n = mesh.positions.len();
         let along: Vec<[f32; 2]> = mesh.custom1.chunks(4).map(|c| [c[0], c[1]]).collect();
         // A spring at its start; at its end a mouth, `RUN_IN` past the shore, in the lake.
@@ -1046,7 +1072,7 @@ mod tests {
             (2000, &[[200, 400], [200, 800]]),
         ]);
         let rivers = parse_rivers(&bytes).unwrap();
-        let mesh = &strips(&rivers, &[], &[], 2048.0, 512.0)[0].1;
+        let mesh = &strips(&rivers, &[], &[], 2048.0, 512.0, &mut Vec::new())[0].1;
         let along: Vec<[f32; 2]> = mesh.custom1.chunks(4).map(|c| [c[0], c[1]]).collect();
         let swing: Vec<f32> = mesh.custom1.chunks(4).map(|c| c[3]).collect();
         let weight: Vec<f32> = mesh.custom.chunks(4).map(|c| c[2]).collect();
