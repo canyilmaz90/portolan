@@ -42,17 +42,24 @@ var chunks := 0
 var _map_size: Vector2
 var _multimesh := MultiMesh.new()
 var _buffer := PackedFloat32Array()
+## Map pixels a cell of the heights (1, or less where the terrain is finer than the map).
+var height_cell := 1.0
 
 
 func load_terrain(map_size: Vector2, lat_top: float) -> void:
 	_map_size = map_size
 	var w := int(map_size.x)
 	var h := int(map_size.y)
-	var raw := FileAccess.get_file_as_bytes(DATA + "height.i16.zst").decompress(w * h * 2, FileAccess.COMPRESSION_ZSTD)
-	var error := heights.load(raw, w, h, 1.0)
+	# The heights may be finer than the map (terrain.json's detail: scripts/terrain/export.ts).
+	var detail := 1
+	if FileAccess.file_exists(DATA + "terrain.json"):
+		detail = int(JSON.parse_string(FileAccess.get_file_as_string(DATA + "terrain.json")).detail)
+	height_cell = 1.0 / detail
+	var raw := FileAccess.get_file_as_bytes(DATA + "height.i16.zst").decompress(w * h * 2 * detail * detail, FileAccess.COMPRESSION_ZSTD)
+	var error := heights.load(raw, w * detail, h * detail, height_cell)
 	if error:
 		push_error("terrain heights: " + error)
-	var image := Image.create_from_data(w, h, false, Image.FORMAT_RH, heights.half_floats())
+	var image := Image.create_from_data(w * detail, h * detail, false, Image.FORMAT_RH, heights.half_floats())
 	image.generate_mipmaps()
 	height_texture = ImageTexture.create_from_image(image)
 	@warning_ignore("integer_division")
@@ -73,6 +80,7 @@ func load_terrain(map_size: Vector2, lat_top: float) -> void:
 	material.set_shader_parameter("height_map", height_texture)
 	material.set_shader_parameter("relief_map", relief_texture)
 	material.set_shader_parameter("relief_cell", float(RELIEF_CELL))
+	material.set_shader_parameter("height_cell", height_cell)
 	material.set_shader_parameter("coast_map", coast_texture)
 	material.set_shader_parameter("ground", load(DATA + "ground.webp"))
 	material.set_shader_parameter("cover", load(DATA + "cover.webp"))

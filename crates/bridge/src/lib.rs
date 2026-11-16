@@ -1178,8 +1178,12 @@ fn command_of(d: &VarDictionary) -> Result<Command, String> {
 }
 
 /// Builds the map's meshes from a shapes file (crates/mapmesh) for map/world_map.gd to turn into ArrayMeshes.
-/// How many times its layout's size a port city is drawn: a house's front some 25 screen pixels at the closest zoom.
-const CITY_SCALE: f32 = 1.3;
+/// How many times its layout's size a town is drawn, in map pixels: about four times its true size (Genoa some 6 km
+/// along its shore, Milan some 10 km across; the user, 16 November: the towns were "huge", "almost will touch to each
+/// other by their walls"), a house's front some 25 screen pixels at the closest zoom.
+const CITY_SCALE: f32 = 0.37;
+/// The scale the roads between the towns are found at (their lattice's step in map pixels is 0.2 of it).
+const NETWORK_SCALE: f32 = 1.3;
 
 #[derive(GodotClass)]
 #[class(base = RefCounted, init)]
@@ -1393,6 +1397,7 @@ impl TownWork {
         &'a self,
         anchor: [f32; 2],
         wet: Option<&'a portolan_mapmesh::Wet>,
+        scale: f32,
     ) -> portolan_mapmesh::CityGround<'a> {
         portolan_mapmesh::CityGround {
             width: self.width,
@@ -1403,7 +1408,7 @@ impl TownWork {
             steps: self.steps,
             heights: &self.heights,
             anchor,
-            scale: CITY_SCALE,
+            scale,
             wet,
         }
     }
@@ -1482,7 +1487,7 @@ impl TownWork {
             };
             let (roads, wet) = roads;
             let site = self.site(k, walls, &roads);
-            let city = portolan_mapmesh::city(&self.ground(site.at, Some(&wet)), &site);
+            let city = portolan_mapmesh::city(&self.ground(site.at, Some(&wet), CITY_SCALE), &site);
             self.state.lock().unwrap_or_else(|e| e.into_inner()).done.push(TownBuilt::Town(
                 k,
                 walls,
@@ -1571,9 +1576,9 @@ impl Towns {
             let (rivers, shapes) = (rivers.to_vec(), shapes.to_vec());
             std::thread::spawn(move || {
                 let wet = Arc::new(work.wet(&rivers, &shapes, &wanted));
-                let ground = work.ground([0.0, 0.0], Some(&wet));
-                let roads = portolan_mapmesh::road_network(&ground, &work.seats, &wanted);
-                let laid = portolan_mapmesh::lay_roads(&ground, &roads, &work.seats, &built);
+                let ground = work.ground([0.0, 0.0], Some(&wet), NETWORK_SCALE);
+                let roads = portolan_mapmesh::road_network(&ground, &work.seats, &wanted, CITY_SCALE);
+                let laid = portolan_mapmesh::lay_roads(&ground, &roads, &work.seats, &built, CITY_SCALE);
                 let mut state = work.state.lock().unwrap_or_else(|e| e.into_inner());
                 state.roads = Some((Arc::new(roads), wet));
                 state.done.push(TownBuilt::Roads(laid));

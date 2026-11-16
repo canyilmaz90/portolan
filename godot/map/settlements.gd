@@ -40,10 +40,10 @@ const BUILD_WITHIN := 60.0
 const TOWNS_KEPT := 24
 ## How far from the camera (world units, as map pixels) a town is drawn, its ground, its trees and its shadows:
 ## further off they are specks, and drawing every town in view at once costs the GPU too dear.
-const TOWN_SEEN_TO := 60.0
-const GROUND_SEEN_TO := 45.0
-const TREES_SEEN_TO := 26.0
-const SHADOWS_SEEN_TO := 25.0
+const TOWN_SEEN_TO := 30.0
+const GROUND_SEEN_TO := 22.0
+const TREES_SEEN_TO := 9.0
+const SHADOWS_SEEN_TO := 8.0
 ## How often (seconds) the sim's walls are asked again, so a town whose walls changed is built anew.
 const WALLS_EVERY := 3.0
 ## The surfaces a city is drawn with, as the shaders count them.
@@ -177,6 +177,7 @@ func _city_materials(map: WorldMap, terrain: Terrain) -> void:
 		m.set_shader_parameter("map_size", Vector2(map.width, map.height))
 		city_materials.append(m)
 	city_materials[2].set_shader_parameter("coast_map", terrain.coast_texture)
+	city_materials[2].set_shader_parameter("height_cell", terrain.height_cell)
 	for k in [0, 2]:
 		city_materials[k].set_shader_parameter("noise_map", terrain.noise_texture)
 		city_materials[k].set_shader_parameter("surfaces", _surfaces(""))

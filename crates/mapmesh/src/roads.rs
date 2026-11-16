@@ -48,11 +48,11 @@ pub fn reach(pop: f32) -> f32 {
     1.5 * town_half(pop) + 0.9
 }
 
-/// The roads between `seats` (on `ground`, laid out at the size towns are drawn, about the map's corner), each with at
-/// least one end at a seat `wanted`.
-pub fn network(ground: &Ground, seats: &[Seat], wanted: &[bool]) -> Vec<Road> {
+/// The roads between `seats` (on `ground`, laid out about the map's corner at a scale of its own), each with at
+/// least one end at a seat `wanted`; towns are drawn `town_scale` times their layout.
+pub fn network(ground: &Ground, seats: &[Seat], wanted: &[bool], town_scale: f32) -> Vec<Road> {
     let at: Vec<P2> = seats.iter().map(|s| ground.local(s.at)).collect();
-    let circle: Vec<f32> = seats.iter().map(|s| reach(s.pop)).collect();
+    let circle: Vec<f32> = seats.iter().map(|s| reach(s.pop) * town_scale / ground.scale).collect();
     let gap = |a: P2, b: P2| dot(sub(a, b), sub(a, b));
     let longest = LONGEST / ground.scale;
     let great: Vec<usize> = (0..seats.len()).filter(|k| seats[*k].pop >= GREAT).collect();
@@ -144,13 +144,17 @@ pub fn network(ground: &Ground, seats: &[Seat], wanted: &[bool]) -> Vec<Road> {
 }
 
 /// The roads as the network draws them on the ground (map pixels): all but what lies within the circle of a seat
-/// that is `built` (its own streets are drawn there).
-pub fn lay(ground: &Ground, roads: &[Road], seats: &[Seat], built: &[bool]) -> Geometry {
+/// that is `built` (its own streets are drawn there); towns are drawn `town_scale` times their layout.
+pub fn lay(ground: &Ground, roads: &[Road], seats: &[Seat], built: &[bool], town_scale: f32) -> Geometry {
+    let to_network = town_scale / ground.scale;
     let mut out = Geometry::default();
-    let circles: Vec<(P2, f32)> =
-        (0..seats.len()).filter(|k| built[*k]).map(|k| (ground.local(seats[k].at), reach(seats[k].pop))).collect();
+    let circles: Vec<(P2, f32)> = (0..seats.len())
+        .filter(|k| built[*k])
+        .map(|k| (ground.local(seats[k].at), reach(seats[k].pop) * to_network))
+        .collect();
     for road in roads {
-        let wide = if road.great { GREAT_WIDE } else { LESSER_WIDE };
+        // As wide as the towns' own roads are drawn.
+        let wide = to_network * if road.great { GREAT_WIDE } else { LESSER_WIDE };
         let mut piece: Vec<P2> = Vec::new();
         for p in road.points.iter().map(|p| ground.local(*p)) {
             if circles.iter().any(|(c, r)| length(sub(p, *c)) < *r) {

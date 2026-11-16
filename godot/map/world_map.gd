@@ -207,6 +207,7 @@ func set_ground(terrain: Terrain) -> void:
 	sea.set_shader_parameter("noise_map", terrain.noise_texture)
 	var fills: ShaderMaterial = _materials.fills
 	fills.set_shader_parameter("height_map", terrain.height_texture)
+	fills.set_shader_parameter("height_cell", terrain.height_cell)
 	fills.set_shader_parameter("coast_map", terrain.coast_texture)
 	fills.set_shader_parameter("noise_map", terrain.noise_texture)
 	fills.set_shader_parameter("map_size", Vector2(width, height))

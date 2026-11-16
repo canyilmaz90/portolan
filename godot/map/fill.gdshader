@@ -20,6 +20,8 @@ uniform float stripe_period = 4.0;
 // The terrain's heights (metres), its coast field (128 + 8 x the signed distance to the shore in map pixels, positive
 // on land) and its tiling noise (NOISE_PX map pixels across).
 uniform sampler2D height_map : filter_linear_mipmap, repeat_enable;
+// Map pixels a cell of height_map.
+uniform float height_cell = 1.0;
 uniform sampler2D coast_map : filter_linear_mipmap, repeat_enable;
 uniform sampler2D noise_map : filter_linear_mipmap, repeat_enable;
 uniform vec2 map_size = vec2(8192.0, 4096.0);
@@ -94,7 +96,7 @@ void fragment() {
 		// From the heights a mip level coarser, two pixels apart: an atlas's soft shading, without the creases the
 		// bilinear heights' facets would draw.
 		float e = 2.0 * max(1.0, footprint);
-		float lod = log2(e);
+		float lod = log2(e / height_cell);
 		float hx = metres(map_xz + vec2(e, 0.0), lod) - metres(map_xz - vec2(e, 0.0), lod);
 		float hz = metres(map_xz + vec2(0.0, e), lod) - metres(map_xz - vec2(0.0, e), lod);
 		vec3 n = normalize(vec3(-hx * relief_scale, 2.0 * e, -hz * relief_scale));

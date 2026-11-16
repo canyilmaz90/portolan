@@ -194,8 +194,8 @@ void fragment() {
 
 	// Light: a normal from the heights, exaggerated for shading; a little finer relief from noise where the land is
 	// rough; valleys darker than the ground around them, ridges lighter.
-	float e = max(1.0, footprint);
-	float lod = log2(e);
+	float e = max(height_cell, footprint);
+	float lod = log2(e / height_cell);
 	float hx = ground_metres(map_xz + vec2(e, 0.0), lod) - ground_metres(map_xz - vec2(e, 0.0), lod);
 	float hz = ground_metres(map_xz + vec2(0.0, e), lod) - ground_metres(map_xz - vec2(0.0, e), lod);
 	float metres = ground_metres(map_xz, lod);
@@ -222,7 +222,9 @@ void fragment() {
 	}
 	vec3 n = normalize(vec3(-hx * shade_relief, 2.0 * e, -hz * shade_relief));
 	float sun = clamp((dot(n, normalize(SUN)) + 0.2) / 1.2, 0.0, 1.0);
-	float around = 0.5 * (ground_metres(map_xz, lod + 3.0) + ground_metres(map_xz, lod + 5.0));
+	// The ground around, as far off however fine the heights.
+	float wide = log2(1.0 / height_cell);
+	float around = 0.5 * (ground_metres(map_xz, lod + wide + 3.0) + ground_metres(map_xz, lod + wide + 5.0));
 	float occlusion = clamp(1.0 + (metres - around) / 1600.0, 0.66, 1.06);
 	float light = (0.38 + 0.66 * sun) * occlusion;
 

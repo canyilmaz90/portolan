@@ -100,8 +100,8 @@ void fragment() {
 		color = mix(bare, grown, green) * (0.9 + 0.2 * broad.b);
 	}
 	// Lit as the terrain is.
-	float e = max(1.0, length(fwidth(map_xz)));
-	float lod = log2(e);
+	float e = max(height_cell, length(fwidth(map_xz)));
+	float lod = log2(e / height_cell);
 	float hx = ground_metres(map_xz + vec2(e, 0.0), lod) - ground_metres(map_xz - vec2(e, 0.0), lod);
 	float hz = ground_metres(map_xz + vec2(0.0, e), lod) - ground_metres(map_xz - vec2(0.0, e), lod);
 	vec3 n = normalize(vec3(-hx * shade_relief, 2.0 * e, -hz * shade_relief));

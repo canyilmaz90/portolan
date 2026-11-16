@@ -9,6 +9,8 @@
 uniform sampler2D height_map : filter_linear_mipmap, repeat_enable;
 uniform sampler2D relief_map : filter_linear_mipmap, repeat_enable;
 uniform float relief_cell = 2.0;
+// Map pixels a cell of height_map: its finest detail, which shading reads down to.
+uniform float height_cell = 1.0;
 uniform float height_scale = 0.0;
 uniform vec2 map_size = vec2(8192.0, 4096.0);
 

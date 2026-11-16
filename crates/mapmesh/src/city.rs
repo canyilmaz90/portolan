@@ -168,7 +168,7 @@ pub struct Wet {
 }
 
 impl Wet {
-    const CELL: f32 = 0.05;
+    const CELL: f32 = 0.02;
 
     /// The rivers' `bands` from `low` to `high` (map pixels).
     pub fn new(bands: Vec<crate::rivers::RiverBand>, low: [f32; 2], high: [f32; 2]) -> Self {
@@ -1677,7 +1677,8 @@ impl Frame {
             let steep = dot(g, g).max(0.05);
             p = sub(p, mul(g, (d / steep).clamp(-0.5, 0.5)));
         }
-        if ground.shore(p).abs() > 0.05 || length(sub(p, at)) > 4.0 {
+        // A seat more than some 5 map pixels from the water is inland.
+        if ground.shore(p).abs() > 0.05 || length(sub(p, at)) * ground.scale > 5.2 {
             return None;
         }
         // Along it both ways, kept on the shore line.
@@ -2427,7 +2428,11 @@ fn inland_site(ground: &Ground, site: &Site, land: &Land, half: f32) -> (P2, boo
 fn open_sea(ground: &Ground, p: P2) -> bool {
     (0..16).any(|k| {
         let angle = TAU * k as f32 / 16.0;
-        [3.0, 6.0, 9.0].iter().any(|r| ground.shore(add(p, [r * angle.cos(), r * angle.sin()])) < -2.4)
+        // Some 4, 8 and 12 map pixels out, more than 3 from any shore.
+        [3.9, 7.8, 11.7].iter().any(|r| {
+            let r = r / ground.scale;
+            ground.shore(add(p, [r * angle.cos(), r * angle.sin()])) * ground.scale < -3.1
+        })
     })
 }
 
@@ -4838,7 +4843,7 @@ mod tests {
             seat([30.0, 8.0], 60_000.0, 1),
             seat([30.0, 30.0], 10_000.0, 1),
         ];
-        let roads = crate::roads::network(&ground, &seats, &[true; 4]);
+        let roads = crate::roads::network(&ground, &seats, &[true; 4], 1.3);
         let joins =
             |a: usize, b: usize| roads.iter().any(|r| r.ends == [Some(a), Some(b)] || r.ends == [Some(b), Some(a)]);
         // The third stands between the first two: the great roads go by it, and the lesser town hangs on one.
@@ -4847,7 +4852,7 @@ mod tests {
         for road in &roads {
             assert!(road.points.iter().all(|p| ground.shore(ground.local(*p)) > 0.0), "a road goes into the sea");
         }
-        let again = crate::roads::network(&ground, &seats, &[true; 4]);
+        let again = crate::roads::network(&ground, &seats, &[true; 4], 1.3);
         assert_eq!(
             roads.iter().map(|r| r.points.clone()).collect::<Vec<_>>(),
             again.iter().map(|r| r.points.clone()).collect::<Vec<_>>()

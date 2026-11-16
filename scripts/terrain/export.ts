@@ -1,4 +1,5 @@
-// The terrain Godot draws up close, on the map's own grid (Miller cylindrical, 8192 x 4096, as scripts/map/export.ts):
+// The terrain Godot draws up close, on a grid DETAIL times finer than the map's (Miller cylindrical, the map 8192 x
+// 4096 as scripts/map/export.ts, the terrain 16384 x 8192: the user, 16 November, to see the land up close):
 //
 //   npm run terrain:export
 //
@@ -8,11 +9,12 @@
 //                  the pixel before it in its row (the first of a row as it is): land's height, 0 at sea, and a lake's
 //                  surface over the whole lake. Near the shore the land is eased down to the water it meets, so the
 //                  drawn shore (where the coast field crosses 0) lies at the water's edge.
-//   relief.i16.zst the ground as Godot raises it, packed as the heights, at half the map's size: the heights smoothed
+//   relief.i16.zst the ground as Godot raises it, packed as the heights, at half the map's size however fine the
+//                  terrain (it is smooth): the heights smoothed
 //                  until their slopes are gentle, high ground pressed down, and level along every shore (the land
 //                  within two pixels of the water lies at the water's level), so that coasts, lakes, borders and
 //                  rivers keep their shapes on it.
-//   depth.webp     a quarter of the map's size: the sea's depth, as 255 x sqrt(metres / MAX_DEPTH_M) (grey).
+//   depth.webp     a quarter of the terrain's size: the sea's depth, as 255 x sqrt(metres / MAX_DEPTH_M) (grey).
 //   ground.webp    the land's colors from space: NASA's Blue Marble Next Generation for July 2004 (Reto Stöckli,
 //                  NASA Earth Observatory; public domain), without its water (today's reservoirs and shrunken lakes
 //                  among it), spread out over the water and over land the source shows as water.
@@ -21,8 +23,10 @@
 //                  scripts/terrain/cover.ts). Alpha is that way round so that only deserts are transparent: an
 //                  encoder may change the colors under transparent pixels.
 //   lakes.json     each lake's surface in metres, in the shapes file's order of lakes.
-// Each map pixel is the mean of 3 x 3 samples of the sources (a minute of arc each, about 2.6 per map pixel at the
-// equator).
+//   terrain.json   how many times finer than the map the terrain is ({detail}), for Godot to read it by.
+// Each terrain pixel is the mean of 3 x 3 samples of the sources (a minute of arc each, about 1.3 per terrain pixel at
+// the equator at a DETAIL of 2). ground.webp and cover.webp are a pixel or two narrower than the terrain at 16384
+// (WebP's limit); Godot reads them by place.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -43,18 +47,44 @@ interface Table {
   coast: { file: string; zero: number; stepsPerPixel: number };
 }
 const table = JSON.parse(readFileSync(join(MAP, "counties.json"), "utf8")) as Table;
-const { width: W, height: H, latTop } = table.image;
+/** How many times finer than the map's pixels the terrain is (TERRAIN_DETAIL, 2 unless set: the sources' grid is a
+ * minute of arc, 21,600 across, so up to 2 adds detail). Every length below in pixels is in the terrain's. */
+const DETAIL = Number(process.env.TERRAIN_DETAIL ?? 2);
+const { width: MW, height: MH, latTop } = table.image;
+const [W, H] = [MW * DETAIL, MH * DETAIL];
 const unpack = (file: string, bytes: number): Buffer => {
   const out = zstdDecompressSync(readFileSync(file));
   if (out.length !== bytes) throw new Error(`${file}: ${out.length} bytes, expected ${bytes}`);
   return out;
 };
 const asU16 = (b: Buffer): Uint16Array => new Uint16Array(b.buffer, b.byteOffset, b.length / 2);
-const ids = asU16(unpack(join(MAP, table.image.file), W * H * 2));
-const lakes = asU16(unpack(join(OUT_DIR, "lake_ids.r16.zst"), W * H * 2));
-const coastBytes = unpack(join(MAP, table.coast.file), W * H);
-/** Signed distance to the shore in map pixels, positive on land. */
-const coast = (i: number): number => (coastBytes[i]! - table.coast.zero) / table.coast.stepsPerPixel;
+/** A map-sized grid on the terrain's: each terrain pixel the map pixel it lies in. */
+const finer = (src: Uint16Array): Uint16Array => {
+  if (DETAIL === 1) return src;
+  const out = new Uint16Array(W * H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) out[y * W + x] = src[Math.floor(y / DETAIL) * MW + Math.floor(x / DETAIL)]!;
+  return out;
+};
+const ids = finer(asU16(unpack(join(MAP, table.image.file), MW * MH * 2)));
+const lakes = finer(asU16(unpack(join(OUT_DIR, "lake_ids.r16.zst"), MW * MH * 2)));
+const coastBytes = unpack(join(MAP, table.coast.file), MW * MH);
+/** Signed distance to the shore in terrain pixels, positive on land (bilinear on the map's field). */
+const coastField = new Float32Array(W * H);
+for (let y = 0; y < H; y++) {
+  const fy = Math.max(0, Math.min(MH - 1.001, (y + 0.5) / DETAIL - 0.5));
+  const y0 = Math.floor(fy);
+  const ty = fy - y0;
+  for (let x = 0; x < W; x++) {
+    const fx = (x + 0.5) / DETAIL - 0.5;
+    const x0 = Math.floor(fx);
+    const tx = fx - x0;
+    const at = (cx: number, cy: number) => (coastBytes[cy * MW + ((cx + MW) % MW)]! - table.coast.zero) / table.coast.stepsPerPixel;
+    const top = at(x0, y0) * (1 - tx) + at(x0 + 1, y0) * tx;
+    const bottom = at(x0, y0 + 1) * (1 - tx) + at(x0 + 1, y0 + 1) * tx;
+    coastField[y * W + x] = DETAIL * (top * (1 - ty) + bottom * ty);
+  }
+}
+const coast = (i: number): number => coastField[i]!;
 
 // --- Sampling ----------------------------------------------------------------------------------------------------
 
@@ -114,8 +144,8 @@ const etopo = resample((await etopoImage.readRasters({ interleave: true })) as u
 time("heights resampled", t0);
 
 /** Pixels over which land eases down to the water it meets, and the least it rises per pixel from the shore (m). */
-const EASE_PX = 2;
-const SHORE_RISE_M = 10;
+const EASE_PX = 2 * DETAIL;
+const SHORE_RISE_M = 10 / DETAIL;
 
 // Each lake's surface: a low quantile of the land along its shore (the water itself may carry its bed).
 const lakeCount = lakes.reduce((m, v) => Math.max(m, v), 0);
@@ -190,12 +220,13 @@ for (let i = 0; i < W * H; i++) {
 // there to the smoothed heights over RELIEF_EASE_PX. High ground is pressed down (relieved), so that hills show
 // beside the Alps and the Alps beside Tibet: a height h stands as RELIEF_KNEE_M x (1 - exp(-h / RELIEF_KNEE_M)),
 // 850 m for 1,000, 1,900 for 3,000, 2,400 for 5,000. Half the map's size, which is finer than anything left in it.
-const RELIEF_SIGMA_PX = 2.5;
+// As smooth however fine the terrain: these in the map's pixels, times DETAIL.
+const RELIEF_SIGMA_PX = 2.5 * DETAIL;
 const RELIEF_KNEE_M = 3000;
-const RELIEF_SHORE_PX = 2;
-const RELIEF_EASE_PX = 8;
-/** Map pixels a cell of the relief. */
-const RELIEF_CELL = 2;
+const RELIEF_SHORE_PX = 2 * DETAIL;
+const RELIEF_EASE_PX = 8 * DETAIL;
+/** Terrain pixels a cell of the relief (two of the map's). */
+const RELIEF_CELL = 2 * DETAIL;
 
 /** A Gaussian blur of `src` (wrapping east-west), each value weighed by `weight` (all 1 without it). */
 function blur(src: Float32Array, sigma: number, weight?: Uint8Array): Float32Array {
@@ -347,11 +378,14 @@ const reliefPacked = zstdCompressSync(Buffer.from(reliefOut.buffer), { params: {
 writeFileSync(join(OUT, "relief.i16.zst"), reliefPacked);
 const depthFile = await sharp(depth, { raw: { width: W / 4, height: H / 4, channels: 1 } }).webp({ quality: 90 }).toBuffer();
 writeFileSync(join(OUT, "depth.webp"), depthFile);
-const groundFile = await sharp(ground, { raw: { width: W, height: H, channels: 3 } }).webp({ quality: 85 }).toBuffer();
+// WebP holds at most 16,383 pixels a side: a finer terrain's colors a pixel or two narrower (they are read by place).
+const webpWide = Math.min(W, 16382);
+const groundFile = await sharp(ground, { raw: { width: W, height: H, channels: 3 } }).resize(webpWide, H, { fit: "fill" }).webp({ quality: 85 }).toBuffer();
 writeFileSync(join(OUT, "ground.webp"), groundFile);
-const coverFile = await sharp(coverOut, { raw: { width: W, height: H, channels: 4 } }).webp({ quality: 85, alphaQuality: 90, exact: true }).toBuffer();
+const coverFile = await sharp(coverOut, { raw: { width: W, height: H, channels: 4 } }).resize(webpWide, H, { fit: "fill" }).webp({ quality: 85, alphaQuality: 90, exact: true }).toBuffer();
 writeFileSync(join(OUT, "cover.webp"), coverFile);
 writeFileSync(join(OUT, "lakes.json"), JSON.stringify({ surfaceMetres: lakeLevels.slice(1) }) + "\n");
+writeFileSync(join(OUT, "terrain.json"), JSON.stringify({ detail: DETAIL }) + "\n");
 
 const mb = (n: number) => (n / 1e6).toFixed(1);
 console.log(
