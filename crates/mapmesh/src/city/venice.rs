@@ -16,9 +16,11 @@
 //! church), the Giudecca's houses and gardens, Murano round its canal; galleys and carracks in the basin of St Mark,
 //! boats in the canals.
 //!
-//! On the mainland, Mestre: Venice's walled town (its Castelnuovo, a kilometre of brick wall with its towers and
-//! moat), built as the Po plain's towns are, the mainland's roads coming to it; from its port square, Piazza Barche,
-//! the Canal Salso (dug in 1361) down to the lagoon's shore, and boats across to the city.
+//! On the mainland, facing the islands across a channel, Mestre as Venice's waterfront quarter (the user, 16 November:
+//! "it must be like a coastal city"; the true Mestre stood some 2.5 km inland, its port square reached by the Canal
+//! Salso, dug in 1361): blocks of the same fabric behind their quays, its church of San Lorenzo, the Salso running
+//! down through it to the water, Mestre's brick walls and towers on its landward side (its Castelnuovo had a kilometre
+//! of them) with the clock tower at its main gate, the mainland's roads coming in at its gates, boats across.
 
 use super::*;
 
@@ -27,11 +29,15 @@ use super::*;
 /// draw them alike).
 const TRACED: f32 = 0.0066;
 const NORTH_SOUTH: f32 = 0.87;
-/// How far inland from the lagoon's shore Mestre stands, and how wide the water between the shore and the islands.
-const INLAND: f32 = 2.2;
-const CHANNEL: f32 = 0.5;
-/// Mestre's people in 1490: a small walled town.
-const MESTRE_POP: u32 = 6_000;
+/// How far inland from the lagoon's shore Mestre's seat stands, and how wide the water between the shore and the
+/// islands (the user: "they shouldn't touch the mainland. There should be a little distance").
+const INLAND: f32 = 0.6;
+const CHANNEL: f32 = 1.2;
+/// Mestre's quarter: how far it runs along the shore each way from the landing, how deep it is, and how far its
+/// quays stand out from the coast field's shore (over the beach the map draws there, to the water).
+const QUARTER: f32 = 1.8;
+const QUARTER_DEEP: f32 = 1.15;
+const QUAYSIDE: f32 = 0.35;
 /// The Grand Canal's width, the rii's, the Canal Salso's.
 const GRAND: f32 = 0.11;
 const RIO: f32 = 0.045;
@@ -200,6 +206,8 @@ enum Isle {
     SantElena,
     SanMichele,
     Murano,
+    /// Mestre's quarter on the mainland.
+    Mestre,
 }
 
 const ISLES: [(Isle, Traced); 7] = [
@@ -250,9 +258,10 @@ impl Placed {
         (cx + (x - cx) / self.shrink, cy + (y - cy) / self.shrink)
     }
 
-    /// Whether `p` is water: off the island, or in one of its canals.
-    fn wet(&self, p: P2) -> bool {
-        !within(&self.outline, p) || self.canals.iter().any(|(canal, wide)| away(canal, p) < wide / 2.0)
+    /// Whether `p` is water: off the island (the lagoon, for the mainland's quarter), or in one of its canals.
+    fn wet(&self, ground: &Ground, p: P2) -> bool {
+        let off = if self.isle == Isle::Mestre { ground.shore(p) < -0.2 } else { !within(&self.outline, p) };
+        off || self.canals.iter().any(|(canal, wide)| away(canal, p) < wide / 2.0)
     }
 
     fn ring(&self) -> Vec<P2> {
@@ -300,7 +309,21 @@ fn placed(ground: &Ground, landing: P2, inland: P2) -> Vec<Placed> {
     let mut origin = start;
     for k in 0..200 {
         origin = add(start, mul(seaward, -1.5 + 0.05 * k as f32));
-        let nearest = MAIN.iter().chain(GIUDECCA).map(|p| ground.shore(place(origin, *p))).fold(f32::MIN, f32::max);
+        let rim = |traced: Traced| {
+            (0..traced.len()).flat_map(move |k| {
+                let (p, q) = (traced[k], traced[(k + 1) % traced.len()]);
+                [p, ((p.0 + q.0) / 2.0, (p.1 + q.1) / 2.0)]
+            })
+        };
+        // Measured from the mainland only: the islands' side toward it.
+        let toward = |p: (f32, f32)| dot(place([0.0, 0.0], p), seaward);
+        let middle_of =
+            rim(MAIN).chain(rim(GIUDECCA)).map(toward).sum::<f32>() / (2 * (MAIN.len() + GIUDECCA.len())) as f32;
+        let nearest = rim(MAIN)
+            .chain(rim(GIUDECCA))
+            .filter(|p| toward(*p) <= middle_of)
+            .map(|p| ground.shore(place(origin, p)))
+            .fold(f32::MIN, f32::max);
         if nearest <= -CHANNEL {
             break;
         }
@@ -324,7 +347,7 @@ fn placed(ground: &Ground, landing: P2, inland: P2) -> Vec<Placed> {
             let mut fits =
                 Placed { isle, origin: add(origin, *shift), shrink, about, outline: Vec::new(), canals: Vec::new() };
             let outline: Vec<P2> = traced.iter().map(|p| fits.at(*p)).collect();
-            let afloat = outline.iter().all(|p| ground.shore(*p) < -0.25);
+            let afloat = outline.iter().all(|p| ground.shore(*p) < -0.6);
             let apart = out.iter().all(|other| {
                 let ring = other.ring();
                 outline.iter().all(|p| !within(&other.outline, *p) && away(&ring, *p) > 0.2)
@@ -348,7 +371,9 @@ fn placed(ground: &Ground, landing: P2, inland: P2) -> Vec<Placed> {
 pub(super) fn venice(ground: &Ground, site: &Site) -> City {
     let mut rng = Rng(mix(site.seed ^ 0x51ce_7a11));
     let (mestre, landing, inland) = mestre_at(ground, site.at);
-    let isles = placed(ground, landing, inland);
+    let mut isles = placed(ground, landing, inland);
+    let (quarter, back) = quarter(ground, landing, inland, site.seed);
+    isles.push(quarter);
     let mut standing = Geometry::default();
     let mut soil = Geometry::default();
     let istrian = rgb(0.9, 0.87, 0.79);
@@ -413,6 +438,11 @@ pub(super) fn venice(ground: &Ground, site: &Site) -> City {
                     roles[k] = Role::Monastery;
                 }
             }
+            Isle::Mestre => {
+                if let Some(k) = nearest(add(landing, mul(inland, 0.55))) {
+                    roles[k] = Role::Friars;
+                }
+            }
             Isle::Giudecca => {}
         }
         let mut campi: Vec<P2> = (0..pieces.len())
@@ -426,12 +456,13 @@ pub(super) fn venice(ground: &Ground, site: &Site) -> City {
             }
             let c = middle(&pieces[k]);
             let (x, y) = isle.traced(c);
-            let by_water = water_sides(&pieces[k], isle).iter().any(|w| *w);
+            let by_water = water_sides(&pieces[k], isle, ground).iter().any(|w| *w);
             let garden = match isle.isle {
                 Isle::City => by_water && (y < 590.0 || x > 1120.0 || x < 300.0) && rng.chance(0.5),
                 Isle::Giudecca => c[1] > isle_middle[1] && rng.chance(0.8),
                 Isle::Murano => (y < 260.0 && rng.chance(0.7)) || (by_water && rng.chance(0.3)),
                 Isle::SanPietro => rng.chance(0.4),
+                Isle::Mestre => !by_water && ground.shore(c) > 0.75 && rng.chance(0.3),
                 _ => true,
             };
             if garden {
@@ -460,7 +491,7 @@ pub(super) fn venice(ground: &Ground, site: &Site) -> City {
             soil.lay(piece, &[[1.0, 1.0]], ground_color, material);
             // The quays, edged with Istrian stone where the block meets the water.
             let c = middle(piece);
-            for (k, wet) in water_sides(piece, isle).into_iter().enumerate() {
+            for (k, wet) in water_sides(piece, isle, ground).into_iter().enumerate() {
                 if wet {
                     let (a, b) = (piece[k], piece[(k + 1) % piece.len()]);
                     let n = outward(a, b, c);
@@ -585,7 +616,7 @@ pub(super) fn venice(ground: &Ground, site: &Site) -> City {
                 let (p, along) = line.at(a);
                 let over = turn(along);
                 let (from, to) = (sub(p, mul(over, wide * 0.5 + 0.02)), add(p, mul(over, wide * 0.5 + 0.02)));
-                if !isle.wet(from) && !isle.wet(to) && rng.chance(0.55) {
+                if !isle.wet(ground, from) && !isle.wet(ground, to) && rng.chance(0.55) {
                     bridge(&mut standing, from, to, false, istrian, tiles);
                 }
                 a += rng.range(0.3, 0.55);
@@ -705,96 +736,128 @@ pub(super) fn venice(ground: &Ground, site: &Site) -> City {
             }
         }
         let facing = city.at(FACING);
+        let quay = sub(landing, mul(inland, QUAYSIDE));
         for k in 0..4 {
-            let at = lerp(landing, facing, 0.2 + 0.2 * k as f32);
+            let at = lerp(quay, facing, 0.2 + 0.2 * k as f32);
             if afloat(at, 0.05) {
-                boat(&mut standing, at, unit(sub(facing, landing)), 0.08, Some(k % 2 == 0), &mut rng);
+                boat(&mut standing, at, unit(sub(facing, quay)), 0.08, Some(k % 2 == 0), &mut rng);
             }
         }
     }
 
-    // The Canal Salso from Mestre's port square to the lagoon, and the landing at its mouth: its quay, warehouses and
-    // inn, boats moored.
-    let side = turn(inland);
-    let salso = rounded(&[
-        mestre,
-        add(lerp(mestre, landing, 0.4), mul(side, 0.25)),
-        add(lerp(mestre, landing, 0.75), mul(side, -0.1)),
-        sub(landing, mul(inland, 0.15)),
-    ]);
-    {
-        let line = Line::new(salso.clone());
+    // Mestre's canals, the Salso down from the country through the quarter: water laid on the land.
+    let mestre_quarter = &isles[isles.len() - 1];
+    for (canal, wide) in &mestre_quarter.canals {
+        let line = Line::new(canal.clone());
         let mut a = 0.0;
         while a < line.length() {
             let (p, way) = line.at(a);
-            let (q, _) = line.at((a + 0.08).min(line.length()));
-            let n = mul(turn(way), SALSO / 2.0);
-            soil.lay(&[sub(p, n), sub(q, n), add(q, n), add(p, n)], &[[1.0, 0.0]], rgb(0.18, 0.29, 0.31), CANAL);
-            a += 0.08;
+            let (q, _) = line.at((a + 0.06).min(line.length()));
+            if ground.shore(p) > -0.25 {
+                let n = mul(turn(way), wide / 2.0);
+                soil.lay(&[sub(p, n), sub(q, n), add(q, n), add(p, n)], &[[1.0, 0.0]], rgb(0.18, 0.29, 0.31), CANAL);
+            }
+            a += 0.06;
         }
-        let mut a = 0.3;
-        while a < line.length() - 0.3 {
-            let (p, way) = line.at(a);
-            boat(&mut standing, add(p, mul(turn(way), 0.012)), way, 0.07, None, &mut rng);
-            a += rng.range(0.35, 0.7);
+    }
+    // Its walls on the landward side, down to the water at either end, their towers; three gates, the clock tower
+    // over the middle one; the mainland's roads coming in at them.
+    let side = turn(inland);
+    let gates: Vec<usize> = [0.28, 0.5, 0.75].iter().map(|f| ((back.len() - 1) as f32 * f) as usize).collect();
+    for k in 0..back.len() - 1 {
+        let (p, q) = (back[k], back[k + 1]);
+        if gates.contains(&k) {
+            gatehouse(&mut standing, p, q, 0.2, brick, Some(tiles));
+            if k == gates[1] {
+                let at = add(lerp(p, q, 0.5), mul(unit(sub(mestre, lerp(p, q, 0.5))), 0.0));
+                standing.tower(
+                    &ngon(at, 0.035, 4, PI / 4.0 + side[1].atan2(side[0])),
+                    0.42,
+                    brick,
+                    Some((0.08, tiles)),
+                );
+            }
+        } else {
+            standing.curtain(p, q, 0.14, 0.035, brick);
         }
-        let quay = add(landing, mul(inland, 0.12));
-        soil.lay(&framed(quay, side, inland, (-0.22, 0.22), (-0.1, 0.1)), &[[1.0, 0.0]], istrian, PAVED);
-        for (u, color) in [(-0.15, brick), (0.13, rgb(0.84, 0.6, 0.42))] {
-            let shed =
-                framed(add(quay, add(mul(side, u), mul(inland, 0.13))), side, inland, (-0.07, 0.07), (-0.04, 0.04));
-            standing.hall(&shed, STOREY * 2.0, color, if u < 0.0 { BRICK } else { PLASTER }, STOREY, tiles, false);
+        if k % 2 == 0 && !gates.contains(&k) && !gates.contains(&(k.wrapping_sub(1))) {
+            standing.great_tower(p, 0.035, 4, PI / 4.0, 0.2, brick, None);
         }
+    }
+    for (end, toward) in
+        [(back[0], mestre_quarter.outline[0]), (back[back.len() - 1], mestre_quarter.outline[back.len() - 1])]
+    {
+        standing.curtain(end, lerp(end, toward, 0.85), 0.14, 0.035, brick);
+        standing.great_tower(end, 0.04, 4, PI / 4.0, 0.22, brick, None);
+    }
+    let reach = crate::roads::reach(site.pop as f32);
+    for link in &site.links {
+        let line: Vec<P2> = link.points.iter().map(|p| ground.local(*p)).collect();
+        let Some(k) = line.iter().position(|p| length(sub(*p, mestre)) > reach - 0.4) else {
+            continue;
+        };
+        let leaves = line[k];
+        let Some(gate) = gates
+            .iter()
+            .map(|g| lerp(back[*g], back[*g + 1], 0.5))
+            .min_by(|a, b| length(sub(*a, leaves)).total_cmp(&length(sub(*b, leaves))))
+        else {
+            continue;
+        };
+        let from = add(gate, mul(unit(sub(gate, mestre)), 0.08));
+        let path = route(from, leaves, 0.1, |p, q| going(ground, p, q, false, site.seed));
+        if path.len() < 2 || length(sub(path[path.len() - 1], leaves)) > 0.3 {
+            continue;
+        }
+        let mut way = rounded(&path);
+        way.insert(0, gate);
+        for p in &line[k + 1..] {
+            if length(sub(*p, mestre)) > reach + 0.6 {
+                break;
+            }
+            way.push(*p);
+        }
+        lay_road(&mut soil, &way, 0.045, ROAD_COLOR, |_| 1.0);
     }
 
-    let mut town = finish(ground, standing, soil);
-    // Mestre: built as a town of the plain, on its own canal (which its houses keep off and its roads bridge).
-    if let Some(built) = mestre_town(ground, site, mestre, &salso) {
-        let mut all = built.ground;
-        all.append(town.ground);
-        town.ground = all;
-        town.standing.append(built.standing);
-        town.trees.append(built.trees);
-    }
-    town
+    finish(ground, standing, soil)
 }
 
-/// Mestre, as a walled town of the plain at `mestre` (layout), the Canal Salso its river.
-fn mestre_town(ground: &Ground, site: &Site, mestre: P2, salso: &[P2]) -> Option<City> {
-    let at = ground.real(mestre);
-    let canal = crate::rivers::RiverBand {
-        points: salso.iter().map(|p| ground.real(*p)).collect(),
-        reach: vec![0.035; salso.len()],
+/// Mestre's quarter on the mainland's shore about `landing`: its outline (its quays along the water, its back on the
+/// land, narrowing to the water at either end), its canals (the Salso down from the country, a rio to a little
+/// basin), and its landward edge, where its walls stand.
+fn quarter(ground: &Ground, landing: P2, inland: P2, seed: u32) -> (Placed, Vec<P2>) {
+    let side = turn(inland);
+    let steps = 18;
+    let (mut front, mut back) = (Vec::new(), Vec::new());
+    let at = |u: f32| shore_near(ground, add(landing, mul(side, u)));
+    for k in 0..=steps {
+        let u = -QUARTER + 2.0 * QUARTER * k as f32 / steps as f32;
+        let (q, n) = at(u);
+        let f = u / QUARTER;
+        let deep = (QUARTER_DEEP + 0.3 * (smooth(u * 1.7, seed) - 0.5)) * (1.0 - f.powi(4)).max(0.0).sqrt().max(0.25);
+        front.push(sub(q, mul(n, QUAYSIDE)));
+        back.push(add(q, mul(n, deep)));
+    }
+    let outline: Vec<P2> = front.iter().chain(back.iter().rev()).copied().collect();
+    let (q, n) = at(0.35);
+    let salso = rounded(&[
+        add(add(q, mul(n, 2.0)), mul(side, 0.2)),
+        add(add(q, mul(n, 1.0)), mul(side, -0.1)),
+        add(q, mul(n, 0.4)),
+        sub(q, mul(n, QUAYSIDE + 0.3)),
+    ]);
+    let (r, m) = at(-0.9);
+    let rio = vec![add(r, mul(m, 0.75)), sub(r, mul(m, QUAYSIDE + 0.3))];
+    let placed = Placed {
+        isle: Isle::Mestre,
+        origin: landing,
+        shrink: 1.0,
+        about: FACING,
+        outline,
+        canals: vec![(salso, SALSO), (rio, RIO)],
     };
-    let (low, high) = ([at[0] - 12.0, at[1] - 12.0], [at[0] + 12.0, at[1] + 12.0]);
-    let mut bands: Vec<crate::rivers::RiverBand> = ground
-        .wet
-        .map(|wet| {
-            wet.bands
-                .iter()
-                .filter(|band| {
-                    band.points.iter().any(|p| p[0] > low[0] && p[0] < high[0] && p[1] > low[1] && p[1] < high[1])
-                })
-                .cloned()
-                .collect()
-        })
-        .unwrap_or_default();
-    bands.push(canal);
-    let wet = Wet::new(bands, low, high);
-    let own = Ground { anchor: at, wet: Some(&wet), ..*ground };
-    let town = Site {
-        at,
-        county: ground.county(mestre),
-        pop: MESTRE_POP,
-        seed: site.seed ^ 0x3e57,
-        walls: 1,
-        links: site.links.clone(),
-        roads: site.roads.clone(),
-        near: site.near.clone(),
-        style: LOMBARD,
-        special: MESTRE,
-    };
-    city(&own, &town)
+    (placed, back)
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -924,12 +987,12 @@ fn outward(a: P2, b: P2, c: P2) -> P2 {
 }
 
 /// Which of a block's sides meet the water.
-fn water_sides(piece: &[P2], isle: &Placed) -> Vec<bool> {
+fn water_sides(piece: &[P2], isle: &Placed, ground: &Ground) -> Vec<bool> {
     let c = middle(piece);
     (0..piece.len())
         .map(|k| {
             let (a, b) = (piece[k], piece[(k + 1) % piece.len()]);
-            length(sub(b, a)) > 0.01 && isle.wet(add(lerp(a, b, 0.5), mul(outward(a, b, c), 0.03)))
+            length(sub(b, a)) > 0.01 && isle.wet(ground, add(lerp(a, b, 0.5), mul(outward(a, b, c), 0.03)))
         })
         .collect()
 }

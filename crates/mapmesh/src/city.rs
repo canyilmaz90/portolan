@@ -129,8 +129,6 @@ pub const NAPLES: u8 = 4;
 pub const VENICE: u8 = 5;
 /// Venice's own style: its plaster over brick, Istrian stone, brick campanili; its ground laid on the water.
 pub const VENETIAN: u8 = 6;
-/// Mestre, Venice's town on the mainland (`venice`): built inland, though the lagoon's shore is near.
-pub const MESTRE: u8 = 6;
 
 mod venice;
 pub use venice::mainland as venice_mainland;
@@ -2620,7 +2618,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
     // the towns of the Po plain and its hills were (their Roman grid at the heart of the plain's).
     let shore_frame = Frame::new(ground, site.at, 2.0 * half + 2.6).filter(|frame| {
         let (west, east) = frame.room(ground, site.county, half);
-        site.special != MESTRE && (east - west - 1.0) / 2.0 >= 0.9
+        (east - west - 1.0) / 2.0 >= 0.9
     });
     let coastal = shore_frame.is_some();
     let (axis, hilly, lies, smaller) =
