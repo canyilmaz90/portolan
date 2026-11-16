@@ -79,5 +79,77 @@
   "page": "https://ambientcg.com/view?id=PavingStones114",
   "author": "ambientCG (Lennart Demes)",
   "license": "CC0"
+ },
+ {
+  "name": "stone_tuscan",
+  "url": "https://ambientcg.com/get?file=Bricks084_1K-JPG.zip",
+  "sha256": "08ef86952f653ca7ea0880e25e640ab312c4b46c7f62b936aa88d65755aa245c",
+  "title": "Bricks084",
+  "page": "https://ambientcg.com/view?id=Bricks084",
+  "author": "ambientCG (Lennart Demes)",
+  "license": "CC0"
+ },
+ {
+  "name": "stone_roman",
+  "url": "https://ambientcg.com/get?file=Tiles143_1K-JPG.zip",
+  "sha256": "afbda7adaf4c0048a9224a09ab326fe0f8313e9add1343ad8c09c157a98d881f",
+  "title": "Tiles143",
+  "page": "https://ambientcg.com/view?id=Tiles143",
+  "author": "ambientCG (Lennart Demes)",
+  "license": "CC0"
+ },
+ {
+  "name": "stone_southern",
+  "url": "https://ambientcg.com/get?file=Bricks099_1K-JPG.zip",
+  "sha256": "b71664fbd8da4ec26e19bd36a721b2b92f969d200e6d8a348baf7e07522ebf08",
+  "title": "Bricks099",
+  "page": "https://ambientcg.com/view?id=Bricks099",
+  "author": "ambientCG (Lennart Demes)",
+  "license": "CC0"
+ },
+ {
+  "name": "brick_old",
+  "url": "https://ambientcg.com/get?file=Bricks094_1K-JPG.zip",
+  "sha256": "e64dacbaaf7820340807e1dd1e6d7e24e9ffbc893ce4e7e88e0aebcc0c99d0ec",
+  "title": "Bricks094",
+  "page": "https://ambientcg.com/view?id=Bricks094",
+  "author": "ambientCG (Lennart Demes)",
+  "license": "CC0"
+ },
+ {
+  "name": "whitewash",
+  "url": "https://ambientcg.com/get?file=Plaster007_1K-JPG.zip",
+  "sha256": "75c7d96a8e60c4c5073767508e34e88c73677a3641e40bb8aaa0f1d6674391c0",
+  "title": "Plaster007",
+  "page": "https://ambientcg.com/view?id=Plaster007",
+  "author": "ambientCG (Lennart Demes)",
+  "license": "CC0"
+ },
+ {
+  "name": "marble",
+  "url": "https://ambientcg.com/get?file=Marble014_1K-JPG.zip",
+  "sha256": "47419c6dc1403e6dca3951466e04f860ac79bd62fd2f0af66dcf07deefff2c32",
+  "title": "Marble014",
+  "page": "https://ambientcg.com/view?id=Marble014",
+  "author": "ambientCG (Lennart Demes)",
+  "license": "CC0"
+ },
+ {
+  "name": "slabs",
+  "url": "https://ambientcg.com/get?file=PavingStones128_1K-JPG.zip",
+  "sha256": "0a507f47fa86318ded7c128c1b7548ac5d6a50ae233905c2015dc2f704ac0d35",
+  "title": "PavingStones128",
+  "page": "https://ambientcg.com/view?id=PavingStones128",
+  "author": "ambientCG (Lennart Demes)",
+  "license": "CC0"
+ },
+ {
+  "name": "lava",
+  "url": "https://ambientcg.com/get?file=PavingStones142_1K-JPG.zip",
+  "sha256": "13f354afee9eb22c73257610ca0cf2b4fe24db97f990b524c36bcdc7202c2ead",
+  "title": "PavingStones142",
+  "page": "https://ambientcg.com/view?id=PavingStones142",
+  "author": "ambientCG (Lennart Demes)",
+  "license": "CC0"
  }
 ]

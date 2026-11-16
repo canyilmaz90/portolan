@@ -20,6 +20,15 @@ uniform sampler2D noise_map : filter_linear_mipmap, repeat_enable;
 uniform float fade = 1.0;
 // Map pixels to one of the city's own measure (the size it is drawn at).
 uniform float unit = 1.7;
+// The town's region (crates/mapmesh's Site::style), which photographs its walls, brick and plaster take: 1 Liguria's
+// golden blocks, 2 the Po plain's old brick, 3 Tuscany's coursed sandstone (pietra forte), 4 Rome's brick (the
+// Aurelian walls are brick-faced), 5 the south's rough yellow tuff, its houses whitewashed.
+instance uniform int style = 1;
+
+// The layer (as settlements.gd's SURFACES count them) of the town's walls' stone.
+float stone_layer() {
+	return style == 2 || style == 4 ? 12.0 : (style == 3 ? 9.0 : (style == 5 ? 11.0 : 1.0));
+}
 
 varying vec3 normal_w;
 varying vec3 base;
@@ -88,8 +97,9 @@ void fragment() {
 	float gloss = 0.0;
 	if (material == 0 || material == 6) {
 		// Plaster: a window in each bay of each storey, with its stone surround, its dark glass or its shutters
-		// closed; at the street a door or a shop's opening, or an arcade's arches; a line under each floor.
-		layer = 0.0;
+		// closed; at the street a door or a shop's opening, or an arcade's arches; a line under each floor. The south's is
+		// whitewash.
+		layer = style == 5 ? 13.0 : 0.0;
 		size = 0.55;
 		vec2 cell = floor(uv);
 		vec2 f = fract(uv);
@@ -115,7 +125,7 @@ void fragment() {
 		// Weather: streaks down from the eaves, damp at the foot.
 		color *= 0.9 + 0.2 * texture(noise_map, vec2(on.x * 2.3, on.y * 0.35)).r;
 	} else if (material == 1) {
-		layer = 1.0;
+		layer = stone_layer();
 		size = 0.36;
 	} else if (material == 2) {
 		// Tiles: the rows up the slope, each tile a little apart in tone.
@@ -130,15 +140,15 @@ void fragment() {
 		if (uv.y > 1.0 && fract(uv.x) < 0.5) {
 			discard;
 		}
-		layer = 1.0;
+		layer = stone_layer();
 		size = 0.36;
 		color *= 1.0 - 0.14 * smoothstep(0.93, 1.0, uv.y) * step(uv.y, 1.0);
 		color *= 0.9 + 0.2 * texture(noise_map, vec2(on.x * 1.7, on.y * 0.3)).g;
 	} else if (material == 5) {
-		// Marble in light and dark bands, with tall windows.
-		layer = 0.0;
+		// Marble in light and dark bands, with tall windows: veined white marble (Carrara's).
+		layer = 14.0;
 		size = 0.8;
-		grain = 0.4;
+		grain = 0.5;
 		float band = step(0.7, fract(uv.y * 1.7));
 		color = mix(color, color * vec3(0.3, 0.36, 0.32), band * mix(0.45, 1.0, shown));
 		vec2 f = fract(uv * vec2(0.5, 0.4));
@@ -148,8 +158,8 @@ void fragment() {
 		layer = 3.0;
 		size = 0.3;
 	} else if (material == 8) {
-		// Brick, with tall narrow windows.
-		layer = 4.0;
+		// Brick, with tall narrow windows; the Po plain's old brick in its dark mortar.
+		layer = style == 2 ? 12.0 : 4.0;
 		size = 0.3;
 		vec2 f = fract(uv * vec2(0.5, 0.36));
 		float window = within(f.x, 0.42, 0.58, span.x) * within(f.y, 0.28, 0.82, span.y) * step(0.5, uv.y);

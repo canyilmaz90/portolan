@@ -20,6 +20,9 @@ uniform float shade_relief = 0.0042;
 uniform float fade = 1.0;
 // Map pixels to one of the city's own measure (the size it is drawn at).
 uniform float unit = 1.7;
+// The town's region (crates/mapmesh's Site::style): Tuscany's and Rome's streets of flagstones, the south's of dark
+// lava stone, the rest of cobbles.
+instance uniform int style = 1;
 
 varying vec2 map_xz;
 varying vec3 base;
@@ -49,11 +52,14 @@ void fragment() {
 	vec3 color = base;
 	float alpha = 1.0;
 	if (material == 0) {
-		// Cobbles, worn and patched.
-		color *= mix(vec3(1.0), grain(5.0, 0.3), 0.8) * (0.9 + 0.2 * broad.g);
+		// Cobbles, worn and patched; flagstones in Tuscany and Rome, lava stone in the south.
+		float street = style == 3 || style == 4 ? 15.0 : (style == 5 ? 16.0 : 5.0);
+		color *= mix(vec3(1.0), grain(street, style == 1 || style == 2 ? 0.3 : 0.45), 0.8) * (0.9 + 0.2 * broad.g);
 	} else if (material == 1) {
 		// Paving: stone setts, or brick laid herringbone.
-		color *= mark.w > 0.5 ? mix(vec3(1.0), grain(8.0, 0.34), 0.9) : mix(vec3(1.0), grain(5.0, 0.5), 0.7);
+		// Squares of stone: flagstones in Tuscany, travertine in Rome, lava stone in the south.
+		float setts = style == 3 ? 15.0 : (style == 4 ? 10.0 : (style == 5 ? 16.0 : 5.0));
+		color *= mark.w > 0.5 ? mix(vec3(1.0), grain(8.0, 0.34), 0.9) : mix(vec3(1.0), grain(setts, 0.5), 0.7);
 		color *= 0.94 + 0.12 * broad.r;
 	} else if (material == 2) {
 		// A field: sown in furrows, a meadow, rows of vines or an olive grove. No hedge: it ends where its

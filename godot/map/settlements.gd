@@ -62,7 +62,10 @@ const SHADOWS_SEEN_TO := 8.0
 ## How often (seconds) the sim's walls are asked again, so a town whose walls changed is built anew.
 const WALLS_EVERY := 3.0
 ## The surfaces a city is drawn with, as the shaders count them.
-const SURFACES := ["plaster", "stone", "tiles", "wood", "brick", "cobble", "earth", "grass", "paving"]
+const SURFACES := [
+	"plaster", "stone", "tiles", "wood", "brick", "cobble", "earth", "grass", "paving",
+	"stone_tuscan", "stone_roman", "stone_southern", "brick_old", "whitewash", "marble", "slabs", "lava",
+]
 
 var material: ShaderMaterial
 ## The towns': what stands, its shadows, its ground.
@@ -268,7 +271,7 @@ func _process(_delta: float) -> void:
 	for done in towns.poll():
 		match done.kind:
 			"roads":
-				_add_mesh(done.ground, city_materials[2], self, 0.0)
+				_add_mesh(done.ground, city_materials[2], self, 0.0, 0)
 				_roads_laid = true
 			"town", "none":
 				var i: int = done.seat
@@ -281,14 +284,17 @@ func _process(_delta: float) -> void:
 				add_child(node)
 				_towns[i] = {"walls": done.walls, "node": node}
 				if done.kind == "town":
-					var standing := _add_mesh(done.standing, city_materials[0], node, TOWN_SEEN_TO)
+					var standing := _add_mesh(done.standing, city_materials[0], node, TOWN_SEEN_TO, done.style)
 					if standing:
-						var shadows := standing.duplicate() as MeshInstance3D
+						var shadows := MeshInstance3D.new()
+						shadows.mesh = standing.mesh
+						shadows.custom_aabb = standing.custom_aabb
+						shadows.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 						shadows.material_override = city_materials[1]
 						shadows.visibility_range_end = SHADOWS_SEEN_TO
 						node.add_child(shadows)
-					_add_mesh(done.trees, city_materials[0], node, TREES_SEEN_TO)
-					_add_mesh(done.ground, city_materials[2], node, GROUND_SEEN_TO)
+					_add_mesh(done.trees, city_materials[0], node, TREES_SEEN_TO, done.style)
+					_add_mesh(done.ground, city_materials[2], node, GROUND_SEEN_TO, done.style)
 
 
 func _let_go(i: int) -> void:
@@ -298,8 +304,9 @@ func _let_go(i: int) -> void:
 
 
 ## A mesh of a town's or the roads' (crates/mapmesh's city geometry) under `parent`, drawn with `drawn_with` up to
-## `seen_to` from the camera (0: always); null if there is nothing to draw.
-func _add_mesh(part: Dictionary, drawn_with: ShaderMaterial, parent: Node3D, seen_to: float) -> MeshInstance3D:
+## `seen_to` from the camera (0: always), in its town's `style` (the shaders' instance uniform; 0 for none); null if
+## there is nothing to draw.
+func _add_mesh(part: Dictionary, drawn_with: ShaderMaterial, parent: Node3D, seen_to: float, style: int) -> MeshInstance3D:
 	if part.positions.is_empty():
 		return null
 	var arrays := []
@@ -319,6 +326,8 @@ func _add_mesh(part: Dictionary, drawn_with: ShaderMaterial, parent: Node3D, see
 	var aabb := mesh.get_aabb()
 	instance.custom_aabb = AABB(aabb.position - Vector3(2, 10, 2), aabb.size + Vector3(4, 60, 4))
 	instance.visibility_range_end = seen_to
+	if style > 0:
+		instance.set_instance_shader_parameter("style", style)
 	parent.add_child(instance)
 	return instance
 

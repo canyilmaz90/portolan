@@ -2703,8 +2703,8 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
     let stone = match style {
         LOMBARD => rgb(0.68, 0.43, 0.32),
         TUSCAN => rgb(0.74, 0.62, 0.44),
-        ROMAN => rgb(0.72, 0.56, 0.43),
-        SOUTHERN => rgb(0.84, 0.78, 0.64),
+        ROMAN => rgb(0.74, 0.5, 0.38),
+        SOUTHERN => rgb(0.86, 0.75, 0.53),
         _ => rgb(0.77, 0.67, 0.5),
     };
     let pale_stone = rgb(0.84, 0.77, 0.62);

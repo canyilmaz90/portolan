@@ -1639,6 +1639,7 @@ impl Towns {
                     "kind" => "town",
                     "seat" => k as i64,
                     "walls" => walls as i64,
+                    "style" => work.styles[k] as i64,
                     "standing" => &geometry_dict(&city.standing).to_variant(),
                     "trees" => &geometry_dict(&city.trees).to_variant(),
                     "ground" => &geometry_dict(&city.ground).to_variant(),
