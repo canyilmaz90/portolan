@@ -7,7 +7,8 @@ extends Camera3D
 ## a view turned only a little from north settles on north. Wraps east and west. With the terrain's heights set, it
 ## finds the ground it sees on the relief rather than at sea level.
 
-const MIN_HEIGHT := 3.5
+## The lowest the camera comes (the user, 16 November: "Can we add more zoom, at least twice?").
+const MIN_HEIGHT := 1.75
 const MAX_HEIGHT := 6500.0
 ## The tilt (degrees below the horizon) at the lowest height and from TILT_HEIGHT up.
 const NEAR_PITCH := 52.0
@@ -80,7 +81,7 @@ func _ready() -> void:
 				event.physical_keycode = key
 				InputMap.action_add_event(action, event)
 	fov = 30.0
-	near = 0.25
+	near = 0.12
 	far = 40000.0
 	_apply()
 
