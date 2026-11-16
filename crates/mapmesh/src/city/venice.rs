@@ -1,321 +1,946 @@
-//! Venice as it stood in 1490, on its islands in the lagoon (after Jacopo de' Barbari's view of 1500, whose outline
-//! of the city its makers saw as a dolphin): no walls, the lagoon its defence. The city is a fish of islands cut by
-//! the Grand Canal's inverted S and by the small canals (rii); its houses of brick under red and ochre plaster stand
-//! wall to wall round their courtyards, their funnel chimneys on the roofs; the quays along the canals edged with
-//! white Istrian stone; each square (campo) its church, its brick campanile and its stone wellhead. At the Grand
-//! Canal's mouth on the basin of St Mark, the piazza with the basilica under its five domes, the campanile and the
-//! Doge's Palace on the water; at the Grand Canal's middle the Rialto's wooden bridge, its shops along it; at the
-//! fish's tail the Arsenale's walls round its basin and slipways; across the Giudecca canal the long island of the
-//! Giudecca and San Giorgio's; galleys and carracks in the basin, boats in the canals.
+//! Venice in 1490: one city, on its islands in the lagoon and on the mainland facing them.
+//!
+//! The islands are traced over satellite views of the lagoon (the user's, 16 November) as they stood then, after
+//! Jacopo de' Barbari's view of 1500: Tronchetto, the Marittima, Sacca Fisola and the Giardini were made later and
+//! are left out, and Sant'Elena and San Pietro di Castello are islands of their own. They are drawn some two and a
+//! half times their true size, as the towns about them are, and brought in to the mainland's shore, a channel off it
+//! (the user: "Keep the islands close to the mainland and you can arrange their sizes to make it acceptable"). They
+//! are land, cut by the Grand Canal's inverted S and by the rii, every block standing between its canals: houses of
+//! brick under red and ochre plaster wall to wall round their courtyards, palaces along the Grand Canal, funnel
+//! chimneys on the roofs, the quays edged with white Istrian stone (Venice had no stone of its own); each campo its
+//! church, brick campanile and stone wellhead; gardens and orchards at the edges. St Mark's (its piazza paved in brick
+//! laid herringbone since 1264, the basilica under its five domes, the campanile, the Doge's Palace on the water and
+//! its two columns), the Rialto's wooden bridge of 1458 by its market, the friars' great brick churches (the Frari,
+//! Santi Giovanni e Paolo), the Arsenale's walls round its basin and sheds, the cathedral of San Pietro on its island
+//! with Codussi's campanile of white stone, the monasteries of San Giorgio, Sant'Elena and San Michele (Codussi's white
+//! church), the Giudecca's houses and gardens, Murano round its canal; galleys and carracks in the basin of St Mark,
+//! boats in the canals.
+//!
+//! On the mainland, Mestre: Venice's walled town (its Castelnuovo, a kilometre of brick wall with its towers and
+//! moat), built as the Po plain's towns are, the mainland's roads coming to it; from its port square, Piazza Barche,
+//! the Canal Salso (dug in 1361) down to the lagoon's shore, and boats across to the city.
 
 use super::*;
 
-/// Venice on its lagoon at `site` (its seat on the water).
+/// Layout units for each pixel of the satellite views the islands were traced from (about 300 to the kilometre), and
+/// how long the map draws a north-south length beside an east-west one here (Miller's projection at 45°N; the views
+/// draw them alike).
+const TRACED: f32 = 0.0066;
+const NORTH_SOUTH: f32 = 0.87;
+/// How far inland from the lagoon's shore Mestre stands, and how wide the water between the shore and the islands.
+const INLAND: f32 = 2.2;
+const CHANNEL: f32 = 0.5;
+/// Mestre's people in 1490: a small walled town.
+const MESTRE_POP: u32 = 6_000;
+/// The Grand Canal's width, the rii's, the Canal Salso's.
+const GRAND: f32 = 0.11;
+const RIO: f32 = 0.045;
+const SALSO: f32 = 0.07;
+/// A block of houses between its streets, east-west and north-south.
+const BLOCK: (f32, f32) = (0.28, 0.24);
+/// Where the traced views put the point of Santa Croce that faces the mainland: the islands are placed by it.
+const FACING: (f32, f32) = (318.0, 700.0);
+
+type Traced = &'static [(f32, f32)];
+
+/// The city's own island, from Cannaregio round by Castello, the basin of St Mark and Dorsoduro.
+const MAIN: Traced = &[
+    (318.0, 640.0),
+    (360.0, 580.0),
+    (410.0, 538.0),
+    (480.0, 512.0),
+    (560.0, 500.0),
+    (625.0, 515.0),
+    (690.0, 552.0),
+    (760.0, 598.0),
+    (840.0, 650.0),
+    (905.0, 700.0),
+    (960.0, 742.0),
+    (1020.0, 775.0),
+    (1090.0, 795.0),
+    (1160.0, 805.0),
+    (1205.0, 835.0),
+    (1215.0, 890.0),
+    (1195.0, 950.0),
+    (1215.0, 1000.0),
+    (1150.0, 1012.0),
+    (1060.0, 998.0),
+    (980.0, 980.0),
+    (900.0, 966.0),
+    (850.0, 968.0),
+    (815.0, 975.0),
+    (800.0, 1040.0),
+    (740.0, 1058.0),
+    (640.0, 1066.0),
+    (540.0, 1070.0),
+    (440.0, 1066.0),
+    (350.0, 1052.0),
+    (270.0, 1030.0),
+    (235.0, 1000.0),
+    (248.0, 945.0),
+    (280.0, 890.0),
+    (305.0, 830.0),
+    (318.0, 760.0),
+    (312.0, 700.0),
+];
+const GIUDECCA: Traced = &[
+    (290.0, 1112.0),
+    (400.0, 1106.0),
+    (520.0, 1112.0),
+    (640.0, 1124.0),
+    (760.0, 1136.0),
+    (860.0, 1146.0),
+    (872.0, 1178.0),
+    (800.0, 1198.0),
+    (690.0, 1212.0),
+    (580.0, 1222.0),
+    (470.0, 1228.0),
+    (360.0, 1222.0),
+    (300.0, 1195.0),
+    (282.0, 1150.0),
+];
+const SAN_GIORGIO: Traced =
+    &[(905.0, 1080.0), (960.0, 1068.0), (995.0, 1092.0), (985.0, 1132.0), (935.0, 1142.0), (902.0, 1118.0)];
+const SAN_PIETRO: Traced = &[(1228.0, 858.0), (1282.0, 848.0), (1305.0, 885.0), (1280.0, 928.0), (1232.0, 925.0)];
+const SANT_ELENA: Traced = &[
+    (1290.0, 1050.0),
+    (1360.0, 1062.0),
+    (1430.0, 1120.0),
+    (1445.0, 1180.0),
+    (1395.0, 1205.0),
+    (1330.0, 1175.0),
+    (1295.0, 1110.0),
+];
+const SAN_MICHELE: Traced =
+    &[(918.0, 548.0), (1005.0, 522.0), (1058.0, 558.0), (1045.0, 622.0), (965.0, 635.0), (915.0, 602.0)];
+const MURANO: Traced = &[
+    (962.0, 245.0),
+    (1035.0, 205.0),
+    (1120.0, 192.0),
+    (1192.0, 222.0),
+    (1242.0, 282.0),
+    (1232.0, 345.0),
+    (1182.0, 372.0),
+    (1120.0, 410.0),
+    (1048.0, 432.0),
+    (988.0, 420.0),
+    (940.0, 382.0),
+    (930.0, 318.0),
+];
+
+/// The city's canals: the Grand Canal first, then the rii that cut its sestieri (and the Arsenale's way in).
+const MAIN_CANALS: [(Traced, f32); 12] = [
+    (
+        &[
+            (300.0, 795.0),
+            (380.0, 778.0),
+            (440.0, 758.0),
+            (500.0, 728.0),
+            (560.0, 722.0),
+            (620.0, 740.0),
+            (680.0, 775.0),
+            (735.0, 805.0),
+            (752.0, 842.0),
+            (738.0, 880.0),
+            (700.0, 905.0),
+            (640.0, 930.0),
+            (592.0, 955.0),
+            (576.0, 985.0),
+            (598.0, 1012.0),
+            (660.0, 1022.0),
+            (730.0, 1020.0),
+            (790.0, 1010.0),
+            (840.0, 1003.0),
+            (880.0, 1005.0),
+        ],
+        GRAND,
+    ),
+    // Cannaregio's canal, and its rii toward the north lagoon.
+    (&[(505.0, 725.0), (470.0, 670.0), (430.0, 610.0), (400.0, 560.0), (380.0, 530.0)], RIO),
+    (
+        &[
+            (470.0, 660.0),
+            (540.0, 625.0),
+            (620.0, 618.0),
+            (700.0, 640.0),
+            (770.0, 670.0),
+            (840.0, 698.0),
+            (875.0, 690.0),
+            (905.0, 682.0),
+        ],
+        RIO,
+    ),
+    (&[(425.0, 600.0), (520.0, 568.0), (600.0, 562.0), (680.0, 590.0), (740.0, 610.0), (775.0, 598.0)], RIO),
+    (&[(805.0, 612.0), (785.0, 680.0), (765.0, 745.0), (742.0, 802.0)], RIO),
+    // The Rio di Palazzo behind the Doge's Palace, on north to the lagoon; Castello's.
+    (&[(895.0, 985.0), (893.0, 930.0), (880.0, 870.0), (870.0, 800.0), (878.0, 740.0), (890.0, 675.0)], RIO),
+    (&[(940.0, 990.0), (932.0, 920.0), (918.0, 850.0), (925.0, 780.0), (935.0, 715.0)], RIO),
+    (&[(1170.0, 1020.0), (1168.0, 950.0), (1180.0, 900.0), (1230.0, 870.0)], RIO),
+    // Dorsoduro's and San Polo's.
+    (&[(500.0, 1085.0), (505.0, 1030.0), (530.0, 990.0), (583.0, 960.0)], RIO),
+    (&[(270.0, 878.0), (380.0, 890.0), (460.0, 905.0), (530.0, 930.0), (583.0, 960.0)], RIO),
+    (&[(415.0, 770.0), (470.0, 810.0), (540.0, 830.0), (610.0, 845.0), (670.0, 870.0), (705.0, 900.0)], RIO),
+    // Into the Arsenale's basin from St Mark's.
+    (&[(1003.0, 1005.0), (1003.0, 935.0)], 0.07),
+];
+const GIUDECCA_CANALS: [(Traced, f32); 3] = [
+    (&[(450.0, 1095.0), (455.0, 1245.0)], RIO),
+    (&[(600.0, 1105.0), (605.0, 1245.0)], RIO),
+    (&[(740.0, 1120.0), (745.0, 1245.0)], RIO),
+];
+const MURANO_CANALS: [(Traced, f32); 1] =
+    [(&[(1255.0, 300.0), (1180.0, 292.0), (1110.0, 302.0), (1060.0, 340.0), (1022.0, 395.0), (1000.0, 445.0)], 0.07)];
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+enum Isle {
+    City,
+    Giudecca,
+    SanGiorgio,
+    SanPietro,
+    SantElena,
+    SanMichele,
+    Murano,
+}
+
+const ISLES: [(Isle, Traced); 7] = [
+    (Isle::City, MAIN),
+    (Isle::Giudecca, GIUDECCA),
+    (Isle::SanGiorgio, SAN_GIORGIO),
+    (Isle::SanPietro, SAN_PIETRO),
+    (Isle::SantElena, SANT_ELENA),
+    (Isle::SanMichele, SAN_MICHELE),
+    (Isle::Murano, MURANO),
+];
+
+fn canals_of(isle: Isle) -> &'static [(Traced, f32)] {
+    match isle {
+        Isle::City => &MAIN_CANALS,
+        Isle::Giudecca => &GIUDECCA_CANALS,
+        Isle::Murano => &MURANO_CANALS,
+        _ => &[],
+    }
+}
+
+/// An island where it is drawn: `origin` is where the traced views' `FACING` point falls.
+struct Placed {
+    isle: Isle,
+    origin: P2,
+    /// Drawn `shrink` times its traced size about the traced point `about` (Murano, where the lagoon is narrow).
+    shrink: f32,
+    about: (f32, f32),
+    outline: Vec<P2>,
+    canals: Vec<(Vec<P2>, f32)>,
+}
+
+fn place(origin: P2, (x, y): (f32, f32)) -> P2 {
+    add(origin, [(x - FACING.0) * TRACED, (y - FACING.1) * TRACED * NORTH_SOUTH])
+}
+
+impl Placed {
+    fn at(&self, (x, y): (f32, f32)) -> P2 {
+        let (cx, cy) = self.about;
+        place(self.origin, (cx + (x - cx) * self.shrink, cy + (y - cy) * self.shrink))
+    }
+
+    /// Where `p` lies in the traced views.
+    fn traced(&self, p: P2) -> (f32, f32) {
+        let d = sub(p, self.origin);
+        let (x, y) = (FACING.0 + d[0] / TRACED, FACING.1 + d[1] / (TRACED * NORTH_SOUTH));
+        let (cx, cy) = self.about;
+        (cx + (x - cx) / self.shrink, cy + (y - cy) / self.shrink)
+    }
+
+    /// Whether `p` is water: off the island, or in one of its canals.
+    fn wet(&self, p: P2) -> bool {
+        !within(&self.outline, p) || self.canals.iter().any(|(canal, wide)| away(canal, p) < wide / 2.0)
+    }
+
+    fn ring(&self) -> Vec<P2> {
+        self.outline.iter().chain(self.outline.first()).copied().collect()
+    }
+}
+
+/// Where the lagoon's shore is nearest `p`, and the way inland from it.
+fn shore_near(ground: &Ground, p: P2) -> (P2, P2) {
+    let mut q = p;
+    for _ in 0..32 {
+        let rise = ground.inland(q);
+        let d = ground.shore(q);
+        if length(rise) < 1e-4 || d.abs() < 0.01 {
+            break;
+        }
+        q = sub(q, mul(unit(rise), d.clamp(-1.0, 1.0)));
+    }
+    let rise = ground.inland(q);
+    (q, if length(rise) > 1e-4 { unit(rise) } else { [-1.0, 0.0] })
+}
+
+/// Mestre (in the layout), the landing on the lagoon's shore below it, and the way inland there: from the seat on
+/// the water, or from Mestre itself when the roads' network has moved the seat there (`mainland`).
+fn mestre_at(ground: &Ground, at: P2) -> (P2, P2, P2) {
+    let (landing, inland) = shore_near(ground, at);
+    if ground.shore(at) > 0.5 * INLAND {
+        (at, landing, inland)
+    } else {
+        (add(landing, mul(inland, INLAND)), landing, inland)
+    }
+}
+
+/// Where Mestre stands (map pixels): where the mainland's roads come to Venice.
+pub fn mainland(ground: &Ground, seat: [f32; 2]) -> [f32; 2] {
+    ground.real(mestre_at(ground, seat).0)
+}
+
+/// The islands placed off the shore at `landing`: the city's and the Giudecca slid out until they are all a channel
+/// off it; the others where the views put them about it, or moved a little where the map's coast or another island
+/// is in the way (or left out, if none will do).
+fn placed(ground: &Ground, landing: P2, inland: P2) -> Vec<Placed> {
+    let seaward = mul(inland, -1.0);
+    let start = add(landing, mul(seaward, CHANNEL));
+    let mut origin = start;
+    for k in 0..200 {
+        origin = add(start, mul(seaward, -1.5 + 0.05 * k as f32));
+        let nearest = MAIN.iter().chain(GIUDECCA).map(|p| ground.shore(place(origin, *p))).fold(f32::MIN, f32::max);
+        if nearest <= -CHANNEL {
+            break;
+        }
+    }
+    let mut out: Vec<Placed> = Vec::new();
+    for (isle, traced) in ISLES {
+        let ours = matches!(isle, Isle::City | Isle::Giudecca);
+        // The others: where the views put them, or the nearest place to it (on a grid) clear of the coast and the
+        // other islands.
+        let mut shifts: Vec<P2> = vec![[0.0, 0.0]];
+        if !ours {
+            for i in -8..=20 {
+                for j in -8..=16 {
+                    shifts.push([i as f32 * 0.25, j as f32 * 0.25]);
+                }
+            }
+            shifts.sort_by(|a, b| length(*a).total_cmp(&length(*b)));
+        }
+        let (shrink, about) = if isle == Isle::Murano { (0.7, (1090.0, 310.0)) } else { (1.0, FACING) };
+        for shift in &shifts {
+            let mut fits =
+                Placed { isle, origin: add(origin, *shift), shrink, about, outline: Vec::new(), canals: Vec::new() };
+            let outline: Vec<P2> = traced.iter().map(|p| fits.at(*p)).collect();
+            let afloat = outline.iter().all(|p| ground.shore(*p) < -0.25);
+            let apart = out.iter().all(|other| {
+                let ring = other.ring();
+                outline.iter().all(|p| !within(&other.outline, *p) && away(&ring, *p) > 0.2)
+                    && other.outline.iter().all(|p| !within(&outline, *p))
+            });
+            if ours || (afloat && apart) {
+                fits.canals = canals_of(isle)
+                    .iter()
+                    .map(|(canal, wide)| (canal.iter().map(|p| fits.at(*p)).collect(), *wide * shrink.max(0.8)))
+                    .collect();
+                fits.outline = outline;
+                out.push(fits);
+                break;
+            }
+        }
+    }
+    out
+}
+
+/// Venice at `site`: its seat on the lagoon (or already moved to Mestre, `mainland`).
 pub(super) fn venice(ground: &Ground, site: &Site) -> City {
     let mut rng = Rng(mix(site.seed ^ 0x51ce_7a11));
-    let half = town_half(site.pop as f32);
-    let across = 0.45 * half;
-    // Its long way from west to east, a little south; across it from north (t 0) to the basin of St Mark (south).
-    let way = unit([1.0, 0.15]);
-    // Out in its lagoon, off the mainland's shore to the west.
-    let middle_of = add(site.at, mul(way, 0.5 * half));
-    let frame = Frame::straight(middle_of, way, across, 2.0 * half + 3.0);
+    let (mestre, landing, inland) = mestre_at(ground, site.at);
+    let isles = placed(ground, landing, inland);
     let mut standing = Geometry::default();
     let mut soil = Geometry::default();
     let istrian = rgb(0.9, 0.87, 0.79);
     let brick = rgb(0.72, 0.42, 0.32);
     let tiles = rgb(0.64, 0.36, 0.25);
-    let wood = rgb(0.5, 0.38, 0.26);
     let colors = rgb(0.74, 0.14, 0.12);
-
-    // The fish: its northern and southern shores, its head blunt to the west, its tail thin to the east.
-    let edge = |s: f32, hand: f32| -> f32 {
-        let along = (s / half).clamp(-1.0, 1.0);
-        let power = if along > 0.0 { 2.6 } else { 1.7 };
-        let outline = (1.0 - along.abs().powf(power)).max(0.0).sqrt();
-        let uneven = 0.85 + 0.25 * smooth(s * 1.3 + if hand > 0.0 { 11.0 } else { 47.0 }, site.seed);
-        across + hand * across * outline * uneven
-    };
-    let inside = |s: f32, t: f32| s.abs() < half && t > edge(s, -1.0) + 0.04 && t < edge(s, 1.0) - 0.04;
-
-    // The Grand Canal: in at the north-west, south round a first bend, north round the Rialto's, and out south-east
-    // into the basin of St Mark.
-    let grand: Vec<P2> = rounded(&[
-        frame.at(-1.05 * half, 0.7 * across),
-        frame.at(-0.55 * half, 1.25 * across),
-        frame.at(-0.25 * half, 1.35 * across),
-        frame.at(0.0, 0.55 * across),
-        frame.at(0.2 * half, 0.6 * across),
-        frame.at(0.38 * half, 1.5 * across),
-        frame.at(0.46 * half, 2.3 * across),
-    ]);
-    // The rii: crooked ways across the islands from shore to shore, and a few along them.
-    let mut rii: Vec<Vec<P2>> = Vec::new();
-    for k in 0..7 {
-        let s = -0.85 * half + 1.7 * half * (k as f32 + 0.5) / 7.0 + rng.range(-0.1, 0.1);
-        let points: Vec<P2> = (0..=6)
-            .map(|j| {
-                let t = edge(s, -1.0) - 0.2 + (edge(s, 1.0) - edge(s, -1.0) + 0.4) * j as f32 / 6.0;
-                frame.at(s + 0.18 * (smooth(t * 2.0 + k as f32 * 7.0, site.seed ^ 0x33) - 0.5), t)
-            })
-            .collect();
-        rii.push(rounded(&points));
-    }
-    for t in [0.75 * across, 1.3 * across] {
-        let points: Vec<P2> = (0..=10)
-            .map(|j| {
-                let s = -0.9 * half + 1.6 * half * j as f32 / 10.0;
-                frame.at(s, t + 0.15 * (smooth(s * 2.3 + t, site.seed ^ 0x55) - 0.5))
-            })
-            .collect();
-        rii.push(rounded(&points));
-    }
-
-    // Places kept: St Mark's square at the Grand Canal's mouth, east of it; the Arsenale at the tail.
-    let piazza = (0.5 * half, 0.7 * half, 2.0 * across - 0.5, 2.0 * across - 0.2);
-    let piazzetta = (0.66 * half - 0.12, 0.66 * half, 2.0 * across - 0.22, 2.0 * across + 0.05);
-    let palace = (0.66 * half + 0.02, 0.66 * half + 0.24, 2.0 * across - 0.24, 2.0 * across + 0.02);
-    let arsenale = (0.76 * half, 0.94 * half, 0.75 * across, 1.35 * across);
-    let kept = |s: f32, t: f32, margin: f32| {
-        [piazza, piazzetta, palace, arsenale]
-            .iter()
-            .any(|(s0, s1, t0, t1)| s > s0 - margin && s < s1 + margin && t > t0 - margin && t < t1 + margin)
+    let east = [1.0, 0.0];
+    let city = &isles[0];
+    let grand = city.canals[0].0.clone();
+    let palace = |p: P2| away(&grand, p) < GRAND / 2.0 + 0.05;
+    let afloat = |p: P2, margin: f32| {
+        ground.shore(p) < -0.15 && isles.iter().all(|isle| !within(&isle.outline, p) && away(&isle.ring(), p) > margin)
     };
 
-    // The islands: the fish cut into blocks on a crooked lattice, each cut again along the canals that cross it, so
-    // that blocks stand on both banks of every canal, their quays at the water; a campo here and there with its
-    // church.
-    let (cell_s, cell_t) = (0.3, 0.26);
-    let mut campi = 0;
-    let mut s = -half;
-    while s < half {
-        let mut t = 0.0;
-        while t < 2.0 * across {
-            let (s0, t0) = (s, t);
-            let corners = [(s0, t0), (s0 + cell_s, t0), (s0 + cell_s, t0 + cell_t), (s0, t0 + cell_t)];
-            let mid = (s0 + cell_s / 2.0, t0 + cell_t / 2.0);
-            let ins = corners.iter().filter(|(a, b)| inside(*a, *b)).count();
-            if ins < 3 || !inside(mid.0, mid.1) || corners.iter().any(|(a, b)| kept(*a, *b, 0.02)) {
-                t += cell_t;
+    // St Mark's and the Arsenale, laid apart from the blocks about them.
+    let san_marco = (city.at((755.0, 885.0)), city.at((892.0, 966.0)));
+    let arsenale = (city.at((985.0, 800.0)), city.at((1150.0, 945.0)));
+    // The friars' great churches, and campi where the city's great squares are: the Rialto's market, the Madonna
+    // dell'Orto's, San Zaccaria's.
+    let friars = [city.at((560.0, 880.0)), city.at((840.0, 760.0))];
+    let squares = [city.at((715.0, 815.0)), city.at((610.0, 585.0)), city.at((955.0, 935.0))];
+
+    for isle in &isles {
+        let kept: Vec<(P2, P2)> = if isle.isle == Isle::City { vec![san_marco, arsenale] } else { Vec::new() };
+        let pieces: Vec<Vec<P2>> = cut(blocks(&isle.outline, BLOCK), &isle.canals)
+            .into_iter()
+            .filter_map(|piece| kept.iter().try_fold(piece, |piece, (lo, hi)| outside(piece, *lo, *hi)))
+            .filter(|piece| piece.len() >= 3 && area(piece) > 0.004)
+            .collect();
+        // What each block is: chosen ones first, nearest their places.
+        let nearest = |at: P2| {
+            (0..pieces.len())
+                .filter(|&k| pieces[k].len() == 4 && area(&pieces[k]) > 0.035)
+                .min_by(|a, b| length(sub(middle(&pieces[*a]), at)).total_cmp(&length(sub(middle(&pieces[*b]), at))))
+        };
+        let mut roles = vec![Role::Houses; pieces.len()];
+        match isle.isle {
+            Isle::City => {
+                for at in friars {
+                    if let Some(k) = nearest(at) {
+                        roles[k] = Role::Friars;
+                    }
+                }
+                for at in squares {
+                    if let Some(k) = nearest(at).filter(|k| roles[*k] == Role::Houses) {
+                        roles[k] = Role::Campo;
+                    }
+                }
+            }
+            Isle::Murano => {
+                if let Some(k) = nearest(isle.at((1140.0, 360.0))) {
+                    roles[k] = Role::Friars;
+                }
+            }
+            Isle::SanPietro => {
+                if let Some(k) = nearest(middle(&isle.outline)) {
+                    roles[k] = Role::Cathedral;
+                }
+            }
+            Isle::SanGiorgio | Isle::SantElena | Isle::SanMichele => {
+                if let Some(k) = nearest(middle(&isle.outline)) {
+                    roles[k] = Role::Monastery;
+                }
+            }
+            Isle::Giudecca => {}
+        }
+        let mut campi: Vec<P2> = (0..pieces.len())
+            .filter(|&k| matches!(roles[k], Role::Campo | Role::Friars | Role::Cathedral | Role::Monastery))
+            .map(|k| middle(&pieces[k]))
+            .collect();
+        let isle_middle = middle(&isle.outline);
+        for k in 0..pieces.len() {
+            if roles[k] != Role::Houses {
                 continue;
             }
-            let mut pieces: Vec<Vec<P2>> = vec![corners.iter().map(|(a, b)| frame.at(*a, *b)).collect()];
-            let center = middle(&pieces[0]);
-            for (canal, wide) in std::iter::once((&grand, 0.1)).chain(rii.iter().map(|r| (r, 0.035))) {
-                if away(canal, center) > 0.3 {
-                    continue;
-                }
-                // The canal's way past the block, and the band of water it cuts.
-                let k = (0..canal.len() - 1)
-                    .min_by(|x, y| away(&canal[*x..=*x + 1], center).total_cmp(&away(&canal[*y..=*y + 1], center)))
-                    .unwrap_or(0);
-                let (q, n) = (canal[k], turn(unit(sub(canal[k + 1], canal[k]))));
-                pieces = pieces
-                    .into_iter()
-                    .flat_map(|piece| {
-                        [
-                            clip(&piece, add(q, mul(n, -wide / 2.0)), n),
-                            clip(&piece, add(q, mul(n, wide / 2.0)), mul(n, -1.0)),
-                        ]
-                    })
-                    .filter(|piece| piece.len() >= 3)
-                    .collect();
+            let c = middle(&pieces[k]);
+            let (x, y) = isle.traced(c);
+            let by_water = water_sides(&pieces[k], isle).iter().any(|w| *w);
+            let garden = match isle.isle {
+                Isle::City => by_water && (y < 590.0 || x > 1120.0 || x < 300.0) && rng.chance(0.5),
+                Isle::Giudecca => c[1] > isle_middle[1] && rng.chance(0.8),
+                Isle::Murano => (y < 260.0 && rng.chance(0.7)) || (by_water && rng.chance(0.3)),
+                Isle::SanPietro => rng.chance(0.4),
+                _ => true,
+            };
+            if garden {
+                roles[k] = Role::Garden;
+            } else if pieces[k].len() == 4
+                && area(&pieces[k]) > 0.045
+                && campi.iter().all(|other| length(sub(*other, c)) > 0.8)
+                && rng.chance(0.4)
+            {
+                roles[k] = Role::Campo;
+                campi.push(c);
+            } else if isle.isle == Isle::Murano
+                && isle.canals.iter().any(|(canal, _)| away(canal, c) < 0.25)
+                && rng.chance(0.35)
+            {
+                roles[k] = Role::Furnace;
             }
-            for piece in pieces {
-                let area = piece.windows(2).map(|w| w[0][0] * w[1][1] - w[1][0] * w[0][1]).sum::<f32>()
-                    + piece[piece.len() - 1][0] * piece[0][1]
-                    - piece[0][0] * piece[piece.len() - 1][1];
-                if area.abs() / 2.0 < 0.012 || ground.shore(middle(&piece)) > 0.1 {
-                    continue;
-                }
-                // The quay round it, edged with Istrian stone, and the block's own ground within.
-                soil.lay(&piece, &[[1.0, 0.0]], shade(istrian, 0.95), PAVED);
-                let inner: Vec<P2> = piece.iter().map(|p| lerp(*p, middle(&piece), 0.06)).collect();
-                if campi < 14 && piece.len() == 4 && rng.chance(0.09) {
-                    campi += 1;
-                    let block = [inner[0], inner[1], inner[2], inner[3]];
-                    campo(&mut standing, &mut soil, &block, way, brick, tiles, &mut rng);
-                } else {
-                    soil.lay(&inner, &[[1.0, 1.0]], rgb(0.66, 0.46, 0.36), PAVED);
-                    insula(&mut standing, &mut soil, &inner, tiles, &mut rng);
-                }
-            }
-            t += cell_t;
         }
-        s += cell_s;
+
+        for (piece, role) in pieces.iter().zip(&roles) {
+            let ground_color = match role {
+                Role::Garden | Role::Monastery => rgb(0.42, 0.48, 0.27),
+                _ => rgb(0.62, 0.45, 0.36),
+            };
+            let material = if matches!(role, Role::Garden | Role::Monastery) { GRASS } else { PAVED };
+            soil.lay(piece, &[[1.0, 1.0]], ground_color, material);
+            // The quays, edged with Istrian stone where the block meets the water.
+            let c = middle(piece);
+            for (k, wet) in water_sides(piece, isle).into_iter().enumerate() {
+                if wet {
+                    let (a, b) = (piece[k], piece[(k + 1) % piece.len()]);
+                    let n = outward(a, b, c);
+                    soil.lay(&[a, b, sub(b, mul(n, 0.022)), sub(a, mul(n, 0.022))], &[[1.0, 0.0]], istrian, PAVED);
+                }
+            }
+            let inner = inset(piece, 0.022);
+            match role {
+                Role::Houses => insula(&mut standing, &mut soil, &inner, tiles, &palace, &mut rng),
+                Role::Furnace => furnace(&mut standing, &inner, brick, tiles, &mut rng),
+                Role::Garden => garden(&mut standing, &mut soil, &inner, tiles, &mut rng),
+                Role::Campo => {
+                    if let [a, b, c, d] = inner[..] {
+                        campo(&mut standing, &mut soil, &[a, b, c, d], east, brick, tiles, &mut rng);
+                    }
+                }
+                Role::Friars => friars_church(&mut standing, &mut soil, &inner, brick, istrian, tiles),
+                Role::Cathedral => {
+                    // San Pietro di Castello, the patriarch's see, and Codussi's campanile of white stone (1482–88).
+                    friars_church(&mut standing, &mut soil, &inner, rgb(0.82, 0.72, 0.6), istrian, tiles);
+                    let bell = add(c, [-0.1, -0.06]);
+                    let square = ngon(bell, 0.026, 4, PI / 4.0);
+                    standing.walls(bell, &square, 0.0, 0.5, istrian, STONE, (BAY, STOREY, 0.0), 0.75);
+                    standing.walls(
+                        bell,
+                        &ngon(bell, 0.029, 4, PI / 4.0),
+                        0.5,
+                        0.56,
+                        istrian,
+                        ARCADE,
+                        (BAY, STOREY, 0.0),
+                        0.8,
+                    );
+                    standing.dome(bell, bell, 0.026, 8, 0.0, 0.56, 0.05, rgb(0.42, 0.55, 0.47), LEAD);
+                }
+                Role::Monastery => {
+                    let white = isle.isle == Isle::SanMichele;
+                    monastery(&mut standing, &mut soil, &inner, brick, istrian, tiles, white, &mut rng);
+                }
+            }
+        }
     }
 
-    // St Mark's: the square paved in brick, the basilica at its head, the campanile at its corner, the Doge's Palace
-    // on the water beside the piazzetta, its two columns at the water.
+    // St Mark's: the square paved in brick laid herringbone, the old procuracies' arcades along its north side, the
+    // basilica at its head, the campanile at its corner, the Doge's Palace on the water beside the piazzetta, its two
+    // columns at the water; the Molo's edge of Istrian stone.
     {
-        let q = |(s0, s1, t0, t1): (f32, f32, f32, f32)| {
-            [frame.at(s0, t0), frame.at(s1, t0), frame.at(s1, t1), frame.at(s0, t1)]
+        let q = |(x0, y0): (f32, f32), (x1, y1): (f32, f32)| {
+            [city.at((x0, y0)), city.at((x1, y0)), city.at((x1, y1)), city.at((x0, y1))]
         };
-        soil.lay(&q(piazza), &[[1.0, 1.0]], rgb(0.72, 0.5, 0.38), PAVED);
-        soil.lay(&q(piazzetta), &[[1.0, 0.0]], istrian, PAVED);
-        // The procuracies along its north side, arcaded.
-        let (s0, s1, t0, _) = piazza;
+        soil.lay(&q((755.0, 885.0), (892.0, 966.0)), &[[1.0, 1.0]], rgb(0.7, 0.5, 0.4), PAVED);
+        soil.lay(&q((790.0, 961.0), (892.0, 967.0)), &[[1.0, 0.0]], istrian, PAVED);
         standing.hall(
-            &q((s0, s1 - 0.12, t0 - 0.07, t0)),
-            STOREY * 3.0,
-            rgb(0.86, 0.8, 0.68),
+            &q((760.0, 886.0), (826.0, 898.0)),
+            STOREY * 2.5,
+            rgb(0.88, 0.82, 0.72),
             ARCADE,
             STOREY,
             tiles,
             false,
         );
-        basilica(&mut standing, frame.at(s1 - 0.06, (piazza.2 + piazza.3) / 2.0), way, istrian);
-        let corner = frame.at(piazzetta.1 - 0.03, piazza.3 - 0.02);
-        let angle = PI / 4.0 + way[1].atan2(way[0]);
-        standing.walls(corner, &ngon(corner, 0.04, 4, angle), 0.0, 0.62, brick, BRICK, (BAY, STOREY, 0.0), 0.7);
-        standing.walls(corner, &ngon(corner, 0.043, 4, angle), 0.62, 0.7, istrian, ARCADE, (BAY, STOREY, 0.0), 0.8);
-        standing.spire(corner, &ngon(corner, 0.04, 4, angle), 0.7, 0.16, rgb(0.42, 0.55, 0.47), LEAD);
+        standing.hall(
+            &q((760.0, 937.0), (806.0, 947.0)),
+            STOREY * 3.0,
+            rgb(0.84, 0.62, 0.5),
+            PLASTER,
+            STOREY,
+            tiles,
+            false,
+        );
+        standing.hall(
+            &q((785.0, 950.0), (810.0, 962.0)),
+            STOREY * 2.0,
+            rgb(0.8, 0.56, 0.44),
+            PLASTER,
+            STOREY,
+            tiles,
+            false,
+        );
+        standing.hall(
+            &q((755.0, 900.0), (762.0, 935.0)),
+            STOREY * 3.0,
+            rgb(0.86, 0.74, 0.6),
+            PLASTER,
+            STOREY,
+            tiles,
+            false,
+        );
+        basilica(&mut standing, city.at((850.0, 914.0)), east, istrian);
+        let bell = city.at((818.0, 942.0));
+        let angle = PI / 4.0;
+        standing.walls(bell, &ngon(bell, 0.04, 4, angle), 0.0, 0.62, brick, BRICK, (BAY, STOREY, 0.0), 0.7);
+        standing.walls(bell, &ngon(bell, 0.043, 4, angle), 0.62, 0.7, istrian, ARCADE, (BAY, STOREY, 0.0), 0.8);
+        standing.spire(bell, &ngon(bell, 0.04, 4, angle), 0.7, 0.16, rgb(0.42, 0.55, 0.47), LEAD);
         // The Doge's Palace: arcades of Istrian stone below, its walls of pink and white above.
-        let p = q(palace);
+        let p = q((845.0, 934.0), (889.0, 964.0));
         standing.hall(&p, STOREY * 1.6, istrian, ARCADE, STOREY * 0.8, tiles, true);
-        let upper = framed(middle(&p), way, turn(way), (-0.11, 0.11), (-0.13, 0.13));
+        let upper = framed(middle(&p), east, [0.0, 1.0], (-0.135, 0.135), (-0.09, 0.09));
         standing.prism(middle(&p), &upper, STOREY * 1.6, STOREY * 3.4, rgb(0.9, 0.74, 0.7), STRIPED);
         standing.roof(middle(&p), &upper, STOREY * 3.4, 0.03, tiles, rgb(0.9, 0.74, 0.7), true);
-        for ds in [-0.1, -0.02] {
-            monument(&mut standing, frame.at(piazzetta.0 + 0.06 + ds, piazzetta.3 - 0.03), 0);
+        for x in [822.0, 838.0] {
+            monument(&mut standing, city.at((x, 961.0)), 0);
         }
     }
 
-    // The Rialto: the wooden bridge over the Grand Canal at its bend, its shops along it.
+    // The Rialto: the wooden bridge of 1458 over the Grand Canal at its bend, its shops along it.
     {
-        let (mut best, mut at) = (f32::MAX, grand[0]);
-        for p in &grand {
-            let d = length(sub(*p, frame.at(0.05 * half, 0.55 * across)));
-            if d < best {
-                (best, at) = (d, *p);
-            }
-        }
-        let k = grand.iter().position(|p| *p == at).unwrap_or(1).clamp(1, grand.len() - 2);
-        let along = unit(sub(grand[k + 1], grand[k - 1]));
-        let over = turn(along);
-        bridge(&mut standing, sub(at, mul(over, 0.1)), add(at, mul(over, 0.1)), true, wood, tiles);
+        let want = city.at((744.0, 818.0));
+        let k = (1..grand.len() - 1)
+            .min_by(|a, b| length(sub(grand[*a], want)).total_cmp(&length(sub(grand[*b], want))))
+            .unwrap_or(1);
+        let over = turn(unit(sub(grand[k + 1], grand[k - 1])));
+        let at = grand[k];
+        bridge(&mut standing, sub(at, mul(over, 0.1)), add(at, mul(over, 0.1)), true, rgb(0.5, 0.38, 0.26), tiles);
     }
-    // Bridges of Istrian stone over the rii, here and there.
-    for rio in &rii {
-        let mut a = 0.2;
-        let line = Line::new(rio.clone());
-        while a < line.length() {
-            let (p, along) = line.at(a);
-            let over = turn(along);
-            let (from, to) = (sub(p, mul(over, 0.05)), add(p, mul(over, 0.05)));
-            let (u, v) = (frame_of(&frame, from), frame_of(&frame, to));
-            if inside(u.0, u.1) && inside(v.0, v.1) && !kept(u.0, u.1, 0.0) && rng.chance(0.5) {
-                bridge(&mut standing, from, to, false, istrian, tiles);
-            }
-            a += rng.range(0.35, 0.6);
-        }
-    }
-
-    // The Arsenale: its walls with their towers round the basin, the slipways' long sheds on two sides, its gate.
-    {
-        let (s0, s1, t0, t1) = arsenale;
-        let corners = [frame.at(s0, t0), frame.at(s1, t0), frame.at(s1, t1), frame.at(s0, t1)];
-        for k in 0..4 {
-            standing.curtain(corners[k], corners[(k + 1) % 4], 0.16, 0.05, brick);
-            standing.great_tower(corners[k], 0.04, 4, PI / 4.0 + way[1].atan2(way[0]), 0.22, brick, None);
-        }
-        let shed = |u0: f32, u1: f32, v0: f32, v1: f32| {
-            [frame.at(u0, v0), frame.at(u1, v0), frame.at(u1, v1), frame.at(u0, v1)]
-        };
-        let mut u = s0 + 0.04;
-        while u < s1 - 0.08 {
-            standing.hall(&shed(u, u + 0.06, t0 + 0.04, t0 + 0.22), 0.07, brick, BRICK, STOREY, tiles, false);
-            standing.hall(&shed(u, u + 0.06, t1 - 0.22, t1 - 0.04), 0.07, brick, BRICK, STOREY, tiles, false);
-            u += 0.07;
-        }
-        for k in 0..3 {
-            let at = frame.at(s0 + 0.08 + 0.12 * k as f32, (t0 + t1) / 2.0);
-            galley(&mut standing, at, way, 0.3, false, false, colors, &mut rng);
-        }
-        // Its land gate, on the campo before it.
-        gatehouse(
-            &mut standing,
-            frame.at(s0, (t0 + t1) / 2.0 - 0.08),
-            frame.at(s0, (t0 + t1) / 2.0 + 0.08),
-            0.26,
-            istrian,
-            Some(tiles),
-        );
-    }
-
-    // The Giudecca, across its canal: a long island of houses, gardens and a church or two; San Giorgio's island off
-    // St Mark's, its church and campanile.
-    {
-        let t0 = 2.0 * across + 0.32;
-        let mut s = -0.85 * half;
-        while s < 0.15 * half {
-            let block = [frame.at(s, t0), frame.at(s + 0.25, t0), frame.at(s + 0.25, t0 + 0.2), frame.at(s, t0 + 0.2)];
-            if block.iter().all(|p| ground.shore(*p) < 0.5) {
-                soil.lay(
-                    &framed(middle(&block), way, turn(way), (-0.15, 0.15), (-0.12, 0.12)),
-                    &[[1.0, 0.0]],
-                    istrian,
-                    PAVED,
-                );
-                if rng.chance(0.35) {
-                    soil.lay(&block, &[[1.0, 0.0]], rgb(0.4, 0.47, 0.25), GRASS);
-                    grove(&mut standing, middle(&block), 0.08, 6, &[1, 3, 3], &mut rng, |_| true);
-                } else if rng.chance(0.15) {
-                    campo(&mut standing, &mut soil, &block, way, brick, tiles, &mut rng);
-                } else {
-                    soil.lay(&block, &[[1.0, 1.0]], rgb(0.66, 0.46, 0.36), PAVED);
-                    insula(&mut standing, &mut soil, &block[..], tiles, &mut rng);
+    // Bridges over the rii, here and there.
+    for isle in &isles {
+        for (canal, wide) in isle.canals.iter().filter(|(_, wide)| *wide < GRAND) {
+            let line = Line::new(canal.clone());
+            let mut a = 0.25;
+            while a < line.length() {
+                let (p, along) = line.at(a);
+                let over = turn(along);
+                let (from, to) = (sub(p, mul(over, wide * 0.5 + 0.02)), add(p, mul(over, wide * 0.5 + 0.02)));
+                if !isle.wet(from) && !isle.wet(to) && rng.chance(0.55) {
+                    bridge(&mut standing, from, to, false, istrian, tiles);
                 }
+                a += rng.range(0.3, 0.55);
             }
-            s += 0.3;
         }
-        let isle = frame.at(0.62 * half, 2.0 * across + 0.42);
-        soil.lay(&ngon(isle, 0.17, 10, 0.0), &[[1.0, 0.0]], istrian, PAVED);
-        let church = framed(isle, way, turn(way), (-0.1, 0.06), (-0.04, 0.04));
-        standing.hall(&church, 0.12, rgb(0.86, 0.8, 0.7), STONE, STOREY, tiles, false);
-        let bell = add(isle, add(mul(way, 0.09), mul(turn(way), 0.05)));
-        standing.tower(&ngon(bell, 0.025, 4, PI / 4.0 + way[1].atan2(way[0])), 0.36, brick, Some((0.07, tiles)));
     }
 
-    // Ships in the basin of St Mark and the Giudecca canal: galleys at the quays, carracks at anchor, boats.
+    // The Arsenale: its walls with their towers round the basin, its sheds about the water on every side, its water
+    // gate between two towers at the canal from St Mark's, and its land gate (1460) beside it.
+    {
+        let (lo, hi) = arsenale;
+        let rim = 0.24;
+        let (b0, b1) = (add(lo, [rim, rim]), sub(hi, [rim, rim]));
+        let gate = city.at((1003.0, 945.0))[0];
+        let rect = |x0: f32, y0: f32, x1: f32, y1: f32| [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+        let earth = rgb(0.6, 0.47, 0.36);
+        for strip in [
+            rect(lo[0], lo[1], hi[0], b0[1]),
+            rect(lo[0], b1[1], gate - 0.05, hi[1]),
+            rect(gate + 0.05, b1[1], hi[0], hi[1]),
+            rect(lo[0], b0[1], b0[0], b1[1]),
+            rect(b1[0], b0[1], hi[0], b1[1]),
+        ] {
+            soil.lay(&strip, &[[1.0, 0.0]], earth, PAVED);
+        }
+        for strip in [
+            rect(b0[0], b0[1] - 0.022, b1[0], b0[1]),
+            rect(b0[0], b1[1], b1[0], b1[1] + 0.022),
+            rect(b0[0] - 0.022, b0[1], b0[0], b1[1]),
+            rect(b1[0], b0[1], b1[0] + 0.022, b1[1]),
+        ] {
+            soil.lay(&strip, &[[1.0, 0.0]], istrian, PAVED);
+        }
+        // The sheds (tese) where the galleys were built, roofed in tiles, their open ends to the basin.
+        let mut x = b0[0];
+        while x < b1[0] - 0.05 {
+            standing.hall(&rect(x, lo[1] + 0.05, x + 0.055, b0[1] - 0.03), 0.07, brick, BRICK, STOREY, tiles, false);
+            if x + 0.055 < gate - 0.06 || x > gate + 0.06 {
+                standing.hall(
+                    &rect(x, b1[1] + 0.03, x + 0.055, hi[1] - 0.05),
+                    0.07,
+                    brick,
+                    BRICK,
+                    STOREY,
+                    tiles,
+                    false,
+                );
+            }
+            x += 0.065;
+        }
+        let mut y = b0[1];
+        while y < b1[1] - 0.05 {
+            standing.hall(&rect(lo[0] + 0.05, y, b0[0] - 0.03, y + 0.055), 0.07, brick, BRICK, STOREY, tiles, false);
+            standing.hall(&rect(b1[0] + 0.03, y, hi[0] - 0.05, y + 0.055), 0.07, brick, BRICK, STOREY, tiles, false);
+            y += 0.065;
+        }
+        let corners = [lo, [hi[0], lo[1]], hi, [lo[0], hi[1]]];
+        for k in 0..4 {
+            let (p, q) = (corners[k], corners[(k + 1) % 4]);
+            if k == 2 {
+                // The south wall, open at the water gate.
+                standing.curtain(p, [gate + 0.06, hi[1]], 0.13, 0.035, brick);
+                standing.curtain([gate - 0.06, hi[1]], q, 0.13, 0.035, brick);
+            } else {
+                standing.curtain(p, q, 0.13, 0.035, brick);
+            }
+            standing.great_tower(p, 0.035, 4, PI / 4.0, 0.18, brick, None);
+            standing.great_tower(lerp(p, q, 0.5), 0.03, 4, PI / 4.0, 0.16, brick, None);
+        }
+        for side in [-1.0, 1.0] {
+            standing.great_tower([gate + side * 0.075, hi[1]], 0.035, 4, PI / 4.0, 0.24, brick, Some(tiles));
+        }
+        gatehouse(&mut standing, [gate - 0.2, hi[1]], [gate - 0.12, hi[1]], 0.2, istrian, None);
+        for k in 0..3 {
+            let at = [lerp(b0, b1, 0.25 + 0.25 * k as f32)[0], (b0[1] + b1[1]) / 2.0 + 0.05 * (k as f32 - 1.0)];
+            galley(&mut standing, at, east, 0.26, false, false, colors, &mut rng);
+        }
+    }
+
+    // Ships: galleys moored along the Molo and the Riva, carracks at anchor in the basin of St Mark and the Giudecca
+    // canal; boats on the canals; the ferries across to the mainland.
     {
         let wind = rng.range(0.0, TAU);
-        for k in 0..5 {
-            let at = frame.at(0.2 * half + 0.25 * k as f32, 2.0 * across + 0.18);
-            if ground.shore(at) < 0.5 {
-                galley(&mut standing, at, way, 0.3, rng.chance(0.3), false, colors, &mut rng);
+        let mut x = 870.0;
+        while x < 1140.0 {
+            let at = city.at((x, 994.0));
+            if afloat(at, 0.08) {
+                galley(&mut standing, at, east, 0.28, rng.chance(0.3), false, colors, &mut rng);
+            }
+            x += 48.0;
+        }
+        for (x, y) in [(900.0, 1040.0), (1010.0, 1048.0), (1100.0, 1050.0), (1190.0, 1070.0), (1060.0, 1110.0)] {
+            let at = city.at((x, y));
+            if afloat(at, 0.18) {
+                let lying = wind + rng.range(-0.2, 0.2);
+                carrack(&mut standing, at, [lying.cos(), lying.sin()], rng.range(0.32, 0.4), false, colors, &mut rng);
             }
         }
-        for k in 0..4 {
-            let at = frame.at(0.35 * half + 0.35 * k as f32, 2.0 * across + 0.75);
-            let lying = wind + rng.range(-0.2, 0.2);
-            carrack(&mut standing, at, [lying.cos(), lying.sin()], rng.range(0.32, 0.4), false, colors, &mut rng);
+        for x in [380.0, 560.0, 720.0] {
+            let at = city.at((x, 1089.0));
+            if afloat(at, 0.1) {
+                carrack(&mut standing, at, east, rng.range(0.3, 0.36), false, colors, &mut rng);
+            }
         }
-        for _ in 0..(18.0 * half) as usize {
-            let line =
-                if rng.chance(0.4) { &grand } else { &rii[(rng.unit() * rii.len() as f32) as usize % rii.len()] };
-            let l = Line::new(line.clone());
-            let (p, along) = l.at(rng.range(0.0, l.length()));
-            let at = add(p, mul(turn(along), rng.range(-0.02, 0.02)));
-            let (u, v) = frame_of(&frame, at);
-            if inside(u, v) {
-                boat(&mut standing, at, along, rng.range(0.06, 0.09), None, &mut rng);
+        for isle in &isles {
+            for (canal, _) in &isle.canals {
+                let line = Line::new(canal.clone());
+                let mut a = rng.range(0.1, 0.3);
+                while a < line.length() {
+                    let (p, along) = line.at(a);
+                    if within(&isle.outline, p) {
+                        let at = add(p, mul(turn(along), rng.range(-0.015, 0.015)));
+                        boat(&mut standing, at, along, rng.range(0.05, 0.08), None, &mut rng);
+                    }
+                    a += rng.range(0.25, 0.6);
+                }
+            }
+        }
+        let facing = city.at(FACING);
+        for k in 0..4 {
+            let at = lerp(landing, facing, 0.2 + 0.2 * k as f32);
+            if afloat(at, 0.05) {
+                boat(&mut standing, at, unit(sub(facing, landing)), 0.08, Some(k % 2 == 0), &mut rng);
             }
         }
     }
 
-    finish(ground, standing, soil)
+    // The Canal Salso from Mestre's port square to the lagoon, and the landing at its mouth: its quay, warehouses and
+    // inn, boats moored.
+    let side = turn(inland);
+    let salso = rounded(&[
+        mestre,
+        add(lerp(mestre, landing, 0.4), mul(side, 0.25)),
+        add(lerp(mestre, landing, 0.75), mul(side, -0.1)),
+        sub(landing, mul(inland, 0.15)),
+    ]);
+    {
+        let line = Line::new(salso.clone());
+        let mut a = 0.0;
+        while a < line.length() {
+            let (p, way) = line.at(a);
+            let (q, _) = line.at((a + 0.08).min(line.length()));
+            let n = mul(turn(way), SALSO / 2.0);
+            soil.lay(&[sub(p, n), sub(q, n), add(q, n), add(p, n)], &[[1.0, 0.0]], rgb(0.18, 0.29, 0.31), CANAL);
+            a += 0.08;
+        }
+        let mut a = 0.3;
+        while a < line.length() - 0.3 {
+            let (p, way) = line.at(a);
+            boat(&mut standing, add(p, mul(turn(way), 0.012)), way, 0.07, None, &mut rng);
+            a += rng.range(0.35, 0.7);
+        }
+        let quay = add(landing, mul(inland, 0.12));
+        soil.lay(&framed(quay, side, inland, (-0.22, 0.22), (-0.1, 0.1)), &[[1.0, 0.0]], istrian, PAVED);
+        for (u, color) in [(-0.15, brick), (0.13, rgb(0.84, 0.6, 0.42))] {
+            let shed =
+                framed(add(quay, add(mul(side, u), mul(inland, 0.13))), side, inland, (-0.07, 0.07), (-0.04, 0.04));
+            standing.hall(&shed, STOREY * 2.0, color, if u < 0.0 { BRICK } else { PLASTER }, STOREY, tiles, false);
+        }
+    }
+
+    let mut town = finish(ground, standing, soil);
+    // Mestre: built as a town of the plain, on its own canal (which its houses keep off and its roads bridge).
+    if let Some(built) = mestre_town(ground, site, mestre, &salso) {
+        let mut all = built.ground;
+        all.append(town.ground);
+        town.ground = all;
+        town.standing.append(built.standing);
+        town.trees.append(built.trees);
+    }
+    town
 }
 
-/// Where `p` lies in `frame`'s (s, t), near enough for a straight frame.
-fn frame_of(frame: &Frame, p: P2) -> (f32, f32) {
-    let foot = frame.at(0.0, 0.0);
-    let inland = frame.inland(0.0);
-    let along = mul(turn(inland), -1.0);
-    (dot(sub(p, foot), along), dot(sub(p, foot), inland))
+/// Mestre, as a walled town of the plain at `mestre` (layout), the Canal Salso its river.
+fn mestre_town(ground: &Ground, site: &Site, mestre: P2, salso: &[P2]) -> Option<City> {
+    let at = ground.real(mestre);
+    let canal = crate::rivers::RiverBand {
+        points: salso.iter().map(|p| ground.real(*p)).collect(),
+        reach: vec![0.035; salso.len()],
+    };
+    let (low, high) = ([at[0] - 12.0, at[1] - 12.0], [at[0] + 12.0, at[1] + 12.0]);
+    let mut bands: Vec<crate::rivers::RiverBand> = ground
+        .wet
+        .map(|wet| {
+            wet.bands
+                .iter()
+                .filter(|band| {
+                    band.points.iter().any(|p| p[0] > low[0] && p[0] < high[0] && p[1] > low[1] && p[1] < high[1])
+                })
+                .cloned()
+                .collect()
+        })
+        .unwrap_or_default();
+    bands.push(canal);
+    let wet = Wet::new(bands, low, high);
+    let own = Ground { anchor: at, wet: Some(&wet), ..*ground };
+    let town = Site {
+        at,
+        county: ground.county(mestre),
+        pop: MESTRE_POP,
+        seed: site.seed ^ 0x3e57,
+        walls: 1,
+        links: site.links.clone(),
+        roads: site.roads.clone(),
+        near: site.near.clone(),
+        style: LOMBARD,
+        special: MESTRE,
+    };
+    city(&own, &town)
 }
 
-/// The plaster of Venice's houses: reds, ochres, pinks and the white of marmorino.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+enum Role {
+    Houses,
+    Garden,
+    Campo,
+    Friars,
+    Cathedral,
+    Monastery,
+    Furnace,
+}
+
+/// Where the vertical line at `x` crosses `outline`, north to south.
+fn crossings(outline: &[P2], x: f32) -> Vec<f32> {
+    let mut ys = Vec::new();
+    for k in 0..outline.len() {
+        let (a, b) = (outline[k], outline[(k + 1) % outline.len()]);
+        if (a[0] <= x) != (b[0] <= x) {
+            ys.push(a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]));
+        }
+    }
+    ys.sort_by(f32::total_cmp);
+    ys
+}
+
+/// An island cut into blocks: columns `wide` from west to east, each cut into blocks about `long` from north to
+/// south, the outer ones following its shore.
+fn blocks(outline: &[P2], (wide, long): (f32, f32)) -> Vec<Vec<P2>> {
+    let (west, east) = outline.iter().fold((f32::MAX, f32::MIN), |(a, b), p| (a.min(p[0]), b.max(p[0])));
+    let mut out = Vec::new();
+    let mut x0 = west;
+    while x0 < east - 0.02 {
+        let x1 = (x0 + wide).min(east);
+        let (left, right) = (crossings(outline, x0 + 1e-3), crossings(outline, x1 - 1e-3));
+        let spans: Vec<[f32; 4]> = if left.len() == right.len() && left.len() >= 2 {
+            left.as_chunks::<2>()
+                .0
+                .iter()
+                .zip(right.as_chunks::<2>().0)
+                .map(|(l, r)| [l[0], l[1], r[0], r[1]])
+                .collect()
+        } else {
+            crossings(outline, (x0 + x1) / 2.0).as_chunks::<2>().0.iter().map(|m| [m[0], m[1], m[0], m[1]]).collect()
+        };
+        for [a0, b0, a1, b1] in spans {
+            let (top, bottom) = (a0.max(a1), b0.min(b1));
+            let mut prev = ([x0, a0], [x1, a1]);
+            let mut g = (top / long).ceil() * long;
+            while g < bottom {
+                if g - top > 0.3 * long && bottom - g > 0.3 * long {
+                    let next = ([x0, g], [x1, g]);
+                    out.push(vec![prev.0, prev.1, next.1, next.0]);
+                    prev = next;
+                }
+                g += long;
+            }
+            out.push(vec![prev.0, prev.1, [x1, b1], [x0, b0]]);
+        }
+        x0 = x1;
+    }
+    out
+}
+
+/// The blocks cut along the canals that cross them: the water of each canal between the blocks on its banks.
+fn cut(mut pieces: Vec<Vec<P2>>, canals: &[(Vec<P2>, f32)]) -> Vec<Vec<P2>> {
+    for (canal, wide) in canals {
+        pieces = pieces
+            .into_iter()
+            .flat_map(|piece| {
+                let center = middle(&piece);
+                let reach = piece.iter().map(|p| length(sub(*p, center))).fold(0.0, f32::max);
+                if away(canal, center) > reach + wide {
+                    return vec![piece];
+                }
+                let k = (0..canal.len() - 1)
+                    .min_by(|x, y| away(&canal[*x..=*x + 1], center).total_cmp(&away(&canal[*y..=*y + 1], center)))
+                    .unwrap_or(0);
+                let (q, n) = (canal[k], turn(unit(sub(canal[k + 1], canal[k]))));
+                vec![
+                    clip(&piece, add(q, mul(n, -wide / 2.0)), n),
+                    clip(&piece, add(q, mul(n, wide / 2.0)), mul(n, -1.0)),
+                ]
+            })
+            .filter(|piece| piece.len() >= 3 && area(piece) > 0.002)
+            .collect();
+    }
+    pieces
+}
+
+/// `piece` less what of it lies in the box from `lo` to `hi` (a place laid apart), or nothing if it lies in it.
+fn outside(piece: Vec<P2>, lo: P2, hi: P2) -> Option<Vec<P2>> {
+    let c = middle(&piece);
+    let beyond = [lo[0] - c[0], c[0] - hi[0], lo[1] - c[1], c[1] - hi[1]];
+    let (k, far) = beyond.iter().copied().enumerate().max_by(|a, b| a.1.total_cmp(&b.1))?;
+    if far <= 0.0 {
+        return None;
+    }
+    let (x0, x1) = piece.iter().fold((f32::MAX, f32::MIN), |(a, b), p| (a.min(p[0]), b.max(p[0])));
+    let (y0, y1) = piece.iter().fold((f32::MAX, f32::MIN), |(a, b), p| (a.min(p[1]), b.max(p[1])));
+    if x1 <= lo[0] || x0 >= hi[0] || y1 <= lo[1] || y0 >= hi[1] {
+        return Some(piece);
+    }
+    let (on, toward) = match k {
+        0 => (lo, [1.0, 0.0]),
+        1 => (hi, [-1.0, 0.0]),
+        2 => (lo, [0.0, 1.0]),
+        _ => (hi, [0.0, -1.0]),
+    };
+    Some(clip(&piece, on, toward))
+}
+
+/// A piece's area, measured from its first corner (the map's coordinates are large for single floats).
+fn area(piece: &[P2]) -> f32 {
+    let mut twice = 0.0;
+    for k in 1..piece.len().saturating_sub(1) {
+        let (a, b) = (sub(piece[k], piece[0]), sub(piece[k + 1], piece[0]));
+        twice += a[0] * b[1] - b[0] * a[1];
+    }
+    twice.abs() / 2.0
+}
+
+/// The way out of a piece across its side from `a` to `b`, `c` its middle.
+fn outward(a: P2, b: P2, c: P2) -> P2 {
+    let n = turn(unit(sub(b, a)));
+    if dot(n, sub(lerp(a, b, 0.5), c)) < 0.0 { mul(n, -1.0) } else { n }
+}
+
+/// Which of a block's sides meet the water.
+fn water_sides(piece: &[P2], isle: &Placed) -> Vec<bool> {
+    let c = middle(piece);
+    (0..piece.len())
+        .map(|k| {
+            let (a, b) = (piece[k], piece[(k + 1) % piece.len()]);
+            length(sub(b, a)) > 0.01 && isle.wet(add(lerp(a, b, 0.5), mul(outward(a, b, c), 0.03)))
+        })
+        .collect()
+}
+
+/// `piece` drawn in by `by` toward its middle: the houses behind their street or quay.
+fn inset(piece: &[P2], by: f32) -> Vec<P2> {
+    let c = middle(piece);
+    piece.iter().map(|p| lerp(*p, c, (by / length(sub(*p, c)).max(1e-6)).min(0.5))).collect()
+}
+
+/// The plaster of Venice's houses: reds, ochres, pinks and the white of marmorino; and its palaces' paler fronts.
 const VENETIAN_PLASTERS: [(f32, f32, f32); 6] = [
     (0.78, 0.42, 0.32),
     (0.84, 0.6, 0.42),
@@ -324,16 +949,25 @@ const VENETIAN_PLASTERS: [(f32, f32, f32); 6] = [
     (0.9, 0.85, 0.74),
     (0.74, 0.36, 0.3),
 ];
+const PALACE_PLASTERS: [(f32, f32, f32); 4] =
+    [(0.93, 0.89, 0.8), (0.92, 0.76, 0.7), (0.9, 0.87, 0.79), (0.9, 0.78, 0.62)];
 
-/// An island block of houses wall to wall round a courtyard, three to five storeys, their funnel chimneys on the
-/// roofs.
-fn insula(out: &mut Geometry, soil: &mut Geometry, block: &[P2], tiles: Rgb, rng: &mut Rng) {
+/// A block of houses wall to wall round a courtyard, three to five storeys, their funnel chimneys on the roofs; the
+/// palaces along the Grand Canal (`palace`) taller and paler.
+fn insula(
+    out: &mut Geometry,
+    soil: &mut Geometry,
+    block: &[P2],
+    tiles: Rgb,
+    palace: &dyn Fn(P2) -> bool,
+    rng: &mut Rng,
+) {
     let center = middle(block);
     // As deep as the block leaves room for, its houses back to back where it is narrow.
     let room =
         (0..block.len()).map(|k| away(&[block[k], block[(k + 1) % block.len()]], center)).fold(f32::MAX, f32::min);
     let deep = 0.075f32.min(room * 0.95);
-    if deep < 0.03 {
+    if deep < 0.025 {
         return;
     }
     for k in 0..block.len() {
@@ -341,13 +975,20 @@ fn insula(out: &mut Geometry, soil: &mut Geometry, block: &[P2], tiles: Rgb, rng
         let inward = unit(sub(center, lerp(a, b, 0.5)));
         let long = length(sub(b, a));
         let along = unit(sub(b, a));
+        let grand = palace(add(lerp(a, b, 0.5), mul(inward, -0.04)));
         let mut x = 0.0;
-        while x < long - 0.04 {
-            let wide = rng.range(0.06, 0.11).min(long - x);
+        while x < long - 0.03 {
+            let wide = if grand { rng.range(0.08, 0.13) } else { rng.range(0.06, 0.11) }.min(long - x);
             let (p, q) = (add(a, mul(along, x)), add(a, mul(along, x + wide)));
             let house = [p, q, add(q, mul(inward, deep)), add(p, mul(inward, deep))];
-            let storeys = rng.pick(&[3.0, 3.0, 4.0, 4.0, 5.0]);
-            let plaster = shade(rgb_of(rng.pick(&VENETIAN_PLASTERS)), rng.range(0.88, 1.05));
+            let (storeys, plaster) = if grand {
+                (rng.pick(&[4.0, 4.0, 5.0]), shade(rgb_of(rng.pick(&PALACE_PLASTERS)), rng.range(0.94, 1.03)))
+            } else {
+                (
+                    rng.pick(&[3.0, 3.0, 4.0, 4.0, 5.0]),
+                    shade(rgb_of(rng.pick(&VENETIAN_PLASTERS)), rng.range(0.88, 1.05)),
+                )
+            };
             out.hall(
                 &house,
                 STOREY * storeys,
@@ -377,7 +1018,96 @@ fn insula(out: &mut Geometry, soil: &mut Geometry, block: &[P2], tiles: Rgb, rng
     }
 }
 
-/// A campo: its paving, its church with its brick campanile, its stone wellhead, houses round the rest.
+/// A garden or orchard behind its wall, its trees, a house at its corner.
+fn garden(out: &mut Geometry, soil: &mut Geometry, piece: &[P2], tiles: Rgb, rng: &mut Rng) {
+    let c = middle(piece);
+    let reach = piece.iter().map(|p| length(sub(*p, c))).fold(0.0, f32::max);
+    soil.lay(piece, &[[1.0, 0.0]], rgb(0.4, 0.47, 0.25), GRASS);
+    for k in 0..piece.len() {
+        let (a, b) = (piece[k], piece[(k + 1) % piece.len()]);
+        if length(sub(b, a)) > 0.02 {
+            out.curtain(a, b, 0.025, 0.008, rgb(0.74, 0.46, 0.36));
+        }
+    }
+    let room: Vec<P2> = inset(piece, 0.03);
+    grove(out, c, reach * 0.8, 6 + (reach * 20.0) as usize, &[1, 3, 3], rng, |p| within(&room, p));
+    if rng.chance(0.6) && piece.len() >= 3 {
+        let corner = lerp(piece[0], c, 0.3);
+        let house = framed(corner, [1.0, 0.0], [0.0, 1.0], (-0.04, 0.04), (-0.03, 0.03));
+        let plaster = shade(rgb_of(rng.pick(&VENETIAN_PLASTERS)), rng.range(0.9, 1.04));
+        out.hall(&house, STOREY * 2.0, plaster, PLASTER, STOREY, tiles, false);
+    }
+}
+
+/// A glass furnace on Murano: its brick hall and its stacks.
+fn furnace(out: &mut Geometry, piece: &[P2], brick: Rgb, tiles: Rgb, rng: &mut Rng) {
+    let c = middle(piece);
+    let hall = framed(c, [1.0, 0.0], [0.0, 1.0], (-0.08, 0.08), (-0.05, 0.05));
+    out.hall(&hall, STOREY * 2.0, brick, BRICK, STOREY, tiles, false);
+    for u in [-0.05, 0.05] {
+        let at = add(c, [u, rng.range(-0.02, 0.02)]);
+        out.prism(at, &ngon(at, 0.012, 4, 0.0), 0.0, STOREY * 3.5, shade(brick, 0.85), BRICK);
+    }
+}
+
+/// One of the friars' great brick churches (or a cathedral): its long nave, its apse to the east, its tall campanile.
+fn friars_church(out: &mut Geometry, soil: &mut Geometry, piece: &[P2], walls: Rgb, stone: Rgb, tiles: Rgb) {
+    let c = middle(piece);
+    soil.lay(piece, &[[1.0, 1.0]], rgb(0.68, 0.5, 0.4), PAVED);
+    let (east, south) = ([1.0, 0.0], [0.0, 1.0]);
+    let nave = framed(add(c, [-0.015, 0.01]), east, south, (-0.1, 0.09), (-0.05, 0.05));
+    out.hall(&nave, 0.2, walls, BRICK, STOREY * 1.5, tiles, false);
+    let apse = add(c, [0.085, 0.01]);
+    out.prism(apse, &ngon(apse, 0.04, 7, 0.0), 0.0, 0.16, walls, BRICK);
+    out.spire(apse, &ngon(apse, 0.04, 7, 0.0), 0.16, 0.04, tiles, PLAIN);
+    let front = framed(add(c, [-0.118, 0.01]), east, south, (-0.004, 0.004), (-0.05, 0.05));
+    out.prism(middle(&front), &front, 0.0, 0.24, walls, BRICK);
+    let bell = add(c, [0.06, -0.075]);
+    out.walls(bell, &ngon(bell, 0.026, 4, PI / 4.0), 0.0, 0.56, walls, BRICK, (BAY, STOREY, 0.0), 0.7);
+    out.walls(bell, &ngon(bell, 0.029, 4, PI / 4.0), 0.56, 0.62, stone, ARCADE, (BAY, STOREY, 0.0), 0.8);
+    out.spire(bell, &ngon(bell, 0.026, 8, 0.0), 0.62, 0.09, walls, BRICK);
+    well(out, add(c, [-0.06, 0.085]));
+}
+
+/// A monastery on its island: its church and campanile, its cloister round a green garth, its gardens and orchard;
+/// San Michele's church of white stone (Codussi, 1469–78), the others of brick.
+#[allow(clippy::too_many_arguments)]
+fn monastery(
+    out: &mut Geometry,
+    soil: &mut Geometry,
+    piece: &[P2],
+    brick: Rgb,
+    stone: Rgb,
+    tiles: Rgb,
+    white: bool,
+    rng: &mut Rng,
+) {
+    let c = middle(piece);
+    let (east, south) = ([1.0, 0.0], [0.0, 1.0]);
+    let (walls, material) = if white { (stone, STONE) } else { (brick, BRICK) };
+    let church = framed(add(c, [0.0, -0.06]), east, south, (-0.1, 0.08), (-0.035, 0.035));
+    out.hall(&church, 0.15, walls, material, STOREY * 1.5, tiles, false);
+    let front = framed(add(c, [-0.104, -0.06]), east, south, (-0.004, 0.004), (-0.035, 0.035));
+    out.prism(middle(&front), &front, 0.0, 0.19, walls, material);
+    let bell = add(c, [0.1, -0.07]);
+    out.walls(bell, &ngon(bell, 0.022, 4, PI / 4.0), 0.0, 0.4, brick, BRICK, (BAY, STOREY, 0.0), 0.7);
+    out.spire(bell, &ngon(bell, 0.022, 4, PI / 4.0), 0.4, 0.08, rgb(0.42, 0.55, 0.47), LEAD);
+    // The cloister: four low ranges round the garth.
+    let garth = add(c, [0.0, 0.05]);
+    soil.lay(&framed(garth, east, south, (-0.07, 0.07), (-0.05, 0.05)), &[[1.0, 0.0]], rgb(0.44, 0.52, 0.28), GRASS);
+    for (u, v) in [
+        ((-0.09, 0.09), (-0.07, -0.05)),
+        ((-0.09, 0.09), (0.05, 0.07)),
+        ((-0.09, -0.07), (-0.05, 0.05)),
+        ((0.07, 0.09), (-0.05, 0.05)),
+    ] {
+        out.hall(&framed(garth, east, south, u, v), STOREY * 1.5, rgb(0.82, 0.66, 0.52), ARCADE, STOREY, tiles, false);
+    }
+    well(out, garth);
+    let _ = rng.unit();
+}
+
+/// A campo: its paving, its church with its brick campanile, its stone wellhead.
 fn campo(out: &mut Geometry, soil: &mut Geometry, block: &[P2; 4], way: P2, brick: Rgb, tiles: Rgb, rng: &mut Rng) {
     let center = middle(block);
     let side = turn(way);

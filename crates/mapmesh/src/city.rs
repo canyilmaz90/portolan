@@ -129,8 +129,11 @@ pub const NAPLES: u8 = 4;
 pub const VENICE: u8 = 5;
 /// Venice's own style: its plaster over brick, Istrian stone, brick campanili; its ground laid on the water.
 pub const VENETIAN: u8 = 6;
+/// Mestre, Venice's town on the mainland (`venice`): built inland, though the lagoon's shore is near.
+pub const MESTRE: u8 = 6;
 
 mod venice;
+pub use venice::mainland as venice_mainland;
 
 /// A road of the network that leaves a town: its points (map pixels) from the town's middle outward, and the town at
 /// its far end (none for a lesser town's road where it meets another).
@@ -2617,7 +2620,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
     // the towns of the Po plain and its hills were (their Roman grid at the heart of the plain's).
     let shore_frame = Frame::new(ground, site.at, 2.0 * half + 2.6).filter(|frame| {
         let (west, east) = frame.room(ground, site.county, half);
-        (east - west - 1.0) / 2.0 >= 0.9
+        site.special != MESTRE && (east - west - 1.0) / 2.0 >= 0.9
     });
     let coastal = shore_frame.is_some();
     let (axis, hilly, lies, smaller) =
@@ -5210,8 +5213,10 @@ mod tests {
         let g = &built.standing;
         let plaster: Vec<usize> = (0..g.feet.len()).filter(|&k| g.colors[k][3] == PLASTER).collect();
         assert!(plaster.len() > 2000, "{} plaster vertices", plaster.len());
-        // Its houses stand out on the water, off the mainland's shore.
-        assert!(plaster.iter().all(|&k| g.feet[k][1] > 40.0), "a house of Venice stands on the mainland");
+        // Its houses stand on its islands off the mainland's shore, and in Mestre on the mainland.
+        let afloat = plaster.iter().filter(|&&k| g.feet[k][1] > 40.3).count();
+        let ashore = plaster.iter().filter(|&&k| g.feet[k][1] < 39.7).count();
+        assert!(afloat > 1000 && ashore > 100, "{afloat} on the islands, {ashore} on the mainland");
         assert!(!built.ground.indices.is_empty());
     }
 

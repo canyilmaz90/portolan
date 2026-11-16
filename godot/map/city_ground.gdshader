@@ -58,7 +58,7 @@ void fragment() {
 	} else if (material == 1) {
 		// Paving: stone setts, or brick laid herringbone.
 		// Squares of stone: flagstones in Tuscany, travertine in Rome, lava stone in the south.
-		float setts = style == 3 ? 15.0 : (style == 4 ? 10.0 : (style == 5 ? 16.0 : 5.0));
+		float setts = style == 3 ? 15.0 : (style == 4 || style == 6 ? 10.0 : (style == 5 ? 16.0 : 5.0));
 		color *= mark.w > 0.5 ? mix(vec3(1.0), grain(8.0, 0.34), 0.9) : mix(vec3(1.0), grain(setts, 0.5), 0.7);
 		color *= 0.94 + 0.12 * broad.r;
 	} else if (material == 2) {

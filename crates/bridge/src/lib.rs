@@ -1566,7 +1566,7 @@ impl Towns {
         let wanted: Vec<bool> = (0..seats.len()).map(|k| region.get(k).is_some_and(|r| r != 0)).collect();
         let styles: Vec<u8> = (0..seats.len()).map(|k| region.get(k).unwrap_or(0)).collect();
         let specials: Vec<u8> = (0..seats.len()).map(|k| special.get(k).unwrap_or(0)).collect();
-        let work = Arc::new(TownWork {
+        let mut work = TownWork {
             ids: ids.to_vec(),
             coast: coast.to_vec(),
             width,
@@ -1579,7 +1579,16 @@ impl Towns {
             specials,
             state: Mutex::new(TownState::default()),
             wake: Condvar::new(),
-        });
+        };
+        // Venice stands on its lagoon: the mainland's roads come to Mestre, its town on the shore facing it.
+        for k in 0..work.seats.len() {
+            if work.specials[k] == portolan_mapmesh::VENICE {
+                let at = work.seats[k].at;
+                let mainland = portolan_mapmesh::venice_mainland(&work.ground(at, None, CITY_SCALE), at);
+                work.seats[k].at = mainland;
+            }
+        }
+        let work = Arc::new(work);
         // Every seat of the region: a port by the water, a town inland.
         let built = wanted.clone();
         {

@@ -68,6 +68,7 @@ pub fn build_rivers(
 /// Where the rivers run as they are drawn (`build_rivers`), for what stands on the land to keep off them: each one's
 /// course and, at each point of it, how far its water may reach from it (half its width, its banks' wandering and
 /// its meanders' swing), in map pixels.
+#[derive(Clone)]
 pub struct RiverBand {
     pub points: Vec<[f32; 2]>,
     pub reach: Vec<f32>,
