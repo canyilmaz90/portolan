@@ -7,7 +7,7 @@ extends Node3D
 ## into square blocks, each drawn as one MultiMesh per model, so the camera's view leaves out the rest and each block
 ## takes the simpler versions of its models from afar.
 ##
-## On trial in a region (REGION, northern Italy): each seat by the water built as a town of its own (crates/mapmesh's
+## In Italy (ITALY), each seat built as a town of its own in its region's style (crates/mapmesh's
 ## city, through the bridge's Towns): its fabric of blocks along the shore, its landmarks as it is great, its walls as
 ## the sim has them, its harbor and ships (city.gdshader, with their shadows on the ground: city_shadow.gdshader), on
 ## the ground it has made (city_ground.gdshader): its streets and squares, and around it its suburbs, fields, roads
@@ -30,10 +30,25 @@ const DETAIL := 0.05
 ## Camera heights over which settlements fade out.
 const CLOSE_UP_TO := [260.0, 380.0]
 
-## The region whose seats are built as towns, in longitude and latitude (the user, 15 November: "Northern Italy
-## first"), less Tuscany south of the Apennines (OUTSIDE), which waits for its own style.
-const REGION := Rect2(7.0, 43.65, 5.15, 2.4)
-const OUTSIDE := Rect2(10.2, 43.0, 3.0, 1.05)
+## The lands whose seats are built as towns, in longitude and latitude: Italy with its islands (the user, 15
+## November: "Northern Italy first", then on), less Venice, which waits for its own design on its lagoon.
+const ITALY := [
+	[Vector2(6.6, 43.5), Vector2(6.6, 46.05), Vector2(13.7, 46.2), Vector2(13.7, 45.4), Vector2(12.6, 44.2),
+		Vector2(14.5, 42.3), Vector2(16.2, 42.0), Vector2(18.6, 40.3), Vector2(18.6, 39.6), Vector2(15.8, 37.7),
+		Vector2(15.8, 36.5), Vector2(12.2, 36.5), Vector2(12.2, 38.3), Vector2(10.6, 42.6), Vector2(9.9, 43.6)],
+	[Vector2(8.0, 38.7), Vector2(10.0, 38.7), Vector2(10.0, 43.2), Vector2(8.0, 43.2)],
+]
+const LEFT_OUT := ["Venice"]
+## Each town's style (crates/mapmesh's city), by where it lies: 1 Liguria's plaster by the sea, 2 the Po plain's
+## brick, 3 Tuscany's golden stone, 4 Rome's brick and tufa, 5 the south's pale tuff and limestone.
+const LIGURIAN := 1
+const LOMBARD := 2
+const TUSCAN := 3
+const ROMAN := 4
+const SOUTHERN := 5
+## Towns with landmarks of their own (crates/mapmesh's city): Florence's dome, Pisa's leaning tower, Rome's ancient
+## walls about its fields and ruins, Naples' castle on its harbor.
+const SPECIAL := {"Florence": 1, "Pisa": 2, "Rome": 3, "Naples": 4}
 ## Towns are built within this many map pixels of the view's middle while the camera is low enough to show them, and
 ## at most TOWNS_KEPT are kept.
 const BUILD_WITHIN := 60.0
@@ -84,10 +99,13 @@ func build(map: WorldMap, sim: SimHost, terrain: Terrain) -> void:
 	_walls = walls
 	_city_materials(map, terrain)
 	var region := PackedByteArray()
+	var special := PackedByteArray()
+	var names: PackedStringArray = sim.seats().names
 	for i in pops.size():
 		_at.append(map.project(seats[i].x, seats[i].y))
-		region.append(1 if REGION.has_point(seats[i]) and not OUTSIDE.has_point(seats[i]) else 0)
-	_built = towns.start(map.ids, terrain.coast_bytes, map.width, map.height, Terrain.COAST_ZERO, Terrain.COAST_STEPS, terrain.heights, _at, pops, region, map.river_bytes, map.finest_bytes)
+		region.append(_style(seats[i]) if not names[i] in LEFT_OUT else 0)
+		special.append(SPECIAL.get(names[i], 0))
+	_built = towns.start(map.ids, terrain.coast_bytes, map.width, map.height, Terrain.COAST_ZERO, Terrain.COAST_STEPS, terrain.heights, _at, pops, region, special, map.river_bytes, map.finest_bytes)
 	_roads_laid = _built.is_empty()
 	for i in _built.size():
 		if _built[i] == 1:
@@ -165,6 +183,26 @@ func _settlement(block: Dictionary, map: WorldMap, at: Vector2, county: int, pop
 		_add(block, WALL, Transform3D(basis, Vector3(p.x, 0.0, p.y)), roof)
 		if j % maxi(2, count / (4 + 2 * walls)) == 0:
 			_add(block, KEEP, Transform3D(tangent.scaled(Vector3.ONE * SCALE * 0.8), Vector3(p.x, 0.0, p.y)), roof)
+
+
+## A seat's town style (0: not built), by where it lies.
+static func _style(lon_lat: Vector2) -> int:
+	var inside := false
+	for shape: Array in ITALY:
+		inside = inside or Geometry2D.is_point_in_polygon(lon_lat, PackedVector2Array(shape))
+	if not inside:
+		return 0
+	var lon := lon_lat.x
+	var lat := lon_lat.y
+	if lat > 43.75 and lat < 44.55 and lon > 7.4 and lon < 10.05 or (lon < 9.7 and lat > 41.3 and lat < 43.1):
+		return LIGURIAN
+	if lat > 44.05 or (lat > 43.5 and lon > 12.2):
+		return LOMBARD
+	if lat > 42.35 and lon < 13.4:
+		return TUSCAN
+	if lat > 41.25 and lon < 13.9:
+		return ROMAN
+	return SOUTHERN
 
 
 ## The towns' materials, shared by all: what stands, its shadows, its ground.

@@ -1349,6 +1349,9 @@ struct TownWork {
     steps: f32,
     heights: Arc<portolan_mapmesh::HeightField>,
     seats: Vec<portolan_mapmesh::RoadSeat>,
+    /// Each seat's town style and own landmarks (crates/mapmesh's `Site`).
+    styles: Vec<u8>,
+    specials: Vec<u8>,
     state: Mutex<TownState>,
     wake: Condvar,
 }
@@ -1464,6 +1467,8 @@ impl TownWork {
             links,
             roads: passing,
             near,
+            style: self.styles[k],
+            special: self.specials[k],
         }
     }
 
@@ -1518,7 +1523,8 @@ fn geometry_dict(g: &portolan_mapmesh::CityGeometry) -> VarDictionary {
 impl Towns {
     /// Starts the work: the county image (`ids`: county_ids.rg8), the coast field (`coast`: coast.r8, `zero` + `steps`
     /// x the distance to the shore) and the heights; every seat (x and z in map pixels, in the content's order: a
-    /// county's number is its place + 1) with its people, and whether it is in the region (1); the rivers' file and the
+    /// county's number is its place + 1) with its people, its town's style (0 for none: crates/mapmesh's `Site::style`)
+    /// and its own landmarks (`Site::special`); the rivers' file and the
     /// finest shapes' (after zstd), for where the rivers run as drawn. The rivers about the region and the roads
     /// between its seats are found on a thread of their own. Returns, for each seat, whether it is built as a town (1):
     /// every seat in the region. Empty if the map's data don't fit.
@@ -1536,6 +1542,7 @@ impl Towns {
         seats: PackedVector2Array,
         pops: PackedInt32Array,
         region: PackedByteArray,
+        special: PackedByteArray,
         rivers: PackedByteArray,
         shapes: PackedByteArray,
     ) -> PackedByteArray {
@@ -1557,6 +1564,8 @@ impl Towns {
             })
             .collect();
         let wanted: Vec<bool> = (0..seats.len()).map(|k| region.get(k).is_some_and(|r| r != 0)).collect();
+        let styles: Vec<u8> = (0..seats.len()).map(|k| region.get(k).unwrap_or(0)).collect();
+        let specials: Vec<u8> = (0..seats.len()).map(|k| special.get(k).unwrap_or(0)).collect();
         let work = Arc::new(TownWork {
             ids: ids.to_vec(),
             coast: coast.to_vec(),
@@ -1566,6 +1575,8 @@ impl Towns {
             steps,
             heights: field,
             seats,
+            styles,
+            specials,
             state: Mutex::new(TownState::default()),
             wake: Condvar::new(),
         });

@@ -109,7 +109,23 @@ pub struct Site {
     pub roads: Vec<Vec<[f32; 2]>>,
     /// The other seats around it, whose towns it shares the land between with.
     pub near: Vec<Neighbor>,
+    /// Its region's style: `LIGURIAN` (plaster by the sea, as Genoa), `LOMBARD` (the Po plain's brick), `TUSCAN`
+    /// (golden stone, striped marble), `ROMAN` (brick and tufa), `SOUTHERN` (pale tuff and limestone).
+    pub style: u8,
+    /// Landmarks of its own: `FLORENCE`'s dome, `PISA`'s leaning tower, `ROME`'s ancient walls about its fields and
+    /// ruins, `NAPLES`' castle on its harbor; 0 for none.
+    pub special: u8,
 }
+
+pub const LIGURIAN: u8 = 1;
+pub const LOMBARD: u8 = 2;
+pub const TUSCAN: u8 = 3;
+pub const ROMAN: u8 = 4;
+pub const SOUTHERN: u8 = 5;
+pub const FLORENCE: u8 = 1;
+pub const PISA: u8 = 2;
+pub const ROME: u8 = 3;
+pub const NAPLES: u8 = 4;
 
 /// A road of the network that leaves a town: its points (map pixels) from the town's middle outward, and the town at
 /// its far end (none for a lesser town's road where it meets another).
@@ -1583,6 +1599,107 @@ fn bridge(out: &mut Geometry, a: P2, b: P2, covered: bool, stone: Rgb, tiles: Rg
     }
 }
 
+/// A round bell tower in galleries of arcades, leaning `lean` (sideways per unit of height) as Pisa's does.
+fn leaning_tower(out: &mut Geometry, at: P2, radius: f32, tall: f32, lean: P2, color: Rgb) {
+    let sides = 12;
+    let ring = ngon(at, radius, sides, 0.0);
+    let tiers = 7;
+    for tier in 0..tiers {
+        let (y0, y1) = (tall * tier as f32 / tiers as f32, tall * (tier + 1) as f32 / tiers as f32);
+        let (s0, s1) = (mul(lean, y0), mul(lean, y1));
+        for k in 0..sides {
+            let (a, b) = (ring[k], ring[(k + 1) % sides]);
+            let out_way = sub(lerp(a, b, 0.5), at);
+            let wide = length(sub(b, a)) / BAY;
+            let high = (y1 - y0) / STOREY;
+            out.face(
+                &[up(add(a, s0), y0), up(add(b, s0), y0), up(add(b, s1), y1), up(add(a, s1), y1)],
+                &[[0.0, 0.0], [wide, 0.0], [wide, high], [0.0, high]],
+                at,
+                [out_way[0], 0.0, out_way[1]],
+                &[color],
+                if tier == 0 { STONE } else { ARCADE },
+            );
+        }
+    }
+    let crown: Vec<P2> = ring.iter().map(|p| add(*p, mul(lean, tall))).collect();
+    out.top(at, &crown, tall, shade(color, 0.9), STONE);
+    let belfry: Vec<P2> = ngon(add(at, mul(lean, tall)), radius * 0.7, sides, 0.0);
+    out.walls(at, &belfry, tall, tall + 0.06, color, ARCADE, (BAY, STOREY, 0.0), 0.8);
+    out.top(at, &belfry, tall + 0.06, shade(color, 0.9), STONE);
+}
+
+/// The Colosseum as it stood in 1490, a ruin quarried for its stone: its oval of arcades four storeys high, broken
+/// down over a stretch of its round, the arena inside. `way` its long axis.
+fn colosseum(out: &mut Geometry, soil: &mut Geometry, at: P2, way: P2) {
+    let side = turn(way);
+    let n = 28;
+    let ring = |a: f32, b: f32| -> Vec<P2> {
+        (0..n)
+            .map(|k| {
+                let t = TAU * k as f32 / n as f32;
+                add(at, add(mul(way, a * t.cos()), mul(side, b * t.sin())))
+            })
+            .collect()
+    };
+    let (outer, inner) = (ring(0.2, 0.165), ring(0.13, 0.095));
+    let travertine = rgb(0.85, 0.79, 0.65);
+    soil.lay(&ring(0.13, 0.095), &[[1.0, 0.0]], rgb(0.66, 0.57, 0.43), EARTH);
+    for k in 0..n {
+        let next = (k + 1) % n;
+        let broken = (k as f32 / n as f32 - 0.62).abs() < 0.13;
+        let tall = if broken { 0.07 + 0.03 * ((k % 3) as f32) } else { 0.17 };
+        let piece = [outer[k], outer[next], inner[next], inner[k]];
+        out.walls(middle(&piece), &piece, 0.0, tall, travertine, ARCADE, (BAY, STOREY, 0.0), 0.7);
+        out.top(middle(&piece), &piece, tall, shade(travertine, 0.85), STONE);
+    }
+}
+
+/// Castel Sant'Angelo, Hadrian's tomb made the popes' fortress: its round drum on a square base, a tower at each of
+/// the base's corners, the palace on its top.
+fn castle_of_the_angel(out: &mut Geometry, soil: &mut Geometry, at: P2, way: P2, stone: Rgb, tiles: Rgb) {
+    let side = turn(way);
+    let base = framed(at, way, side, (-0.16, 0.16), (-0.16, 0.16));
+    soil.lay(&framed(at, way, side, (-0.2, 0.2), (-0.2, 0.2)), &[[1.0, 0.0]], rgb(0.64, 0.55, 0.42), EARTH);
+    out.walls(at, &base, 0.0, 0.07 + MERLON, stone, BATTLEMENT, (MERLON, 0.07, 0.0), 0.7);
+    out.top(at, &base, 0.07, shade(stone, 0.85), STONE);
+    for corner in base {
+        out.great_tower(corner, 0.035, 10, 0.0, 0.1, stone, None);
+    }
+    let drum = ngon(at, 0.11, 16, 0.0);
+    out.walls(at, &drum, 0.0, 0.22, shade(stone, 1.04), STONE, (BAY, STOREY, 0.0), 0.75);
+    out.top(at, &drum, 0.22, shade(stone, 0.85), STONE);
+    out.hall(
+        &framed(at, way, side, (-0.05, 0.05), (-0.04, 0.04)),
+        0.3,
+        rgb(0.86, 0.74, 0.56),
+        PLASTER,
+        STOREY,
+        tiles,
+        false,
+    );
+}
+
+/// Old St Peter's, Constantine's basilica over the apostle's tomb: its long nave between lower aisles, the transept
+/// across its head, the atrium before it, its bell tower.
+fn old_st_peters(out: &mut Geometry, soil: &mut Geometry, at: P2, way: P2, tiles: Rgb) {
+    let side = turn(way);
+    let q = |u: (f32, f32), v: (f32, f32)| framed(at, way, side, u, v);
+    let brick = rgb(0.76, 0.6, 0.46);
+    soil.lay(&q((-0.34, 0.3), (-0.17, 0.17)), &[[1.0, 0.0]], rgb(0.78, 0.7, 0.56), PAVED);
+    out.hall(&q((-0.12, 0.22), (-0.06, 0.06)), 0.17, brick, BRICK, STOREY, tiles, false);
+    for v in [(-0.12, -0.06), (0.06, 0.12)] {
+        out.hall(&q((-0.12, 0.2), v), 0.1, brick, BRICK, STOREY, tiles, false);
+    }
+    out.hall(&q((0.2, 0.28), (-0.15, 0.15)), 0.16, brick, BRICK, STOREY, tiles, false);
+    // The atrium: porticoes around a court before the front.
+    for (u, v) in [((-0.32, -0.14), (-0.11, -0.08)), ((-0.32, -0.14), (0.08, 0.11)), ((-0.32, -0.29), (-0.08, 0.08))] {
+        out.hall(&q(u, v), 0.06, rgb(0.84, 0.76, 0.6), ARCADE, STOREY, tiles, false);
+    }
+    let bell = add(at, add(mul(way, -0.16), mul(side, 0.13)));
+    out.tower(&ngon(bell, 0.03, 4, PI / 4.0 + way[1].atan2(way[0])), 0.3, brick, Some((0.07, tiles)));
+}
+
 /// An avenue of cypresses on both hands of a lane, from `from` to `to`.
 fn avenue(out: &mut Geometry, from: P2, to: P2, rng: &mut Rng) {
     let long = length(sub(to, from));
@@ -1808,8 +1925,10 @@ struct Town<'a> {
     stone: Rgb,
     marble: Rgb,
     tiles: Rgb,
-    /// Built of brick, as the Po plain's towns were: their churches too.
-    brick: bool,
+    /// What its churches are built of: their color and stuff.
+    church: (Rgb, f32),
+    /// Its own landmarks (`Site::special`).
+    special: u8,
 }
 
 impl Town<'_> {
@@ -1838,8 +1957,7 @@ impl Town<'_> {
     fn cathedral(&self, out: &mut Geometry, soil: &mut Geometry, b: Block, rng: &mut Rng) {
         let Block { s0, s1, t0, t1 } = b;
         soil.lay(&self.quad(s0 - 0.04, s1 + 0.04, t0 - 0.04, t1 + 0.04), &[[1.0, 0.0]], rgb(0.8, 0.7, 0.54), PAVED);
-        let (marble, tiles) = (if self.brick { rgb(0.76, 0.5, 0.38) } else { self.marble }, self.tiles);
-        let banded = if self.brick { BRICK } else { STRIPED };
+        let ((marble, banded), tiles) = (self.church, self.tiles);
         let grand = (BAY, STOREY, 0.0);
         let (x0, x1) = (s0 + 0.3, s1 - 0.09);
         let mid = (t0 + t1) / 2.0 - 0.02;
@@ -1863,13 +1981,39 @@ impl Town<'_> {
         let transept = self.deep(xc - 0.06, xc + 0.06, mid - 0.19, mid + 0.19);
         out.walls(foot, &transept, 0.0, 0.27, marble, banded, grand, 0.7);
         out.roof(foot, &transept, 0.27, 0.06, tiles, marble, false);
-        // The dome over the crossing, on its drum, with its lantern.
+        // The dome over the crossing, on its drum, with its lantern; Florence's is Brunelleschi's, far greater than
+        // any other, its eight red sails between white ribs.
         let crossing = self.at(xc, mid);
-        out.walls(foot, &ngon(crossing, 0.09, 8, 0.4), 0.27, 0.37, marble, STONE, grand, 1.0);
-        out.dome(foot, crossing, 0.094, 8, 0.4, 0.37, 0.1, tiles, ROOF);
-        let lantern = ngon(crossing, 0.02, 8, 0.4);
-        out.walls(foot, &lantern, 0.46, 0.5, marble, STONE, grand, 1.0);
-        out.spire(foot, &lantern, 0.5, 0.045, rgb(0.4, 0.52, 0.45), LEAD);
+        let (radius, drum, rise) = if self.special == FLORENCE { (0.17, 0.45, 0.22) } else { (0.09, 0.37, 0.1) };
+        out.walls(foot, &ngon(crossing, radius, 8, 0.4), 0.27, drum, marble, STONE, grand, 1.0);
+        out.dome(foot, crossing, radius * 1.045, 8, 0.4, drum, rise, tiles, ROOF);
+        if self.special == FLORENCE {
+            for corner in ngon(crossing, radius * 1.05, 8, 0.4) {
+                let rib = [crossing, corner];
+                for k in 0..6 {
+                    let (f0, f1) = (k as f32 / 6.0, (k + 1) as f32 / 6.0);
+                    let lift = |f: f32| drum + rise * (1.0 - (1.0 - f) * (1.0 - f)).sqrt() * 0.98 + 0.006;
+                    let (a, b) = (lerp(rib[1], rib[0], f0), lerp(rib[1], rib[0], f1));
+                    let side = mul(unit(turn(sub(b, a))), 0.006);
+                    out.face(
+                        &[
+                            up(sub(a, side), lift(f0)),
+                            up(add(a, side), lift(f0)),
+                            up(add(b, side), lift(f1)),
+                            up(sub(b, side), lift(f1)),
+                        ],
+                        &[[0.0, 0.0]],
+                        foot,
+                        [0.0, 1.0, 0.0],
+                        &[marble],
+                        PLAIN,
+                    );
+                }
+            }
+        }
+        let lantern = ngon(crossing, 0.02 + 0.1 * (radius - 0.09), 8, 0.4);
+        out.walls(foot, &lantern, drum + rise * 0.9, drum + rise * 0.9 + 0.04, marble, STONE, grand, 1.0);
+        out.spire(foot, &lantern, drum + rise * 0.9 + 0.04, 0.045, rgb(0.4, 0.52, 0.45), LEAD);
         let apse = ngon(self.at(x1, mid), 0.07, 8, rng.unit());
         out.walls(foot, &apse, 0.0, 0.2, marble, banded, grand, 0.7);
         out.spire(foot, &apse, 0.2, 0.05, tiles, ROOF);
@@ -1878,13 +2022,21 @@ impl Town<'_> {
         out.walls(foot, &front, 0.0, 0.2, marble, banded, grand, 0.7);
         out.top(foot, &front, 0.2, marble, STONE);
         out.prism(foot, &self.deep(x0 - 0.016, x0, mid - 0.07, mid + 0.07), 0.2, 0.32, marble, banded);
-        // The bell tower.
+        // The bell tower: Giotto's in Florence, tall and square without a spire; Pisa's, round and leaning, behind the
+        // apse.
         let (bs, bt) = (x0 + 0.07, mid + 0.215);
         let bell = self.at(bs, bt);
         let angle = self.square(bs);
-        out.walls(bell, &ngon(bell, 0.06, 4, angle), 0.0, 0.56, marble, banded, grand, 0.7);
-        out.prism(bell, &ngon(bell, 0.068, 4, angle), 0.56, 0.62, marble, STONE);
-        out.spire(bell, &ngon(bell, 0.056, 4, angle), 0.62, 0.17, tiles, ROOF);
+        if self.special == PISA {
+            leaning_tower(out, self.at(x1 + 0.02, mid + 0.17), 0.045, 0.5, mul(self.frame.inland(x1), 0.1), marble);
+        } else if self.special == FLORENCE {
+            out.walls(bell, &ngon(bell, 0.055, 4, angle), 0.0, 0.84, marble, banded, grand, 0.7);
+            out.prism(bell, &ngon(bell, 0.062, 4, angle), 0.84, 0.87, marble, STONE);
+        } else {
+            out.walls(bell, &ngon(bell, 0.06, 4, angle), 0.0, 0.56, marble, banded, grand, 0.7);
+            out.prism(bell, &ngon(bell, 0.068, 4, angle), 0.56, 0.62, marble, STONE);
+            out.spire(bell, &ngon(bell, 0.056, 4, angle), 0.62, 0.17, tiles, ROOF);
+        }
         // The baptistery, eight-sided under its own dome.
         let font = self.at(s0 + 0.13, mid);
         out.walls(font, &ngon(font, 0.085, 8, 0.2), 0.0, 0.15, marble, banded, grand, 0.7);
@@ -1908,12 +2060,14 @@ impl Town<'_> {
         out.hall(&self.quad(sa, sb, tb - wing, tb), tall, plaster, PLASTER, storey, tiles, true);
         out.hall(&self.deep(sa, sa + wing, ta + wing, tb - wing), tall * 0.9, plaster, PLASTER, storey, tiles, false);
         out.hall(&self.deep(sb - wing, sb, ta + wing, tb - wing), tall * 0.9, plaster, PLASTER, storey, tiles, false);
+        // Its tower; the Palazzo Vecchio's in Florence, the tallest in the town.
         let at = self.at(sa + 0.09, ta + 0.045);
         let angle = self.square(sa);
-        out.great_tower(at, 0.06, 4, angle, 0.56, shade(self.stone, 1.04), None);
+        let tall = if self.special == FLORENCE { 0.8 } else { 0.56 };
+        out.great_tower(at, 0.06, 4, angle, tall, shade(self.stone, 1.04), None);
         let turret = ngon(at, 0.032, 4, angle);
-        out.walls(at, &turret, 0.56, 0.67 + 0.028, self.stone, BATTLEMENT, (0.028, 0.11, 0.0), 0.9);
-        out.top(at, &turret, 0.67, shade(self.stone, 0.8), STONE);
+        out.walls(at, &turret, tall, tall + 0.11 + 0.028, self.stone, BATTLEMENT, (0.028, 0.11, 0.0), 0.9);
+        out.top(at, &turret, tall + 0.11, shade(self.stone, 0.8), STONE);
         monument(out, self.at((s0 + s1) / 2.0 + 0.12, t0 + 0.02), 0);
     }
 
@@ -2460,7 +2614,10 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
     let coastal = shore_frame.is_some();
     let (axis, hilly, lies, smaller) =
         if coastal { ([1.0, 0.0], false, site.at, 1.0) } else { inland_site(ground, site, land, half) };
-    let half = half * smaller;
+    // Rome's ancient walls hold far more than its people fill.
+    let half = half * smaller * if site.special == ROME { 1.35 } else { 1.0 };
+    // How much of the town within its walls is built up: in Rome, only its heart (the abitato).
+    let built_up = if site.special == ROME { 0.45 } else { 0.0 };
     // Inland: half its depth across its axis, its middle on it.
     let across = (0.7 * half).max(1.0);
     let mut frame = match shore_frame {
@@ -2540,10 +2697,36 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
         rooms[k.saturating_sub(3)..=(k + 3).min(rooms.len() - 1)].iter().copied().fold(f32::MAX, f32::min)
     };
     // Inland, the Po plain's brick: its walls, castles, towers and churches (Pavia's, Cremona's, Piacenza's).
-    let brick = !coastal;
-    let stone = if brick { rgb(0.68, 0.43, 0.32) } else { rgb(0.77, 0.67, 0.5) };
+    // Its region's style; a Ligurian town inland is built as the Po plain's are.
+    let style = if site.style == LIGURIAN && !coastal || site.style == 0 { LOMBARD } else { site.style };
+    let brick = style == LOMBARD;
+    let stone = match style {
+        LOMBARD => rgb(0.68, 0.43, 0.32),
+        TUSCAN => rgb(0.74, 0.62, 0.44),
+        ROMAN => rgb(0.72, 0.56, 0.43),
+        SOUTHERN => rgb(0.84, 0.78, 0.64),
+        _ => rgb(0.77, 0.67, 0.5),
+    };
     let pale_stone = rgb(0.84, 0.77, 0.62);
-    let town = Town { frame: &frame, stone, marble: rgb(0.91, 0.88, 0.8), tiles: rgb(0.62, 0.36, 0.26), brick };
+    let marble = rgb(0.91, 0.88, 0.8);
+    // Its churches: striped marble in Liguria and Tuscany, brick in the Po plain, travertine and pale stone south.
+    let church = match style {
+        LOMBARD => (rgb(0.76, 0.5, 0.38), BRICK),
+        ROMAN => (rgb(0.86, 0.8, 0.68), STONE),
+        SOUTHERN => (rgb(0.89, 0.85, 0.74), STONE),
+        _ => (marble, STRIPED),
+    };
+    // Its houses' plaster: Tuscany's ochres, the south's whitewash.
+    let plaster_of = move |c: Rgb| -> Rgb {
+        let toward =
+            |to: Rgb, k: f32| [c[0] + (to[0] - c[0]) * k, c[1] + (to[1] - c[1]) * k, c[2] + (to[2] - c[2]) * k];
+        match style {
+            TUSCAN => toward(rgb(0.84, 0.68, 0.48), 0.35),
+            SOUTHERN => toward(rgb(0.93, 0.9, 0.82), 0.55),
+            _ => c,
+        }
+    };
+    let town = Town { frame: &frame, stone, marble, tiles: rgb(0.62, 0.36, 0.26), church, special: site.special };
     let mut standing = Geometry::default();
     let mut soil = Geometry::default();
     let mut fields = Geometry::default();
@@ -2616,7 +2799,11 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
         let high = if rise(-0.27 * half) > rise(0.28 * half) { -0.27 * half } else { 0.28 * half };
         // As the town is great: a citadel in a city with stone walls; a palace from 20,000 people, a cathedral from
         // 30,000 (a bishop's city), a domed church from 36,000; every town its market and a friary.
-        if great || (site.walls >= 2 && size > 6.0) {
+        if site.special == NAPLES {
+            // Naples' castle, the Aragonese Castel Nuovo, stands on its harbor.
+            let s = -0.55 * half;
+            wants.push((Kind::Citadel, s, front_at(s).max(0.0) + 0.05, wide, far));
+        } else if great || (site.walls >= 2 && size > 6.0) {
             wants.push((Kind::Citadel, high, depth(high) - far + 0.02, wide, far));
         }
         // Inland, as the Po plain's towns had them: the market on the old forum by the crossing of the main streets,
@@ -2719,7 +2906,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
             let clear = precincts.iter().all(|(_, o)| {
                 cell.s1 + 0.05 < o.s0 || cell.s0 - 0.05 > o.s1 || cell.t1 + 0.05 < o.t0 || cell.t0 - 0.05 > o.t1
             }) && radials.iter().all(|r| *r < cell.s0 - street / 2.0 || *r > cell.s1 + street / 2.0);
-            if clear {
+            if clear && heart(cell.center()[0], cell.center()[1]) > built_up {
                 blocks.push(cell);
             }
         }
@@ -2765,7 +2952,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
                 let room = depth(a).min(depth(b)).min(depth((a + b) / 2.0)) + 0.1;
                 let top = (t + row_depth).min(room);
                 let front = t.max(front_at(a)).max(front_at(b)).max(front_at((a + b) / 2.0));
-                if top - front > 0.15 {
+                if top - front > 0.15 && heart((a + b) / 2.0, (front + top) / 2.0) > built_up {
                     blocks.push(Block { s0: a, s1: b, t0: front, t1: top });
                 }
             }
@@ -2793,7 +2980,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
                 let b = Block { s0, s1: s0 + 0.3, t0, t1: t0 + 0.3 };
                 let inside = [b.s0, b.s1].iter().all(|s| b.t0 > front_at(*s) && b.t1 < depth(*s) + 0.05);
                 if inside
-                    && heart(b.center()[0], b.center()[1]) > 0.15
+                    && heart(b.center()[0], b.center()[1]) > 0.15f32.max(built_up)
                     && buildable(frame.at(b.center()[0], b.center()[1]))
                     && clear(&b, &blocks)
                 {
@@ -3511,10 +3698,15 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
         }
         let c = heart((s0 + s1) / 2.0, (front + back) / 2.0);
         let storeys = (1.6 + 4.2 * c * rng.range(0.35, 1.0) + rng.range(0.0, 1.2)).round();
-        let plaster = shade(rgb_of(rng.pick(&PLASTERS)), rng.range(0.85, 1.05));
+        let plaster = plaster_of(shade(rgb_of(rng.pick(&PLASTERS)), rng.range(0.85, 1.05)));
         let tiles = shade(rgb_of(rng.pick(&TILES)), rng.range(0.78, 1.1));
         // A noble's tower among the houses of the old town.
-        if c > 0.45 && rng.chance(if brick { 0.09 } else { 0.045 }) {
+        let towers = match style {
+            LOMBARD => 0.09,
+            TUSCAN => 0.08,
+            _ => 0.045,
+        };
+        if c > 0.45 && rng.chance(towers) {
             let side = length(sub(outline[1], outline[0])).min(length(sub(outline[3], outline[0]))).min(0.13);
             let along = unit(sub(outline[1], outline[0]));
             let across = unit(sub(outline[3], outline[0]));
@@ -3649,7 +3841,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
         }
     }
     // Trees in clumps where the town has left room: gardens and orchards inside the walls.
-    let open = |s: f32, t: f32| {
+    let open_ground = |s: f32, t: f32| {
         let taken = blocks
             .iter()
             .chain(precincts.iter().map(|(_, b)| b))
@@ -3659,6 +3851,88 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
         let p = frame.at(s, t);
         !taken && t < wall_line(s) - 0.1 && outside(p) < -0.1 && buildable(p)
     };
+    // Rome's disabitato: within its walls, round its heart, vineyards and gardens among ruins; the Colosseum among
+    // them, Castel Sant'Angelo by the river (along the town's lower side), Old St Peter's beside it.
+    let mut monuments: Vec<(P2, f32)> = Vec::new();
+    if site.special == ROME {
+        let free = |s: f32, t: f32, r: f32, monuments: &[(P2, f32)]| {
+            let p = frame.at(s, t);
+            (0..8).all(|k| {
+                let a = TAU * k as f32 / 8.0;
+                open_ground(s + r * a.cos(), t + r * a.sin())
+            }) && open_ground(s, t)
+                && monuments.iter().all(|(c, m)| length(sub(p, *c)) > r + m + 0.05)
+        };
+        let find = |r: f32, wanted: (f32, f32), monuments: &[(P2, f32)]| -> Option<(f32, f32)> {
+            let mut best: Option<((f32, f32), f32)> = None;
+            let mut s = -reach;
+            while s < reach {
+                let mut t = 0.0;
+                while t < 2.0 * across + 0.5 {
+                    let d = (s - wanted.0).hypot(t - wanted.1);
+                    if best.is_none_or(|(_, b)| d < b) && free(s, t, r, monuments) {
+                        best = Some(((s, t), d));
+                    }
+                    t += 0.08;
+                }
+                s += 0.08;
+            }
+            best.map(|(at, _)| at)
+        };
+        let way = frame.inland(0.0);
+        let along = turn(way);
+        if let Some((s, t)) = find(0.24, (0.55 * half, across + 0.5 * across), &monuments) {
+            colosseum(&mut standing, &mut soil, frame.at(s, t), along);
+            monuments.push((frame.at(s, t), 0.24));
+        }
+        if let Some((s, t)) = find(0.22, (-0.45 * half, 0.25), &monuments) {
+            castle_of_the_angel(&mut standing, &mut soil, frame.at(s, t), along, stone, town.tiles);
+            monuments.push((frame.at(s, t), 0.22));
+            if let Some((u, v)) = find(0.35, (s - 0.7, t + 0.2), &monuments) {
+                old_st_peters(&mut standing, &mut soil, frame.at(u, v), along, town.tiles);
+                monuments.push((frame.at(u, v), 0.35));
+            }
+        }
+        // The vineyards and gardens, a ruin among them here and there.
+        let cell = 0.3;
+        let mut s = -reach;
+        while s < reach {
+            let mut t = 0.0;
+            while t < 2.0 * across + 0.5 {
+                let corners = town.quad(s, s + cell - 0.04, t, t + cell - 0.04);
+                let middle_of = frame.at(s + cell / 2.0, t + cell / 2.0);
+                let open_here = [(0.0, 0.0), (cell, 0.0), (0.0, cell), (cell, cell), (cell / 2.0, cell / 2.0)]
+                    .iter()
+                    .all(|(ds, dt)| open_ground(s + ds, t + dt))
+                    && monuments.iter().all(|(c, r)| length(sub(middle_of, *c)) > r + 0.2);
+                if open_here {
+                    let (kind, crop) = rng.pick(&[
+                        (VINES, (0.53, 0.47, 0.32)),
+                        (VINES, (0.5, 0.46, 0.3)),
+                        (MEADOW, (0.44, 0.5, 0.28)),
+                        (SOWN, (0.55, 0.52, 0.32)),
+                    ]);
+                    let lie = frame.inland(s);
+                    soil.field(
+                        middle_of,
+                        &corners,
+                        |_| 1.0,
+                        lie[1].atan2(lie[0]),
+                        shade(rgb_of(crop), rng.range(0.9, 1.08)),
+                        kind,
+                    );
+                    if rng.chance(0.12) {
+                        let ruin = framed(middle_of, along, way, (-0.08, 0.08), (-0.015, 0.015));
+                        standing.prism(middle_of, &ruin, 0.0, rng.range(0.03, 0.08), rgb(0.8, 0.72, 0.58), STONE);
+                    }
+                }
+                t += cell;
+            }
+            s += cell;
+        }
+    }
+    let open =
+        |s: f32, t: f32| open_ground(s, t) && monuments.iter().all(|(c, r)| length(sub(frame.at(s, t), *c)) > r + 0.05);
     for _ in 0..(70.0 * half) as usize {
         let (s, t) = if coastal {
             (rng.range(-reach, reach), rng.range(0.3, deep * 1.6))
@@ -4813,6 +5087,8 @@ mod tests {
             links: vec![],
             roads: vec![],
             near: vec![],
+            style: LIGURIAN,
+            special: 0,
         };
         let built = city(&ground(&parts), &site).expect("a city by the sea");
         let g = &built.standing;
@@ -4870,6 +5146,8 @@ mod tests {
             links: vec![],
             roads: vec![],
             near: vec![],
+            style: LIGURIAN,
+            special: 0,
         };
         let (a, b) = (site([10.0, 10.0], 1, 60_000), site([30.0, 10.0], 2, 15_000));
         let mut near = HashSet::new();
@@ -4914,6 +5192,8 @@ mod tests {
             links: vec![],
             roads: vec![],
             near: vec![],
+            style: LIGURIAN,
+            special: 0,
         };
         let built = city(&ground(&parts), &site).expect("a town inland");
         let g = &built.standing;
