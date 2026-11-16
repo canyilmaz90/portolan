@@ -19,3 +19,4 @@ The surfaces a city is drawn with, made by `npm run city:build` from:
 - `marble.jpg`, `marble_n.jpg`: [Marble014](https://ambientcg.com/view?id=Marble014) by ambientCG (Lennart Demes), CC0
 - `slabs.jpg`, `slabs_n.jpg`: [PavingStones128](https://ambientcg.com/view?id=PavingStones128) by ambientCG (Lennart Demes), CC0
 - `lava.jpg`, `lava_n.jpg`: [PavingStones142](https://ambientcg.com/view?id=PavingStones142) by ambientCG (Lennart Demes), CC0
+- `plaster_venetian.jpg`, `plaster_venetian_n.jpg`: [PaintedPlaster013](https://ambientcg.com/view?id=PaintedPlaster013) by ambientCG (Lennart Demes), CC0

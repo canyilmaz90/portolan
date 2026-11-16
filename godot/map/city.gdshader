@@ -22,12 +22,13 @@ uniform float fade = 1.0;
 uniform float unit = 1.7;
 // The town's region (crates/mapmesh's Site::style), which photographs its walls, brick and plaster take: 1 Liguria's
 // golden blocks, 2 the Po plain's old brick, 3 Tuscany's coursed sandstone (pietra forte), 4 Rome's brick (the
-// Aurelian walls are brick-faced), 5 the south's rough yellow tuff, its houses whitewashed.
+// Aurelian walls are brick-faced), 5 the south's rough yellow tuff, its houses whitewashed, 6 Venice's Istrian stone,
+// its houses' plaster over brick.
 instance uniform int style = 1;
 
 // The layer (as settlements.gd's SURFACES count them) of the town's walls' stone.
 float stone_layer() {
-	return style == 2 || style == 4 ? 12.0 : (style == 3 ? 9.0 : (style == 5 ? 11.0 : 1.0));
+	return style == 2 || style == 4 ? 12.0 : (style == 3 ? 9.0 : (style == 5 ? 11.0 : (style == 6 ? 10.0 : 1.0)));
 }
 
 varying vec3 normal_w;
@@ -99,7 +100,7 @@ void fragment() {
 		// Plaster: a window in each bay of each storey, with its stone surround, its dark glass or its shutters
 		// closed; at the street a door or a shop's opening, or an arcade's arches; a line under each floor. The south's is
 		// whitewash.
-		layer = style == 5 ? 13.0 : 0.0;
+		layer = style == 5 ? 13.0 : (style == 6 ? 17.0 : 0.0);
 		size = 0.55;
 		vec2 cell = floor(uv);
 		vec2 f = fract(uv);
@@ -159,7 +160,7 @@ void fragment() {
 		size = 0.3;
 	} else if (material == 8) {
 		// Brick, with tall narrow windows; the Po plain's old brick in its dark mortar.
-		layer = style == 2 ? 12.0 : 4.0;
+		layer = style == 2 || style == 6 ? 12.0 : 4.0;
 		size = 0.3;
 		vec2 f = fract(uv * vec2(0.5, 0.36));
 		float window = within(f.x, 0.42, 0.58, span.x) * within(f.y, 0.28, 0.82, span.y) * step(0.5, uv.y);

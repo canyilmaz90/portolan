@@ -151,5 +151,14 @@
   "page": "https://ambientcg.com/view?id=PavingStones142",
   "author": "ambientCG (Lennart Demes)",
   "license": "CC0"
+ },
+ {
+  "name": "plaster_venetian",
+  "url": "https://ambientcg.com/get?file=PaintedPlaster013_1K-JPG.zip",
+  "sha256": "6af62729cbea466d35bd2482d3b20c989518e32d7633928e301caf423b2795db",
+  "title": "PaintedPlaster013",
+  "page": "https://ambientcg.com/view?id=PaintedPlaster013",
+  "author": "ambientCG (Lennart Demes)",
+  "license": "CC0"
  }
 ]

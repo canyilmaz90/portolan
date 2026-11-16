@@ -21,7 +21,7 @@ mod water;
 pub use build::{Mesh, Shore, Tile, borders, build, shores, smooth_borders};
 pub use city::{
     City, Geometry as CityGeometry, Ground as CityGround, Link as CityLink, Neighbor as CityNeighbor, Site as CitySite,
-    Wet, by_water, city,
+    VENETIAN, VENICE, Wet, by_water, city,
 };
 pub use heights::{HeightField, f16_bits};
 pub use hills::{Hill, hills};

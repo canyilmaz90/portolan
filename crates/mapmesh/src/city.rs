@@ -113,7 +113,7 @@ pub struct Site {
     /// (golden stone, striped marble), `ROMAN` (brick and tufa), `SOUTHERN` (pale tuff and limestone).
     pub style: u8,
     /// Landmarks of its own: `FLORENCE`'s dome, `PISA`'s leaning tower, `ROME`'s ancient walls about its fields and
-    /// ruins, `NAPLES`' castle on its harbor; 0 for none.
+    /// ruins, `NAPLES`' castle on its harbor; `VENICE` is a city on its lagoon (`venice`); 0 for none.
     pub special: u8,
 }
 
@@ -126,6 +126,11 @@ pub const FLORENCE: u8 = 1;
 pub const PISA: u8 = 2;
 pub const ROME: u8 = 3;
 pub const NAPLES: u8 = 4;
+pub const VENICE: u8 = 5;
+/// Venice's own style: its plaster over brick, Istrian stone, brick campanili; its ground laid on the water.
+pub const VENETIAN: u8 = 6;
+
+mod venice;
 
 /// A road of the network that leaves a town: its points (map pixels) from the town's middle outward, and the town at
 /// its far end (none for a lesser town's road where it meets another).
@@ -2592,6 +2597,9 @@ fn open_sea(ground: &Ground, p: P2) -> bool {
 
 /// Builds the port city at `site`; `None` if its seat is not by the water.
 pub fn city(ground: &Ground, site: &Site) -> Option<City> {
+    if site.special == VENICE {
+        return Some(venice::venice(ground, site));
+    }
     let mut rng = Rng(mix(site.seed ^ 0x9e37_79b9));
     let size = (site.pop as f32 / 1000.0).sqrt();
     let half = town_half(site.pop as f32);
@@ -4691,10 +4699,13 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
         }
     }
 
-    // The ground in the order it is drawn: the fields, then the town's own over them. Then onto the map, at the
-    // size it is drawn.
+    // The ground in the order it is drawn: the fields, then the town's own over them.
     fields.append(soil);
-    let mut soil = fields;
+    Some(finish(ground, standing, fields))
+}
+
+/// A town built: onto the map, at the size it is drawn, its trees apart.
+fn finish(ground: &Ground, mut standing: Geometry, mut soil: Geometry) -> City {
     for p in standing.positions.iter_mut().chain(soil.positions.iter_mut()) {
         let at = ground.real([p[0], p[2]]);
         *p = [at[0], p[1] * ground.scale, at[1]];
@@ -4704,7 +4715,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
         (foot[0], foot[1]) = (at[0], at[1]);
     }
     let trees = standing.trees();
-    Some(City { standing, ground: soil, trees })
+    City { standing, ground: soil, trees }
 }
 
 fn rgb_of(c: (f32, f32, f32)) -> Rgb {
@@ -5178,6 +5189,30 @@ mod tests {
             held_by_a_in_b |= ha && county(p) == 2;
         }
         assert!(held_by_a_in_b, "the greater town's suburbs never cross the border");
+    }
+
+    #[test]
+    fn venice_stands_on_its_lagoon() {
+        let parts = coast(40.0);
+        let site = Site {
+            at: [32.0, 50.0],
+            county: 1,
+            pop: 230_000,
+            seed: 7,
+            walls: 0,
+            links: vec![],
+            roads: vec![],
+            near: vec![],
+            style: VENETIAN,
+            special: VENICE,
+        };
+        let built = city(&ground(&parts), &site).expect("Venice");
+        let g = &built.standing;
+        let plaster: Vec<usize> = (0..g.feet.len()).filter(|&k| g.colors[k][3] == PLASTER).collect();
+        assert!(plaster.len() > 2000, "{} plaster vertices", plaster.len());
+        // Its houses stand out on the water, off the mainland's shore.
+        assert!(plaster.iter().all(|&k| g.feet[k][1] > 40.0), "a house of Venice stands on the mainland");
+        assert!(!built.ground.indices.is_empty());
     }
 
     #[test]

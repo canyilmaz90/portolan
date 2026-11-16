@@ -31,14 +31,14 @@ const DETAIL := 0.05
 const CLOSE_UP_TO := [260.0, 380.0]
 
 ## The lands whose seats are built as towns, in longitude and latitude: Italy with its islands (the user, 15
-## November: "Northern Italy first", then on), less Venice, which waits for its own design on its lagoon.
+## November: "Northern Italy first", then on).
 const ITALY := [
 	[Vector2(6.6, 43.5), Vector2(6.6, 46.05), Vector2(13.7, 46.2), Vector2(13.7, 45.4), Vector2(12.6, 44.2),
 		Vector2(14.5, 42.3), Vector2(16.2, 42.0), Vector2(18.6, 40.3), Vector2(18.6, 39.6), Vector2(15.8, 37.7),
 		Vector2(15.8, 36.5), Vector2(12.2, 36.5), Vector2(12.2, 38.3), Vector2(10.6, 42.6), Vector2(9.9, 43.6)],
 	[Vector2(8.0, 38.7), Vector2(10.0, 38.7), Vector2(10.0, 43.2), Vector2(8.0, 43.2)],
 ]
-const LEFT_OUT := ["Venice"]
+const LEFT_OUT := []
 ## Each town's style (crates/mapmesh's city), by where it lies: 1 Liguria's plaster by the sea, 2 the Po plain's
 ## brick, 3 Tuscany's golden stone, 4 Rome's brick and tufa, 5 the south's pale tuff and limestone.
 const LIGURIAN := 1
@@ -46,9 +46,11 @@ const LOMBARD := 2
 const TUSCAN := 3
 const ROMAN := 4
 const SOUTHERN := 5
+## Venice's own, on its lagoon: its plaster over brick, Istrian stone, brick campanili.
+const VENETIAN := 6
 ## Towns with landmarks of their own (crates/mapmesh's city): Florence's dome, Pisa's leaning tower, Rome's ancient
 ## walls about its fields and ruins, Naples' castle on its harbor.
-const SPECIAL := {"Florence": 1, "Pisa": 2, "Rome": 3, "Naples": 4}
+const SPECIAL := {"Florence": 1, "Pisa": 2, "Rome": 3, "Naples": 4, "Venice": 5}
 ## Towns are built within this many map pixels of the view's middle while the camera is low enough to show them, and
 ## at most TOWNS_KEPT are kept.
 const BUILD_WITHIN := 60.0
@@ -65,6 +67,7 @@ const WALLS_EVERY := 3.0
 const SURFACES := [
 	"plaster", "stone", "tiles", "wood", "brick", "cobble", "earth", "grass", "paving",
 	"stone_tuscan", "stone_roman", "stone_southern", "brick_old", "whitewash", "marble", "slabs", "lava",
+	"plaster_venetian",
 ]
 
 var material: ShaderMaterial
@@ -106,7 +109,7 @@ func build(map: WorldMap, sim: SimHost, terrain: Terrain) -> void:
 	var names: PackedStringArray = sim.seats().names
 	for i in pops.size():
 		_at.append(map.project(seats[i].x, seats[i].y))
-		region.append(_style(seats[i]) if not names[i] in LEFT_OUT else 0)
+		region.append(VENETIAN if names[i] == "Venice" else (_style(seats[i]) if not names[i] in LEFT_OUT else 0))
 		special.append(SPECIAL.get(names[i], 0))
 	_built = towns.start(map.ids, terrain.coast_bytes, map.width, map.height, Terrain.COAST_ZERO, Terrain.COAST_STEPS, terrain.heights, _at, pops, region, special, map.river_bytes, map.finest_bytes)
 	_roads_laid = _built.is_empty()

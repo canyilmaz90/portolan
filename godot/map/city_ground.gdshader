@@ -113,8 +113,11 @@ void fragment() {
 	vec3 n = normalize(vec3(-hx * shade_relief, 2.0 * e, -hz * shade_relief));
 	float sun = clamp((dot(n, normalize(SUN)) + 0.2) / 1.2, 0.0, 1.0);
 	color *= 0.5 + 0.62 * sun;
+	// On the land only; but Venice's islands stand in its lagoon.
 	float shore = (texture(coast_map, map_uv(map_xz)).r * 255.0 - 128.0) / 8.0;
-	alpha *= smoothstep(-0.5, 0.5, shore / max(fwidth(shore), 1e-4));
+	if (style != 6) {
+		alpha *= smoothstep(-0.5, 0.5, shore / max(fwidth(shore), 1e-4));
+	}
 	ALBEDO = color;
 	ALPHA = alpha * mark.z * fade;
 }
