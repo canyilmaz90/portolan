@@ -17,12 +17,6 @@ extends Node3D
 
 ## Days per second at each speed.
 const SPEEDS := [1, 3, 10, 30, 100]
-## World units a metre of the relief the terrain's ground stands: a map pixel is about 4.9 km at the equator, so low
-## hills stand some 17 times taller than life, and high ground less (the relief presses it down). It is the smoothed
-## relief that is raised (terrain.gdshaderinc), gently and level along every shore, so borders, bands, rivers, lakes
-## and towns keep their shapes on it; the fine heights only shade the ground. The political and resources maps stay
-## flat.
-const RELIEF_SCALE := 0.0035
 const BATCH := 500
 const CONTENT := "res://data/content.bin"
 ## The nation played at the start (the side panel's button plays another, or watches); `-- --watch` starts watching.
@@ -702,7 +696,8 @@ func _set_mode(new_mode: WorldMap.Mode) -> void:
 ## Shows the terrain or the flat maps, and what stands on them, for where the camera is.
 func _update_view() -> void:
 	var flat := WorldMap.is_flat(mode)
-	var scale := 0.0 if flat else RELIEF_SCALE
+	# The relief's own scale (terrain.json): its slopes are cut to what the camera can look over at that scale.
+	var scale := 0.0 if flat else terrain.relief_scale
 	terrain.visible = not flat
 	terrain.set_height_scale(scale)
 	names.set_view(cam.height, scale)
@@ -885,6 +880,8 @@ func _bench(dir: String, views_only: bool) -> void:
 		["liguria-mid", map.project(9.2, 44.6), 40.0],
 		["bergamo-close", map.project(9.665, 45.70), 2.5, 150.0, 40.0],
 		["asti-close", map.project(8.21, 44.90), MapCamera.MIN_HEIGHT, 30.0, 45.0],
+		["alps-mid", map.project(9.8, 46.3), 25.0, 0.0, 45.0],
+		["apennine", map.project(10.6, 44.25), 10.0, 0.0, 45.0],
 		["pistoia-slope", map.project(10.9134, 43.9284), MapCamera.MIN_HEIGHT, 0.0, 40.0],
 		["pavia-close", map.project(9.16, 45.183), 2.0, 0.0, 50.0],
 		["florence-close", map.project(11.256, 43.771), MapCamera.MIN_HEIGHT, 160.0, 45.0],

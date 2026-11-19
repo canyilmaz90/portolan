@@ -299,9 +299,15 @@ func _apply() -> void:
 	if _grab != null:
 		_grab.x -= shift
 	focus.y = clampf(focus.y, 0.0, map_size.y)
-	_ground = _ground_near(focus) * height_scale if heights != null and height_scale > 0.0 else 0.0
 	var t := clampf(inverse_lerp(MIN_HEIGHT, TILT_HEIGHT, height), 0.0, 1.0)
 	var pitch := deg_to_rad(lerpf(near_pitch, FAR_PITCH, sqrt(t)))
 	var back := height / tan(pitch)
+	_ground = 0.0
+	if heights != null and height_scale > 0.0:
+		# Over the ground about the focus, but never lower over a peak at the focus or under the camera than its
+		# height over the ground there (in a valley among mountains the mean lies low).
+		var under := focus + Vector2(sin(yaw), cos(yaw)) * back
+		var highest := maxf(heights.surface_at(focus.x, focus.y), heights.surface_at(posmod(under.x, map_size.x), under.y))
+		_ground = maxf(_ground_near(focus), highest) * height_scale
 	position = Vector3(focus.x + sin(yaw) * back, _ground + height, focus.y + cos(yaw) * back)
 	rotation = Vector3(-pitch, yaw, 0.0)

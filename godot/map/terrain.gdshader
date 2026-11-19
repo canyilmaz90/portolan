@@ -281,8 +281,9 @@ void fragment() {
 	}
 	float cast = clamp(forest_mass(texture(cover, map_uv(map_xz - normalize(SUN.xz) * 0.06)).r, map_xz - normalize(SUN.xz) * 0.06) - mass, 0.0, 1.0);
 	base *= 1.0 - 0.35 * cast * (1.0 - smoothstep(0.02, 0.06, footprint));
-	// The canopy keeps its own light: its crowns are lit already, so the ground's light reaches it only in part.
-	float forest_light = mix(light, 1.0, clumps_shown * 0.5);
+	// The canopy keeps some light of its own (its crowns are lit already), but most of the ground's, so a forested
+	// mountain's sides still read.
+	float forest_light = mix(light, 1.0, clumps_shown * 0.2);
 
 	// Snow above the snowline (about 4,800 m at the equator, sea level at 70°), first on faces away from the sun.
 	float lat = abs(latitude(map_xz.y));

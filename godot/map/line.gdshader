@@ -16,6 +16,7 @@ stencil_mode read, write, compare_not_equal, 1;
 
 #include "res://map/map.gdshaderinc"
 #include "res://map/terrain.gdshaderinc"
+#include "res://map/behind.gdshaderinc"
 
 uniform vec3 border_color : source_color = vec3(0.16, 0.12, 0.09);
 uniform vec3 coast_color : source_color = vec3(0.3, 0.22, 0.14);
@@ -89,6 +90,9 @@ void vertex() {
 }
 
 void fragment() {
+	if (behind_ground(SCREEN_UV, VERTEX, INV_PROJECTION_MATRIX)) {
+		discard;
+	}
 	float alpha = (1.0 - smoothstep(half_width - 0.6, half_width + 0.6, abs(across))) * line_color.a;
 	// Nothing here: leave the pixel free for another line.
 	if (alpha < 0.004) {

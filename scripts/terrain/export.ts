@@ -9,11 +9,11 @@
 //                  the pixel before it in its row (the first of a row as it is): land's height, 0 at sea, and a lake's
 //                  surface over the whole lake. Near the shore the land is eased down to the water it meets, so the
 //                  drawn shore (where the coast field crosses 0) lies at the water's edge.
-//   relief.i16.zst the ground as Godot raises it, packed as the heights, at half the map's size however fine the
-//                  terrain (it is smooth): the heights smoothed
-//                  until their slopes are gentle, high ground pressed down, and level along every shore (the land
-//                  within two pixels of the water lies at the water's level), so that coasts, lakes, borders and
-//                  rivers keep their shapes on it.
+//   relief.i16.zst the ground as Godot raises it, packed as the heights, at the map's size however fine the terrain:
+//                  the heights' broad swell with their ridges and valleys over it, high ground pressed down, no
+//                  slope steeper than the camera looks down, and level along every shore (the land within two pixels
+//                  of the water lies at the water's level), so that coasts, lakes, borders and rivers keep their
+//                  shapes on it.
 //   depth.webp     a quarter of the terrain's size: the sea's depth, as 255 x sqrt(metres / MAX_DEPTH_M) (grey).
 //   ground.webp    the land's colors from space: NASA's Blue Marble Next Generation for July 2004 (Reto Stöckli,
 //                  NASA Earth Observatory; public domain), without its water (today's reservoirs and shrunken lakes
@@ -23,7 +23,8 @@
 //                  scripts/terrain/cover.ts). Alpha is that way round so that only deserts are transparent: an
 //                  encoder may change the colors under transparent pixels.
 //   lakes.json     each lake's surface in metres, in the shapes file's order of lakes.
-//   terrain.json   how many times finer than the map the terrain is ({detail}), for Godot to read it by.
+//   terrain.json   how many times finer than the map the terrain is ({detail}), the relief's cell in map pixels
+//                  ({reliefCell}) and how high it stands ({reliefScale}: world units a metre), for Godot to read it by.
 // Each terrain pixel is the mean of 3 x 3 samples of the sources (a minute of arc each, about 1.3 per terrain pixel at
 // the equator at a DETAIL of 2). ground.webp and cover.webp are a pixel or two narrower than the terrain at 16384
 // (WebP's limit); Godot reads them by place.
@@ -215,18 +216,29 @@ for (let i = 0; i < W * H; i++) {
 
 // --- Relief ------------------------------------------------------------------------------------------------------
 
-// The ground Godot raises: the heights smoothed, so that slopes are gentle and nothing drawn on them is pulled out of
-// shape, and level at the water: the land within RELIEF_SHORE_PX of a shore lies at its water's level and rises from
-// there to the smoothed heights over RELIEF_EASE_PX. High ground is pressed down (relieved), so that hills show
-// beside the Alps and the Alps beside Tibet: a height h stands as RELIEF_KNEE_M x (1 - exp(-h / RELIEF_KNEE_M)),
-// 850 m for 1,000, 1,900 for 3,000, 2,400 for 5,000. Half the map's size, which is finer than anything left in it.
-// As smooth however fine the terrain: these in the map's pixels, times DETAIL.
+// The ground Godot raises (19 November; the user: "Reliefs also not looking good, they're so flat that most of the time
+// I cannot say it's a mountain"). Its broad swell (the heights smoothed over RELIEF_SIGMA_PX), and over it their ridges
+// and valleys down to RELIEF_FINE_PX (Paradox found its mountains read best "zoomed in" once eroded detail was in
+// them; cartographers raise broad, low relief more than steep mountains): the swell at RELIEF_SCALE, the detail as it
+// is, and then no slope steeper than RELIEF_STEEPEST in the world Godot draws, the peaks cut down to it (the camera
+// looks down at no less than 35 degrees, so a slope that steep never hides what lies behind it, and lines drawn over
+// the ground keep their shapes). High ground is pressed down (relieved), so that hills show beside the Alps and the
+// Alps beside Tibet: a height h stands as RELIEF_KNEE_M x (1 - exp(-h / RELIEF_KNEE_M)), 850 m for 1,000, 1,900 for
+// 3,000, 2,400 for 5,000. Level at the water: the land within RELIEF_SHORE_PX of a shore lies at its water's level and
+// rises from there over RELIEF_EASE_PX. A cell of the map's pixel. These in the map's pixels, times DETAIL.
 const RELIEF_SIGMA_PX = 2.5 * DETAIL;
-const RELIEF_KNEE_M = 3000;
+const RELIEF_FINE_PX = 0.6 * DETAIL;
+const RELIEF_KNEE_M = 4000;
 const RELIEF_SHORE_PX = 2 * DETAIL;
 const RELIEF_EASE_PX = 8 * DETAIL;
-/** Terrain pixels a cell of the relief (two of the map's). */
-const RELIEF_CELL = 2 * DETAIL;
+/** World units a metre (map pixels: main.gd raises the ground by it, from terrain.json). */
+const RELIEF_SCALE = 0.0045;
+/** The steepest slope of the relief as drawn: tan 30 degrees. */
+const RELIEF_STEEPEST = Math.tan((50 * Math.PI) / 180);
+/** How much of the ridges and valleys finer than the swell is kept. */
+const RELIEF_DETAIL = 1;
+/** Terrain pixels a cell of the relief (one of the map's). */
+const RELIEF_CELL = DETAIL;
 
 /** A Gaussian blur of `src` (wrapping east-west), each value weighed by `weight` (all 1 without it). */
 function blur(src: Float32Array, sigma: number, weight?: Uint8Array): Float32Array {
@@ -261,7 +273,10 @@ const surface = new Float32Array(W * H);
 for (let i = 0; i < W * H; i++) surface[i] = RELIEF_KNEE_M * (1 - Math.exp(-Math.max(height[i]!, 0) / RELIEF_KNEE_M));
 const wet = new Uint8Array(W * H);
 for (let i = 0; i < W * H; i++) wet[i] = ids[i] === 0 ? 1 : 0;
-const smooth = blur(surface, RELIEF_SIGMA_PX);
+const broad = blur(surface, RELIEF_SIGMA_PX);
+const fine = blur(surface, RELIEF_FINE_PX);
+const smooth = new Float32Array(W * H);
+for (let i = 0; i < W * H; i++) smooth[i] = broad[i]! + RELIEF_DETAIL * (fine[i]! - broad[i]!);
 // The level of the waters near each pixel: their levels' mean, the nearer the heavier, so that between two waters of
 // different levels the ground passes from one to the other without a step.
 const waterLevels = blur(surface, RELIEF_EASE_PX / 3, wet);
@@ -285,8 +300,58 @@ for (let y = 0; y < RH; y++) {
     reliefOut[y * RW + x] = Math.round(sum / (RELIEF_CELL * RELIEF_CELL));
   }
 }
+// No slope steeper than RELIEF_STEEPEST: each cell at most that much higher than its neighbours allow (in metres a
+// cell, its diagonal neighbours a cell and a half off as a chamfer's), sweeping down and back up the rows until
+// nothing changes; peaks come down, valleys stay; the waters keep their level.
+{
+  const rise = (RELIEF_STEEPEST / RELIEF_SCALE) * (RELIEF_CELL / DETAIL);
+  const water = new Uint8Array(RW * RH);
+  for (let y = 0; y < RH; y++) for (let x = 0; x < RW; x++) water[y * RW + x] = wet[RELIEF_CELL * y * W + RELIEF_CELL * x]!;
+  const steps: [number, number, number][] = [
+    [-1, 0, rise],
+    [0, -1, rise],
+    [-1, -1, rise * Math.SQRT2],
+    [1, -1, rise * Math.SQRT2],
+  ];
+  for (let pass = 0; pass < 12; pass++) {
+    let changed = 0;
+    for (const way of [1, -1]) {
+      for (let k = 0; k < RH; k++) {
+        const y = way > 0 ? k : RH - 1 - k;
+        for (let j = 0; j < RW; j++) {
+          const x = way > 0 ? j : RW - 1 - j;
+          const i = y * RW + x;
+          if (water[i]) continue;
+          let most = reliefOut[i]!;
+          for (const [dx, dy, up] of steps) {
+            const ny = y + dy * way;
+            if (ny < 0 || ny >= RH) continue;
+            const n = ny * RW + ((x + dx * way + RW) % RW);
+            most = Math.min(most, reliefOut[n]! + up);
+          }
+          if (most < reliefOut[i]!) {
+            reliefOut[i] = Math.floor(most);
+            changed++;
+          }
+        }
+      }
+    }
+    if (changed === 0) break;
+  }
+}
 for (let y = 0; y < RH; y++) for (let x = RW - 1; x > 0; x--) reliefOut[y * RW + x] = reliefOut[y * RW + x]! - reliefOut[y * RW + x - 1]!;
 time("relief smoothed", t0);
+// RELIEF_ONLY=1: only the relief (and terrain.json), for trying its numbers without the minutes the rest takes.
+const writeMade = () =>
+  writeFileSync(
+    join(OUT, "terrain.json"),
+    JSON.stringify({ detail: DETAIL, reliefCell: RELIEF_CELL / DETAIL, reliefScale: RELIEF_SCALE }) + "\n",
+  );
+if (process.env.RELIEF_ONLY) {
+  writeFileSync(join(OUT, "relief.i16.zst"), zstdCompressSync(Buffer.from(reliefOut.buffer), { params: { [constants.ZSTD_c_compressionLevel]: 19 } }));
+  writeMade();
+  process.exit(0);
+}
 
 // Rows as differences, which pack far smaller.
 for (let y = 0; y < H; y++) for (let x = W - 1; x > 0; x--) height[y * W + x] = height[y * W + x]! - height[y * W + x - 1]!;
@@ -385,7 +450,7 @@ writeFileSync(join(OUT, "ground.webp"), groundFile);
 const coverFile = await sharp(coverOut, { raw: { width: W, height: H, channels: 4 } }).resize(webpWide, H, { fit: "fill" }).webp({ quality: 85, alphaQuality: 90, exact: true }).toBuffer();
 writeFileSync(join(OUT, "cover.webp"), coverFile);
 writeFileSync(join(OUT, "lakes.json"), JSON.stringify({ surfaceMetres: lakeLevels.slice(1) }) + "\n");
-writeFileSync(join(OUT, "terrain.json"), JSON.stringify({ detail: DETAIL }) + "\n");
+writeMade();
 
 const mb = (n: number) => (n / 1e6).toFixed(1);
 console.log(

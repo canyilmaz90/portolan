@@ -22,6 +22,7 @@ render_mode unshaded, cull_disabled, fog_disabled, depth_test_disabled, blend_mi
 stencil_mode read, compare_not_equal, 2;
 
 #include "res://map/terrain.gdshaderinc"
+#include "res://map/behind.gdshaderinc"
 
 // 128 + 8 x the signed distance to the shore in map pixels, positive on land.
 uniform sampler2D coast_map : filter_linear_mipmap, repeat_enable;
@@ -157,6 +158,9 @@ float along(float cells, float seed) {
 }
 
 void fragment() {
+	if (behind_ground(SCREEN_UV, VERTEX, INV_PROJECTION_MATRIX)) {
+		discard;
+	}
 	if (shown <= 0.001) {
 		discard;
 	}

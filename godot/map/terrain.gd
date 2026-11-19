@@ -12,8 +12,6 @@ const DATA := "res://data/terrain/"
 const COAST := "res://data/map/coast.r8.zst"
 const COAST_ZERO := 128.0
 const COAST_STEPS := 8.0
-## Map pixels a cell of the relief (scripts/terrain/export.ts).
-const RELIEF_CELL := 2
 ## Quads along a chunk's side, and the largest and smallest chunks' sides in map pixels.
 const QUADS := 32
 const ROOT := 1024.0
@@ -44,6 +42,9 @@ var _multimesh := MultiMesh.new()
 var _buffer := PackedFloat32Array()
 ## Map pixels a cell of the heights (1, or less where the terrain is finer than the map).
 var height_cell := 1.0
+## Map pixels a cell of the relief, and world units a metre of it, as scripts/terrain/export.ts made it (terrain.json).
+var relief_cell := 2
+var relief_scale := 0.0035
 
 
 func load_terrain(map_size: Vector2, lat_top: float) -> void:
@@ -53,7 +54,10 @@ func load_terrain(map_size: Vector2, lat_top: float) -> void:
 	# The heights may be finer than the map (terrain.json's detail: scripts/terrain/export.ts).
 	var detail := 1
 	if FileAccess.file_exists(DATA + "terrain.json"):
-		detail = int(JSON.parse_string(FileAccess.get_file_as_string(DATA + "terrain.json")).detail)
+		var made: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DATA + "terrain.json"))
+		detail = int(made.detail)
+		relief_cell = int(made.get("reliefCell", relief_cell))
+		relief_scale = float(made.get("reliefScale", relief_scale))
 	height_cell = 1.0 / detail
 	var raw := FileAccess.get_file_as_bytes(DATA + "height.i16.zst").decompress(w * h * 2 * detail * detail, FileAccess.COMPRESSION_ZSTD)
 	var error := heights.load(raw, w * detail, h * detail, height_cell)
@@ -63,9 +67,9 @@ func load_terrain(map_size: Vector2, lat_top: float) -> void:
 	image.generate_mipmaps()
 	height_texture = ImageTexture.create_from_image(image)
 	@warning_ignore("integer_division")
-	var cells := Vector2i(w / RELIEF_CELL, h / RELIEF_CELL)
+	var cells := Vector2i(w / relief_cell, h / relief_cell)
 	raw = FileAccess.get_file_as_bytes(DATA + "relief.i16.zst").decompress(cells.x * cells.y * 2, FileAccess.COMPRESSION_ZSTD)
-	error = relief.load(raw, cells.x, cells.y, float(RELIEF_CELL))
+	error = relief.load(raw, cells.x, cells.y, float(relief_cell))
 	if error:
 		push_error("terrain relief: " + error)
 	image = Image.create_from_data(cells.x, cells.y, false, Image.FORMAT_RH, relief.half_floats())
@@ -79,7 +83,7 @@ func load_terrain(map_size: Vector2, lat_top: float) -> void:
 	material.shader = load("res://map/terrain.gdshader")
 	material.set_shader_parameter("height_map", height_texture)
 	material.set_shader_parameter("relief_map", relief_texture)
-	material.set_shader_parameter("relief_cell", float(RELIEF_CELL))
+	material.set_shader_parameter("relief_cell", float(relief_cell))
 	material.set_shader_parameter("height_cell", height_cell)
 	material.set_shader_parameter("coast_map", coast_texture)
 	material.set_shader_parameter("ground", load(DATA + "ground.webp"))

@@ -1,4 +1,4 @@
-// Names painted on the land: glyph quads from an MSDF font's atlas (names.gd), laid on the terrain's ground, in ink
+// Names painted on the land: glyph quads from an MSDF font's atlas (names.gd), laid over the terrain's ground, in ink
 // with a pale halo. A name shows only while its letters are between min_px and max_px high on screen, so realms'
 // names give way to provinces' and counties' as the camera comes down. CUSTOM0.x is the letters' height in map pixels, CUSTOM0.y 1
 // for a name in red.
@@ -28,7 +28,9 @@ void vertex() {
 	map_xz = VERTEX.xz;
 	letters = CUSTOM0.x;
 	red = CUSTOM0.y;
-	VERTEX.y = ground_height(VERTEX.xz, 0.0) + 0.02;
+	// Over the ground's broad swell (its mip a few letters wide), not draped over every ridge and valley: a name
+	// keeps its shape on the mountains, drawn over them.
+	VERTEX.y = ground_height(VERTEX.xz, log2(max(4.0 * letters, 1.0))) + 0.02;
 }
 
 float median(vec3 v) {

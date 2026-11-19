@@ -6,6 +6,7 @@ render_mode unshaded, cull_disabled, fog_disabled, depth_test_disabled, blend_mi
 stencil_mode read, write, compare_not_equal, 2;
 
 #include "res://map/terrain.gdshaderinc"
+#include "res://map/behind.gdshaderinc"
 
 uniform float fade = 1.0;
 uniform vec3 dark : source_color = vec3(0.06, 0.07, 0.11);
@@ -24,6 +25,9 @@ void vertex() {
 }
 
 void fragment() {
+	if (behind_ground(SCREEN_UV, VERTEX, INV_PROJECTION_MATRIX)) {
+		discard;
+	}
 	// A battlement's gaps let the light through.
 	if (int(made_of * 10.0 + 0.5) == 3 && UV.y > 1.0 && fract(UV.x) < 0.5) {
 		discard;
