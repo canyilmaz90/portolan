@@ -1348,6 +1348,7 @@ struct TownWork {
     zero: f32,
     steps: f32,
     heights: Arc<portolan_mapmesh::HeightField>,
+    relief: Arc<portolan_mapmesh::HeightField>,
     seats: Vec<portolan_mapmesh::RoadSeat>,
     /// Each seat's town style and own landmarks (crates/mapmesh's `Site`).
     styles: Vec<u8>,
@@ -1379,15 +1380,17 @@ impl TownWork {
             low = [low[0].min(seat.at[0] - 30.0), low[1].min(seat.at[1] - 30.0)];
             high = [high[0].max(seat.at[0] + 30.0), high[1].max(seat.at[1] + 30.0)];
         }
+        // Every river, as world_map.gd draws them: each one's meanders follow from all of them (where it meets
+        // others, its place among them), so a river left out would move the others' bends.
         let bands = match (portolan_mapmesh::parse_rivers(rivers), portolan_mapmesh::parse(shapes)) {
             (Ok(rivers), Ok(mut shapes)) if low[0] < high[0] => {
                 portolan_mapmesh::smooth_borders(&mut shapes);
                 let (borders, shores) = (portolan_mapmesh::borders(&shapes), portolan_mapmesh::shores(&shapes));
-                let near = |r: &portolan_mapmesh::River| {
-                    r.points.iter().any(|p| p[0] > low[0] && p[0] < high[0] && p[1] > low[1] && p[1] < high[1])
+                let near = |b: &portolan_mapmesh::RiverBand| {
+                    b.points.iter().any(|p| p[0] > low[0] && p[0] < high[0] && p[1] > low[1] && p[1] < high[1])
                 };
-                let rivers: Vec<portolan_mapmesh::River> = rivers.into_iter().filter(near).collect();
-                portolan_mapmesh::river_bands(&rivers, &borders, &shores, self.width as f32)
+                let bands = portolan_mapmesh::river_bands(&rivers, &borders, &shores, self.width as f32);
+                bands.into_iter().filter(near).collect()
             }
             _ => Vec::new(),
         };
@@ -1410,6 +1413,7 @@ impl TownWork {
             zero: self.zero,
             steps: self.steps,
             heights: &self.heights,
+            relief: &self.relief,
             anchor,
             scale,
             wet,
@@ -1522,7 +1526,8 @@ fn geometry_dict(g: &portolan_mapmesh::CityGeometry) -> VarDictionary {
 #[godot_api]
 impl Towns {
     /// Starts the work: the county image (`ids`: county_ids.rg8), the coast field (`coast`: coast.r8, `zero` + `steps`
-    /// x the distance to the shore) and the heights; every seat (x and z in map pixels, in the content's order: a
+    /// x the distance to the shore), the heights and the relief (the ground as it is raised: what stands is stood on
+    /// it); every seat (x and z in map pixels, in the content's order: a
     /// county's number is its place + 1) with its people, its town's style (0 for none: crates/mapmesh's `Site::style`)
     /// and its own landmarks (`Site::special`); the rivers' file and the
     /// finest shapes' (after zstd), for where the rivers run as drawn. The rivers about the region and the roads
@@ -1539,6 +1544,7 @@ impl Towns {
         zero: f32,
         steps: f32,
         heights: Gd<Heights>,
+        relief: Gd<Heights>,
         seats: PackedVector2Array,
         pops: PackedInt32Array,
         region: PackedByteArray,
@@ -1548,6 +1554,7 @@ impl Towns {
     ) -> PackedByteArray {
         let (width, height) = (width as usize, height as usize);
         let Some(field) = heights.bind().field.clone() else { return PackedByteArray::new() };
+        let Some(raised) = relief.bind().field.clone() else { return PackedByteArray::new() };
         if ids.len() != width * height * 2 || coast.len() != width * height || seats.len() != pops.len() {
             godot_error!("towns: the county image, the coast field or the seats don't fit");
             return PackedByteArray::new();
@@ -1574,6 +1581,7 @@ impl Towns {
             zero,
             steps,
             heights: field,
+            relief: raised,
             seats,
             styles,
             specials,

@@ -54,13 +54,18 @@ float within(float x, float low, float high, float soft) {
 }
 
 void vertex() {
-	above = VERTEX.y;
-	// On the ground at its foot (the highest under it, crates/mapmesh's `finish`), its walls carried down to the ground
-	// under their lower corners: a house on a hillside stands on a plinth, not buried in the slope.
-	float standing_on = ground_height(CUSTOM0.xy, 0.0);
+	// Level on the ground at its foot (the highest under it, crates/mapmesh's `finish`), its walls carried down to the
+	// ground under their lower corners: a house on a hillside stands on a footing, not buried in the slope. Its
+	// pattern runs on down with them (CUSTOM0.z: its rows a unit of height), and `above` is below 0 on the footing.
+	// A garden wall follows the lie of the land instead (CUSTOM0.w).
+	float level = ground_height(CUSTOM0.w > 0.5 ? VERTEX.xz : CUSTOM0.xy, 0.0);
+	float standing_on = level;
 	if (VERTEX.y <= 0.0) {
-		standing_on = min(standing_on, ground_height(VERTEX.xz, 0.0) - 0.002);
+		standing_on = min(level, ground_height(VERTEX.xz, 0.0) - 0.002);
 	}
+	float drop = level - standing_on;
+	above = VERTEX.y - drop;
+	UV.y -= drop * CUSTOM0.z;
 	VERTEX.y = standing_on + VERTEX.y * fade;
 	at = VERTEX;
 	normal_w = NORMAL;
@@ -96,6 +101,12 @@ void fragment() {
 	vec3 color = base;
 	// The face's place on its surface: along a wall and up it, or as its pattern runs on a roof or a top.
 	bool wall = abs(n.y) < 0.6 && material != 2;
+	// Below the level it stands at, on a hillside's lower side: its footing, of the town's rough stone (or brick)
+	// down to the ground, its own color dulled toward the stone's.
+	if (wall && above < -0.0005 && material != 3 && material != 10) {
+		material = 1;
+		color = mix(base, vec3(0.42, 0.38, 0.33), 0.65) * 0.85;
+	}
 	vec2 run = normalize(vec2(-n.z, n.x) + vec2(1e-5, 0.0));
 	vec2 on = wall ? vec2(dot(at.xz, run), above) / unit : uv * 0.034;
 	float layer = -1.0;

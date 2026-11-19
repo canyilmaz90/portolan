@@ -112,7 +112,7 @@ func build(map: WorldMap, sim: SimHost, terrain: Terrain) -> void:
 		_at.append(map.project(seats[i].x, seats[i].y))
 		region.append(VENETIAN if names[i] == "Venice" else (_style(seats[i]) if not names[i] in LEFT_OUT else 0))
 		special.append(SPECIAL.get(names[i], 0))
-	_built = towns.start(map.ids, terrain.coast_bytes, map.width, map.height, Terrain.COAST_ZERO, Terrain.COAST_STEPS, terrain.heights, _at, pops, region, special, map.river_bytes, map.finest_bytes)
+	_built = towns.start(map.ids, terrain.coast_bytes, map.width, map.height, Terrain.COAST_ZERO, Terrain.COAST_STEPS, terrain.heights, terrain.relief, _at, pops, region, special, map.river_bytes, map.finest_bytes)
 	_roads_laid = _built.is_empty()
 	for i in _built.size():
 		if _built[i] == 1:
