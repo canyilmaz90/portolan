@@ -53,13 +53,14 @@ const VENETIAN := 6
 const SPECIAL := {"Florence": 1, "Pisa": 2, "Rome": 3, "Naples": 4, "Venice": 5}
 ## Towns are built within this many map pixels of the view's middle while the camera is low enough to show them, and
 ## at most TOWNS_KEPT are kept.
-const BUILD_WITHIN := 60.0
-const TOWNS_KEPT := 24
+const BUILD_WITHIN := 90.0
+const TOWNS_KEPT := 40
 ## How far from the camera (world units, as map pixels) a town is drawn, its ground, its trees and its shadows:
-## further off they are specks, and drawing every town in view at once costs the GPU too dear.
-const TOWN_SEEN_TO := 30.0
-const GROUND_SEEN_TO := 22.0
-const TREES_SEEN_TO := 9.0
+## further off they are specks, and drawing every town in view at once costs the GPU too dear. (The user, 19
+## November: "we load the cities too close to the ground ... show the cities from a little more zoom out".)
+const TOWN_SEEN_TO := 70.0
+const GROUND_SEEN_TO := 60.0
+const TREES_SEEN_TO := 12.0
 const SHADOWS_SEEN_TO := 8.0
 ## How often (seconds) the sim's walls are asked again, so a town whose walls changed is built anew.
 const WALLS_EVERY := 3.0

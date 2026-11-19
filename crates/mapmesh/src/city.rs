@@ -43,7 +43,7 @@
 //! (so it grows toward this town too), as far as their meeting (each its share of the way by its size). All of it comes from the site and
 //! its seed, so a city is the same every time.
 
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use std::f32::consts::{PI, TAU};
 
 use crate::heights::HeightField;
@@ -240,6 +240,37 @@ impl Wet {
         }
         let k = j as usize * self.columns + i as usize;
         self.bits[k / 64] & (1 << (k % 64)) != 0
+    }
+
+    /// Where `line` (map pixels) crosses a river's course as it is drawn (its meanders: `RiverBand::course`): each
+    /// crossing, the way the river runs there and its water's half width.
+    fn crossings(&self, line: &[[f32; 2]]) -> Vec<RiverAt> {
+        let (mut low, mut high) = ([f32::MAX; 2], [f32::MIN; 2]);
+        for p in line {
+            low = [low[0].min(p[0] - 1.0), low[1].min(p[1] - 1.0)];
+            high = [high[0].max(p[0] + 1.0), high[1].max(p[1] + 1.0)];
+        }
+        let near = |p: [f32; 2]| p[0] > low[0] && p[0] < high[0] && p[1] > low[1] && p[1] < high[1];
+        let mut out = Vec::new();
+        for band in &self.bands {
+            for k in 0..band.points.len().saturating_sub(1) {
+                if !near(band.points[k]) && !near(band.points[k + 1]) {
+                    continue;
+                }
+                let steps = (length(sub(band.points[k + 1], band.points[k])) / 0.02).ceil().max(1.0) as usize;
+                let mut last = band.course(k, 0.0);
+                for j in 1..=steps {
+                    let next = band.course(k, j as f32 / steps as f32);
+                    for pair in line.windows(2) {
+                        if let Some(f) = meet(pair[0], pair[1], last.0, next.0) {
+                            out.push((lerp(pair[0], pair[1], f), unit(sub(next.0, last.0)), last.1.max(next.1)));
+                        }
+                    }
+                    last = next;
+                }
+            }
+        }
+        out
     }
 
     /// The river nearest `p`, if one runs within `within` (map pixels): its nearest point, the way it runs there and
@@ -1551,32 +1582,16 @@ fn villa(out: &mut Geometry, soil: &mut Geometry, at: P2, way: P2, back: P2, big
     }
 }
 
-/// Where `line` crosses water (`wet`): each crossing from the last dry point before it to the first after, if it is
-/// short enough to bridge.
-fn wet_stretches(line: &[P2], wet: impl Fn(P2) -> bool) -> Vec<(P2, P2)> {
-    let mut out = Vec::new();
-    let mut from: Option<P2> = None;
-    let mut dry = line.first().copied();
-    for pair in line.windows(2) {
-        let steps = (length(sub(pair[1], pair[0])) / 0.02).ceil().max(1.0) as usize;
-        for k in 1..=steps {
-            let p = lerp(pair[0], pair[1], k as f32 / steps as f32);
-            match (wet(p), from) {
-                (true, None) => from = dry,
-                (false, Some(a)) => {
-                    if length(sub(p, a)) < 1.2 {
-                        out.push((a, p));
-                    }
-                    from = None;
-                }
-                _ => {}
-            }
-            if !wet(p) {
-                dry = Some(p);
-            }
-        }
+/// Where the segment from `a` to `b` crosses the one from `c` to `d`: how far along the first (0 to 1).
+fn meet(a: P2, b: P2, c: P2, d: P2) -> Option<f32> {
+    let (r, q) = (sub(b, a), sub(d, c));
+    let cross = r[0] * q[1] - r[1] * q[0];
+    if cross.abs() < 1e-12 {
+        return None;
     }
-    out
+    let w = sub(c, a);
+    let (t, u) = ((w[0] * q[1] - w[1] * q[0]) / cross, (w[0] * r[1] - w[1] * r[0]) / cross);
+    ((0.0..=1.0).contains(&t) && (0.0..=1.0).contains(&u)).then_some(t)
 }
 
 /// A bridge from `a` to `b` on piers, its deck between parapets; `covered`, under a roof on arcades (Pavia's).
@@ -4665,11 +4680,23 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
                 bridge(&mut standing, add(*at, mul(*out, 0.09)), add(*at, mul(*out, 0.21)), false, stone, town.tiles);
             }
         }
+        // Each where its road crosses the river's water as it is drawn, across it from bank to bank.
         for (line, covered) in &crossings {
-            for (a, b) in wet_stretches(line, |p| ground.river(p)) {
-                let mid = lerp(a, b, 0.5);
+            let Some(wet) = ground.wet else { break };
+            let real: Vec<P2> = line.iter().map(|p| ground.real(*p)).collect();
+            for (at, runs, water) in wet.crossings(&real) {
+                let mid = ground.local(at);
+                let Some(k) = (0..line.len() - 1)
+                    .min_by(|a, b| away(&line[*a..=*a + 1], mid).total_cmp(&away(&line[*b..=*b + 1], mid)))
+                else {
+                    continue;
+                };
+                let way = unit(sub(line[k + 1], line[k]));
+                let slant = (1.0 - dot(way, runs).powi(2)).sqrt().max(0.5);
+                let reach = 1.5 * water / ground.scale / slant + 0.04;
                 if length(sub(mid, center)) < half + 6.0 && built.iter().all(|m| length(sub(*m, mid)) > 0.12) {
                     built.push(mid);
+                    let (a, b) = (sub(mid, mul(way, reach)), add(mid, mul(way, reach)));
                     bridge(&mut standing, a, b, *covered, if brick { stone } else { pale_stone }, town.tiles);
                 }
             }
@@ -4705,8 +4732,25 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
     Some(finish(ground, standing, fields))
 }
 
-/// A town built: onto the map, at the size it is drawn, its trees apart.
+/// A town built: onto the map, at the size it is drawn, its trees apart. Each thing that stands stands on the highest
+/// ground under it (its foot moved there; city.gdshader carries its walls down to the ground under its lower corners,
+/// so nothing is buried in a hillside).
 fn finish(ground: &Ground, mut standing: Geometry, mut soil: Geometry) -> City {
+    let mut highest: HashMap<(u32, u32), (f32, P2)> = HashMap::new();
+    for (p, foot) in standing.positions.iter().zip(&standing.feet) {
+        if p[1] == 0.0 {
+            let metres = ground.metres([p[0], p[2]]);
+            let top = highest.entry((foot[0].to_bits(), foot[1].to_bits())).or_insert((f32::MIN, [foot[0], foot[1]]));
+            if metres > top.0 {
+                *top = (metres, [p[0], p[2]]);
+            }
+        }
+    }
+    for foot in &mut standing.feet {
+        if let Some((_, at)) = highest.get(&(foot[0].to_bits(), foot[1].to_bits())) {
+            (foot[0], foot[1]) = (at[0], at[1]);
+        }
+    }
     for p in standing.positions.iter_mut().chain(soil.positions.iter_mut()) {
         let at = ground.real([p[0], p[2]]);
         *p = [at[0], p[1] * ground.scale, at[1]];
@@ -5190,6 +5234,30 @@ mod tests {
             held_by_a_in_b |= ha && county(p) == 2;
         }
         assert!(held_by_a_in_b, "the greater town's suburbs never cross the border");
+    }
+
+    #[test]
+    fn a_house_on_a_slope_stands_on_its_highest_corner() {
+        let (ids, coast, _) = coast(40.0);
+        let metres: Vec<i16> = (0..W * H).map(|i| (10 * (i % W)) as i16).collect();
+        let parts = (ids, coast, HeightField { width: W, height: H, cell: 1.0, metres });
+        let mut standing = Geometry::default();
+        standing.hall(
+            &[[30.0, 20.0], [31.0, 20.0], [31.0, 21.0], [30.0, 21.0]],
+            0.1,
+            rgb(0.8, 0.6, 0.5),
+            PLASTER,
+            STOREY,
+            rgb(0.6, 0.3, 0.2),
+            false,
+        );
+        let built = finish(&ground(&parts), standing, Geometry::default());
+        // The ground rises eastward: every part of it stands on its east side.
+        assert!(
+            built.standing.feet.iter().all(|foot| (foot[0] - 31.0).abs() < 1e-4),
+            "{:?}",
+            &built.standing.feet[..4]
+        );
     }
 
     #[test]

@@ -882,6 +882,8 @@ func _bench(dir: String, views_only: bool) -> void:
 		["venice", map.project(12.32, 45.47), 6.0],
 		["venice-low", map.project(12.345, 45.462), 4.0, 200.0, MapCamera.MIN_PITCH],
 		["venice-close", map.project(12.352, 45.452), MapCamera.MIN_HEIGHT, 200.0, MapCamera.MIN_PITCH],
+		["liguria-mid", map.project(9.2, 44.6), 40.0],
+		["bergamo-close", map.project(9.665, 45.70), 2.5, 150.0, 40.0],
 		["florence-close", map.project(11.256, 43.771), MapCamera.MIN_HEIGHT, 160.0, 45.0],
 		["venice-mestre", map.project(12.285, 45.49), 4.0, 120.0, MapCamera.MIN_PITCH],
 		["como", map.project(9.085, 45.81), 12.0],

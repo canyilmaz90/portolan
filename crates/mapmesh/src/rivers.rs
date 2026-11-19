@@ -71,6 +71,48 @@ pub fn build_rivers(
 pub struct RiverBand {
     pub points: Vec<[f32; 2]>,
     pub reach: Vec<f32>,
+    /// At each point: the strip's push toward its first side (river.gdshader's positive `across`), the meanders' phase
+    /// and swing (map pixels, straightening at a mouth), and the water's half width (map pixels): where the river's
+    /// course runs as it is drawn (`course`).
+    pub push: Vec<[f32; 2]>,
+    pub phase: Vec<f32>,
+    pub swing: Vec<f32>,
+    pub half: Vec<f32>,
+}
+
+impl RiverBand {
+    /// The river's course as it is drawn, between its points `k` and `k + 1` at `f` (0 to 1) along: there, and its
+    /// water's half width. The meanders as river.gdshader swings them, close up; not its finer wandering.
+    pub fn course(&self, k: usize, f: f32) -> ([f32; 2], f32) {
+        let mix = |a: f32, b: f32| a + (b - a) * f;
+        let (a, b) = (self.points[k], self.points[k + 1]);
+        let (pa, pb) = (self.push[k], self.push[k + 1]);
+        let off = mix(self.swing[k], self.swing[k + 1]) * meander(mix(self.phase[k], self.phase[k + 1]));
+        let push = [mix(pa[0], pb[0]), mix(pa[1], pb[1])];
+        ([mix(a[0], b[0]) + push[0] * off, mix(a[1], b[1]) + push[1] * off], mix(self.half[k], self.half[k + 1]))
+    }
+}
+
+/// river.gdshader's `hash`: a number from 0 to 1 for each integer.
+fn hash1(i: i32) -> f32 {
+    let mut h = (i as u32).wrapping_mul(747_796_405).wrapping_add(2_891_336_453);
+    h = ((h >> ((h >> 28) + 4)) ^ h).wrapping_mul(277_803_737);
+    ((h >> 22) ^ h) as f32 / 4_294_967_295.0
+}
+
+/// river.gdshader's `noise1`: smooth noise from -1 to 1, a value at each integer.
+fn noise1(x: f32) -> f32 {
+    let i = x.floor();
+    let f = x - i;
+    let (a, b) = (hash1(i as i32), hash1(i as i32 + 1));
+    2.0 * (a + (b - a) * (f * f * f * (f * (f * 6.0 - 15.0) + 10.0))) - 1.0
+}
+
+/// river.gdshader's `meander`: where the meanders put the course at phase `p`, in swings.
+fn meander(p: f32) -> f32 {
+    let size = smoothstep(-0.55, 0.45, noise1(p * 0.21 + 11.0)) * (0.75 + 0.35 * noise1(p * 0.9 + 5.0));
+    let turn = std::f32::consts::TAU * (p - p.floor() + 0.3 * noise1(p * 0.5));
+    size * (turn.sin() + 0.22 * (2.0 * turn + 1.2).sin())
 }
 
 /// The rivers' bands, as `build_rivers` draws them.
@@ -423,7 +465,14 @@ fn strips(
             }
         }
         let ease = EASE.min(0.5 * length);
-        let mut band = RiverBand { points: path.clone(), reach: Vec::with_capacity(path.len()) };
+        let mut band = RiverBand {
+            points: path.clone(),
+            reach: Vec::with_capacity(path.len()),
+            push: Vec::with_capacity(path.len()),
+            phase: Vec::with_capacity(path.len()),
+            swing: Vec::with_capacity(path.len()),
+            half: Vec::with_capacity(path.len()),
+        };
         // Each river's meanders start at a phase of their own.
         let mut phase = (index as f32 * 0.618_034).fract() * 64.0;
         let mut last: Option<(f32, f32)> = None;
@@ -472,6 +521,13 @@ fn strips(
                 mesh.custom1.extend([from_start, from_end, phase, swing]);
             }
             band.reach.push(BANKS * 0.5 * (LEAST_WIDTH + WIDTH_PER_WEIGHT * weight) + swing);
+            let v = (base + 2 * k) * 4;
+            band.push.push([mesh.custom[v], mesh.custom[v + 1]]);
+            band.phase.push(phase);
+            let mouth =
+                (if mouth_start.is_some() { s } else { JOINED }).min(if mouth_end.is_some() { e } else { JOINED });
+            band.swing.push(swing * smoothstep(0.0, 1.5, mouth));
+            band.half.push(0.5 * (LEAST_WIDTH + WIDTH_PER_WEIGHT * weight));
         }
         bands.push(band);
     }

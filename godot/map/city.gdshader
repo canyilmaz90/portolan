@@ -55,7 +55,13 @@ float within(float x, float low, float high, float soft) {
 
 void vertex() {
 	above = VERTEX.y;
-	VERTEX.y = ground_height(CUSTOM0.xy, 0.0) + VERTEX.y * fade;
+	// On the ground at its foot (the highest under it, crates/mapmesh's `finish`), its walls carried down to the ground
+	// under their lower corners: a house on a hillside stands on a plinth, not buried in the slope.
+	float standing_on = ground_height(CUSTOM0.xy, 0.0);
+	if (VERTEX.y <= 0.0) {
+		standing_on = min(standing_on, ground_height(VERTEX.xz, 0.0) - 0.002);
+	}
+	VERTEX.y = standing_on + VERTEX.y * fade;
 	at = VERTEX;
 	normal_w = NORMAL;
 	base = COLOR.rgb;
