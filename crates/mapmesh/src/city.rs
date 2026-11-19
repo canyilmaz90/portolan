@@ -5418,6 +5418,40 @@ mod tests {
     }
 
     #[test]
+    fn a_town_on_a_slope_levels_the_ground_it_built_on() {
+        let (ids, coast_field, _) = coast(60.0);
+        // The ground rises eastward, 10 m a map pixel.
+        let metres: Vec<i16> = (0..W * H).map(|i| (10 * (i % W)) as i16).collect();
+        let parts = (ids, coast_field, HeightField { width: W, height: H, cell: 1.0, metres });
+        let site = Site {
+            at: [32.0, 30.0],
+            county: 1,
+            pop: 60_000,
+            seed: 11,
+            walls: 2,
+            links: vec![],
+            roads: vec![],
+            near: vec![],
+            style: LOMBARD,
+            special: 0,
+        };
+        let ground = ground(&parts);
+        let built = city(&ground, &site).expect("a town");
+        let flat = crate::flats::flat(&ground, &built).expect("its level ground");
+        let mut flats = crate::flats::Flats::new([0.0, 0.0], [64.0, 64.0]);
+        flats.merge(&flat);
+        // Its middle, level: the same height a little east and west of its seat.
+        let (west, east) = (
+            flats.apply(31.0, 30.0, ground.relief.surface_at(31.0, 30.0)),
+            flats.apply(33.0, 30.0, ground.relief.surface_at(33.0, 30.0)),
+        );
+        assert!((west - east).abs() < 1.0, "{west} m in the west of it, {east} in the east");
+        // At about the mean of the ground under it, and the land far off as it was.
+        assert!((west - 320.0).abs() < 40.0, "{west}");
+        assert!((flats.apply(5.0, 30.0, 50.0) - 50.0).abs() < 1e-3);
+    }
+
+    #[test]
     fn a_seat_far_from_the_water_is_built_inland_with_its_walls_all_around() {
         let parts = coast(60.0);
         let site = Site {

@@ -89,6 +89,10 @@ var _wanted_walls := PackedInt32Array()
 var _roads_laid := false
 var _walls := PackedInt32Array()
 var _walls_asked := -1e9
+## The towns' level ground as the shaders read it (crates/mapmesh's flats).
+var _flat_image: Image
+var _flat_texture: ImageTexture
+var _flats_wait := 0.0
 
 
 func build(map: WorldMap, sim: SimHost, terrain: Terrain) -> void:
@@ -114,6 +118,14 @@ func build(map: WorldMap, sim: SimHost, terrain: Terrain) -> void:
 		special.append(SPECIAL.get(names[i], 0))
 	_built = towns.start(map.ids, terrain.coast_bytes, map.width, map.height, Terrain.COAST_ZERO, Terrain.COAST_STEPS, terrain.heights, terrain.relief, _at, pops, region, special, map.river_bytes, map.finest_bytes)
 	_roads_laid = _built.is_empty()
+	# The towns' level ground, which every shader's ground and the camera's read.
+	var cells := towns.flat_size()
+	_flat_image = Image.create_empty(cells.x, cells.y, false, Image.FORMAT_RGH)
+	_flat_texture = ImageTexture.create_from_image(_flat_image)
+	var rect := towns.flat_rect()
+	RenderingServer.global_shader_parameter_set("town_flats", _flat_texture)
+	RenderingServer.global_shader_parameter_set("town_flats_rect", Vector4(rect.position.x, rect.position.y, rect.size.x, rect.size.y))
+	terrain.relief.share_flats(towns)
 	for i in _built.size():
 		if _built[i] == 1:
 			_buildable.append(i)
@@ -271,7 +283,15 @@ func building() -> bool:
 	return not _roads_laid or not _wanted.is_empty()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	# The level ground, as towns add to it: at most four times a second while they stream in.
+	_flats_wait -= delta
+	if _flats_wait <= 0.0:
+		var flats := towns.new_flats()
+		if not flats.is_empty():
+			_flat_image.set_data(_flat_image.get_width(), _flat_image.get_height(), false, Image.FORMAT_RGH, flats)
+			_flat_texture.update(_flat_image)
+			_flats_wait = 0.25
 	for done in towns.poll():
 		match done.kind:
 			"roads":

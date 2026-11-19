@@ -5,7 +5,8 @@
 
 mod runner;
 
-use std::sync::{Arc, Condvar, Mutex, mpsc};
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, Condvar, Mutex, RwLock, mpsc};
 
 use godot::prelude::*;
 use portolan_sim::calendar;
@@ -1280,6 +1281,8 @@ impl MapMeshes {
 #[class(base = RefCounted, init)]
 struct Heights {
     field: Option<Arc<portolan_mapmesh::HeightField>>,
+    /// The towns' level ground over it (`share_flats`), for the relief.
+    flats: Option<Arc<RwLock<portolan_mapmesh::Flats>>>,
 }
 
 #[godot_api]
@@ -1303,10 +1306,22 @@ impl Heights {
         self.field.as_ref().map(|f| PackedByteArray::from(f.half_floats().as_slice())).unwrap_or_default()
     }
 
-    /// The ground's height in metres at a point of the map, never below sea level.
+    /// The ground's height in metres at a point of the map, never below sea level; level under the towns.
     #[func]
     fn surface_at(&self, x: f32, y: f32) -> f32 {
-        self.field.as_ref().map_or(0.0, |f| f.surface_at(x, y))
+        let Some(field) = &self.field else { return 0.0 };
+        let relief = field.surface_at(x, y);
+        match &self.flats {
+            Some(flats) => flats.read().unwrap_or_else(|e| e.into_inner()).apply(x, y, relief),
+            None => relief,
+        }
+    }
+
+    /// From now on, the ground under `towns`' towns is level as they level it (crates/mapmesh's flats), as the
+    /// shaders draw it.
+    #[func]
+    fn share_flats(&mut self, towns: Gd<Towns>) {
+        self.flats = towns.bind().work.as_ref().map(|work| Arc::clone(&work.flats));
     }
 
     /// The portolan chart's hill symbols about `spacing` map pixels apart (crates/mapmesh's hills), north to south:
@@ -1323,8 +1338,13 @@ impl Heights {
     /// Where a ray first meets the ground drawn `scale` world units a metre high, or null.
     #[func]
     fn raycast(&self, origin: Vector3, dir: Vector3, scale: f32) -> Variant {
-        let hit =
-            self.field.as_ref().and_then(|f| f.raycast([origin.x, origin.y, origin.z], [dir.x, dir.y, dir.z], scale));
+        let flats = self.flats.as_ref().map(|f| f.read().unwrap_or_else(|e| e.into_inner()));
+        let hit = self.field.as_ref().and_then(|f| {
+            f.raycast_on([origin.x, origin.y, origin.z], [dir.x, dir.y, dir.z], scale, |x, y| {
+                let relief = f.surface_at(x, y);
+                flats.as_ref().map_or(relief, |flats| flats.apply(x, y, relief))
+            })
+        });
         hit.map_or_else(Variant::nil, |[x, y, z]| Vector3::new(x, y, z).to_variant())
     }
 }
@@ -1355,6 +1375,10 @@ struct TownWork {
     specials: Vec<u8>,
     state: Mutex<TownState>,
     wake: Condvar,
+    /// The level ground of the towns built so far (crates/mapmesh's flats), over the region; and whether it changed
+    /// since Godot last took it.
+    flats: Arc<RwLock<portolan_mapmesh::Flats>>,
+    flats_changed: AtomicBool,
 }
 
 #[derive(Default)]
@@ -1496,7 +1520,12 @@ impl TownWork {
             };
             let (roads, wet) = roads;
             let site = self.site(k, walls, &roads);
-            let city = portolan_mapmesh::city(&self.ground(site.at, Some(&wet), CITY_SCALE), &site);
+            let ground = self.ground(site.at, Some(&wet), CITY_SCALE);
+            let city = portolan_mapmesh::city(&ground, &site);
+            if let Some(flat) = city.as_ref().and_then(|city| portolan_mapmesh::town_flat(&ground, city)) {
+                self.flats.write().unwrap_or_else(|e| e.into_inner()).merge(&flat);
+                self.flats_changed.store(true, Ordering::Release);
+            }
             self.state.lock().unwrap_or_else(|e| e.into_inner()).done.push(TownBuilt::Town(
                 k,
                 walls,
@@ -1587,7 +1616,20 @@ impl Towns {
             specials,
             state: Mutex::new(TownState::default()),
             wake: Condvar::new(),
+            flats: Arc::new(RwLock::new(portolan_mapmesh::Flats::default())),
+            flats_changed: AtomicBool::new(false),
         };
+        // The level ground's raster: over the region's seats and the reach of their towns.
+        {
+            let (mut low, mut high) = ([f32::MAX; 2], [f32::MIN; 2]);
+            for (seat, _) in work.seats.iter().zip(&wanted).filter(|(_, w)| **w) {
+                low = [low[0].min(seat.at[0] - 15.0), low[1].min(seat.at[1] - 15.0)];
+                high = [high[0].max(seat.at[0] + 15.0), high[1].max(seat.at[1] + 15.0)];
+            }
+            if low[0] < high[0] {
+                work.flats = Arc::new(RwLock::new(portolan_mapmesh::Flats::new(low, high)));
+            }
+        }
         // Venice stands on its lagoon: the mainland's roads come to Mestre, its town on the shore facing it.
         for k in 0..work.seats.len() {
             if work.specials[k] == portolan_mapmesh::VENICE {
@@ -1673,6 +1715,36 @@ impl Towns {
     #[func]
     fn scale() -> f32 {
         CITY_SCALE
+    }
+
+    /// The towns' level ground: where its raster lies on the map (map pixels) and how many cells it has.
+    #[func]
+    fn flat_rect(&self) -> Rect2 {
+        let Some(work) = &self.work else { return Rect2::new(Vector2::new(-100.0, -100.0), Vector2::ONE) };
+        let flats = work.flats.read().unwrap_or_else(|e| e.into_inner());
+        let cell = 1.0 / portolan_mapmesh::FLAT_PER_PX;
+        Rect2::new(
+            Vector2::new(flats.i0 as f32 * cell, flats.j0 as f32 * cell),
+            Vector2::new(flats.width as f32 * cell, flats.height as f32 * cell),
+        )
+    }
+
+    #[func]
+    fn flat_size(&self) -> Vector2i {
+        let Some(work) = &self.work else { return Vector2i::ONE };
+        let flats = work.flats.read().unwrap_or_else(|e| e.into_inner());
+        Vector2i::new(flats.width as i32, flats.height as i32)
+    }
+
+    /// The level ground's raster (each cell its level in metres and how far the ground is brought to it, as half
+    /// floats: an Image of FORMAT_RGH) if a town has levelled more of it since last asked; else empty.
+    #[func]
+    fn new_flats(&self) -> PackedByteArray {
+        let Some(work) = &self.work else { return PackedByteArray::new() };
+        if !work.flats_changed.swap(false, Ordering::AcqRel) {
+            return PackedByteArray::new();
+        }
+        PackedByteArray::from(work.flats.read().unwrap_or_else(|e| e.into_inner()).half_floats().as_slice())
     }
 }
 

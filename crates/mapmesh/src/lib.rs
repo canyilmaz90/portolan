@@ -8,6 +8,7 @@
 mod bands;
 mod build;
 mod city;
+mod flats;
 mod heights;
 mod hills;
 mod labels;
@@ -23,6 +24,7 @@ pub use city::{
     City, Geometry as CityGeometry, Ground as CityGround, Link as CityLink, Neighbor as CityNeighbor, Site as CitySite,
     VENETIAN, VENICE, Wet, by_water, city, venice_mainland,
 };
+pub use flats::{FLAT_PER_PX, Flat, Flats, flat as town_flat};
 pub use heights::{HeightField, f16_bits};
 pub use hills::{Hill, hills};
 pub use labels::{Label, LabelMap};

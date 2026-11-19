@@ -48,3 +48,11 @@ map_mode={
 "type": "int",
 "value": 0
 }
+town_flats={
+"type": "sampler2D",
+"value": ""
+}
+town_flats_rect={
+"type": "vec4",
+"value": Vector4(-100, -100, 1, 1)
+}

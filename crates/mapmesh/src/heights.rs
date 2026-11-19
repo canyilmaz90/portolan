@@ -53,11 +53,22 @@ impl HeightField {
     /// Where a ray (in the map's 3D space: x east, y up, z south, one unit a pixel) first meets the ground drawn with
     /// `scale` world units per metre, as (x, height, z); `None` if it points away from the ground or misses it.
     pub fn raycast(&self, origin: [f32; 3], dir: [f32; 3], scale: f32) -> Option<[f32; 3]> {
+        self.raycast_on(origin, dir, scale, |x, y| self.surface_at(x, y))
+    }
+
+    /// `raycast` on the ground `surface` gives (metres at a point of the map: this field's, changed as it may be).
+    pub fn raycast_on(
+        &self,
+        origin: [f32; 3],
+        dir: [f32; 3],
+        scale: f32,
+        surface: impl Fn(f32, f32) -> f32,
+    ) -> Option<[f32; 3]> {
         if dir[1] >= -1e-6 {
             return None;
         }
         let at = |t: f32| [origin[0] + dir[0] * t, origin[1] + dir[1] * t, origin[2] + dir[2] * t];
-        let above = |p: [f32; 3]| p[1] - self.surface_at(p[0], p[2]) * scale;
+        let above = |p: [f32; 3]| p[1] - surface(p[0], p[2]) * scale;
         // From where the ray comes down to the highest ground to where it reaches sea level, in steps of half a pixel.
         let top = 9000.0 * scale;
         let t_start = ((origin[1] - top) / -dir[1]).max(0.0);

@@ -23,7 +23,19 @@ float ground_metres(vec2 xz, float lod) {
 	return max(textureLod(height_map, map_uv(xz), lod).r, 0.0);
 }
 
-// The ground's height in world units, from the mip level that suits `lod` on the map's pixel grid.
+// The towns' level ground (settlements.gd, crates/mapmesh's flats): over town_flats_rect (x, z, width, depth in map pixels),
+// each texel the level in metres the ground under a town is brought to (r) and how far (g).
+global uniform sampler2D town_flats;
+global uniform vec4 town_flats_rect;
+
+// The ground's height in world units, from the mip level that suits `lod` on the map's pixel grid: the relief, level
+// under the towns (up close: far off, where the mesh is coarse, a town's flat is finer than it).
 float ground_height(vec2 xz, float lod) {
-	return max(textureLod(relief_map, map_uv(xz), max(lod - log2(relief_cell), 0.0)).r, 0.0) * height_scale;
+	float metres = max(textureLod(relief_map, map_uv(xz), max(lod - log2(relief_cell), 0.0)).r, 0.0);
+	vec2 f = (xz - town_flats_rect.xy) / town_flats_rect.zw;
+	if (lod < 2.0 && f.x > 0.0 && f.y > 0.0 && f.x < 1.0 && f.y < 1.0) {
+		vec2 level = textureLod(town_flats, f, 0.0).rg;
+		metres = mix(metres, level.r, level.g * (1.0 - smoothstep(1.0, 2.0, lod)));
+	}
+	return metres * height_scale;
 }
