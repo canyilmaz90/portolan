@@ -4919,6 +4919,9 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
     for (v, way) in villages.iter().zip(&ways) {
         village(&mut standing, &mut soil, ground, land, *v, *way, &mut rng);
     }
+    for (road, _, _) in &mut roads {
+        *road = squared(ground, road);
+    }
     for (road, wide, fade) in roads.iter().filter(|(_, _, fade)| *fade > 0.0) {
         let shows = |p: P2| 1.0 - smoothstep(fade - 2.5, *fade, length(sub(p, center)));
         lay_road(&mut soil, road, *wide, ROAD_COLOR, shows);
@@ -5022,9 +5025,14 @@ fn bridges(
                 };
                 Some((sub(mid, mul(way, span(-1.0)?)), add(mid, mul(way, span(1.0)?))))
             };
-            let square = 3.0 * water / ground.scale + 0.08;
-            let along = deck(unit(sub(line[k + 1], line[k]))).filter(|(a, b)| length(sub(*b, *a)) < 1.4 * square);
-            let Some((a, b)) = along.or_else(|| if *street { None } else { deck(turn(runs)) }) else {
+            // Square across the stream, at its narrowest (the user, 20 November: bridges "should meet the closest
+            // point across the river, diagonal bridges do not make sense"): the roads come to it square
+            // (`squared`); a street of the town's own that meets the water at a slant has none.
+            let road_way = unit(sub(line[k + 1], line[k]));
+            if *street && dot(road_way, runs).abs() > 0.4 {
+                continue;
+            }
+            let Some((a, b)) = deck(turn(runs)) else {
                 continue;
             };
             // And on past any water the town sees there, onto dry ground.
@@ -5047,6 +5055,50 @@ fn bridges(
             }
         }
     }
+}
+
+/// `line` (in the layout) coming to each river it crosses square, as a road comes to its bridge (`bridges` lays it
+/// square across the stream there): the stretch about each crossing is taken out and the road runs instead to the
+/// near end of a span square across the water and on from its far end.
+pub(crate) fn squared(ground: &Ground, line: &[P2]) -> Vec<P2> {
+    let Some(wet) = ground.wet else { return line.to_vec() };
+    if line.len() < 2 {
+        return line.to_vec();
+    }
+    let real: Vec<P2> = line.iter().map(|p| ground.real(*p)).collect();
+    let path = Line::new(line.to_vec());
+    let mut spans: Vec<(f32, f32, P2, P2)> = wet
+        .crossings(&real)
+        .into_iter()
+        .map(|(at, runs, water)| {
+            let mid = ground.local(at);
+            let a = path.along(mid);
+            let n = turn(runs);
+            let n = if dot(n, path.at(a).1) >= 0.0 { n } else { mul(n, -1.0) };
+            let h = 1.5 * water / ground.scale + 0.06;
+            (a - h - 0.2, a + h + 0.2, sub(mid, mul(n, h)), add(mid, mul(n, h)))
+        })
+        .filter(|(a0, a1, _, _)| *a0 > 0.0 && *a1 < path.length())
+        .collect();
+    spans.sort_by(|x, y| x.0.total_cmp(&y.0));
+    let mut out = Vec::new();
+    let (mut k, mut until) = (0, f32::MIN);
+    for (a0, a1, p, q) in spans {
+        if a0 < until {
+            continue;
+        }
+        while k < line.len() && path.lengths[k] < a0 {
+            out.push(line[k]);
+            k += 1;
+        }
+        out.extend([p, q]);
+        while k < line.len() && path.lengths[k] <= a1 {
+            k += 1;
+        }
+        until = a1;
+    }
+    out.extend(&line[k..]);
+    out
 }
 
 /// The fields around a town, as they lie seen from above: the land falls into holdings of every shape (the cells
@@ -5811,6 +5863,17 @@ mod tests {
             })
         };
         assert!(ashore(1.0) && ashore(-1.0), "a bridge stops short of a bank");
+        // Each square across the stream (the user, 20 November: "diagonal bridges do not make sense"): its piers in
+        // the water all in one line across it, none further along the river than a pier is wide.
+        let mut piers: Vec<f32> = (0..g.positions.len())
+            .filter(|&k| stone(k, 0.03) && (g.positions[k][0] - x).abs() < half)
+            .map(|k| g.positions[k][2])
+            .collect();
+        piers.sort_by(f32::total_cmp);
+        for one in piers.chunk_by(|a, b| b - a < 0.2) {
+            let span = one[one.len() - 1] - one[0];
+            assert!(span < 0.1, "a bridge crosses the river at a slant ({span} along it)");
+        }
         // No house stands in the river; the town grows across it at its bridge, the bridgehead built up too.
         let plaster: Vec<usize> = (0..g.feet.len()).filter(|&k| g.colors[k][3] == PLASTER).collect();
         for &k in &plaster {

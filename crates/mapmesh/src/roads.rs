@@ -10,7 +10,9 @@
 
 use std::collections::HashSet;
 
-use crate::city::{Geometry, Ground, P2, ROAD_COLOR, dot, going, lay_road, length, rounded, route, sub, town_half};
+use crate::city::{
+    Geometry, Ground, P2, ROAD_COLOR, dot, going, lay_road, length, rounded, route, squared, sub, town_half,
+};
 
 /// The people of a great city, which the great roads join.
 pub const GREAT: f32 = 50_000.0;
@@ -110,7 +112,8 @@ pub fn network(ground: &Ground, seats: &[Seat], wanted: &[bool], town_scale: f32
         for p in &path[1..path.len() - 1] {
             trodden.insert(tread(*p));
         }
-        let points = rounded(&path).iter().map(|p| ground.real(*p)).collect();
+        // Square over the rivers it crosses, to its bridges.
+        let points = squared(ground, &rounded(&path)).iter().map(|p| ground.real(*p)).collect();
         roads.push(Road { points, ends: [Some(a), Some(b)], great: true });
     }
     // A lesser town no great road passes through: its own road to the nearest, met outside any town.
@@ -137,7 +140,8 @@ pub fn network(ground: &Ground, seats: &[Seat], wanted: &[bool], town_scale: f32
         for p in &path[1..path.len() - 1] {
             trodden.insert(tread(*p));
         }
-        let points = rounded(&path).iter().map(|p| ground.real(*p)).collect();
+        // Square over the rivers it crosses, to its bridges.
+        let points = squared(ground, &rounded(&path)).iter().map(|p| ground.real(*p)).collect();
         roads.push(Road { points, ends: [Some(k), None], great: false });
     }
     roads
