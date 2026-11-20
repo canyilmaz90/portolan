@@ -1470,12 +1470,17 @@ fn frontage(
             continue;
         }
         let deep = rng.range(0.08, 0.11);
+        // Where the street is thinly built, each house stands its own way: further back or nearer, turned a little,
+        // as each was built in its own time (the user, 20 November: suburbs "too perfectly aligned with the roads").
+        let loose = (1.0 - d / 0.9).clamp(0.0, 1.0);
+        let back = setback + loose * rng.range(0.0, 0.07);
         let outline = [
-            add(p0, mul(n0, setback)),
-            add(p1, mul(n1, setback)),
-            add(p1, mul(n1, setback + deep)),
-            add(p0, mul(n0, setback + deep)),
+            add(p0, mul(n0, back)),
+            add(p1, mul(n1, back)),
+            add(p1, mul(n1, back + deep)),
+            add(p0, mul(n0, back + deep)),
         ];
+        let outline = turned(&outline, loose * rng.range(-0.3, 0.3));
         let busy = smooth(a * 2.4 + 17.0, seed);
         a += wide;
         if !(rng.chance((d * (0.8 + 0.3 * busy)).min(0.99)) && outline.iter().all(|p| fits(*p)) && taken.free(&outline))
@@ -1542,6 +1547,16 @@ fn back_lanes(
     lanes.push(piece);
     lanes.retain(|lane| lane.len() >= 5);
     lanes
+}
+
+/// `outline` turned by `angle` about its middle.
+fn turned(outline: &[P2; 4], angle: f32) -> [P2; 4] {
+    let c = middle(outline);
+    let (s, k) = angle.sin_cos();
+    outline.map(|p| {
+        let d = sub(p, c);
+        add(c, [d[0] * k - d[1] * s, d[0] * s + d[1] * k])
+    })
 }
 
 /// Corners about `at` in a frame of its own: `u` along `way`, `v` along `back`.
@@ -1682,12 +1697,13 @@ fn meet(a: P2, b: P2, c: P2, d: P2) -> Option<f32> {
 
 /// A bridge from `a` to `b` on piers, its deck between parapets; `covered`, under a roof on arcades (Pavia's).
 fn bridge(out: &mut Geometry, a: P2, b: P2, covered: bool, stone: Rgb, tiles: Rgb) {
+    let from = out.positions.len();
     let way = unit(sub(b, a));
     let side = turn(way);
     let (a, b) = (sub(a, mul(way, 0.03)), add(b, mul(way, 0.03)));
     let wide = 0.034;
     let deck = [sub(a, mul(side, wide)), sub(b, mul(side, wide)), add(b, mul(side, wide)), add(a, mul(side, wide))];
-    // One piece, standing on the higher of its banks (its abutments' feet: `finish`), its piers carried down from it
+    // One piece, each of its ends on its own bank (the piece follows the lie of the land), its piers carried down
     // into the riverbed.
     let foot = lerp(a, b, 0.5);
     for end in [a, b] {
@@ -1709,6 +1725,10 @@ fn bridge(out: &mut Geometry, a: P2, b: P2, covered: bool, stone: Rgb, tiles: Rg
         out.walls(foot, &deck, 0.04, 0.1, stone, ARCADE, (BAY, STOREY, 0.0), 0.7);
         out.roof(foot, &deck, 0.1, 0.035, tiles, stone, false);
     }
+    // Each end on its own bank (the user, 20 November: bridges seen turned "look like ending in the middle of the
+    // river"): stood level on the higher bank, a bridge hung over the lower one, its far end seen from the side out
+    // over the water.
+    out.following(from);
 }
 
 /// A round bell tower in galleries of arcades, leaning `lean` (sideways per unit of height) as Pisa's does.
@@ -2568,42 +2588,7 @@ fn village(out: &mut Geometry, soil: &mut Geometry, ground: &Ground, land: &Land
         let yard =
             place(-0.26 + 0.52 * (k as f32 + rng.range(0.2, 0.8)) / clusters as f32, hand * rng.range(0.15, 0.24));
         lane(soil, yard, place(dot(sub(yard, at), way), 0.0), 0.03);
-        let around = ngon(yard, 0.075, 6, rng.unit());
-        soil.lay(&around, &[[0.9, 0.1]], rgb(0.62, 0.53, 0.38), EARTH);
-        let count = rng.pick(&[3, 4, 4, 5]);
-        let turned = rng.range(0.0, TAU);
-        for h in 0..count {
-            let angle = turned + TAU * h as f32 / count as f32 + rng.range(-0.25, 0.25);
-            let out_way = [angle.cos(), angle.sin()];
-            let c = add(yard, mul(out_way, rng.range(0.085, 0.105)));
-            if h == 0 {
-                // The barn: long and low under a great roof of thatch, and its hay beside it.
-                let barn = rect(c, turn(out_way), 0.062, 0.034);
-                if fits(&barn) {
-                    out.hall(
-                        &barn,
-                        0.03,
-                        rgb(0.5, 0.38, 0.26),
-                        WOOD,
-                        STOREY,
-                        shade(thatch, rng.range(0.85, 1.0)),
-                        true,
-                    );
-                    haystack(out, add(c, mul(out_way, 0.07)), rng.range(0.9, 1.3));
-                    haystack(out, add(c, add(mul(out_way, 0.06), mul(turn(out_way), 0.05))), rng.range(0.7, 1.0));
-                }
-                continue;
-            }
-            let outline = rect(c, turn(out_way), rng.range(0.036, 0.05), rng.range(0.026, 0.033));
-            if !fits(&outline) {
-                continue;
-            }
-            let straw = rng.chance(0.45);
-            let roof = if straw { thatch } else { rgb_of(rng.pick(&TILES)) };
-            let plaster = shade(rgb_of(rng.pick(&PLASTERS)), rng.range(0.8, 1.0));
-            let storeys = rng.pick(&[1.0, 1.0, 2.0]);
-            out.hall(&outline, STOREY * storeys, plaster, PLASTER, STOREY, shade(roof, rng.range(0.85, 1.05)), straw);
-        }
+        farmstead(out, soil, yard, rng, &fits);
         // A garden plot behind, and its trees.
         let plot = rect(add(yard, mul(side, hand * 0.19)), way, rng.range(0.07, 0.11), 0.045);
         if fits(&plot) {
@@ -2666,6 +2651,156 @@ fn village(out: &mut Geometry, soil: &mut Geometry, ground: &Ground, land: &Land
         if length(sub(p, at)) > 0.34 {
             grove(out, p, 0.11, 10, &[1, 1, 3, 2], rng, |q| ground.buildable(land, q, 0.1));
         }
+    }
+}
+
+/// The outskirts between the roads out of a town, as they filled (the user, 20 November: the suburbs were "too
+/// perfectly aligned with the roads ... Of course they can be denser around the roads, but the rest can't be
+/// empty"): at each of `tries` places `pick`ed, as `chance` has it (by the place and how far its nearest road is,
+/// `road_at`), a few houses together, neighbours built by one another, each its own way, its front more or less to
+/// the road, with its yard, a shed or a tree; their path to the road and their kitchen garden; or, off the road, a
+/// farmstead round its yard with its track to the road. Only where it `fits` and is not taken; its paths go in
+/// `lanes`.
+#[allow(clippy::type_complexity)]
+fn outskirts(
+    (standing, soil, taken, rng): (&mut Geometry, &mut Geometry, &mut Taken, &mut Rng),
+    lanes: &mut Vec<Vec<P2>>,
+    tries: usize,
+    pick: &dyn Fn(&mut Rng) -> P2,
+    chance: &dyn Fn(P2, f32) -> f32,
+    road_at: &dyn Fn(P2) -> Option<(P2, f32)>,
+    fits: &dyn Fn(P2) -> bool,
+) {
+    let all_fit = |outline: &[P2]| outline.iter().all(|c| fits(*c));
+    let grown = |q: &[P2; 4], by: f32| {
+        let c = middle(q);
+        q.map(|p| add(p, mul(unit(sub(p, c)), by * std::f32::consts::SQRT_2)))
+    };
+    for _ in 0..tries {
+        let p = pick(rng);
+        if !fits(p) || taken.taken(p) {
+            continue;
+        }
+        let Some((on_road, by_road)) = road_at(p) else { continue };
+        if by_road < 0.1 || !rng.chance(chance(p, by_road)) {
+            continue;
+        }
+        let facing = unit(sub(p, on_road));
+        let base = facing[1].atan2(facing[0]) + rng.range(-0.5, 0.5);
+        if by_road > 0.3 && rng.chance(0.22) {
+            let room = ngon(p, 0.17, 8, 0.0);
+            let track: Vec<P2> = (2..10).map(|i| lerp(p, on_road, i as f32 / 10.0)).collect();
+            if all_fit(&room) && taken.free(&room) && track.iter().all(|t| fits(*t) && !taken.taken(*t)) {
+                taken.claim(&ngon(p, 0.19, 8, 0.0));
+                farmstead(standing, soil, p, rng, &all_fit);
+                let from = lerp(p, on_road, 0.09 / by_road);
+                taken.claim_line(&[from, on_road], 0.012);
+                lanes.push(vec![from, on_road]);
+            }
+            continue;
+        }
+        let together = rng.pick(&[1, 2, 2, 3, 3, 4]);
+        let mut built = 0;
+        for h in 0..together {
+            let at = if h == 0 {
+                p
+            } else {
+                let a = rng.range(0.0, TAU);
+                add(p, mul([a.cos(), a.sin()], rng.range(0.1, 0.16)))
+            };
+            let angle = base + rng.range(-0.35, 0.35) + if rng.chance(0.25) { PI / 2.0 } else { 0.0 };
+            let back = [angle.cos(), angle.sin()];
+            let way = turn(back);
+            let (wide, deep) = (rng.range(0.06, 0.1), rng.range(0.055, 0.085));
+            let house = framed(at, way, back, (-wide / 2.0, wide / 2.0), (0.0, deep));
+            if !all_fit(&house) || !taken.free(&grown(&house, 0.012)) {
+                continue;
+            }
+            taken.claim(&grown(&house, 0.02));
+            let storeys = if by_road < 0.25 { rng.pick(&[1.0, 2.0, 2.0]) } else { rng.pick(&[1.0, 1.0, 2.0]) };
+            cottage(standing, &house, storeys, false, rng);
+            built += 1;
+            let yard =
+                framed(at, way, back, (-wide / 2.0 - 0.01, wide / 2.0 + 0.02), (deep, deep + rng.range(0.05, 0.09)));
+            if !all_fit(&yard) || !taken.free(&yard) {
+                continue;
+            }
+            taken.claim(&yard);
+            let (color, stuff) = if rng.chance(0.5) {
+                (shade(rgb(0.44, 0.49, 0.27), rng.range(0.88, 1.08)), GRASS)
+            } else {
+                (shade(rgb(0.6, 0.52, 0.38), rng.range(0.9, 1.05)), EARTH)
+            };
+            soil.lay(&yard, &[[1.0, 0.1]], color, stuff);
+            if rng.chance(0.35) {
+                let shed = framed(add(middle(&yard), mul(way, wide * 0.25)), way, back, (-0.02, 0.02), (-0.018, 0.018));
+                standing.hall(&shed, 0.025, rgb(0.5, 0.39, 0.27), WOOD, STOREY, rgb_of(rng.pick(&TILES)), false);
+            } else if rng.chance(0.6) {
+                standing.tree(middle(&yard), rng.range(0.6, 0.85), rng.pick(&[1, 1, 3]), rng.unit());
+            }
+        }
+        if built == 0 {
+            continue;
+        }
+        let path: Vec<P2> = (1..12).map(|i| lerp(p, on_road, i as f32 / 12.0)).collect();
+        if by_road < 0.75 && path[2..].iter().all(|t| fits(*t) || road_at(*t).is_some_and(|(_, d)| d < 0.08)) {
+            let from = lerp(p, on_road, 0.05 / by_road);
+            taken.claim_line(&[from, on_road], 0.01);
+            lanes.push(vec![from, on_road]);
+        }
+        let side = turn(facing);
+        let hand = if rng.chance(0.5) { 1.0 } else { -1.0 };
+        let at = add(p, mul(side, hand * rng.range(0.16, 0.22)));
+        let (long, wide) = (rng.range(0.1, 0.18), rng.range(0.07, 0.11));
+        let garden = framed(at, facing, side, (-long / 2.0, long / 2.0), (-wide / 2.0, wide / 2.0));
+        if all_fit(&garden) && taken.free(&garden) {
+            taken.claim(&garden);
+            let (kind, crop) = rng.pick(&[
+                (SOWN, (0.5, 0.55, 0.3)),
+                (VINES, (0.53, 0.47, 0.32)),
+                (SOWN, (0.57, 0.49, 0.34)),
+                (MEADOW, (0.44, 0.5, 0.28)),
+            ]);
+            let tone = shade(rgb_of(crop), rng.range(0.9, 1.08));
+            soil.field(at, &garden, |_| 1.0, facing[1].atan2(facing[0]), tone, kind);
+        }
+    }
+}
+
+/// A farmstead round its yard at `yard`: its barn, long and low under a great roof of thatch with its hay beside
+/// it, and its house, stable and sheds about the yard, each its own way; what does not `fit` is left out.
+fn farmstead(out: &mut Geometry, soil: &mut Geometry, yard: P2, rng: &mut Rng, fits: &dyn Fn(&[P2]) -> bool) {
+    let rect = |c: P2, lie: P2, long: f32, across: f32| -> [P2; 4] {
+        let (u, v) = (mul(lie, long), mul(turn(lie), across));
+        [sub(sub(c, u), v), sub(add(c, u), v), add(add(c, u), v), add(sub(c, u), v)]
+    };
+    let thatch = rgb(0.62, 0.54, 0.36);
+    let around = ngon(yard, 0.075, 6, rng.unit());
+    soil.lay(&around, &[[0.9, 0.1]], rgb(0.62, 0.53, 0.38), EARTH);
+    let count = rng.pick(&[3, 4, 4, 5]);
+    let turned = rng.range(0.0, TAU);
+    for h in 0..count {
+        let angle = turned + TAU * h as f32 / count as f32 + rng.range(-0.25, 0.25);
+        let out_way = [angle.cos(), angle.sin()];
+        let c = add(yard, mul(out_way, rng.range(0.085, 0.105)));
+        if h == 0 {
+            let barn = rect(c, turn(out_way), 0.062, 0.034);
+            if fits(&barn) {
+                out.hall(&barn, 0.03, rgb(0.5, 0.38, 0.26), WOOD, STOREY, shade(thatch, rng.range(0.85, 1.0)), true);
+                haystack(out, add(c, mul(out_way, 0.07)), rng.range(0.9, 1.3));
+                haystack(out, add(c, add(mul(out_way, 0.06), mul(turn(out_way), 0.05))), rng.range(0.7, 1.0));
+            }
+            continue;
+        }
+        let outline = rect(c, turn(out_way), rng.range(0.036, 0.05), rng.range(0.026, 0.033));
+        if !fits(&outline) {
+            continue;
+        }
+        let straw = rng.chance(0.45);
+        let roof = if straw { thatch } else { rgb_of(rng.pick(&TILES)) };
+        let plaster = shade(rgb_of(rng.pick(&PLASTERS)), rng.range(0.8, 1.0));
+        let storeys = rng.pick(&[1.0, 1.0, 2.0]);
+        out.hall(&outline, STOREY * storeys, plaster, PLASTER, STOREY, shade(roof, rng.range(0.85, 1.05)), straw);
     }
 }
 
@@ -3516,9 +3651,11 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
         let level = [[0.0, 0.0], [0.4, 0.0], [-0.4, 0.0], [0.0, 0.4], [0.0, -0.4]]
             .iter()
             .all(|o| ground.buildable(land, add(p, *o), 0.25) && ground.grade(add(p, *o)) < 700.0);
-        let off = outside(p) - 0.6 - growth;
-        let aside = mains.iter().all(|(m, _, _)| away(&m.points, p) > 0.8);
-        if (0.7..2.2).contains(&off) && level && aside && villages.iter().all(|v| length(sub(*v, p)) > 1.3) {
+        // Close by, just past where the suburbs thin out (the user, 20 November: "the villages are too far from the
+        // city, make them closer").
+        let off = outside(p) - 0.5 - 0.6 * growth;
+        let aside = mains.iter().all(|(m, _, _)| away(&m.points, p) > 0.7);
+        if (0.35..1.4).contains(&off) && level && aside && villages.iter().all(|v| length(sub(*v, p)) > 1.3) {
             villages.push(p);
         }
     }
@@ -4308,6 +4445,43 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
                 break;
             }
         }
+        // The outskirts between the streets out from the walls (`outskirts`), thickest by the walls and the roads.
+        {
+            let pick = |rng: &mut Rng| {
+                frame.at(rng.range(-(reach + 1.4), reach + 1.4), {
+                    let (a, b) = around(0.1, 1.5);
+                    rng.range(a, b)
+                })
+            };
+            let chance = |p: P2, by_road: f32| {
+                let out = outside(p);
+                if !(0.15..SUBURBS + 0.3).contains(&out) {
+                    return 0.0;
+                }
+                let by_walls = 1.0 - smoothstep(0.2, SUBURBS + 0.3, out);
+                (0.25 + 0.75 * growth) * (0.35 + 0.65 * by_walls.max(1.0 - smoothstep(0.1, 0.6, by_road)))
+            };
+            let road_at = |p: P2| {
+                roads
+                    .iter()
+                    .filter(|(road, _, _)| road.len() >= 2)
+                    .map(|(road, _, _)| {
+                        let line = Line::new(road.clone());
+                        (line.at(line.along(p)).0, away(road, p))
+                    })
+                    .min_by(|a, b| a.1.total_cmp(&b.1))
+            };
+            let tries = (90.0 * half * (0.35 + growth)) as usize;
+            outskirts(
+                (&mut standing, &mut soil, &mut taken, &mut rng),
+                &mut lanes,
+                tries,
+                &pick,
+                &chance,
+                &road_at,
+                &fits,
+            );
+        }
         // What room is left among the streets: kitchen gardens in strips running out from the walls, an orchard
         // here and there, now and then a clump of trees.
         for _ in 0..(50.0 * half) as usize {
@@ -4853,6 +5027,15 @@ fn bridges(
             let Some((a, b)) = along.or_else(|| if *street { None } else { deck(turn(runs)) }) else {
                 continue;
             };
+            // And on past any water the town sees there, onto dry ground.
+            let ashore = |end: P2, out: P2| {
+                let mut t = 0.0;
+                while t < 0.3 && ground.river(add(end, mul(out, t))) {
+                    t += 0.01;
+                }
+                add(end, mul(out, t))
+            };
+            let (a, b) = (ashore(a, unit(sub(a, b))), ashore(b, unit(sub(b, a))));
             // Ashore at both ends; one bridge where roads cross the river close together.
             if ground.shore(a) > 0.0
                 && ground.shore(b) > 0.0
@@ -5635,9 +5818,25 @@ mod tests {
         }
         let across = plaster.iter().filter(|&&k| g.feet[k][0] > x + half && g.feet[k][0] < x + 1.5).count();
         assert!(across > 200, "{across} plaster vertices across the river");
-        // One circuit of walls round both banks: it goes over the river on its arches (their piers' tops at 0.07).
-        let arches = (0..g.positions.len()).filter(|&k| stone(k, 0.07) && (g.positions[k][0] - x).abs() < half);
-        assert!(arches.count() > 0, "the walls stop at the river instead of going over it");
+        // Both banks built up alike, one town (the user, 20 November: "Since both sides are the same city, they
+        // should be equally developed").
+        let near = plaster.iter().filter(|&&k| g.feet[k][0] < x - half && g.feet[k][0] > x - 1.5).count();
+        assert!(across * 2 > near, "{across} plaster vertices across the river, {near} on the near bank");
+        // One circuit of walls round both banks: it goes over the river on its arches (their piers' tops a little
+        // over their spring), at both ends, with its water gate's portcullis over the channel.
+        let spring = inland::SPRING;
+        let arches: Vec<usize> = (0..g.positions.len())
+            .filter(|&k| stone(k, spring + 0.015) && (g.positions[k][0] - x).abs() < half)
+            .collect();
+        assert!(!arches.is_empty(), "the walls stop at the river instead of going over it");
+        let ends = arches.iter().map(|&k| g.positions[k][2]);
+        let (first, last) = ends.clone().fold((f32::MAX, f32::MIN), |(a, b), z| (a.min(z), b.max(z)));
+        assert!(last - first > 1.0, "the walls go over the river at one end only ({first} to {last})");
+        let portcullis = (0..g.positions.len()).any(|k| {
+            let y = g.positions[k][1];
+            g.colors[k][3] == PLAIN && (g.positions[k][0] - x).abs() < half && y > spring && y < spring + 0.09
+        });
+        assert!(portcullis, "no water gate where the walls go over the river");
     }
 
     #[test]

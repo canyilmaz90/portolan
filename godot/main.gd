@@ -891,6 +891,14 @@ func _bench(dir: String, views_only: bool) -> void:
 		["pistoia-slope", map.project(10.9134, 43.9284), MapCamera.MIN_HEIGHT, 0.0, 40.0],
 		["pavia-close", map.project(9.16, 45.183), 2.0, 0.0, 50.0],
 		["florence-close", map.project(11.256, 43.771), MapCamera.MIN_HEIGHT, 160.0, 45.0],
+		# Towns on both banks of their rivers, turned: one wall over the water, its bridges from bank to bank.
+		["verona-turned", map.project(11.0, 45.44), 3.0, 120.0, 40.0],
+		["pavia-turned", map.project(9.16, 45.185), 3.0, 200.0, 40.0],
+		["florence-turned", map.project(11.255, 43.773), 3.0, 300.0, 40.0],
+		["verona-top", map.project(11.0, 45.44), 2.5, 0.0, 80.0],
+		# The walls over the Arno below Florence and over the Ticino above Pavia, low: the arches, the water gate.
+		["florence-watergate", Vector2(4351.29, 1544.73), MapCamera.MIN_HEIGHT, 90.0, MapCamera.MIN_PITCH],
+		["pavia-watergate", Vector2(4303.85, 1505.2), MapCamera.MIN_HEIGHT, 270.0, MapCamera.MIN_PITCH],
 		["venice-mestre", map.project(12.285, 45.49), 4.0, 120.0, MapCamera.MIN_PITCH],
 		["como", map.project(9.085, 45.81), 12.0],
 		["riviera", map.project(9.1, 44.45), 14.0, 0.0, MapCamera.MIN_PITCH],
