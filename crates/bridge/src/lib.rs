@@ -1496,7 +1496,9 @@ impl TownWork {
             roads: passing,
             near,
             style: self.styles[k],
-            special: self.specials[k],
+            // Its landmarks in the low four bits, its haven in the high (settlements.gd's SPECIAL and HAVEN).
+            special: self.specials[k] & 0x0f,
+            haven: self.specials[k] >> 4,
         }
     }
 
@@ -1632,7 +1634,7 @@ impl Towns {
         }
         // Venice stands on its lagoon: the mainland's roads come to Mestre, its town on the shore facing it.
         for k in 0..work.seats.len() {
-            if work.specials[k] == portolan_mapmesh::VENICE {
+            if work.specials[k] & 0x0f == portolan_mapmesh::VENICE {
                 let at = work.seats[k].at;
                 let mainland = portolan_mapmesh::venice_mainland(&work.ground(at, None, CITY_SCALE), at);
                 work.seats[k].at = mainland;

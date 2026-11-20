@@ -117,6 +117,9 @@ pub struct Site {
     /// Landmarks of its own: `FLORENCE`'s dome, `PISA`'s leaning tower, `ROME`'s ancient walls about its fields and
     /// ruins, `NAPLES`' castle on its harbor; `VENICE` is a city on its lagoon (`venice`); 0 for none.
     pub special: u8,
+    /// A port's haven as history knew it (`HAVENS`: 1 an inlet closed by its chain, 2 a bay behind one mole, 3 two
+    /// moles round a basin, 4 a river's mouth between piers, 5 an open beach); 0 to read it from its coast.
+    pub haven: u8,
 }
 
 pub const LIGURIAN: u8 = 1;
@@ -2755,6 +2758,78 @@ fn open_sea(ground: &Ground, p: P2) -> bool {
     })
 }
 
+/// A port's haven, as its coast makes it (`city`'s harbor): a deep inlet closed by its chain, a bay sheltered by one
+/// mole from its open hand, an open rocky shore with two moles round a basin, a low shore's river mouth between
+/// two piers (how far along the shore), or an open beach.
+#[derive(Clone, Copy, Debug, PartialEq)]
+enum Haven {
+    Inlet,
+    Bay,
+    Moles,
+    Canal(f32),
+    Beach,
+}
+
+/// The ground's slope behind a port's waterfront (metres a map pixel) from which its shore is rock.
+const ROCKY: f32 = 30.0;
+
+/// A port's haven, and the hand of its shore (along its frame) the open sea comes from. As history knew it where the
+/// seat says (`Site::haven`); else as its coast makes it, looking out from its waterfront over some 5 map pixels of
+/// sea: how much of it land closes in, and from which hand the open sea comes; whether the shore is rock (its slope
+/// behind the waterfront) or a low beach; whether a river comes out by it. On a lake, or for a small port, a beach.
+fn haven_of(ground: &Ground, frame: &Frame, site: &Site, half: f32) -> (Haven, f32) {
+    let size = (site.pop as f32 / 1000.0).sqrt();
+    let span = half + 0.36;
+    let from = frame.at(0.0, -0.3);
+    let seaward = mul(frame.inland(0.0), -1.0);
+    let along = unit(sub(frame.at(1.0, 0.0), frame.at(-1.0, 0.0)));
+    let step = 5.0 / ground.scale / 50.0;
+    let (mut closed, mut looked, mut open) = (0usize, 0usize, [0.0f32, 0.0]);
+    for k in 0..48 {
+        let a = TAU * k as f32 / 48.0;
+        let d = [a.cos(), a.sin()];
+        if dot(d, seaward) < 0.15 {
+            continue;
+        }
+        looked += 1;
+        if (1..=50).any(|s| ground.shore(add(from, mul(d, step * s as f32))) > 0.0) {
+            closed += 1;
+        } else {
+            open = add(open, d);
+        }
+    }
+    let shelter = closed as f32 / looked.max(1) as f32;
+    let toward = dot(open, along);
+    let hand = if toward.abs() > 0.25 * length(open).max(1e-3) {
+        toward.signum()
+    } else if site.seed.is_multiple_of(2) {
+        1.0
+    } else {
+        -1.0
+    };
+    let rock = (-4..=4).map(|i| ground.grade(frame.at(i as f32 * 0.2 * half, 0.5))).sum::<f32>() / 9.0;
+    let mouth = (0..=40)
+        .map(|i| -span - 0.5 + (2.0 * span + 1.0) * i as f32 / 40.0)
+        .filter(|s| ground.river(frame.at(*s, 0.2)) || ground.river(frame.at(*s, 0.45)))
+        .min_by(|a, b| a.abs().total_cmp(&b.abs()));
+    let haven = if !open_sea(ground, from) || size <= 6.0 {
+        Haven::Beach
+    } else {
+        match site.haven {
+            1 => Haven::Inlet,
+            2 => Haven::Bay,
+            3 => Haven::Moles,
+            4 => Haven::Canal(mouth.unwrap_or(0.0)),
+            5 => Haven::Beach,
+            _ if shelter > 0.5 => Haven::Inlet,
+            _ if shelter > 0.15 => Haven::Bay,
+            _ if rock > ROCKY => Haven::Moles,
+            _ => mouth.map_or(Haven::Beach, Haven::Canal),
+        }
+    };
+    (haven, hand)
+}
+
 /// Builds the port city at `site`; `None` if its seat is not by the water.
 pub fn city(ground: &Ground, site: &Site) -> Option<City> {
     if site.special == VENICE {
@@ -2782,8 +2857,11 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
     let coastal = shore_frame.is_some();
     // Its region's style; a Ligurian town inland is built as the Po plain's are.
     let style = if site.style == LIGURIAN && !coastal || site.style == 0 { LOMBARD } else { site.style };
-    // Pisa in 1490 was a river city some way up the Arno from its silting port: it is built as one.
-    if !coastal || site.special == PISA {
+    // Pisa in 1490 was a river city some way up the Arno from its silting port: it is built as one. A small port
+    // (no moles: its boats drawn up on its beach) grows from its heart along its streets as an inland town does
+    // (the user, 20 November, of small towns laid as rectangles of blocks along the shore).
+    let haven = shore_frame.as_ref().map(|frame| haven_of(ground, frame, site, half).0);
+    if !coastal || site.special == PISA || size <= 6.0 || haven == Some(Haven::Beach) {
         return inland::town(ground, site, if site.style == 0 { LOMBARD } else { site.style });
     }
     let (axis, hilly, lies, smaller) =
@@ -4388,11 +4466,30 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
             }
             path
         };
-        // A small port has no moles: its boats lie along its quay and its jetties, or off the beach.
-        let harbor = sea && size > 6.0;
-        let (outer, inner) =
-            if harbor { (arm(blunt, basin, 1.72), arm(-blunt, basin * 0.7, 1.15)) } else { (vec![], vec![]) };
-        let sheltered: Vec<P2> = outer.iter().chain(inner.iter().rev()).copied().collect();
+        // Its haven as its coast makes it (the user, 20 November: "you build all the breakwaters same. In real
+        // world they differ based on the coast they are built near"). Looking out from its waterfront: how much of
+        // the sea before it the land closes in, and from which hand the open sea comes; whether its shore is rock or
+        // a low beach; whether a river comes out by it. A deep inlet needs no long mole: two short ones at its mouth
+        // with a tower on each and the chain between them (Palermo's Cala, Marseille's Lacydon); a bay open to one
+        // hand, one mole out from that hand across it (Genoa's Molo Vecchio, Naples' Molo Grande, Ancona's on
+        // Trajan's); an open rocky shore, two moles toward each other round a basin (Civitavecchia's); a low shore
+        // of sand, its river's mouth between two timber piers (the porti canali of Rimini and the Adriatic shore),
+        // or with no river its piers alone, the ships riding off the beach (Barcelona's before its mole of 1477).
+        let (haven, hand) = haven_of(ground, &frame, site, half);
+        let harbor = matches!(haven, Haven::Inlet | Haven::Bay | Haven::Moles);
+        let (outer, inner) = match haven {
+            Haven::Inlet => (arm(hand, basin * 0.5, 0.95), arm(-hand, basin * 0.5, 0.95)),
+            Haven::Bay => (arm(hand, basin * 1.05, 2.0), vec![]),
+            Haven::Moles => (arm(hand, basin, 1.72), arm(-hand, basin * 0.7, 1.15)),
+            Haven::Canal(_) | Haven::Beach => (vec![], vec![]),
+        };
+        // The water its moles close in (a bay's, up to the shore on the far hand).
+        let far_shore = frame.at(-hand * span, 0.0);
+        let sheltered: Vec<P2> = if haven == Haven::Bay {
+            outer.iter().copied().chain([far_shore]).collect()
+        } else {
+            outer.iter().chain(inner.iter().rev()).copied().collect()
+        };
         {
             let middle_of = frame.at(0.0, -0.45 * basin);
             let rubble = rgb(0.56, 0.5, 0.41);
@@ -4424,6 +4521,25 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
                 let head = inner[inner.len() - 1];
                 standing.prism(head, &ngon(head, 0.1, 10, 0.0), -0.03, 0.05, pale_stone, STONE);
                 standing.tower(&ngon(head, 0.05, 8, 0.0), 0.3, pale_stone, Some((0.07, town.tiles)));
+            }
+            // An inlet's chain across its mouth from tower to tower, on its floats.
+            if haven == Haven::Inlet && outer.len() > 2 && inner.len() > 2 {
+                let (a, b) = (outer[outer.len() - 1], inner[inner.len() - 1]);
+                let links = (length(sub(b, a)) / 0.035) as usize;
+                for k in 2..links.saturating_sub(1) {
+                    let at = lerp(a, b, k as f32 / links as f32);
+                    standing.prism(at, &ngon(at, 0.009, 6, 0.0), -0.01, 0.008, rgb(0.2, 0.16, 0.12), WOOD);
+                }
+            }
+            // A porto canale: the river's mouth between two timber piers out into the sea, a light on one.
+            if let Haven::Canal(s) = haven {
+                for (k, side) in [-0.12, 0.12].into_iter().enumerate() {
+                    let (from, to) = (frame.at(s + side, 0.1), frame.at(s + side, -0.95));
+                    inland::jetty(&mut standing, from, to);
+                    if k == 0 {
+                        standing.tower(&ngon(to, 0.03, 8, 0.0), 0.18, pale_stone, Some((0.05, town.tiles)));
+                    }
+                }
             }
         }
         // The quay along the true shore from wall to wall, in short stretches, each level on the water.
@@ -4590,8 +4706,9 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
                     boat(&mut standing, at, way, rng.range(0.09, 0.13), rng.pick(&[None, None, Some(false)]), &mut rng);
                 }
             }
-            if outer.len() > 5 && inner.len() > 4 {
-                let mouth = lerp(outer[outer.len() - 1], inner[inner.len() - 1], 0.5);
+            let other = inner.last().copied().or((haven == Haven::Bay).then_some(far_shore));
+            if let Some(other) = other.filter(|_| outer.len() > 5) {
+                let mouth = lerp(outer[outer.len() - 1], other, 0.5);
                 let seaward = unit(sub(mouth, frame.at(0.0, -0.3 * basin)));
                 let coming = add(mouth, add(mul(seaward, 0.95), mul(turn(seaward), 0.25)));
                 if ground.shore(coming) < -0.5 {
@@ -5323,6 +5440,7 @@ mod tests {
             near: vec![],
             style: LIGURIAN,
             special: 0,
+            haven: 0,
         };
         let built = city(&ground(&parts), &site).expect("a city by the sea");
         let g = &built.standing;
@@ -5382,6 +5500,7 @@ mod tests {
             near: vec![],
             style: LIGURIAN,
             special: 0,
+            haven: 0,
         };
         let (a, b) = (site([10.0, 10.0], 1, 60_000), site([30.0, 10.0], 2, 15_000));
         let mut near = HashSet::new();
@@ -5452,6 +5571,7 @@ mod tests {
             near: vec![],
             style: VENETIAN,
             special: VENICE,
+            haven: 0,
         };
         let built = city(&ground(&parts), &site).expect("Venice");
         let g = &built.standing;
@@ -5492,6 +5612,7 @@ mod tests {
             near: vec![],
             style: LOMBARD,
             special: 0,
+            haven: 0,
         };
         let built = city(&ground, &site).expect("a town on its river");
         let g = &built.standing;
@@ -5514,6 +5635,9 @@ mod tests {
         }
         let across = plaster.iter().filter(|&&k| g.feet[k][0] > x + half && g.feet[k][0] < x + 1.5).count();
         assert!(across > 200, "{across} plaster vertices across the river");
+        // One circuit of walls round both banks: it goes over the river on its arches (their piers' tops at 0.07).
+        let arches = (0..g.positions.len()).filter(|&k| stone(k, 0.07) && (g.positions[k][0] - x).abs() < half);
+        assert!(arches.count() > 0, "the walls stop at the river instead of going over it");
     }
 
     #[test]
@@ -5531,6 +5655,7 @@ mod tests {
                 near: vec![],
                 style: LOMBARD,
                 special: 0,
+                haven: 0,
             };
             let built = city(&ground(&parts), &site).expect("a town");
             let g = &built.standing;
@@ -5563,6 +5688,7 @@ mod tests {
             near: vec![],
             style: LOMBARD,
             special: 0,
+            haven: 0,
         };
         let ground = ground(&parts);
         let built = city(&ground, &site).expect("a town");
@@ -5594,6 +5720,7 @@ mod tests {
             near: vec![],
             style: LIGURIAN,
             special: 0,
+            haven: 0,
         };
         let built = city(&ground(&parts), &site).expect("a town inland");
         let g = &built.standing;

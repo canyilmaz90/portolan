@@ -51,6 +51,17 @@ const VENETIAN := 6
 ## Towns with landmarks of their own (crates/mapmesh's city): Florence's dome, Pisa's leaning tower, Rome's ancient
 ## walls about its fields and ruins, Naples' castle on its harbor.
 const SPECIAL := {"Florence": 1, "Pisa": 2, "Rome": 3, "Naples": 4, "Venice": 5}
+## The great ports' havens as they were in 1490 (crates/mapmesh's `Haven`; the user, 20 November: "you build all the
+## breakwaters same. In real world they differ based on the coast they are built near"); the rest are read from
+## their coasts. 1: a deep inlet closed by its chain (Palermo's Cala, Messina's sickle of San Raineri, the natural
+## harbors of Syracuse, Trapani, Brindisi and Taranto's Mar Piccolo, Marseille's Lacydon); 2: a bay behind one mole
+## from its open hand (Genoa's Molo Vecchio with the Lanterna on the far point, Naples' Molo Grande of 1302,
+## Ancona's on Trajan's, Savona's with its tower, Bari's by San Nicola, Cagliari's, Barcelona's begun in 1477);
+## 3: two moles round a basin (Ragusa's Kaše of 1484 and Porporela, Rhodes'); 4: a river's mouth between two piers
+## (the porti canali of Rimini, Pesaro, Fano, Senigallia); 5: an open beach (Nice, which had no port before 1749).
+const HAVEN := {"Palermo": 1, "Messina": 1, "Syracuse": 1, "Trapani": 1, "Brindisi": 1, "Taranto": 1,
+	"Marseille": 1, "Genoa": 2, "Naples": 2, "Ancona": 2, "Savona": 2, "Bari": 2, "Cagliari": 2, "Barcelona": 2,
+	"Ragusa": 3, "Rhodes": 3, "Rimini": 4, "Pesaro": 4, "Fano": 4, "Senigallia": 4, "Nice": 5}
 ## Towns are built within this many map pixels of the view's middle while the camera is low enough to show them, and
 ## at most TOWNS_KEPT are kept.
 const BUILD_WITHIN := 90.0
@@ -115,7 +126,7 @@ func build(map: WorldMap, sim: SimHost, terrain: Terrain) -> void:
 	for i in pops.size():
 		_at.append(map.project(seats[i].x, seats[i].y))
 		region.append(VENETIAN if names[i] == "Venice" else (_style(seats[i]) if not names[i] in LEFT_OUT else 0))
-		special.append(SPECIAL.get(names[i], 0))
+		special.append(SPECIAL.get(names[i], 0) | HAVEN.get(names[i], 0) << 4)
 	_built = towns.start(map.ids, terrain.coast_bytes, map.width, map.height, Terrain.COAST_ZERO, Terrain.COAST_STEPS, terrain.heights, terrain.relief, _at, pops, region, special, map.river_bytes, map.finest_bytes)
 	_roads_laid = _built.is_empty()
 	# The towns' level ground, which every shader's ground and the camera's read.
