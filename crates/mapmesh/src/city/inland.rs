@@ -1278,6 +1278,26 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
     let circle = crate::roads::reach(pop);
     let tread = |p: P2| ((p[0] / 0.1).round() as i32, (p[1] / 0.1).round() as i32);
     let mut trodden: HashSet<(i32, i32)> = HashSet::new();
+    // The ground as the town will lie on it (crates/mapmesh's flats, near enough): its old town level at the mean of
+    // the relief under it, back to the land over a map pixel. Its roads find their way up to it on that, slanting up
+    // its bank or round to where the land comes level with it, not straight up the slope.
+    let level = {
+        let mut sum = (0.0, 0.0);
+        for i in -6..=6 {
+            for j in -6..=6 {
+                let p = add(heart, mul([i as f32, j as f32], 0.5 * walled / 6.0));
+                if length(sub(p, heart)) <= 0.5 * walled && ground.shore(p) > 0.0 {
+                    sum = (sum.0 + ground.raised(p), sum.1 + 1.0);
+                }
+            }
+        }
+        if sum.1 > 0.0 { sum.0 / sum.1 } else { ground.raised(heart) }
+    };
+    let (flat, ramp) = (0.55 * walled + 0.15, 1.0 / ground.scale);
+    let lie = |p: P2| {
+        let w = 1.0 - smoothstep(flat, flat + ramp, length(sub(p, heart)));
+        ground.raised(p) + (level - ground.raised(p)) * w
+    };
     let cost = |p: P2, q: P2, trodden: &HashSet<(i32, i32)>| -> Option<f32> {
         let worn = trodden.contains(&tread(p)) && trodden.contains(&tread(q));
         let m = lerp(p, q, 0.5);
@@ -1285,11 +1305,10 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             if ground.shore(q) < 0.06 {
                 return None;
             }
-            let climb = ((ground.metres(q) - ground.metres(p)).abs() / length(sub(q, p)).max(1e-6) / 160.0).powi(2);
             let ford = if ground.river(m) { 6.0 } else { 0.0 };
-            return Some(if worn { 1.0 } else { 1.25 } + 0.5 * climb + ford);
+            return Some(if worn { 1.0 } else { 1.25 } + 0.5 * climb(ground, p, q, &lie, EASY_GRADE) + ford);
         }
-        going(ground, p, q, worn, site.seed)
+        going(ground, p, q, worn, site.seed, (&lie, EASY_GRADE))
     };
     let mut mains: Vec<Main> = Vec::new();
     let tread_all = |path: &[P2], trodden: &mut HashSet<(i32, i32)>| {
@@ -2340,39 +2359,17 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             }
         }
     }
-    // The borghi: both hands of each main road from its gate, as thick as the town grew there.
-    let mut behind: Vec<(Line, f32, f32, usize)> = Vec::new();
-    for (k, m) in mains.iter().enumerate() {
+    // The borghi: both hands of each main road from its gate, as thick as the town grew there; their gardens run
+    // back to the fields, with no lane behind them (the user, 20 November: "There too many roads, make them
+    // simpler"), and the outskirts fill in between.
+    for m in &mains {
         let gate = gate_of(m);
         let to = m.line.length().min(gate + 7.0);
         let dense = |a: f32| 0.97 * suburb(m.line.at(a).0);
         for hand in [-1.0, 1.0] {
-            let street = Street { hand, from: gate + 0.1, to, setback: 0.048, plot: 0.28, lanes: true };
-            lanes.extend(
-                frontage(&mut standing, &mut soil, &mut taken, &mut rng, &m.line, street, &dense, &fits)
-                    .iter()
-                    .map(|l| l.to_vec()),
-            );
-            let away_by = street.setback + 0.13 + street.plot;
-            for lane in back_lanes(&m.line, street, away_by, &dense, &fits) {
-                let start = m.line.along(lane[0]);
-                behind.push((Line::new(lane), hand, start, k));
-            }
+            let street = Street { hand, from: gate + 0.1, to, setback: 0.048, plot: 0.28, lanes: false };
+            frontage(&mut standing, &mut soil, &mut taken, &mut rng, &m.line, street, &dense, &fits);
         }
-    }
-    for (lane, _, _, _) in &behind {
-        taken.claim_line(&lane.points, 0.015);
-        lanes.push(lane.points.clone());
-    }
-    for (lane, hand, start, k) in &behind {
-        let main = &mains[*k];
-        let dense = |a: f32| 0.78 * 0.97 * suburb(main.line.at(start + a).0);
-        let street = Street { hand: *hand, from: 0.0, to: lane.length(), setback: 0.03, plot: 0.22, lanes: true };
-        lanes.extend(
-            frontage(&mut standing, &mut soil, &mut taken, &mut rng, lane, street, &dense, &fits)
-                .iter()
-                .map(|l| l.to_vec()),
-        );
     }
 
     // The villages, out on the main roads where the borghi have thinned, each a little off its road on a lane of its
@@ -2480,12 +2477,12 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
     for _ in 0..(60.0 * walled) as usize {
         let q = &quarters[(rng.unit() * quarters.len() as f32) as usize % quarters.len()];
         let k = (rng.unit() * Rays::COUNT as f32) as usize % Rays::COUNT;
-        let d = ray(k);
         let p = q.wall_point(k, rng.range(0.18, 0.7 + 1.5 * spread));
         if !fits(p) {
             continue;
         }
-        let (way, across) = (turn(d), d);
+        // Square to the town's grid, as the fields beyond are.
+        let (way, across) = (unit(axis), turn(unit(axis)));
         let roll = rng.unit();
         if roll < 0.6 {
             let (long, wide) = (rng.range(0.16, 0.32), rng.range(0.12, 0.22));
@@ -2548,7 +2545,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         *lane = squared(ground, lane);
     }
     for lane in &lanes {
-        lay_road(&mut soil, lane, 0.013, shade(ROAD_COLOR, 0.95), |_| 1.0);
+        lay_road(&mut soil, lane, 0.012, shade(ROAD_COLOR, 0.97), |_| 0.7);
     }
 
     // The fields, from the walls out (under the borghi's houses and gardens, which are laid over them), thinning
@@ -2578,12 +2575,13 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                 && villages.iter().all(|(v, _, _)| length(sub(*v, p)) > 0.6)
                 && estates.iter().all(|e| length(sub(p, middle(&e.1))) > 0.33 * e.3 && away(&e.2, p) > 0.06)
         };
-        let worth = |c: P2| farmed(c) >= 0.2 && outside(c) >= 0.2 && ground.buildable(land, c, 0.05);
-        let reach = (extent / HOLDING).ceil() as i32;
+        let worth = |c: P2| farmed(c) >= 0.05 && outside(c) >= 0.2 && ground.buildable(land, c, 0.05);
+        let reach = (extent / CENTURIA).ceil() as i32;
         holdings(
             &mut fields,
             &mut standing,
-            site.seed,
+            ground,
+            (site.seed, style),
             (heart, unit(turn(axis))),
             (-reach, reach, -reach, reach),
             &worth,

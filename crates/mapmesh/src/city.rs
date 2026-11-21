@@ -93,8 +93,6 @@ const ALONG: f32 = 2.2;
 const GRADE_MOST: f32 = 1500.0;
 /// Map pixels a furrow of a field, and a merlon of a great wall (as high as it is wide, with as wide a gap).
 const FURROW: f32 = 0.028;
-/// Map pixels between the points a holding of the fields grows around.
-const HOLDING: f32 = 0.85;
 const MERLON: f32 = 0.042;
 
 /// A town to build: its seat (map pixels), its county's number, its people, its seed and its walls as the sim has
@@ -162,7 +160,7 @@ pub(crate) fn town_half(pop: f32) -> f32 {
 }
 
 /// The color of a road's trodden earth.
-pub(crate) const ROAD_COLOR: Rgb = [0.52, 0.44, 0.32];
+pub(crate) const ROAD_COLOR: Rgb = [0.46, 0.38, 0.28];
 
 /// The map a city stands on: the county image (two bytes a pixel, little-endian; 0 is water), the coast field (a
 /// byte a pixel: `zero` + `steps` x the signed distance to the shore, positive on land), the heights (how steep the
@@ -393,13 +391,22 @@ impl Ground<'_> {
         ]
     }
 
+    /// Metres on the ground one unit of the layout spans (east to west at its anchor's latitude: the map is Miller's,
+    /// its x the longitude).
+    pub(crate) fn metres_a_unit(&self) -> f32 {
+        let top = 1.25 * (PI / 4.0 + 0.4 * 84f32.to_radians()).tan().ln();
+        let y = top - self.anchor[1] / (self.width as f32 / TAU);
+        let latitude = 2.5 * (0.8 * y).exp().atan() - 0.625 * PI;
+        40_075_000.0 / self.width as f32 * latitude.cos() * self.scale
+    }
+
     fn metres(&self, p: [f32; 2]) -> f32 {
         let p = self.real(p);
         self.heights.surface_at(p[0], p[1])
     }
 
     /// The ground's height as it is drawn (the relief), in metres.
-    fn raised(&self, p: [f32; 2]) -> f32 {
+    pub(crate) fn raised(&self, p: [f32; 2]) -> f32 {
         let p = self.real(p);
         self.relief.surface_at(p[0], p[1])
     }
@@ -1156,17 +1163,33 @@ impl Line {
     }
 }
 
+/// The grade a road climbs at no great cost near a town, as the ground rises on the map: the relief is drawn about
+/// twelve times taller than it is (terrain.gd's relief_scale), so a road five in a hundred up looks to climb a third
+/// as steep as a roof, and one steeper as a ladder up the hill (the user, 20 November: roads that "directly goes
+/// upward to reach the city ... we should create some 'natural' looking paths for them"). The great roads over the
+/// country take steeper grades (ROAD_GRADE), as they did over the passes, rather than wind across every slope.
+pub(crate) const EASY_GRADE: f32 = 0.05;
+pub(crate) const ROAD_GRADE: f32 = 0.08;
+
 /// What going from `p` to `q` costs a road for each unit of its length (at least 1), or `None` where no road can
-/// go (the water): the climb, squared, so a road slants up a slope and takes the lowest pass; the steepness of the
-/// ground it crosses, so it keeps off steep sides; rough ground the heights don't show (low noise, so roads bend as
-/// real roads do); and along a road already trodden (`worn`) little but the climb, so roads going the same way share
-/// it and part at a fork.
-pub(crate) fn going(ground: &Ground, p: P2, q: P2, worn: bool, seed: u32) -> Option<f32> {
+/// go (the water): the climb on the ground as it is drawn (`height`, in metres: the relief, or a town's level ground
+/// as it will lie), cheap up to EASY_GRADE and dearer and dearer past it, so a road slants up a slope, winds up a
+/// steep one and takes the lowest pass; the steepness of the ground it crosses, so it keeps off steep sides; rough
+/// ground the heights don't show (low noise, so roads bend as real roads do); and along a road already trodden
+/// (`worn`) little but the climb, so roads going the same way share it and part at a fork.
+pub(crate) fn going(
+    ground: &Ground,
+    p: P2,
+    q: P2,
+    worn: bool,
+    seed: u32,
+    (height, easy): (&dyn Fn(P2) -> f32, f32),
+) -> Option<f32> {
     let m = lerp(p, q, 0.5);
     if ground.shore(q) < 0.06 || ground.shore(m) < 0.06 {
         return None;
     }
-    let climb = ((ground.metres(q) - ground.metres(p)).abs() / length(sub(q, p)).max(1e-6) / 160.0).powi(2);
+    let climb = climb(ground, p, q, height, easy);
     // A river is crossed where it must be, on a bridge, the shortest way over.
     let ford = if ground.river(m) { 6.0 } else { 0.0 };
     if worn {
@@ -1174,6 +1197,15 @@ pub(crate) fn going(ground: &Ground, p: P2, q: P2, worn: bool, seed: u32) -> Opt
     }
     let rough = 0.7 * smooth2(m[0] * 0.8, m[1] * 0.8, seed ^ 0x5d);
     Some(1.6 + rough + climb + (ground.grade(m) / 500.0).powi(2) + ford)
+}
+
+/// What climbing from `p` to `q` on `height` adds to a road's cost for each unit of its length: little up to the
+/// `easy` grade, then fast (to the fourth power), so a road twice as steep as easy costs ten times as much and
+/// turns along the slope instead, in bends up it.
+pub(crate) fn climb(ground: &Ground, p: P2, q: P2, height: &dyn Fn(P2) -> f32, easy: f32) -> f32 {
+    let run = length(sub(q, p)).max(1e-6) * ground.metres_a_unit();
+    let r = (height(q) - height(p)).abs() / run / easy;
+    r * r + 0.4 * r.powi(4)
 }
 
 /// A line with its corners rounded off (cut three times, after Chaikin), its ends kept.
@@ -2742,8 +2774,13 @@ fn outskirts(
         if built == 0 {
             continue;
         }
+        // A footpath to the road now and then, from a house that stands back from it (the user, 20 November: "There
+        // too many roads, make them simpler"); the rest are reached over their own ground.
         let path: Vec<P2> = (1..12).map(|i| lerp(p, on_road, i as f32 / 12.0)).collect();
-        if by_road < 0.75 && path[2..].iter().all(|t| fits(*t) || road_at(*t).is_some_and(|(_, d)| d < 0.08)) {
+        if (0.3..0.65).contains(&by_road)
+            && rng.chance(0.35)
+            && path[2..].iter().all(|t| fits(*t) || road_at(*t).is_some_and(|(_, d)| d < 0.08))
+        {
             let from = lerp(p, on_road, 0.05 / by_road);
             taken.claim_line(&[from, on_road], 0.01);
             lanes.push(vec![from, on_road]);
@@ -3564,7 +3601,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
         }
         let by_ring = if by_walls && outside(m) < RING + 0.12 { 2.5 } else { 0.0 };
         let worn = trodden.contains(&tread(p)) && trodden.contains(&tread(q));
-        going(ground, p, q, worn, site.seed).map(|c| c + by_ring)
+        going(ground, p, q, worn, site.seed, (&|p| ground.raised(p), EASY_GRADE)).map(|c| c + by_ring)
     };
     let tread_all = |path: &[P2], trodden: &mut HashSet<(i32, i32)>| {
         for p in &path[1..path.len().saturating_sub(1)] {
@@ -3782,12 +3819,8 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
         most + 0.5 * (smooth2(p[0] * 0.9, p[1] * 0.9, site.seed ^ 0x3a) - 0.5)
     };
 
-    // The fields, as they lie seen from above: the land falls into holdings of every shape (the cells around
-    // scattered points, bent a little as land is), and each holding is its own: ploughland cut into strips of
-    // every width along its lie, some cut across again, each strip its own crop or fallow; or pasture with its
-    // clumps of trees; or an olive grove; or a coppice left to the trees. No hedge parts them: a field ends where
-    // its neighbor's color begins. A clump of trees stands at a corner here, a line of them along a side there,
-    // and the fields thin out into the wild.
+    // The fields, laid out in squares and holdings and strips, with their farmsteads (`holdings`), thinning out into
+    // the wild.
     {
         let shows = |p: P2| -> f32 {
             if !ground.buildable(land, p, 0.0) {
@@ -3806,17 +3839,18 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
                 // Off the streets along the main roads.
                 && (outside(p) > RING + 3.1 || mains.iter().all(|(m, _, _)| away(&m.points, p) > 0.62))
         };
-        let cell = HOLDING;
-        let columns = ((half + belt + SUBURBS + 1.3) / cell) as i32;
-        let rows = ((high_t + belt + SUBURBS + 1.9) / cell) as i32;
-        let first_row = if coastal { -2 } else { -rows };
+        let cell = CENTURIA;
+        let columns = ((half + belt + SUBURBS + 1.3) / cell).ceil() as i32;
+        let rows = ((high_t + belt + SUBURBS + 1.9) / cell).ceil() as i32;
+        let first_row = if coastal { -1 } else { -rows };
         let worth =
-            |center: P2| farmed(center) >= 0.2 && outside(center) >= 0.35 && ground.buildable(land, center, 0.05);
+            |center: P2| farmed(center) >= 0.05 && outside(center) >= 0.35 && ground.buildable(land, center, 0.05);
         let reach = (-columns, columns, first_row, rows);
         holdings(
             &mut fields,
             &mut standing,
-            site.seed,
+            ground,
+            (site.seed, style),
             (frame.at(0.0, 0.0), frame.inland(0.0)),
             reach,
             &worth,
@@ -4558,7 +4592,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
             }
         }
         for lane in &lanes {
-            lay_road(&mut soil, lane, 0.013, shade(ROAD_COLOR, 0.95), |_| 1.0);
+            lay_road(&mut soil, lane, 0.012, shade(ROAD_COLOR, 0.97), |_| 0.7);
         }
     }
 
@@ -5101,164 +5135,367 @@ pub(crate) fn squared(ground: &Ground, line: &[P2]) -> Vec<P2> {
     out
 }
 
-/// The fields around a town, as they lie seen from above: the land falls into holdings of every shape (the cells
-/// around scattered points on a grid `origin`-ward along `v_axis`, bent a little as land is), and each holding is
-/// its own: ploughland cut into strips of every width along its lie, some cut across again, each strip its own crop
-/// or fallow; or pasture with its clumps of trees; or an olive grove; or a coppice left to the trees. No hedge parts
-/// them: a field ends where its neighbor's color begins. A clump of trees stands at a corner here, a line of them
-/// along a side there, and the fields thin out into the wild. Only holdings whose middle is `worth` farming are laid,
-/// each point showing as much as `shows` says; trees stand only where `clear`.
+/// The squares the country is laid out in, as the Romans laid out the plain (their centuriation, some 710 metres on a
+/// side, whose lines the plain's roads, ditches and field bounds kept through the Middle Ages and keep still), at the
+/// towns' size.
+const CENTURIA: f32 = 2.1;
+
+/// The fields around a town, organized as the country of 1490 was (the user, 20 November: "much more organized and
+/// uniform. Mostly they should be rectangular, but varying sizes. Some properties must be around or in the fields"):
+/// the land falls into squares (CENTURIA) on a grid `origin`-ward along `v_axis`, each square cut across one way into
+/// holdings of every width (some cut again the other way), and each holding is a farm's (a Tuscan podere, a Lombard
+/// cascina's): ploughland in long strips side by side along its length, of every width, some cut across again, each
+/// its own crop or fallow; or the plain's water meadows; or pasture with its clumps of trees; an olive grove where
+/// olives grow; a coppice now and then, more of them on the slopes. On a slope the strips follow the land round,
+/// as terraces do. In the Po plain rows of pollard trees stand along some strips' bounds, the vines trained from
+/// tree to tree between them (the piantata); elsewhere rows of olives and vines among the crops. Many a holding has
+/// its farmstead in a corner (`podere`, `cascina`). No hedge parts the fields: a field ends where its neighbor's
+/// color begins. Holdings are laid where their middle or a corner is `worth` farming, each point showing as much as
+/// `shows` says; trees and farms stand only where `clear`.
 #[allow(clippy::too_many_arguments)]
 fn holdings(
     fields: &mut Geometry,
     standing: &mut Geometry,
-    seed: u32,
+    ground: &Ground,
+    (seed, style): (u32, u8),
     (origin, v_axis): (P2, P2),
     (first_column, columns, first_row, rows): (i32, i32, i32, i32),
     worth: &dyn Fn(P2) -> bool,
     shows: &dyn Fn(P2) -> f32,
     clear: &dyn Fn(P2) -> bool,
 ) {
-    let cell = HOLDING;
     let u_axis = turn(v_axis);
-    let on_map = |g: P2| -> P2 {
-        let p = add(origin, add(mul(u_axis, g[0] * cell), mul(v_axis, g[1] * cell)));
-        let bend = |salt: u32| 0.3 * (smooth2(p[0] * 0.7, p[1] * 0.7, seed ^ salt) - 0.5);
-        add(p, [bend(0x11), bend(0x29)])
-    };
-    let seed_at = |i: i32, j: i32| -> P2 {
-        [i as f32 + 0.5 + 0.9 * (hash(i, j, seed ^ 0x61) - 0.5), j as f32 + 0.5 + 0.9 * (hash(i, j, seed ^ 0x67) - 0.5)]
-    };
+    let at = |x: f32, y: f32| add(origin, add(mul(u_axis, x), mul(v_axis, y)));
+    // The Po plain's: its fields bounded by rows of trees with their vines, its farms great courtyards, its meadows
+    // watered; no olives there.
+    let plain = style == LOMBARD || style == VENETIAN;
+    let olives = !plain;
     for i in first_column..columns {
         for j in first_row..rows {
-            let c = seed_at(i, j);
-            let center = on_map(c);
-            if !worth(center) {
-                continue;
-            }
-            let mut shape: Vec<P2> = vec![
-                [c[0] - 1.7, c[1] - 1.7],
-                [c[0] + 1.7, c[1] - 1.7],
-                [c[0] + 1.7, c[1] + 1.7],
-                [c[0] - 1.7, c[1] + 1.7],
-            ];
-            for di in -2..=2 {
-                for dj in -2..=2 {
-                    if (di, dj) != (0, 0) {
-                        let other = seed_at(i + di, j + dj);
-                        shape = clip(&shape, lerp(c, other, 0.5), sub(other, c));
-                    }
-                }
-            }
-            if shape.len() < 3 {
-                continue;
-            }
-            let corners: Vec<P2> = shape.iter().map(|g| on_map(*g)).collect();
             let mut luck = Rng(mix(seed ^ (i as u32).wrapping_mul(7919) ^ (j as u32).wrapping_mul(104_729)));
-            let lot = luck.unit();
-            // The holding's lie: along its longest side, more or less.
-            let longest = (0..corners.len())
-                .map(|k| sub(corners[(k + 1) % corners.len()], corners[k]))
-                .max_by(|a, b| length(*a).total_cmp(&length(*b)))
-                .unwrap_or([1.0, 0.0]);
-            let lie = longest[1].atan2(longest[0]) + luck.range(-0.25, 0.25);
-            let (along, across) = ([lie.cos(), lie.sin()], [-lie.sin(), lie.cos()]);
-            let furrows = lie + PI / 2.0;
-            if lot < 0.1 {
-                // A coppice.
-                grove(standing, center, 0.34, 26, &[1, 1, 3, 3, 2], &mut luck, clear);
-                continue;
-            }
-            if lot < 0.26 {
-                // Pasture, with its clumps of trees.
-                let grass = shade(rgb(0.45, 0.5, 0.29), luck.range(0.9, 1.08));
-                fields.field(center, &corners, shows, furrows, grass, MEADOW);
-                for _ in 0..2 {
-                    let at = lerp(center, luck.pick(&corners), luck.range(0.2, 0.7));
-                    grove(standing, at, 0.1, 9, &[1, 1, 3], &mut luck, clear);
-                }
-                continue;
-            }
-            if lot < 0.37 {
-                // An olive grove: its trees dotted over dry grass (the shader's), a few of them standing.
-                let dry = shade(rgb(0.58, 0.54, 0.35), luck.range(0.92, 1.06));
-                fields.field(center, &corners, shows, furrows, dry, GROVE);
-                for _ in 0..7 {
-                    let at = lerp(center, luck.pick(&corners), luck.range(0.1, 0.8));
-                    if clear(at) {
-                        standing.tree(at, luck.range(0.55, 0.8), 3, luck.unit());
-                    }
-                }
-                continue;
-            }
-            // Ploughland: strips of every width along the holding's lie, some cut across again.
-            let family = luck.pick(&[
-                (0.75, 0.66, 0.4),
-                (0.7, 0.62, 0.42),
-                (0.5, 0.55, 0.3),
-                (0.58, 0.56, 0.33),
-                (0.62, 0.52, 0.36),
-            ]);
-            let extent = |shape: &[P2], way: P2| {
-                shape
+            let (x0, y0) = (i as f32 * CENTURIA, j as f32 * CENTURIA);
+            if !worth(at(x0 + CENTURIA / 2.0, y0 + CENTURIA / 2.0))
+                && [(0.0, 0.0), (1.0, 0.0), (0.0, 1.0), (1.0, 1.0)]
                     .iter()
-                    .map(|p| dot(sub(*p, center), way))
-                    .fold((f32::MAX, f32::MIN), |(low, high), x| (low.min(x), high.max(x)))
-            };
-            let between = |shape: &[P2], way: P2, from: f32, to: f32| {
-                clip(&clip(shape, add(center, mul(way, from)), mul(way, -1.0)), add(center, mul(way, to)), way)
-            };
-            let (low, high) = extent(&corners, across);
-            let mut x = low;
-            while x < high - 0.01 {
-                let mut width = 0.06 + 0.34 * luck.unit().powi(2);
-                if high - (x + width) < 0.05 {
-                    width = high - x;
+                    .all(|(a, b)| !worth(at(x0 + a * CENTURIA, y0 + b * CENTURIA)))
+            {
+                continue;
+            }
+            // The square's holdings: cut across one way into one to four, of every width; now and then one of them
+            // cut again the other way.
+            let across_v = luck.chance(0.5);
+            let count = luck.pick(&[1, 2, 2, 3, 3, 3, 4, 4]);
+            let weights: Vec<f32> = (0..count).map(|_| 0.45 + luck.unit()).collect();
+            let total: f32 = weights.iter().sum();
+            let mut parts: Vec<(f32, f32, f32, f32)> = Vec::new();
+            let mut t = 0.0;
+            for w in &weights {
+                let (t0, t1) = (t, t + w / total);
+                t = t1;
+                let part = if across_v {
+                    (x0, x0 + CENTURIA, y0 + t0 * CENTURIA, y0 + t1 * CENTURIA)
+                } else {
+                    (x0 + t0 * CENTURIA, x0 + t1 * CENTURIA, y0, y0 + CENTURIA)
+                };
+                let (long, short) = ((part.1 - part.0).max(part.3 - part.2), (part.1 - part.0).min(part.3 - part.2));
+                if long > 1.2 && short > 0.5 && luck.chance(0.3) {
+                    let cut = luck.range(0.35, 0.65);
+                    if part.1 - part.0 >= part.3 - part.2 {
+                        let x = part.0 + cut * (part.1 - part.0);
+                        parts.extend([(part.0, x, part.2, part.3), (x, part.1, part.2, part.3)]);
+                    } else {
+                        let y = part.2 + cut * (part.3 - part.2);
+                        parts.extend([(part.0, part.1, part.2, y), (part.0, part.1, y, part.3)]);
+                    }
+                } else {
+                    parts.push(part);
                 }
-                let strip = between(&corners, across, x, x + width);
-                x += width;
-                if strip.len() < 3 {
+            }
+            for (a0, a1, b0, b1) in parts {
+                let corners = [at(a0, b0), at(a1, b0), at(a1, b1), at(a0, b1)];
+                let center = middle(&corners);
+                // Laid wherever any of it is farmed, so the fields fade out across the holdings at the edge (each
+                // point as much as `shows`) instead of ending where a holding does.
+                if !worth(center) && !corners.iter().any(|c| worth(*c)) {
                     continue;
                 }
-                let (from, to) = extent(&strip, along);
-                let cuts = if to - from > 0.45 && luck.chance(0.6) { luck.pick(&[2, 2, 3]) } else { 1 };
-                let mut bounds = vec![from - 1.0];
-                for k in 1..cuts {
-                    bounds.push(from + (to - from) * (k as f32 + luck.range(-0.25, 0.25)) / cuts as f32);
-                }
-                bounds.push(to + 1.0);
-                for pair in bounds.windows(2) {
-                    let piece = between(&strip, along, pair[0], pair[1]);
-                    if piece.len() < 3 {
-                        continue;
-                    }
-                    let roll = luck.unit();
-                    let (kind, crop) = match roll {
-                        r if r < 0.14 => (SOWN, (0.56, 0.47, 0.34)),
-                        r if r < 0.23 => (VINES, (0.53, 0.47, 0.32)),
-                        r if r < 0.33 => (MEADOW, (0.47, 0.52, 0.3)),
-                        _ => (SOWN, family),
-                    };
-                    let tone = shade(rgb_of(crop), luck.range(0.88, 1.1));
-                    fields.field(middle(&piece), &piece, shows, furrows, tone, kind);
-                }
-            }
-            if luck.chance(0.45) {
-                grove(standing, corners[0], 0.11, 11, &[1, 1, 3, 0], &mut luck, clear);
-            }
-            if luck.chance(0.22) {
-                let (a, b) = (corners[1 % corners.len()], corners[2 % corners.len()]);
-                let count = (length(sub(b, a)) / 0.1) as usize;
-                let kind = luck.pick(&[0, 1, 1]);
-                for k in 0..count {
-                    let at = lerp(a, b, (k as f32 + 0.5) / count as f32);
-                    if clear(at) {
-                        standing.tree(at, luck.range(0.7, 0.95), kind, luck.unit());
-                    }
-                }
+                let long_way = if a1 - a0 >= b1 - b0 { u_axis } else { v_axis };
+                holding((fields, standing), ground, &mut luck, (plain, olives), (&corners, long_way), shows, clear);
             }
         }
     }
+}
+
+/// One farm's holding on `corners` (a rectangle, its longer sides along `long_way`): see `holdings`.
+fn holding(
+    (fields, standing): (&mut Geometry, &mut Geometry),
+    ground: &Ground,
+    luck: &mut Rng,
+    (plain, olives): (bool, bool),
+    (corners, long_way): (&[P2; 4], P2),
+    shows: &dyn Fn(P2) -> f32,
+    clear: &dyn Fn(P2) -> bool,
+) {
+    let center = middle(corners);
+    let extent = |shape: &[P2], way: P2| {
+        shape
+            .iter()
+            .map(|p| dot(sub(*p, center), way))
+            .fold((f32::MAX, f32::MIN), |(low, high), x| (low.min(x), high.max(x)))
+    };
+    let between = |shape: &[P2], way: P2, from: f32, to: f32| {
+        clip(&clip(shape, add(center, mul(way, from)), mul(way, -1.0)), add(center, mul(way, to)), way)
+    };
+    // On a slope the strips run whichever way of the holding goes more along the land (as terraces do); on the level
+    // they run its length.
+    let grade = ground.grade(center);
+    let e = 0.15;
+    let fall = [
+        ground.raised(add(center, [e, 0.0])) - ground.raised(sub(center, [e, 0.0])),
+        ground.raised(add(center, [0.0, e])) - ground.raised(sub(center, [0.0, e])),
+    ];
+    let along = if grade > 380.0 && length(fall) > 1e-3 && dot(long_way, unit(fall)).abs() > 0.7 {
+        turn(long_way)
+    } else {
+        long_way
+    };
+    let across = turn(along);
+    let furrows = along[1].atan2(along[0]) + PI / 2.0;
+    // Toward the edge of the farmed land, and up the slopes, more of it is left to grazing and to the trees, so the
+    // fields thin out into the wild instead of ending at a line.
+    let margin = 1.0 - smoothstep(0.45, 0.95, shows(center));
+    let wooded = 0.3 * smoothstep(450.0, 900.0, grade) + 0.2 * margin;
+    let grazed = 0.3 * margin;
+    let roll = luck.unit();
+    if roll < 0.05 + wooded {
+        // A coppice left to the trees.
+        let (low, high) = extent(corners, across);
+        grove(standing, center, 0.3 * (high - low).min(0.9), 24, &[1, 1, 3, 3, 2], luck, clear);
+        return;
+    }
+    // Each field shows as a whole, as much as its middle is farmed: at the edge of the farmed land whole fields fade
+    // out, the last of them left out (faded from its middle to its corners, a long strip smeared out into the wild).
+    let lay = |fields: &mut Geometry, piece: &[P2], kind: f32, color: Rgb| {
+        let middle = middle(piece);
+        let shown = shows(middle);
+        if shown > 0.12 {
+            fields.field(middle, piece, |_| shown, furrows, color, kind);
+        }
+    };
+    if roll < 0.15 + wooded + grazed {
+        // Pasture, with its clumps of trees.
+        let grass = shade(rgb(0.45, 0.5, 0.29), luck.range(0.9, 1.08));
+        lay(fields, corners, MEADOW, grass);
+        for _ in 0..2 {
+            let at = lerp(center, luck.pick(corners), luck.range(0.2, 0.7));
+            grove(standing, at, 0.1, 9, &[1, 1, 3], luck, clear);
+        }
+        return;
+    }
+    if olives && roll < 0.26 + wooded + grazed {
+        // An olive grove: its trees dotted over dry grass (the shader's), a few of them standing.
+        let dry = shade(rgb(0.58, 0.54, 0.35), luck.range(0.92, 1.06));
+        lay(fields, corners, GROVE, dry);
+        for _ in 0..7 {
+            let at = lerp(center, luck.pick(corners), luck.range(0.1, 0.8));
+            if clear(at) {
+                standing.tree(at, luck.range(0.55, 0.8), 3, luck.unit());
+            }
+        }
+        return;
+    }
+    // Ploughland: strips of every width along its length, some cut across again; in the plain some of them meadows
+    // kept green by the water led over them.
+    let crops: &[(f32, (f32, f32, f32), f32)] = if plain {
+        &[
+            (SOWN, (0.72, 0.63, 0.39), 0.24),
+            (SOWN, (0.52, 0.56, 0.31), 0.2),
+            (SOWN, (0.62, 0.56, 0.36), 0.14),
+            (SOWN, (0.5, 0.42, 0.31), 0.12),
+            (MEADOW, (0.42, 0.52, 0.27), 0.22),
+            (VINES, (0.53, 0.47, 0.32), 0.08),
+        ]
+    } else {
+        &[
+            (SOWN, (0.73, 0.63, 0.38), 0.28),
+            (SOWN, (0.55, 0.55, 0.32), 0.16),
+            (SOWN, (0.63, 0.55, 0.37), 0.16),
+            (SOWN, (0.53, 0.43, 0.31), 0.14),
+            (VINES, (0.53, 0.47, 0.32), 0.16),
+            (MEADOW, (0.47, 0.52, 0.3), 0.1),
+        ]
+    };
+    let crop = |luck: &mut Rng| {
+        let mut roll = luck.unit();
+        for (kind, color, chance) in crops {
+            if roll < *chance {
+                return (*kind, *color);
+            }
+            roll -= chance;
+        }
+        (crops[0].0, crops[0].1)
+    };
+    let (low, high) = extent(corners, across);
+    let mut x = low;
+    let mut bounds: Vec<f32> = Vec::new();
+    while x < high - 0.01 {
+        let mut width = 0.08 + 0.32 * luck.unit().powi(2);
+        if high - (x + width) < 0.07 {
+            width = high - x;
+        }
+        let strip = between(corners, across, x, x + width);
+        x += width;
+        if x < high - 0.01 {
+            bounds.push(x);
+        }
+        if strip.len() < 3 {
+            continue;
+        }
+        let (from, to) = extent(&strip, along);
+        let cuts = if to - from > 0.6 && luck.chance(0.45) { luck.pick(&[2, 2, 3]) } else { 1 };
+        let mut ends = vec![from - 1.0];
+        for k in 1..cuts {
+            ends.push(from + (to - from) * (k as f32 + luck.range(-0.2, 0.2)) / cuts as f32);
+        }
+        ends.push(to + 1.0);
+        for pair in ends.windows(2) {
+            let piece = between(&strip, along, pair[0], pair[1]);
+            if piece.len() < 3 {
+                continue;
+            }
+            let (kind, color) = crop(luck);
+            let tone = shade(rgb_of(color), luck.range(0.9, 1.08));
+            lay(fields, &piece, kind, tone);
+        }
+    }
+    // Rows of trees along some bounds between strips: in the plain pollards with the vines trained between them; else
+    // a row of olives now and then.
+    let (from, to) = extent(corners, along);
+    for b in bounds {
+        let (chance, kind, gap) = if plain {
+            (0.3, 1, 0.095)
+        } else if olives {
+            (0.12, 3, 0.08)
+        } else {
+            (0.0, 1, 1.0)
+        };
+        if !luck.chance(chance) {
+            continue;
+        }
+        let count = ((to - from - 0.08) / gap) as usize;
+        for k in 0..count {
+            let a = from + 0.04 + gap * (k as f32 + 0.5);
+            let p = add(center, add(mul(across, b), mul(along, a)));
+            if clear(p) {
+                standing.tree(p, luck.range(0.5, 0.66), kind, luck.unit());
+            }
+        }
+    }
+    // Its farmstead in a corner, square to the holding: in the plain a great cascina round its yard on the larger
+    // holdings, elsewhere (and on the plain's smaller ones) a podere's house with its threshing floor.
+    let (length_u, length_v) = (length(sub(corners[1], corners[0])), length(sub(corners[3], corners[0])));
+    let area = length_u * length_v;
+    let great = plain && area > 1.1 && luck.chance(0.6);
+    let (wide, deep) = if great { (0.34, 0.26) } else { (0.24, 0.2) };
+    if area < 0.3 || !luck.chance(if plain { 0.45 } else { 0.55 }) {
+        return;
+    }
+    let k = (luck.unit() * 4.0) as usize % 4;
+    let c = corners[k];
+    let (d1, d2) = (unit(sub(corners[(k + 1) % 4], c)), unit(sub(corners[(k + 3) % 4], c)));
+    let (room1, room2) = (length(sub(corners[(k + 1) % 4], c)), length(sub(corners[(k + 3) % 4], c)));
+    // Its long side along the holding's longer.
+    let (way, back, room_way, room_back) =
+        if dot(d1, long_way).abs() > 0.5 { (d1, d2, room1, room2) } else { (d2, d1, room2, room1) };
+    let inset = 0.06;
+    if room_way < wide + 2.0 * inset || room_back < deep + 2.0 * inset {
+        return;
+    }
+    let foot_at = add(c, add(mul(way, inset), mul(back, inset)));
+    let foot = framed(foot_at, way, back, (0.0, wide), (0.0, deep));
+    if !foot.iter().chain([&middle(&foot)]).all(|p| clear(*p)) {
+        return;
+    }
+    if great {
+        cascina(standing, fields, foot_at, way, back, luck);
+    } else {
+        podere(standing, fields, foot_at, way, back, luck, clear);
+    }
+}
+
+/// A podere's farmhouse (the casa colonica), as the sharecroppers' farms of Tuscany and the hills stood each among
+/// its own fields: a house of two storeys under a hipped roof, its dovecote tower rising from its middle; the stable
+/// and the hay barn lower against one end; before it the threshing floor (the aia) of beaten earth with the straw
+/// stacks; the kitchen garden behind; a cypress or an oak by it. Its ground runs `way` (0.24) by `back` (0.2) from
+/// `at`.
+fn podere(
+    out: &mut Geometry,
+    soil: &mut Geometry,
+    at: P2,
+    way: P2,
+    back: P2,
+    rng: &mut Rng,
+    clear: &dyn Fn(P2) -> bool,
+) {
+    let p = |u: f32, v: f32| add(at, add(mul(way, u), mul(back, v)));
+    let fr = |u: (f32, f32), v: (f32, f32)| framed(at, way, back, u, v);
+    let wall = shade(rgb_of(rng.pick(&PLASTERS)), rng.range(0.82, 0.96));
+    let roof = rgb_of(rng.pick(&TILES));
+    soil.lay(&fr((0.0, 0.2), (0.0, 0.1)), &[[1.0, 0.0]], shade(rgb(0.66, 0.57, 0.42), rng.range(0.92, 1.05)), EARTH);
+    out.hall(&fr((0.02, 0.14), (0.1, 0.172)), 2.0 * STOREY, wall, PLASTER, STOREY, roof, true);
+    out.hall(&fr((0.068, 0.098), (0.12, 0.152)), 2.9 * STOREY, wall, PLASTER, STOREY, shade(roof, 0.95), true);
+    out.hall(
+        &fr((0.14, 0.205), (0.104, 0.166)),
+        1.15 * STOREY,
+        shade(wall, 0.9),
+        PLASTER,
+        STOREY,
+        shade(roof, 0.92),
+        false,
+    );
+    haystack(out, p(0.17, 0.045), rng.range(0.9, 1.2));
+    if rng.chance(0.6) {
+        haystack(out, p(0.2, 0.07), rng.range(0.7, 1.0));
+    }
+    let garden = fr((0.02, 0.13), (0.178, 0.2));
+    let (kind, crop) = rng.pick(&[(VINES, (0.53, 0.47, 0.32)), (SOWN, (0.5, 0.55, 0.3))]);
+    soil.field(
+        middle(&garden),
+        &garden,
+        |_| 1.0,
+        way[1].atan2(way[0]),
+        shade(rgb_of(crop), rng.range(0.9, 1.08)),
+        kind,
+    );
+    let tree_at = p(-0.015, rng.range(0.05, 0.17));
+    if clear(tree_at) {
+        out.tree(tree_at, rng.range(0.8, 1.0), rng.pick(&[0, 0, 1]), rng.unit());
+    }
+}
+
+/// A Lombard cascina a corte, as the plain's great farms were built round their yards from the end of the fourteenth
+/// century: the house of the farmer and his hands along one side; the long barn across the yard, the cattle below and
+/// the hay above under its great roof; the stables and sheds closing one end, a dovecote tower at a corner; the yard
+/// of beaten earth between them, open on the fourth side, the haystacks outside it. Its ground runs `way` (0.34) by
+/// `back` (0.26) from `at`.
+fn cascina(out: &mut Geometry, soil: &mut Geometry, at: P2, way: P2, back: P2, rng: &mut Rng) {
+    let p = |u: f32, v: f32| add(at, add(mul(way, u), mul(back, v)));
+    let fr = |u: (f32, f32), v: (f32, f32)| framed(at, way, back, u, v);
+    let brick = shade(rgb(0.72, 0.5, 0.38), rng.range(0.9, 1.05));
+    let plaster = shade(rgb_of(rng.pick(&PLASTERS)), rng.range(0.85, 0.98));
+    let roof = rgb_of(rng.pick(&TILES));
+    soil.lay(&fr((0.0, 0.32), (0.0, 0.26)), &[[1.0, 0.0]], shade(rgb(0.64, 0.55, 0.41), rng.range(0.92, 1.05)), EARTH);
+    out.hall(&fr((0.02, 0.3), (0.19, 0.25)), 2.0 * STOREY, plaster, PLASTER, STOREY, roof, false);
+    out.hall(&fr((0.02, 0.3), (0.01, 0.08)), 2.2 * STOREY, brick, BRICK, STOREY, shade(roof, 0.95), false);
+    // The end wing, its ridge running across: its first side along `back`.
+    let wing = [p(0.3, 0.08), p(0.3, 0.19), p(0.245, 0.19), p(0.245, 0.08)];
+    out.hall(&wing, 1.2 * STOREY, brick, BRICK, STOREY, shade(roof, 0.9), false);
+    if rng.chance(0.5) {
+        out.hall(&fr((0.02, 0.055), (0.2, 0.235)), 3.2 * STOREY, brick, BRICK, STOREY, roof, true);
+    }
+    haystack(out, p(-0.03, 0.05), rng.range(1.0, 1.3));
+    haystack(out, p(-0.035, 0.11), rng.range(0.9, 1.2));
+    well(out, p(0.15, 0.135));
 }
 
 /// A town built: onto the map, at the size it is drawn, its trees apart. Each thing that stands stands on the highest
@@ -5900,6 +6137,61 @@ mod tests {
             g.colors[k][3] == PLAIN && (g.positions[k][0] - x).abs() < half && y > spring && y < spring + 0.09
         });
         assert!(portcullis, "no water gate where the walls go over the river");
+    }
+
+    #[test]
+    fn the_country_is_laid_out_in_rectangles_square_to_one_another() {
+        let parts = coast(60.0);
+        let site = Site {
+            at: [32.0, 30.0],
+            county: 1,
+            pop: 60_000,
+            seed: 3,
+            walls: 1,
+            links: vec![],
+            roads: vec![],
+            near: vec![],
+            style: LOMBARD,
+            special: 0,
+            haven: 0,
+        };
+        let built = city(&ground(&parts), &site).expect("a town");
+        let g = &built.ground;
+        let at = |v: usize| [g.positions[v][0], g.positions[v][2]];
+        // Each field's sides (a fan from its middle: the side is the two points at its edge), out past the gardens.
+        let sides: Vec<(f32, f32)> = g
+            .indices
+            .as_chunks::<3>()
+            .0
+            .iter()
+            .filter(|t| g.colors[t[1] as usize][3] == PLOT && g.feet[t[1] as usize][0] == 0.0)
+            .map(|t| (at(t[1] as usize), at(t[2] as usize)))
+            .filter(|(a, b)| length(sub(*b, *a)) > 0.05)
+            .map(|(a, b)| (length(sub(a, site.at)), (b[1] - a[1]).atan2(b[0] - a[0])))
+            .collect();
+        assert!(sides.len() > 500, "{} sides of fields", sides.len());
+        let mut far: Vec<f32> = sides.iter().map(|s| s.0).collect();
+        far.sort_by(f32::total_cmp);
+        let out = far[far.len() / 3];
+        let angles: Vec<f32> = sides.iter().filter(|s| s.0 > out).map(|s| s.1).collect();
+        let (c, s) = angles.iter().fold((0.0, 0.0), |(c, s), a| (c + (4.0 * a).cos(), s + (4.0 * a).sin()));
+        let axis = s.atan2(c) / 4.0;
+        let square = angles
+            .iter()
+            .filter(|a| {
+                let off = (*a - axis).rem_euclid(PI / 2.0);
+                off.min(PI / 2.0 - off) < 0.035
+            })
+            .count();
+        assert!(
+            square as f32 > 0.85 * angles.len() as f32,
+            "{square} of {} sides of the fields run square to the land's lie",
+            angles.len()
+        );
+        // And farmsteads stand among the fields: earth yards beyond the town's own ground.
+        let yards =
+            (0..g.positions.len()).filter(|&v| g.colors[v][3] == EARTH && length(sub(at(v), site.at)) > out).count();
+        assert!(yards > 20, "{yards} corners of farmyards out in the country");
     }
 
     #[test]

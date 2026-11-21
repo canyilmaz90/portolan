@@ -1,12 +1,13 @@
 // The ground in the terrain mode (the political and resources modes are flat maps: world_map.gd). Heights from the
 // height map. The land's colors from space (Blue Marble), graded toward a painted palette: warmer and less green. Land
-// cover on top: forests as a canopy of crowns with their shade, fields as a patchwork of strips, rock on steep slopes,
-// sand where the land is bare, and snow above a snowline that falls with latitude. Lit softly from the north-west,
-// with valleys in shadow and ridges catching the light (ambient occlusion from the heights' mips). Water by depth,
-// with waves and foam at the shore; a beach along low coasts. Haze with distance when the camera tilts. Each pattern
-// fades into its average once it's finer than a few screen pixels (footprint: map pixels a screen pixel). Occupied
-// land is striped in its occupier's color. Each instance is one square chunk of a unit grid mesh (terrain.gd); its
-// skirt vertices (y = -1) hang below the edge to hide cracks between chunks of different detail.
+// cover on top: forests as a canopy of crowns with their shade, the open country in soft drifting colors with the grain
+// of meadow and earth up close, rock on steep slopes, sand where the land is bare, and snow above a snowline that
+// falls with latitude. Lit softly from the north-west, with valleys in shadow and ridges catching the light (ambient
+// occlusion from the heights' mips). Water by depth, with waves and foam at the shore; a beach along low coasts. Haze
+// with distance when the camera tilts. Each pattern fades into its average once it's finer than a few screen pixels
+// (footprint: map pixels a screen pixel). Occupied land is striped in its occupier's color. Each instance is one
+// square chunk of a unit grid mesh (terrain.gd); its skirt vertices (y = -1) hang below the edge to hide cracks
+// between chunks of different detail.
 shader_type spatial;
 render_mode unshaded, world_vertex_coords, cull_disabled;
 
@@ -23,6 +24,10 @@ uniform sampler2D depth_map : filter_linear_mipmap, repeat_enable;
 uniform sampler2D coast_map : filter_linear_mipmap, repeat_enable;
 // Four independent tiling noises, one a channel (MapMeshes.noise), NOISE_PX map pixels across.
 uniform sampler2D noise_map : filter_linear_mipmap, repeat_enable;
+// Photographs of meadow and of bare earth (the city's surfaces: godot/map/art/city), each around 0.5, for the ground's
+// grain up close.
+uniform sampler2D meadow : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D soil : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 // The county image, a county's number a pixel (low byte, high byte), for occupied land's stripes.
 uniform sampler2D county_ids : filter_nearest, repeat_enable;
 // The spacing of the stripes on occupied land, in map pixels (set as the camera moves).
@@ -147,42 +152,34 @@ vec3 gullies(vec2 p, vec2 down) {
 	return sum / weights;
 }
 
-// Fields: blocks of land on a jittered grid, each laid out along its own direction in rows of rectangular fields
-// (a row's fields offset from the next row's, as bricks), each field a little lighter or darker, yellower or greener,
-// some left as pasture; hedges and tracks between them. A tone to multiply the ground by.
-vec3 fields(vec2 xz, float footprint) {
-	vec2 p = xz * 1.1;
-	vec2 base = floor(p - 0.5);
-	float best = 1e9;
-	float second = 1e9;
-	vec2 block = vec2(0.0);
-	for (int j = 0; j < 2; j++) {
-		for (int i = 0; i < 2; i++) {
-			vec2 cell = base + vec2(float(i), float(j));
-			vec2 d = p - cell - 0.15 - 0.7 * hash2(cell);
-			float d2 = dot(d, d);
-			if (d2 < best) {
-				second = best;
-				best = d2;
-				block = cell;
-			} else {
-				second = min(second, d2);
-			}
-		}
-	}
-	float angle = hash(block + vec2(13.0, 29.0)) * PI;
-	vec2 q = mat2(vec2(cos(angle), -sin(angle)), vec2(sin(angle), cos(angle))) * xz;
-	vec2 size = vec2(0.16, 0.07) * (0.75 + 0.5 * hash2(block + vec2(41.0, 5.0)));
-	float row = floor(q.y / size.y);
-	q.x += hash(vec2(row, block.x * 31.0 + block.y)) * size.x;
-	vec2 field = vec2(floor(q.x / size.x), row);
-	vec2 inside = fract(q / size) * size;
-	float to_edge = min(min(inside.x, size.x - inside.x), min(inside.y, size.y - inside.y));
-	float width = max(0.006, 0.6 * footprint);
-	float hedge = max(1.0 - smoothstep(0.0, width, to_edge), 1.0 - smoothstep(0.0, 0.03, sqrt(second) - sqrt(best)));
-	float tone = hash(field + block * 97.0);
-	vec3 toward = tone < 0.28 ? vec3(1.18, 1.1, 0.76) : (tone < 0.55 ? vec3(0.86, 0.97, 0.78) : (tone < 0.8 ? vec3(1.05, 0.95, 0.82) : vec3(0.82, 0.8, 0.7)));
-	return mix(vec3(1.0), toward, 0.5 + 0.4 * fract(tone * 7.3)) * (1.0 - 0.16 * hedge);
+// The open country, up close (the user, 20 November, of the fields drawn here as rows of bricks: "Can we make the
+// ground consists of natural continuous colors?"): no pattern, the land's own colors drifting softly, as a
+// countryside does seen from a height, between the green of grass and meadow, the ochre of stubble and dry grass and
+// the brown of ploughed earth, over a few kilometres and over a few hundred metres. A tone to multiply the ground by,
+// `farmed` (0 to 1) as much as the land is farmed.
+vec3 country(vec2 xz, float farmed) {
+	vec4 wide = noise4(xz, 3.0);
+	vec4 mid = noise4(xz, 9.0);
+	vec4 near = noise4(xz, 23.0);
+	float dry = 0.5 * wide.g + 0.32 * mid.r + 0.18 * near.b;
+	float ploughed = 0.55 * mid.a + 0.45 * near.g;
+	vec3 tone = mix(vec3(0.86, 1.05, 0.8), vec3(1.17, 1.05, 0.76), smoothstep(0.34, 0.66, dry));
+	tone = mix(tone, vec3(1.0, 0.86, 0.72), 0.6 * smoothstep(0.55, 0.78, ploughed));
+	// Farmed land a little warmer on the whole than the wild: as much stubble and plough as green.
+	tone *= mix(vec3(1.0), vec3(1.08, 1.02, 0.86), farmed);
+	return mix(vec3(1.0), tone, 0.45 + 0.4 * farmed);
+}
+
+// The ground's grain from photographs of meadow and of bare earth (the city's surfaces), around 1: sampled twice,
+// at two sizes and turned, and the two blended by a noise, so no tile repeats; more earth where the land is `bare`.
+vec3 grain(vec2 xz, float bare) {
+	vec2 a = xz / 0.31;
+	vec2 b = mat2(vec2(0.8, 0.6), vec2(-0.6, 0.8)) * xz / 0.53;
+	float which = smoothstep(0.3, 0.7, noise4(xz, 14.0).r);
+	vec3 sward = mix(texture(meadow, a).rgb, texture(meadow, b).rgb, which);
+	vec3 earth = mix(texture(soil, a * 1.4).rgb, texture(soil, b * 1.4).rgb, which);
+	vec3 g = 2.0 * mix(sward, earth, bare);
+	return mix(vec3(dot(g, vec3(0.3, 0.59, 0.11))), g, 0.45);
 }
 
 void fragment() {
@@ -237,11 +234,15 @@ void fragment() {
 	vec4 broad = noise4(map_xz, 1.5);
 	base *= 0.9 + 0.2 * broad.b;
 
-	// Fields where crops grow, up close.
-	float near_fields = 1.0 - smoothstep(0.04, 0.09, footprint);
-	if (near_fields > 0.0 && c.b > 0.05) {
-		float farmed = smoothstep(0.15, 0.45, c.b + 0.3 * (broad.a - 0.5));
-		base *= mix(vec3(1.0), fields(map_xz, footprint), farmed * near_fields);
+	// The open country's own colors, from a little way off; its grain up close.
+	float country_shown = 1.0 - smoothstep(0.08, 0.3, footprint);
+	if (country_shown > 0.0) {
+		float farmed = smoothstep(0.1, 0.45, c.b + 0.3 * (broad.a - 0.5));
+		base *= mix(vec3(1.0), country(map_xz, farmed), country_shown);
+	}
+	float grain_shown = 1.0 - smoothstep(0.012, 0.035, footprint);
+	if (grain_shown > 0.0) {
+		base *= mix(vec3(1.0), grain(map_xz, clamp(0.3 * bare + 0.4 * (fine.a - 0.3), 0.0, 1.0)), 0.6 * grain_shown);
 	}
 	// Sand ripples where the land is bare, up close.
 	base *= 1.0 + 0.08 * bare * (noise4(map_xz * vec2(1.0, 3.0), 30.0).r - 0.5) * (1.0 - smoothstep(0.03, 0.08, footprint));

@@ -896,6 +896,10 @@ func _bench(dir: String, views_only: bool) -> void:
 		["pavia-turned", map.project(9.16, 45.185), 3.0, 200.0, 40.0],
 		["florence-turned", map.project(11.255, 43.773), 3.0, 300.0, 40.0],
 		["verona-top", map.project(11.0, 45.44), 2.5, 0.0, 80.0],
+		# The open country up close, away from any town, and a hill town's roads coming up to it.
+		["country-close", map.project(9.33, 45.27), MapCamera.MIN_HEIGHT, 30.0, 45.0],
+		["country-mid", map.project(9.33, 45.27), 8.0, 30.0, 45.0],
+		["siena-roads", map.project(11.33, 43.32), 2.5, 120.0, 40.0],
 		# The walls over the Arno below Florence and over the Ticino above Pavia, low: the arches, the water gate.
 		["florence-watergate", Vector2(4351.29, 1544.73), MapCamera.MIN_HEIGHT, 90.0, MapCamera.MIN_PITCH],
 		["pavia-watergate", Vector2(4303.85, 1505.2), MapCamera.MIN_HEIGHT, 270.0, MapCamera.MIN_PITCH],

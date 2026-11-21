@@ -805,7 +805,8 @@ pub(super) fn venice(ground: &Ground, site: &Site) -> City {
             continue;
         };
         let from = add(gate, mul(unit(sub(gate, mestre)), 0.08));
-        let path = route(from, leaves, 0.1, |p, q| going(ground, p, q, false, site.seed));
+        let path =
+            route(from, leaves, 0.1, |p, q| going(ground, p, q, false, site.seed, (&|p| ground.raised(p), EASY_GRADE)));
         if path.len() < 2 || length(sub(path[path.len() - 1], leaves)) > 0.3 {
             continue;
         }

@@ -88,6 +88,8 @@ func load_terrain(map_size: Vector2, lat_top: float) -> void:
 	material.set_shader_parameter("coast_map", coast_texture)
 	material.set_shader_parameter("ground", load(DATA + "ground.webp"))
 	material.set_shader_parameter("cover", load(DATA + "cover.webp"))
+	material.set_shader_parameter("meadow", _grain("grass"))
+	material.set_shader_parameter("soil", _grain("earth"))
 	depth_texture = load(DATA + "depth.webp")
 	material.set_shader_parameter("depth_map", depth_texture)
 	material.set_shader_parameter("map_size", map_size)
@@ -179,3 +181,13 @@ func _grid() -> ArrayMesh:
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	return mesh
+
+
+## A city surface's photograph (godot/map/art/city) as a texture with its mipmaps, for the ground's grain up close.
+func _grain(surface: String) -> ImageTexture:
+	var image: Image = load("res://map/art/city/%s.jpg" % surface).get_image()
+	if image.is_compressed():
+		image.decompress()
+	image.convert(Image.FORMAT_RGBA8)
+	image.generate_mipmaps()
+	return ImageTexture.create_from_image(image)

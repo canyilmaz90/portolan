@@ -11,7 +11,7 @@
 use std::collections::HashSet;
 
 use crate::city::{
-    Geometry, Ground, P2, ROAD_COLOR, dot, going, lay_road, length, rounded, route, squared, sub, town_half,
+    Geometry, Ground, P2, ROAD_COLOR, ROAD_GRADE, dot, going, lay_road, length, rounded, route, squared, sub, town_half,
 };
 
 /// The people of a great city, which the great roads join.
@@ -57,6 +57,7 @@ pub fn network(ground: &Ground, seats: &[Seat], wanted: &[bool], town_scale: f32
     let circle: Vec<f32> = seats.iter().map(|s| reach(s.pop) * town_scale / ground.scale).collect();
     let gap = |a: P2, b: P2| dot(sub(a, b), sub(a, b));
     let longest = LONGEST / ground.scale;
+    let relief = |p: P2| ground.raised(p);
     let great: Vec<usize> = (0..seats.len()).filter(|k| seats[*k].pop >= GREAT).collect();
     // Each great road's legs, from town to town along it; a leg two great roads share is found once.
     let mut legs: Vec<(usize, usize)> = Vec::new();
@@ -103,7 +104,7 @@ pub fn network(ground: &Ground, seats: &[Seat], wanted: &[bool], town_scale: f32
             if others.iter().any(|&k| length(sub(q, at[k])) < circle[k]) {
                 return None;
             }
-            going(ground, p, q, trodden.contains(&tread(p)) && trodden.contains(&tread(q)), 0)
+            going(ground, p, q, trodden.contains(&tread(p)) && trodden.contains(&tread(q)), 0, (&relief, ROAD_GRADE))
         });
         // Towns no road joins over the land (across the sea, say) get none.
         if path.len() < 3 || length(sub(path[path.len() - 1], at[b])) > 1.0 {
@@ -132,7 +133,7 @@ pub fn network(ground: &Ground, seats: &[Seat], wanted: &[bool], town_scale: f32
             if others.iter().any(|&j| length(sub(q, at[j])) < circle[j]) {
                 return None;
             }
-            going(ground, p, q, trodden.contains(&tread(p)) && trodden.contains(&tread(q)), 0)
+            going(ground, p, q, trodden.contains(&tread(p)) && trodden.contains(&tread(q)), 0, (&relief, ROAD_GRADE))
         });
         if path.len() < 3 || length(sub(path[path.len() - 1], meets)) > 1.0 {
             continue;
