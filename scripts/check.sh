@@ -2,7 +2,7 @@
 # Every check, run before each commit; stops at the first that fails.
 #   scripts/check.sh          Rust (format, lints, tests), the pipeline (types, tests), then the bridge, Godot's bench
 #                             on the GPU, and the Linux and Android exports
-#   scripts/check.sh --quick  Rust and the pipeline only
+#   scripts/check.sh --quick  Rust, the pipeline and the task tracker only
 # The pipeline's content test reads the built map: run npm run map:build first on a fresh clone.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -20,6 +20,8 @@ step "pipeline types"
 npm run -s typecheck
 step "pipeline tests"
 npx vitest run --reporter=dot
+step "tracker"
+python3 -m unittest discover -s tools/tracker -q
 
 [ "${1:-}" = "--quick" ] && { step "quick checks passed"; exit 0; }
 

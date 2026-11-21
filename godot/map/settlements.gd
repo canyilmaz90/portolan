@@ -72,6 +72,9 @@ const TOWNS_KEPT := 40
 const TOWN_SEEN_TO := 70.0
 const GROUND_SEEN_TO := 60.0
 const TREES_SEEN_TO := 12.0
+## Nearer than this a town's trees are drawn whole; beyond it, out to TREES_SEEN_TO, each as a few faces (crates/
+## mapmesh's far_trees), where a crown is a few pixels across.
+const TREES_WHOLE_TO := 5.0
 const SHADOWS_SEEN_TO := 8.0
 ## How often (seconds) the sim's walls are asked again, so a town whose walls changed is built anew.
 const WALLS_EVERY := 3.0
@@ -83,7 +86,8 @@ const SURFACES := [
 ]
 
 var material: ShaderMaterial
-## The towns': what stands, its shadows, its ground.
+## The towns': what stands, its shadows, its ground, and the ways of earth over every town's ground (the network's
+## and the towns' own: the same shader as the ground, drawn after it).
 var city_materials: Array[ShaderMaterial] = []
 var houses := 0
 var towns := Towns.new()
@@ -98,15 +102,23 @@ var _towns := {}
 var _wanted := PackedInt32Array()
 var _wanted_walls := PackedInt32Array()
 var _roads_laid := false
+## The network's roads within each town's circle (seat -> its mesh), drawn while the town's own roads are not.
+var _inner_roads := {}
+## The network's meshes (outside the towns and within them), shown only while the camera is low enough for a road to
+## be seen (city_ground's fades), so that from afar they cost nothing.
+var _net_meshes: Array[MeshInstance3D] = []
 var _walls := PackedInt32Array()
 var _walls_asked := -1e9
 ## The towns' level ground as the shaders read it (crates/mapmesh's flats).
 var _flat_image: Image
 var _flat_texture: ImageTexture
 var _flats_wait := 0.0
+## The relief the towns stand on (`_on_ground`).
+var _terrain: Terrain
 
 
 func build(map: WorldMap, sim: SimHost, terrain: Terrain) -> void:
+	_terrain = terrain
 	material = ShaderMaterial.new()
 	material.shader = load("res://map/settlements.gdshader")
 	material.set_shader_parameter("relief_map", terrain.relief_texture)
@@ -235,30 +247,49 @@ static func _style(lon_lat: Vector2) -> int:
 	return SOUTHERN
 
 
-## The towns' materials, shared by all: what stands, its shadows, its ground.
+## The towns' materials, shared by all: what stands, its shadows, its ground, its roads.
 func _city_materials(map: WorldMap, terrain: Terrain) -> void:
-	for shader in ["city", "city_shadow", "city_ground"]:
+	for shader in ["city", "city_shadow", "city_ground", "city_ground"]:
 		var m := ShaderMaterial.new()
 		m.shader = load("res://map/%s.gdshader" % shader)
 		m.set_shader_parameter("relief_map", terrain.relief_texture)
 		m.set_shader_parameter("height_map", terrain.height_texture)
 		m.set_shader_parameter("map_size", Vector2(map.width, map.height))
 		city_materials.append(m)
-	city_materials[2].set_shader_parameter("coast_map", terrain.coast_texture)
-	city_materials[2].set_shader_parameter("height_cell", terrain.height_cell)
-	for k in [0, 2]:
+	var surfaces := _surfaces("")
+	for k in [0, 2, 3]:
 		city_materials[k].set_shader_parameter("noise_map", terrain.noise_texture)
-		city_materials[k].set_shader_parameter("surfaces", _surfaces(""))
+		city_materials[k].set_shader_parameter("surfaces", surfaces)
 		city_materials[k].set_shader_parameter("unit", Towns.scale())
 	city_materials[0].set_shader_parameter("reliefs", _surfaces("_n"))
-	# The shadows are drawn after the borders and rivers, the ground before them; each town's its own instance, so
-	# only the near ones cast them.
-	city_materials[1].render_priority = 5
+	# The ground and the roads over it alike.
+	for k in [2, 3]:
+		city_materials[k].set_shader_parameter("coast_map", terrain.coast_texture)
+		city_materials[k].set_shader_parameter("height_cell", terrain.height_cell)
+		_share_land(city_materials[k], terrain)
+		map.share_ground(city_materials[k])
+	# The roads after every town's ground (its fields, its earth), so that nothing lies over a road; the borders,
+	# rivers and shadows after them (world_map.gd's order: the sea, the fills, the ground, the roads, the bands, the
+	# lines, the rivers, the shadows, the names). Each town's its own instance, so only the near ones cast shadows.
+	city_materials[3].render_priority = 1
+	city_materials[1].render_priority = 6
+
+
+## Gives a ground material (anything drawn with land_color.gdshaderinc) the land's colour as the terrain has it: the
+## ground and cover textures and the grade, read from the terrain's material, a shader default where it left one.
+func _share_land(m: ShaderMaterial, terrain: Terrain) -> void:
+	for name in ["ground", "cover", "meadow", "soil", "haze", "shade_relief", "lift", "gain", "saturation", "warm_saturation", "warmth"]:
+		var value: Variant = terrain.material.get_shader_parameter(name)
+		if value == null:
+			value = RenderingServer.shader_get_parameter_default(terrain.material.shader.get_rid(), name)
+		m.set_shader_parameter(name, value)
 
 
 ## Asks for the towns near `focus` (map pixels) while the camera is low enough to show them, nearest first, and lets
 ## go of the farthest beyond TOWNS_KEPT.
 func follow(focus: Vector2, camera_height: float) -> void:
+	for mesh in _net_meshes:
+		mesh.visible = camera_height <= CLOSE_UP_TO[1]
 	if camera_height > CLOSE_UP_TO[1]:
 		return
 	var now := Time.get_ticks_msec() / 1000.0
@@ -306,7 +337,15 @@ func _process(delta: float) -> void:
 	for done in towns.poll():
 		match done.kind:
 			"roads":
-				_add_mesh(done.ground, city_materials[2], self, 0.0, 0)
+				var net := _add_mesh(done.ground, city_materials[3], self, 0.0, 0)
+				if net:
+					_net_meshes.append(net)
+				for inner: Dictionary in done.inner:
+					var mesh := _add_mesh(inner.ground, city_materials[3], self, 0.0, 0)
+					if mesh:
+						_net_meshes.append(mesh)
+						_inner_roads[inner.seat] = mesh
+						_inner_shown(inner.seat)
 				_roads_laid = true
 			"town", "none":
 				var i: int = done.seat
@@ -328,14 +367,42 @@ func _process(delta: float) -> void:
 						shadows.material_override = city_materials[1]
 						shadows.visibility_range_end = SHADOWS_SEEN_TO
 						node.add_child(shadows)
-					_add_mesh(done.trees, city_materials[0], node, TREES_SEEN_TO, done.style)
+					var trees := _add_mesh(done.trees, city_materials[0], node, TREES_WHOLE_TO, done.style)
+					if trees:
+						_on_ground(trees)
+					var far_trees := _add_mesh(done.far_trees, city_materials[0], node, TREES_SEEN_TO, done.style)
+					if far_trees:
+						_on_ground(far_trees)
+						far_trees.visibility_range_begin = TREES_WHOLE_TO
 					_add_mesh(done.ground, city_materials[2], node, GROUND_SEEN_TO, done.style)
+					_add_mesh(done.roads, city_materials[3], node, GROUND_SEEN_TO, done.style)
+				_inner_shown(i)
+
+
+## A town's trees are seen out to a distance from the ground they stand on: Godot measures it to the middle of a
+## mesh's box, so their box is set about that ground (from the relief under the town's middle), not raised far over
+## it as the other meshes' boxes are, which would keep them from ever being near enough.
+func _on_ground(instance: MeshInstance3D) -> void:
+	var aabb := instance.mesh.get_aabb()
+	var mid := aabb.get_center()
+	var top := _terrain.relief.surface_at(mid.x, mid.z) * _terrain.relief_scale + aabb.end.y + 2.0
+	instance.custom_aabb = AABB(Vector3(aabb.position.x - 2.0, -0.5, aabb.position.z - 2.0),
+		Vector3(aabb.size.x + 4.0, top + 0.5, aabb.size.z + 4.0))
 
 
 func _let_go(i: int) -> void:
 	if _towns.has(i):
 		_towns[i].node.queue_free()
 		_towns.erase(i)
+		_inner_shown(i)
+
+
+## The network's roads within seat `i`'s circle: drawn always while it stands no town, else only beyond where the
+## town's own roads are drawn, so the net never stops short of a town.
+func _inner_shown(i: int) -> void:
+	if _inner_roads.has(i):
+		var built: bool = _towns.has(i) and _towns[i].node.get_child_count() > 0
+		_inner_roads[i].visibility_range_begin = GROUND_SEEN_TO - 1.0 if built else 0.0
 
 
 ## A mesh of a town's or the roads' (crates/mapmesh's city geometry) under `parent`, drawn with `drawn_with` up to

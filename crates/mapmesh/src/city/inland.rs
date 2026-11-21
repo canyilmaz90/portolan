@@ -855,6 +855,10 @@ struct Main {
     line: Line,
     own: f32,
     other: Option<Neighbor>,
+    /// Its rank (`MAESTRA`, `STRADA`; `VICINALE` for a road of the town's own), and where it leaves the town's
+    /// circle for the network's road (none for a road of its own).
+    rank: u8,
+    leaves: Option<P2>,
 }
 
 /// A precinct of one of the town's great buildings: what it holds, its own frame (its front on its street at `t` 0)
@@ -1322,12 +1326,26 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             continue;
         };
         let leaves_at = line[k];
+        // Roads that leave the town together and part beyond it are one road out of it, by one gate.
+        if let Some(m) = mains.iter_mut().find(|m| m.leaves.is_some_and(|l| length(sub(l, leaves_at)) < 0.45)) {
+            m.rank = m.rank.min(link.rank);
+            continue;
+        }
         let path = route(heart, leaves_at, 0.1, |p, q| cost(p, q, &trodden));
         if path.len() < 2 || length(sub(path[path.len() - 1], leaves_at)) > 0.3 {
             continue;
         }
         tread_all(&path, &mut trodden);
-        let mut way = rounded(&path);
+        // Out past the walls it wanders a little as a road does, but by a river (its bridge) and where it meets the
+        // network's road.
+        let swing = |p: P2| {
+            let by_river = (0..8).any(|k| {
+                let a = TAU * k as f32 / 8.0;
+                ground.river(add(p, mul([a.cos(), a.sin()], 0.15)))
+            });
+            if by_river { 0.0 } else { 0.06 * smoothstep(1.1 * walled, 1.8 * walled, length(sub(p, heart))) }
+        };
+        let mut way = wandering(&natural(&path, 0.045), (1.6, 0.5), site.seed, swing);
         let own = Line::new(way.clone()).length();
         let mut gone = 0.0;
         for pair in line[k..].windows(2) {
@@ -1337,7 +1355,13 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             }
             way.push(pair[1]);
         }
-        mains.push(Main { line: Line::new(way), own, other: link.other.clone() });
+        mains.push(Main {
+            line: Line::new(way),
+            own,
+            other: link.other.clone(),
+            rank: link.rank,
+            leaves: Some(leaves_at),
+        });
     }
     // A town no road of the network reaches still has its roads out, to its fields and villages and on: one on the
     // far side of the one it has, or two across its land.
@@ -1355,9 +1379,9 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             continue;
         }
         tread_all(&path, &mut trodden);
-        let way = rounded(&path);
+        let way = natural(&path, 0.045);
         let own = Line::new(way.clone()).length();
-        mains.push(Main { line: Line::new(way), own, other: None });
+        mains.push(Main { line: Line::new(way), own, other: None, rank: VICINALE, leaves: None });
     }
 
     let wets = |line: &[P2]| line.windows(2).any(|w| (0..=4).any(|k| ground.river(lerp(w[0], w[1], k as f32 / 4.0))));
@@ -1419,7 +1443,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             }
             let steps = (length(sub(far, heart)) / 0.08).ceil() as usize;
             let mut points: Vec<P2> = (0..=steps).map(|s| lerp(heart, far, s as f32 / steps as f32)).collect();
-            points.extend(rounded(&on).into_iter().skip(1));
+            points.extend(natural(&on, 0.045).into_iter().skip(1));
             points.extend(rest);
             Some(Line::new(points))
         };
@@ -1428,7 +1452,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         {
             tread_all(&line.points, &mut trodden);
             let own = line.length();
-            mains.push(Main { line, own, other: None });
+            mains.push(Main { line, own, other: None, rank: VICINALE, leaves: None });
             bridge_main = Some(mains.len() - 1);
         }
         for (i, a) in crossing_ones {
@@ -2331,7 +2355,56 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         }
         last
     };
-    let mut lanes: Vec<Vec<P2>> = Vec::new();
+    // The ways it knows on its land (`Ways`): the network's drawn about it, the lanes among its own streets, its main
+    // roads from their gates out to its circle (where the network's go on); then each lane, track and path it lays,
+    // as it is laid, so that the next joins the nearest and its fields keep off them all.
+    let mut ways = Ways::new();
+    for stretch in &site.roads {
+        ways.known(stretch.points.iter().map(|p| ground.local(*p)).collect(), stretch.rank);
+    }
+    let inner = ways.list.len();
+    for lane in &lanes_in {
+        ways.known(lane.clone(), CARRAIA);
+    }
+    let own_ways = ways.list.len();
+    for m in &mains {
+        let gate = gate_of(m);
+        let drawn: Vec<P2> = m
+            .line
+            .points
+            .iter()
+            .zip(&m.line.lengths)
+            .filter(|(_, l)| **l >= gate - 0.05 && **l <= m.own + 1e-4)
+            .map(|(p, _)| *p)
+            .collect();
+        ways.lay_as_is(drawn, m.rank);
+    }
+    // A lane over the land as a road finds its way (`going`: slanting up a slope, round rough ground), taking to
+    // the lanes already trodden where one goes its way, so lanes fork; never through the walls.
+    let mut lane = |from: P2, to: P2| -> Option<Vec<P2>> {
+        let path =
+            route_by(from, to, 0.1, (1.0, 1.2), |p, q| if outside(q) < 0.1 { None } else { cost(p, q, &trodden) });
+        if path.len() < 2 || length(sub(path[path.len() - 1], to)) > 0.15 {
+            return None;
+        }
+        tread_all(&path, &mut trodden);
+        Some(wandering(&natural(&path, 0.045), (1.2, 0.3), site.seed ^ 0x1a2e, |_| 0.035))
+    };
+    // A road of its own that ends at its circle (over its bridge, or out to its fields) goes on to the nearest way
+    // ahead of it, as a lane, if one is near.
+    for (i, m) in mains.iter().enumerate().filter(|(_, m)| m.leaves.is_none() && m.line.points.len() >= 2) {
+        let n = m.line.points.len();
+        let (end, ahead) = (m.line.points[n - 1], unit(sub(m.line.points[n - 1], m.line.points[n - 2])));
+        let onward = ways.nearest(end, 3.5, |k, _| k != own_ways + i && !(inner..own_ways).contains(&k));
+        if let Some((to, _, gap)) = onward
+            && gap > 0.3
+            && dot(unit(sub(to, end)), ahead) > 0.2
+            && let Some(line) = lane(end, to)
+        {
+            ways.lay(ground, &line, VICINALE);
+        }
+    }
+    ways.claim(&mut taken, 0.01);
     // On each main road an inn near the gate and a church of the borgo further out; a friary outside a city's gate.
     for (k, m) in mains.iter().enumerate().filter(|_| growth > 0.2) {
         let gate = gate_of(m);
@@ -2404,11 +2477,17 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             }
         }
     }
+    // Each village on its street, its lane found over the land to its road; then lanes between the villages and to
+    // the roads about them.
     for (v, way, q) in &villages {
+        village(&mut standing, &mut soil, &mut ways, ground, land, *v, *way, &mut rng);
         let from = sub(*v, mul(*way, 0.42));
-        lay_road(&mut soil, &[*q, from], 0.018, ROAD_COLOR, |_| 1.0);
-        lanes.push(vec![*q, from]);
-        village(&mut standing, &mut soil, ground, land, *v, *way, &mut rng);
+        let line = lane(from, *q).unwrap_or_else(|| vec![from, *q]);
+        ways.lay(ground, &line, VICINALE);
+    }
+    cross_lanes(&mut ways, ground, &villages, &mut lane);
+    for k in own_ways..ways.list.len() {
+        taken.claim_line(&ways.list[k].line, ways.list[k].half + 0.01);
     }
 
     // The villas out in the country by the main roads, each in its walled garden, its gate toward the road with an
@@ -2445,7 +2524,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             taken.claim_line(&avenue_line, 0.03);
             villa(&mut standing, &mut soil, at, way, back, big, &mut rng);
             avenue(&mut standing, avenue_line[0], avenue_line[1], &mut rng);
-            lanes.push(avenue_line.to_vec());
+            ways.lay(ground, &avenue_line, CARRAIA);
             estates.push((at, foot, avenue_line, big));
         }
     }
@@ -2470,7 +2549,15 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                 .min_by(|a, b| a.1.total_cmp(&b.1))
         };
         let tries = (110.0 * walled * (0.35 + growth)) as usize;
-        outskirts((&mut standing, &mut soil, &mut taken, &mut rng), &mut lanes, tries, &pick, &chance, &road_at, &fits);
+        outskirts(
+            (&mut standing, &mut soil, &mut taken, &mut rng),
+            (&mut ways, ground),
+            tries,
+            &pick,
+            &chance,
+            &road_at,
+            &fits,
+        );
     }
 
     // Kitchen gardens in strips and orchards round the walls between the borghi, a clump of trees now and then.
@@ -2528,68 +2615,6 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         }
     }
 
-    // The main roads beyond the gates, laid over the ground as far as the town draws them; the lanes.
-    for m in &mains {
-        let gate = gate_of(m);
-        let drawn: Vec<P2> = m
-            .line
-            .points
-            .iter()
-            .zip(&m.line.lengths)
-            .filter(|(_, l)| **l >= gate - 0.05 && **l <= m.own + 1e-4)
-            .map(|(p, _)| *p)
-            .collect();
-        lay_road(&mut soil, &drawn, 0.034, ROAD_COLOR, |_| 1.0);
-    }
-    for lane in &mut lanes {
-        *lane = squared(ground, lane);
-    }
-    for lane in &lanes {
-        lay_road(&mut soil, lane, 0.012, shade(ROAD_COLOR, 0.97), |_| 0.7);
-    }
-
-    // The fields, from the walls out (under the borghi's houses and gardens, which are laid over them), thinning
-    // into the wild a way beyond the town and round its villages.
-    {
-        let belt = 2.0 + 0.3 * walled;
-        let farmed = |p: P2| -> f32 {
-            let mut most = 1.0 - (outside(p) - 0.3 - 3.0 * spread).max(0.0) / belt;
-            for (v, _, _) in &villages {
-                most = most.max(0.78 - length(sub(p, *v)) / 1.1);
-            }
-            most + 0.5 * (smooth2(p[0] * 0.9, p[1] * 0.9, site.seed ^ 0x3a) - 0.5)
-        };
-        let shows = |p: P2| -> f32 {
-            if !ground.buildable(land, p, 0.0) {
-                return 0.0;
-            }
-            smoothstep(0.1, 0.42, farmed(p))
-                * smoothstep(0.1, 0.35, outside(p))
-                * (1.0 - smoothstep(600.0, 1100.0, ground.grade(p)))
-        };
-        let clear = |p: P2| {
-            ground.buildable(land, p, 0.08)
-                && shows(p) > 0.5
-                && !taken.taken(p)
-                && mains.iter().all(|m| away(&m.line.points, p) > 0.07)
-                && villages.iter().all(|(v, _, _)| length(sub(*v, p)) > 0.6)
-                && estates.iter().all(|e| length(sub(p, middle(&e.1))) > 0.33 * e.3 && away(&e.2, p) > 0.06)
-        };
-        let worth = |c: P2| farmed(c) >= 0.05 && outside(c) >= 0.2 && ground.buildable(land, c, 0.05);
-        let reach = (extent / CENTURIA).ceil() as i32;
-        holdings(
-            &mut fields,
-            &mut standing,
-            ground,
-            (site.seed, style),
-            (heart, unit(turn(axis))),
-            (-reach, reach, -reach, reach),
-            &worth,
-            &shows,
-            &clear,
-        );
-    }
-
     // A mill or two on the rises.
     let mut mills: Vec<P2> = Vec::new();
     for _ in 0..120 {
@@ -2610,7 +2635,40 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             && mains.iter().all(|m| away(&m.line.points, p) > 0.1)
         {
             mills.push(p);
+            taken.claim(&ngon(p, 0.07, 8, 0.0));
             windmill(&mut standing, p, unit([rng.range(-1.0, 1.0), rng.range(-1.0, 1.0)]));
+        }
+    }
+
+    // The country (`country`): its fields fill the land between the ways, the water, the slopes and what the town
+    // built outside its walls, thinning into the wild a way beyond the town and round its villages, with their
+    // farmsteads; laid when every way is, so that they keep off them all. Their tracks and field paths are laid
+    // with the town's own ways.
+    {
+        let belt = 2.0 + 0.3 * walled;
+        let farmed = |p: P2| -> f32 {
+            let mut most = 1.0 - (outside(p) - 0.3 - 3.0 * spread).max(0.0) / belt;
+            for (v, _, _) in &villages {
+                most = most.max(0.78 - length(sub(p, *v)) / 1.1);
+            }
+            most + 0.5 * (smooth2(p[0] * 0.9, p[1] * 0.9, site.seed ^ 0x3a) - 0.5)
+        };
+        let open = |p: P2| land.holds(ground.county(p), p) && outside(p) > 0.15 && !in_walls(p);
+        let at_villages: Vec<P2> = villages.iter().map(|(v, _, _)| *v).collect();
+        let country = country::Country {
+            ground,
+            seed: site.seed,
+            style,
+            heart,
+            reach: extent,
+            axis: unit(axis),
+            farmed: &farmed,
+            open: &open,
+            taken: Some(&taken),
+            villages: &at_villages,
+        };
+        for track in country::lay(&country, &ways.list, &mut fields, &mut standing) {
+            ways.lay_as_is(track.line, track.rank);
         }
     }
 
@@ -2633,11 +2691,10 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             crossings.push((near, roofed && crosses, false));
             roofed &= !crosses;
         }
-        for lane in &lanes {
-            crossings.push((lane.clone(), false, false));
-        }
-        for road in &site.roads {
-            crossings.push((road.iter().map(|p| ground.local(*p)).collect(), false, false));
+        for (k, way) in ways.list.iter().enumerate() {
+            if !(inner..own_ways).contains(&k) {
+                crossings.push((way.line.clone(), false, false));
+            }
         }
         let mut built: Vec<[P2; 2]> = Vec::new();
         if great {
@@ -2690,7 +2747,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
     }
 
     fields.append(soil);
-    Some(finish(ground, standing, fields))
+    Some(finish(ground, standing, fields, ways.drawn))
 }
 
 /// A timber jetty on piles from the beach at `from` out over the water to `to`.

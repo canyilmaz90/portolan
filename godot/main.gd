@@ -899,6 +899,8 @@ func _bench(dir: String, views_only: bool) -> void:
 		# The open country up close, away from any town, and a hill town's roads coming up to it.
 		["country-close", map.project(9.33, 45.27), MapCamera.MIN_HEIGHT, 30.0, 45.0],
 		["country-mid", map.project(9.33, 45.27), 8.0, 30.0, 45.0],
+		# The net of roads over the Po plain between Milan, Pavia, Lodi and Piacenza, from mid height.
+		["plain-net", map.project(9.42, 45.25), 18.0, 0.0, 55.0],
 		["siena-roads", map.project(11.33, 43.32), 2.5, 120.0, 40.0],
 		# The walls over the Arno below Florence and over the Ticino above Pavia, low: the arches, the water gate.
 		["florence-watergate", Vector2(4351.29, 1544.73), MapCamera.MIN_HEIGHT, 90.0, MapCamera.MIN_PITCH],

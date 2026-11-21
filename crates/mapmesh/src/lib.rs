@@ -22,7 +22,7 @@ mod water;
 pub use build::{Mesh, Shore, Tile, borders, build, shores, smooth_borders};
 pub use city::{
     City, Geometry as CityGeometry, Ground as CityGround, Link as CityLink, Neighbor as CityNeighbor, Site as CitySite,
-    VENETIAN, VENICE, Wet, by_water, city, venice_mainland,
+    Stretch as RoadStretch, VENETIAN, VENICE, Wet, by_water, city, venice_mainland,
 };
 pub use flats::{FLAT_PER_PX, Flat, Flats, flat as town_flat};
 pub use heights::{HeightField, f16_bits};
@@ -31,5 +31,7 @@ pub use labels::{Label, LabelMap};
 pub use noise::tiling_noise;
 pub use ports::{CoastField, Port, PortName};
 pub use rivers::{River, RiverBand, build_rivers, parse_rivers, river_bands};
-pub use roads::{Road, Seat as RoadSeat, lay as lay_roads, network as road_network, reach as town_reach};
+pub use roads::{
+    Network as RoadNetwork, Road, Seat as RoadSeat, lay as lay_roads, network as road_network, reach as town_reach,
+};
 pub use shapes::{Shape, Shapes, parse};

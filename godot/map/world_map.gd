@@ -60,6 +60,12 @@ var _levels: Array[Node3D] = []
 ## Each level's fills, shown in the flat modes.
 var _fills: Array[Node3D] = []
 var _materials := {}
+## Other materials drawn on the terrain's ground that dress the land as it does (the towns' fields), kept in step with its
+## politics, stripes and picks.
+var _ground_users: Array[ShaderMaterial] = []
+var _county_ids_texture: ImageTexture
+var _stripe_period := 4.0
+var _picked := [0, 0, 0, 0]
 var _sea: MeshInstance3D
 var _mode := Mode.TERRAIN
 
@@ -115,12 +121,13 @@ func load_map() -> void:
 	materials.bands.next_pass = materials.band_colors
 	# The bands over the ground, the lines over the bands, the rivers over the lines: a river drawn on the border it
 	# runs along hides the border's line, its bands showing on either bank.
-	materials.bands.render_priority = 1
-	materials.band_colors.render_priority = 2
-	materials.lines.render_priority = 3
+	# After the towns' ground (0) and their roads (1: settlements.gd).
+	materials.bands.render_priority = 2
+	materials.band_colors.render_priority = 3
+	materials.lines.render_priority = 4
 	var rivers := ShaderMaterial.new()
 	rivers.shader = load("res://map/river.gdshader")
-	rivers.render_priority = 4
+	rivers.render_priority = 5
 	materials.rivers = rivers
 	river_bytes = FileAccess.get_file_as_bytes(DATA + table.rivers.file).decompress(int(table.rivers.bytes), FileAccess.COMPRESSION_ZSTD)
 	var finest: Dictionary = table.shapes[LEVELS[-1]]
@@ -191,7 +198,8 @@ func set_ground(terrain: Terrain) -> void:
 	_materials.ground = terrain.material
 	share_politics(terrain.material)
 	var image := Image.create_from_data(width, height, false, Image.FORMAT_RG8, ids)
-	terrain.material.set_shader_parameter("county_ids", ImageTexture.create_from_image(image))
+	_county_ids_texture = ImageTexture.create_from_image(image)
+	terrain.material.set_shader_parameter("county_ids", _county_ids_texture)
 	for kind in ["lines", "bands", "band_colors", "rivers"]:
 		_materials[kind].set_shader_parameter("relief_map", terrain.relief_texture)
 		_materials[kind].set_shader_parameter("map_size", Vector2(width, height))
@@ -233,6 +241,18 @@ func share_politics(material: ShaderMaterial) -> void:
 	material.set_shader_parameter("holder_ties", _ties_texture)
 
 
+## Has another material that uses land_color.gdshaderinc's dress_land follow the terrain's politics, stripes and picks.
+func share_ground(material: ShaderMaterial) -> void:
+	share_politics(material)
+	material.set_shader_parameter("county_ids", _county_ids_texture)
+	material.set_shader_parameter("stripe_period", _stripe_period)
+	material.set_shader_parameter("selected_nation", _picked[0])
+	material.set_shader_parameter("selected_province", _picked[1])
+	material.set_shader_parameter("selected_county", _picked[2])
+	material.set_shader_parameter("hovered_province", _picked[3])
+	_ground_users.append(material)
+
+
 ## Shows what the map's mode draws: the fills and the sea in the flat modes; lines always.
 func set_mode(mode: Mode) -> void:
 	_mode = mode
@@ -249,6 +269,9 @@ static func is_flat(mode: Mode) -> bool:
 
 ## The spacing of occupied land's stripes, in map pixels.
 func set_stripes(period: float) -> void:
+	_stripe_period = period
+	for material in _ground_users:
+		material.set_shader_parameter("stripe_period", period)
 	for kind in ["ground", "fills"]:
 		_materials[kind].set_shader_parameter("stripe_period", period)
 
@@ -349,6 +372,12 @@ func apply_changes(changes: Dictionary) -> void:
 ## Lights a nation with its subjects, a province and its county picked, and the province under the pointer (0 for
 ## none).
 func set_highlight(nation: int, province: int, hovered: int, county := 0) -> void:
+	_picked = [nation, province, county, hovered]
+	for material in _ground_users:
+		material.set_shader_parameter("selected_nation", nation)
+		material.set_shader_parameter("selected_province", province)
+		material.set_shader_parameter("selected_county", county)
+		material.set_shader_parameter("hovered_province", hovered)
 	for kind in ["ground", "fills", "lines", "bands", "band_colors"]:
 		var material: ShaderMaterial = _materials[kind]
 		material.set_shader_parameter("selected_nation", nation)

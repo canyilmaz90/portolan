@@ -13,35 +13,13 @@ render_mode unshaded, world_vertex_coords, cull_disabled;
 
 #include "res://map/terrain.gdshaderinc"
 #include "res://map/map.gdshaderinc"
+#include "res://map/land_color.gdshaderinc"
 
-uniform sampler2D ground : source_color, filter_linear_mipmap, repeat_enable;
-// Red: the land's share under trees; green: the conifers' share of the trees; blue: under crops; alpha: the share
-// that isn't bare.
-uniform sampler2D cover : filter_linear_mipmap, repeat_enable;
 // 255 x sqrt(metres / 6000).
 uniform sampler2D depth_map : filter_linear_mipmap, repeat_enable;
 // 128 + 8 x the signed distance to the shore in map pixels, positive on land.
 uniform sampler2D coast_map : filter_linear_mipmap, repeat_enable;
-// Four independent tiling noises, one a channel (MapMeshes.noise), NOISE_PX map pixels across.
-uniform sampler2D noise_map : filter_linear_mipmap, repeat_enable;
-// Photographs of meadow and of bare earth (the city's surfaces: godot/map/art/city), each around 0.5, for the ground's
-// grain up close.
-uniform sampler2D meadow : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
-uniform sampler2D soil : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
-// The county image, a county's number a pixel (low byte, high byte), for occupied land's stripes.
-uniform sampler2D county_ids : filter_nearest, repeat_enable;
-// The spacing of the stripes on occupied land, in map pixels (set as the camera moves).
-uniform float stripe_period = 4.0;
-// Height exaggeration for shading only, so relief shows before the ground rises.
-uniform float shade_relief = 0.0042;
 uniform float lat_top = 84.0;
-// The grade of the colors from space: dark land lifted more than light (gain x color^lift), less saturated, warmer.
-uniform float lift = 0.75;
-uniform float gain = 1.28;
-// Greens lose more saturation than warm colors, so deserts and dry plains keep theirs.
-uniform float saturation = 0.68;
-uniform float warm_saturation = 0.85;
-uniform vec3 warmth = vec3(1.08, 1.0, 0.88);
 uniform vec3 broadleaf : source_color = vec3(0.29, 0.33, 0.15);
 uniform vec3 needleleaf : source_color = vec3(0.17, 0.25, 0.17);
 uniform vec3 understory : source_color = vec3(0.08, 0.09, 0.05);
@@ -52,12 +30,10 @@ uniform vec3 snow : source_color = vec3(0.88, 0.9, 0.94);
 uniform vec3 shallow_water : source_color = vec3(0.18, 0.41, 0.47);
 uniform vec3 coastal_water : source_color = vec3(0.32, 0.6, 0.58);
 uniform vec3 deep_water : source_color = vec3(0.05, 0.16, 0.28);
-uniform vec3 haze : source_color = vec3(0.7, 0.76, 0.82);
 
 varying vec2 map_xz;
 
 const vec3 SUN = vec3(-0.55, 0.68, -0.48);
-const float NOISE_PX = 48.0;
 
 void vertex() {
 	// A chunk's grid spacing in map pixels picks the heights' mip level, so far chunks don't alias.
@@ -77,11 +53,6 @@ float hash(vec2 cell) {
 
 vec2 hash2(vec2 cell) {
 	return vec2(hash(cell), hash(cell + vec2(1031.0, 2617.0)));
-}
-
-// The four noises at a point, `scale` times finer than the tile.
-vec4 noise4(vec2 xz, float scale) {
-	return texture(noise_map, xz * scale / NOISE_PX);
 }
 
 float latitude(float z) {
@@ -152,36 +123,6 @@ vec3 gullies(vec2 p, vec2 down) {
 	return sum / weights;
 }
 
-// The open country, up close (the user, 20 November, of the fields drawn here as rows of bricks: "Can we make the
-// ground consists of natural continuous colors?"): no pattern, the land's own colors drifting softly, as a
-// countryside does seen from a height, between the green of grass and meadow, the ochre of stubble and dry grass and
-// the brown of ploughed earth, over a few kilometres and over a few hundred metres. A tone to multiply the ground by,
-// `farmed` (0 to 1) as much as the land is farmed.
-vec3 country(vec2 xz, float farmed) {
-	vec4 wide = noise4(xz, 3.0);
-	vec4 mid = noise4(xz, 9.0);
-	vec4 near = noise4(xz, 23.0);
-	float dry = 0.5 * wide.g + 0.32 * mid.r + 0.18 * near.b;
-	float ploughed = 0.55 * mid.a + 0.45 * near.g;
-	vec3 tone = mix(vec3(0.86, 1.05, 0.8), vec3(1.17, 1.05, 0.76), smoothstep(0.34, 0.66, dry));
-	tone = mix(tone, vec3(1.0, 0.86, 0.72), 0.6 * smoothstep(0.55, 0.78, ploughed));
-	// Farmed land a little warmer on the whole than the wild: as much stubble and plough as green.
-	tone *= mix(vec3(1.0), vec3(1.08, 1.02, 0.86), farmed);
-	return mix(vec3(1.0), tone, 0.45 + 0.4 * farmed);
-}
-
-// The ground's grain from photographs of meadow and of bare earth (the city's surfaces), around 1: sampled twice,
-// at two sizes and turned, and the two blended by a noise, so no tile repeats; more earth where the land is `bare`.
-vec3 grain(vec2 xz, float bare) {
-	vec2 a = xz / 0.31;
-	vec2 b = mat2(vec2(0.8, 0.6), vec2(-0.6, 0.8)) * xz / 0.53;
-	float which = smoothstep(0.3, 0.7, noise4(xz, 14.0).r);
-	vec3 sward = mix(texture(meadow, a).rgb, texture(meadow, b).rgb, which);
-	vec3 earth = mix(texture(soil, a * 1.4).rgb, texture(soil, b * 1.4).rgb, which);
-	vec3 g = 2.0 * mix(sward, earth, bare);
-	return mix(vec3(dot(g, vec3(0.3, 0.59, 0.11))), g, 0.45);
-}
-
 void fragment() {
 	vec2 uv = map_uv(map_xz);
 	float footprint = length(fwidth(map_xz));
@@ -225,21 +166,13 @@ void fragment() {
 	float occlusion = clamp(1.0 + (metres - around) / 1600.0, 0.66, 1.06);
 	float light = (0.38 + 0.66 * sun) * occlusion;
 
-	// The colors from space, graded.
-	vec3 base = gain * pow(texture(ground, uv).rgb, vec3(lift));
-	float grey = dot(base, vec3(0.2126, 0.7152, 0.0722));
-	base = mix(vec3(grey), base, mix(warm_saturation, saturation, smoothstep(-0.02, 0.04, base.g - base.r))) * warmth;
+	// The colors from space, graded, and the open country's own colors from a little way off (land_color.gdshaderinc,
+	// shared with the towns' ground); its grain up close.
+	vec3 base = land_color(map_xz, footprint);
+	float grey = land_grey(uv);
 	vec4 c = texture(cover, uv);
 	float bare = 1.0 - c.a;
 	vec4 broad = noise4(map_xz, 1.5);
-	base *= 0.9 + 0.2 * broad.b;
-
-	// The open country's own colors, from a little way off; its grain up close.
-	float country_shown = 1.0 - smoothstep(0.08, 0.3, footprint);
-	if (country_shown > 0.0) {
-		float farmed = smoothstep(0.1, 0.45, c.b + 0.3 * (broad.a - 0.5));
-		base *= mix(vec3(1.0), country(map_xz, farmed), country_shown);
-	}
 	float grain_shown = 1.0 - smoothstep(0.012, 0.035, footprint);
 	if (grain_shown > 0.0) {
 		base *= mix(vec3(1.0), grain(map_xz, clamp(0.3 * bare + 0.4 * (fine.a - 0.3), 0.0, 1.0)), 0.6 * grain_shown);
@@ -299,42 +232,8 @@ void fragment() {
 
 	vec3 land_color = mix(base * light, canopy * forest_light, mass);
 	land_color = mix(land_color, snow * (0.5 + 0.42 * sun) * mix(1.0, occlusion, 0.5), snowy * 0.92);
-	// Occupied land: stripes of the occupier's color, about ten screen pixels apart where the camera looks.
-	ivec2 size = textureSize(county_ids, 0);
-	ivec2 here = ivec2(floor(map_xz));
-	here = ivec2((here.x % size.x + size.x) % size.x, clamp(here.y, 0, size.y - 1));
-	int county = pair(texelFetch(county_ids, here, 0).rg);
-	int occupier = county == 0 ? 0 : occupier_of(county);
-	if (occupier != 0) {
-		float band = abs(fract((map_xz.x + map_xz.y) / stripe_period) - 0.5);
-		float aa = clamp(footprint / stripe_period, 0.01, 0.5);
-		// Where the stripes would shimmer (far off in a tilted view), their average.
-		float stripe = mix(1.0 - smoothstep(0.22 - aa, 0.22 + aa, band), 0.44, smoothstep(0.15, 0.4, aa));
-		vec3 ink = color_of(occupier) * (0.58 + 0.42 * sun);
-		land_color = mix(land_color, ink, stripe * 0.6);
-	}
-	// What's picked, lit on the land itself: blended between the four nearest pixels of the county image, so its edge
-	// is soft, not stepped (water takes the light of the land beside it).
-	if (selected_nation != 0 || selected_province != 0 || hovered_province != 0) {
-		float own = county == 0 ? 1.0 : picked_light(county);
-		vec2 at = map_xz - 0.5;
-		ivec2 corner = ivec2(floor(at));
-		vec2 f = smoothstep(0.0, 1.0, fract(at));
-		vec4 lights;
-		for (int i = 0; i < 4; i++) {
-			ivec2 p = corner + ivec2(i % 2, i / 2);
-			p = ivec2((p.x % size.x + size.x) % size.x, clamp(p.y, 0, size.y - 1));
-			int c = pair(texelFetch(county_ids, p, 0).rg);
-			lights[i] = c == 0 ? own : picked_light(c);
-		}
-		float lit = mix(mix(lights.x, lights.y, f.x), mix(lights.z, lights.w, f.x), f.y);
-		land_color = land_color * lit + (lit - 1.0) * 0.1;
-	}
-	// Where the selected army can't march, the land is dimmed and greyed.
-	if (county != 0 && reach_of(county) >= 2) {
-		float grey = dot(land_color, vec3(0.3, 0.59, 0.11));
-		land_color = mix(land_color, vec3(grey) * 0.5, 0.65);
-	}
+	// Occupied land's stripes, what's picked and where an army can't march (land_color.gdshaderinc).
+	land_color = dress_land(map_xz, land_color, sun, footprint);
 
 	// Water: lighter in the shallows and along the coast, waves, foam at the shore.
 	// The depth a little blurred (its texels are four map pixels), so the shelf's edge is soft.

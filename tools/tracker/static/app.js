@@ -1,0 +1,527 @@
+"use strict";
+// Portolan tracker UI. Everything is built with DOM nodes and textContent: no innerHTML anywhere,
+// so user text can never become markup.
+const STATUSES = ["backlog", "todo", "in_progress", "review", "done"];
+const STATUS_LABEL = { backlog: "Backlog", todo: "To do", in_progress: "In progress", review: "Review", done: "Done" };
+const PRIORITIES = ["low", "normal", "high", "urgent"];
+const KINDS = ["feature", "bug", "research", "chore"];
+const MODELS = ["", "opus-5.5", "sonnet-5.5", "haiku-5.5"];
+
+const state = { board: null, view: "board", gtop: null, gsub: null, q: "", open: null, cursor: 0 };
+let sheetCtl = null;
+
+// ---------- small helpers ----------
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v === undefined || v === null || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k === "text") el.textContent = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (k === "value") el.value = v;
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of kids.flat()) if (c !== null && c !== undefined && c !== false) el.append(c.nodeType ? c : String(c));
+  return el;
+}
+const $ = (s) => document.querySelector(s);
+function ls(k, def) { try { const v = localStorage.getItem(k); return v === null ? def : JSON.parse(v); } catch (e) { return def; } }
+function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } }
+
+async function api(method, path, body, extra) {
+  const opt = { method, headers: { ...(extra || {}) }, credentials: "same-origin" };
+  if (body instanceof Blob) opt.body = body;
+  else if (body !== undefined) { opt.body = JSON.stringify(body); opt.headers["Content-Type"] = "application/json"; }
+  const r = await fetch(path, opt);
+  let data = null;
+  try { data = await r.json(); } catch (e) { /* empty */ }
+  if (!r.ok) throw new Error((data && data.error) || `${r.status} ${r.statusText}`);
+  return data;
+}
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.hidden = false;
+  clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, 3500);
+}
+function rel(iso) {
+  const s = (Date.now() - Date.parse(iso)) / 1000;
+  if (!(s >= 0)) return "just now";
+  if (s < 45) return "just now";
+  if (s < 3600) return `${Math.round(s / 60)} min ago`;
+  if (s < 86400) return `${Math.round(s / 3600)} h ago`;
+  if (s < 86400 * 14) return `${Math.round(s / 86400)} d ago`;
+  return new Date(iso).toLocaleDateString();
+}
+const timeEl = (iso) => h("span", { title: new Date(iso).toLocaleString(), text: rel(iso) });
+const who = (a) => (a === "user" ? "You" : a);
+
+// ---------- safe minimal markdown, built as DOM ----------
+const INLINE_SRC = /`([^`\n]+)`|\*\*([^*\n]+?)\*\*|(?<![\w*])\*([^*\n]+?)\*(?![\w*])|(?<!\w)_([^_\n]+?)_(?!\w)|\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s<>()]*[^\s<>().,;:!?'"])/;
+function inline(parent, s) {
+  let last = 0, m;
+  const INLINE = new RegExp(INLINE_SRC.source, "g"); // one per call: inline() recurses
+  while ((m = INLINE.exec(s))) {
+    if (m.index > last) parent.append(s.slice(last, m.index));
+    if (m[1] !== undefined) parent.append(h("code", { text: m[1] }));
+    else if (m[2] !== undefined) { const b = h("strong"); inline(b, m[2]); parent.append(b); }
+    else if (m[3] !== undefined || m[4] !== undefined) { const i = h("em"); inline(i, m[3] ?? m[4]); parent.append(i); }
+    else if (m[6] !== undefined) parent.append(h("a", { href: m[6], target: "_blank", rel: "noopener noreferrer", text: m[5] }));
+    else parent.append(h("a", { href: m[7], target: "_blank", rel: "noopener noreferrer", text: m[7] }));
+    last = INLINE.lastIndex;
+  }
+  if (last < s.length) parent.append(s.slice(last));
+}
+function lines(parent, ls_) {
+  ls_.forEach((l, i) => { if (i) parent.append(h("br")); inline(parent, l); });
+}
+function md(text) {
+  const root = h("div", { class: "md" });
+  let cur = null;
+  const flush = () => { cur = null; };
+  const start = (type) => {
+    if (cur && cur.type === type) return cur;
+    const el = type === "ul" ? h("ul") : type === "ol" ? h("ol") : type === "q" ? h("blockquote") : h("p");
+    root.append(el);
+    cur = { type, el, lines: [] };
+    return cur;
+  };
+  for (const raw of String(text || "").replace(/\r/g, "").split("\n")) {
+    let m;
+    if (!raw.trim()) flush();
+    else if ((m = raw.match(/^\s*[-*+]\s+(.*)$/))) { const li = h("li"); inline(li, m[1]); start("ul").el.append(li); }
+    else if ((m = raw.match(/^\s*\d+[.)]\s+(.*)$/))) { const li = h("li"); inline(li, m[1]); start("ol").el.append(li); }
+    else if ((m = raw.match(/^>\s?(.*)$/))) { const c = start("q"); c.lines.push(m[1]); c.el.replaceChildren(); lines(c.el, c.lines); }
+    else if ((m = raw.match(/^#{1,6}\s+(.*)$/))) { flush(); const p = h("p"); const b = h("strong"); inline(b, m[1]); p.append(b); root.append(p); }
+    else { const c = start("p"); c.lines.push(raw); c.el.replaceChildren(); lines(c.el, c.lines); }
+  }
+  return root;
+}
+
+// ---------- seen / unseen ----------
+const seen = ls("seen", { init: null, tasks: {} });
+function isUnseen(t) { return !!t.last_other_at && t.last_other_at > (seen.tasks[t.key] || seen.init || ""); }
+function markSeen(t) {
+  if (t.last_other_at && seen.tasks[t.key] !== t.last_other_at) { seen.tasks[t.key] = t.last_other_at; lsSet("seen", seen); }
+}
+
+// ---------- data ----------
+function flatGroups(nodes, depth = 0, out = []) {
+  for (const g of nodes) { out.push({ g, depth }); flatGroups(g.children, depth + 1, out); }
+  return out;
+}
+function descendants(g, set = new Set()) { set.add(g.id); g.children.forEach((c) => descendants(c, set)); return set; }
+function findGroup(id, nodes = state.board.groups) {
+  for (const g of nodes) { if (g.id === id) return g; const r = findGroup(id, g.children); if (r) return r; }
+  return null;
+}
+async function refresh() {
+  const b = await api("GET", "/api/board");
+  state.board = b; state.cursor = b.last_event;
+  if (seen.init === null) { seen.init = b.tasks.reduce((m, t) => (t.last_other_at > m ? t.last_other_at : m), ""); lsSet("seen", seen); }
+  render();
+  if (sheetCtl) await sheetCtl.reload();
+}
+async function poll() {
+  if (!state.board || document.hidden) return;
+  try {
+    const r = await api("GET", `/api/events?since=${state.cursor}&limit=500`);
+    if (r.events.length) { await refresh(); }
+  } catch (e) { /* offline: try again next time */ }
+}
+
+function visibleTasks() {
+  const b = state.board;
+  let ids = null;
+  const gsel = state.gsub ?? state.gtop;
+  if (gsel !== null) { const g = findGroup(gsel); if (g) ids = descendants(g); }
+  const q = state.q.trim().toLowerCase();
+  const byKey = new Map(b.tasks.map((t) => [t.id, t]));
+  let list = b.tasks.filter((t) => (!ids || ids.has(t.group_id)));
+  if (q) {
+    list = list.filter((t) => (t.key + " " + t.title + " " + t.description + " " + t.assignee + " " + t.model).toLowerCase().includes(q));
+  }
+  return { list, byKey };
+}
+
+// ---------- chips ----------
+function chips() {
+  const wrap = h("div");
+  const top = h("div", { class: "chips" });
+  const mk = (label, on, fn, cls) => h("button", { class: "chip" + (on ? " on" : ""), type: "button", onclick: fn, text: label });
+  top.append(mk("All", state.gtop === null, () => { state.gtop = null; state.gsub = null; render(); }));
+  for (const g of state.board.groups) if (!g.archived) top.append(mk(g.name, state.gtop === g.id, () => { state.gtop = g.id; state.gsub = null; render(); }));
+  wrap.append(top);
+  const g = state.gtop !== null ? findGroup(state.gtop) : null;
+  if (g && g.children.length) {
+    const sub = h("div", { class: "chips sub" });
+    sub.append(mk("All of " + g.name, state.gsub === null, () => { state.gsub = null; render(); }));
+    for (const c of g.children) sub.append(mk(c.name, state.gsub === c.id, () => { state.gsub = c.id; render(); }));
+    wrap.append(sub);
+  }
+  return wrap;
+}
+
+function taskMeta(t) {
+  const m = h("div", { class: "meta" }, h("span", { class: "key", text: t.key }));
+  if (t.priority !== "normal") m.append(h("span", { class: "tag " + t.priority, text: t.priority }));
+  if (t.kind === "bug" || t.kind === "research") m.append(h("span", { class: "tag", text: t.kind }));
+  if (t.assignee || t.model) m.append(h("span", { text: [t.assignee && "@" + t.assignee, t.model].filter(Boolean).join(" ") }));
+  if (t.subtasks) m.append(h("span", { text: `${t.subtasks_done}/${t.subtasks} sub` }));
+  if (t.comments) m.append(h("span", { text: `${t.comments} comment${t.comments > 1 ? "s" : ""}` }));
+  return m;
+}
+
+// ---------- board ----------
+const collapsedCols = ls("cols", { done: true, backlog: false });
+function boardView() {
+  const root = h("div");
+  root.append(chips());
+  const { list } = visibleTasks();
+  const board = h("div", { class: "board" });
+  for (const s of STATUSES) {
+    const ts = list.filter((t) => t.status === s).sort((a, b) => (b.updated_at > a.updated_at ? 1 : -1));
+    const col = h("section", { class: "col" + (collapsedCols[s] ? " collapsed" : "") });
+    col.append(h("button", { class: "colh", type: "button", onclick: () => { collapsedCols[s] = !collapsedCols[s]; lsSet("cols", collapsedCols); col.classList.toggle("collapsed"); } },
+      h("span", { class: "sdot s-" + s }), h("span", { text: STATUS_LABEL[s] }), h("span", { class: "n", text: String(ts.length) }), h("span", { class: "caret", text: "▾" })));
+    const cards = h("div", { class: "cards" });
+    for (const t of ts) {
+      cards.append(h("button", { class: "card", type: "button", onclick: () => openTask(t.key) },
+        isUnseen(t) && h("span", { class: "unseen", title: "New activity" }),
+        h("span", { class: "t", text: t.title }), taskMeta(t),
+        t.group_path && h("div", { class: "meta", text: t.group_path.replace(/\//g, " › ") })));
+    }
+    if (!ts.length) cards.append(h("div", { class: "empty", text: "Nothing here" }));
+    col.append(cards); board.append(col);
+  }
+  root.append(board);
+  return root;
+}
+
+// ---------- groups tree ----------
+const collapsedG = ls("gcollapsed", {});
+function groupsView() {
+  const root = h("div");
+  const { list, byKey } = visibleTasks();
+  const q = state.q.trim();
+  const keep = new Set(list.map((t) => t.id));
+  if (q) for (const t of list) { let p = t.parent_id; while (p) { keep.add(p); p = byKey.get(p)?.parent_id; } }
+  const kids = new Map();
+  for (const t of state.board.tasks) if (t.parent_id && keep.has(t.id) && (q || true)) { (kids.get(t.parent_id) || kids.set(t.parent_id, []).get(t.parent_id)).push(t); }
+  const tree = h("div", { class: "tree" });
+  root.append(h("div", { class: "chips" },
+    h("button", { class: "chip", type: "button", onclick: () => newGroup(null), text: "+ Group" }),
+    h("button", { class: "chip", type: "button", onclick: () => collapseAll(), text: "Collapse all" })));
+
+  const taskNode = (t) => {
+    const ch = kids.get(t.id) || [];
+    const key = "t" + t.id;
+    const wrap = h("div", { class: collapsedG[key] ? "collapsed" : "" });
+    const row = h("div", { class: "row" },
+      ch.length ? h("button", { class: "caret link", type: "button", "aria-label": "Toggle subtasks", text: "▾", onclick: (e) => { e.stopPropagation(); collapsedG[key] = !collapsedG[key]; lsSet("gcollapsed", collapsedG); wrap.classList.toggle("collapsed"); } }) : h("span", { class: "caret" }),
+      h("span", { class: "sdot s-" + t.status, title: STATUS_LABEL[t.status] }),
+      h("span", { class: "t" }, h("span", { text: t.title }), " ", taskMeta(t)),
+      isUnseen(t) && h("span", { class: "unseen" }));
+    row.addEventListener("click", () => openTask(t.key));
+    row.style.cursor = "pointer";
+    wrap.append(row);
+    if (ch.length) wrap.append(h("div", { class: "kids" }, ch.map(taskNode)));
+    return wrap;
+  };
+  const rootTasks = (gid) => list.length === 0 && !q ? [] : state.board.tasks.filter((t) => t.group_id === gid && keep.has(t.id) && !(t.parent_id && keep.has(t.parent_id)));
+  const groupNode = (g) => {
+    const key = "g" + g.id;
+    const sel = state.gtop === null ? null : descendants(findGroup(state.gsub ?? state.gtop));
+    if (sel && !sel.has(g.id) && !contains(g, sel)) return null;
+    const ts = rootTasks(g.id);
+    const childNodes = g.children.filter((c) => !c.archived).map(groupNode).filter(Boolean);
+    if (q && !ts.length && !childNodes.length) return null;
+    const wrap = h("div", { class: "gwrap" + (collapsedG[key] ? " collapsed" : "") });
+    const total = state.board.tasks.filter((t) => t.group_id === g.id).length;
+    wrap.append(h("div", { class: "row group", onclick: () => { collapsedG[key] = !collapsedG[key]; lsSet("gcollapsed", collapsedG); wrap.classList.toggle("collapsed"); } },
+      h("span", { class: "caret", text: "▾" }), h("span", { class: "t" }, g.name, " ", h("span", { class: "count", text: String(total) })),
+      h("span", { class: "acts" },
+        h("button", { type: "button", "aria-label": "Add task", title: "Add task", text: "+ task", onclick: (e) => { e.stopPropagation(); newTask(g.id); } }),
+        h("button", { type: "button", "aria-label": "Add subgroup", title: "Add subgroup", text: "+ group", onclick: (e) => { e.stopPropagation(); newGroup(g.id); } }))));
+    const k = h("div", { class: "kids" });
+    if (g.description) k.append(h("div", { class: "empty", text: g.description }));
+    k.append(...childNodes, ...ts.map(taskNode));
+    if (!childNodes.length && !ts.length && !g.description) k.append(h("div", { class: "empty", text: "Empty" }));
+    wrap.append(k);
+    return wrap;
+  };
+  const contains = (g, set) => g.children.some((c) => set.has(c.id) || contains(c, set));
+  for (const g of state.board.groups.filter((x) => !x.archived)) { const n = groupNode(g); if (n) tree.append(n); }
+  const loose = state.gtop === null ? rootTasks(null) : [];
+  if (loose.length) {
+    const key = "g-none";
+    const wrap = h("div", { class: "gwrap" + (collapsedG[key] ? " collapsed" : "") });
+    wrap.append(h("div", { class: "row group", onclick: () => { collapsedG[key] = !collapsedG[key]; lsSet("gcollapsed", collapsedG); wrap.classList.toggle("collapsed"); } },
+      h("span", { class: "caret", text: "▾" }), h("span", { class: "t" }, "No group ", h("span", { class: "count", text: String(loose.length) })),
+      h("span", { class: "acts" }, h("button", { type: "button", text: "+ task", onclick: (e) => { e.stopPropagation(); newTask(null); } }))));
+    wrap.append(h("div", { class: "kids" }, loose.map(taskNode)));
+    tree.append(wrap);
+  }
+  if (!tree.children.length) tree.append(h("div", { class: "empty", text: q ? "No matches." : "No groups yet. Add one with + Group." }));
+  root.append(tree);
+  return root;
+}
+function collapseAll() {
+  const walk = (ns) => ns.forEach((g) => { collapsedG["g" + g.id] = true; walk(g.children); });
+  walk(state.board.groups); lsSet("gcollapsed", collapsedG); render();
+}
+
+// ---------- render ----------
+function render() {
+  if (!state.board) return;
+  for (const b of document.querySelectorAll("#tabs button")) b.setAttribute("aria-selected", String(b.dataset.view === state.view));
+  const y = window.scrollY;
+  const v = $("#view");
+  v.replaceChildren(state.view === "board" ? boardView() : groupsView());
+  window.scrollTo(0, y);
+}
+
+// ---------- modal ----------
+function openModal({ title, fields, submit, onSubmit }) {
+  const m = $("#modal");
+  const form = h("form", { class: "dlg" });
+  const inputs = {};
+  const grid = h("div", { class: "fields" });
+  for (const f of fields) {
+    let el;
+    if (f.type === "select") el = h("select", {}, f.options.map(([v, l]) => h("option", { value: v, text: l })));
+    else if (f.type === "textarea") el = h("textarea", { placeholder: f.placeholder || "" });
+    else el = h("input", { type: "text", placeholder: f.placeholder || "", autocomplete: "off" });
+    el.value = f.value ?? "";
+    inputs[f.name] = el;
+    grid.append(h("label", { class: f.wide ? "wide" : "" }, f.label, el));
+  }
+  const err = h("div", { class: "err" });
+  const close = () => { m.hidden = true; m.replaceChildren(); };
+  const btn = h("button", { class: "primary", type: "submit", text: submit });
+  form.append(h("h3", { text: title }), grid, err, h("div", { class: "btns" }, h("button", { class: "ghost", type: "button", text: "Cancel", onclick: close }), btn));
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault(); btn.disabled = true; err.textContent = "";
+    try { const vals = {}; for (const k in inputs) vals[k] = inputs[k].value; await onSubmit(vals); close(); }
+    catch (x) { err.textContent = x.message; btn.disabled = false; }
+  });
+  m.addEventListener("click", (e) => { if (e.target === m) close(); }, { once: true });
+  m.replaceChildren(form); m.hidden = false;
+  setTimeout(() => form.querySelector("input,textarea")?.focus(), 30);
+}
+function groupOptions(blank = "No group") {
+  return [["", blank], ...flatGroups(state.board.groups).filter((x) => !x.g.archived).map(({ g, depth }) => [String(g.id), "  ".repeat(depth) + g.name])];
+}
+function newGroup(parentId) {
+  const p = parentId ? findGroup(parentId) : null;
+  openModal({
+    title: p ? `New subgroup in ${p.name}` : "New group", submit: "Create",
+    fields: [{ name: "name", label: "Name", wide: true }, { name: "description", label: "Description", type: "textarea", wide: true }],
+    onSubmit: async (v) => { await api("POST", "/api/groups", { name: v.name, description: v.description, parent_id: parentId }); await refresh(); },
+  });
+}
+function newTask(groupId) {
+  if (groupId === undefined) groupId = state.gsub ?? state.gtop;
+  openModal({
+    title: "New task", submit: "Create",
+    fields: [
+      { name: "title", label: "Title", wide: true },
+      { name: "description", label: "Description (markdown)", type: "textarea", wide: true },
+      { name: "group_id", label: "Group", type: "select", options: groupOptions(), value: groupId ? String(groupId) : "" },
+      { name: "status", label: "Status", type: "select", options: STATUSES.map((s) => [s, STATUS_LABEL[s]]), value: "todo" },
+      { name: "priority", label: "Priority", type: "select", options: PRIORITIES.map((s) => [s, s]), value: "normal" },
+      { name: "kind", label: "Kind", type: "select", options: KINDS.map((s) => [s, s]), value: "feature" },
+      { name: "assignee", label: "Assignee", value: "claude" },
+      { name: "model", label: "Model", type: "select", options: MODELS.map((s) => [s, s || "(any)"]), value: "" },
+    ],
+    onSubmit: async (v) => {
+      const t = await api("POST", "/api/tasks", { ...v, group_id: v.group_id ? Number(v.group_id) : null });
+      await refresh(); openTask(t.key);
+    },
+  });
+}
+
+// ---------- task sheet ----------
+let pushed = false;
+function openTask(key) { pushed = true; location.hash = key; }
+function closeSheet() {
+  history.replaceState(null, "", location.pathname + location.search);
+  hideSheet();
+}
+function hideSheet() { $("#sheet").hidden = true; $("#sheet").replaceChildren(); sheetCtl = null; state.open = null; document.body.style.overflow = ""; render(); }
+function route() {
+  const m = location.hash.match(/^#(P-\d+)$/);
+  if (m && state.board) showSheet(m[1]); else if (!m && !$("#sheet").hidden) hideSheet();
+}
+
+function showSheet(key) {
+  if (sheetCtl && sheetCtl.key === key) return;
+  state.open = key;
+  const sheet = $("#sheet");
+  sheet.hidden = false;
+  if (matchMedia("(max-width: 759px)").matches) document.body.style.overflow = "hidden";
+  sheet.replaceChildren(h("div", { class: "sheet-body empty", text: "Loading…" }));
+  sheet.scrollTop = 0;
+  const ctl = (sheetCtl = buildSheet(key, sheet));
+  ctl.reload().catch((e) => { sheet.replaceChildren(h("div", { class: "sheet-body" }, h("p", { class: "err", text: e.message }), h("button", { class: "ghost", onclick: closeSheet, text: "Close" }))); });
+}
+
+function selectField(label, opts, onChange, wide) {
+  const sel = h("select", {}, opts.map(([v, l]) => h("option", { value: v, text: l })));
+  sel.addEventListener("change", () => onChange(sel.value));
+  return { sel, el: h("label", { class: wide ? "wide" : "" }, label, sel) };
+}
+
+function buildSheet(key, sheet) {
+  let task = null, editingTitle = false, editingDesc = false;
+  const files = [];
+  const patch = async (body) => {
+    try { task = await api("PATCH", `/api/tasks/${key}`, body); await refreshBoardOnly(); paint(); }
+    catch (e) { toast(e.message); paint(true); }
+  };
+  async function refreshBoardOnly() { const b = await api("GET", "/api/board"); state.board = b; state.cursor = b.last_event; render(); }
+
+  const crumbs = h("div", { class: "crumbs" });
+  const titleBox = h("div");
+  const descBox = h("div");
+  const fStatus = selectField("Status", STATUSES.map((s) => [s, STATUS_LABEL[s]]), (v) => patch({ status: v }));
+  const fPrio = selectField("Priority", PRIORITIES.map((s) => [s, s]), (v) => patch({ priority: v }));
+  const fKind = selectField("Kind", KINDS.map((s) => [s, s]), (v) => patch({ kind: v }));
+  const fModel = selectField("Model", MODELS.map((s) => [s, s || "(any)"]), (v) => patch({ model: v }));
+  const fGroup = selectField("Group", groupOptions(), (v) => patch({ group_id: v ? Number(v) : null }), true);
+  const assignee = h("input", { type: "text", autocomplete: "off", placeholder: "user, claude, agent name" });
+  assignee.addEventListener("change", () => patch({ assignee: assignee.value }));
+  const fields = h("div", { class: "fields" }, fStatus.el, fPrio.el, fKind.el, fModel.el, h("label", {}, "Assignee", assignee), fGroup.el);
+  const subBox = h("div"), attBox = h("div"), comBox = h("div");
+  const subInput = h("input", { type: "text", placeholder: "Add a subtask", autocomplete: "off", enterkeyhint: "done" });
+  const addSub = async () => {
+    const title = subInput.value.trim(); if (!title) return;
+    subInput.disabled = true;
+    try { await api("POST", "/api/tasks", { title, parent: key }); subInput.value = ""; await refresh(); } catch (e) { toast(e.message); }
+    subInput.disabled = false;
+  };
+  subInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); addSub(); } });
+  const histBox = h("div");
+
+  // composer
+  const body = h("textarea", { placeholder: "Write a comment (markdown)…", "aria-label": "Comment" });
+  const picked = h("div", { class: "picked" });
+  const input = h("input", { type: "file", accept: "image/*", multiple: true });
+  const err = h("div", { class: "err" });
+  const post = h("button", { class: "primary", type: "button", text: "Comment" });
+  const showPicked = () => { picked.replaceChildren(...files.map((f, i) => h("span", { class: "tag" }, f.name + " ", h("button", { class: "link", type: "button", "aria-label": "Remove", text: "×", onclick: () => { files.splice(i, 1); showPicked(); } })))); };
+  input.addEventListener("change", () => { for (const f of input.files) files.push(f); input.value = ""; showPicked(); });
+  async function upload(f, commentId) {
+    if (f.size > 15 * 1024 * 1024) throw new Error(`${f.name} is over 15 MB`);
+    const hd = { "X-Filename": encodeURIComponent(f.name || "photo.jpg") };
+    if (commentId) hd["X-Comment"] = String(commentId);
+    await api("POST", `/api/tasks/${key}/attachments`, f, hd);
+  }
+  post.addEventListener("click", async () => {
+    const text = body.value.trim();
+    if (!text && !files.length) return;
+    post.disabled = true; err.textContent = "";
+    try {
+      const c = await api("POST", `/api/tasks/${key}/comments`, { body: text || "(image)" });
+      body.value = "";
+      const todo = files.splice(0); showPicked();
+      for (const f of todo) { try { await upload(f, c.id); } catch (e) { err.textContent = e.message; } }
+      await refresh();
+    } catch (e) { err.textContent = e.message; }
+    post.disabled = false;
+  });
+  const composer = h("div", { class: "composer" }, body, picked,
+    h("div", { class: "bar" }, h("label", { class: "filebtn" }, "Attach image", input), post), err);
+
+  const taskInput = h("input", { type: "file", accept: "image/*", multiple: true });
+  taskInput.addEventListener("change", async () => {
+    const fs = [...taskInput.files]; taskInput.value = "";
+    for (const f of fs) { try { await upload(f, null); } catch (e) { toast(e.message); } }
+    await refresh();
+  });
+
+  sheet.replaceChildren(
+    h("div", { class: "sheet-bar" }, crumbs, h("button", { class: "ghost", type: "button", "aria-label": "Close", text: "✕", onclick: closeSheet })),
+    h("div", { class: "sheet-body" }, titleBox, descBox, fields,
+      h("h2", { class: "sec", text: "Subtasks" }), subBox, h("div", { class: "addline" }, subInput, h("button", { class: "ghost", type: "button", text: "Add", onclick: addSub })),
+      h("h2", { class: "sec" }, "Attachments ", h("label", { class: "filebtn" }, "+ image", taskInput)), attBox,
+      h("h2", { class: "sec", text: "Comments" }), comBox, composer,
+      h("details", { class: "hist" }, h("summary", { text: "History" }), histBox)));
+
+  function thumbs(list) {
+    return h("div", { class: "thumbs" }, list.map((a) => h("a", { href: a.url, target: "_blank", rel: "noopener", title: a.filename }, h("img", { src: a.url, alt: a.filename, loading: "lazy" }))));
+  }
+
+  function paint(force) {
+    const t = task;
+    crumbs.replaceChildren(...[...t.ancestors.flatMap((a) => [h("a", { href: "#" + a.key, text: a.key }), " › "]), t.key, t.group_path ? "  ·  " + t.group_path.replace(/\//g, " › ") : ""]);
+    if (!editingTitle) {
+      titleBox.replaceChildren(h("h1", { class: "title", title: "Click to edit", text: t.title, onclick: () => {
+        editingTitle = true;
+        const inp = h("input", { class: "title-edit", type: "text", value: t.title, maxlength: 200 });
+        const done = async (save) => { editingTitle = false; if (save && inp.value.trim() && inp.value.trim() !== task.title) await patch({ title: inp.value.trim() }); else paint(); };
+        inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); inp.blur(); } if (e.key === "Escape") { inp.value = task.title; inp.blur(); } });
+        inp.addEventListener("blur", () => done(true));
+        titleBox.replaceChildren(inp); inp.focus();
+      } }));
+    }
+    if (!editingDesc) {
+      const empty = !t.description.trim();
+      const view = h("div", { class: "desc" + (empty ? " placeholder" : ""), title: "Click to edit" }, empty ? "Add a description…" : md(t.description));
+      view.addEventListener("click", (e) => {
+        if (e.target.closest("a")) return;
+        editingDesc = true;
+        const ta = h("textarea", { "aria-label": "Description" }); ta.value = t.description; ta.style.minHeight = "160px";
+        const stop = () => { editingDesc = false; paint(); };
+        descBox.replaceChildren(ta, h("div", { class: "addline" }, h("button", { class: "primary", type: "button", text: "Save", onclick: async () => { editingDesc = false; await patch({ description: ta.value }); } }), h("button", { class: "ghost", type: "button", text: "Cancel", onclick: stop })));
+        ta.focus();
+      });
+      descBox.replaceChildren(view);
+    }
+    const setSel = (f, v) => { if (force || document.activeElement !== f.sel) f.sel.value = v; };
+    setSel(fStatus, t.status); setSel(fPrio, t.priority); setSel(fKind, t.kind); setSel(fModel, t.model);
+    fGroup.sel.replaceChildren(...groupOptions().map(([v, l]) => h("option", { value: v, text: l })));
+    setSel(fGroup, t.group_id ? String(t.group_id) : "");
+    if (force || document.activeElement !== assignee) assignee.value = t.assignee;
+
+    subBox.replaceChildren(...t.subtasks_list.map((s) => h("button", { class: "sub-row", type: "button", onclick: () => openTask(s.key) },
+      h("span", { class: "sdot s-" + s.status }), h("span", { class: "t", text: s.title, style: "flex:1" }), h("span", { class: "key", text: s.key }))));
+    const loose = t.attachments_list.filter((a) => !a.comment_id);
+    attBox.replaceChildren(loose.length ? thumbs(loose) : h("div", { class: "empty", text: "None" }));
+
+    const byC = {};
+    for (const a of t.attachments_list) if (a.comment_id) (byC[a.comment_id] ||= []).push(a);
+    comBox.replaceChildren(...t.comments_list.map((c) => {
+      const badge = h("span", { class: "badge" + (c.author === "user" ? " you" : ""), text: who(c.author) });
+      const model = c.author !== "user" && c.author === t.assignee && t.model ? h("span", { text: t.model }) : null;
+      const el = h("div", { class: "comment" + (c.author === "user" ? " mine" : "") }, h("div", { class: "who" }, badge, model, timeEl(c.created_at)), md(c.body));
+      if (byC[c.id]) el.append(thumbs(byC[c.id]));
+      return el;
+    }));
+    if (!t.comments_list.length) comBox.append(h("div", { class: "empty", text: "No comments yet" }));
+    histBox.replaceChildren(...t.events_list.map((e) => h("div", { class: "ev" }, `${who(e.actor)} · ${e.kind.replace("_", " ")} · ${e.summary} · `, timeEl(e.at))));
+    markSeen(t);
+  }
+
+  return {
+    key,
+    async reload() {
+      task = await api("GET", `/api/tasks/${key}`);
+      paint();
+    },
+  };
+}
+
+// ---------- boot ----------
+async function boot() {
+  const savedView = ls("view", "board");
+  state.view = savedView === "groups" || location.hash === "#groups" ? "groups" : "board";
+  for (const b of document.querySelectorAll("#tabs button")) b.addEventListener("click", () => { state.view = b.dataset.view; lsSet("view", state.view); render(); });
+  $("#search").addEventListener("input", (e) => { state.q = e.target.value; render(); });
+  $("#new-task").addEventListener("click", () => (state.board ? newTask() : null));
+  window.addEventListener("hashchange", route);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#modal").hidden) { $("#modal").hidden = true; $("#modal").replaceChildren(); } else if (e.key === "Escape" && !$("#sheet").hidden && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) closeSheet(); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) poll(); });
+  try { await refresh(); } catch (e) { $("#view").replaceChildren(h("p", { class: "err", text: "Could not load: " + e.message })); }
+  route();
+  setInterval(poll, 10000);
+}
+boot();

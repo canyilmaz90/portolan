@@ -8,6 +8,33 @@ Portolan is a real-time-with-pause grand strategy game on the real world map: 1 
 
 `docs/plan.md` is the action plan and the roadmap. `docs/design.md` is the design; read it before any structural change, and update it when a structural decision changes.
 
+## The look: natural first (the user's first rule, above every other goal)
+
+Everything on the map, terrain mode above all, must look natural and belong to the world of 1490. Draw it as a painter or surveyor of the time saw it, not as a program draws it. Read every request in that light: "rectangular fields" means fields that are roughly rectangular, not rectangles; "rows of blocks" means ordered streets, not a grid.
+
+- **No perfect geometry.** Nothing built or grown on the land is a perfect line, square, circle, grid or repeat. Every edge wanders a little, every corner gives a little, every repeat varies. Shapes are only *close* to their ideal: a field is a slightly trapezoid quadrilateral whose sides bend to the land.
+- **Things follow the land and each other.**
+  - Fields fill the ground between roads, rivers, lakes, woods and slopes, and take their edges from them.
+  - Roads follow valleys and contours; they fork and join.
+  - Nothing lies on top of another thing: no field over a road, no road cut off, no house in a river, no town on a forest.
+- **Sane proportions.** No long thin slivers or stripes. A field's aspect stays between 1 and 3, most near 2.
+- **Things fade into each other.** Farmland, pasture, woodland and the wild meet in soft, irregular edges. Their colours come from the ground around them, so a patch never reads as a sticker.
+- **Hierarchy and variety, as in the real world.** A few great roads, more lesser ones, many lanes, and tiny paths to single houses. A few great towns and many villages. Sizes vary along a believable spread.
+- **Research first.** Every visual feature rests on a study of the real thing: period maps and paintings, surveys, photographs of surviving landscapes, real textures. The report names the sources.
+- **Judge by looking.** Render the views (`scripts/shots.sh <dir> 1920 1080 <view>...`, one Godot run per view, so far towns have time to arrive; `scripts/pair.py` puts a before and an after side by side). Look at them at every zoom, and turn and tilt the camera. Compare them with the sources, and ask whether this is a real landscape of 1490 seen from above. A numeric test guards a property; it never proves the look. Never claim a result you have not seen at the spot.
+
+## How we work
+
+- **One step at a time.** One polished, historically right step, then stop for the user's review with before/after screenshots. Say plainly what is still wrong.
+- **Tasks live in the tracker** (`tools/tracker/`, CLI `scripts/task`). Update your task's status, and comment as you go: what you changed, what you checked, and the screenshots (`scripts/task attach`). Copy the user's own words from the task into your work; never narrow them.
+- **Agents.**
+  - Only one agent changes the game's code or builds the bridge in the main tree at a time.
+  - Never rebuild the bridge (`scripts/build-bridge.sh`, `cargo build -p portolan-bridge`) while a Godot render or bench runs.
+  - Wait for Godot with `pgrep -x godot`. A `pgrep -f` pattern matches its own command line.
+  - Agents don't commit. The orchestrating session commits after looking at the result.
+- **Links to the user** never point at localhost: give the server's LAN and Tailscale addresses. `sudo` is the user's alone.
+- **The user's usage is limited:** if the main task is blocked, stop and say so, with no side work.
+
 ## Where things come from
 
 `/home/can/dev/learn-cc` is the archive this game grew from. Its map and terrain pipeline, map data and the 1483 content were copied here in step 3; its `docs/lessons.md` holds what we learnt there: read it before a structural decision. Port by copying and adapting; never depend on learn-cc at build time.

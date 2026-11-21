@@ -791,6 +791,7 @@ pub(super) fn venice(ground: &Ground, site: &Site) -> City {
         standing.great_tower(end, 0.04, 4, PI / 4.0, 0.22, brick, None);
     }
     let reach = crate::roads::reach(site.pop as f32);
+    let mut ways = Ways::new();
     for link in &site.links {
         let line: Vec<P2> = link.points.iter().map(|p| ground.local(*p)).collect();
         let Some(k) = line.iter().position(|p| length(sub(*p, mestre)) > reach - 0.4) else {
@@ -810,7 +811,7 @@ pub(super) fn venice(ground: &Ground, site: &Site) -> City {
         if path.len() < 2 || length(sub(path[path.len() - 1], leaves)) > 0.3 {
             continue;
         }
-        let mut way = rounded(&path);
+        let mut way = natural(&path, 0.045);
         way.insert(0, gate);
         for p in &line[k + 1..] {
             if length(sub(*p, mestre)) > reach + 0.6 {
@@ -818,10 +819,10 @@ pub(super) fn venice(ground: &Ground, site: &Site) -> City {
             }
             way.push(*p);
         }
-        lay_road(&mut soil, &way, 0.045, ROAD_COLOR, |_| 1.0);
+        ways.lay(ground, &way, link.rank);
     }
 
-    finish(ground, standing, soil)
+    finish(ground, standing, soil, ways.drawn)
 }
 
 /// Mestre's quarter on the mainland's shore about `landing`: its outline (its quays along the water, its back on the

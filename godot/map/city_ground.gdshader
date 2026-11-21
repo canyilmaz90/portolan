@@ -2,22 +2,22 @@
 // against its neighbors with nothing between them but their colors, its own earth from the water to a little past its walls, its
 // streets' cobbles, its paved squares, its courtyards' grass and its roads. Each face has its color and, in the
 // color's alpha, what it is; each point how far it is from its field's edge (CUSTOM0.x), how much of it shows
-// (CUSTOM0.z: the farmed land's edges fade into the wild) and its mark (CUSTOM0.w: a field sown, meadow, vines or olive grove;
+// (CUSTOM0.z: the farmed land's edges fade into the wild) and its mark (CUSTOM0.w: a field sown, meadow or vines (an olive grove's trees stand);
 // how green the town's earth is; paving of stone or of brick). Each kind takes its grain from a photograph of the
-// real thing (`surfaces`: the city's, shared with city.gdshader), tinted by the face's color. Laid on the terrain's
+// real thing (`surfaces`: the city's, shared with city.gdshader), tinted by the face's color. A field's color is
+// the land's own (land_color.gdshaderinc, as the terrain draws it) tinted by its crop, and goes to the land's where the
+// farmland thins, so fields fade into the plain around them. Laid on the terrain's
 // ground and lit as it is; the ground never hides it, and what stands keeps it off through the stencil.
 shader_type spatial;
 render_mode unshaded, cull_disabled, fog_disabled, depth_test_disabled, blend_mix;
 stencil_mode read, compare_not_equal, 2;
 
-#include "res://map/terrain.gdshaderinc"
+#include "res://map/land_color.gdshaderinc"
 #include "res://map/behind.gdshaderinc"
 
 // 128 + 8 x the signed distance to the shore in map pixels, positive on land: the ground stays on the land.
 uniform sampler2D coast_map : filter_linear_mipmap, repeat_enable;
-uniform sampler2D noise_map : filter_linear_mipmap, repeat_enable;
 uniform sampler2DArray surfaces : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
-uniform float shade_relief = 0.0042;
 uniform float fade = 1.0;
 // Map pixels to one of the city's own measure (the size it is drawn at).
 uniform float unit = 1.7;
@@ -29,12 +29,25 @@ varying vec2 map_xz;
 varying vec3 base;
 varying float made_of;
 varying vec4 mark;
+// A way's: how much of the strip drawn is the way laid (1, or less where it is drawn wider than laid, a pixel across
+// far off), and how many screen pixels across it is laid.
+varying float coverage;
+varying float way_px;
+// Map pixels a screen pixel spans at a way, to fade the lesser ways out as the camera rises.
+varying float map_px;
 
 const vec3 SUN = vec3(-0.55, 0.68, -0.48);
+// About the mean of the crops' colors (crates/mapmesh's fields): a field's color over this is its tint of the plain.
+const vec3 FIELD_REFERENCE = vec3(0.6, 0.55, 0.36);
 
 // A surface's grain at this point, around 1.
 vec3 grain(float layer, float size) {
 	return texture(surfaces, vec3(map_xz / (unit * size), layer)).rgb * 2.0;
+}
+
+// A grain's light, with a little of its own hue.
+vec3 grey_most(vec3 g) {
+	return mix(vec3(dot(g, vec3(0.2126, 0.7152, 0.0722))), g, 0.2);
 }
 
 void vertex() {
@@ -42,6 +55,27 @@ void vertex() {
 	base = COLOR.rgb;
 	made_of = COLOR.a;
 	mark = CUSTOM0;
+	coverage = 1.0;
+	way_px = 100.0;
+	map_px = 0.0;
+	// A way (crates/mapmesh's lay_way: NORMAL the way out from its middle to this side, UV.x how far): one finer than
+	// a pixel or two is drawn that wide (a great road a little wider) and as faint as it is fine, so far off it reads
+	// as a soft continuous line, not broken into dashes.
+	if (int(COLOR.a * 10.0 + 0.5) == 4 && length(NORMAL.xz) > 0.5) {
+		vec2 middle = VERTEX.xz - NORMAL.xz * UV.x;
+		vec4 seen = MODELVIEW_MATRIX * vec4(VERTEX.x, ground_height(VERTEX.xz, 0.0), VERTEX.z, 1.0);
+		// (The projection's y is flipped: its scale's sign is not ours.)
+		float per_px = max(-seen.z, 1e-3) * 2.0 / (abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y);
+		float least = CUSTOM0.w < 0.5 ? 1.5 : (CUSTOM0.w < 1.5 ? 1.2 : 1.0);
+		// Past where its rank has faded out (the fragment's `fades`), none of it is drawn.
+		float gone = CUSTOM0.w < 0.5 ? 0.2 : (CUSTOM0.w < 1.5 ? 0.08 : (CUSTOM0.w < 2.5 ? 0.025 : (CUSTOM0.w < 3.5 ? 0.012 : 0.006)));
+		float drawn = per_px > gone ? 0.0 : max(UV.x, least * per_px);
+		VERTEX.xz = middle + NORMAL.xz * drawn;
+		map_xz = VERTEX.xz;
+		coverage = UV.x / max(drawn, 1e-6);
+		way_px = UV.x / per_px;
+		map_px = per_px;
+	}
 	VERTEX.y = ground_height(VERTEX.xz, 0.0);
 }
 
@@ -52,6 +86,9 @@ void fragment() {
 	int material = int(made_of * 10.0 + 0.5);
 	vec2 span = fwidth(UV);
 	float shown = 1.0 - smoothstep(0.3, 0.8, max(span.x, span.y));
+	float lit = -1.0;
+	float sun_at = 0.0;
+	float footprint = length(fwidth(map_xz));
 	vec4 broad = texture(noise_map, map_xz / (unit * 1.7));
 	vec3 color = base;
 	float alpha = 1.0;
@@ -66,39 +103,69 @@ void fragment() {
 		color *= mark.w > 0.5 ? mix(vec3(1.0), grain(8.0, 0.34), 0.9) : mix(vec3(1.0), grain(setts, 0.5), 0.7);
 		color *= 0.94 + 0.12 * broad.r;
 	} else if (material == 2) {
-		// A field: sown in furrows, a meadow, rows of vines or an olive grove. No hedge: it ends where its
+		// A field: sown in furrows, a meadow (an olive grove's too, its trees standing on it) or rows of vines. No hedge: it ends where its
 		// neighbor's color begins, a little worn along the edge.
-		vec3 soil = mix(vec3(1.0), grain(6.0, 0.6), 0.7);
-		vec3 sward = mix(vec3(1.0), grain(7.0, 0.7), 0.8);
+		// Its color is the plain's, as the terrain draws it (its grain, its light, its haze), tinted by its crop: ripe
+		// wheat paler and golden, young crops and meadow greener, plough browner and darker, by up to a fifth of the
+		// light and in hue, the mean the plain's. The tint goes to nothing where the farmland thins, so the field
+		// melts into the land round it; with no tint it is the plain.
+		// (Its color comes linear, as every color the town gives; FIELD_REFERENCE and the crops' colors are
+		// reckoned as they look.)
+		vec3 ratio = clamp(pow(color, vec3(1.0 / 2.2)) / FIELD_REFERENCE, vec3(0.5), vec3(1.8));
+		float light_ratio = dot(ratio, vec3(0.2126, 0.7152, 0.0722));
+		vec3 hue = 1.0 + 2.3 * (ratio / light_ratio - 1.0);
+		vec3 tint = hue * (1.0 + clamp(1.9 * (light_ratio - 1.0), -0.21, 0.21));
+		// (Only the last of the fading fields lose their tint: the rest already fade by their alpha.)
+		color = land_ground(map_xz, footprint) * mix(vec3(1.0), tint, smoothstep(0.1, 0.6, mark.z));
+		lit = land_light(map_xz, footprint, sun_at);
+		// The grain of the earth and the sward in their light only, nearly: their own browns and greens would turn
+		// ripe wheat to rust; the crop's hue is the tint's.
+		vec3 earth_grain = mix(vec3(1.0), grey_most(grain(6.0, 0.6)), 0.7);
+		vec3 sward = mix(vec3(1.0), grey_most(grain(7.0, 0.7)), 0.8);
 		float furrow = smoothstep(0.2, 0.8, abs(fract(UV.x) - 0.5) * 2.0);
 		if (mark.w < 0.5) {
-			color *= mix(soil, sward, 0.5) * mix(1.0, 0.9 + 0.18 * furrow, shown);
+			color *= mix(earth_grain, sward, 0.5) * mix(1.0, 0.9 + 0.18 * furrow, shown);
 		} else if (mark.w < 1.5) {
 			color *= sward * (0.9 + 0.2 * broad.b);
-		} else if (mark.w < 2.5) {
-			float row = step(0.45, fract(UV.x * 0.5)) * step(0.3, fract(UV.y * 0.7 + floor(UV.x * 0.5) * 0.37));
-			color = mix(color * soil, vec3(0.1, 0.17, 0.05) * sward, row * mix(0.45, 0.85, shown));
 		} else {
-			vec2 tree = UV * 0.3;
-			vec2 spot = fract(tree) - 0.5 + 0.3 * (texture(noise_map, floor(tree) / 37.0).rg - 0.5);
-			float crown = 1.0 - smoothstep(0.16, 0.3, length(spot));
-			color = mix(color * soil, vec3(0.09, 0.14, 0.06) * sward, crown * mix(0.5, 0.9, shown));
+			float row = step(0.45, fract(UV.x * 0.5)) * step(0.3, fract(UV.y * 0.7 + floor(UV.x * 0.5) * 0.37));
+			color = mix(color * earth_grain, vec3(0.1, 0.17, 0.05) * sward, row * mix(0.45, 0.85, shown));
 		}
-		color *= 0.82 + 0.36 * broad.r;
-		color *= 1.0 - 0.14 * (1.0 - smoothstep(0.0, 0.01, mark.x));
-		alpha = 0.95;
+		color *= 0.94 + 0.12 * broad.r;
+		alpha = 1.0;
 	} else if (material == 3) {
 		color *= mix(vec3(1.0), grain(7.0, 0.5), 0.8);
 	} else if (material == 4) {
-		// A road of trodden earth, part of the ground (the user, 15 November: roads "shiny ... artificial", to be
-		// "soil roads as part of the ground"): worn into two ruts, its verges ragged and thinning into what grows
-		// beside it. CUSTOM0.y is where a point is across it (1 at its edges).
+		// A way of trodden earth, part of the ground (the user, 15 November: roads "shiny ... artificial", to be
+		// "soil roads as part of the ground"): the land's soil bared and beaten, warmer and paler than what grows
+		// beside it, as the dirt roads of Lorenzetti's countryside and the strade bianche are seen from above; its
+		// earth by rank (CUSTOM0.w: 0 a great road, beaten pale and dusty, to 4 a footpath, little more than the
+		// ground trodden); a road's two ruts, a track's; its verges ragged and thinning into what grows beside it, the
+		// lesser the more, a footpath faint. CUSTOM0.y is where a point is across it (1 at its edges). Far off, finer
+		// than the eye, it is a soft line of its earth (`coverage`), as a map draws a road wider than it is: a great
+		// road still a pale thread across the plain, a footpath gone.
+		float rank = mark.w;
 		float across_road = abs(mark.y);
-		float ragged = across_road + 0.35 * (texture(noise_map, map_xz / (unit * 0.3)).b - 0.5);
-		float rut = 1.0 - smoothstep(0.05, 0.14, abs(across_road - 0.36));
-		color *= mix(vec3(1.0), grain(6.0, 0.35), 0.6) * (0.8 + 0.3 * broad.g);
-		color *= 1.0 - 0.16 * rut * shown;
-		alpha = 0.88 * (1.0 - smoothstep(0.42, 0.95, ragged));
+		float near = smoothstep(2.0, 7.0, way_px);
+		vec3 soil_under = land_ground(map_xz, footprint) * vec3(1.0, 0.95, 0.85);
+		color = mix(soil_under, color, mix(0.85, 0.72, near));
+		lit = land_light(map_xz, footprint, sun_at);
+		float ragged = across_road + (0.3 + 0.06 * rank) * near * (texture(noise_map, map_xz / (unit * 0.3)).b - 0.5);
+		float rut = rank < 3.5 ? 1.0 - smoothstep(0.05, 0.14, abs(across_road - 0.36)) : 0.0;
+		color *= mix(vec3(1.0), grain(6.0, 0.35), 0.6 * near) * (0.86 + 0.2 * broad.g);
+		color *= 1.0 - 0.14 * rut * near;
+		// Across it: up close its verges ragged; finer than a few pixels a tent from its middle, which falls on the
+		// screen's pixels evenly however the line lies, so a thin way never beads into dashes.
+		float verge = 1.0 - smoothstep(mix(0.45, 0.42, near), 0.95, ragged);
+		float tent = clamp(1.0 - across_road, 0.0, 1.0);
+		// How much of a way finer than a pixel still shows, by rank, as the camera rises: a great road a pale thread
+		// across the plain from high up, a road from a province's height, a lane from a county's, a track and a
+		// footpath only near.
+		int r = int(rank + 0.5);
+		vec3 fades = r == 0 ? vec3(0.85, 0.07, 0.2) : (r == 1 ? vec3(0.6, 0.03, 0.08) : (r == 2 ? vec3(0.42, 0.012, 0.025)
+			: (r == 3 ? vec3(0.3, 0.005, 0.012) : vec3(0.2, 0.0025, 0.006))));
+		float seen = max(coverage, fades.x) * (1.0 - smoothstep(fades.y, fades.z, map_px));
+		alpha = (0.95 - 0.08 * rank) * mix(tent, verge, near) * seen;
 	} else if (material == 6) {
 		// A canal's water (Milan's moat), still and green-brown, rippling a little.
 		color *= 0.85 + 0.3 * texture(noise_map, map_xz / (unit * 0.2)).g;
@@ -116,12 +183,17 @@ void fragment() {
 	float hz = ground_metres(map_xz + vec2(0.0, e), lod) - ground_metres(map_xz - vec2(0.0, e), lod);
 	vec3 n = normalize(vec3(-hx * shade_relief, 2.0 * e, -hz * shade_relief));
 	float sun = clamp((dot(n, normalize(SUN)) + 0.2) / 1.2, 0.0, 1.0);
-	color *= 0.5 + 0.62 * sun;
+	color *= lit >= 0.0 ? lit : 0.5 + 0.62 * sun;
+	if (material == 2 || material == 4) {
+		// A field or a way is dressed as the land it lies on is: what its county's occupier, the player's pick and an
+		// army's reach do to it.
+		color = dress_land(map_xz, color, sun_at, footprint);
+	}
 	// On the land only; but Venice's islands stand in its lagoon.
 	float shore = (texture(coast_map, map_uv(map_xz)).r * 255.0 - 128.0) / 8.0;
 	if (style != 6) {
 		alpha *= smoothstep(-0.5, 0.5, shore / max(fwidth(shore), 1e-4));
 	}
-	ALBEDO = color;
+	ALBEDO = land_haze(color, VERTEX, CAMERA_POSITION_WORLD.y);
 	ALPHA = alpha * mark.z * fade;
 }

@@ -1,0 +1,11 @@
+[Unit]
+Description=Portolan task tracker
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 /home/can/dev/portolan/tools/tracker/server.py
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

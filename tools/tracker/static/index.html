@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4ecd8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1a15" media="(prefers-color-scheme: dark)">
+<title>Portolan · Tasks</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header id="top">
+  <div class="brand">Portolan <span>· Tasks</span></div>
+  <input id="search" type="search" placeholder="Search tasks" aria-label="Search tasks" autocomplete="off">
+  <button id="new-task" class="primary" type="button">+ Task</button>
+</header>
+<nav id="tabs" role="tablist">
+  <button role="tab" data-view="board" type="button">Board</button>
+  <button role="tab" data-view="groups" type="button">Groups</button>
+</nav>
+<main id="view"></main>
+<aside id="sheet" hidden></aside>
+<div id="modal" hidden></div>
+<div id="toast" hidden></div>
+<script src="/app.js"></script>
+</body>
+</html>

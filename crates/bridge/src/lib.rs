@@ -1384,7 +1384,7 @@ struct TownWork {
 #[derive(Default)]
 struct TownState {
     /// The roads between the region's seats, and where the rivers run about it.
-    roads: Option<(Arc<Vec<portolan_mapmesh::Road>>, Arc<portolan_mapmesh::Wet>)>,
+    roads: Option<(Arc<portolan_mapmesh::RoadNetwork>, Arc<portolan_mapmesh::Wet>)>,
     /// The towns wanted, nearest first: each seat and its walls.
     wanted: Vec<(usize, u8)>,
     done: Vec<TownBuilt>,
@@ -1392,7 +1392,8 @@ struct TownState {
 }
 
 enum TownBuilt {
-    Roads(portolan_mapmesh::CityGeometry),
+    /// The net as it is drawn outside the towns' circles, and within each town's circle (by seat).
+    Roads(portolan_mapmesh::CityGeometry, Vec<(usize, portolan_mapmesh::CityGeometry)>),
     Town(usize, u8, Option<Box<portolan_mapmesh::City>>),
 }
 
@@ -1445,39 +1446,31 @@ impl TownWork {
     }
 
     /// What seat `k` is built from: the roads that leave it, each from its middle outward and the town at its far end,
-    /// and the others near it.
-    fn site(&self, k: usize, walls: u8, roads: &[portolan_mapmesh::Road]) -> portolan_mapmesh::CitySite {
+    /// the net's stretches drawn near it, and the seats about it.
+    fn site(&self, k: usize, walls: u8, net: &portolan_mapmesh::RoadNetwork) -> portolan_mapmesh::CitySite {
         let seat = &self.seats[k];
         let around = (portolan_mapmesh::town_reach(seat.pop) + 8.0) * CITY_SCALE;
         let mut links = Vec::new();
-        let mut passing = Vec::new();
-        for road in roads {
+        for road in &net.roads {
             let other = match road.ends {
-                [Some(a), b] if a == k => Some(b),
-                [a, Some(b)] if b == k => Some(a),
-                _ => None,
+                [Some(a), b] if a == k => b,
+                [a, Some(b)] if b == k => a,
+                _ => continue,
             };
-            match other {
-                Some(other) => {
-                    let mut points = road.points.clone();
-                    if road.ends[0] != Some(k) {
-                        points.reverse();
-                    }
-                    let other = other.map(|j| portolan_mapmesh::CityNeighbor {
-                        at: self.seats[j].at,
-                        pop: self.seats[j].pop,
-                        county: self.seats[j].county,
-                    });
-                    links.push(portolan_mapmesh::CityLink { points, other });
-                }
-                None => {
-                    let near = |p: &[f32; 2]| (p[0] - seat.at[0]).hypot(p[1] - seat.at[1]) < around;
-                    if road.points.iter().any(near) {
-                        passing.push(road.points.clone());
-                    }
-                }
+            let mut points = road.points.clone();
+            if road.ends[0] != Some(k) {
+                points.reverse();
             }
+            let other = other.map(|j| portolan_mapmesh::CityNeighbor {
+                at: self.seats[j].at,
+                pop: self.seats[j].pop,
+                county: self.seats[j].county,
+            });
+            links.push(portolan_mapmesh::CityLink { points, other, rank: road.rank });
         }
+        let near = |p: &[f32; 2]| (p[0] - seat.at[0]).hypot(p[1] - seat.at[1]) < around;
+        let passing: Vec<portolan_mapmesh::RoadStretch> =
+            net.drawn.iter().filter(|stretch| stretch.points.iter().any(near)).cloned().collect();
         // The seats about it, whose circles may reach its own.
         let near = self
             .seats
@@ -1649,11 +1642,20 @@ impl Towns {
             std::thread::spawn(move || {
                 let wet = Arc::new(work.wet(&rivers, &shapes, &wanted));
                 let ground = work.ground([0.0, 0.0], Some(&wet), NETWORK_SCALE);
-                let roads = portolan_mapmesh::road_network(&ground, &work.seats, &wanted, CITY_SCALE);
-                let laid = portolan_mapmesh::lay_roads(&ground, &roads, &work.seats, &built, CITY_SCALE);
+                let net = portolan_mapmesh::road_network(&ground, &work.seats, &wanted, &built, CITY_SCALE);
+                let laid = portolan_mapmesh::lay_roads(&ground, &net.drawn, CITY_SCALE);
+                let mut within: std::collections::BTreeMap<usize, Vec<portolan_mapmesh::RoadStretch>> =
+                    std::collections::BTreeMap::new();
+                for (k, stretch) in &net.inner {
+                    within.entry(*k).or_default().push(stretch.clone());
+                }
+                let inner = within
+                    .into_iter()
+                    .map(|(k, stretches)| (k, portolan_mapmesh::lay_roads(&ground, &stretches, CITY_SCALE)))
+                    .collect();
                 let mut state = work.state.lock().unwrap_or_else(|e| e.into_inner());
-                state.roads = Some((Arc::new(roads), wet));
-                state.done.push(TownBuilt::Roads(laid));
+                state.roads = Some((Arc::new(net), wet));
+                state.done.push(TownBuilt::Roads(laid, inner));
                 work.wake.notify_all();
             });
         }
@@ -1682,10 +1684,11 @@ impl Towns {
         work.wake.notify_all();
     }
 
-    /// What is done since last asked: {kind: "roads", ground} for the network's roads (once), {kind: "town", seat,
-    /// walls, standing, trees, ground} for a town, {kind: "none", seat, walls} for a seat that can't be built. Each mesh is
-    /// {positions, normals, colors (what a face is made of in the alpha), uvs, feet, indices} (crates/mapmesh's
-    /// city).
+    /// What is done since last asked: {kind: "roads", ground, inner} for the network's roads (once: outside the
+    /// towns' circles, and within each [{seat, ground}], drawn while the town's own roads are not), {kind: "town", seat,
+    /// walls, standing, trees, ground, roads} for a town (its ways of earth apart from its ground, drawn over every
+    /// town's ground), {kind: "none", seat, walls} for a seat that can't be built. Each mesh is {positions, normals,
+    /// colors (what a face is made of in the alpha), uvs, feet, indices} (crates/mapmesh's city).
     #[func]
     fn poll(&self) -> Array<VarDictionary> {
         let mut out = Array::new();
@@ -1693,8 +1696,16 @@ impl Towns {
         let done = std::mem::take(&mut work.state.lock().unwrap_or_else(|e| e.into_inner()).done);
         for built in done {
             out.push(&match built {
-                TownBuilt::Roads(ground) => {
-                    vdict! { "kind" => "roads", "ground" => &geometry_dict(&ground).to_variant() }
+                TownBuilt::Roads(ground, inner) => {
+                    let mut within: Array<VarDictionary> = Array::new();
+                    for (k, laid) in &inner {
+                        within.push(&vdict! { "seat" => *k as i64, "ground" => &geometry_dict(laid).to_variant() });
+                    }
+                    vdict! {
+                        "kind" => "roads",
+                        "ground" => &geometry_dict(&ground).to_variant(),
+                        "inner" => &within.to_variant(),
+                    }
                 }
                 TownBuilt::Town(k, walls, Some(city)) => vdict! {
                     "kind" => "town",
@@ -1703,7 +1714,9 @@ impl Towns {
                     "style" => work.styles[k] as i64,
                     "standing" => &geometry_dict(&city.standing).to_variant(),
                     "trees" => &geometry_dict(&city.trees).to_variant(),
+                    "far_trees" => &geometry_dict(&city.far_trees).to_variant(),
                     "ground" => &geometry_dict(&city.ground).to_variant(),
+                    "roads" => &geometry_dict(&city.roads).to_variant(),
                 },
                 TownBuilt::Town(k, walls, None) => {
                     vdict! { "kind" => "none", "seat" => k as i64, "walls" => walls as i64 }

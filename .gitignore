@@ -15,3 +15,7 @@ node_modules/
 
 # Region regroupings waiting for npm run map:apply
 /data/map/staging/
+
+# Agents' worktrees, and Python caches
+/.claude/worktrees/
+__pycache__/

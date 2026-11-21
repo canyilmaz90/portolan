@@ -1,0 +1,318 @@
+#!/usr/bin/env python3
+"""Portolan task tracker CLI (agents: compact output; add --json for raw JSON).
+
+  task board [--group G] [--status s] [--all]       one line per task (done hidden unless --all/--status)
+  task show P-3
+  task add "title" [--group "A/B"] [--parent P-3] [--desc T | --desc-file F] [--status s] [--priority p]
+                   [--kind k] [--model m] [--assignee a]
+  task set P-3 status=review assignee=x model=opus-5.5 priority=high title="..." group="A/B" desc-file=F
+  task comment P-3 "text" [--file F]
+  task attach P-3 a.png b.png [--comment "caption"]
+  task group add "A/B" [--desc T]
+  task events [--since N] [--actor user]
+  task watch [--interval 20] [--cursor-file F]       blocks until the user acts, prints it, exits 0
+  task url                                           the user's links
+Global: --as NAME (actor, default claude), --json. Env: TRACKER_URL (default http://127.0.0.1:8770), TRACKER_DATA.
+"""
+import argparse
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+from urllib.parse import quote
+
+
+def data_dir():
+    if os.environ.get("TRACKER_DATA"):
+        return Path(os.environ["TRACKER_DATA"])
+    return Path(os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share")) / "portolan-tracker"
+
+
+def token():
+    try:
+        return (data_dir() / "token").read_text().strip()
+    except OSError:
+        sys.exit(f"task: no token at {data_dir() / 'token'} (start the server once)")
+
+
+BASE = os.environ.get("TRACKER_URL", "http://127.0.0.1:8770").rstrip("/")
+ACTOR = "claude"
+
+
+class Down(Exception):
+    pass
+
+
+def call(method, path, body=None, raw=None, headers=None):
+    h = {"X-Key": token(), "X-Actor": ACTOR, **(headers or {})}
+    data = raw
+    if body is not None:
+        data = json.dumps(body).encode()
+        h["Content-Type"] = "application/json"
+    req = urllib.request.Request(BASE + path, data=data, method=method, headers=h)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.loads(r.read() or b"null")
+    except urllib.error.HTTPError as e:
+        try:
+            msg = json.loads(e.read()).get("error", e.reason)
+        except Exception:  # noqa: BLE001
+            msg = e.reason
+        sys.exit(f"task: {e.code} {msg}")
+    except (urllib.error.URLError, ConnectionError, TimeoutError) as e:
+        raise Down(str(e))
+
+
+def api(*a, **k):
+    try:
+        return call(*a, **k)
+    except Down as e:
+        sys.exit(f"task: server not reachable at {BASE} ({e})")
+
+
+def out(args, data, text):
+    if args.json:
+        print(json.dumps(data, indent=1))
+    else:
+        print(text() if callable(text) else text)
+
+
+def line(t, with_desc=False):
+    who = f" @{t['assignee']}" if t["assignee"] else ""
+    model = f" {t['model']}" if t["model"] else ""
+    grp = f"  ({t['group_path'].replace('/', ' › ')})" if t["group_path"] else ""
+    par = f" ^{t['parent_key']}" if t["parent_key"] else ""
+    pri = "" if t["priority"] == "normal" else f" {t['priority']}"
+    return f"{t['key']} [{t['status']}]{pri}{model}{who}  {t['title']}{grp}{par}"
+
+
+def read_text(args):
+    if getattr(args, "desc_file", None):
+        return Path(args.desc_file).read_text()
+    return getattr(args, "desc", None)
+
+
+def cmd_board(args):
+    b = api("GET", "/api/board?brief=1")
+    g = (args.group or "").strip("/").lower()
+    ts = [t for t in b["tasks"]
+          if (not g or t["group_path"].lower() == g or t["group_path"].lower().startswith(g + "/"))
+          and (args.status and t["status"] == args.status or not args.status and (args.all or t["status"] != "done"))]
+    out(args, ts, lambda: "\n".join(line(t) for t in ts) or "(no tasks)")
+
+
+def cmd_show(args):
+    t = api("GET", f"/api/tasks/{args.id}")
+    d = data_dir() / "files"
+
+    def text():
+        L = [line(t), f"by {t['created_by']} {t['created_at']}, updated {t['updated_at']} by {t['updated_by']}"
+             f"  kind={t['kind']}"]
+        if t["ancestors"]:
+            L.append("under " + " > ".join(a["key"] for a in t["ancestors"]))
+        if t["description"].strip():
+            L += ["", t["description"].rstrip()]
+        if t["subtasks_list"]:
+            L += ["", "subtasks:"] + ["  " + line(s) for s in t["subtasks_list"]]
+        by = {}
+        for a in t["attachments_list"]:
+            by.setdefault(a["comment_id"], []).append(a)
+
+        def att(lst, ind):
+            return [f"{ind}[image] {d / (str(a['id']) + '_' + a['filename'])}" for a in lst]
+
+        if by.get(None):
+            L += ["", "attachments:"] + att(by[None], "  ")
+        if t["comments_list"]:
+            L.append("")
+        for c in t["comments_list"]:
+            L.append(f"-- {c['author']} {c['created_at']}")
+            L.append(c["body"].rstrip())
+            L += att(by.get(c["id"], []), "")
+        return "\n".join(L)
+
+    out(args, t, text)
+
+
+def attach(task, files, comment_id=None):
+    res = []
+    for f in files:
+        p = Path(f)
+        h = {"X-Filename": quote(p.name)}
+        if comment_id:
+            h["X-Comment"] = str(comment_id)
+        res.append(api("POST", f"/api/tasks/{task}/attachments", raw=p.read_bytes(), headers=h))
+    return res
+
+
+def ensure_group(path, desc=None):
+    body = {"path": path}
+    if desc:
+        body["description"] = desc
+    return api("POST", "/api/groups", body)
+
+
+def cmd_add(args):
+    body = {"title": args.title}
+    for k in ("status", "priority", "kind", "model", "assignee"):
+        if getattr(args, k):
+            body[k] = getattr(args, k)
+    desc = read_text(args)
+    if desc is not None:
+        body["description"] = desc
+    if args.group:
+        body["group_id"] = ensure_group(args.group)["id"]
+    if args.parent:
+        body["parent"] = args.parent
+    t = api("POST", "/api/tasks", body)
+    out(args, t, f"created {line(t)}")
+
+
+def cmd_set(args):
+    body = {}
+    for kv in args.fields:
+        if "=" not in kv:
+            sys.exit(f"task: expected field=value, got {kv!r}")
+        k, v = kv.split("=", 1)
+        k = k.replace("-", "_")
+        if k == "group":
+            body["group_id"] = ensure_group(v)["id"] if v else None
+        elif k == "parent":
+            body["parent"] = v or None
+        elif k in ("desc", "description"):
+            body["description"] = v
+        elif k == "desc_file":
+            body["description"] = Path(v).read_text()
+        elif k in ("title", "status", "priority", "kind", "model", "assignee"):
+            body[k] = v
+        else:
+            sys.exit(f"task: unknown field {k!r}")
+    t = api("PATCH", f"/api/tasks/{args.id}", body)
+    out(args, t, f"updated {line(t)}")
+
+
+def cmd_comment(args):
+    text = args.text if args.text is not None else ""
+    if args.file:
+        text = (text + "\n" if text else "") + Path(args.file).read_text()
+    if not text.strip():
+        sys.exit("task: comment text is empty")
+    c = api("POST", f"/api/tasks/{args.id}/comments", {"body": text})
+    out(args, c, f"commented on {args.id} (comment {c['id']})")
+
+
+def cmd_attach(args):
+    cid = None
+    if args.comment:
+        cid = api("POST", f"/api/tasks/{args.id}/comments", {"body": args.comment})["id"]
+    res = attach(args.id, args.files, cid)
+    out(args, res, lambda: "\n".join(f"attached {r['filename']} -> {r['path']}" for r in res))
+
+
+def cmd_group(args):
+    if args.action != "add":
+        sys.exit("task: only 'group add' exists")
+    g = ensure_group(args.path, args.desc)
+    out(args, g, f"group {args.path} (id {g['id']})")
+
+
+def ev_line(e):
+    t = f" {e['task']}" if e["task"] else ""
+    title = f' "{e["task_title"]}"' if e.get("task_title") else ""
+    return f"#{e['id']} {e['at']} {e['actor']} {e['kind']}{t}{title} {e['summary']}".rstrip()
+
+
+def cmd_events(args):
+    q = f"/api/events?since={args.since}" + (f"&actor={quote(args.actor)}" if args.actor else "")
+    r = api("GET", q)
+    out(args, r, lambda: "\n".join(ev_line(e) for e in r["events"]) or f"(none; last event #{r['last']})")
+
+
+def cmd_watch(args):
+    cf = Path(args.cursor_file) if args.cursor_file else data_dir() / "watch.cursor"
+    cursor, quiet_since = None, 0.0
+    if cf.exists():
+        try:
+            cursor = int(cf.read_text().strip())
+        except ValueError:
+            pass
+    while True:
+        try:
+            if cursor is None:
+                cursor = call("GET", "/api/events?since=0&limit=1")["last"]
+                cf.write_text(str(cursor))
+            r = call("GET", f"/api/events?since={cursor}&actor=user")
+            quiet_since = 0.0
+        except Down as e:
+            if time.time() - quiet_since > 60:
+                print(f"task watch: server not reachable ({e}); retrying", file=sys.stderr, flush=True)
+                quiet_since = time.time()
+            time.sleep(args.interval)
+            continue
+        if r["events"]:
+            cf.write_text(str(r["last"]))
+            if args.json:
+                print(json.dumps(r["events"], indent=1))
+            else:
+                for e in r["events"]:
+                    print(ev_line(e))
+                    if e["kind"] in ("comment_added", "task_created") and e.get("body", "").strip():
+                        print("    " + e["body"].rstrip().replace("\n", "\n    "))
+            return
+        cf.write_text(str(r["last"]))
+        time.sleep(args.interval)
+
+
+def cmd_url(args):
+    k = token()
+    print(f"http://192.168.68.53:8770/?k={k}\nhttp://100.114.14.112:8770/?k={k}")
+
+
+def main():
+    global ACTOR
+    # --as and --json work before or after the command (the sub-parsers' copies don't overwrite with defaults)
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument("--as", dest="actor", default=argparse.SUPPRESS, help="actor name (default claude)")
+    common.add_argument("--json", action="store_true", default=argparse.SUPPRESS)
+    p = argparse.ArgumentParser(prog="task", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--as", dest="actor", help="actor name (default claude)")
+    p.add_argument("--json", action="store_true")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    def add(name, fn, *a):
+        s = sub.add_parser(name, parents=[common])
+        for x in a:
+            args, kw = x
+            s.add_argument(*args, **kw)
+        s.set_defaults(fn=fn)
+
+    A = lambda *a, **k: (a, k)  # noqa: E731
+    add("board", cmd_board, A("--group"), A("--status"), A("--all", action="store_true"))
+    add("show", cmd_show, A("id"))
+    add("add", cmd_add, A("title"), A("--group"), A("--parent"), A("--desc"), A("--desc-file"), A("--status"),
+        A("--priority"), A("--kind"), A("--model"), A("--assignee"))
+    add("set", cmd_set, A("id"), A("fields", nargs="+"))
+    add("comment", cmd_comment, A("id"), A("text", nargs="?"), A("--file"))
+    add("attach", cmd_attach, A("id"), A("files", nargs="+"), A("--comment"))
+    add("group", cmd_group, A("action"), A("path"), A("--desc"))
+    add("events", cmd_events, A("--since", type=int, default=0), A("--actor"))
+    add("watch", cmd_watch, A("--interval", type=float, default=20), A("--cursor-file"))
+    add("url", cmd_url)
+    args = p.parse_args()
+    if args.actor:
+        ACTOR = args.actor
+    args.fn(args)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except BrokenPipeError:
+        pass
+    except FileNotFoundError as e:
+        sys.exit(f"task: {e.filename}: no such file")
+    except KeyboardInterrupt:
+        sys.exit(130)
