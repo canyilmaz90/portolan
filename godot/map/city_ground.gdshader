@@ -109,8 +109,8 @@ void fragment() {
 		color *= mark.w > 0.5 ? mix(vec3(1.0), grain(8.0, 0.34), 0.9) : mix(vec3(1.0), grain(setts, 0.5), 0.7);
 		color *= 0.94 + 0.12 * broad.r;
 	} else if (material == 2) {
-		// A field: sown in furrows, a meadow (an olive grove's too, its trees standing on it) or rows of vines. No hedge: it ends where its
-		// neighbor's color begins.
+		// A field: sown in furrows, a meadow (an olive grove's too, its trees standing on it) or rows of vines. It ends where its
+		// neighbor's color begins; the hedges along some borders are strips of grass (material 3) laid over them.
 		// Its color is its crop's (as it looks over PLAIN_LOOK lit flat: straw-gold, tan, earth light to dark, pale
 		// to deep green), pulled a little toward the plain under it, then lit, hazed and dressed as the terrain is.
 		// Where the farmland thins it eases into the plain's own color, so the last fields melt into the land.

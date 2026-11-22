@@ -1,41 +1,37 @@
-//! The country about a town as it was farmed in 1490 (the user, 21 November: fields that "follow the rivers, lakes,
-//! roads, or other land-forms", "a little trapezoid like, but mostly close to the rectangle", their aspect ratios
-//! sane, "3.0 > r > 1.0 ... p50 = 2.0", their colors "matching the plain grounds surrounding the city, so they can
-//! fade into each other smoothly"; never over a road, which must never look cut off).
+//! The country about a town as it was farmed in 1490: one continuous patchwork of fields (the user, 22 November:
+//! fields "are not lone things; they are continuous and only divided by borders, paths, brooks"; roads, rivers and
+//! lakes "are the natural borders for the fields ... that water must be the border"; a field's area "much, much
+//! larger (20x-100x) than a house's area"; 21 November: their aspect "3.0 > r > 1.0 ... p50 = 2.0").
 //!
-//! - **Roads first, fields between them.** The town's ways are laid before its fields, which fill the land between
-//!   them, the rivers, lakes and sea, the slopes too steep to plough, the town and what it has built outside its
-//!   walls; each field keeps off every way by its half width and a verge.
-//! - **Fields are swept from a line.** A way's verge, a river's or a lake's water meadows, a ditch across the open
-//!   plain or along a hillside: a farm's lot of fields lies side by side along it, each a strip from the line back
-//!   to its far end (its furlong), stopped short by whatever lies there first (a way, the water, the town, a slope,
-//!   another farm's fields), its far end straight across. Behind it, beyond a headland, a second tier and a third.
-//!   The fields of one lot share their sides; between lots a narrow, uneven margin is left (a ditch, a headland, now
-//!   and then a field path) where the plain's own ground shows.
-//! - **Sane proportions.** A field's proportion (its long side over its short) is drawn from N(2, 0.45) within 1
-//!   and 3: the Emilian piantata's strips ran some 30-35 by 60-80 metres (IGM, Atlante dei tipi geografici). Its
-//!   area is lognormal, smaller in the hills and on the slopes. What is left too small or too thin for a field is
-//!   left to grass, scrub and trees.
-//! - **Never perfect.** A field is a quadrilateral close to a rectangle: its corners wander a little and its sides
-//!   bow, the whole lot's ground warped by one smooth noise so that neighbors keep their common sides.
-//! - **Following the land.** Along a way the fields front onto it, their fronts and backs following its bends. By a
-//!   river or a lake a belt of water meadow with its willows and poplars, then fields following the bank. On a
-//!   slope the fields lie along the contour, as terraces, smaller. In the open Po plain the lots keep the town's old
-//!   grid (its centuriation), each turned a degree or so, and a way across the grid cuts its fields slantwise, as
-//!   the roads cross the fields of the Lombard plain in its photographs of 1954 (Volo GAI); in the hills they keep
-//!   to the slowly turning lie of the land.
+//! - **Roads first, then blocks.** The town's ways are laid first, then its farmsteads with their tracks and the
+//!   field paths that run in from the roads. The farmed land, cut by every way's corridor (its half width and a
+//!   verge), the rivers and their banks, the lakes and the sea, the town and what it built outside its walls, the
+//!   farmsteads' yards and the slopes too steep to plough, falls into blocks.
+//! - **Each block cut into fields.** On a grid of cells (CELL) a block is cut again and again, each piece across its
+//!   long side as the land lies there (along the nearest way or river, else along the contour on a slope or the old
+//!   grid in the Po plain), where the pieces come out nearest a field's drawn size and proportion, until each is a
+//!   field (Vanegas, Aliaga and Benes 2012, their parcels, cut by the lie of the land). The cuts bend a little with
+//!   one smooth noise, so neighbors' sides run on together and never quite straight. Every cell of a block belongs
+//!   to one field; between fields there is nothing but their common border.
+//! - **Outlines traced and shared.** Each field's outline is traced from its cells, border by border: each border
+//!   between two fields is traced once, simplified and smoothed, and both fields take it, so they share it exactly.
+//!   A border on a way's verge, the water's edge or a farmstead's yard is laid on that edge itself.
+//! - **Sizes and proportions.** As laid, a field's area runs from some 10 to 100 times a house's footprint as drawn
+//!   (HOUSE), about 50 in the plain and 30 in the hills, less on the slopes (the user: "20x-100x"); its proportion
+//!   about 2 (median 1.95), within 1 and 3 for all but a few (the Emilian piantata's strips ran some 30-35 by 60-80
+//!   metres, IGM, Atlante dei tipi geografici; the Ager Centuriatus of the Po plain, its 710-metre squares cut into
+//!   strips and plots).
+//! - **Borders.** Many borders carry a hedge or a line of trees (the piantata and the alberata of the plain, the
+//!   hedgerows of the hills), some a field path; the rivers' banks their willows and poplars.
 //! - **Farms first.** The farmsteads stand square to the lanes and a little back from them (a cascina every 1.2-2
 //!   units in the plain, a podere every 0.8-1.2 in the hills), some deeper in their fields, each with its track to
 //!   the nearest way. The farmed land reaches out along the ways and around the farms and villages and thins out
-//!   between them, ending raggedly, its last fields broken by meadow, scrub and copses.
+//!   between them, its last fields grazed, broken by scrub and copses and fading into the wild.
 //! - **Crops by farm and place:** wheat ripe and green, barley, stubble, fallow, ploughland, meadows and vines; the
 //!   plain's water meadows by its rivers; olives on the slopes of Tuscany and the south, none in the Po plain; more
 //!   pasture and coppice toward the margins and on the steep ground. Each field's color is its crop's own, as it
 //!   looks over the Po plain (measured from a satellite photograph of farmland: city_ground.gdshader pulls it a
 //!   little toward the plain under it, against PLAIN_LOOK, and eases it into the plain where the farmland thins).
-//! - **Trees:** rows of pollards with their vines along some fields' long sides in the plain (the piantata, a tree
-//!   every 30 metres or so, never in a perfect line), rows along some ways and ditches, willows and poplars by the
-//!   water, clumps at field corners and on what is left; never on a way.
 //!
 //! All of it comes from the town's seed: the same country every time.
 
@@ -64,21 +60,22 @@ pub(super) struct Country<'a> {
     pub villages: &'a [P2],
 }
 
-/// The country about a town laid out (`plan`) and drawn: its fields onto `fields` (the ground), its farmsteads and
-/// trees onto `standing`. Returns the tracks to its farmsteads and its field paths, for the town to lay as roads.
+/// The country about a town laid out (`plan`) and drawn: its fields, their hedges and the rivers' banks onto
+/// `fields` (the ground), its farmsteads and trees onto `standing`. Returns the tracks to its farmsteads and its
+/// field paths, for the town to lay as roads.
 pub(super) fn lay(country: &Country, ways: &[Way], fields: &mut Geometry, standing: &mut Geometry) -> Vec<Way> {
     let plan = plan(country, ways);
     draw(country, &plan, fields, standing);
     plan.added
 }
 
-/// The plan's grid, and how far apart the points along a line fields are swept from.
+/// The plan's grid (the cells the fields are cut from), and how far apart the points of a field path are.
 const CELL: f32 = 0.025;
-const STEP: f32 = 0.02;
+const STEP: f32 = 0.04;
 /// How far a field keeps off a way beyond its half width: its verge and its ditch.
 const VERGE: f32 = 0.008;
 /// The buckets ways and shapes are found in (a way within BUCKET of a point is always found), and the coarse grids
-/// (how farmed, how steep).
+/// (how farmed, how steep, the lie of the land).
 const BUCKET: f32 = 0.15;
 const SHAPE_BUCKET: f32 = 0.1;
 const COARSE: f32 = 5.0 * CELL;
@@ -98,21 +95,45 @@ const OPEN: u8 = 0;
 const CLOSED: u8 = 1;
 const WATER: u8 = 2;
 const STEEP: u8 = 3;
+const RIVER: u8 = 4;
 /// Slopes (metres a map pixel, `Ground::grade`): the fields run along the contour from TERRACED; none are ploughed
 /// past STEEPEST, where the woods and the pasture are.
 const TERRACED: f32 = 300.0;
 const STEEPEST: f32 = 1000.0;
-/// Proportions and areas (square units) of the fields: a lot's proportion spreads by LOT_SPREAD about ASPECT and
-/// each field's by STRIP_SPREAD (in its logarithm) about its lot's, together the 0.45 of N(2, 0.45).
-const ASPECT: f32 = 2.0;
-const LOT_SPREAD: f32 = 0.36;
-const STRIP_SPREAD: f32 = 0.12;
-const LAID_SQUATTER: f32 = 1.06;
-const MOST_ASPECT: f32 = 2.95;
-const PLAIN_AREA: f32 = 0.06;
-const HILL_AREA: f32 = 0.035;
-const AREA_SPREAD: f32 = 0.5;
-const LEAST_AREA: f32 = 0.012;
+/// A house's footprint as drawn, in square units: a cottage 0.06-0.11 along its street by 0.08-0.11 deep
+/// (`frontage`), a podere's house 0.12 by 0.072. The fields' areas are reckoned in it.
+const HOUSE: f32 = 0.0082;
+/// Fields' proportions (long side over short, drawn from N(ASPECT, ASPECT_SPREAD) within 1.25 and 2.9) and their
+/// areas: lognormal about PLAIN_AREA (HILL_AREA on the hills, less on the slopes) by AREA_SPREAD in its logarithm.
+/// Both are drawn above what is wanted as laid: cut from the land's cells, against its ways and water, the fields come
+/// out squatter and smaller (as laid, median about 1.95 and 50 houses in the plain). What is left smaller than
+/// LEAST_FIELD is joined to a neighbor, or left to grass.
+const ASPECT: f32 = 2.4;
+const ASPECT_SPREAD: f32 = 0.4;
+const PLAIN_AREA: f32 = 78.0 * HOUSE;
+const HILL_AREA: f32 = 52.0 * HOUSE;
+const AREA_SPREAD: f32 = 0.42;
+const LEAST_FIELD: f32 = 6.0 * HOUSE;
+/// How farmed the land must be to be cut into fields (`Plan::farmed`): the fields there show hardly at all.
+const FARMED_FROM: f32 = 0.1;
+/// How far the cuts between fields bend, and over what length.
+const BEND: f32 = 0.02;
+const BEND_LENGTH: f32 = 0.85;
+/// How far beyond a way's corridor, the water's edge or a yard a field's side on it is laid, so its chords never
+/// cut in.
+const SNAP_OUT: f32 = 0.0025;
+/// What bounds a cell of the grid for the fields (`Plan::bound`): free to farm, a way's corridor, a river and its
+/// banks, a lake or the sea, a farmstead's yard, or anything else (the town, the slopes, the wild).
+const FREE: u8 = 0;
+const BY_WAY: u8 = 1;
+const BY_RIVER: u8 = 2;
+const BY_SHORE: u8 = 3;
+const BY_YARD: u8 = 4;
+const BY_ELSE: u8 = 5;
+/// A cell's code in a field's border: its bound's, or its field's number past FIELD_CODE.
+const FIELD_CODE: u32 = 8;
+/// How far the nearest way or river turns the lie of the land.
+const LIE_REACH: f32 = 0.9;
 
 /// The plain the crops' colors are set against (city_ground.gdshader's PLAIN_LOOK): the Po plain's open ground as
 /// the terrain draws it, lit flat. A field is its crop's color over that plain, a little more or less where the
@@ -195,21 +216,37 @@ impl Crop {
     }
 }
 
-/// A field laid out: its outline (its front from its first corner to its second, then its sides and back, the
-/// corners at `corners`), what grows on it, the way its furrows run, how much of it shows and the way it fronts (if
-/// any).
+/// A field laid out: its outline and its holes (a yard it lies round), what grows on it, its color, the way its
+/// furrows run, how much of it shows and how deep in the farmed land it lies (from its middle: the whole field
+/// fades as one, even inside, and the farmland's edge fades field by field).
 #[derive(Clone, Debug)]
-#[cfg_attr(not(test), allow(dead_code))] // Its corners, front and how it was laid are for the tests.
 struct Plot {
     outline: Vec<P2>,
-    corners: [usize; 4],
+    holes: Vec<Vec<P2>>,
     crop: Crop,
     color: (f32, f32, f32),
     furrows: f32,
     shown: f32,
-    front: Option<usize>,
-    /// How it was laid: 0 back from its line, 1 along it (a terrace, a water meadow), 2 slantwise across the grid.
-    laid: u8,
+    deep: f32,
+}
+
+/// A strip along a border drawn on the ground: a hedge or a line of scrub between two fields, or the willows and
+/// reeds of a river's bank. Its line, its width at each point, and how far its middle lies off the line (to the
+/// right of it as it runs), whether a river's bank, and how much of it shows (as its fields do).
+struct Hedge {
+    line: Vec<P2>,
+    width: Vec<f32>,
+    off: f32,
+    bank: bool,
+    shows: f32,
+}
+
+/// A border between a field and what lies beside it, traced once: its line (the field on its right), the field,
+/// and what is beside it (a bound's code, or another field's number past FIELD_CODE).
+struct Border {
+    line: Vec<P2>,
+    field: usize,
+    other: u32,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -233,14 +270,12 @@ struct Farm {
     seed: u32,
 }
 
-/// A shape on the land fields keep off: a field, a farmstead's ground, a copse; `pad` more off it than its outline
-/// (how far its outline may wander).
+/// A shape on the land fields keep off (a farmstead's ground); `pad` more off it than its outline.
 struct Shape {
     outline: Vec<P2>,
     low: P2,
     high: P2,
     pad: f32,
-    lot: u32,
 }
 
 /// A grid over the country.
@@ -339,53 +374,10 @@ impl Buckets {
     }
 }
 
-/// A line fields are swept from: its points (STEP apart), the way it faces (away from what it fronts), the way the
-/// fields run from each point, whether a field may begin there, the way it fronts (if one), whether the fields keep
-/// to its bends (else, in the open plain, to the grid), and whether it is a bank's (its first tier water meadows).
-#[derive(Clone)]
-struct Base {
-    pts: Vec<P2>,
-    normals: Vec<P2>,
-    ok: Vec<bool>,
-    front: Option<usize>,
-    follow: bool,
-    bank: bool,
-}
-
-/// One farm's lot of fields along a base: how far back its fields run (their furlong), whether they lie long along
-/// the base (terraces, water meadows), their proportion, how many fields side by side and how many tiers deep; in
-/// the open plain the one way its fields run (else each runs square to the base); its own number, its farm; whether
-/// its fields are water meadows, or grazed among the trees of a coppice; how much of it is grazed; whether rows of
-/// trees with their vines stand along its fields, whether rows of olives run through them.
-#[derive(Clone, Copy, Debug)]
-struct Lot {
-    long: f32,
-    along: bool,
-    aspect: f32,
-    count: u32,
-    tiers: u32,
-    fixed: Option<P2>,
-    id: u32,
-    farm: Option<usize>,
-    meadows: bool,
-    copse: bool,
-    grazed: f32,
-    piantata: bool,
-    olives: bool,
-}
-
-/// How far the corners of the fields wander from where they are laid, at most (on the level), and how far their
-/// sides bow; how far a field keeps off another's outline.
-const JITTER: f32 = 0.0075;
-const BOW: f32 = 0.004;
-const WANDER: f32 = JITTER + BOW;
-const SHAPE_PAD: f32 = 0.002;
-
-/// A strip of a lot: from base point `from` to `to`, its back `ends` from each point along its sides.
-struct Strip {
-    from: usize,
-    to: usize,
-    ends: Vec<f32>,
+/// A piece of a block being cut into fields: its cells, and whether it is a field already.
+struct Piece {
+    cells: Vec<u32>,
+    done: bool,
 }
 
 struct Plan<'p, 'a> {
@@ -406,19 +398,24 @@ struct Plan<'p, 'a> {
     /// How far each cell's middle is from every way's corridor, up to FAR_CLEAR: to tell at once that a point is
     /// well clear of them all.
     clear: Grid<f32>,
+    /// The rivers' pieces with how far from their line their water and banks reach.
+    rivers: Vec<(P2, P2, f32)>,
+    river_buckets: Buckets,
+    /// The nearest way or river to each coarse cell, out to LIE_REACH: how far, and its way doubled (its angle
+    /// twice over, so that a line's two ways are one).
+    lines: Grid<(f32, P2)>,
     shapes: Vec<Shape>,
     shape_buckets: Buckets,
     owner: Grid<u32>,
+    /// Each cell's bound (FREE ...), its block (0 none, else its number and one) and its field (likewise).
+    bound: Vec<u8>,
+    block: Vec<u32>,
+    field_of: Vec<u32>,
     fields: Vec<Plot>,
+    hedges: Vec<Hedge>,
     trees: Vec<Tree>,
     farms: Vec<Farm>,
     added: Vec<Way>,
-    lots: u32,
-    later: Vec<(Base, u32)>,
-    /// Sane strips that did not fit, and of them how many were laid shorter instead.
-    dropped: (u32, u32),
-    /// The fields laid in the holes the sweeps left.
-    filled: u32,
     /// Which query last met each shape (so that a query meets each once), and the last query's number.
     met: std::cell::RefCell<(u32, Vec<u32>)>,
 }
@@ -438,10 +435,25 @@ fn rotate(v: P2, angle: f32) -> P2 {
     [v[0] * c - v[1] * s, v[0] * s + v[1] * c]
 }
 
+/// A way doubled (its angle twice over), and back.
+fn doubled(d: P2) -> P2 {
+    [d[0] * d[0] - d[1] * d[1], 2.0 * d[0] * d[1]]
+}
+
+fn halved(v: P2) -> P2 {
+    let a = 0.5 * v[1].atan2(v[0]);
+    [a.cos(), a.sin()]
+}
+
 fn seg_dist(p: P2, a: P2, b: P2) -> f32 {
+    length(sub(p, seg_near(p, a, b)))
+}
+
+/// The point of the segment from `a` to `b` nearest `p`.
+fn seg_near(p: P2, a: P2, b: P2) -> P2 {
     let ab = sub(b, a);
     let t = (dot(sub(p, a), ab) / dot(ab, ab).max(1e-12)).clamp(0.0, 1.0);
-    length(sub(p, add(a, mul(ab, t))))
+    add(a, mul(ab, t))
 }
 
 /// Whether `p` is in a shape's box.
@@ -454,39 +466,6 @@ fn box_gap(s: &Shape, p: P2) -> f32 {
     let dx = (s.low[0] - p[0]).max(p[0] - s.high[0]).max(0.0);
     let dy = (s.low[1] - p[1]).max(p[1] - s.high[1]).max(0.0);
     (dx * dx + dy * dy).sqrt()
-}
-
-/// Whether the ray from `p` the way `d` meets the box from `low` to `high` within `most`.
-fn ray_box(p: P2, d: P2, most: f32, low: P2, high: P2) -> bool {
-    let (mut t0, mut t1) = (0.0f32, most);
-    for axis in 0..2 {
-        if d[axis].abs() < 1e-9 {
-            if p[axis] < low[axis] || p[axis] > high[axis] {
-                return false;
-            }
-            continue;
-        }
-        let (a, b) = ((low[axis] - p[axis]) / d[axis], (high[axis] - p[axis]) / d[axis]);
-        let (a, b) = if a < b { (a, b) } else { (b, a) };
-        t0 = t0.max(a);
-        t1 = t1.min(b);
-        if t0 > t1 {
-            return false;
-        }
-    }
-    true
-}
-
-/// Where a ray from `p` the way `d` crosses the segment from `a` to `b`, how far along it.
-fn ray_seg(p: P2, d: P2, a: P2, b: P2) -> Option<f32> {
-    let e = sub(b, a);
-    let den = cross(d, e);
-    if den.abs() < 1e-12 {
-        return None;
-    }
-    let ap = sub(a, p);
-    let (t, u) = (cross(ap, e) / den, cross(ap, d) / den);
-    (t >= 0.0 && (0.0..=1.0).contains(&u)).then_some(t)
 }
 
 /// Where the line through `p` the way `d` runs inside `shape`: from and to, how far along it.
@@ -556,10 +535,11 @@ fn hull(points: &[P2]) -> Vec<P2> {
     out
 }
 
-/// A shape's oriented bounding box (the least of those along its hull's sides): its long side and its short.
-fn obb(shape: &[P2]) -> (f32, f32) {
+/// A shape's oriented bounding box (the least of those along its hull's sides): its long side, its short, and the
+/// way of its long side.
+fn obb(shape: &[P2]) -> (f32, f32, P2) {
     let h = hull(shape);
-    let mut best = (f32::MAX, 0.0, 0.0);
+    let mut best = (f32::MAX, 0.0, 0.0, [1.0, 0.0]);
     for k in 0..h.len() {
         let e = unit(sub(h[(k + 1) % h.len()], h[k]));
         let n = turn(e);
@@ -570,54 +550,16 @@ fn obb(shape: &[P2]) -> (f32, f32) {
         }
         let (w, l) = (a1 - a0, b1 - b0);
         if w * l < best.0 {
-            best = (w * l, w.max(l), w.min(l));
+            best = (w * l, w.max(l), w.min(l), if w >= l { e } else { n });
         }
     }
-    (best.1, best.2)
-}
-
-/// The way along its oriented bounding box's long side of a cloud of points.
-fn box_way(points: &[P2]) -> P2 {
-    let h = hull(points);
-    let mut best = (f32::MAX, [1.0, 0.0]);
-    for k in 0..h.len() {
-        let e = unit(sub(h[(k + 1) % h.len()], h[k]));
-        let n = turn(e);
-        let (mut a0, mut a1, mut b0, mut b1) = (f32::MAX, f32::MIN, f32::MAX, f32::MIN);
-        for p in &h {
-            let (a, b) = (dot(*p, e), dot(*p, n));
-            (a0, a1, b0, b1) = (a0.min(a), a1.max(a), b0.min(b), b1.max(b));
-        }
-        if (a1 - a0) * (b1 - b0) < best.0 {
-            best = ((a1 - a0) * (b1 - b0), if a1 - a0 >= b1 - b0 { e } else { n });
-        }
-    }
-    best.1
-}
-
-/// A convex outline cut to four corners: the corner whose loss costs the least area dropped, again and again
-/// (empty if it has fewer than four, or a corner sharper than 35 degrees is left).
-fn quad(h: &[P2]) -> Vec<P2> {
-    if h.len() < 4 {
-        return Vec::new();
-    }
-    let mut h = h.to_vec();
-    while h.len() > 4 {
-        let n = h.len();
-        let cost = |k: usize| cross(sub(h[k], h[(k + n - 1) % n]), sub(h[(k + 1) % n], h[(k + n - 1) % n])).abs();
-        let k = (0..n).min_by(|a, b| cost(*a).total_cmp(&cost(*b))).unwrap();
-        h.remove(k);
-    }
-    let sharp = (0..4).any(|k| {
-        let (a, p, b) = (h[(k + 3) % 4], h[k], h[(k + 1) % 4]);
-        dot(unit(sub(a, p)), unit(sub(b, p))) > 35f32.to_radians().cos()
-    });
-    if sharp { Vec::new() } else { h }
+    (best.1, best.2, best.3)
 }
 
 /// A shape's proportion: its oriented bounding box's long side over its short.
+#[cfg(test)]
 fn aspect(shape: &[P2]) -> f32 {
-    let (long, short) = obb(shape);
+    let (long, short, _) = obb(shape);
     long / short.max(1e-6)
 }
 
@@ -646,6 +588,22 @@ fn simplify(chain: &[P2], tol: f32) -> Vec<P2> {
     chain.iter().zip(&keep).filter(|(_, k)| **k).map(|(p, _)| *p).collect()
 }
 
+/// A line traced along the cells' sides, its steps smoothed away: each point the mean of those about it (twice
+/// over, fewer near its ends, which stay).
+fn eased(line: &[P2]) -> Vec<P2> {
+    let n = line.len();
+    let mut out = line.to_vec();
+    for _ in 0..2 {
+        let from = out.clone();
+        for (i, p) in out.iter_mut().enumerate().take(n.saturating_sub(1)).skip(1) {
+            let r = 2.min(i).min(n - 1 - i);
+            let sum = from[i - r..=i + r].iter().fold([0.0, 0.0], |s, q| add(s, *q));
+            *p = mul(sum, 1.0 / (2 * r + 1) as f32);
+        }
+    }
+    out
+}
+
 /// A line walked at even steps of about `step`, its ends kept.
 fn resample(line: &[P2], step: f32) -> Vec<P2> {
     if line.len() < 2 {
@@ -656,10 +614,11 @@ fn resample(line: &[P2], step: f32) -> Vec<P2> {
     (0..=n).map(|k| path.at(path.length() * k as f32 / n as f32).0).collect()
 }
 
-/// The cells of a grid (`low`, `cell`, `n` by `m`) whose middles are inside `shape`.
-fn cells_in(shape: &[P2], low: P2, cell: f32, (n, m): (usize, usize), mut f: impl FnMut(usize)) {
+/// The cells of a grid (`low`, `cell`, `n` by `m`) whose middles are inside the shape bounded by `rings` (its
+/// outline and its holes).
+fn cells_in(rings: &[&[P2]], low: P2, cell: f32, (n, m): (usize, usize), mut f: impl FnMut(usize)) {
     let (mut lo, mut hi) = ([f32::MAX; 2], [f32::MIN; 2]);
-    for p in shape {
+    for p in rings[0] {
         (lo, hi) = ([lo[0].min(p[0]), lo[1].min(p[1])], [hi[0].max(p[0]), hi[1].max(p[1])]);
     }
     let j0 = ((lo[1] - low[1]) / cell - 0.5).ceil().max(0.0) as usize;
@@ -671,10 +630,12 @@ fn cells_in(shape: &[P2], low: P2, cell: f32, (n, m): (usize, usize), mut f: imp
     for j in j0..=(j1 as usize).min(m.saturating_sub(1)) {
         let y = low[1] + (j as f32 + 0.5) * cell;
         xs.clear();
-        for k in 0..shape.len() {
-            let (a, b) = (shape[k], shape[(k + 1) % shape.len()]);
-            if (a[1] > y) != (b[1] > y) {
-                xs.push(a[0] + (y - a[1]) / (b[1] - a[1]) * (b[0] - a[0]));
+        for shape in rings {
+            for k in 0..shape.len() {
+                let (a, b) = (shape[k], shape[(k + 1) % shape.len()]);
+                if (a[1] > y) != (b[1] > y) {
+                    xs.push(a[0] + (y - a[1]) / (b[1] - a[1]) * (b[0] - a[0]));
+                }
             }
         }
         xs.sort_by(f32::total_cmp);
@@ -689,38 +650,6 @@ fn cells_in(shape: &[P2], low: P2, cell: f32, (n, m): (usize, usize), mut f: imp
             }
         }
     }
-}
-
-/// The t's along a side of length `len` its points lie at: where it begins and ends, where a neighbor's side ends
-/// on it (`also`), and the middle of each stretch between them longer than 0.15 units (its bow). Two fields sharing
-/// a side find the same points on what they share.
-fn side_points(len: f32, also: Option<f32>) -> Vec<f32> {
-    let mut pins = vec![0.0, len];
-    if let Some(t) = also.filter(|t| *t > 1e-4 && *t < len - 1e-4) {
-        pins.insert(1, t);
-    }
-    let mut out = vec![0.0];
-    for pair in pins.windows(2) {
-        if pair[1] - pair[0] > 0.15 {
-            out.push(0.5 * (pair[0] + pair[1]));
-        }
-        out.push(pair[1]);
-    }
-    out
-}
-
-/// The line `line` (STEP apart) offset to `hand` by `off` at each point: its points and the way out from it at each.
-fn offset(line: &[P2], off: impl Fn(usize) -> f32, hand: f32) -> (Vec<P2>, Vec<P2>) {
-    let n = line.len();
-    let mut pts = Vec::with_capacity(n);
-    let mut normals = Vec::with_capacity(n);
-    for i in 0..n {
-        let t = unit(sub(line[(i + 2).min(n - 1)], line[i.saturating_sub(2)]));
-        let out = mul(turn(t), hand);
-        pts.push(add(line[i], mul(out, off(i))));
-        normals.push(out);
-    }
-    (pts, normals)
 }
 
 /// The country laid out: where its fields, farms and trees go.
@@ -844,11 +773,15 @@ fn plan<'p, 'a>(c: &'p Country<'a>, ways: &[Way]) -> Plan<'p, 'a> {
         }
     }
     let bank = 0.012 / ground.scale;
+    let mut rivers = Vec::new();
+    let mut river_buckets = Buckets::new(low, high, BUCKET);
     for run in &courses {
         for pair in run.windows(2) {
             let ((a, ha), (b, hb)) = (pair[0], pair[1]);
             let r = ha.max(hb) + bank;
             let (lo, hi) = ([a[0].min(b[0]) - r, a[1].min(b[1]) - r], [a[0].max(b[0]) + r, a[1].max(b[1]) + r]);
+            river_buckets.insert(lo, hi, rivers.len() as u32);
+            rivers.push((a, b, r));
             let (i0, j0) = (
                 ((lo[0] - low[0]) / CELL).floor().max(0.0) as usize,
                 ((lo[1] - low[1]) / CELL).floor().max(0.0) as usize,
@@ -861,12 +794,13 @@ fn plan<'p, 'a>(c: &'p Country<'a>, ways: &[Way]) -> Plan<'p, 'a> {
                 for i in i0..i1.min(land.n) {
                     let k = j * land.n + i;
                     if land.data[k] != CLOSED && seg_dist(land.point(k), a, b) < r {
-                        land.data[k] = WATER;
+                        land.data[k] = RIVER;
                     }
                 }
             }
         }
     }
+    let cells = n * m;
     let mut plan = Plan {
         c,
         low,
@@ -882,19 +816,26 @@ fn plan<'p, 'a>(c: &'p Country<'a>, ways: &[Way]) -> Plan<'p, 'a> {
         segs: Vec::new(),
         seg_buckets: Buckets::new(low, high, BUCKET),
         clear: Grid::new(low, high, CLEAR_CELL, FAR_CLEAR),
+        rivers,
+        river_buckets,
+        lines: Grid::new(low, high, COARSE, (f32::MAX, [1.0, 0.0])),
         shapes: Vec::new(),
         shape_buckets: Buckets::new(low, high, SHAPE_BUCKET),
         owner: Grid::new(low, high, CELL, 0),
+        bound: vec![BY_ELSE; cells],
+        block: vec![0; cells],
+        field_of: vec![0; cells],
         fields: Vec::new(),
+        hedges: Vec::new(),
         trees: Vec::new(),
         farms: Vec::new(),
         added: Vec::new(),
-        lots: 0,
-        later: Vec::new(),
-        dropped: (0, 0),
-        filled: 0,
         met: std::cell::RefCell::new((0, Vec::new())),
     };
+    for k in 0..plan.rivers.len() {
+        let (a, b, _) = plan.rivers[k];
+        plan.note_line(a, b);
+    }
     for way in ways {
         plan.add_way(way.clone(), false);
     }
@@ -905,29 +846,20 @@ fn plan<'p, 'a>(c: &'p Country<'a>, ways: &[Way]) -> Plan<'p, 'a> {
         let town = (c.farmed)(p);
         plan.farmed.data[k] = town.max(a * smoothstep(-1.0, -0.2, town));
     }
-    // The farmsteads by the lanes, each with its track; then the farmed land about them and the villages.
+    // The farmsteads by the lanes, each with its track; then the farmed land about them and the villages; the field
+    // paths in from the ways.
     plan.farmsteads();
     plan.reckon(&along);
-    // The water meadows along the rivers and the lakes; the fields along the ways, the greater first; the fields
-    // behind the water meadows; the open land between, laid from ditches; what is left, to grass and trees.
-    plan.banks();
-    let mut order: Vec<usize> = (0..plan.ways.len()).collect();
-    order.sort_by_key(|w| (plan.ways[*w].rank, *w));
-    for w in order {
-        for hand in [1.0, -1.0] {
-            let base = plan.way_base(w, hand);
-            let side = if hand > 0.0 { 0x51 } else { 0x52 };
-            let mut rng = Rng(mix(c.seed ^ (w as u32 + 1).wrapping_mul(0x2c1b_3c6d) ^ side));
-            plan.sweep(&base, 0, None, &mut rng);
-        }
-    }
-    let later = std::mem::take(&mut plan.later);
-    for (k, (base, tier)) in later.into_iter().enumerate() {
-        let mut rng = Rng(mix(c.seed ^ (k as u32 + 1).wrapping_mul(0x297a_2d39) ^ 0xba4c));
-        plan.sweep(&base, tier, None, &mut rng);
-    }
-    plan.seeds();
-    plan.holes();
+    plan.paths();
+    // The blocks between the ways, the water and all else; each cut into its fields; their outlines traced.
+    plan.bounds();
+    let blocks = plan.blocks();
+    let leaves = plan.cut(blocks);
+    let leaves = plan.number(leaves);
+    let borders = plan.outlines(&leaves);
+    // What grows on them, their trees, their borders' hedges and the banks' willows; what is left, grass and trees.
+    plan.dress();
+    plan.borders(borders);
     plan.leftovers();
     plan
 }
@@ -958,11 +890,53 @@ impl Plan<'_, '_> {
                     }
                 }
             }
+            self.note_line(a, b);
         }
         if own {
             self.added.push(way.clone());
         }
         self.ways.push(way);
+    }
+
+    /// A piece of a way or a river, as it turns the lie of the land about it.
+    fn note_line(&mut self, a: P2, b: P2) {
+        if length(sub(b, a)) < 1e-6 {
+            return;
+        }
+        let way = doubled(unit(sub(b, a)));
+        let g = &mut self.lines;
+        let i0 = ((a[0].min(b[0]) - LIE_REACH - g.low[0]) / g.cell).floor().max(0.0) as usize;
+        let i1 = (((a[0].max(b[0]) + LIE_REACH - g.low[0]) / g.cell).ceil().max(0.0) as usize).min(g.n);
+        let j0 = ((a[1].min(b[1]) - LIE_REACH - g.low[1]) / g.cell).floor().max(0.0) as usize;
+        let j1 = (((a[1].max(b[1]) + LIE_REACH - g.low[1]) / g.cell).ceil().max(0.0) as usize).min(g.m);
+        for j in j0..j1 {
+            for i in i0..i1 {
+                let k = j * g.n + i;
+                let d = seg_dist(g.point(k), a, b);
+                if d < g.data[k].0 {
+                    g.data[k] = (d, way);
+                }
+            }
+        }
+    }
+
+    /// The way the fields lie at `p` (their long sides along it or square to it): along the nearest way or river,
+    /// else along the contour on a slope, the old grid in the plain, a slowly turning way in the level hills.
+    fn lie(&self, p: P2) -> P2 {
+        let seed = self.c.seed;
+        let grade = self.grade.sample(p);
+        let up = self.uphill.get(p).unwrap_or([0.0, 0.0]);
+        let own = if grade > TERRACED * 0.7 && length(up) > 0.5 {
+            turn(up)
+        } else if self.plain {
+            rotate(self.c.axis, 0.1 * (smooth2(p[0] * 0.45, p[1] * 0.45, seed ^ 0x7e) - 0.5))
+        } else {
+            rotate(self.c.axis, 1.4 * (smooth2(p[0] * 0.3, p[1] * 0.3, seed ^ 0xd1) - 0.5))
+        };
+        let (d, line) = self.lines.get(p).unwrap_or((f32::MAX, [1.0, 0.0]));
+        let w = (1.0 - smoothstep(0.25, LIE_REACH, d)) * (1.0 - 0.6 * smoothstep(TERRACED * 0.7, 600.0, grade));
+        let v = add(mul(doubled(own), 1.0 - w), mul(line, w));
+        if length(v) < 1e-4 { own } else { halved(v) }
     }
 
     /// The shapes reaching into the box from `lo` to `hi`, each once.
@@ -1005,81 +979,6 @@ impl Plan<'_, '_> {
         best
     }
 
-    /// Where a point of the fields is moved to: their corners wander and their sides bow, by one smooth noise over
-    /// the whole country (less on the slopes, where the fields are smaller), so that neighbors keep their common
-    /// sides and the margins between them.
-    fn wander(&self, p: P2) -> P2 {
-        let seed = self.c.seed;
-        let small = 1.0 - 0.3 * smoothstep(TERRACED, 900.0, self.grade.sample(p));
-        let n = |x: f32, y: f32, s: u32| 2.0 * smooth2(x, y, seed ^ s) - 1.0;
-        let (k1, k2) = (1.0 / 0.11, 1.0 / 0.45);
-        let corner = [n(p[0] * k1, p[1] * k1, 0x11), n(p[0] * k1 + 7.3, p[1] * k1 - 2.9, 0x12)];
-        let bow = [n(p[0] * k2, p[1] * k2, 0x13), n(p[0] * k2 - 4.1, p[1] * k2 + 3.1, 0x14)];
-        add(p, add(mul(corner, JITTER * small), mul(bow, BOW)))
-    }
-
-    /// How far a ray from `p` the way `d` goes before it comes into a way's corridor (`most` if it doesn't).
-    fn way_hit(&self, p: P2, d: P2, most: f32) -> f32 {
-        if self.clearance(p) < 0.0 {
-            return 0.0;
-        }
-        let (mut t, mut last) = (0.0, 0.0);
-        while t < most {
-            let c = self.clearance(add(p, mul(d, t)));
-            if c < 0.0 {
-                let (mut lo, mut hi) = (last, t);
-                for _ in 0..10 {
-                    let mid = 0.5 * (lo + hi);
-                    if self.clearance(add(p, mul(d, mid))) < 0.0 {
-                        hi = mid;
-                    } else {
-                        lo = mid;
-                    }
-                }
-                return lo;
-            }
-            last = t;
-            t += c.max(0.004);
-        }
-        most
-    }
-
-    /// How far a ray from `p` the way `d` goes over open land (`most` if no farther).
-    fn land_hit(&self, p: P2, d: P2, most: f32) -> f32 {
-        let mut t = 0.0;
-        while t < most {
-            if self.land.get(add(p, mul(d, t))) != Some(OPEN) {
-                return (t - 0.6 * CELL).max(0.0);
-            }
-            t += 0.5 * CELL;
-        }
-        most
-    }
-
-    /// How far a ray from `p` the way `d` goes before it comes within a shape's pad and `keep` more of it.
-    fn shape_hit(&self, p: P2, d: P2, most: f32, keep: f32) -> f32 {
-        let end = add(p, mul(d, most));
-        let lo = [p[0].min(end[0]) - 0.05, p[1].min(end[1]) - 0.05];
-        let hi = [p[0].max(end[0]) + 0.05, p[1].max(end[1]) + 0.05];
-        let mut best = most;
-        for id in self.shapes_near(lo, hi) {
-            let s = &self.shapes[id as usize];
-            if in_box(s, p) && within(&s.outline, p) {
-                return 0.0;
-            }
-            // Only a shape whose box the ray meets short of the best so far.
-            if !ray_box(p, d, best + s.pad + keep, s.low, s.high) {
-                continue;
-            }
-            for k in 0..s.outline.len() {
-                if let Some(t) = ray_seg(p, d, s.outline[k], s.outline[(k + 1) % s.outline.len()]) {
-                    best = best.min(t - s.pad - keep);
-                }
-            }
-        }
-        best.max(0.0)
-    }
-
     /// How far from `p` the nearest shape is beyond its pad (below 0 within one), looked for out to `far`.
     fn shape_gap(&self, p: P2, far: f32) -> f32 {
         let mut best = far;
@@ -1100,50 +999,8 @@ impl Plan<'_, '_> {
         best
     }
 
-    /// How far from `p` a field may run the way `d`, up to `most`: short of the ways by as far as it may wander, of
-    /// the other fields by a margin.
-    fn room(&self, p: P2, d: P2, most: f32) -> f32 {
-        let a = self.land_hit(p, d, most);
-        let b = self.way_hit(p, d, a + WANDER) - WANDER - 0.002;
-        let c = self.shape_hit(p, d, a.min(b).max(0.0) + 0.05, SHAPE_PAD + 0.004);
-        a.min(b).min(c).max(0.0)
-    }
-
-    /// Whether a field of `lot` may lie on `outline`: off every way's corridor, and clear of every shape but its
-    /// lot's own (which it shares its sides with).
-    fn fits(&self, outline: &[P2], lot: u32) -> bool {
-        let n = outline.len();
-        for k in 0..n {
-            let (p, q) = (outline[k], outline[(k + 1) % n]);
-            if self.clearance(p) < 0.0005 || self.clearance(lerp(p, q, 0.5)) < 0.0005 {
-                return false;
-            }
-            if self.land.get(p).is_none() {
-                return false;
-            }
-        }
-        let (mut lo, mut hi) = ([f32::MAX; 2], [f32::MIN; 2]);
-        for p in outline {
-            (lo, hi) = ([lo[0].min(p[0]), lo[1].min(p[1])], [hi[0].max(p[0]), hi[1].max(p[1])]);
-        }
-        for id in self.shapes_near(lo, hi) {
-            let s = &self.shapes[id as usize];
-            if s.lot == lot {
-                continue;
-            }
-            if outline.iter().any(|p| in_box(s, *p) && within(&s.outline, *p))
-                || s.outline
-                    .iter()
-                    .any(|p| p[0] >= lo[0] && p[0] <= hi[0] && p[1] >= lo[1] && p[1] <= hi[1] && within(outline, *p))
-            {
-                return false;
-            }
-        }
-        true
-    }
-
-    /// A shape on the land (of `lot`, if a field's), which fields keep off from now on.
-    fn claim(&mut self, outline: Vec<P2>, pad: f32, lot: u32) {
+    /// A shape on the land, which fields keep off from now on.
+    fn claim(&mut self, outline: Vec<P2>, pad: f32) {
         let (mut lo, mut hi) = ([f32::MAX; 2], [f32::MIN; 2]);
         for p in &outline {
             (lo, hi) = ([lo[0].min(p[0]), lo[1].min(p[1])], [hi[0].max(p[0]), hi[1].max(p[1])]);
@@ -1152,12 +1009,12 @@ impl Plan<'_, '_> {
         self.shape_buckets.insert(sub(lo, [pad, pad]), add(hi, [pad, pad]), id);
         let (owner, low) = (&mut self.owner, self.low);
         let size = (owner.n, owner.m);
-        cells_in(&outline, low, CELL, size, |k| {
+        cells_in(&[&outline], low, CELL, size, |k| {
             if owner.data[k] == 0 {
                 owner.data[k] = id + 1;
             }
         });
-        self.shapes.push(Shape { outline, low: lo, high: hi, pad, lot });
+        self.shapes.push(Shape { outline, low: lo, high: hi, pad });
     }
 
     /// How much farmed the land is along the ways, on the coarse grid: most along the great roads, out the farthest.
@@ -1201,7 +1058,9 @@ impl Plan<'_, '_> {
             }
             let rough = 0.32 * (smooth2(p[0] * 1.1, p[1] * 1.1, seed ^ 0x3b) - 0.5)
                 + 0.16 * (smooth2(p[0] * 3.3, p[1] * 3.3, seed ^ 0x3c) - 0.5);
-            self.farmed.data[k] = v + rough;
+            // Thinning out toward the edge of the country laid (its reach), unevenly, never cut off along it.
+            let edge = (p[0] - self.low[0]).min(self.high[0] - p[0]).min(p[1] - self.low[1]).min(self.high[1] - p[1]);
+            self.farmed.data[k] = (v + rough).min(1.3 * (edge - 0.3) + 2.0 * rough);
         }
     }
 
@@ -1273,592 +1132,756 @@ impl Plan<'_, '_> {
                 };
                 let crops = farm_crops(&mut rng);
                 let seed = rng.0;
-                self.claim(foot.to_vec(), 0.004, u32::MAX);
+                self.claim(foot.to_vec(), 0.004);
                 self.farms.push(Farm { at, way, back, great, yard, crops, seed });
                 self.add_way(Way { line: track, half: HALF_WIDE[CARRAIA as usize], rank: CARRAIA }, true);
             }
         }
     }
 
-    /// A way's line, both hands, to sweep its fields from: its verge, a little uneven.
-    fn way_base(&self, w: usize, hand: f32) -> Base {
-        let way = &self.ways[w];
-        let line = resample(&way.line, STEP);
-        let seed = self.c.seed ^ (w as u32).wrapping_mul(0x68e3_1da4);
-        let (mut pts, normals) =
-            offset(&line, |i| way.half + VERGE + 0.001 + 0.005 * smooth(i as f32 * STEP * 6.0, seed), hand);
-        let mut ok = Vec::with_capacity(pts.len());
-        // (Its own line about each point: the stretch of it some way either side of where the point is along it.)
-        let path = Line::new(way.line.clone());
-        let last = pts.len().saturating_sub(1).max(1);
-        let mut first = 0;
-        for (i, (p, n)) in pts.iter_mut().zip(&normals).enumerate() {
-            // Where its line was cut short round a bend, out to its own corridor's edge.
-            let at = path.length() * i as f32 / last as f32;
-            while first + 1 < path.lengths.len() && path.lengths[first + 1] < at - 0.6 {
-                first += 1;
-            }
-            let near = (first..way.line.len().saturating_sub(1))
-                .take_while(|j| path.lengths[*j] <= at + 0.6)
-                .map(|j| seg_dist(*p, way.line[j], way.line[j + 1]))
-                .fold(f32::MAX, f32::min);
-            let own = near - way.half - VERGE;
-            if (-0.012..0.001).contains(&own) {
-                *p = add(*p, mul(*n, 0.0012 - own));
-            }
-            ok.push(self.start(*p, WANDER));
-        }
-        Base { pts, normals, ok, front: Some(w), follow: !self.plain, bank: false }
+    /// Whether a field path may run on over `p`: open, farmed land clear of the farmsteads.
+    fn path_over(&self, p: P2) -> bool {
+        self.land.get(p) == Some(OPEN) && self.owner.get(p) == Some(0) && self.farmed.sample(p) >= FARMED_FROM + 0.1
     }
 
-    /// Whether a field may begin at `p`: open land that is farmed, `keep` off the ways, off every shape.
-    fn start(&self, p: P2, keep: f32) -> bool {
-        self.land.get(p) == Some(OPEN)
-            && self.farmed.sample(p) >= 0.12
-            && self.clearance(p) >= keep - 0.012
-            && self.shape_gap(p, 0.1) > SHAPE_PAD + 0.004
-    }
-
-    /// The shore of the sea or a lake, `level` from the water, as lines (marching squares on the coarse grid).
-    fn shores(&self, level: f32) -> Vec<Vec<P2>> {
-        let ground = self.c.ground;
-        let cell = COARSE;
-        let n = ((self.high[0] - self.low[0]) / cell) as usize + 1;
-        let m = ((self.high[1] - self.low[1]) / cell) as usize + 1;
-        let at = |i: usize, j: usize| [self.low[0] + i as f32 * cell, self.low[1] + j as f32 * cell];
-        let v: Vec<f32> = (0..n * m).map(|k| ground.shore(at(k % n, k / n)) - level).collect();
-        if v.iter().all(|x| *x > 0.0) {
-            return Vec::new();
-        }
-        // Each crossing by the cell's edge it is on: (i, j, 0) along x from (i, j), (i, j, 1) along y.
-        let edge_point = |(i, j, e): (usize, usize, usize)| {
-            let (a, b) = if e == 0 { ((i, j), (i + 1, j)) } else { ((i, j), (i, j + 1)) };
-            let (va, vb) = (v[a.1 * n + a.0], v[b.1 * n + b.0]);
-            lerp(at(a.0, a.1), at(b.0, b.1), va / (va - vb))
-        };
-        type Edge = (usize, usize, usize);
-        let mut links: Vec<(Edge, Edge)> = Vec::new();
-        for j in 0..m - 1 {
-            for i in 0..n - 1 {
-                let corners = [v[j * n + i], v[j * n + i + 1], v[(j + 1) * n + i + 1], v[(j + 1) * n + i]];
-                let edges = [(i, j, 0), (i + 1, j, 1), (i, j + 1, 0), (i, j, 1)];
-                let crossed: Vec<Edge> =
-                    (0..4).filter(|&e| (corners[e] < 0.0) != (corners[(e + 1) % 4] < 0.0)).map(|e| edges[e]).collect();
-                if crossed.len() == 2 {
-                    links.push((crossed[0], crossed[1]));
-                } else if crossed.len() == 4 {
-                    links.push((crossed[0], crossed[1]));
-                    links.push((crossed[2], crossed[3]));
-                }
-            }
-        }
-        // Chained into lines.
-        let mut used = vec![false; links.len()];
-        let mut lines = Vec::new();
-        for start in 0..links.len() {
-            if used[start] {
+    /// The field paths: from the roads and lanes, now and then, in among the fields as the land lies, until they
+    /// meet another way (and join it) or the fields end. They are the fields' borders, as the ways are.
+    fn paths(&mut self) {
+        let mut rng = Rng(mix(self.c.seed ^ 0x9a7f_0c11));
+        let seed = self.c.seed;
+        let count = self.ways.len();
+        for w in 0..count {
+            let (rank, half) = (self.ways[w].rank, self.ways[w].half);
+            if rank > VICINALE {
                 continue;
             }
-            used[start] = true;
-            let mut chain = vec![links[start].0, links[start].1];
-            for forward in [true, false] {
-                loop {
-                    let end = if forward { chain[chain.len() - 1] } else { chain[0] };
-                    let Some(k) = (0..links.len()).find(|&k| !used[k] && (links[k].0 == end || links[k].1 == end))
-                    else {
+            let path = Line::new(self.ways[w].line.clone());
+            let (near, far) = if self.plain { (1.3, 2.6) } else { (1.1, 2.2) };
+            let mut a = rng.range(0.4, far);
+            while a < path.length() - 0.4 {
+                let (on, along) = path.at(a);
+                a += rng.range(near, far);
+                let hand = if rng.chance(0.5) { 1.0 } else { -1.0 };
+                let out = mul(turn(along), hand);
+                let start = add(on, mul(out, half + VERGE + 0.03));
+                if !self.path_over(start) || self.farmed.sample(start) < 0.35 || self.clearance(start) < 0.015 {
+                    continue;
+                }
+                let most = rng.range(0.8, 2.4);
+                let (mut pts, mut d, mut q, mut gone) = (vec![on, start], out, start, 0.0);
+                let mut joined = false;
+                let wobble = rng.0;
+                while gone < most {
+                    // Along the lie of the land: of its four ways, the one nearest the way it runs.
+                    let e = self.lie(q);
+                    let best = [e, mul(e, -1.0), turn(e), mul(turn(e), -1.0)]
+                        .into_iter()
+                        .max_by(|x, y| dot(*x, d).total_cmp(&dot(*y, d)))
+                        .unwrap();
+                    d = unit(add(mul(d, 0.8), mul(best, 0.2)));
+                    d = rotate(d, 0.12 * (smooth(gone * 2.5, wobble ^ seed) - 0.5));
+                    let next = add(q, mul(d, STEP));
+                    if gone > 0.1 && self.clearance(next) < 0.0 {
+                        // It meets a way: on to its middle.
+                        let mut best = (f32::MAX, next);
+                        for id in self.seg_buckets.near(next) {
+                            let (a, b, r) = self.segs[id as usize];
+                            let at = seg_near(next, a, b);
+                            if length(sub(next, at)) - r < best.0 {
+                                best = (length(sub(next, at)) - r, at);
+                            }
+                        }
+                        pts.push(best.1);
+                        joined = true;
                         break;
-                    };
-                    used[k] = true;
-                    let next = if links[k].0 == end { links[k].1 } else { links[k].0 };
-                    if forward {
-                        chain.push(next);
-                    } else {
-                        chain.insert(0, next);
+                    }
+                    if !self.path_over(next) {
+                        break;
+                    }
+                    pts.push(next);
+                    q = next;
+                    gone += STEP;
+                }
+                if gone < 0.5 {
+                    continue;
+                }
+                let line = if joined { rounded(&pts) } else { rounded(&pts[..pts.len().saturating_sub(1)]) };
+                let line = resample(&line, 0.03);
+                if line.len() < 3 {
+                    continue;
+                }
+                self.add_way(Way { line, half: HALF_WIDE[SENTIERO as usize], rank: SENTIERO }, true);
+            }
+        }
+    }
+
+    /// What bounds each cell for the fields: free where the land is open, farmed enough and clear of every way's
+    /// corridor and every farmstead.
+    fn bounds(&mut self) {
+        let (n, m) = (self.land.n, self.land.m);
+        for k in 0..n * m {
+            let p = self.land.point(k);
+            self.bound[k] = match self.land.data[k] {
+                OPEN if self.owner.data[k] != 0 => BY_YARD,
+                OPEN if self.farmed.sample(p) < FARMED_FROM => BY_ELSE,
+                OPEN => FREE,
+                RIVER => BY_RIVER,
+                WATER => BY_SHORE,
+                _ => BY_ELSE,
+            };
+        }
+        // (Each corridor taken three quarters of a cell wider: so no corner of a free cell lies within it, nor
+        // touches free cells on both its sides.)
+        for &(a, b, r) in &self.segs {
+            let r = r + 0.75 * CELL;
+            let i0 = ((a[0].min(b[0]) - r - self.low[0]) / CELL).floor().max(0.0) as usize;
+            let i1 = (((a[0].max(b[0]) + r - self.low[0]) / CELL).ceil().max(0.0) as usize).min(n);
+            let j0 = ((a[1].min(b[1]) - r - self.low[1]) / CELL).floor().max(0.0) as usize;
+            let j1 = (((a[1].max(b[1]) + r - self.low[1]) / CELL).ceil().max(0.0) as usize).min(m);
+            for j in j0..j1 {
+                for i in i0..i1 {
+                    let k = j * n + i;
+                    if self.bound[k] != BY_WAY && seg_dist(self.land.point(k), a, b) < r {
+                        self.bound[k] = BY_WAY;
                     }
                 }
             }
-            let line: Vec<P2> = chain.into_iter().map(edge_point).collect();
-            if line.len() >= 3 {
-                lines.push(resample(&rounded(&line), STEP));
-            }
         }
-        lines
     }
 
-    /// Along the rivers and the shores of lakes and the sea: a belt of water meadows on each bank with its willows
-    /// and poplars, the fields behind it following the bank (laid after the ways', `later`).
-    fn banks(&mut self) {
-        let mut k = 0u32;
-        let scale = self.c.ground.scale;
-        let mut lines: Vec<(Vec<P2>, Vec<f32>, bool)> = Vec::new();
-        for run in courses(self.c.ground, self.low, self.high) {
-            let line: Vec<P2> = run.iter().map(|(p, _)| *p).collect();
-            let off: Vec<f32> = run.iter().map(|(_, h)| h + 0.012 / scale + 0.016).collect();
-            lines.push((line, off, false));
+    /// The blocks of free land (4-connected), each its cells; those too small for a field are left to grass.
+    fn blocks(&mut self) -> Vec<Vec<u32>> {
+        let (n, m) = (self.land.n, self.land.m);
+        let mut blocks = Vec::new();
+        let mut seen = vec![false; n * m];
+        let mut stack = Vec::new();
+        for start in 0..n * m {
+            if self.bound[start] != FREE || seen[start] {
+                continue;
+            }
+            seen[start] = true;
+            stack.push(start);
+            let mut cells = Vec::new();
+            while let Some(k) = stack.pop() {
+                cells.push(k as u32);
+                let (i, j) = (k % n, k / n);
+                let next = [
+                    (i > 0).then(|| k - 1),
+                    (i + 1 < n).then(|| k + 1),
+                    (j > 0).then(|| k - n),
+                    (j + 1 < m).then(|| k + n),
+                ];
+                for q in next.into_iter().flatten() {
+                    if self.bound[q] == FREE && !seen[q] {
+                        seen[q] = true;
+                        stack.push(q);
+                    }
+                }
+            }
+            if cells.len() as f32 * CELL * CELL >= LEAST_FIELD {
+                cells.sort_unstable();
+                for &k in &cells {
+                    self.block[k as usize] = blocks.len() as u32 + 1;
+                }
+                blocks.push(cells);
+            }
         }
-        for line in self.shores(0.05) {
-            let off = vec![0.0; line.len()];
-            lines.push((line, off, true));
+        blocks
+    }
+
+    /// How far the cuts between fields bend at `p`: one smooth noise over the whole country, so that cuts side by
+    /// side bend alike.
+    fn bend(&self, p: P2) -> P2 {
+        let seed = self.c.seed;
+        let k = 1.0 / BEND_LENGTH;
+        let n = |x: f32, y: f32, s: u32| 2.0 * smooth2(x, y, seed ^ s) - 1.0;
+        let broad = [n(p[0] * k, p[1] * k, 0x61), n(p[0] * k + 5.3, p[1] * k - 1.7, 0x62)];
+        let fine = [n(p[0] * 4.0 * k, p[1] * 4.0 * k, 0x63), n(p[0] * 4.0 * k - 2.2, p[1] * 4.0 * k + 3.9, 0x64)];
+        add(mul(broad, BEND), mul(fine, 0.2 * BEND))
+    }
+
+    /// Each block cut into its fields (see the module's notes): their cells.
+    fn cut(&self, blocks: Vec<Vec<u32>>) -> Vec<Vec<u32>> {
+        let (n, m) = (self.land.n, self.land.m);
+        let seed = self.c.seed;
+        // Each free cell's place as the cuts see it: moved by `bend` (read off a grid of two cells).
+        let (mut bx, mut by) =
+            (Grid::new(self.low, self.high, 2.0 * CELL, 0.0f32), Grid::new(self.low, self.high, 2.0 * CELL, 0.0f32));
+        for k in 0..bx.data.len() {
+            let d = self.bend(bx.point(k));
+            (bx.data[k], by.data[k]) = (d[0], d[1]);
         }
-        for (line, off, shore) in lines {
-            for hand in [1.0, -1.0] {
-                let (pts, normals) = offset(&line, |i| off[i], hand);
-                // A shore's line has the land on one hand only; a river, on both.
-                let ground = self.c.ground;
-                let landward =
-                    pts.iter().zip(&normals).filter(|(p, n)| ground.shore(add(**p, mul(**n, 0.1))) > ground.shore(**p));
-                if shore && landward.count() * 2 < pts.len() {
+        let mut bent = vec![[0.0f32; 2]; n * m];
+        for b in &blocks {
+            for &k in b {
+                let p = self.land.point(k as usize);
+                bent[k as usize] = add(p, [bx.sample(p), by.sample(p)]);
+            }
+        }
+        let mut mark = vec![0u32; n * m];
+        let mut stamp = 0u32;
+        let mut leaves = Vec::new();
+        let unit_area = CELL * CELL;
+        let least_cells = (0.5 * LEAST_FIELD / unit_area) as usize;
+        for (b, cells) in blocks.into_iter().enumerate() {
+            let mut rng = Rng(mix(seed ^ (b as u32 + 1).wrapping_mul(0x2c1b_3c6d) ^ 0xb10c));
+            let mut stack = vec![Piece { cells, done: false }];
+            while let Some(piece) = stack.pop() {
+                let count = piece.cells.len();
+                let a = count as f32 * unit_area;
+                if piece.done {
+                    leaves.push(piece.cells);
                     continue;
                 }
-                let ok = pts.iter().map(|p| self.start(*p, 0.01)).collect();
-                let base = Base { pts, normals, ok, front: None, follow: true, bank: true };
-                k += 1;
-                let mut rng = Rng(mix(self.c.seed ^ k.wrapping_mul(0x1b87_3593) ^ 0xb4));
-                self.sweep(&base, 0, None, &mut rng);
+                let mid = mul(
+                    piece.cells.iter().fold([0.0, 0.0], |s, k| add(s, self.land.point(*k as usize))),
+                    1.0 / count as f32,
+                );
+                let grade = self.grade.sample(mid);
+                let hilly = !self.plain || grade > TERRACED;
+                let median =
+                    if hilly { HILL_AREA * (1.0 - 0.3 * smoothstep(TERRACED, 900.0, grade)) } else { PLAIN_AREA };
+                let want = (median * (AREA_SPREAD * normal(&mut rng)).exp()).clamp(0.4 * median, 2.5 * median);
+                let r = (ASPECT + ASPECT_SPREAD * normal(&mut rng)).clamp(1.25, 2.9);
+                let short = (want / r).sqrt();
+                // Its own shape: the hull of each row's ends, and its oriented box.
+                let mut ends: Vec<P2> = Vec::new();
+                for row in piece.cells.chunk_by(|x, y| *x as usize / n == *y as usize / n) {
+                    ends.push(bent[row[0] as usize]);
+                    ends.push(bent[row[row.len() - 1] as usize]);
+                }
+                let (own_long, own_short, own) = obb(&ends);
+                let proportion = (own_long + CELL) / (own_short + CELL);
+                // A field: small enough, not too long, and not square unless small (a square piece is halved into
+                // two of about two to one).
+                if proportion <= 2.9
+                    && (a <= 1.35 * want && (proportion >= 1.4 || a < 0.8 * want) || a < 2.0 * LEAST_FIELD)
+                {
+                    leaves.push(piece.cells);
+                    continue;
+                }
+                // A piece's cost as a field (if it is small enough to be one) or as land still to be cut (none,
+                // unless too thin to cut fields from).
+                let cost = |cells: usize, l: f32, w: f32| -> (f32, bool) {
+                    let a = cells as f32 * unit_area;
+                    if a <= 1.35 * want {
+                        let p = l.max(w) / l.min(w).max(1e-6);
+                        // (A field fills most of its box: a wedge or a gore, now and then, not often.)
+                        let fill = a / (l * w);
+                        let mut c = (p / r).ln().powi(2) + 0.25 * (a / want).ln().powi(2) + 3.0 * (0.8 - fill).max(0.0);
+                        if p > 3.0 {
+                            c += 2.0;
+                        }
+                        if a < LEAST_FIELD {
+                            c += 3.0;
+                        }
+                        (c, true)
+                    } else {
+                        let thin = l.min(w);
+                        (if thin < 0.7 * short { 1.5 + (0.7 * short / thin).ln() } else { 0.0 }, false)
+                    }
+                };
+                // Every cut across each way, at a cell's step: the pieces either side reckoned from running counts
+                // and extents.
+                // Cut as the land lies there (its grain, along the nearest way or river) or square to the piece's own
+                // long side (as a piece near a field's size is cut).
+                let range = |x: &[f32]| x.iter().fold((f32::MAX, f32::MIN), |(lo, hi), y| (lo.min(*y), hi.max(*y)));
+                // (A great piece is cut by the grain alone.)
+                let ways: &[P2] = if a > 4.0 * want { &[self.lie(mid)] } else { &[self.lie(mid), own] };
+                let frames: Vec<(Vec<f32>, Vec<f32>)> = ways
+                    .iter()
+                    .map(|e| {
+                        let u = turn(*e);
+                        let s = piece.cells.iter().map(|k| dot(bent[*k as usize], *e)).collect();
+                        let v = piece.cells.iter().map(|k| dot(bent[*k as usize], u)).collect();
+                        (s, v)
+                    })
+                    .collect();
+                let mut best: Option<(f32, usize, usize, usize, bool, bool)> = None;
+                for (frame, (s, v)) in frames.iter().enumerate() {
+                    let ((s0, s1), (v0, v1)) = (range(s), range(v));
+                    let (ls, lv) = (s1 - s0 + CELL, v1 - v0 + CELL);
+                    let grain = if frame == 1 && a > 3.0 * want { 0.1 } else { 0.0 };
+                    for dim in 0..2 {
+                        let (t, o, t0, t1) = if dim == 0 { (s, v, s0, s1) } else { (v, s, v0, v1) };
+                        let bins = ((t1 - t0) / CELL) as usize + 1;
+                        if bins < 2 {
+                            continue;
+                        }
+                        let mut cnt = vec![0usize; bins];
+                        let mut lo = vec![f32::MAX; bins];
+                        let mut hi = vec![f32::MIN; bins];
+                        for (x, y) in t.iter().zip(o) {
+                            let bin = (((x - t0) / CELL) as usize).min(bins - 1);
+                            cnt[bin] += 1;
+                            lo[bin] = lo[bin].min(*y);
+                            hi[bin] = hi[bin].max(*y);
+                        }
+                        // Running from the low end: count, extent across, the last bin with cells.
+                        let mut before = vec![(0usize, f32::MAX, f32::MIN, 0usize); bins + 1];
+                        for i in 0..bins {
+                            let (c, l, h, last) = before[i];
+                            before[i + 1] =
+                                if cnt[i] > 0 { (c + cnt[i], l.min(lo[i]), h.max(hi[i]), i) } else { (c, l, h, last) };
+                        }
+                        let mut after = vec![(0usize, f32::MAX, f32::MIN, bins); bins + 1];
+                        for i in (0..bins).rev() {
+                            let (c, l, h, first) = after[i + 1];
+                            after[i] =
+                                if cnt[i] > 0 { (c + cnt[i], l.min(lo[i]), h.max(hi[i]), i) } else { (c, l, h, first) };
+                        }
+                        // Across the piece's long side, or along it (which makes for long strips: less often).
+                        let across = (dim == 0) == (ls >= lv);
+                        for cut_at in 1..bins {
+                            let (c1, l1, h1, last) = before[cut_at];
+                            let (c2, l2, h2, first) = after[cut_at];
+                            if c1 < least_cells || c2 < least_cells {
+                                continue;
+                            }
+                            let (k1, f1) = cost(c1, (last + 1) as f32 * CELL, h1 - l1 + CELL);
+                            let (k2, f2) = cost(c2, (bins - first) as f32 * CELL, h2 - l2 + CELL);
+                            let lean = if !across && proportion > 1.5 { 0.15 } else { 0.0 };
+                            let total = k1
+                                + k2
+                                + lean
+                                + grain
+                                + 0.05 * (c1 as f32 / c2 as f32).ln().abs()
+                                + rng.range(0.0, 0.08);
+                            if best.is_none_or(|b| total < b.0) {
+                                best = Some((total, frame, dim, cut_at, f1, f2));
+                            }
+                        }
+                    }
+                }
+                // Too thin to cut a field from: left to grass.
+                let Some((_, frame, dim, cut_at, f1, f2)) = best else {
+                    if proportion <= 3.1 {
+                        leaves.push(piece.cells);
+                    }
+                    continue;
+                };
+                let t = if dim == 0 { &frames[frame].0 } else { &frames[frame].1 };
+                let t0 = range(t).0;
+                let (mut one, mut two) = (Vec::new(), Vec::new());
+                for (k, x) in piece.cells.iter().zip(t) {
+                    if ((x - t0) / CELL) as usize >= cut_at { two.push(*k) } else { one.push(*k) }
+                }
+                // Each side in its connected parts: a part is a field already only if its side was found one whole.
+                for (side, done) in [(one, f1), (two, f2)] {
+                    stamp += 2;
+                    for k in &side {
+                        mark[*k as usize] = stamp;
+                    }
+                    let mut parts: Vec<Vec<u32>> = Vec::new();
+                    let mut queue = Vec::new();
+                    for &start in &side {
+                        if mark[start as usize] != stamp {
+                            continue;
+                        }
+                        mark[start as usize] = stamp + 1;
+                        queue.push(start as usize);
+                        let mut part = Vec::new();
+                        while let Some(k) = queue.pop() {
+                            part.push(k as u32);
+                            let (i, j) = (k % n, k / n);
+                            let next = [
+                                (i > 0).then(|| k - 1),
+                                (i + 1 < n).then(|| k + 1),
+                                (j > 0).then(|| k - n),
+                                (j + 1 < m).then(|| k + n),
+                            ];
+                            for q in next.into_iter().flatten() {
+                                if mark[q] == stamp {
+                                    mark[q] = stamp + 1;
+                                    queue.push(q);
+                                }
+                            }
+                        }
+                        part.sort_unstable();
+                        parts.push(part);
+                    }
+                    let whole = parts.len() == 1;
+                    for part in parts {
+                        stack.push(Piece { cells: part, done: done && whole });
+                    }
+                }
             }
         }
+        leaves
     }
 
-    /// A new lot along `base` from its point `k`.
-    fn lot(&mut self, base: &Base, k: usize, tier: u32, rng: &mut Rng) -> Lot {
-        let at = base.pts[k];
-        let grade = self.grade.sample(at);
-        let hilly = !self.plain || grade > TERRACED;
-        let up = self.uphill.get(at).unwrap_or([0.0, 0.0]);
-        let tangent = turn(base.normals[k]);
-        let farmed = self.farmed.sample(at);
-        self.lots += 1;
-        let id = self.lots;
-        let farm = (0..self.farms.len())
-            .filter(|f| length(sub(self.farms[*f].yard, at)) < 1.6)
-            .min_by(|a, b| length(sub(self.farms[*a].yard, at)).total_cmp(&length(sub(self.farms[*b].yard, at))));
-        let margin = 1.0 - smoothstep(0.2, 0.65, farmed);
-        let steep = smoothstep(650.0, STEEPEST, grade);
-        if base.bank && tier == 0 {
-            // A bank's water meadows: long along the water, a belt of uneven depth.
-            return Lot {
-                long: rng.range(0.06, 0.13),
-                along: true,
-                aspect: rng.range(1.8, 2.7),
-                count: rng.pick(&[2, 3, 4, 5]),
-                tiers: 1,
-                fixed: None,
-                id,
-                farm,
-                meadows: true,
-                copse: false,
-                grazed: 0.0,
-                piantata: false,
-                olives: false,
-            };
+    /// The fields numbered on the grid; a piece too small for a field joined to the neighbor it shares the most
+    /// border with (or, with none, left to grass). The fields, each its cells.
+    fn number(&mut self, mut leaves: Vec<Vec<u32>>) -> Vec<Vec<u32>> {
+        let (n, m) = (self.land.n, self.land.m);
+        for (f, cells) in leaves.iter().enumerate() {
+            for &k in cells {
+                self.field_of[k as usize] = f as u32 + 1;
+            }
         }
-        let median = if hilly { HILL_AREA * (1.0 - 0.3 * smoothstep(TERRACED, 900.0, grade)) } else { PLAIN_AREA };
-        let area = (median * (AREA_SPREAD * normal(rng)).exp()).clamp(0.02, 0.25);
-        // On a slope the fields lie along the contour, as terraces: long along a base that runs along it.
-        let along = if hilly && grade > TERRACED * 0.7 && length(up) > 0.5 {
-            dot(tangent, up).abs() < 0.55
-        } else {
-            rng.chance(0.15)
-        };
-        // Drawn a little longer than the proportion wanted: laid, a field comes out a little squatter (its back cut
-        // short, its corners wandering, a curve thickening it), and it is the fields as laid that keep N(2, 0.45).
-        let aspect =
-            (ASPECT * LAID_SQUATTER + if along { 0.12 } else { 0.0 } + LOT_SPREAD * normal(rng)).clamp(1.3, 2.85);
-        let long = if along { (area / aspect).sqrt() } else { (area * aspect).sqrt() };
-        let fixed = if !base.follow && !hilly { self.grid_way(at, base.normals[k], rng) } else { None };
-        let gentle = grade < 650.0;
-        Lot {
-            long,
-            along,
-            aspect,
-            count: rng.pick(&[2, 3, 3, 4, 4, 5, 6]),
-            tiers: rng.pick(&[3, 4, 5, 6]),
-            fixed,
-            id,
-            farm,
-            meadows: false,
-            copse: rng.chance(0.02 + 0.3 * steep + 0.2 * margin * margin),
-            grazed: (0.12 + 0.55 * margin + 0.4 * steep).min(0.9),
-            piantata: if self.plain && !hilly {
-                rng.chance(0.2 + 0.25 * (1.0 - margin))
-            } else {
-                gentle && rng.chance(0.12)
-            },
-            olives: self.olives && grade > 80.0 && rng.chance(0.35),
-        }
-    }
-
-    /// In the open plain, the way of the old grid (each block turned a degree or few) nearest to `out`, if it is
-    /// near enough to it that fields along the line may run that way.
-    fn grid_way(&self, at: P2, out: P2, rng: &mut Rng) -> Option<P2> {
-        let turned = 0.1 * (smooth2(at[0] * 0.45, at[1] * 0.45, self.c.seed ^ 0x7e) - 0.5) + rng.range(-0.01, 0.01);
-        let u = rotate(self.c.axis, turned);
-        let best = [u, turn(u), mul(u, -1.0), mul(turn(u), -1.0)]
-            .into_iter()
-            .max_by(|a, b| dot(*a, out).total_cmp(&dot(*b, out)))?;
-        (dot(best, out) > 0.86).then_some(best)
-    }
-
-    /// The fields along `base` (its `tier`, from the line itself: 0): lot after lot, each its own unless `given`.
-    fn sweep(&mut self, base: &Base, tier: u32, given: Option<Lot>, rng: &mut Rng) {
-        let n = base.pts.len();
-        let mut k = 0;
-        while k + 3 <= n {
-            if !base.ok[k] {
-                k += 1;
+        let least = (LEAST_FIELD / (CELL * CELL)) as usize;
+        for f in 0..leaves.len() {
+            if leaves[f].is_empty() || leaves[f].len() >= least {
                 continue;
             }
-            let mut end = k;
-            while end < n && base.ok[end] {
-                end += 1;
-            }
-            if end - k < 4 {
-                k = end;
-                continue;
-            }
-            let lot = match given {
-                Some(lot) => {
-                    self.lots += 1;
-                    Lot { id: self.lots, ..lot }
-                }
-                None => self.lot(base, k, tier, rng),
-            };
-            let reached = self.parcel(base, k, end, tier, lot, rng);
-            // A narrow margin to the next lot: a ditch, a headland.
-            k = reached.max(k + 1) + rng.pick(&[1, 1, 1, 2]);
-        }
-    }
-
-    /// One lot's fields along `base` from point `k` (no further than `end`), and its tiers behind; where it ended.
-    fn parcel(&mut self, base: &Base, k: usize, end: usize, tier: u32, lot: Lot, rng: &mut Rng) -> usize {
-        let dir = |j: usize| lot.fixed.unwrap_or(base.normals[j]);
-        // In a way of its own, it ends where the base turns away from it; slantwise to the base, its fields run
-        // from it square to a common back, as the fields a way cuts slantwise across the plain's grid end, and it
-        // is narrower the more slantwise it runs.
-        let mut stop = end;
-        let mut slant = 0.0f32;
-        if let Some(d) = lot.fixed {
-            stop = (k..end).find(|&j| dot(d, base.normals[j]) < 0.8).unwrap_or(end);
-            let cos = dot(d, base.normals[k]).clamp(0.1, 1.0);
-            slant = (1.0 - cos * cos).sqrt() / cos;
-        }
-        let oblique = slant > 0.2;
-        let width = |s: usize, e: usize| match lot.fixed {
-            Some(d) => cross(sub(base.pts[e], base.pts[s]), d).abs(),
-            None => (s..e).map(|j| length(sub(base.pts[j + 1], base.pts[j]))).sum(),
-        };
-        let most = lot.long * rng.range(0.96, 1.04);
-        let widest = if oblique { 0.6 * most / slant } else { f32::MAX };
-        let mut strips: Vec<Strip> = Vec::new();
-        let (mut s, mut run) = (k, 0.0);
-        while s + 2 < stop && (strips.len() as u32) < lot.count {
-            let r = (lot.aspect * (STRIP_SPREAD * normal(rng)).exp()).clamp(1.05, MOST_ASPECT);
-            let w = if lot.along { lot.long * r } else { lot.long / r };
-            if run + 0.7 * w > widest {
-                break;
-            }
-            let reach = |w: f32| {
-                let mut e = s + 2;
-                while e < stop - 1 && width(s, e) < w {
-                    e += 1;
-                }
-                e
-            };
-            let mut e = reach(w);
-            // How far it may run from each of its points; its back straight across within that. Where something
-            // cuts it short, it is laid narrower, keeping its proportion.
-            let mut room: Vec<f32> = (s..=e).map(|j| self.room(base.pts[j], dir(j), most * 1.6)).collect();
-            let deep = room.iter().sum::<f32>() / room.len() as f32;
-            if deep < 0.85 * most && !lot.along && deep > 0.25 * most {
-                let narrower = reach(deep / r);
-                if narrower < e {
-                    e = narrower;
-                    room.truncate(e - s + 1);
-                }
-            }
-            let got = width(s, e);
-            if got < 0.7 * w.min(deep / r) {
-                break;
-            }
-            // Short of where its sides would meet (on the inside of a bend).
-            if lot.fixed.is_none() {
-                let (p, q, a, b) = (base.pts[s], base.pts[e], dir(s), dir(e));
-                let den = cross(a, b);
-                if den.abs() > 1e-6 {
-                    let t = cross(sub(q, p), b) / den;
-                    if t > 0.0 {
-                        for x in &mut room {
-                            *x = x.min(0.5 * t);
+            let mut shared: Vec<(u32, usize)> = Vec::new();
+            for &k in &leaves[f] {
+                let k = k as usize;
+                let (i, j) = (k % n, k / n);
+                let next = [
+                    (i > 0).then(|| k - 1),
+                    (i + 1 < n).then(|| k + 1),
+                    (j > 0).then(|| k - n),
+                    (j + 1 < m).then(|| k + n),
+                ];
+                for q in next.into_iter().flatten() {
+                    let g = self.field_of[q];
+                    if g != 0 && g != f as u32 + 1 {
+                        match shared.iter_mut().find(|(x, _)| *x == g) {
+                            Some(s) => s.1 += 1,
+                            None => shared.push((g, 1)),
                         }
                     }
                 }
             }
-            let ends = if oblique {
-                // Square across the grid, to the lot's common back or short of what is in the way.
-                let d = dir(k);
-                let proj: Vec<f32> = (s..=e).map(|j| dot(sub(base.pts[j], base.pts[k]), d)).collect();
-                let c = (most + slant * 0.5 * width(k, k + 1) * 0.0)
-                    .min(room.iter().zip(&proj).map(|(r, p)| r + p).fold(f32::MAX, f32::min));
-                proj.iter().map(|p| c - p).collect::<Vec<f32>>()
-            } else {
-                let (mut a, mut b) = (room[0].min(most), room[room.len() - 1].min(most));
-                // Slantwise at most so far (a back following a way that meets this one at a slant), no wedges.
-                let lean = 0.45 * got;
-                (a, b) = (a.min(b + lean), b.min(a + lean));
-                let m = (e - s) as f32;
-                let over = room.iter().enumerate().map(|(i, x)| a + (b - a) * i as f32 / m - x).fold(0.0f32, f32::max);
-                (a, b) = (a - over, b - over);
-                (0..=e - s).map(|i| a + (b - a) * i as f32 / m).collect()
-            };
-            strips.push(Strip { from: s, to: e, ends });
-            s = e;
-            run += got;
-        }
-        // The sane ones, drawn with what their neighbors leave on their common sides.
-        let least = if lot.meadows { 0.005 } else { LEAST_AREA };
-        let sane: Vec<bool> = strips
-            .iter()
-            .map(|st| {
-                let (a, b) = (st.ends[0], st.ends[st.ends.len() - 1]);
-                let w = width(st.from, st.to);
-                let deep = 0.5 * (a + b);
-                a.min(b) > 0.3 * deep
-                    && deep > 0.0
-                    && w.max(deep) / w.min(deep).max(1e-6) <= MOST_ASPECT + 0.05
-                    && w * deep >= least
-            })
-            .collect();
-        let mut laid = vec![false; strips.len()];
-        for i in 0..strips.len() {
-            if !sane[i] {
-                continue;
+            let cells = std::mem::take(&mut leaves[f]);
+            let into = shared.iter().max_by_key(|(g, c)| (*c, u32::MAX - g)).map(|(g, _)| *g);
+            for &k in &cells {
+                self.field_of[k as usize] = into.unwrap_or(0);
             }
-            let st = &strips[i];
-            let left = (i > 0 && sane[i - 1] && strips[i - 1].to == st.from)
-                .then(|| strips[i - 1].ends[strips[i - 1].ends.len() - 1]);
-            let right =
-                (i + 1 < strips.len() && sane[i + 1] && strips[i + 1].from == st.to).then(|| strips[i + 1].ends[0]);
-            // If it doesn't fit (its back on something), shorter; never a hole the shape of a field.
-            let mut chosen = None;
-            for (attempt, k) in [1.0f32, 0.8, 0.6].into_iter().enumerate() {
-                let shorter = Strip { from: st.from, to: st.to, ends: st.ends.iter().map(|x| x * k).collect() };
-                let (outline, corners) = self.outline(base, &shorter, &dir, (left, right));
-                let r = aspect(&outline);
-                if (1.0..=MOST_ASPECT + 0.05).contains(&r)
-                    && area(&outline).abs() >= least * 0.8
-                    && self.fits(&outline, lot.id)
-                {
-                    chosen = Some((outline, corners, attempt));
-                    break;
+            if let Some(g) = into {
+                leaves[g as usize - 1].extend(cells);
+            }
+        }
+        // Numbered again, without the gaps.
+        let kept: Vec<Vec<u32>> = leaves.into_iter().filter(|c| !c.is_empty()).collect();
+        for (f, cells) in kept.iter().enumerate() {
+            for &k in cells {
+                self.field_of[k as usize] = f as u32 + 1;
+            }
+        }
+        kept
+    }
+
+    /// A cell's code (see FIELD_CODE), off the grid as anything else.
+    fn code(&self, i: i64, j: i64) -> u32 {
+        let (n, m) = (self.land.n as i64, self.land.m as i64);
+        if i < 0 || j < 0 || i >= n || j >= m {
+            return BY_ELSE as u32;
+        }
+        let k = (j * n + i) as usize;
+        match self.field_of[k] {
+            0 => self.bound[k] as u32,
+            f => f + FIELD_CODE,
+        }
+    }
+
+    /// Where a corner of the grid (`v`, numbered row by row over the n + 1 by m + 1 corners) is laid: on the edge
+    /// of the way, the water or the yard beside it, if one is.
+    fn spot(&self, v: u32) -> P2 {
+        let w = self.land.n + 1;
+        let (i, j) = ((v as usize % w) as i64, (v as usize / w) as i64);
+        let mut p = [self.low[0] + i as f32 * CELL, self.low[1] + j as f32 * CELL];
+        let about = [self.code(i - 1, j - 1), self.code(i, j - 1), self.code(i - 1, j), self.code(i, j)];
+        let has = |b: u8| about.contains(&(b as u32));
+        if has(BY_YARD) {
+            p = self.onto_yard(p);
+        }
+        if has(BY_SHORE) {
+            p = self.onto_shore(p);
+        }
+        if has(BY_RIVER) {
+            p = self.onto_lines(p, &self.rivers, &self.river_buckets);
+        }
+        if has(BY_WAY) {
+            p = self.onto_lines(p, &self.segs, &self.seg_buckets);
+        }
+        p
+    }
+
+    /// `p` laid on the edge of the nearest of `lines`' corridors, SNAP_OUT beyond it (and off any other it then
+    /// comes into).
+    fn onto_lines(&self, mut p: P2, lines: &[(P2, P2, f32)], buckets: &Buckets) -> P2 {
+        for _ in 0..4 {
+            let mut best = (f32::MAX, p, 0.0);
+            for id in buckets.near(p) {
+                let (a, b, r) = lines[id as usize];
+                let at = seg_near(p, a, b);
+                let d = length(sub(p, at)) - r;
+                if d < best.0 {
+                    best = (d, at, r);
                 }
             }
-            let Some((outline, corners, attempt)) = chosen else {
-                self.dropped.0 += 1;
+            let (d, at, r) = best;
+            let away = sub(p, at);
+            if d > 2.0 * CELL || (d - SNAP_OUT).abs() < 1e-4 || length(away) < 1e-6 {
+                break;
+            }
+            p = add(at, mul(unit(away), r + SNAP_OUT));
+        }
+        p
+    }
+
+    /// `p` laid on the shore of a lake or the sea, as the land marks it (WATER where `Ground::shore` is under 0.03).
+    fn onto_shore(&self, mut p: P2) -> P2 {
+        let g = self.c.ground;
+        let e = 0.01;
+        for _ in 0..3 {
+            let s = g.shore(p) - 0.03 - 0.004;
+            let grad = [
+                (g.shore(add(p, [e, 0.0])) - g.shore(sub(p, [e, 0.0]))) / (2.0 * e),
+                (g.shore(add(p, [0.0, e])) - g.shore(sub(p, [0.0, e]))) / (2.0 * e),
+            ];
+            let l2 = dot(grad, grad);
+            if l2 < 1e-8 {
+                break;
+            }
+            let step = mul(grad, -s / l2);
+            if length(step) > 2.0 * CELL {
+                break;
+            }
+            p = add(p, step);
+        }
+        p
+    }
+
+    /// `p` laid on the edge of the nearest farmstead's yard, its pad beyond it.
+    fn onto_yard(&self, p: P2) -> P2 {
+        let mut best = (f32::MAX, p, 1.0);
+        for id in self.shapes_near(sub(p, [0.1, 0.1]), add(p, [0.1, 0.1])) {
+            let s = &self.shapes[id as usize];
+            for k in 0..s.outline.len() {
+                let at = seg_near(p, s.outline[k], s.outline[(k + 1) % s.outline.len()]);
+                if length(sub(p, at)) < best.0 {
+                    best = (length(sub(p, at)), at, if within(&s.outline, p) { -1.0 } else { 1.0 });
+                }
+            }
+        }
+        let (d, at, side) = best;
+        if d > 2.0 * CELL || d < 1e-6 {
+            return p;
+        }
+        add(at, mul(unit(sub(p, at)), side * (SNAP_OUT + 0.002)))
+    }
+
+    /// Each field's outline traced from its cells, border by border; each border traced once and shared by both its
+    /// sides. The borders, for the hedges.
+    fn outlines(&mut self, leaves: &[Vec<u32>]) -> Vec<Border> {
+        let n = self.land.n;
+        let w = n + 1;
+        let corner = |i: usize, j: usize| (j * w + i) as u32;
+        let at = |v: u32| ((v as usize % w) as i64, (v as usize / w) as i64);
+        // A corner where three things meet (or two, crosswise) is a node: borders run between nodes.
+        let node = |v: u32| {
+            let (i, j) = at(v);
+            let c = [self.code(i - 1, j - 1), self.code(i, j - 1), self.code(i - 1, j), self.code(i, j)];
+            let mut distinct = 1;
+            for x in 1..4 {
+                if !c[..x].contains(&c[x]) {
+                    distinct += 1;
+                }
+            }
+            distinct >= 3 || (distinct == 2 && c[0] == c[3] && c[1] == c[2])
+        };
+        let mut spots: HashMap<u32, P2> = HashMap::new();
+        let mut done: HashMap<u32, (u32, u32, Vec<P2>)> = HashMap::new();
+        let mut borders = Vec::new();
+        let mut fields = Vec::with_capacity(leaves.len());
+        for (f, cells) in leaves.iter().enumerate() {
+            let own = f as u32 + 1 + FIELD_CODE;
+            // Its edges, its cells to their right: from, to, which edge of the grid, what lies beyond.
+            let mut edges: Vec<(u32, u32, u32, u32)> = Vec::new();
+            for &k in cells {
+                let (i, j) = (k as usize % n, k as usize / n);
+                let (ii, jj) = (i as i64, j as i64);
+                let o = self.code(ii, jj - 1);
+                if o != own {
+                    edges.push((corner(i, j), corner(i + 1, j), 2 * corner(i, j), o));
+                }
+                let o = self.code(ii + 1, jj);
+                if o != own {
+                    edges.push((corner(i + 1, j), corner(i + 1, j + 1), 2 * corner(i + 1, j) + 1, o));
+                }
+                let o = self.code(ii, jj + 1);
+                if o != own {
+                    edges.push((corner(i + 1, j + 1), corner(i, j + 1), 2 * corner(i, j + 1), o));
+                }
+                let o = self.code(ii - 1, jj);
+                if o != own {
+                    edges.push((corner(i, j + 1), corner(i, j), 2 * corner(i, j) + 1, o));
+                }
+            }
+            edges.sort_unstable();
+            let dir = |e: &(u32, u32, u32, u32)| {
+                let ((a0, a1), (b0, b1)) = (at(e.0), at(e.1));
+                [(b0 - a0) as f32, (b1 - a1) as f32]
+            };
+            let mut used = vec![false; edges.len()];
+            let mut rings: Vec<Vec<P2>> = Vec::new();
+            for first in 0..edges.len() {
+                if used[first] {
+                    continue;
+                }
+                // Round the loop, at a corner where it touches itself turning tightest round its own cells.
+                let mut lp = vec![first];
+                used[first] = true;
+                loop {
+                    let last = edges[*lp.last().unwrap()];
+                    let from = edges.partition_point(|e| e.0 < last.1);
+                    let into = dir(&last);
+                    let next = (from..edges.len())
+                        .take_while(|x| edges[*x].0 == last.1)
+                        .filter(|x| !used[*x])
+                        .max_by(|x, y| cross(into, dir(&edges[*x])).total_cmp(&cross(into, dir(&edges[*y]))));
+                    let Some(x) = next else { break };
+                    used[x] = true;
+                    lp.push(x);
+                }
+                // Its nodes; a loop with none begins at its least corner.
+                let count = lp.len();
+                let nodes: Vec<bool> = lp.iter().map(|x| node(edges[*x].0)).collect();
+                let begin = if nodes.iter().any(|b| *b) {
+                    (0..count).find(|x| nodes[*x]).unwrap()
+                } else {
+                    (0..count).min_by_key(|x| edges[lp[*x]].0).unwrap()
+                };
+                let mut ring: Vec<P2> = Vec::new();
+                let mut x = 0;
+                while x < count {
+                    // A border from this node to the next.
+                    let mut corners = vec![edges[lp[(begin + x) % count]].0];
+                    let mut key = u32::MAX;
+                    let other = edges[lp[(begin + x) % count]].3;
+                    loop {
+                        let e = edges[lp[(begin + x) % count]];
+                        corners.push(e.1);
+                        key = key.min(e.2);
+                        x += 1;
+                        if x >= count || nodes[(begin + x) % count] {
+                            break;
+                        }
+                    }
+                    let line = match done.get(&key) {
+                        Some((a, b, line)) => {
+                            if *a == corners[0] && *b == corners[1] {
+                                line.clone()
+                            } else {
+                                line.iter().rev().copied().collect()
+                            }
+                        }
+                        None => {
+                            let pts: Vec<P2> =
+                                corners.iter().map(|v| *spots.entry(*v).or_insert_with(|| self.spot(*v))).collect();
+                            let exact = [BY_WAY, BY_RIVER, BY_SHORE, BY_YARD].map(|b| b as u32).contains(&other);
+                            let line = if exact { simplify(&pts, 0.0015) } else { simplify(&eased(&pts), 0.003) };
+                            done.insert(key, (corners[0], corners[1], line.clone()));
+                            borders.push(Border { line: line.clone(), field: f, other });
+                            line
+                        }
+                    };
+                    ring.extend(&line[..line.len() - 1]);
+                }
+                ring.dedup_by(|a, b| length(sub(*a, *b)) < 1e-6);
+                if ring.len() >= 3 {
+                    rings.push(ring);
+                }
+            }
+            // The outline (the greatest ring) and its holes.
+            let outer = (0..rings.len()).max_by(|a, b| area(&rings[*a]).total_cmp(&area(&rings[*b])));
+            let Some(outer) = outer else {
+                fields.push(None);
                 continue;
             };
-            if attempt > 0 {
-                self.dropped.1 += 1;
+            let outline = rings.swap_remove(outer);
+            let holes: Vec<Vec<P2>> = rings.into_iter().filter(|r| area(r) < 0.0).collect();
+            fields.push(Some((outline, holes)));
+        }
+        for (outline, holes) in fields.into_iter().flatten() {
+            self.fields.push(Plot {
+                outline,
+                holes,
+                crop: Crop::Fallow,
+                color: (0.0, 0.0, 0.0),
+                furrows: 0.0,
+                shown: 0.0,
+                deep: 0.0,
+            });
+        }
+        borders
+    }
+
+    /// What grows on each field and the trees on it: its farm's crops as the place has them; at the margins and on
+    /// the steep ground more grazed, now and then a coppice grazed among its clumps of trees; olives in loose rows
+    /// on the slopes of Tuscany and the south, an orchard by a farm, a lone tree or two in a few fields.
+    fn dress(&mut self) {
+        for f in 0..self.fields.len() {
+            let mut rng = Rng(mix(self.c.seed ^ (f as u32 + 1).wrapping_mul(0x4f1b_bcdd) ^ 0xf1e1d));
+            let outline = self.fields[f].outline.clone();
+            let mid = centroid(&outline);
+            let shown = self.shows(mid);
+            let grade = self.grade.sample(mid);
+            let margin = 1.0 - smoothstep(0.2, 0.65, self.farmed.sample(mid));
+            let steep = smoothstep(650.0, STEEPEST, grade);
+            let farm = (0..self.farms.len())
+                .filter(|x| length(sub(self.farms[*x].yard, mid)) < 1.6)
+                .min_by(|a, b| length(sub(self.farms[*a].yard, mid)).total_cmp(&length(sub(self.farms[*b].yard, mid))));
+            let grazed = (0.12 + 0.55 * margin + 0.4 * steep).min(0.9);
+            let copse = rng.chance(0.01 + 0.25 * steep + 0.15 * margin * margin);
+            let crop = if copse { Crop::Pasture } else { self.crop(mid, farm, grazed, &mut rng) };
+            let (look, kind) = crop.look();
+            let (least, most) = crop.spread();
+            let tone = rng.range(least, most);
+            let hue = rng.range(-0.03, 0.03);
+            let color = (look.0 * tone * (1.0 + hue), look.1 * tone, look.2 * tone * (1.0 - hue));
+            // Its furrows run its length.
+            let (_, _, long) = obb(&outline);
+            let furrows = long[1].atan2(long[0]) + PI / 2.0;
+            let plot = &mut self.fields[f];
+            // (Each field a little more or less, so the farmland's edge is ragged field by field, never a line.)
+            let deep = smoothstep(0.1, 0.8, self.farmed.sample(mid) + rng.range(-0.18, 0.18));
+            (plot.crop, plot.color, plot.furrows, plot.shown, plot.deep) = (crop, color, furrows, shown, deep);
+            // None on the fields fading out at the edge of the farmed land.
+            if shown < 0.4 {
+                continue;
             }
-            laid[i] = true;
-            self.put(outline, corners, base, &lot, rng);
-        }
-        // Rows of trees with their vines along the fields' long sides (the piantata, the alberata), and along the way;
-        // none where the fields fade out.
-        let shown: Vec<bool> = strips.iter().map(|st| self.shows(base.pts[(st.from + st.to) / 2]) > 0.4).collect();
-        let laid: Vec<bool> = laid.iter().zip(&shown).map(|(l, s)| *l && *s).collect();
-        if lot.piantata && !lot.copse {
-            self.piantata(base, &strips, &laid, &dir, &lot, rng);
-        }
-        if let Some(w) = base.front.filter(|_| tier == 0 && !lot.copse && laid.iter().any(|l| *l)) {
-            let rank = self.ways[w].rank;
-            if rank <= VICINALE && rng.chance(if self.plain { 0.22 } else { 0.1 }) {
-                self.roadside(base, k, s, rng);
-            }
-        }
-        // A clump of trees at a corner now and then.
-        if let Some(last) = (0..strips.len()).rev().find(|i| laid[*i])
-            && rng.chance(0.12)
-        {
-            let st = &strips[last];
-            let corner = self.wander(add(base.pts[st.to], mul(dir(st.to), st.ends[st.ends.len() - 1])));
-            let out = add(corner, mul(add(dir(st.to), turn(base.normals[st.to])), 0.02));
-            let count = rng.pick(&[2, 3, 4, 5]);
-            self.clump(out, 0.035, count, &[1, 1, 3], 1.0, rng);
-        }
-        // The water meadows' fields follow later, from behind them.
-        if lot.meadows {
-            for (from, to) in runs(&strips, &laid) {
-                let pts: Vec<P2> = (from..=to)
-                    .map(|j| {
-                        let st = strips.iter().find(|st| st.from <= j && j <= st.to).unwrap();
-                        add(base.pts[j], mul(dir(j), st.ends[j - st.from] + rng.range(0.012, 0.02)))
-                    })
-                    .collect();
-                let normals: Vec<P2> = (from..=to).map(dir).collect();
-                let ok = pts.iter().map(|p| self.start(*p, 0.012)).collect();
-                self.later.push((Base { pts, normals, ok, front: None, follow: true, bank: true }, 1));
-            }
-            self.willows(base, k, s, rng);
-            return s;
-        }
-        // The tiers behind, beyond a headland: from where its fields ran their full length.
-        if tier + 1 < lot.tiers {
-            let headland = rng.range(0.008, 0.018);
-            if oblique {
-                // Behind the common back, square across the grid.
-                let d = dir(k);
-                let u = turn(d);
-                let full: Vec<&Strip> = strips.iter().zip(&laid).filter(|(_, l)| **l).map(|(st, _)| st).collect();
-                if let (Some(first), Some(last)) = (full.first(), full.last()) {
-                    let c = dot(sub(base.pts[first.from], base.pts[k]), d) + first.ends[0];
-                    let back0 = add(base.pts[k], mul(d, c + headland));
-                    let (x0, x1) =
-                        (dot(sub(base.pts[first.from], base.pts[k]), u), dot(sub(base.pts[last.to], base.pts[k]), u));
-                    let count = ((x1 - x0).abs() / STEP).round() as usize;
-                    if count >= 4 {
-                        let pts: Vec<P2> =
-                            (0..=count).map(|i| add(back0, mul(u, x0 + (x1 - x0) * i as f32 / count as f32))).collect();
-                        let normals = vec![d; pts.len()];
-                        let ok = pts.iter().map(|p| self.start(*p, WANDER)).collect();
-                        let next = Base { pts, normals, ok, front: None, follow: false, bank: base.bank };
-                        let mut rng = Rng(mix(lot.id ^ 0x7135));
-                        self.sweep(&next, tier + 1, Some(Lot { fixed: Some(d), ..lot }), &mut rng);
+            let size = area(&outline).abs();
+            if copse {
+                // A few great clumps of old standards over the grazing.
+                for _ in 0..(size / 0.12).ceil() as usize {
+                    if let Some(p) = inside(&outline, &mut rng) {
+                        let count = rng.pick(&[3, 4, 5, 6]);
+                        self.clump(p, rng.range(0.045, 0.075), count, &[1, 1, 2, 3], 1.3, &mut rng);
                     }
                 }
-            } else {
-                let full: Vec<bool> =
-                    strips.iter().zip(&laid).map(|(st, l)| *l && st.ends.iter().all(|x| *x > 0.96 * most)).collect();
-                for (from, to) in runs(&strips, &full) {
-                    let pts: Vec<P2> = (from..=to)
-                        .map(|j| {
-                            let st = strips.iter().find(|st| st.from <= j && j <= st.to).unwrap();
-                            add(base.pts[j], mul(dir(j), st.ends[j - st.from] + headland))
-                        })
-                        .collect();
-                    let normals: Vec<P2> = (from..=to).map(dir).collect();
-                    let ok = pts.iter().map(|p| self.start(*p, WANDER)).collect();
-                    let next = Base {
-                        pts,
-                        normals,
-                        ok,
-                        front: None,
-                        follow: base.follow || lot.fixed.is_none(),
-                        bank: base.bank,
-                    };
-                    let mut rng = Rng(mix(lot.id ^ 0x7135 ^ from as u32));
-                    self.sweep(&next, tier + 1, Some(lot), &mut rng);
+            } else if crop == Crop::Olives || (self.olives && grade > 80.0 && kind == SOWN && rng.chance(0.3)) {
+                // Olives along the contour, over a whole grove or a row or two through the corn (the coltura
+                // promiscua: specialised groves are mostly of the 19th century, Sereni).
+                let up = self.uphill.get(mid).unwrap_or([0.0, 0.0]);
+                let along = if length(up) > 0.5 { turn(up) } else { long };
+                let gap = if crop == Crop::Olives { 0.075 } else { 0.11 };
+                let rows = if crop == Crop::Olives { 99 } else { rng.pick(&[1, 1, 2]) };
+                self.olive_rows(&outline, mid, along, gap, rows, 3, &mut rng);
+            } else if farm.is_some_and(|x| length(sub(self.farms[x].yard, mid)) < 0.7) && rng.chance(0.06) {
+                // An orchard by the farm.
+                self.olive_rows(&outline, mid, long, 0.085, 99, 1, &mut rng);
+            } else if rng.chance(0.3) {
+                // A lone tree or a few in the field, an oak or a walnut left standing.
+                for _ in 0..rng.pick(&[1, 2, 3, 4]) {
+                    if let Some(p) = inside(&outline, &mut rng) {
+                        let size = rng.range(0.7, 1.05);
+                        let kind = rng.pick(&[1, 1, 2]);
+                        self.tree(p, size, kind, &mut rng);
+                    }
                 }
             }
         }
-        s
     }
 
-    /// A strip's outline: its front along the base, its sides out the lot's way (with the points its neighbors'
-    /// sides end at, `beside`), its back; each point as the fields' ground wanders. Its corners' places in it.
-    fn outline(
-        &self,
-        base: &Base,
-        st: &Strip,
-        dir: &dyn Fn(usize) -> P2,
-        beside: (Option<f32>, Option<f32>),
-    ) -> (Vec<P2>, [usize; 4]) {
-        let (s, e) = (st.from, st.to);
-        let back = |j: usize| add(base.pts[j], mul(dir(j), st.ends[j - s]));
-        // The front: along a way, it keeps to the way's verge (only along it does it wander).
-        let front: Vec<P2> = (s..=e)
-            .map(|j| {
-                let p = base.pts[j];
-                let moved = sub(self.wander(p), p);
-                let n = base.normals[j];
-                if base.front.is_some() { add(p, sub(moved, mul(n, dot(moved, n)))) } else { add(p, moved) }
-            })
-            .collect();
-        let front = simplify(&front, 0.0018);
-        let right: Vec<P2> = side_points(st.ends[e - s], beside.1)
-            .into_iter()
-            .skip(1)
-            .map(|t| self.wander(add(base.pts[e], mul(dir(e), t))))
-            .collect();
-        let backs: Vec<P2> = (s..=e).rev().map(|j| self.wander(back(j))).collect();
-        let backs = simplify(&backs, 0.0018);
-        let left: Vec<P2> = side_points(st.ends[0], beside.0)
-            .into_iter()
-            .rev()
-            .map(|t| self.wander(add(base.pts[s], mul(dir(s), t))))
-            .collect();
-        let mut outline = front;
-        let c1 = outline.len() - 1;
-        outline.extend(&right[..right.len() - 1]);
-        let c2 = outline.len();
-        outline.extend(&backs[..backs.len() - 1]);
-        let c3 = outline.len();
-        outline.extend(&left[..left.len() - 1]);
-        (outline, [0, c1, c2, c3])
-    }
-
-    /// A field laid on `outline`, its crop from its farm and its place: in a coppice, grazed among clumps of trees.
-    fn put(&mut self, outline: Vec<P2>, corners: [usize; 4], base: &Base, lot: &Lot, rng: &mut Rng) {
-        let mid = centroid(&outline);
-        let shown = self.shows(mid);
-        if shown < 0.06 {
-            self.claim(outline, SHAPE_PAD, lot.id);
-            return;
-        }
-        let crop = if lot.meadows {
-            Crop::WaterMeadow
-        } else if lot.copse {
-            Crop::Pasture
-        } else {
-            self.crop(mid, lot, rng)
-        };
-        let (look, _) = crop.look();
-        let (least, most) = crop.spread();
-        let tone = rng.range(least, most);
-        let hue = rng.range(-0.03, 0.03);
-        let color = (look.0 * tone * (1.0 + hue), look.1 * tone, look.2 * tone * (1.0 - hue));
-        // Its furrows run its length.
-        let (a, b) = (outline[corners[0]], outline[corners[1]]);
-        let (c, d) = (outline[corners[3]], outline[corners[2]]);
-        let across = sub(lerp(a, b, 0.5), lerp(c, d, 0.5));
-        let along_front = sub(b, a);
-        let long_way = if length(along_front) > length(across) { along_front } else { across };
-        let furrows = long_way[1].atan2(long_way[0]) + PI / 2.0;
-        // The trees on it: a coppice's clumps; olives in loose rows along the contour, over a whole grove or a row or
-        // two through the corn (the coltura promiscua: specialised groves are mostly of the 19th century, Sereni).
-        // None on the fields fading out at the edge of the farmed land.
-        if shown < 0.4 {
-        } else if lot.copse {
-            // A few great clumps of old standards over the grazing, rather than many small ones: as many crowns
-            // over it, a third of the trees.
-            let clumps = (area(&outline).abs() / 0.05).ceil() as usize;
-            for _ in 0..clumps {
-                if let Some(p) = inside(&outline, rng) {
-                    let count = rng.pick(&[3, 4, 5, 6]);
-                    self.clump(p, rng.range(0.045, 0.075), count, &[1, 1, 2, 3], 1.3, rng);
-                }
-            }
-        } else if crop == Crop::Olives || (lot.olives && crop.look().1 == SOWN) {
-            let up = self.uphill.get(mid).unwrap_or([0.0, 0.0]);
-            let along = if length(up) > 0.5 { turn(up) } else { unit(long_way) };
-            let gap = if crop == Crop::Olives { 0.075 } else { 0.11 };
-            let rows = if crop == Crop::Olives { 99 } else { rng.pick(&[1, 1, 2]) };
-            self.olive_rows(&outline, mid, along, gap, rows, rng);
-        }
-        let front = base.front;
-        self.claim(outline.clone(), SHAPE_PAD, lot.id);
-        let laid = if lot.along {
-            1
-        } else if lot.fixed.is_some_and(|d| dot(d, base.normals[0]) < 0.978) {
-            2
-        } else {
-            0
-        };
-        self.fields.push(Plot { outline, corners, crop, color, furrows, shown, front, laid });
-    }
-
-    /// Rows of olives across a field along `along`, `gap` apart (at most `rows` of them about its middle): loose,
-    /// the trees of every size, a third of a spacing off their places and some missing.
-    fn olive_rows(&mut self, outline: &[P2], mid: P2, along: P2, gap: f32, rows: usize, rng: &mut Rng) {
+    /// Rows of trees across a field along `along`, `gap` apart (at most `rows` of them about its middle), of `kind`
+    /// (3 olives, 1 fruit trees): loose, the trees of every size, a third of a spacing off their places and some
+    /// missing.
+    #[allow(clippy::too_many_arguments)]
+    fn olive_rows(&mut self, outline: &[P2], mid: P2, along: P2, gap: f32, rows: usize, kind: u32, rng: &mut Rng) {
         let across = turn(along);
         let (mut lo, mut hi) = (f32::MAX, f32::MIN);
         for p in outline {
@@ -1879,7 +1902,7 @@ impl Plan<'_, '_> {
                     if !rng.chance(0.2) {
                         let p = add(add(o, mul(along, t)), mul(across, rng.range(-0.01, 0.01)));
                         let size = rng.range(0.5, 0.95);
-                        self.tree(p, size, 3, rng);
+                        self.tree(p, size, kind, rng);
                     }
                     t += 0.068 * rng.range(0.7, 1.3);
                 }
@@ -1887,10 +1910,10 @@ impl Plan<'_, '_> {
         }
     }
 
-    /// What a field at `at` of `lot` grows: its farm's crops, as the place has them.
-    fn crop(&self, at: P2, lot: &Lot, rng: &mut Rng) -> Crop {
+    /// What a field at `at` of `farm` grows: its farm's crops, as the place has them, the more grazed by `grazed`.
+    fn crop(&self, at: P2, farm: Option<usize>, grazed: f32, rng: &mut Rng) -> Crop {
         let grade = self.grade.sample(at);
-        let mut shares = match lot.farm {
+        let mut shares = match farm {
             Some(f) => self.farms[f].crops,
             None => [0.22, 0.14, 0.08, 0.08, 0.12, 0.12, 0.14, 0.0, 0.06, 0.04, 0.0],
         };
@@ -1909,8 +1932,8 @@ impl Plan<'_, '_> {
         }
         // Toward the margins and on the steep ground, more grazed.
         let total: f32 = shares.iter().sum();
-        shares[index(Crop::Pasture)] += lot.grazed * total;
-        shares[index(Crop::Fallow)] += 0.3 * lot.grazed * total;
+        shares[index(Crop::Pasture)] += grazed * total;
+        shares[index(Crop::Fallow)] += 0.3 * grazed * total;
         let total: f32 = shares.iter().sum();
         let mut roll = rng.unit() * total;
         for (crop, share) in Crop::ALL.iter().zip(&shares) {
@@ -1922,7 +1945,7 @@ impl Plan<'_, '_> {
         Crop::Fallow
     }
 
-    /// A tree at `p`, if it stands clear of the ways and the water.
+    /// A tree at `p`, if it stands clear of the ways, the water and the farmsteads.
     fn tree(&mut self, p: P2, size: f32, kind: u32, rng: &mut Rng) {
         let crown = match kind {
             0 => 0.021,
@@ -1930,7 +1953,7 @@ impl Plan<'_, '_> {
             3 => 0.036,
             _ => 0.05,
         } * size;
-        let dry = |q: P2| matches!(self.land.get(q), Some(OPEN) | Some(STEEP));
+        let dry = |q: P2| matches!(self.land.get(q), Some(OPEN) | Some(STEEP)) && self.owner.get(q) == Some(0);
         let under = [[0.0, 0.0], [crown, 0.0], [-crown, 0.0], [0.0, crown], [0.0, -crown]];
         if self.clearance(p) > crown + 0.006 && under.iter().all(|o| dry(add(p, *o))) {
             self.trees.push(Tree { at: p, size, kind, tone: rng.unit() });
@@ -1949,470 +1972,114 @@ impl Plan<'_, '_> {
         }
     }
 
-    /// The piantata (the alberata in the hills): rows of pollards along some of the lot's fields' long sides, the
-    /// vines trained between them, a tree every 30 metres or so of the town's measure, never quite in line.
-    fn piantata(
-        &mut self,
-        base: &Base,
-        strips: &[Strip],
-        laid: &[bool],
-        dir: &dyn Fn(usize) -> P2,
-        lot: &Lot,
-        rng: &mut Rng,
-    ) {
-        for i in 0..strips.len() {
-            if !laid[i] || !rng.chance(0.5) {
-                continue;
-            }
-            let st = &strips[i];
-            if lot.along {
-                // Along a terrace's edge: its back.
-                let mut j = st.from as f32 + rng.range(0.5, 2.5);
-                while (j as usize) < st.to {
-                    let k = j as usize;
-                    let p = self.wander(add(base.pts[k], mul(dir(k), st.ends[k - st.from] - rng.range(0.004, 0.016))));
-                    let size = rng.range(0.45, 0.68);
-                    if !rng.chance(0.1) {
-                        self.tree(p, size, 1, rng);
-                    }
-                    j += 0.095 * rng.range(0.75, 1.25) / STEP;
-                }
-                continue;
-            }
-            let j = st.to;
-            let len = st.ends[st.ends.len() - 1].min(strips.get(i + 1).map_or(f32::MAX, |n| n.ends[0]));
-            let mut t = rng.range(0.025, 0.07);
-            while t < len - 0.02 {
-                let p = self.wander(add(base.pts[j], mul(dir(j), t)));
-                let off = mul(turn(dir(j)), rng.range(-0.007, 0.007));
-                let size = rng.range(0.45, 0.68);
-                if !rng.chance(0.1) {
-                    self.tree(add(p, off), size, 1, rng);
-                }
-                t += 0.095 * rng.range(0.75, 1.25);
-            }
-        }
-    }
-
-    /// A row of trees along a way, on the fields' edge: poplars or mulberries in the plain, cypresses in the hills.
-    fn roadside(&mut self, base: &Base, from: usize, to: usize, rng: &mut Rng) {
-        let kind = if self.plain { rng.pick(&[0, 1, 1]) } else { 0 };
-        let mut j = from as f32 + rng.range(0.5, 3.0);
-        while (j as usize) < to.min(base.pts.len() - 1) {
-            let k = j as usize;
-            let p = self.wander(add(base.pts[k], mul(base.normals[k], 0.012)));
-            let size = if kind == 0 { rng.range(0.7, 0.95) } else { rng.range(0.55, 0.7) };
-            self.tree(p, size, kind, rng);
-            j += 0.1 * rng.range(0.85, 1.15) / STEP;
-        }
-    }
-
-    /// Willows and poplars now and then along a bank's water meadows.
-    fn willows(&mut self, base: &Base, from: usize, to: usize, rng: &mut Rng) {
-        let mut j = from as f32 + rng.range(1.0, 10.0);
-        while (j as usize) < to.min(base.pts.len() - 1) {
-            let k = j as usize;
-            let p = add(base.pts[k], mul(base.normals[k], rng.range(0.01, 0.04)));
-            if rng.chance(0.5) {
-                let size = rng.range(0.75, 0.95);
-                self.tree(p, size, 0, rng);
-            } else {
-                let count = rng.pick(&[1, 2, 3]);
-                self.clump(p, 0.03, count, &[1, 3], 1.0, rng);
-            }
-            j += rng.range(0.12, 0.45) / STEP;
-        }
-    }
-
-    /// The open land between, laid from ditches across it: in the plain along the old grid, in the hills along the
-    /// contour; now and then the ditch a field path.
-    fn seeds(&mut self) {
-        let spacing = 0.25;
-        let mut rng = Rng(mix(self.c.seed ^ 0x5eed_5eed));
-        let mut found: Vec<(f32, P2)> = Vec::new();
-        let n = ((self.high[0] - self.low[0]) / spacing) as usize;
-        let m = ((self.high[1] - self.low[1]) / spacing) as usize;
-        for j in 0..m {
-            for i in 0..n {
-                let p = [
-                    self.low[0] + (i as f32 + 0.5 + rng.range(-0.35, 0.35)) * spacing,
-                    self.low[1] + (j as f32 + 0.5 + rng.range(-0.35, 0.35)) * spacing,
-                ];
-                let farmed = self.farmed.sample(p);
-                if self.land.get(p) == Some(OPEN) && farmed >= 0.2 {
-                    found.push((farmed + 0.3 * rng.unit(), p));
-                }
-            }
-        }
-        found.sort_by(|a, b| b.0.total_cmp(&a.0));
-        for (k, (_, p)) in found.into_iter().enumerate() {
-            if self.owner.get(p) != Some(0) || self.clearance(p) < 0.05 || self.shape_gap(p, 0.15) < 0.07 {
-                continue;
-            }
-            let mut rng = Rng(mix(self.c.seed ^ (k as u32 + 7).wrapping_mul(0x3c6e_f372)));
-            let line = self.ditch(p, &mut rng);
-            if line.len() < 12 {
-                continue;
-            }
-            let path = line.len() > 30 && rng.chance(0.15);
-            let off = if path { HALF_WIDE[SENTIERO as usize] + VERGE + 0.001 } else { rng.range(0.004, 0.008) };
-            if path {
-                self.add_way(Way { line: line.clone(), half: HALF_WIDE[SENTIERO as usize], rank: SENTIERO }, true);
-            }
-            let follow = !self.plain || self.grade.sample(p) > TERRACED;
-            for hand in [1.0, -1.0] {
-                let (pts, normals) = offset(&line, |_| off, hand);
-                let ok = pts.iter().map(|q| self.start(*q, 0.0)).collect();
-                let front = path.then_some(self.ways.len() - 1);
-                let base = Base { pts, normals, ok, front, follow, bank: false };
-                self.sweep(&base, 0, None, &mut rng);
-            }
-        }
-    }
-
-    /// A ditch through `p` across the open land: along the grid in the plain, along the contour on a slope (or a
-    /// slowly turning way on the level hills), as far as the land is open, a block's width at most.
-    fn ditch(&self, p: P2, rng: &mut Rng) -> Vec<P2> {
-        let hilly = !self.plain || self.grade.sample(p) > TERRACED;
+    /// The borders dressed: between two fields now and then a hedge, a line of scrub or a row of pollards (the
+    /// piantata of the plain, every 30 metres or so of the town's measure, never quite in line); along a river the
+    /// willows, alders and reeds of its bank, and its willows and poplars; along a way now and then a row of trees.
+    fn borders(&mut self, borders: Vec<Border>) {
         let seed = self.c.seed;
-        let way_at = |q: P2, last: P2| -> P2 {
-            let d = if hilly {
-                let up = self.uphill.get(q).unwrap_or([0.0, 0.0]);
-                if length(up) > 0.5 && self.grade.sample(q) > 120.0 {
-                    turn(up)
-                } else {
-                    rotate(self.c.axis, 0.9 * (smooth2(q[0] * 0.35, q[1] * 0.35, seed ^ 0xd1) - 0.5))
-                }
-            } else {
-                last
-            };
-            if dot(d, last) < 0.0 { mul(d, -1.0) } else { d }
-        };
-        let first = if hilly {
-            way_at(p, [1.0, 0.0])
-        } else {
-            let turned = 0.1 * (smooth2(p[0] * 0.45, p[1] * 0.45, seed ^ 0x7e) - 0.5) + rng.range(-0.01, 0.01);
-            let u = rotate(self.c.axis, turned);
-            if rng.chance(0.5) { u } else { turn(u) }
-        };
-        let most = rng.range(0.6, 1.6) / 2.0;
-        let mut halves: [Vec<P2>; 2] = [Vec::new(), Vec::new()];
-        for (h, sign) in [1.0f32, -1.0].into_iter().enumerate() {
-            let (mut q, mut d) = (p, mul(first, sign));
-            let mut gone = 0.0;
-            while gone < most {
-                d = way_at(q, d);
-                let next = add(q, mul(d, STEP));
-                if self.land.get(next) != Some(OPEN)
-                    || self.clearance(next) < 0.04
-                    || self.shape_gap(next, 0.1) < 0.04
-                    || self.farmed.sample(next) < 0.15
-                {
-                    break;
-                }
-                halves[h].push(next);
-                q = next;
-                gone += STEP;
+        for (b, border) in borders.iter().enumerate() {
+            let mut rng = Rng(mix(seed ^ (b as u32 + 1).wrapping_mul(0x68e3_1da4) ^ 0x4ed9e));
+            let own = self.fields.get(border.field).map_or(0.0, |f| f.shown);
+            let deep = self.fields.get(border.field).map_or(0.0, |f| f.deep);
+            let line = resample(&border.line, 0.03);
+            if line.len() < 3 {
+                continue;
             }
-        }
-        let [ahead, behind] = halves;
-        let mut line: Vec<P2> = behind.into_iter().rev().collect();
-        line.push(p);
-        line.extend(ahead);
-        line
-    }
-
-    /// The cells of the plan's grid still open in the well-farmed land: off the ways' corridors (a cell wider), and
-    /// with no field, farm or copse on them or the cells about them (so the margins between lots are not counted).
-    fn free_cells(&self) -> Vec<bool> {
-        let (n, m) = (self.owner.n, self.owner.m);
-        let mut way = vec![false; n * m];
-        for &(a, b, r) in &self.segs {
-            let r = r + CELL;
-            let i0 = ((a[0].min(b[0]) - r - self.low[0]) / CELL).floor().max(0.0) as usize;
-            let i1 = (((a[0].max(b[0]) + r - self.low[0]) / CELL).ceil().max(0.0) as usize).min(n);
-            let j0 = ((a[1].min(b[1]) - r - self.low[1]) / CELL).floor().max(0.0) as usize;
-            let j1 = (((a[1].max(b[1]) + r - self.low[1]) / CELL).ceil().max(0.0) as usize).min(m);
-            for j in j0..j1 {
-                for i in i0..i1 {
-                    let k = j * n + i;
-                    if !way[k] && seg_dist(self.owner.point(k), a, b) < r {
-                        way[k] = true;
-                    }
-                }
-            }
-        }
-        let mut free = vec![false; n * m];
-        for j in 1..m.saturating_sub(1) {
-            for i in 1..n.saturating_sub(1) {
-                let k = j * n + i;
-                if way[k] || self.land.data[k] != OPEN || self.owner.data[k] != 0 {
+            if border.other > FIELD_CODE {
+                let other = (border.other - FIELD_CODE - 1) as usize;
+                let shown = own.min(self.fields.get(other).map_or(0.0, |f| f.shown));
+                let deep = deep.min(self.fields.get(other).map_or(0.0, |f| f.deep));
+                if shown < 0.5 || !rng.chance(if self.plain { 0.4 } else { 0.34 }) {
                     continue;
                 }
-                let about = [k - n - 1, k - n, k - n + 1, k - 1, k + 1, k + n - 1, k + n, k + n + 1];
-                free[k] = about.iter().all(|&q| self.owner.data[q] == 0 && self.land.data[q] == OPEN)
-                    && self.shows(self.owner.point(k)) > 0.5;
-            }
-        }
-        free
-    }
-
-    /// The holes among the free cells as big as a small field or bigger, each its cells (4-connected).
-    fn hole_cells(&self, free: &[bool]) -> Vec<Vec<usize>> {
-        let (n, m) = (self.owner.n, self.owner.m);
-        let mut seen = vec![false; n * m];
-        let mut holes = Vec::new();
-        let mut stack = Vec::new();
-        for start in 0..n * m {
-            if !free[start] || seen[start] {
-                continue;
-            }
-            seen[start] = true;
-            stack.push(start);
-            let mut cells = Vec::new();
-            while let Some(k) = stack.pop() {
-                cells.push(k);
-                let (i, j) = (k % n, k / n);
-                let next = [
-                    (i > 0).then(|| k - 1),
-                    (i + 1 < n).then(|| k + 1),
-                    (j > 0).then(|| k - n),
-                    (j + 1 < m).then(|| k + n),
-                ];
-                for q in next.into_iter().flatten() {
-                    if free[q] && !seen[q] {
-                        seen[q] = true;
-                        stack.push(q);
+                let wide = rng.range(0.018, 0.028);
+                let pieces = self.hedge(&line, (wide, 0.0), false, deep, &mut rng);
+                if rng.chance(if self.plain { 0.3 } else { 0.18 }) {
+                    let kind = if self.plain { rng.pick(&[1, 1, 0]) } else { rng.pick(&[1, 2, 0]) };
+                    for piece in pieces {
+                        self.row(&piece, 0.0, kind, &mut rng);
                     }
                 }
-            }
-            if cells.len() as f32 * CELL * CELL >= LEAST_AREA {
-                cells.sort_unstable();
-                holes.push(cells);
-            }
-        }
-        holes
-    }
-
-    /// What the sweeps left open in the farmed land, a field's size or more (Vanegas, Aliaga and Benes 2012, their
-    /// parcels): each hole's oriented box halved again and again, a little off the middle, across or along,
-    /// whichever leaves pieces nearer the proportion drawn, until each is a field's size; each piece pulled in off
-    /// whatever lies about the hole and laid as a field, sharing its sides with its neighbors but now and then a
-    /// headland or a ditch between them.
-    fn holes(&mut self) {
-        let free = self.free_cells();
-        for (h, cells) in self.hole_cells(&free).into_iter().enumerate() {
-            let mut rng = Rng(mix(self.c.seed ^ (h as u32 + 1).wrapping_mul(0x4f1b_bcdd) ^ 0x401e));
-            self.fill(&cells, &mut rng);
-        }
-    }
-
-    /// One hole's fields (see `holes`).
-    fn fill(&mut self, cells: &[usize], rng: &mut Rng) {
-        let pts: Vec<P2> = cells.iter().map(|k| self.owner.point(*k)).collect();
-        let mid = mul(pts.iter().fold([0.0, 0.0], |s, p| add(s, *p)), 1.0 / pts.len() as f32);
-        let grade = self.grade.sample(mid);
-        let hilly = !self.plain || grade > TERRACED;
-        let size = pts.len() as f32 * CELL * CELL;
-        // Its fields' way: a small hole's own (its oriented box); a great one's, the land's: along the contour on a
-        // slope, the old grid in the plain.
-        let up = self.uphill.get(mid).unwrap_or([0.0, 0.0]);
-        let e = if size > 0.3 && hilly && grade > TERRACED * 0.7 && length(up) > 0.5 {
-            turn(up)
-        } else if size > 0.3 && self.plain {
-            rotate(self.c.axis, 0.1 * (smooth2(mid[0] * 0.45, mid[1] * 0.45, self.c.seed ^ 0x7e) - 0.5))
-        } else {
-            box_way(&pts)
-        };
-        let u = turn(e);
-        let pad = 1.5 * CELL;
-        let median = if hilly { HILL_AREA * (1.0 - 0.3 * smoothstep(TERRACED, 900.0, grade)) } else { PLAIN_AREA };
-        // Cut down to fields: each piece the box about its own cells, so that a hole wrapped about other fields
-        // falls apart into the pieces that lie on it.
-        let bounds = |cells: &[P2]| {
-            let (mut a0, mut a1, mut b0, mut b1) = (f32::MAX, f32::MIN, f32::MAX, f32::MIN);
-            for q in cells {
-                (a0, a1, b0, b1) = (a0.min(q[0]), a1.max(q[0]), b0.min(q[1]), b1.max(q[1]));
-            }
-            [a0 - pad, a1 + pad, b0 - pad, b1 + pad]
-        };
-        let mut leaves: Vec<([f32; 4], Vec<P2>)> = Vec::new();
-        let mut stack: Vec<Vec<P2>> = vec![pts.iter().map(|p| [dot(*p, e), dot(*p, u)]).collect()];
-        while let Some(cells) = stack.pop() {
-            let r = bounds(&cells);
-            let (w, l) = (r[1] - r[0], r[3] - r[2]);
-            let area = (median * (AREA_SPREAD * normal(rng)).exp()).clamp(0.02, 0.25);
-            let want = (ASPECT + 0.45 * normal(rng)).clamp(1.15, 2.85);
-            let ratio = w.max(l) / w.min(l).max(1e-6);
-            let full = cells.len() as f32 * CELL * CELL / ((w - 2.0 * pad + CELL) * (l - 2.0 * pad + CELL));
-            if w * l <= 1.4 * area && ratio <= MOST_ASPECT && (full > 0.6 || w * l < 2.0 * LEAST_AREA) {
-                leaves.push((r, cells));
-                continue;
-            }
-            if (cells.len() as f32) * CELL * CELL < LEAST_AREA {
-                continue;
-            }
-            let t = rng.range(0.4, 0.6);
-            let off = |x: f32, y: f32| (x.max(y) / x.min(y).max(1e-6)).ln() - want.ln();
-            let across = off(t * w, l).abs() + off((1.0 - t) * w, l).abs();
-            let along = off(w, t * l).abs() + off(w, (1.0 - t) * l).abs();
-            let (axis, c) = if across <= along { (0, r[0] + t * w) } else { (1, r[2] + t * l) };
-            let (a, b): (Vec<P2>, Vec<P2>) = cells.iter().partition(|q| q[axis] < c);
-            if a.is_empty() || b.is_empty() {
-                // A sliver the cut misses: as it is.
-                leaves.push((r, cells));
-            } else {
-                stack.extend([a, b]);
-            }
-        }
-        leaves.sort_by(|x, y| x.0[2].total_cmp(&y.0[2]).then(x.0[0].total_cmp(&y.0[0])));
-        // Each pulled in off what lies about the hole, side by side, until it lies clear.
-        let at = |a: f32, b: f32| add(mul(e, a), mul(u, b));
-        let clear = |p: P2| {
-            self.land.get(p) == Some(OPEN)
-                && self.farmed.sample(p) >= 0.12
-                && self.clearance(p) > WANDER + 0.002
-                && self.shape_gap(p, 0.05) > SHAPE_PAD + 0.004
-        };
-        // Each piece two ways: its box pulled in side by side off what lies about the hole until it lies clear; or
-        // the hull of its own cells cut to four corners (a trapezoid, a gore filling a wedge between two lots
-        // laid different ways). Whichever covers more.
-        let mut fitted: Vec<[P2; 4]> = Vec::new();
-        for (mut r, cells) in leaves {
-            // Now and then a headland or a ditch on a side.
-            for (s, x) in r.iter_mut().enumerate() {
-                if rng.chance(0.3) {
-                    let d = rng.range(0.004, 0.01);
-                    *x += if s % 2 == 0 { d } else { -d };
-                }
-            }
-            let mut boxed = None;
-            // A side found clear stays so while the others are pulled in along it.
-            let mut known = [false; 4];
-            for _ in 0..6 {
-                let (w, l) = (r[1] - r[0], r[3] - r[2]);
-                if w < 0.04 || l < 0.04 {
-                    break;
-                }
-                let corners = [[r[0], r[2]], [r[1], r[2]], [r[1], r[3]], [r[0], r[3]]];
-                let bad: Vec<bool> = (0..4)
-                    .map(|s| !known[s] && !self.edge_clear(&clear, &at, corners[s], corners[(s + 1) % 4]))
-                    .collect();
-                for (k, b) in known.iter_mut().zip(&bad) {
-                    *k = !*b;
-                }
-                if !bad.iter().any(|b| *b) {
-                    if clear(at(0.5 * (r[0] + r[1]), 0.5 * (r[2] + r[3]))) {
-                        boxed = Some(corners);
-                    }
-                    break;
-                }
-                // Sides 0..4 run along b = r[2], a = r[1], b = r[3], a = r[0]: each pulled in if it is not clear.
-                for (s, b) in bad.iter().enumerate() {
-                    if *b {
-                        match s {
-                            0 => r[2] += 0.18 * l,
-                            1 => r[1] -= 0.18 * w,
-                            2 => r[3] -= 0.18 * l,
-                            _ => r[0] += 0.18 * w,
+            } else if border.other == BY_RIVER as u32 {
+                // The bank lies on the water's side of the line: its reeds and scrub, now and then its trees.
+                let m = line.len() / 2;
+                let right = turn(unit(sub(line[m + 1], line[m - 1])));
+                let water = self.land.get(add(line[m], mul(right, 0.012))) == Some(RIVER);
+                let wide = rng.range(0.014, 0.024);
+                let off = if water { 0.5 * wide + 0.001 } else { -0.5 * wide - 0.001 };
+                if rng.chance(0.75) {
+                    let pieces = self.hedge(&line, (wide, off), true, deep, &mut rng);
+                    if rng.chance(0.5) {
+                        for piece in pieces {
+                            self.row(&piece, -off.signum() * 0.016, 0, &mut rng);
                         }
                     }
                 }
+            } else if border.other == BY_WAY as u32 && own >= 0.5 && rng.chance(0.05) {
+                let m = line.len() / 2;
+                let right = turn(unit(sub(line[m + 1], line[m - 1])));
+                let by_way = self.clearance(add(line[m], mul(right, 0.012))) < 0.0;
+                let kind = if self.plain { rng.pick(&[0, 1, 1]) } else { 0 };
+                self.row(&line, if by_way { -0.03 } else { 0.03 }, kind, &mut rng);
             }
-            let mut hulled = None;
-            // (The hull of the cells grown is the hull of their middles' hull grown.)
-            let middles = hull(&cells);
-            for grow in [0.8 * CELL, 0.3 * CELL] {
-                let mut around = Vec::with_capacity(middles.len() * 4);
-                for q in &middles {
-                    for o in [[-1.0, -1.0], [1.0, -1.0], [1.0, 1.0], [-1.0, 1.0]] {
-                        around.push(add(*q, mul(o, 0.5 * CELL + grow)));
-                    }
-                }
-                let corners = quad(&hull(&around));
-                if corners.len() == 4
-                    && (0..4).all(|s| self.edge_clear(&clear, &at, corners[s], corners[(s + 1) % 4]))
-                    && clear(at(
-                        0.25 * (corners[0][0] + corners[1][0] + corners[2][0] + corners[3][0]),
-                        0.25 * (corners[0][1] + corners[1][1] + corners[2][1] + corners[3][1]),
-                    ))
-                {
-                    hulled = Some([corners[0], corners[1], corners[2], corners[3]]);
-                    break;
-                }
-            }
-            let size = |c: &[P2; 4]| area(c).abs();
-            let pick = match (boxed, hulled) {
-                (Some(b), Some(h)) => Some(if size(&h) > 1.15 * size(&b) { h } else { b }),
-                (b, h) => b.or(h),
-            };
-            if let Some(c) = pick {
-                fitted.push(c);
-            }
-        }
-        if fitted.is_empty() {
-            return;
-        }
-        self.lots += 1;
-        let id = self.lots;
-        let farm = (0..self.farms.len())
-            .filter(|f| length(sub(self.farms[*f].yard, mid)) < 1.6)
-            .min_by(|a, b| length(sub(self.farms[*a].yard, mid)).total_cmp(&length(sub(self.farms[*b].yard, mid))));
-        let margin = 1.0 - smoothstep(0.2, 0.65, self.farmed.sample(mid));
-        let steep = smoothstep(650.0, STEEPEST, grade);
-        let lot = Lot {
-            long: 0.0,
-            along: false,
-            aspect: ASPECT,
-            count: 1,
-            tiers: 1,
-            fixed: None,
-            id,
-            farm,
-            meadows: false,
-            copse: false,
-            grazed: (0.12 + 0.55 * margin + 0.4 * steep).min(0.9),
-            piantata: false,
-            olives: self.olives && grade > 80.0 && rng.chance(0.35),
-        };
-        let base = Base { pts: vec![mid], normals: vec![u], ok: vec![true], front: None, follow: true, bank: false };
-        for c in fitted {
-            let corners = c.map(|q| at(q[0], q[1]));
-            let mut outline = Vec::new();
-            let mut at_corner = [0; 4];
-            for c in 0..4 {
-                at_corner[c] = outline.len();
-                let (p, q) = (corners[c], corners[(c + 1) % 4]);
-                for t in side_points(length(sub(q, p)), None).into_iter().rev().skip(1).rev() {
-                    outline.push(self.wander(add(p, mul(unit(sub(q, p)), t))));
-                }
-            }
-            let r = aspect(&outline);
-            if !(1.0..=MOST_ASPECT + 0.05).contains(&r) || area(&outline).abs() < LEAST_AREA || !self.fits(&outline, id)
-            {
-                continue;
-            }
-            self.filled += 1;
-            self.put(outline, at_corner, &base, &lot, rng);
         }
     }
 
-    /// Whether a side of a hole's piece (from `p` to `q` in its frame, `at` to the land) lies clear all along.
-    fn edge_clear(&self, clear: &dyn Fn(P2) -> bool, at: &dyn Fn(f32, f32) -> P2, p: P2, q: P2) -> bool {
-        let steps = ((length(sub(q, p)) / 0.03).ceil() as usize).max(2);
-        (0..=steps).all(|i| {
-            let t = 0.02 + 0.96 * i as f32 / steps as f32;
-            let x = lerp(p, q, t);
-            clear(at(x[0], x[1]))
-        })
+    /// A hedge along `line` (STEP apart, or finer), `wide` and `off` its line: in pieces, with gaps, its width
+    /// uneven and thinning at each end. Its pieces.
+    fn hedge(&mut self, line: &[P2], (wide, off): (f32, f32), bank: bool, deep: f32, rng: &mut Rng) -> Vec<Vec<P2>> {
+        let shows = smoothstep(0.0, 0.45, deep);
+        let path = Line::new(line.to_vec());
+        let total = path.length();
+        let mut pieces = Vec::new();
+        let mut a = if rng.chance(0.4) { rng.range(0.0, 0.2) } else { 0.0 };
+        let seed = rng.0;
+        while a < total - 0.06 {
+            let long = rng.range(0.25, 1.2);
+            let end = (a + long).min(total);
+            if end - a > 0.06 {
+                let steps = ((end - a) / 0.03).ceil() as usize;
+                let pts: Vec<P2> = (0..=steps).map(|i| path.at(a + (end - a) * i as f32 / steps as f32).0).collect();
+                let width: Vec<f32> = (0..=steps)
+                    .map(|i| {
+                        let t = i as f32 / steps as f32;
+                        let ends = smoothstep(0.0, 0.25, t.min(1.0 - t) * (end - a) / 0.1);
+                        let x = a + (end - a) * t;
+                        wide * (0.55 + 0.5 * smooth(x * 9.0, seed) + 0.35 * smooth(x * 35.0, seed ^ 0x5))
+                            * (0.35 + 0.65 * ends)
+                    })
+                    .collect();
+                self.hedges.push(Hedge { line: pts.clone(), width, off, bank, shows });
+                pieces.push(pts);
+            }
+            a = end + if bank { rng.range(0.04, 0.4) } else { rng.range(0.02, 0.15) };
+        }
+        pieces
     }
 
-    /// What is left in the farmed land: grass, scrub and clumps of trees, more of them toward the margins.
+    /// A loose row of trees along `line`, `off` to its right.
+    fn row(&mut self, line: &[P2], off: f32, kind: u32, rng: &mut Rng) {
+        let path = Line::new(line.to_vec());
+        let mut t = rng.range(0.01, 0.05);
+        while t < path.length() - 0.01 {
+            let (p, along) = path.at(t);
+            let p = add(p, mul(turn(along), off + rng.range(-0.006, 0.006)));
+            if !rng.chance(0.2) {
+                let size = rng.range(0.5, 0.75);
+                self.tree(p, size, kind, rng);
+            }
+            t += 0.09 * rng.range(0.75, 1.25);
+        }
+    }
+
+    /// What is left beyond and between the fields: grass, scrub and clumps of trees, more of them toward the
+    /// margins and near the fields.
     fn leftovers(&mut self) {
         let mut rng = Rng(mix(self.c.seed ^ 0x1ef7_0be5));
         let spacing = 0.12;
         let n = ((self.high[0] - self.low[0]) / spacing) as usize;
         let m = ((self.high[1] - self.low[1]) / spacing) as usize;
+        let field_at = |plan: &Self, p: P2| plan.land.index(p).is_some_and(|k| plan.field_of[k] != 0);
         for j in 0..m {
             for i in 0..n {
                 let p = [
@@ -2420,12 +2087,15 @@ impl Plan<'_, '_> {
                     self.low[1] + (j as f32 + 0.5 + rng.range(-0.4, 0.4)) * spacing,
                 ];
                 let farmed = self.farmed.sample(p);
-                if !(0.0..1.2).contains(&farmed) || self.land.get(p) != Some(OPEN) || self.owner.get(p) != Some(0) {
+                if !(-0.3..1.2).contains(&farmed) || self.land.get(p) != Some(OPEN) || field_at(self, p) {
                     continue;
                 }
                 let margin = 1.0 - smoothstep(0.2, 0.7, farmed);
-                let gap = self.shape_gap(p, 0.3);
-                if !rng.chance(0.02 + 0.08 * margin) || !(0.015..0.25).contains(&gap) {
+                let near = (0..8).any(|k| {
+                    let a = k as f32 * TAU / 8.0;
+                    field_at(self, add(p, [0.15 * a.cos(), 0.15 * a.sin()]))
+                });
+                if !near || !rng.chance(0.03 + 0.1 * margin) {
                     continue;
                 }
                 if rng.chance(0.55) {
@@ -2456,7 +2126,7 @@ fn courses(ground: &Ground, low: P2, high: P2) -> Vec<Vec<(P2, f32)>> {
                 run.clear();
                 continue;
             }
-            let steps = (length(sub(b, a)) / STEP).ceil().max(1.0) as usize;
+            let steps = (length(sub(b, a)) / 0.02).ceil().max(1.0) as usize;
             for j in 0..steps {
                 let (at, half) = band.course(k, j as f32 / steps as f32);
                 run.push((ground.local(at), half / ground.scale));
@@ -2467,21 +2137,6 @@ fn courses(ground: &Ground, low: P2, high: P2) -> Vec<Vec<(P2, f32)>> {
         }
     }
     runs
-}
-
-/// The runs of side-by-side strips that are `chosen`: from the first's first point to the last's last.
-fn runs(strips: &[Strip], chosen: &[bool]) -> Vec<(usize, usize)> {
-    let mut out: Vec<(usize, usize)> = Vec::new();
-    for (st, c) in strips.iter().zip(chosen) {
-        if !*c {
-            continue;
-        }
-        match out.last_mut() {
-            Some(r) if r.1 == st.from => r.1 = st.to,
-            _ => out.push((st.from, st.to)),
-        }
-    }
-    out
 }
 
 /// A point inside `shape`, by chance (none if it keeps missing).
@@ -2503,15 +2158,40 @@ fn farm_crops(rng: &mut Rng) -> [f32; 11] {
     out
 }
 
-/// The country drawn: its fields on the ground, its farmsteads and trees standing.
+/// A hedge's strip: its quads, left side then right, at each piece of its line.
+fn hedge_quads(h: &Hedge) -> Vec<[P2; 4]> {
+    let n = h.line.len();
+    let side = |i: usize, s: f32| {
+        let t = unit(sub(h.line[(i + 1).min(n - 1)], h.line[i.saturating_sub(1)]));
+        add(h.line[i], mul(turn(t), h.off + s * 0.5 * h.width[i]))
+    };
+    (0..n - 1).map(|i| [side(i, -1.0), side(i + 1, -1.0), side(i + 1, 1.0), side(i, 1.0)]).collect()
+}
+
+/// A hedge's color: dark with its leaves; a bank's, greener with its reeds.
+fn hedge_color(bank: bool) -> Rgb {
+    if bank { rgb(0.25, 0.32, 0.16) } else { rgb(0.2, 0.26, 0.12) }
+}
+
+/// The country drawn: its fields on the ground and the hedges along their borders, its farmsteads and trees
+/// standing.
 fn draw(c: &Country, plan: &Plan, fields: &mut Geometry, standing: &mut Geometry) {
     for plot in &plan.fields {
+        if plot.shown < 0.06 {
+            continue;
+        }
         let color = rgb_of(plot.color);
         let kind = plot.crop.look().1;
-        // How deep in the farmed land each corner lies (city_ground.gdshader fades a field in by it, and its color
-        // into the plain's over a wider belt), so the patchwork melts into the plain at its edge.
-        let deep = |p: P2| smoothstep(0.1, 0.8, plan.farmed.sample(p));
-        fields.field(centroid(&plot.outline), &plot.outline, deep, plot.furrows, color, kind);
+        let mut rings: Vec<&[P2]> = vec![&plot.outline];
+        rings.extend(plot.holes.iter().map(|h| h.as_slice()));
+        // How deep in the farmed land it lies, as one (city_ground.gdshader fades a field in by it, and its color
+        // into the plain's over a wider belt): the patchwork thins into the plain field by field, each even inside.
+        fields.plot(&rings, |_| plot.deep, plot.furrows, color, kind);
+    }
+    for h in &plan.hedges {
+        for quad in hedge_quads(h) {
+            fields.lay(&quad, &[[h.shows, 0.0]], hedge_color(h.bank), GRASS);
+        }
     }
     for f in &plan.farms {
         let mut rng = Rng(mix(f.seed ^ c.seed));
@@ -2525,7 +2205,6 @@ fn draw(c: &Country, plan: &Plan, fields: &mut Geometry, standing: &mut Geometry
         standing.tree(t.at, t.size, t.kind, t.tone);
     }
 }
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -2687,6 +2366,11 @@ mod tests {
 
     /// The test's country in `style`, handed with its ways and what the town built to `f`.
     fn with_country<R>(style: u8, reach: f32, f: impl FnOnce(&Country, &[Way], &Scene) -> R) -> R {
+        with_seed(style, reach, 7, f)
+    }
+
+    /// The test's country in `style` from `seed`.
+    fn with_seed<R>(style: u8, reach: f32, seed: u32, f: impl FnOnce(&Country, &[Way], &Scene) -> R) -> R {
         let l = lands(style != LOMBARD);
         let g = ground(&l);
         let scene = scene();
@@ -2703,7 +2387,6 @@ mod tests {
         }
         taken.claim(&ngon(scene.village, 0.62, 12, 0.0));
         taken.claim(&scene.villa);
-        let seed = 7;
         let farmed = move |p: P2| {
             1.0 - (length(sub(p, heart)) - 1.4).max(0.0) / 2.6
                 + 0.5 * (smooth2(p[0] * 0.9, p[1] * 0.9, seed ^ 0x3a) - 0.5)
@@ -2725,13 +2408,33 @@ mod tests {
         f(&country, &ways(), &scene)
     }
 
+    /// A field's rings: its outline, then its holes.
+    fn rings(f: &Plot) -> Vec<&[P2]> {
+        let mut out: Vec<&[P2]> = vec![&f.outline];
+        out.extend(f.holes.iter().map(|h| h.as_slice()));
+        out
+    }
+
+    /// Every side of every field's rings, with its field.
+    fn sides(plan: &Plan) -> Vec<(P2, P2, usize)> {
+        let mut out = Vec::new();
+        for (f, plot) in plan.fields.iter().enumerate() {
+            for ring in rings(plot) {
+                for k in 0..ring.len() {
+                    out.push((ring[k], ring[(k + 1) % ring.len()], f));
+                }
+            }
+        }
+        out
+    }
+
     #[test]
     fn fields_keep_sane_proportions_most_near_two() {
         for style in [LOMBARD, TUSCAN] {
             with_country(style, REACH, |c, ways, _| {
                 let plan = plan(c, ways);
                 let mut r: Vec<f32> = plan.fields.iter().map(|f| aspect(&f.outline)).collect();
-                assert!(r.len() > 300, "{} fields", r.len());
+                assert!(r.len() > 60, "{} fields", r.len());
                 r.sort_by(f32::total_cmp);
                 let median = r[r.len() / 2];
                 let sane = r.iter().filter(|x| (1.0..=3.05).contains(*x)).count() as f32 / r.len() as f32;
@@ -2742,42 +2445,128 @@ mod tests {
     }
 
     #[test]
-    fn no_field_lies_on_a_way() {
+    fn fields_are_twenty_to_a_hundred_houses_of_every_size() {
         for style in [LOMBARD, TUSCAN] {
             with_country(style, REACH, |c, ways, _| {
                 let plan = plan(c, ways);
-                let all: Vec<&Way> = ways.iter().chain(&plan.added).collect();
-                // The ways' pieces by the cell of a coarse grid, to look near each point only.
-                let mut near: HashMap<(i32, i32), Vec<Piece>> = HashMap::new();
-                for w in &all {
-                    for pair in w.line.windows(2) {
-                        let (lo, hi) = (
-                            [pair[0][0].min(pair[1][0]), pair[0][1].min(pair[1][1])],
-                            [pair[0][0].max(pair[1][0]), pair[0][1].max(pair[1][1])],
-                        );
-                        for i in ((lo[0] - 0.1) / 0.2).floor() as i32..=((hi[0] + 0.1) / 0.2).floor() as i32 {
-                            for j in ((lo[1] - 0.1) / 0.2).floor() as i32..=((hi[1] + 0.1) / 0.2).floor() as i32 {
-                                near.entry((i, j)).or_default().push((pair[0], pair[1], w.half + VERGE));
-                            }
+                let mut a: Vec<f32> = plan.fields.iter().map(|f| area(&f.outline).abs() / HOUSE).collect();
+                a.sort_by(f32::total_cmp);
+                let (low, median, high) = (a[a.len() / 10], a[a.len() / 2], a[a.len() * 9 / 10]);
+                assert!((20.0..=100.0).contains(&median), "style {style}: the median field is {median} houses");
+                assert!(high / low > 2.5, "style {style}: fields from {low} to {high} houses (tenth to ninth tenth)");
+            });
+        }
+    }
+
+    #[test]
+    fn fields_cover_their_blocks_and_never_overlap() {
+        for style in [LOMBARD, TUSCAN] {
+            with_country(style, REACH, |c, ways, _| {
+                let plan = plan(c, ways);
+                // On a grid twice as fine as the plan's.
+                let (n, m) = (plan.land.n * 2, plan.land.m * 2);
+                let mut cover = vec![0u8; n * m];
+                for f in &plan.fields {
+                    cells_in(&rings(f), plan.low, CELL / 2.0, (n, m), |k| cover[k] = cover[k].saturating_add(1));
+                }
+                let (mut farmed, mut covered, mut twice) = (0, 0, 0);
+                for (k, times) in cover.iter().enumerate() {
+                    let (i, j) = (k % n, k / n);
+                    if *times > 1 {
+                        twice += 1;
+                    }
+                    if plan.block[(j / 2) * plan.land.n + i / 2] != 0 {
+                        farmed += 1;
+                        if *times > 0 {
+                            covered += 1;
                         }
                     }
                 }
-                let mut points = 0;
-                for f in &plan.fields {
-                    let n = f.outline.len();
-                    for k in 0..n {
-                        for t in [0.0, 0.33, 0.67] {
-                            let p = lerp(f.outline[k], f.outline[(k + 1) % n], t);
-                            let cell = ((p[0] / 0.2).floor() as i32, (p[1] / 0.2).floor() as i32);
-                            for (a, b, corridor) in near.get(&cell).into_iter().flatten() {
-                                let d = seg_dist(p, *a, *b);
-                                assert!(
-                                    d >= corridor - 1e-4,
-                                    "style {style}: a field's point {p:?} lies {d} from a way (its corridor {corridor})"
-                                );
-                            }
-                            points += 1;
+                let share = covered as f32 / farmed as f32;
+                assert!(share >= 0.95, "style {style}: {share} of the blocks' land in fields");
+                println!("style {style}: {share} covered, {twice} of {farmed} points in two fields");
+                assert!(twice as f32 <= 0.001 * farmed as f32, "style {style}: {twice} points in two fields at once");
+            });
+        }
+    }
+
+    #[test]
+    fn neighbors_share_their_borders() {
+        for style in [LOMBARD, TUSCAN] {
+            with_country(style, REACH, |c, ways, _| {
+                let plan = plan(c, ways);
+                let key = |p: P2| (p[0].to_bits(), p[1].to_bits());
+                let all = sides(&plan);
+                let set: HashSet<_> = all.iter().map(|(a, b, _)| (key(*a), key(*b))).collect();
+                let (mut beside, mut shared) = (0.0, 0.0);
+                for (a, b, f) in &all {
+                    let long = length(sub(*b, *a));
+                    if long < 1e-5 {
+                        continue;
+                    }
+                    let mid = lerp(*a, *b, 0.5);
+                    let n = turn(unit(sub(*b, *a)));
+                    // The side away from its own field: another field's land?
+                    let own = rings(&plan.fields[*f]);
+                    let out = [add(mid, mul(n, 0.006)), sub(mid, mul(n, 0.006))]
+                        .into_iter()
+                        .find(|q| own.iter().filter(|r| within(r, *q)).count() % 2 == 0);
+                    let Some(out) = out else { continue };
+                    let Some(k) = plan.land.index(out) else { continue };
+                    let other = plan.field_of[k];
+                    if other == 0 || other as usize == f + 1 {
+                        continue;
+                    }
+                    beside += long;
+                    if set.contains(&(key(*b), key(*a))) {
+                        shared += long;
+                    }
+                }
+                assert!(beside > 50.0, "style {style}: {beside} units of border between fields");
+                println!("style {style}: {shared} of {beside} units of border shared");
+                assert!(shared >= 0.99 * beside, "style {style}: {shared} of {beside} units of border shared exactly");
+            });
+        }
+    }
+
+    #[test]
+    fn no_field_lies_on_a_way_or_in_the_water() {
+        for (style, seed) in [(LOMBARD, 7), (TUSCAN, 7), (LOMBARD, 11), (TUSCAN, 23), (LOMBARD, 101), (TUSCAN, 4242)] {
+            with_seed(style, REACH, seed, |c, ways, _| {
+                let plan = plan(c, ways);
+                let all: Vec<&Way> = ways.iter().chain(&plan.added).collect();
+                // The ways' and the rivers' pieces by the cell of a coarse grid, to look near each point only.
+                let mut near: HashMap<(i32, i32), Vec<(Piece, bool)>> = HashMap::new();
+                let mut file = |a: P2, b: P2, r: f32, water: bool| {
+                    let (lo, hi) = ([a[0].min(b[0]), a[1].min(b[1])], [a[0].max(b[0]), a[1].max(b[1])]);
+                    for i in ((lo[0] - 0.1) / 0.2).floor() as i32..=((hi[0] + 0.1) / 0.2).floor() as i32 {
+                        for j in ((lo[1] - 0.1) / 0.2).floor() as i32..=((hi[1] + 0.1) / 0.2).floor() as i32 {
+                            near.entry((i, j)).or_default().push(((a, b, r), water));
                         }
+                    }
+                };
+                for w in &all {
+                    for pair in w.line.windows(2) {
+                        file(pair[0], pair[1], w.half + VERGE, false);
+                    }
+                }
+                for run in courses(c.ground, plan.low, plan.high) {
+                    for pair in run.windows(2) {
+                        file(pair[0].0, pair[1].0, pair[0].1.max(pair[1].1), true);
+                    }
+                }
+                let mut points = 0;
+                for (a, b, _) in sides(&plan) {
+                    for t in [0.0, 0.33, 0.67] {
+                        let p = lerp(a, b, t);
+                        assert!(c.ground.shore(p) >= 0.0, "style {style}: a field's point {p:?} is in a lake");
+                        let cell = ((p[0] / 0.2).floor() as i32, ((p[1] / 0.2).floor()) as i32);
+                        for ((a, b, r), water) in near.get(&cell).into_iter().flatten() {
+                            let d = seg_dist(p, *a, *b);
+                            let what = if *water { "a river's water" } else { "a way's corridor" };
+                            assert!(d >= r - 1e-4, "style {style}: a field's point {p:?} lies {d} from {what} ({r})");
+                        }
+                        points += 1;
                     }
                 }
                 assert!(points > 10_000, "{points} points of fields");
@@ -2786,63 +2575,29 @@ mod tests {
     }
 
     #[test]
-    fn fields_front_their_ways_along_them() {
+    fn fields_take_the_ways_and_the_rivers_as_their_sides() {
         for style in [LOMBARD, TUSCAN] {
             with_country(style, REACH, |c, ways, _| {
                 let plan = plan(c, ways);
-                let mut fronting = 0;
-                for f in &plan.fields {
-                    let Some(w) = f.front else { continue };
-                    let (a, b) = (f.outline[f.corners[0]], f.outline[f.corners[1]]);
-                    if length(sub(b, a)) < 0.04 {
-                        continue;
+                // How much of the fields' sides runs right on a way's verge, or a river's bank.
+                let on = |p: P2, lines: &[(P2, P2, f32)]| {
+                    lines.iter().any(|(a, b, r)| (r - 1e-4..r + 0.006).contains(&seg_dist(p, *a, *b)))
+                };
+                let (mut by_way, mut by_river) = (0.0, 0.0);
+                for (a, b, _) in sides(&plan) {
+                    let long = length(sub(b, a));
+                    let near: Vec<(P2, P2, f32)> = plan.seg_buckets.near(a).map(|id| plan.segs[id as usize]).collect();
+                    if on(a, &near) && on(b, &near) && on(lerp(a, b, 0.5), &near) {
+                        by_way += long;
                     }
-                    // The way's own chord under the front.
-                    let way = Line::new(plan.ways[w].line.clone());
-                    let under = sub(way.at(way.along(b)).0, way.at(way.along(a)).0);
-                    let off = dot(unit(sub(b, a)), unit(under)).abs().min(1.0).acos().to_degrees();
-                    assert!(off < 10.0, "style {style}: a field's front runs {off} degrees off its way's");
-                    fronting += 1;
-                }
-                assert!(fronting > 100, "style {style}: {fronting} fields front a way");
-            });
-        }
-    }
-
-    #[test]
-    fn fields_are_near_rectangles_but_never_perfect() {
-        for style in [LOMBARD, TUSCAN] {
-            with_country(style, REACH, |c, ways, _| {
-                let plan = plan(c, ways);
-                let (mut off, mut sides, mut bent) = (Vec::new(), 0, 0);
-                for f in &plan.fields {
-                    let n = f.outline.len();
-                    for (i, &k) in f.corners.iter().enumerate() {
-                        let p = f.outline[k];
-                        let (before, after) = (f.outline[(k + n - 1) % n], f.outline[(k + 1) % n]);
-                        let angle = dot(unit(sub(before, p)), unit(sub(after, p))).clamp(-1.0, 1.0).acos().to_degrees();
-                        off.push(angle - 90.0);
-                        // Its side to the next corner: bent somewhere along it?
-                        let next = f.corners[(i + 1) % 4];
-                        let side: Vec<P2> = if next > k {
-                            f.outline[k..=next].to_vec()
-                        } else {
-                            f.outline[k..].iter().chain(&f.outline[..=next]).copied().collect()
-                        };
-                        let (a, b) = (side[0], side[side.len() - 1]);
-                        sides += 1;
-                        if side.iter().any(|q| seg_dist(*q, a, b) > 2e-4) {
-                            bent += 1;
-                        }
+                    let near: Vec<(P2, P2, f32)> =
+                        plan.river_buckets.near(a).map(|id| plan.rivers[id as usize]).collect();
+                    if on(a, &near) && on(b, &near) {
+                        by_river += long;
                     }
                 }
-                let spread = (off.iter().map(|d| d * d).sum::<f32>() / off.len() as f32).sqrt();
-                let mut sizes: Vec<f32> = off.iter().map(|d| d.abs()).collect();
-                sizes.sort_by(f32::total_cmp);
-                let typical = sizes[sizes.len() / 2];
-                assert!(spread >= 1.5, "style {style}: the corners spread {spread} degrees about square");
-                assert!(typical < 10.0, "style {style}: the typical corner is {typical} degrees off square");
-                assert!(bent as f32 > 0.5 * sides as f32, "style {style}: {bent} of {sides} sides bend");
+                assert!(by_way > 40.0, "style {style}: {by_way} units of field sides on a way's verge");
+                assert!(by_river > 4.0, "style {style}: {by_river} units of field sides on a river's bank");
             });
         }
     }
@@ -2860,21 +2615,28 @@ mod tests {
                 let end = t.line[t.line.len() - 1];
                 let on = ways.iter().map(|w| away(&w.line, end)).fold(f32::MAX, f32::min);
                 assert!(on < 0.02, "a track ends {on} from the nearest way");
-                let near = plan.fields.iter().filter(|p| length(sub(centroid(&p.outline), f.yard)) < 0.7).count();
-                assert!(near >= 3, "a farm with {near} fields about it");
+                let near = plan.fields.iter().filter(|p| length(sub(centroid(&p.outline), f.yard)) < 1.0).count();
+                assert!(near >= 2, "a farm with {near} fields about it");
             }
         });
     }
 
     #[test]
-    fn no_hole_the_size_of_a_holding_is_left_in_the_farmed_land() {
+    fn borders_carry_hedges_and_field_paths() {
         for style in [LOMBARD, TUSCAN] {
             with_country(style, REACH, |c, ways, _| {
                 let plan = plan(c, ways);
-                assert!(plan.filled > 50, "style {style}: {} fields laid in the holes", plan.filled);
-                let holes = plan.hole_cells(&plan.free_cells());
-                let greatest = holes.iter().map(|h| h.len() as f32 * CELL * CELL).fold(0.0, f32::max);
-                assert!(greatest < 0.15, "style {style}: a hole of {greatest} square units is left");
+                let paths = plan.added.iter().filter(|w| w.rank == SENTIERO).count();
+                let hedges = plan.hedges.iter().filter(|h| !h.bank).count();
+                let banks = plan.hedges.iter().filter(|h| h.bank).count();
+                assert!(paths >= 3, "style {style}: {paths} field paths");
+                assert!(hedges >= 20, "style {style}: {hedges} hedges");
+                assert!(banks >= 4, "style {style}: {banks} stretches of a river's bank");
+                // Every field path begins on a way.
+                for w in plan.added.iter().filter(|w| w.rank == SENTIERO) {
+                    let on = ways.iter().map(|x| away(&x.line, w.line[0])).fold(f32::MAX, f32::min);
+                    assert!(on < 0.02, "style {style}: a field path begins {on} from a way");
+                }
             });
         }
     }
@@ -2904,41 +2666,42 @@ mod tests {
                 let plan = plan(c, ways);
                 let mut r: Vec<f32> = plan.fields.iter().map(|f| aspect(&f.outline)).collect();
                 r.sort_by(f32::total_cmp);
-                let mut bins = [0usize; 8];
+                let mut bins = [0usize; 10];
                 for x in &r {
-                    bins[(((x - 1.0) / 0.25) as usize).min(7)] += 1;
+                    bins[(((x - 1.0) / 0.25) as usize).min(9)] += 1;
                 }
-                let fronting = plan.fields.iter().filter(|f| f.front.is_some()).count();
+                let mut a: Vec<f32> = plan.fields.iter().map(|f| area(&f.outline).abs() / HOUSE).collect();
+                a.sort_by(f32::total_cmp);
+                let q = |x: f32| a[((a.len() - 1) as f32 * x) as usize];
+                let holed = plan.fields.iter().filter(|f| !f.holes.is_empty()).count();
                 println!(
-                    "style {style}: {} fields ({fronting} on ways), median {}, bins of 0.25 from 1: {bins:?}, dropped {:?}, {} in holes",
+                    "style {style}: {} fields ({holed} with holes), proportion median {}, bins of 0.25 from 1: {bins:?}",
                     r.len(),
-                    r[r.len() / 2],
-                    plan.dropped,
-                    plan.filled
+                    r[r.len() / 2]
                 );
-                let holes = plan.hole_cells(&plan.free_cells());
-                let mut sizes: Vec<f32> = holes.iter().map(|h| h.len() as f32 * CELL * CELL).collect();
-                sizes.sort_by(|a, b| b.total_cmp(a));
                 println!(
-                    "  holes left: {} of {} square units, the greatest {:?}",
-                    sizes.len(),
-                    sizes.iter().sum::<f32>(),
-                    &sizes[..sizes.len().min(8)]
+                    "  areas in houses: tenth {} quarter {} median {} three quarters {} ninth tenth {}, least {} most {}",
+                    q(0.1),
+                    q(0.25),
+                    q(0.5),
+                    q(0.75),
+                    q(0.9),
+                    a[0],
+                    a[a.len() - 1]
                 );
-                for laid in 0..3 {
-                    let mut r: Vec<f32> =
-                        plan.fields.iter().filter(|f| f.laid == laid).map(|f| aspect(&f.outline)).collect();
-                    if r.is_empty() {
-                        continue;
-                    }
-                    r.sort_by(f32::total_cmp);
-                    let squat = r.iter().filter(|x| **x < 1.25).count();
-                    println!("  laid {laid}: {} fields, median {}, below 1.25: {squat}", r.len(), r[r.len() / 2]);
-                }
+                let blocks = plan.block.iter().filter(|b| **b != 0).count();
+                let fielded = plan.block.iter().zip(&plan.field_of).filter(|(b, f)| **b != 0 && **f != 0).count();
+                let sane = r.iter().filter(|x| (1.0..=3.05).contains(*x)).count();
+                println!(
+                    "  {} of the blocks' cells in fields, {} of the fields' proportions within 1 to 3.05",
+                    fielded as f32 / blocks as f32,
+                    sane as f32 / r.len() as f32
+                );
+                let paths = plan.added.iter().filter(|w| w.rank == SENTIERO).count();
+                println!("  {} hedges, {paths} field paths, {} trees", plan.hedges.len(), plan.trees.len());
             });
         }
     }
-
     /// Times the country of a town as great as Milan and of a small one, and counts their triangles.
     #[test]
     #[ignore]
@@ -3049,8 +2812,8 @@ mod tests {
         }
     }
 
-    /// Writes plan views of the test's country (fields in their tints over the plain, the ways by rank,
-    /// farmsteads, tracks and trees) as PPM to $PLAN_VIEW (or the temp dir).
+    /// Writes plan views of the test's country (fields over the plain, their hedges, the ways by rank, farmsteads,
+    /// tracks and trees) as PPM to $PLAN_VIEW (or the temp dir).
     #[test]
     #[ignore]
     fn plan_view() {
@@ -3060,8 +2823,9 @@ mod tests {
                 let started = std::time::Instant::now();
                 let plan = plan(c, ways);
                 println!(
-                    "{name}: {} fields, {} farms, {} trees, {} tracks and paths in {:?}",
+                    "{name}: {} fields, {} hedges, {} farms, {} trees, {} tracks and paths in {:?}",
                     plan.fields.len(),
+                    plan.hedges.len(),
                     plan.farms.len(),
                     plan.trees.len(),
                     plan.added.len(),
@@ -3071,10 +2835,14 @@ mod tests {
                 std::fs::write(dir.join(format!("{name}.ppm")), whole).unwrap();
                 let close = render(c, &plan, scene, (add(c.heart, [-2.6, -2.0]), 1.8, 400.0));
                 std::fs::write(dir.join(format!("{name}-close.ppm")), close).unwrap();
+                let deep = render(c, &plan, scene, (add(c.heart, [2.4, 0.9]), 1.1, 650.0));
+                std::fs::write(dir.join(format!("{name}-deep.ppm")), deep).unwrap();
                 let hill = render(c, &plan, scene, (add(c.heart, [2.6, -2.9]), 1.8, 400.0));
                 std::fs::write(dir.join(format!("{name}-slope.ppm")), hill).unwrap();
                 let bank = render(c, &plan, scene, (add(c.heart, [1.6, 2.9]), 1.6, 450.0));
                 std::fs::write(dir.join(format!("{name}-bank.ppm")), bank).unwrap();
+                let mid = render(c, &plan, scene, (add(c.heart, [-0.5, 1.5]), 3.6, 200.0));
+                std::fs::write(dir.join(format!("{name}-mid.ppm")), mid).unwrap();
             });
         }
     }
@@ -3090,6 +2858,7 @@ mod tests {
         let reference = [REFERENCE.0, REFERENCE.1, REFERENCE.2];
         let mut plain = vec![[0.0f32; 3]; size * size];
         let mut px = vec![[0.0f32; 3]; size * size];
+        let mut lights = vec![1.0f32; size * size];
         for k in 0..size * size {
             let p = at(k);
             let e = 0.05;
@@ -3103,13 +2872,18 @@ mod tests {
             let near_line = (h / 40.0 - (h / 40.0).round()).abs() * 40.0
                 / (0.5 * (hx.abs() + hy.abs()) / (2.0 * e) * cell).max(1e-3);
             let light = if near_line < 0.6 && h > 70.0 { light * 0.86 } else { light };
+            lights[k] = light;
             let mottle = 0.88 + 0.2 * smooth2(p[0] * 0.8, p[1] * 0.8, 3) + 0.06 * smooth2(p[0] * 5.0, p[1] * 5.0, 4);
             let wild = 1.0 - 0.12 * smoothstep(0.1, -0.4, plan.farmed.sample(p));
-            let base = [0.5 * mottle * light * wild, 0.5 * mottle * light, 0.3 * mottle * light * wild];
+            let base = [
+                reference[0] * 1.25 * mottle * light * wild,
+                reference[1] * 1.25 * mottle * light,
+                reference[2] * 1.25 * mottle * light * wild,
+            ];
             plain[k] = base;
             px[k] = if g.shore(p) < 0.0
                 || g.river(p)
-                    && plan.land.get(p) == Some(WATER)
+                    && plan.land.get(p) == Some(RIVER)
                     && g.wet.is_some_and(|w| w.off_course(g.real(p), 0.2) < 0.018 + 0.004)
             {
                 [0.24, 0.37, 0.42]
@@ -3117,60 +2891,61 @@ mod tests {
                 base
             };
         }
-        let fill = |px: &mut Vec<[f32; 3]>, shape: &[P2], f: &dyn Fn(P2, [f32; 3]) -> [f32; 3]| {
-            cells_in(shape, low, cell, (size, size), |k| px[k] = f(at(k), px[k]));
+        let fill = |px: &mut Vec<[f32; 3]>, rings: &[&[P2]], f: &dyn Fn(P2, [f32; 3]) -> [f32; 3]| {
+            cells_in(rings, low, cell, (size, size), |k| px[k] = f(at(k), px[k]));
         };
         // The town's ground and what it built.
-        fill(&mut px, &ngon(c.heart, 1.15, 24, 0.0), &|_, _| [0.62, 0.55, 0.45]);
-        fill(&mut px, &ngon(scene.village, 0.62, 12, 0.0), &|_, b| [b[0] * 1.15, b[1] * 1.08, b[2] * 1.2]);
-        fill(&mut px, &scene.villa, &|_, _| [0.55, 0.6, 0.38]);
-        // The fields, each its crop's color over the plain under it (as REFERENCE is to it), its furrows or rows faintly.
+        fill(&mut px, &[&ngon(c.heart, 1.15, 24, 0.0)], &|_, _| [0.62, 0.55, 0.45]);
+        fill(&mut px, &[&ngon(scene.village, 0.62, 12, 0.0)], &|_, b| [b[0] * 1.15, b[1] * 1.08, b[2] * 1.2]);
+        fill(&mut px, &[&scene.villa], &|_, _| [0.55, 0.6, 0.38]);
+        // The fields as city_ground.gdshader draws them: each its crop's color, pulled a little toward the plain
+        // under it, the whole field easing into the plain where the farmland thins; its furrows or rows faintly.
         for f in &plan.fields {
-            let tint = [f.color.0 / reference[0], f.color.1 / reference[1], f.color.2 / reference[2]];
             let kind = f.crop.look().1;
             let (s, k) = f.furrows.sin_cos();
-            let shown = f.shown;
-            fill(&mut px, &f.outline, &|p, _| {
+            let color = [f.color.0, f.color.1, f.color.2];
+            fill(&mut px, &rings(f), &|p, _| {
                 let k0 = ((p[0] - low[0]) * scale) as usize + ((p[1] - low[1]) * scale) as usize * size;
-                let under = plain[k0.min(plain.len() - 1)];
+                let k0 = k0.min(plain.len() - 1);
+                let under = plain[k0];
+                let deep = f.deep;
                 let u = (p[0] * k + p[1] * s) / 0.028;
                 let stripe = if kind == SOWN {
-                    1.0 + 0.05 * (u * TAU).sin()
+                    1.0 + 0.03 * (u * TAU).sin()
                 } else if kind == VINES {
                     if (u * 0.5).fract() < 0.4 { 0.8 } else { 1.0 }
                 } else {
                     1.0
                 };
+                let (tone, show) = (smoothstep(0.1, 1.0, deep), smoothstep(0.0, 0.45, deep));
                 let mut out = [0.0; 3];
                 for i in 0..3 {
-                    let tinted = under[i] * tint[i] * stripe;
-                    out[i] = under[i] + (tinted - under[i]) * shown;
+                    let crop = color[i] * (under[i] / (1.25 * reference[i])).powf(0.3) * lights[k0] * stripe;
+                    let looks = under[i] + (crop - under[i]) * tone;
+                    out[i] = under[i] + (looks - under[i]) * show;
                 }
                 out
             });
-            // Its edge a little worn.
-            let n = f.outline.len();
-            for e in 0..n {
-                let (a, b) = (f.outline[e], f.outline[(e + 1) % n]);
-                let steps = (length(sub(b, a)) * scale * 2.0) as usize + 1;
-                for t in 0..=steps {
-                    let p = lerp(a, b, t as f32 / steps as f32);
-                    let (i, j) = (((p[0] - low[0]) * scale) as i64, ((p[1] - low[1]) * scale) as i64);
-                    if i >= 0 && j >= 0 && (i as usize) < size && (j as usize) < size {
-                        let q = &mut px[j as usize * size + i as usize];
-                        *q = [q[0] * (1.0 - 0.1 * shown), q[1] * (1.0 - 0.1 * shown), q[2] * (1.0 - 0.1 * shown)];
-                    }
-                }
+        }
+        // The hedges and the banks.
+        for h in &plan.hedges {
+            let color = if h.bank { [0.22, 0.32, 0.15] } else { [0.19, 0.27, 0.12] };
+            for quad in hedge_quads(h) {
+                fill(&mut px, &[&quad], &|p, b| {
+                    let k0 = (((p[0] - low[0]) * scale) as usize + ((p[1] - low[1]) * scale) as usize * size)
+                        .min(plain.len() - 1);
+                    let m = 0.85 + 0.3 * smooth2(p[0] * 40.0, p[1] * 40.0, 5);
+                    [0, 1, 2].map(|i| b[i] + (color[i] * m * lights[k0] - b[i]) * h.shows)
+                });
             }
         }
-        // With $PLAN_HOLES, the holes left, in red.
+        // With $PLAN_HOLES, the blocks' cells left out of every field, in red.
         if std::env::var("PLAN_HOLES").is_ok() {
-            let free = plan.free_cells();
-            for cells in plan.hole_cells(&free) {
-                for k in cells {
-                    let q = plan.owner.point(k);
+            for k in 0..plan.block.len() {
+                if plan.block[k] != 0 && plan.field_of[k] == 0 {
+                    let q = plan.land.point(k);
                     let sq = [sub(q, [0.01, 0.01]), add(q, [0.01, -0.01]), add(q, [0.01, 0.01]), add(q, [-0.01, 0.01])];
-                    fill(&mut px, &sq, &|_, b| [b[0] * 0.5 + 0.45, b[1] * 0.5, b[2] * 0.5]);
+                    fill(&mut px, &[&sq], &|_, b| [b[0] * 0.5 + 0.45, b[1] * 0.5, b[2] * 0.5]);
                 }
             }
         }
@@ -3183,6 +2958,9 @@ mod tests {
                     [pair[0][0].min(pair[1][0]) - r, pair[0][1].min(pair[1][1]) - r],
                     [pair[0][0].max(pair[1][0]) + r, pair[0][1].max(pair[1][1]) + r],
                 );
+                if lo[0] > low[0] + 2.0 * half || lo[1] > low[1] + 2.0 * half || hi[0] < low[0] || hi[1] < low[1] {
+                    continue;
+                }
                 let (i0, i1) = (
                     ((lo[0] - low[0]) * scale).max(0.0) as usize,
                     (((hi[0] - low[0]) * scale).max(0.0) as usize).min(size - 1),
@@ -3191,9 +2969,6 @@ mod tests {
                     ((lo[1] - low[1]) * scale).max(0.0) as usize,
                     (((hi[1] - low[1]) * scale).max(0.0) as usize).min(size - 1),
                 );
-                if lo[0] > low[0] + 2.0 * half || lo[1] > low[1] + 2.0 * half || hi[0] < low[0] || hi[1] < low[1] {
-                    continue;
-                }
                 for j in j0..=j1 {
                     for i in i0..=i1 {
                         let k = j * size + i;
@@ -3210,18 +2985,18 @@ mod tests {
         }
         // Houses, farmsteads (their yards and buildings).
         for h in &scene.houses {
-            fill(&mut px, h, &|_, _| [0.66, 0.36, 0.27]);
+            fill(&mut px, &[h], &|_, _| [0.66, 0.36, 0.27]);
         }
         for f in &plan.farms {
             let (wide, deep) = if f.great { (0.32, 0.26) } else { (0.2, 0.2) };
-            fill(&mut px, &framed(f.at, f.way, f.back, (0.0, wide), (0.0, deep)), &|_, _| [0.66, 0.58, 0.45]);
+            fill(&mut px, &[&framed(f.at, f.way, f.back, (0.0, wide), (0.0, deep))], &|_, _| [0.66, 0.58, 0.45]);
             let rows: &[Span] = if f.great {
                 &[((0.02, 0.3), (0.19, 0.25)), ((0.02, 0.3), (0.01, 0.08)), ((0.245, 0.3), (0.08, 0.19))]
             } else {
                 &[((0.02, 0.14), (0.1, 0.172)), ((0.14, 0.205), (0.104, 0.166))]
             };
             for (u, v) in rows {
-                fill(&mut px, &framed(f.at, f.way, f.back, *u, *v), &|_, _| [0.68, 0.34, 0.24]);
+                fill(&mut px, &[&framed(f.at, f.way, f.back, *u, *v)], &|_, _| [0.68, 0.34, 0.24]);
             }
         }
         // The trees, their crowns and a little shadow.
@@ -3238,10 +3013,10 @@ mod tests {
                 _ => [0.24, 0.33, 0.15],
             };
             let tone = 0.85 + 0.3 * t.tone;
-            fill(&mut px, &ngon(add(t.at, [0.4 * r, 0.4 * r]), r, 8, 0.0), &|_, q| {
+            fill(&mut px, &[&ngon(add(t.at, [0.4 * r, 0.4 * r]), r, 8, 0.0)], &|_, q| {
                 [q[0] * 0.7, q[1] * 0.7, q[2] * 0.7]
             });
-            fill(&mut px, &ngon(t.at, r, 8, t.tone), &|p, _| {
+            fill(&mut px, &[&ngon(t.at, r, 8, t.tone)], &|p, _| {
                 let lit = 1.0 + 0.25 * dot(unit(sub(p, t.at)), [-0.6, -0.8]);
                 [green[0] * tone * lit, green[1] * tone * lit, green[2] * tone * lit]
             });

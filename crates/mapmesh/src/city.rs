@@ -731,6 +731,66 @@ impl Geometry {
         }
     }
 
+    /// A field on `rings` (its outline, then its holes: a farmstead's yard it lies round), of any shape, cut into
+    /// triangles: each point knows how far it is from the field's edge and how much of it shows; its furrows run at
+    /// `angle`. A triangle reaching well into the field is split at its middle, so the distance from the edge
+    /// reaches in.
+    fn plot(&mut self, rings: &[&[P2]], shows: impl Fn(P2) -> f32, angle: f32, color: Rgb, kind: f32) {
+        let (sin, cos) = angle.sin_cos();
+        let uv = |p: P2| [(p[0] * cos + p[1] * sin) / FURROW, (p[1] * cos - p[0] * sin) / FURROW];
+        let mut points: Vec<P2> = Vec::new();
+        let mut holes: Vec<u32> = Vec::new();
+        for (k, ring) in rings.iter().enumerate() {
+            if k > 0 {
+                holes.push(points.len() as u32);
+            }
+            points.extend_from_slice(ring);
+        }
+        if points.len() < 3 {
+            return;
+        }
+        let mut triangles: Vec<u32> = Vec::new();
+        earcut::Earcut::new().earcut(points.iter().copied(), &holes, &mut triangles);
+        let edge = |p: P2| {
+            let mut best = f32::MAX;
+            for ring in rings {
+                for k in 0..ring.len() {
+                    let (a, b) = (ring[k], ring[(k + 1) % ring.len()]);
+                    let ab = sub(b, a);
+                    let t = (dot(sub(p, a), ab) / dot(ab, ab).max(1e-12)).clamp(0.0, 1.0);
+                    best = best.min(length(sub(p, add(a, mul(ab, t)))));
+                }
+            }
+            best
+        };
+        let first = self.positions.len() as u32;
+        let vertex = |g: &mut Self, p: P2, from_edge: f32| {
+            g.positions.push(up(p, 0.0));
+            g.normals.push([0.0, 1.0, 0.0]);
+            g.colors.push([color[0], color[1], color[2], PLOT]);
+            g.uvs.push(uv(p));
+            g.feet.push([from_edge, 0.0, shows(p), kind]);
+        };
+        for p in &points {
+            vertex(self, *p, 0.0);
+        }
+        let mut next = first + points.len() as u32;
+        for t in triangles.as_chunks::<3>().0 {
+            let [a, b, c] = *t;
+            let mid = mul(add(add(points[a as usize], points[b as usize]), points[c as usize]), 1.0 / 3.0);
+            let from_edge = edge(mid);
+            if from_edge > 0.02 {
+                vertex(self, mid, from_edge);
+                for (p, q) in [(a, b), (b, c), (c, a)] {
+                    self.indices.extend([first + p, first + q, next]);
+                }
+                next += 1;
+            } else {
+                self.indices.extend([first + a, first + b, first + c]);
+            }
+        }
+    }
+
     /// Its vertices from `from` on stand on the ground under each (a wall that follows the lie of the land), not
     /// level on their piece's foot.
     fn following(&mut self, from: usize) {
