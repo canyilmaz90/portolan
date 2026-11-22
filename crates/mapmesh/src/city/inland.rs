@@ -2164,10 +2164,10 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                 continue;
             }
             let (kind, crop) = rng.pick(&[
-                (VINES, (0.53, 0.47, 0.32)),
-                (VINES, (0.5, 0.46, 0.3)),
-                (MEADOW, (0.44, 0.5, 0.28)),
-                (SOWN, (0.55, 0.52, 0.32)),
+                (VINES, (0.55, 0.46, 0.35)),
+                (VINES, (0.52, 0.44, 0.33)),
+                (MEADOW, (0.33, 0.4, 0.25)),
+                (SOWN, (0.5, 0.46, 0.34)),
             ]);
             let lie = unit(sub(quad[1], quad[0]));
             soil.field(
@@ -2583,10 +2583,10 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                 let u0 = -long / 2.0 + long * s as f32 / strips as f32;
                 let strip = framed(p, way, across, (u0, u0 + long / strips as f32), (-wide / 2.0, wide / 2.0));
                 let (kind, crop) = rng.pick(&[
-                    (SOWN, (0.5, 0.55, 0.3)),
-                    (SOWN, (0.57, 0.49, 0.34)),
-                    (VINES, (0.53, 0.47, 0.32)),
-                    (MEADOW, (0.44, 0.5, 0.28)),
+                    (SOWN, (0.31, 0.39, 0.2)),
+                    (SOWN, (0.5, 0.41, 0.32)),
+                    (VINES, (0.55, 0.46, 0.35)),
+                    (MEADOW, (0.33, 0.4, 0.25)),
                 ]);
                 let tone = shade(rgb_of(crop), rng.range(0.9, 1.08));
                 soil.field(middle(&strip), &strip, |_| 1.0, way[1].atan2(way[0]), tone, kind);

@@ -30,8 +30,9 @@
 //!   between them, ending raggedly, its last fields broken by meadow, scrub and copses.
 //! - **Crops by farm and place:** wheat ripe and green, barley, stubble, fallow, ploughland, meadows and vines; the
 //!   plain's water meadows by its rivers; olives on the slopes of Tuscany and the south, none in the Po plain; more
-//!   pasture and coppice toward the margins and on the steep ground. Each field's color is a tint of the plain's
-//!   own (city_ground.gdshader divides it by FIELD_REFERENCE, a color equal to REFERENCE shows as the plain).
+//!   pasture and coppice toward the margins and on the steep ground. Each field's color is its crop's own, as it
+//!   looks over the Po plain (measured from a satellite photograph of farmland: city_ground.gdshader pulls it a
+//!   little toward the plain under it, against PLAIN_LOOK, and eases it into the plain where the farmland thins).
 //! - **Trees:** rows of pollards with their vines along some fields' long sides in the plain (the piantata, a tree
 //!   every 30 metres or so, never in a perfect line), rows along some ways and ditches, willows and poplars by the
 //!   water, clumps at field corners and on what is left; never on a way.
@@ -113,12 +114,13 @@ const HILL_AREA: f32 = 0.035;
 const AREA_SPREAD: f32 = 0.5;
 const LEAST_AREA: f32 = 0.012;
 
-/// The color a field's tint is measured from (city_ground.gdshader's FIELD_REFERENCE): a field this color shows as
-/// the plain around it. (Only the tests read it: the crops' colors are given about it.)
+/// The plain the crops' colors are set against (city_ground.gdshader's PLAIN_LOOK): the Po plain's open ground as
+/// the terrain draws it, lit flat. A field is its crop's color over that plain, a little more or less where the
+/// plain is lighter or darker, warmer or greener. (Only the tests read it.)
 #[cfg(test)]
-const REFERENCE: (f32, f32, f32) = (0.6, 0.55, 0.36);
+const REFERENCE: (f32, f32, f32) = (0.37, 0.39, 0.235);
 
-/// What grows on a field, and its color (as it looks; about REFERENCE, within a quarter each way).
+/// What grows on a field, and its color (as it looks over REFERENCE's plain, lit flat).
 #[derive(Clone, Copy, Debug, PartialEq)]
 enum Crop {
     Wheat,
@@ -150,25 +152,45 @@ impl Crop {
     ];
 
     /// Its color and its kind (city_ground.gdshader's mark: furrows, grass, rows of vines, olive crowns).
+    ///
+    /// The colors are a satellite photograph of Mediterranean farmland in early summer (the user's, 22 November),
+    /// measured: k-means over 170 fields' interiors (roads, buildings, crowns and hedges masked) gives about half the
+    /// land green and half straw and earth, in nine clusters (sRGB): pale straw c8aa90 (21% of the fields), light tan
+    /// bc9f88 (9%), grey tan a3937e (8%), mid earth 987e6e (7%), dark earth 897265 (4%); pale green 64806b (6%), mid
+    /// 50695e (7%), rich 3e574f (23%), darkest 2e4845 (16%). Each field is even inside (its light's spread 0.025),
+    /// neighbours differ by 0.165 in light (median) and one in two in kind. Taken here with the photograph's blue
+    /// cast out (its tans pink, its greens teal: blue x0.78, red x1.04 in linear), its light set to the plain's
+    /// (x0.85), the greens' hue turned from teal to the grass's, the ripe corn's to straw-gold.
     fn look(self) -> ((f32, f32, f32), f32) {
         match self {
-            // Ripe wheat, golden; the young corn (wheat, barley, millet) green; barley paler; the stubble after the
-            // harvest; fallow, the plain's own; fresh ploughland, darker and browner.
-            // (Over the olive plain, a field's hue is twice its color's off REFERENCE: wheat a little warmer and
-            // well less blue, paler by the most a tint gives, reads straw-gold, not rust.)
-            Crop::Wheat => ((0.684, 0.612, 0.374), SOWN),
-            Crop::Green => ((0.56, 0.58, 0.33), SOWN),
-            Crop::Barley => ((0.69, 0.63, 0.38), SOWN),
-            Crop::Stubble => ((0.66, 0.59, 0.4), SOWN),
-            Crop::Fallow => ((0.6, 0.56, 0.36), MEADOW),
-            Crop::Ploughed => ((0.52, 0.44, 0.27), SOWN),
-            // Hay meadows; the plain's water meadows (the marcite), greener; rough pasture.
-            Crop::Meadow => ((0.52, 0.56, 0.32), MEADOW),
-            Crop::WaterMeadow => ((0.48, 0.56, 0.31), MEADOW),
-            Crop::Pasture => ((0.57, 0.56, 0.35), MEADOW),
+            // Ripe wheat, straw-gold; the young corn (wheat, barley, millet) rich green; barley paler; the stubble
+            // after the harvest, pale tan; fallow, grey tan with its weeds; ploughland, mid earth.
+            Crop::Wheat => ((0.706, 0.591, 0.376), SOWN),
+            Crop::Green => ((0.184, 0.285, 0.164), SOWN),
+            Crop::Barley => ((0.709, 0.626, 0.434), SOWN),
+            Crop::Stubble => ((0.708, 0.585, 0.434), SOWN),
+            Crop::Fallow => ((0.558, 0.496, 0.372), MEADOW),
+            Crop::Ploughed => ((0.511, 0.405, 0.3), SOWN),
+            // Hay meadows, pale green; the plain's water meadows (the marcite), deep; rough pasture, olive.
+            Crop::Meadow => ((0.297, 0.405, 0.243), MEADOW),
+            Crop::WaterMeadow => ((0.213, 0.337, 0.194), MEADOW),
+            Crop::Pasture => ((0.372, 0.421, 0.275), MEADOW),
             // Vines in rows over their earth; an olive grove's dry grass (its trees stand on it).
-            Crop::Vines => ((0.53, 0.48, 0.32), VINES),
-            Crop::Olives => ((0.63, 0.58, 0.39), MEADOW),
+            Crop::Vines => ((0.593, 0.486, 0.364), VINES),
+            Crop::Olives => ((0.544, 0.499, 0.378), MEADOW),
+        }
+    }
+
+    /// How far a field's light strays from its crop's, each way (as the photograph's clusters spread): ploughland
+    /// from dark earth to light tan, the young corn from the darkest green to mid, the rest less.
+    fn spread(self) -> (f32, f32) {
+        match self {
+            Crop::Wheat | Crop::Barley => (0.94, 1.06),
+            Crop::Stubble => (0.88, 1.07),
+            Crop::Ploughed => (0.86, 1.18),
+            Crop::Green => (0.8, 1.14),
+            Crop::WaterMeadow => (0.86, 1.1),
+            _ => (0.9, 1.1),
         }
     }
 }
@@ -1790,8 +1812,9 @@ impl Plan<'_, '_> {
             self.crop(mid, lot, rng)
         };
         let (look, _) = crop.look();
-        let tone = rng.range(0.95, 1.05);
-        let hue = rng.range(-0.02, 0.02);
+        let (least, most) = crop.spread();
+        let tone = rng.range(least, most);
+        let hue = rng.range(-0.03, 0.03);
         let color = (look.0 * tone * (1.0 + hue), look.1 * tone, look.2 * tone * (1.0 - hue));
         // Its furrows run its length.
         let (a, b) = (outline[corners[0]], outline[corners[1]]);
@@ -2485,7 +2508,10 @@ fn draw(c: &Country, plan: &Plan, fields: &mut Geometry, standing: &mut Geometry
     for plot in &plan.fields {
         let color = rgb_of(plot.color);
         let kind = plot.crop.look().1;
-        fields.field(centroid(&plot.outline), &plot.outline, |_| plot.shown, plot.furrows, color, kind);
+        // How deep in the farmed land each corner lies (city_ground.gdshader fades a field in by it, and its color
+        // into the plain's over a wider belt), so the patchwork melts into the plain at its edge.
+        let deep = |p: P2| smoothstep(0.1, 0.8, plan.farmed.sample(p));
+        fields.field(centroid(&plot.outline), &plot.outline, deep, plot.furrows, color, kind);
     }
     for f in &plan.farms {
         let mut rng = Rng(mix(f.seed ^ c.seed));
@@ -3098,7 +3124,7 @@ mod tests {
         fill(&mut px, &ngon(c.heart, 1.15, 24, 0.0), &|_, _| [0.62, 0.55, 0.45]);
         fill(&mut px, &ngon(scene.village, 0.62, 12, 0.0), &|_, b| [b[0] * 1.15, b[1] * 1.08, b[2] * 1.2]);
         fill(&mut px, &scene.villa, &|_, _| [0.55, 0.6, 0.38]);
-        // The fields, each a tint of the plain under it, its furrows or rows faintly.
+        // The fields, each its crop's color over the plain under it (as REFERENCE is to it), its furrows or rows faintly.
         for f in &plan.fields {
             let tint = [f.color.0 / reference[0], f.color.1 / reference[1], f.color.2 / reference[2]];
             let kind = f.crop.look().1;

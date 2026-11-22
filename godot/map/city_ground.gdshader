@@ -5,8 +5,9 @@
 // (CUSTOM0.z: the farmed land's edges fade into the wild) and its mark (CUSTOM0.w: a field sown, meadow or vines (an olive grove's trees stand);
 // how green the town's earth is; paving of stone or of brick). Each kind takes its grain from a photograph of the
 // real thing (`surfaces`: the city's, shared with city.gdshader), tinted by the face's color. A field's color is
-// the land's own (land_color.gdshaderinc, as the terrain draws it) tinted by its crop, and goes to the land's where the
-// farmland thins, so fields fade into the plain around them. Laid on the terrain's
+// its crop's own (from a photograph of farmland), pulled a little toward the land under it (land_color.gdshaderinc,
+// as the terrain draws it), and goes to the land's where the farmland thins, so fields fade into the plain around
+// them. Laid on the terrain's
 // ground and lit as it is; the ground never hides it, and what stands keeps it off through the stencil.
 shader_type spatial;
 render_mode unshaded, cull_disabled, fog_disabled, depth_test_disabled, blend_mix;
@@ -37,8 +38,13 @@ varying float way_px;
 varying float map_px;
 
 const vec3 SUN = vec3(-0.55, 0.68, -0.48);
-// About the mean of the crops' colors (crates/mapmesh's fields): a field's color over this is its tint of the plain.
-const vec3 FIELD_REFERENCE = vec3(0.6, 0.55, 0.36);
+// The plain the crops' colors are set against (crates/mapmesh's country REFERENCE): the Po plain's open ground as it
+// looks lit flat. Where the plain is lighter or darker, warmer or greener than this, its fields are a little
+// (PLAIN_PULL, in proportion) too, so the farmland keeps its region's cast.
+const vec3 PLAIN_LOOK = vec3(0.37, 0.39, 0.235);
+const float PLAIN_PULL = 0.35;
+// land_light() on level ground.
+const float FLAT_LIGHT = 0.865;
 
 // A surface's grain at this point, around 1.
 vec3 grain(float layer, float size) {
@@ -104,35 +110,34 @@ void fragment() {
 		color *= 0.94 + 0.12 * broad.r;
 	} else if (material == 2) {
 		// A field: sown in furrows, a meadow (an olive grove's too, its trees standing on it) or rows of vines. No hedge: it ends where its
-		// neighbor's color begins, a little worn along the edge.
-		// Its color is the plain's, as the terrain draws it (its grain, its light, its haze), tinted by its crop: ripe
-		// wheat paler and golden, young crops and meadow greener, plough browner and darker, by up to a fifth of the
-		// light and in hue, the mean the plain's. The tint goes to nothing where the farmland thins, so the field
-		// melts into the land round it; with no tint it is the plain.
-		// (Its color comes linear, as every color the town gives; FIELD_REFERENCE and the crops' colors are
-		// reckoned as they look.)
-		vec3 ratio = clamp(pow(color, vec3(1.0 / 2.2)) / FIELD_REFERENCE, vec3(0.5), vec3(1.8));
-		float light_ratio = dot(ratio, vec3(0.2126, 0.7152, 0.0722));
-		vec3 hue = 1.0 + 2.3 * (ratio / light_ratio - 1.0);
-		vec3 tint = hue * (1.0 + clamp(1.9 * (light_ratio - 1.0), -0.21, 0.21));
-		// (Only the last of the fading fields lose their tint: the rest already fade by their alpha.)
-		color = land_ground(map_xz, footprint) * mix(vec3(1.0), tint, smoothstep(0.1, 0.6, mark.z));
+		// neighbor's color begins.
+		// Its color is its crop's (as it looks over PLAIN_LOOK lit flat: straw-gold, tan, earth light to dark, pale
+		// to deep green), pulled a little toward the plain under it, then lit, hazed and dressed as the terrain is.
+		// Where the farmland thins it eases into the plain's own color, so the last fields melt into the land.
+		// (Its color comes linear, as every color the town gives; PLAIN_LOOK is reckoned as it looks.)
+		vec3 plain = land_ground(map_xz, footprint);
+		vec3 plain_ref = pow(PLAIN_LOOK, vec3(2.2)) / FLAT_LIGHT;
+		vec3 crop = color / FLAT_LIGHT * pow(clamp(plain / plain_ref, vec3(0.25), vec3(4.0)), vec3(PLAIN_PULL));
+		// (A country field's mark.z is how deep in the farmed land it lies: 0 at its ragged edge, 1 well in; a town's
+		// garden's is 1. It shows from 0 to 0.45, its color its crop's from 0.1 to 1.)
+		color = mix(plain, crop, smoothstep(0.1, 1.0, mark.z));
 		lit = land_light(map_xz, footprint, sun_at);
 		// The grain of the earth and the sward in their light only, nearly: their own browns and greens would turn
-		// ripe wheat to rust; the crop's hue is the tint's.
-		vec3 earth_grain = mix(vec3(1.0), grey_most(grain(6.0, 0.6)), 0.7);
-		vec3 sward = mix(vec3(1.0), grey_most(grain(7.0, 0.7)), 0.8);
-		float furrow = smoothstep(0.2, 0.8, abs(fract(UV.x) - 0.5) * 2.0);
+		// ripe wheat to rust; the crop's hue is its own. Even inside, as a field is from above (its light strays by
+		// some 5%), with fine furrows up close.
+		vec3 earth_grain = mix(vec3(1.0), grey_most(grain(6.0, 0.6)), 0.45);
+		vec3 sward = mix(vec3(1.0), grey_most(grain(7.0, 0.7)), 0.5);
+		float furrow = smoothstep(0.15, 0.85, abs(fract(UV.x) - 0.5) * 2.0);
 		if (mark.w < 0.5) {
-			color *= mix(earth_grain, sward, 0.5) * mix(1.0, 0.9 + 0.18 * furrow, shown);
+			color *= mix(earth_grain, sward, 0.5) * mix(1.0, 0.92 + 0.12 * furrow, shown);
 		} else if (mark.w < 1.5) {
-			color *= sward * (0.9 + 0.2 * broad.b);
+			color *= sward * (0.95 + 0.1 * broad.b);
 		} else {
 			float row = step(0.45, fract(UV.x * 0.5)) * step(0.3, fract(UV.y * 0.7 + floor(UV.x * 0.5) * 0.37));
-			color = mix(color * earth_grain, vec3(0.1, 0.17, 0.05) * sward, row * mix(0.45, 0.85, shown));
+			color = mix(color * earth_grain, vec3(0.1, 0.17, 0.05) * sward, row * mix(0.3, 0.7, shown));
 		}
-		color *= 0.94 + 0.12 * broad.r;
-		alpha = 1.0;
+		color *= 0.97 + 0.06 * broad.r;
+		alpha = smoothstep(0.0, 0.45, mark.z);
 	} else if (material == 3) {
 		color *= mix(vec3(1.0), grain(7.0, 0.5), 0.8);
 	} else if (material == 4) {
@@ -195,5 +200,5 @@ void fragment() {
 		alpha *= smoothstep(-0.5, 0.5, shore / max(fwidth(shore), 1e-4));
 	}
 	ALBEDO = land_haze(color, VERTEX, CAMERA_POSITION_WORLD.y);
-	ALPHA = alpha * mark.z * fade;
+	ALPHA = alpha * (material == 2 ? 1.0 : mark.z) * fade;
 }

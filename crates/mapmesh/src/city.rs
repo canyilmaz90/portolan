@@ -1942,11 +1942,11 @@ fn frontage(
             }
             taken.claim(&garden);
             let (kind, crop) = rng.pick(&[
-                (SOWN, (0.5, 0.55, 0.3)),
-                (VINES, (0.53, 0.47, 0.32)),
-                (MEADOW, (0.44, 0.5, 0.28)),
-                (SOWN, (0.57, 0.49, 0.34)),
-                (MEADOW, (0.4, 0.47, 0.26)),
+                (SOWN, (0.31, 0.39, 0.2)),
+                (VINES, (0.55, 0.46, 0.35)),
+                (MEADOW, (0.33, 0.4, 0.25)),
+                (SOWN, (0.5, 0.41, 0.32)),
+                (MEADOW, (0.3, 0.37, 0.23)),
             ]);
             let across = sub(garden[1], garden[0]);
             let tone = shade(rgb_of(crop), rng.range(0.9, 1.08));
@@ -3042,7 +3042,7 @@ fn village(
         let plot = rect(add(yard, mul(side, hand * 0.19)), way, rng.range(0.07, 0.11), 0.045);
         if fits(&plot) {
             let kind = rng.pick(&[SOWN, VINES, SOWN]);
-            let crop = rng.pick(&[(0.44, 0.52, 0.28), (0.55, 0.47, 0.32), (0.5, 0.55, 0.3)]);
+            let crop = rng.pick(&[(0.33, 0.41, 0.24), (0.5, 0.41, 0.32), (0.31, 0.39, 0.2)]);
             soil.field(middle(&plot), &plot, |_| 1.0, way[1].atan2(way[0]) + PI / 2.0, rgb_of(crop), kind);
         }
         grove(out, add(yard, mul(side, hand * 0.13)), 0.08, 6, &[1, 1, 3], rng, |p| {
@@ -3204,10 +3204,10 @@ fn outskirts(
         if all_fit(&garden) && taken.free(&garden) {
             taken.claim(&garden);
             let (kind, crop) = rng.pick(&[
-                (SOWN, (0.5, 0.55, 0.3)),
-                (VINES, (0.53, 0.47, 0.32)),
-                (SOWN, (0.57, 0.49, 0.34)),
-                (MEADOW, (0.44, 0.5, 0.28)),
+                (SOWN, (0.31, 0.39, 0.2)),
+                (VINES, (0.55, 0.46, 0.35)),
+                (SOWN, (0.5, 0.41, 0.32)),
+                (MEADOW, (0.33, 0.4, 0.25)),
             ]);
             let tone = shade(rgb_of(crop), rng.range(0.9, 1.08));
             soil.field(at, &garden, |_| 1.0, facing[1].atan2(facing[0]), tone, kind);
@@ -4696,10 +4696,10 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
                     && monuments.iter().all(|(c, r)| length(sub(middle_of, *c)) > r + 0.2);
                 if open_here {
                     let (kind, crop) = rng.pick(&[
-                        (VINES, (0.53, 0.47, 0.32)),
-                        (VINES, (0.5, 0.46, 0.3)),
-                        (MEADOW, (0.44, 0.5, 0.28)),
-                        (SOWN, (0.55, 0.52, 0.32)),
+                        (VINES, (0.55, 0.46, 0.35)),
+                        (VINES, (0.52, 0.44, 0.33)),
+                        (MEADOW, (0.33, 0.4, 0.25)),
+                        (SOWN, (0.5, 0.46, 0.34)),
                     ]);
                     let lie = frame.inland(s);
                     soil.field(
@@ -5063,10 +5063,10 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
                     let u0 = -long / 2.0 + long * k as f32 / strips as f32;
                     let strip = framed(p, way, across, (u0, u0 + long / strips as f32), (-wide / 2.0, wide / 2.0));
                     let (kind, crop) = rng.pick(&[
-                        (SOWN, (0.5, 0.55, 0.3)),
-                        (SOWN, (0.57, 0.49, 0.34)),
-                        (VINES, (0.53, 0.47, 0.32)),
-                        (MEADOW, (0.44, 0.5, 0.28)),
+                        (SOWN, (0.31, 0.39, 0.2)),
+                        (SOWN, (0.5, 0.41, 0.32)),
+                        (VINES, (0.55, 0.46, 0.35)),
+                        (MEADOW, (0.33, 0.4, 0.25)),
                     ]);
                     let tone = shade(rgb_of(crop), rng.range(0.9, 1.08));
                     soil.field(middle(&strip), &strip, |_| 1.0, way[1].atan2(way[0]), tone, kind);
@@ -5703,7 +5703,7 @@ fn podere(
         haystack(out, p(0.2, 0.07), rng.range(0.7, 1.0));
     }
     let garden = fr((0.02, 0.13), (0.178, 0.2));
-    let (kind, crop) = rng.pick(&[(VINES, (0.53, 0.47, 0.32)), (SOWN, (0.5, 0.55, 0.3))]);
+    let (kind, crop) = rng.pick(&[(VINES, (0.55, 0.46, 0.35)), (SOWN, (0.31, 0.39, 0.2))]);
     soil.field(
         middle(&garden),
         &garden,
