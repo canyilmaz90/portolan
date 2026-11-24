@@ -256,8 +256,7 @@ class CliTests(Base):
         ev = self.run_cli("events", "--actor", "roads-agent").stdout
         self.assertIn("comment_added", ev)
         urls = self.run_cli("url").stdout
-        self.assertIn("http://192.168.68.53:8770/?k=", urls)
-        self.assertIn("http://100.114.14.112:8770/?k=", urls)
+        self.assertRegex(urls, r"http://[^/]+:8770/\?k=[0-9a-f]{32}")
 
     def test_watch_returns_on_user_comment(self):
         t = self.ok("POST", "/api/tasks", {"title": "watched"})

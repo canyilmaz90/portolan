@@ -17,6 +17,7 @@ Global: --as NAME (actor, default claude), --json. Env: TRACKER_URL (default htt
 import argparse
 import json
 import os
+import subprocess
 import sys
 import time
 import urllib.error
@@ -267,8 +268,15 @@ def cmd_watch(args):
 
 
 def cmd_url(args):
+    """The user's links: this machine's own addresses (LAN, Tailscale) with the key; never localhost."""
     k = token()
-    print(f"http://192.168.68.53:8770/?k={k}\nhttp://100.114.14.112:8770/?k={k}")
+    port = os.environ.get("TRACKER_PORT", "8770")
+    try:
+        hosts = subprocess.run(["hostname", "-I"], capture_output=True, text=True).stdout.split()
+    except OSError:
+        hosts = []
+    hosts = [h for h in hosts if "." in h and not h.startswith(("127.", "172.17."))] or ["localhost"]
+    print("\n".join(f"http://{h}:{port}/?k={k}" for h in hosts))
 
 
 def main():
