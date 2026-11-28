@@ -18,7 +18,8 @@ from pathlib import Path
 from urllib.parse import parse_qs, quote, unquote, urlsplit
 
 STATIC = Path(__file__).resolve().parent / "static"
-STATUSES = ("backlog", "todo", "in_progress", "review", "done")
+STATUSES = ("backlog", "todo", "in_progress", "review", "done", "closed")
+RESOLVED = ("done", "closed")  # a subtask or dependency in one of these no longer holds its parent or dependent back
 PRIORITIES = ("low", "normal", "high", "urgent")
 KINDS = ("feature", "bug", "research", "chore")
 MODELS = ("", "opus-5.5", "sonnet-5.5", "haiku-5.5")
@@ -50,6 +51,18 @@ CREATE INDEX IF NOT EXISTS events_actor ON events(actor, id);
 CREATE INDEX IF NOT EXISTS comments_task ON comments(task_id);
 CREATE INDEX IF NOT EXISTS tasks_group ON tasks(group_id);
 """
+
+# Schema changes after the first version, applied in order to an existing db (PRAGMA user_version counts them).
+MIGRATIONS = [
+    # 1: dependencies between tasks (task_id cannot be completed before depends_on_id is done or closed)
+    """
+    CREATE TABLE IF NOT EXISTS dependencies(
+      task_id INTEGER NOT NULL REFERENCES tasks(id), depends_on_id INTEGER NOT NULL REFERENCES tasks(id),
+      created_at TEXT NOT NULL, created_by TEXT NOT NULL,
+      PRIMARY KEY(task_id, depends_on_id), CHECK(task_id <> depends_on_id));
+    CREATE INDEX IF NOT EXISTS dependencies_on ON dependencies(depends_on_id);
+    """,
+]
 
 
 class ApiError(Exception):
@@ -143,7 +156,33 @@ class Store:
         c = self.conn()
         c.execute("PRAGMA journal_mode=WAL")
         c.executescript(SCHEMA)
+        self.migrate(c)
         c.close()
+
+    def migrate(self, c):
+        """Bring an older db up to date in place. Each step runs in one transaction with its version stamp, so a
+        failure leaves the db as it was; a db that already holds tasks is first copied to tracker.db.before-v<N>."""
+        have = c.execute("PRAGMA user_version").fetchone()[0]
+        if have > len(MIGRATIONS):
+            raise RuntimeError(f"{self.db_path} is from a newer tracker (schema {have})")
+        for n in range(have + 1, len(MIGRATIONS) + 1):
+            if c.execute("SELECT COUNT(*) FROM tasks").fetchone()[0]:
+                bak = sqlite3.connect(self.dir / f"tracker.db.before-v{n}")
+                try:
+                    c.backup(bak)
+                finally:
+                    bak.close()
+            c.execute("BEGIN IMMEDIATE")
+            try:
+                for stmt in MIGRATIONS[n - 1].split(";"):
+                    if stmt.strip():
+                        c.execute(stmt)
+                c.execute(f"PRAGMA user_version={n}")
+                c.execute("COMMIT")
+            except BaseException:
+                if c.in_transaction:
+                    c.execute("ROLLBACK")
+                raise
 
     def conn(self):
         c = sqlite3.connect(self.db_path, timeout=10, isolation_level=None)
@@ -304,7 +343,11 @@ class Store:
       SELECT t.*, (SELECT COUNT(*) FROM comments WHERE task_id=t.id) AS comments,
         (SELECT COUNT(*) FROM attachments WHERE task_id=t.id) AS attachments,
         (SELECT COUNT(*) FROM tasks s WHERE s.parent_id=t.id) AS subtasks,
-        (SELECT COUNT(*) FROM tasks s WHERE s.parent_id=t.id AND s.status='done') AS subtasks_done,
+        (SELECT COUNT(*) FROM tasks s WHERE s.parent_id=t.id AND s.status IN ('done','closed')) AS subtasks_done,
+        (SELECT COUNT(*) FROM dependencies d WHERE d.task_id=t.id) AS deps,
+        (SELECT COUNT(*) FROM dependencies d JOIN tasks x ON x.id=d.depends_on_id
+           WHERE d.task_id=t.id AND x.status NOT IN ('done','closed')) AS open_deps,
+        (SELECT COUNT(*) FROM dependencies d WHERE d.depends_on_id=t.id) AS blocks,
         (SELECT MAX(at) FROM events e WHERE e.task_id=t.id AND e.actor<>'user') AS last_other_at
       FROM tasks t """
 
@@ -313,6 +356,7 @@ class Store:
         d["key"] = key(d["id"])
         d["parent_key"] = key(d["parent_id"]) if d["parent_id"] else None
         d["group_path"] = paths.get(d["group_id"], "")
+        d["blocked"] = d["open_deps"] > 0 and d["status"] not in RESOLVED
         if brief:
             d.pop("description", None)
         return d
@@ -323,7 +367,8 @@ class Store:
             _, paths = self.group_paths(c)
             tasks = [self.shape(r, paths, brief) for r in c.execute(self.SUMMARY_SQL + "ORDER BY t.id")]
             last = c.execute("SELECT COALESCE(MAX(id),0) FROM events").fetchone()[0]
-            return {"groups": self.group_tree(c), "tasks": tasks, "last_event": last}
+            deps = [[r[0], r[1]] for r in c.execute("SELECT task_id, depends_on_id FROM dependencies ORDER BY rowid")]
+            return {"groups": self.group_tree(c), "tasks": tasks, "dependencies": deps, "last_event": last}
         finally:
             c.close()
 
@@ -350,9 +395,58 @@ class Store:
                 chain.insert(0, {"key": key(p["id"]), "title": p["title"]})
                 x = p["parent_id"]
             t["ancestors"] = chain
+            t["parent"] = self._brief(c, r["parent_id"]) if r["parent_id"] else None
+            t["depends_on"] = self._links(c, "SELECT x.* FROM dependencies d JOIN tasks x ON x.id=d.depends_on_id "
+                                             "WHERE d.task_id=? ORDER BY x.id", tid)
+            t["blocks"] = self._links(c, "SELECT x.* FROM dependencies d JOIN tasks x ON x.id=d.task_id "
+                                         "WHERE d.depends_on_id=? ORDER BY x.id", tid)
+            t["blocked_by"] = [x["key"] for x in t["depends_on"] if x["status"] not in RESOLVED] if t["blocked"] else []
             return t
         finally:
             c.close()
+
+    @staticmethod
+    def _brief(c, i):
+        r = c.execute("SELECT id,title,status FROM tasks WHERE id=?", (i,)).fetchone()
+        return {"id": r["id"], "key": key(r["id"]), "title": r["title"], "status": r["status"]}
+
+    def _links(self, c, sql, tid):
+        return [{"id": r["id"], "key": key(r["id"]), "title": r["title"], "status": r["status"]} for r in c.execute(sql, (tid,))]
+
+    @staticmethod
+    def _must_precede(c, start):
+        """Every task that has to be done before `start`: its dependencies and its subtasks, and theirs in turn."""
+        seen, stack = set(), [start]
+        while stack:
+            x = stack.pop()
+            for r in c.execute("SELECT depends_on_id FROM dependencies WHERE task_id=? "
+                               "UNION SELECT id FROM tasks WHERE parent_id=?", (x, x)):
+                if r[0] not in seen:
+                    seen.add(r[0])
+                    stack.append(r[0])
+        return seen
+
+    def _no_cycle(self, c, first, then, what):
+        """`first` is to be done before `then` (a subtask before its parent, a dependency before its dependent)."""
+        if first == then:
+            raise ApiError(400, f"{what}: a task cannot be linked to itself ({key(first)})")
+        if then in self._must_precede(c, first):
+            raise ApiError(400, f"{what} would make a cycle: {key(then)} already has to be done before {key(first)}")
+
+    def _check_can_finish(self, c, tid):
+        def fmt(rows):
+            names = [f"{key(r['id'])} ({r['status']})" for r in rows]
+            return ", ".join(names[:8]) + (f" and {len(names) - 8} more" if len(names) > 8 else "")
+        why = []
+        subs = c.execute("SELECT id,status FROM tasks WHERE parent_id=? AND status NOT IN ('done','closed') ORDER BY id", (tid,)).fetchall()
+        if subs:
+            why.append("subtasks still open: " + fmt(subs))
+        deps = c.execute("SELECT x.id,x.status FROM dependencies d JOIN tasks x ON x.id=d.depends_on_id "
+                         "WHERE d.task_id=? AND x.status NOT IN ('done','closed') ORDER BY x.id", (tid,)).fetchall()
+        if deps:
+            why.append("it depends on tasks that are not done or closed: " + fmt(deps))
+        if why:
+            raise ApiError(409, f"{key(tid)} can't be done yet; " + "; ".join(why) + ". Finish or close them first.")
 
     def _check_refs(self, c, body, tid=None):
         out = {}
@@ -365,14 +459,11 @@ class Store:
             body = dict(body, parent_id=None if body["parent"] in (None, "") else parse_task_id(body["parent"]))
         if "parent_id" in body:
             p = int_field(body, "parent_id")
-            x = p
-            while x is not None:
-                if x == tid:
-                    raise ApiError(400, "parent would make a cycle")
-                r = c.execute("SELECT parent_id FROM tasks WHERE id=?", (x,)).fetchone()
-                if not r:
-                    raise ApiError(400, f"parent: no such task {key(x)}")
-                x = r["parent_id"]
+            if p is not None:
+                if not c.execute("SELECT 1 FROM tasks WHERE id=?", (p,)).fetchone():
+                    raise ApiError(400, f"parent: no such task {key(p)}")
+                if tid is not None:
+                    self._no_cycle(c, tid, p, "parent")
             out["parent_id"] = p
         return out
 
@@ -426,6 +517,8 @@ class Store:
                 raise ApiError(404, f"no such task {key(tid)}")
             f.update(self._check_refs(c, body, tid))
             f = {k: v for k, v in f.items() if t[k] != v}
+            if f.get("status") == "done":
+                self._check_can_finish(c, tid)
             if f:
                 f["updated_at"], f["updated_by"] = now(), actor
                 c.execute("UPDATE tasks SET " + ",".join(f"{k}=?" for k in f) + " WHERE id=?", [*f.values(), tid])
@@ -443,9 +536,55 @@ class Store:
                             old, new = key(old) if old else "-", key(f[k]) if f[k] else "-"
                         else:
                             new = f[k]
-                        bits.append(f"{k} {old or '-'}→{new or '-'}")
+                        bits.append(f"{'parent' if k == 'parent_id' else k} {old or '-'}→{new or '-'}")
                         changes[k] = [old, new]
                 self.event(c, actor, "task_updated", tid, "; ".join(bits), {"fields": fields, "changes": changes})
+            c.execute("COMMIT")
+        except BaseException:
+            if c.in_transaction:
+                c.execute("ROLLBACK")
+            raise
+        finally:
+            c.close()
+
+    def add_dependency(self, actor, tid, body):
+        if "depends_on" not in body:
+            raise ApiError(400, "depends_on is required (a task key like P-4)")
+        dep = parse_task_id(body["depends_on"])
+        c = self.conn()
+        try:
+            c.execute("BEGIN IMMEDIATE")
+            if not c.execute("SELECT 1 FROM tasks WHERE id=?", (tid,)).fetchone():
+                raise ApiError(404, f"no such task {key(tid)}")
+            d = c.execute("SELECT title FROM tasks WHERE id=?", (dep,)).fetchone()
+            if not d:
+                raise ApiError(400, f"depends_on: no such task {key(dep)}")
+            if not c.execute("SELECT 1 FROM dependencies WHERE task_id=? AND depends_on_id=?", (tid, dep)).fetchone():
+                self._no_cycle(c, dep, tid, "dependency")
+                ts = now()
+                c.execute("INSERT INTO dependencies(task_id,depends_on_id,created_at,created_by) VALUES(?,?,?,?)",
+                          (tid, dep, ts, actor))
+                c.execute("UPDATE tasks SET updated_at=?, updated_by=? WHERE id=?", (ts, actor, tid))
+                self.event(c, actor, "dependency_added", tid, f"depends on {key(dep)} {d['title']}",
+                           {"depends_on": key(dep)})
+            c.execute("COMMIT")
+        except BaseException:
+            if c.in_transaction:
+                c.execute("ROLLBACK")
+            raise
+        finally:
+            c.close()
+
+    def remove_dependency(self, actor, tid, dep):
+        c = self.conn()
+        try:
+            c.execute("BEGIN IMMEDIATE")
+            if not c.execute("SELECT 1 FROM dependencies WHERE task_id=? AND depends_on_id=?", (tid, dep)).fetchone():
+                raise ApiError(404, f"{key(tid)} does not depend on {key(dep)}")
+            ts = now()
+            c.execute("DELETE FROM dependencies WHERE task_id=? AND depends_on_id=?", (tid, dep))
+            c.execute("UPDATE tasks SET updated_at=?, updated_by=? WHERE id=?", (ts, actor, tid))
+            self.event(c, actor, "dependency_removed", tid, f"no longer depends on {key(dep)}", {"depends_on": key(dep)})
             c.execute("COMMIT")
         except BaseException:
             if c.in_transaction:
@@ -681,6 +820,21 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(200, S.get_task(tid))
             if len(parts) == 2 and m == "PATCH":
                 S.update_task(actor, tid, self.json_body())
+                return self.send(200, S.get_task(tid))
+            if parts[2:] == ["dependencies"] and m == "POST":
+                S.add_dependency(actor, tid, self.json_body())
+                return self.send(201, S.get_task(tid))
+            if len(parts) == 4 and parts[2] == "dependencies" and m == "DELETE":
+                S.remove_dependency(actor, tid, parse_task_id(parts[3]))
+                return self.send(200, S.get_task(tid))
+            if parts[2:] == ["parent"] and m in ("PUT", "DELETE"):
+                if m == "DELETE":
+                    S.update_task(actor, tid, {"parent_id": None})
+                else:
+                    b = self.json_body()
+                    if b.get("parent") in (None, "") and b.get("parent_id") is None:
+                        raise ApiError(400, "parent is required (a task key like P-3); use DELETE to clear it")
+                    S.update_task(actor, tid, {"parent": b["parent"]} if b.get("parent") else {"parent_id": b["parent_id"]})
                 return self.send(200, S.get_task(tid))
             if parts[2:] == ["comments"] and m == "POST":
                 return self.send(201, S.add_comment(actor, tid, self.json_body()))

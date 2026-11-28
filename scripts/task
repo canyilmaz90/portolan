@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Portolan task tracker CLI (agents: compact output; add --json for raw JSON).
 
-  task board [--group G] [--status s] [--all]       one line per task (done hidden unless --all/--status)
-  task show P-3
+  task board [--group G] [--status s] [--all]       one line per task (done and closed hidden unless --all/--status)
+  task show P-3                                      with its parent, subtasks, depends on and blocks
+  task link P-5 --parent P-3                         make P-5 a subtask of P-3 (moves it from another parent)
+  task link P-5 --depends-on P-4                     P-5 can't be done before P-4 is done or closed
+  task unlink P-5 --parent | --depends-on P-4        (--parent takes an optional key, checked against the current parent)
   task add "title" [--group "A/B"] [--parent P-3] [--desc T | --desc-file F] [--status s] [--priority p]
                    [--kind k] [--model m] [--assignee a]
   task set P-3 status=review assignee=x model=opus-5.5 priority=high title="..." group="A/B" desc-file=F
@@ -87,7 +90,9 @@ def line(t, with_desc=False):
     grp = f"  ({t['group_path'].replace('/', ' › ')})" if t["group_path"] else ""
     par = f" ^{t['parent_key']}" if t["parent_key"] else ""
     pri = "" if t["priority"] == "normal" else f" {t['priority']}"
-    return f"{t['key']} [{t['status']}]{pri}{model}{who}  {t['title']}{grp}{par}"
+    prog = f" {t['subtasks_done']}/{t['subtasks']} subtasks" if t.get("subtasks") else ""
+    blk = " BLOCKED" if t.get("blocked") else ""
+    return f"{t['key']} [{t['status']}]{pri}{model}{who}  {t['title']}{grp}{par}{prog}{blk}"
 
 
 def read_text(args):
@@ -101,7 +106,7 @@ def cmd_board(args):
     g = (args.group or "").strip("/").lower()
     ts = [t for t in b["tasks"]
           if (not g or t["group_path"].lower() == g or t["group_path"].lower().startswith(g + "/"))
-          and (args.status and t["status"] == args.status or not args.status and (args.all or t["status"] != "done"))]
+          and (args.status and t["status"] == args.status or not args.status and (args.all or t["status"] not in ("done", "closed")))]
     out(args, ts, lambda: "\n".join(line(t) for t in ts) or "(no tasks)")
 
 
@@ -116,8 +121,14 @@ def cmd_show(args):
             L.append("under " + " > ".join(a["key"] for a in t["ancestors"]))
         if t["description"].strip():
             L += ["", t["description"].rstrip()]
+        if t.get("parent"):
+            L += ["", f"parent: {t['parent']['key']} [{t['parent']['status']}] {t['parent']['title']}"]
         if t["subtasks_list"]:
-            L += ["", "subtasks:"] + ["  " + line(s) for s in t["subtasks_list"]]
+            L += ["", f"subtasks ({t['subtasks_done']}/{t['subtasks']} done or closed):"] + ["  " + line(s) for s in t["subtasks_list"]]
+        for name, lst in (("depends on", t.get("depends_on")), ("blocks", t.get("blocks"))):
+            if lst:
+                head = f"{name}:" + (f"  (BLOCKED by {', '.join(t['blocked_by'])})" if name == "depends on" and t["blocked"] else "")
+                L += ["", head] + [f"  {x['key']} [{x['status']}] {x['title']}" for x in lst]
         by = {}
         for a in t["attachments_list"]:
             by.setdefault(a["comment_id"], []).append(a)
@@ -193,6 +204,35 @@ def cmd_set(args):
             sys.exit(f"task: unknown field {k!r}")
     t = api("PATCH", f"/api/tasks/{args.id}", body)
     out(args, t, f"updated {line(t)}")
+
+
+def cmd_link(args):
+    if bool(args.parent) == bool(args.depends_on):
+        sys.exit("task: give exactly one of --parent P-n or --depends-on P-n")
+    if args.parent:
+        t = api("PUT", f"/api/tasks/{args.id}/parent", {"parent": args.parent})
+        msg = f"{t['key']} is now a subtask of {args.parent}"
+    else:
+        t = api("POST", f"/api/tasks/{args.id}/dependencies", {"depends_on": args.depends_on})
+        msg = f"{t['key']} depends on {args.depends_on}" + (f" (blocked by {', '.join(t['blocked_by'])})" if t["blocked"] else "")
+    out(args, t, msg)
+
+
+def cmd_unlink(args):
+    if args.parent is not None and args.depends_on:
+        sys.exit("task: give exactly one of --parent or --depends-on P-n")
+    if args.depends_on:
+        t = api("DELETE", f"/api/tasks/{args.id}/dependencies/{args.depends_on}")
+        msg = f"{t['key']} no longer depends on {args.depends_on}"
+    elif args.parent is not None:
+        cur = api("GET", f"/api/tasks/{args.id}")["parent_key"]
+        if args.parent and args.parent.upper() != str(cur).upper():
+            sys.exit(f"task: {args.id} is not a subtask of {args.parent} (its parent is {cur or 'none'})")
+        t = api("DELETE", f"/api/tasks/{args.id}/parent")
+        msg = f"{t['key']} has no parent now"
+    else:
+        sys.exit("task: give --parent or --depends-on P-n")
+    out(args, t, msg)
 
 
 def cmd_comment(args):
@@ -303,6 +343,8 @@ def main():
     add("add", cmd_add, A("title"), A("--group"), A("--parent"), A("--desc"), A("--desc-file"), A("--status"),
         A("--priority"), A("--kind"), A("--model"), A("--assignee"))
     add("set", cmd_set, A("id"), A("fields", nargs="+"))
+    add("link", cmd_link, A("id"), A("--parent"), A("--depends-on"))
+    add("unlink", cmd_unlink, A("id"), A("--parent", nargs="?", const="", default=None), A("--depends-on"))
     add("comment", cmd_comment, A("id"), A("text", nargs="?"), A("--file"))
     add("attach", cmd_attach, A("id"), A("files", nargs="+"), A("--comment"))
     add("group", cmd_group, A("action"), A("path"), A("--desc"))

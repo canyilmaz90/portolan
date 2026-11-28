@@ -1,8 +1,9 @@
 "use strict";
 // Portolan tracker UI. Everything is built with DOM nodes and textContent: no innerHTML anywhere,
 // so user text can never become markup.
-const STATUSES = ["backlog", "todo", "in_progress", "review", "done"];
-const STATUS_LABEL = { backlog: "Backlog", todo: "To do", in_progress: "In progress", review: "Review", done: "Done" };
+const STATUSES = ["backlog", "todo", "in_progress", "review", "done", "closed"];
+const STATUS_LABEL = { backlog: "Backlog", todo: "To do", in_progress: "In progress", review: "Review", done: "Done", closed: "Closed" };
+const RESOLVED = ["done", "closed"];
 const PRIORITIES = ["low", "normal", "high", "urgent"];
 const KINDS = ["feature", "bug", "research", "chore"];
 const MODELS = ["", "opus-5.5", "sonnet-5.5", "haiku-5.5"];
@@ -165,13 +166,14 @@ function taskMeta(t) {
   if (t.priority !== "normal") m.append(h("span", { class: "tag " + t.priority, text: t.priority }));
   if (t.kind === "bug" || t.kind === "research") m.append(h("span", { class: "tag", text: t.kind }));
   if (t.assignee || t.model) m.append(h("span", { text: [t.assignee && "@" + t.assignee, t.model].filter(Boolean).join(" ") }));
-  if (t.subtasks) m.append(h("span", { text: `${t.subtasks_done}/${t.subtasks} sub` }));
+  if (t.blocked) m.append(h("span", { class: "tag blocked", title: `Waiting on ${t.open_deps} task${t.open_deps > 1 ? "s" : ""}`, text: "blocked" }));
+  if (t.subtasks) m.append(h("span", { class: "tag prog" + (t.subtasks_done === t.subtasks ? " all" : ""), title: "Subtasks done or closed", text: `${t.subtasks_done}/${t.subtasks}` }));
   if (t.comments) m.append(h("span", { text: `${t.comments} comment${t.comments > 1 ? "s" : ""}` }));
   return m;
 }
 
 // ---------- board ----------
-const collapsedCols = ls("cols", { done: true, backlog: false });
+const collapsedCols = ls("cols", { done: true, closed: true, backlog: false });
 function boardView() {
   const root = h("div");
   root.append(chips());
@@ -179,12 +181,12 @@ function boardView() {
   const board = h("div", { class: "board" });
   for (const s of STATUSES) {
     const ts = list.filter((t) => t.status === s).sort((a, b) => (b.updated_at > a.updated_at ? 1 : -1));
-    const col = h("section", { class: "col" + (collapsedCols[s] ? " collapsed" : "") });
+    const col = h("section", { class: "col col-" + s + (collapsedCols[s] ? " collapsed" : "") });
     col.append(h("button", { class: "colh", type: "button", onclick: () => { collapsedCols[s] = !collapsedCols[s]; lsSet("cols", collapsedCols); col.classList.toggle("collapsed"); } },
       h("span", { class: "sdot s-" + s }), h("span", { text: STATUS_LABEL[s] }), h("span", { class: "n", text: String(ts.length) }), h("span", { class: "caret", text: "▾" })));
     const cards = h("div", { class: "cards" });
     for (const t of ts) {
-      cards.append(h("button", { class: "card", type: "button", onclick: () => openTask(t.key) },
+      cards.append(h("button", { class: "card" + (t.status === "closed" ? " closed" : ""), type: "button", onclick: () => openTask(t.key) },
         isUnseen(t) && h("span", { class: "unseen", title: "New activity" }),
         h("span", { class: "t", text: t.title }), taskMeta(t),
         t.group_path && h("div", { class: "meta", text: t.group_path.replace(/\//g, " › ") })));
@@ -215,7 +217,7 @@ function groupsView() {
     const ch = kids.get(t.id) || [];
     const key = "t" + t.id;
     const wrap = h("div", { class: collapsedG[key] ? "collapsed" : "" });
-    const row = h("div", { class: "row" },
+    const row = h("div", { class: "row" + (t.status === "closed" ? " closed" : "") },
       ch.length ? h("button", { class: "caret link", type: "button", "aria-label": "Toggle subtasks", text: "▾", onclick: (e) => { e.stopPropagation(); collapsedG[key] = !collapsedG[key]; lsSet("gcollapsed", collapsedG); wrap.classList.toggle("collapsed"); } }) : h("span", { class: "caret" }),
       h("span", { class: "sdot s-" + t.status, title: STATUS_LABEL[t.status] }),
       h("span", { class: "t" }, h("span", { text: t.title }), " ", taskMeta(t)),
@@ -364,6 +366,44 @@ function showSheet(key) {
   ctl.reload().catch((e) => { sheet.replaceChildren(h("div", { class: "sheet-body" }, h("p", { class: "err", text: e.message }), h("button", { class: "ghost", onclick: closeSheet, text: "Close" }))); });
 }
 
+// A searchable list of tasks in the modal; `pick(task)` runs when one is chosen.
+function pickTask({ title, hint, candidates, note, pick }) {
+  const m = $("#modal");
+  const close = () => { m.hidden = true; m.replaceChildren(); };
+  const search = h("input", { type: "search", placeholder: "Search by key or title", autocomplete: "off", "aria-label": "Search tasks", enterkeyhint: "search" });
+  const list = h("div", { class: "pick-list" });
+  const err = h("div", { class: "err" });
+  const paintList = () => {
+    const q = search.value.trim().toLowerCase();
+    const hits = candidates.filter((t) => !q || (t.key + " " + t.title).toLowerCase().includes(q)).slice(0, 60);
+    list.replaceChildren(...hits.map((t) => h("button", { class: "sub-row", type: "button", onclick: async () => {
+      err.textContent = "";
+      try { await pick(t); close(); } catch (e) { err.textContent = e.message; }
+    } }, h("span", { class: "sdot s-" + t.status, title: STATUS_LABEL[t.status] }),
+      h("span", { class: "t", style: "flex:1" }, t.title, note && note(t) ? h("span", { class: "sub-note", text: note(t) }) : null),
+      h("span", { class: "key", text: t.key }))));
+    if (!hits.length) list.append(h("div", { class: "empty", text: candidates.length ? "No open task matches." : "No open task can be linked here." }));
+  };
+  search.addEventListener("input", paintList);
+  const form = h("form", { class: "dlg" }, h("h3", { text: title }), hint && h("p", { class: "hint", text: hint }), search, list, err,
+    h("div", { class: "btns" }, h("button", { class: "ghost", type: "button", text: "Cancel", onclick: close })));
+  form.addEventListener("submit", (e) => { e.preventDefault(); list.querySelector("button")?.click(); });
+  m.addEventListener("click", (e) => { if (e.target === m) close(); }, { once: true });
+  m.replaceChildren(form); m.hidden = false; paintList();
+  setTimeout(() => search.focus(), 30);
+}
+// Every task that has to be done before `id`: its dependencies and subtasks, and theirs in turn (as the server checks cycles).
+function mustPrecede(id) {
+  const kids = new Map(), deps = new Map();
+  for (const t of state.board.tasks) if (t.parent_id) (kids.get(t.parent_id) || kids.set(t.parent_id, []).get(t.parent_id)).push(t.id);
+  for (const [a, b] of state.board.dependencies || []) (deps.get(a) || deps.set(a, []).get(a)).push(b);
+  const seen = new Set(), stack = [id];
+  while (stack.length) { const x = stack.pop(); for (const y of [...(kids.get(x) || []), ...(deps.get(x) || [])]) if (!seen.has(y)) { seen.add(y); stack.push(y); } }
+  return seen;
+}
+// Tasks still open (neither done nor closed), newest first: the pickers' candidates.
+const openTasks = () => state.board.tasks.filter((t) => !RESOLVED.includes(t.status)).sort((a, b) => b.id - a.id);
+
 function selectField(label, opts, onChange, wide) {
   const sel = h("select", {}, opts.map(([v, l]) => h("option", { value: v, text: l })));
   sel.addEventListener("change", () => onChange(sel.value));
@@ -390,8 +430,34 @@ function buildSheet(key, sheet) {
   const assignee = h("input", { type: "text", autocomplete: "off", placeholder: "user, claude, agent name" });
   assignee.addEventListener("change", () => patch({ assignee: assignee.value }));
   const fields = h("div", { class: "fields" }, fStatus.el, fPrio.el, fKind.el, fModel.el, h("label", {}, "Assignee", assignee), fGroup.el);
-  const subBox = h("div"), attBox = h("div"), comBox = h("div");
-  const subInput = h("input", { type: "text", placeholder: "Add a subtask", autocomplete: "off", enterkeyhint: "done" });
+  const parentBox = h("div"), subBox = h("div"), depBox = h("div"), blocksBox = h("div");
+  const parentHead = h("h2", { class: "sec", text: "Parent" }), subHead = h("h2", { class: "sec" }), depHead = h("h2", { class: "sec" }), blocksHead = h("h2", { class: "sec", text: "Blocks" });
+  const subHint = h("div", { class: "hint" });
+  const parentBtns = h("div", { class: "addline" }), subBtns = h("div", { class: "addline" }), depBtns = h("div", { class: "addline" });
+  const attBox = h("div"), comBox = h("div");
+  const link = async (method, path, body) => { try { await api(method, path, body); await refresh(); } catch (e) { toast(e.message); } };
+  const linkBtn = (text, fn) => h("button", { class: "ghost", type: "button", text, onclick: fn });
+  const cycleFree = (first, then) => first !== then && !mustPrecede(first).has(then);
+  const pickParent = () => {
+    const me = task.id;
+    pickTask({ title: `Set parent of ${key}`, hint: "The parent can't be done before all its subtasks are done or closed.",
+      candidates: openTasks().filter((t) => t.id !== task.parent_id && cycleFree(me, t.id)),
+      pick: async (t) => { await api("PUT", `/api/tasks/${key}/parent`, { parent: t.key }); await refresh(); } });
+  };
+  const pickSub = () => {
+    const me = task.id;
+    pickTask({ title: `Add a subtask to ${key}`, hint: "Pick an open task to become a child of this one.",
+      candidates: openTasks().filter((t) => t.parent_id !== me && cycleFree(t.id, me)),
+      note: (t) => (t.parent_key ? `now under ${t.parent_key}` : ""),
+      pick: async (t) => { await api("PUT", `/api/tasks/${t.key}/parent`, { parent: key }); await refresh(); } });
+  };
+  const pickDep = () => {
+    const me = task.id, have = new Set(task.depends_on.map((x) => x.id));
+    pickTask({ title: `${key} depends on…`, hint: "This task can't be done until the one you pick is done or closed.",
+      candidates: openTasks().filter((t) => !have.has(t.id) && cycleFree(t.id, me)),
+      pick: async (t) => { await api("POST", `/api/tasks/${key}/dependencies`, { depends_on: t.key }); await refresh(); } });
+  };
+  const subInput = h("input", { type: "text", placeholder: "New subtask title", autocomplete: "off", enterkeyhint: "done" });
   const addSub = async () => {
     const title = subInput.value.trim(); if (!title) return;
     subInput.disabled = true;
@@ -441,7 +507,10 @@ function buildSheet(key, sheet) {
   sheet.replaceChildren(
     h("div", { class: "sheet-bar" }, crumbs, h("button", { class: "ghost", type: "button", "aria-label": "Close", text: "✕", onclick: closeSheet })),
     h("div", { class: "sheet-body" }, titleBox, descBox, fields,
-      h("h2", { class: "sec", text: "Subtasks" }), subBox, h("div", { class: "addline" }, subInput, h("button", { class: "ghost", type: "button", text: "Add", onclick: addSub })),
+      parentHead, parentBox, parentBtns,
+      subHead, subHint, subBox, subBtns, h("div", { class: "addline" }, subInput, h("button", { class: "ghost", type: "button", text: "Create", onclick: addSub })),
+      depHead, depBox, depBtns,
+      blocksHead, blocksBox,
       h("h2", { class: "sec" }, "Attachments ", h("label", { class: "filebtn" }, "+ image", taskInput)), attBox,
       h("h2", { class: "sec", text: "Comments" }), comBox, composer,
       h("details", { class: "hist" }, h("summary", { text: "History" }), histBox)));
@@ -482,8 +551,25 @@ function buildSheet(key, sheet) {
     setSel(fGroup, t.group_id ? String(t.group_id) : "");
     if (force || document.activeElement !== assignee) assignee.value = t.assignee;
 
-    subBox.replaceChildren(...t.subtasks_list.map((s) => h("button", { class: "sub-row", type: "button", onclick: () => openTask(s.key) },
-      h("span", { class: "sdot s-" + s.status }), h("span", { class: "t", text: s.title, style: "flex:1" }), h("span", { class: "key", text: s.key }))));
+    // links: each row opens its task; the × removes the link (never the task)
+    const linkRow = (x, onRemove, label) => h("div", { class: "link-row" + (x.status === "closed" ? " closed" : "") },
+      h("button", { class: "sub-row", type: "button", onclick: () => openTask(x.key) },
+        h("span", { class: "sdot s-" + x.status, title: STATUS_LABEL[x.status] }), h("span", { class: "t", text: x.title, style: "flex:1" }),
+        h("span", { class: "st", text: label || STATUS_LABEL[x.status] }), h("span", { class: "key", text: x.key })),
+      h("button", { class: "ghost x", type: "button", "aria-label": `Remove link to ${x.key}`, title: "Remove the link", text: "×", onclick: onRemove }));
+    const none = (text) => h("div", { class: "empty", text });
+    parentHead.replaceChildren("Parent");
+    parentBox.replaceChildren(t.parent ? linkRow(t.parent, () => link("DELETE", `/api/tasks/${key}/parent`)) : none("None"));
+    parentBtns.replaceChildren(linkBtn(t.parent ? "Change parent…" : "Set parent…", pickParent));
+    const subOpen = t.subtasks_list.filter((s) => !RESOLVED.includes(s.status)).length;
+    subHead.replaceChildren(...["Subtasks", t.subtasks_list.length ? h("span", { class: "tag prog" + (subOpen ? "" : " all"), text: `${t.subtasks_done}/${t.subtasks_list.length}` }) : null].filter(Boolean));
+    subHint.textContent = subOpen && !RESOLVED.includes(t.status) ? `${subOpen} still open: this can't be done until they are done or closed.` : "";
+    subBox.replaceChildren(...(t.subtasks_list.length ? t.subtasks_list.map((s) => linkRow(s, () => link("DELETE", `/api/tasks/${s.key}/parent`))) : [none("None")]));
+    subBtns.replaceChildren(linkBtn("Add subtask…", pickSub));
+    depHead.replaceChildren(...["Depends on", t.blocked ? h("span", { class: "tag blocked", text: `blocked by ${t.blocked_by.join(", ")}` }) : null].filter(Boolean));
+    depBox.replaceChildren(...(t.depends_on.length ? t.depends_on.map((x) => linkRow(x, () => link("DELETE", `/api/tasks/${key}/dependencies/${x.key}`))) : [none("None")]));
+    depBtns.replaceChildren(linkBtn("Add dependency…", pickDep));
+    blocksBox.replaceChildren(...(t.blocks.length ? t.blocks.map((x) => linkRow(x, () => link("DELETE", `/api/tasks/${x.key}/dependencies/${key}`))) : [none("None")]));
     const loose = t.attachments_list.filter((a) => !a.comment_id);
     attBox.replaceChildren(loose.length ? thumbs(loose) : h("div", { class: "empty", text: "None" }));
 
@@ -497,7 +583,7 @@ function buildSheet(key, sheet) {
       return el;
     }));
     if (!t.comments_list.length) comBox.append(h("div", { class: "empty", text: "No comments yet" }));
-    histBox.replaceChildren(...t.events_list.map((e) => h("div", { class: "ev" }, `${who(e.actor)} · ${e.kind.replace("_", " ")} · ${e.summary} · `, timeEl(e.at))));
+    histBox.replaceChildren(...t.events_list.map((e) => h("div", { class: "ev" }, `${who(e.actor)} · ${e.kind.replaceAll("_", " ")} · ${e.summary} · `, timeEl(e.at))));
     markSeen(t);
   }
 

@@ -4,6 +4,7 @@ import json
 import os
 import re
 import subprocess
+import sqlite3
 import sys
 import tempfile
 import threading
@@ -65,6 +66,13 @@ class Base(unittest.TestCase):
         s, d, _ = self.req(*a, **k)
         self.assertEqual(s, status, d)
         return d
+
+    def run_cli(self, *args, check=True, timeout=30):
+        env = dict(os.environ, TRACKER_URL=f"http://127.0.0.1:{self.port}", TRACKER_DATA=self.tmp.name)
+        r = subprocess.run([sys.executable, str(CLI), *args], capture_output=True, text=True, env=env, timeout=timeout)
+        if check:
+            self.assertEqual(r.returncode, 0, r.stderr + r.stdout)
+        return r
 
 
 class AuthTests(Base):
@@ -223,13 +231,6 @@ class UiSourceTests(unittest.TestCase):
 
 
 class CliTests(Base):
-    def run_cli(self, *args, check=True, timeout=30):
-        env = dict(os.environ, TRACKER_URL=f"http://127.0.0.1:{self.port}", TRACKER_DATA=self.tmp.name)
-        r = subprocess.run([sys.executable, str(CLI), *args], capture_output=True, text=True, env=env, timeout=timeout)
-        if check:
-            self.assertEqual(r.returncode, 0, r.stderr + r.stdout)
-        return r
-
     def test_cli_flow(self):
         self.run_cli("group", "add", "Terrain/Roads", "--desc", "all roads")
         r = self.run_cli("add", "Roads as a net", "--group", "Terrain/Roads", "--priority", "high", "--model", "opus-5.5",
@@ -284,6 +285,257 @@ class CliTests(Base):
         self.assertIn("please make the roads wind", out)
         self.assertNotIn("by the agent", out)
         self.assertEqual(int(cur.read_text()), self.ok("GET", "/api/events")["last"])
+
+
+OLD_SCHEMA_TASKS = """
+CREATE TABLE groups(id INTEGER PRIMARY KEY AUTOINCREMENT, parent_id INTEGER REFERENCES groups(id),
+  name TEXT NOT NULL, description TEXT NOT NULL DEFAULT '', position INTEGER NOT NULL DEFAULT 0, archived INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE tasks(id INTEGER PRIMARY KEY AUTOINCREMENT, group_id INTEGER REFERENCES groups(id), parent_id INTEGER REFERENCES tasks(id),
+  title TEXT NOT NULL, description TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT 'todo',
+  priority TEXT NOT NULL DEFAULT 'normal', kind TEXT NOT NULL DEFAULT 'feature', assignee TEXT NOT NULL DEFAULT '',
+  model TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL, updated_at TEXT NOT NULL, created_by TEXT NOT NULL, updated_by TEXT NOT NULL);
+CREATE TABLE comments(id INTEGER PRIMARY KEY AUTOINCREMENT, task_id INTEGER NOT NULL REFERENCES tasks(id),
+  author TEXT NOT NULL, body TEXT NOT NULL, created_at TEXT NOT NULL);
+CREATE TABLE attachments(id INTEGER PRIMARY KEY AUTOINCREMENT, task_id INTEGER NOT NULL REFERENCES tasks(id),
+  comment_id INTEGER REFERENCES comments(id), filename TEXT NOT NULL, mime TEXT NOT NULL, size INTEGER NOT NULL,
+  created_by TEXT NOT NULL, created_at TEXT NOT NULL);
+CREATE TABLE events(id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, actor TEXT NOT NULL, kind TEXT NOT NULL,
+  task_id INTEGER, summary TEXT NOT NULL DEFAULT '', data TEXT NOT NULL DEFAULT '{}');
+"""
+
+
+class MigrationTests(unittest.TestCase):
+    def test_old_db_is_migrated_in_place(self):
+        with tempfile.TemporaryDirectory() as d:
+            c = sqlite3.connect(Path(d) / "tracker.db")
+            c.executescript(OLD_SCHEMA_TASKS)
+            c.execute("INSERT INTO tasks(title,status,created_at,updated_at,created_by,updated_by) VALUES('old','review','t','t','user','user')")
+            c.execute("INSERT INTO tasks(title,parent_id,created_at,updated_at,created_by,updated_by) VALUES('old child',1,'t','t','user','user')")
+            c.execute("INSERT INTO comments(task_id,author,body,created_at) VALUES(1,'user','kept','t')")
+            c.commit()
+            c.close()
+            store = server.Store(d)
+            for _ in range(2):  # starting again changes nothing
+                server.Store(d)
+            conn = store.conn()
+            self.assertEqual(conn.execute("PRAGMA user_version").fetchone()[0], len(server.MIGRATIONS))
+            self.assertEqual(conn.execute("SELECT COUNT(*) FROM dependencies").fetchone()[0], 0)
+            self.assertEqual([r["title"] for r in conn.execute("SELECT title FROM tasks ORDER BY id")], ["old", "old child"])
+            self.assertEqual(conn.execute("SELECT body FROM comments").fetchone()[0], "kept")
+            conn.close()
+            t = store.get_task(1)
+            self.assertEqual((t["subtasks"], t["depends_on"], t["blocks"], t["blocked"]), (1, [], [], False))
+            # the copy made just before the change is the old schema, untouched
+            before = sqlite3.connect(Path(d) / "tracker.db.before-v1")
+            self.assertEqual(before.execute("SELECT COUNT(*) FROM tasks").fetchone()[0], 2)
+            self.assertEqual(before.execute("SELECT COUNT(*) FROM sqlite_master WHERE name='dependencies'").fetchone()[0], 0)
+            before.close()
+            store.add_dependency("user", 1, {"depends_on": "P-2"})
+            self.assertEqual(store.get_task(1)["blocked_by"], ["P-2"])
+            self.assertEqual(store.get_task(2)["blocks"][0]["key"], "P-1")
+
+    def test_fresh_db_makes_no_backup(self):
+        with tempfile.TemporaryDirectory() as d:
+            server.Store(d)
+            self.assertFalse((Path(d) / "tracker.db.before-v1").exists())
+
+
+class LinkTests(Base):
+    def mk(self, title, **kw):
+        return self.ok("POST", "/api/tasks", {"title": title, **kw})["key"]
+
+    def get(self, k):
+        return self.ok("GET", f"/api/tasks/{k}")
+
+    def set_status(self, k, st, **kw):
+        return self.req("PATCH", f"/api/tasks/{k}", {"status": st}, **kw)
+
+    def test_closed_status(self):
+        t = self.mk("set aside")
+        self.assertEqual(self.ok("PATCH", f"/api/tasks/{t}", {"status": "closed"})["status"], "closed")
+        self.assertIn(t, [x["key"] for x in self.ok("GET", "/api/board")["tasks"] if x["status"] == "closed"])
+
+    def test_dependencies_link_unlink_and_show(self):
+        a, b = self.mk("A"), self.mk("B")
+        last = self.ok("GET", "/api/events")["last"]
+        got = self.ok("POST", f"/api/tasks/{b}/dependencies", {"depends_on": a}, actor="claude")
+        self.assertEqual([x["key"] for x in got["depends_on"]], [a])
+        self.assertEqual((got["blocked"], got["blocked_by"]), (True, [a]))
+        ga = self.get(a)
+        self.assertEqual([(x["key"], x["status"]) for x in ga["blocks"]], [(b, "todo")])
+        self.assertFalse(ga["blocked"])
+        brd = {x["key"]: x for x in self.ok("GET", "/api/board")["tasks"]}
+        self.assertTrue(brd[b]["blocked"])
+        self.assertEqual((brd[a]["blocks"], brd[b]["deps"], brd[b]["open_deps"]), (1, 1, 1))
+        self.assertIn([int(b[2:]), int(a[2:])], self.ok("GET", "/api/board")["dependencies"])
+        # linking twice is harmless and silent
+        self.ok("POST", f"/api/tasks/{b}/dependencies", {"depends_on": a})
+        ev = self.ok("GET", f"/api/events?since={last}")["events"]
+        self.assertEqual([(e["kind"], e["actor"], e["task"]) for e in ev], [("dependency_added", "claude", b)])
+        self.assertIn(a, ev[0]["summary"])
+        # once A is done, B is no longer blocked
+        self.ok("PATCH", f"/api/tasks/{a}", {"status": "done"})
+        self.assertFalse(self.get(b)["blocked"])
+        self.ok("PATCH", f"/api/tasks/{a}", {"status": "todo"})
+        self.assertTrue(self.get(b)["blocked"])
+        got = self.ok("DELETE", f"/api/tasks/{b}/dependencies/{a}")
+        self.assertEqual((got["depends_on"], got["blocked"]), ([], False))
+        self.assertEqual(self.get(a)["blocks"], [])
+        self.bad("DELETE", f"/api/tasks/{b}/dependencies/{a}", status=404)
+        ev = self.ok("GET", f"/api/events?since={last}&actor=user")["events"]
+        self.assertEqual([e["kind"] for e in ev if e["kind"].startswith("dependency")], ["dependency_removed"])
+
+    def test_dependency_bad_input(self):
+        a = self.mk("A")
+        self.bad("POST", f"/api/tasks/{a}/dependencies", {})
+        self.bad("POST", f"/api/tasks/{a}/dependencies", {"depends_on": "P-99999"})
+        self.bad("POST", f"/api/tasks/{a}/dependencies", {"depends_on": "zzz"})
+        self.bad("POST", f"/api/tasks/{a}/dependencies", {"depends_on": a})
+        self.bad("POST", "/api/tasks/P-99999/dependencies", {"depends_on": a}, status=404)
+
+    def test_dependency_cycles(self):
+        a, b, c = self.mk("A"), self.mk("B"), self.mk("C")
+        self.ok("POST", f"/api/tasks/{b}/dependencies", {"depends_on": a})
+        self.ok("POST", f"/api/tasks/{c}/dependencies", {"depends_on": b})
+        for x, y in ((a, c), (a, b)):  # A on C closes A>B>C>A; A on B closes A>B>A
+            d = self.bad("POST", f"/api/tasks/{x}/dependencies", {"depends_on": y})
+            self.assertIn("cycle", d["error"])
+        # a cycle through parents: a child that must wait for its own parent can never finish it
+        p, ch = self.mk("parent"), self.mk("child")
+        self.ok("PUT", f"/api/tasks/{ch}/parent", {"parent": p})
+        self.assertIn("cycle", self.bad("POST", f"/api/tasks/{ch}/dependencies", {"depends_on": p})["error"])
+        # and the other way: a parent that depends on a task which sits under it
+        self.ok("POST", f"/api/tasks/{p}/dependencies", {"depends_on": a})
+        self.assertIn("cycle", self.bad("POST", f"/api/tasks/{a}/dependencies", {"depends_on": p})["error"])
+
+    def test_parent_set_clear_and_cycles(self):
+        p, ch, g = self.mk("P"), self.mk("C"), self.mk("G")
+        last = self.ok("GET", "/api/events")["last"]
+        got = self.ok("PUT", f"/api/tasks/{ch}/parent", {"parent": p}, actor="claude")
+        self.assertEqual((got["parent_key"], got["parent"]["key"]), (p, p))
+        self.assertEqual([x["key"] for x in self.get(p)["subtasks_list"]], [ch])
+        self.ok("PUT", f"/api/tasks/{g}/parent", {"parent": ch})
+        for x, y in ((p, g), (p, ch), (ch, ch)):  # under its own descendant, under its own child, under itself
+            self.assertIn("cycle" if x != y else "itself", self.bad("PUT", f"/api/tasks/{x}/parent", {"parent": y})["error"])
+        self.bad("PUT", f"/api/tasks/{g}/parent", {"parent": "P-99999"})
+        self.bad("PUT", f"/api/tasks/{g}/parent", {})
+        # a dependency path counts too: P waits for X, so P cannot also sit under X (X would wait for its own subtask)
+        x = self.mk("X")
+        self.ok("POST", f"/api/tasks/{p}/dependencies", {"depends_on": x})
+        self.assertIn("cycle", self.bad("PUT", f"/api/tasks/{p}/parent", {"parent": x})["error"])
+        got = self.ok("DELETE", f"/api/tasks/{ch}/parent", actor="claude")
+        self.assertEqual((got["parent_key"], got["parent"]), (None, None))
+        ev = [e for e in self.ok("GET", f"/api/events?since={last}")["events"] if e["kind"] == "task_updated"]
+        self.assertEqual([e["actor"] for e in ev], ["claude", "user", "claude"])
+        self.assertEqual(ev[0]["data"]["fields"], ["parent_id"])
+        self.assertTrue(ev[0]["summary"].startswith("parent "))
+        # moving to another parent
+        self.ok("PUT", f"/api/tasks/{ch}/parent", {"parent": p})
+        self.ok("PUT", f"/api/tasks/{ch}/parent", {"parent": x})
+        self.assertEqual(self.get(p)["subtasks_list"], [])
+
+    def test_done_refused_while_subtasks_open(self):
+        p, s1, s2 = self.mk("parent"), self.mk("s1"), self.mk("s2")
+        for s in (s1, s2):
+            self.ok("PUT", f"/api/tasks/{s}/parent", {"parent": p})
+        self.assertEqual(self.get(p)["subtasks"], 2)
+        r = self.set_status(p, "done")
+        self.assertEqual(r[0], 409, r[1])
+        self.assertIn(s1, r[1]["error"])
+        self.assertIn(s2, r[1]["error"])
+        self.assertEqual(self.get(p)["status"], "todo")
+        self.ok("PATCH", f"/api/tasks/{s1}", {"status": "done"})
+        self.assertEqual(self.set_status(p, "done")[0], 409)
+        self.ok("PATCH", f"/api/tasks/{s2}", {"status": "closed"})  # closed counts as settled
+        t = self.get(p)
+        self.assertEqual((t["subtasks"], t["subtasks_done"]), (2, 2))
+        self.assertEqual(self.set_status(p, "done")[0], 200)
+        # other statuses are never held back, and neither is closed
+        q, qs = self.mk("q"), self.mk("qs")
+        self.ok("PUT", f"/api/tasks/{qs}/parent", {"parent": q})
+        for st in ("review", "in_progress", "backlog", "closed"):
+            self.assertEqual(self.set_status(q, st)[0], 200, st)
+
+    def test_done_refused_while_dependency_open(self):
+        a, b = self.mk("A"), self.mk("B")
+        self.ok("POST", f"/api/tasks/{b}/dependencies", {"depends_on": a})
+        r = self.set_status(b, "done", actor="claude")
+        self.assertEqual(r[0], 409)
+        self.assertIn(a, r[1]["error"])
+        self.assertIn("depends", r[1]["error"])
+        self.assertEqual(self.set_status(b, "review")[0], 200)
+        self.ok("PATCH", f"/api/tasks/{a}", {"status": "closed"})
+        self.assertEqual(self.set_status(b, "done")[0], 200)
+        # reopening the dependency later does not undo B, and B can be closed at any time
+        self.ok("PATCH", f"/api/tasks/{a}", {"status": "todo"})
+        self.assertEqual(self.get(b)["status"], "done")
+        c = self.mk("C")
+        self.ok("POST", f"/api/tasks/{c}/dependencies", {"depends_on": a})
+        self.assertEqual(self.set_status(c, "closed")[0], 200)
+
+    def test_both_reasons_in_one_message(self):
+        p, s, d = self.mk("p"), self.mk("s"), self.mk("d")
+        self.ok("PUT", f"/api/tasks/{s}/parent", {"parent": p})
+        self.ok("POST", f"/api/tasks/{p}/dependencies", {"depends_on": d})
+        err = self.set_status(p, "done")[1]["error"]
+        self.assertIn("subtasks", err)
+        self.assertIn("depends", err)
+
+    def test_create_with_parent_and_old_status_rules_stay(self):
+        p = self.mk("p")
+        s = self.ok("POST", "/api/tasks", {"title": "s", "parent": p})["key"]
+        self.assertEqual(self.get(s)["parent_key"], p)
+        self.bad("POST", "/api/tasks", {"title": "x", "status": "nope"})
+
+
+class LinkCliTests(Base):
+    def test_cli_links(self):
+        add = lambda t, *a: re.search(r"P-\d+", self.run_cli("add", t, *a).stdout).group(0)  # noqa: E731
+        p, c, a, b = add("parent"), add("child"), add("dep A"), add("needs A")
+        self.assertIn(f"{c} is now a subtask of {p}", self.run_cli("link", c, "--parent", p).stdout)
+        out = self.run_cli("link", b, "--depends-on", a, "--as", "agent").stdout
+        self.assertIn(f"{b} depends on {a}", out)
+        self.assertIn(f"blocked by {a}", out)
+        shown = self.run_cli("show", b).stdout
+        self.assertIn(f"depends on:", shown)
+        self.assertIn(f"{a} [todo] dep A", shown)
+        self.assertIn(f"BLOCKED by {a}", shown)
+        self.assertIn(f"blocks:\n  {b} [todo] needs A", self.run_cli("show", a).stdout)
+        shown = self.run_cli("show", p).stdout
+        self.assertIn("subtasks (0/1 done or closed):", shown)
+        self.assertIn(f"{c} [todo]", shown)
+        self.assertIn(f"parent: {p} [todo] parent", self.run_cli("show", c).stdout)
+        board = self.run_cli("board").stdout
+        self.assertRegex(board, rf"{b} .*BLOCKED")
+        self.assertRegex(board, rf"{p} .*0/1 subtasks")
+        # the rules are reported plainly
+        r = self.run_cli("set", p, "status=done", check=False)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn(f"409 {p} can't be done yet; subtasks still open: {c} (todo)", r.stderr)
+        r = self.run_cli("set", b, "status=done", check=False)
+        self.assertIn(f"depends on tasks that are not done or closed: {a} (todo)", r.stderr)
+        r = self.run_cli("link", a, "--depends-on", b, check=False)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("cycle", r.stderr)
+        self.assertEqual(self.run_cli("link", a, check=False).returncode, 1)
+        # closed: allowed, and hidden from the board like done
+        self.run_cli("set", b, "status=closed")
+        self.assertNotIn(b, self.run_cli("board").stdout)
+        self.assertIn(b, self.run_cli("board", "--all").stdout)
+        self.assertIn(b, self.run_cli("board", "--status", "closed").stdout)
+        self.run_cli("set", c, "status=done")
+        self.run_cli("set", p, "status=done")
+        # unlink
+        self.assertIn("no longer depends", self.run_cli("unlink", b, "--depends-on", a).stdout)
+        self.assertEqual(self.run_cli("unlink", b, "--depends-on", a, check=False).returncode, 1)
+        self.assertEqual(self.run_cli("unlink", c, "--parent", "P-99999", check=False).returncode, 1)
+        self.assertIn("no parent now", self.run_cli("unlink", c, "--parent", p).stdout)
+        self.assertEqual(json.loads(self.run_cli("show", c, "--json").stdout)["parent"], None)
+        self.run_cli("link", c, "--parent", p)
+        self.run_cli("unlink", c, "--parent")
+        kinds = [e["kind"] for e in self.ok("GET", "/api/events")["events"] if e["task"] in (b, c)]
+        self.assertIn("dependency_removed", kinds)
+        self.assertIn("task_updated", kinds)
 
 
 if __name__ == "__main__":
