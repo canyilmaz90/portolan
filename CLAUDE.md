@@ -26,6 +26,7 @@ Everything on the map, terrain mode above all, must look natural and belong to t
 ## How we work
 
 - **One step at a time.** One polished, historically right step, then stop for the user's review with before/after screenshots. Say plainly what is still wrong.
+- **The tracker's watcher runs in every session.** `.claude/settings.json`'s SessionStart hook (`scripts/session-start.sh`) brings the tracker up. The session then starts `scripts/task watch --interval 20` as a background task, acts on what it reports, and starts it again.
 - **Tasks live in the tracker** (`tools/tracker/`, CLI `scripts/task`). Update your task's status, and comment as you go: what you changed, what you checked, and the screenshots (`scripts/task attach`). Copy the user's own words from the task into your work; never narrow them.
 - **Agents.**
   - Only one agent changes the game's code or builds the bridge in the main tree at a time.
