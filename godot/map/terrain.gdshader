@@ -180,9 +180,36 @@ void fragment() {
 	// Sand ripples where the land is bare, up close.
 	base *= 1.0 + 0.08 * bare * (noise4(map_xz * vec2(1.0, 3.0), 30.0).r - 0.5) * (1.0 - smoothstep(0.03, 0.08, footprint));
 
-	// Rock on steep slopes, in strata; scree a little below.
+	float lat = abs(latitude(map_xz.y));
+	// How fast the raw heights rise a few km inland (metres per km, as haven_of tells rocky coasts from low ones).
+	// The heights ease up from the water over two map pixels, so sample 0.5 to 1.5 map pixels inland.
+	float shore_detail = 1.0 - smoothstep(0.03, 0.12, footprint);
+	float rise_per_km = 0.0;
+	if (d > -0.05 && d < 0.4 && shore_detail > 0.0) {
+		vec2 cg = vec2(
+			textureLod(coast_map, map_uv(map_xz + vec2(0.25, 0.0)), 0.0).r - textureLod(coast_map, map_uv(map_xz - vec2(0.25, 0.0)), 0.0).r,
+			textureLod(coast_map, map_uv(map_xz + vec2(0.0, 0.25)), 0.0).r - textureLod(coast_map, map_uv(map_xz - vec2(0.0, 0.25)), 0.0).r
+		);
+		float cl = length(cg);
+		if (cl > 1e-5) {
+			vec2 inland = cg / cl;
+			float h0 = ground_metres(map_xz, 0.0);
+			float r1 = (ground_metres(map_xz + inland * 0.5, 0.0) - h0) / 0.5;
+			float r2 = (ground_metres(map_xz + inland * 1.0, 0.0) - h0) / 1.0;
+			float r3 = (ground_metres(map_xz + inland * 1.5, 0.0) - h0) / 1.5;
+			float km_per_px = max(4.892 * cos(radians(lat)), 1.0);
+			rise_per_km = max(r1, max(r2, r3)) / km_per_px;
+		}
+	}
+	float shore_w = d + 0.08 * (broad.g - 0.5) + 0.05 * (fine.g - 0.5);
+	float shore_rock = (1.0 - smoothstep(0.04, 0.22, shore_w)) * smoothstep(9.0, 25.0, rise_per_km) * shore_detail;
+
+	// Rock on steep slopes, in strata; scree a little below; coastal rock where steep ground meets the sea.
 	float slope = 1.0 - n.y;
-	float rocky = smoothstep(0.32, 0.62, slope + 0.2 * (fine.r - 0.5) + 0.25 * gully) * (1.0 - 0.6 * c.r);
+	float rocky = max(
+		smoothstep(0.32, 0.62, slope + 0.2 * (fine.r - 0.5) + 0.25 * gully) * (1.0 - 0.6 * c.r),
+		shore_rock * (0.45 + 0.55 * fine.r)
+	);
 	vec3 rock = mix(rock_dark, rock_light, 0.25 + 0.6 * fine.r * fine.g);
 	base = mix(base, rock * mix(vec3(1.0), base / max(grey, 0.05), 0.15), rocky * 0.75);
 
@@ -220,15 +247,14 @@ void fragment() {
 	float forest_light = mix(light, 1.0, clumps_shown * 0.2);
 
 	// Snow above the snowline (about 4,800 m at the equator, sea level at 70°), first on faces away from the sun.
-	float lat = abs(latitude(map_xz.y));
 	float snowline = 4800.0 * (1.0 - smoothstep(25.0, 72.0, lat)) + 300.0 * step(lat, 25.0);
 	float shaded_face = 300.0 * clamp(-dot(n.xz, normalize(SUN.xz)) * 4.0, -1.0, 1.0);
 	float snowy = smoothstep(snowline - 250.0, snowline + 250.0, metres + shaded_face + 500.0 * (fine.g - 0.5) - 500.0 * gully);
 	snowy *= 1.0 - smoothstep(0.55, 0.8, slope);
 
-	// A beach where low land meets the sea.
-	float beach = (1.0 - smoothstep(0.08, 0.3, d)) * (1.0 - smoothstep(10.0, 60.0, metres)) * (1.0 - rocky);
-	base = mix(base, sand * (0.9 + 0.2 * fine.r), beach * 0.7 * (1.0 - smoothstep(0.03, 0.12, footprint)));
+	// A beach where low land meets the sea (where heights rise gently inland).
+	float beach = (1.0 - smoothstep(0.06, 0.28, shore_w)) * (1.0 - smoothstep(5.5, 9.5, rise_per_km)) * (1.0 - rocky);
+	base = mix(base, sand * (0.9 + 0.2 * fine.r), beach * 0.7 * shore_detail);
 
 	vec3 land_color = mix(base * light, canopy * forest_light, mass);
 	land_color = mix(land_color, snow * (0.5 + 0.42 * sun) * mix(1.0, occlusion, 0.5), snowy * 0.92);

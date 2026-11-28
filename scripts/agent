@@ -408,19 +408,10 @@ def prepare_worktree(wt, pipeline):
 
 def harness_command(harness, model, brief, timeout_min, wt):
     if harness == "agy":
-        # Edits of existing files need an approval headless mode can't ask for: allow them inside the worktree only.
-        allow = [f"command({c})" for c in ALLOW] + [f"write_file({wt}/**)"]
-        settings = {"permissions": {"allow": allow, "deny": [f"command({c})" for c in DENY]}}
-        home = Path.home()
-        jail = ["bwrap", "--ro-bind", "/", "/", "--dev-bind", "/dev", "/dev", "--proc", "/proc", "--bind", "/tmp", "/tmp"]  # the GPU and X need the real /dev
-        for d in (wt, ROOT / "node_modules", home / ".gemini", home / ".config/antigravity", home / ".cargo", home / ".cache",
-                  home / ".local/share/godot", home / ".npm"):
-            if Path(d).exists():
-                jail += ["--bind", str(d), str(d)]
-        # agy's own modes can't keep edits inside the worktree headless; bubblewrap makes the rest of the disk read-only.
-        return jail + ["--chdir", str(wt), "agy", "-p", brief, "--model", model, "--mode", "accept-edits",
-                       "--settings", json.dumps(settings), "--output-format", "json",
-                       "--print-timeout", f"{timeout_min}m"], {}
+        # All permissions, as the user chose (28 Nov): the sandbox and allow-list caused more trouble than they saved.
+        # The worktree, the brief's rules and the after-run check of the main tree remain.
+        return ["agy", "-p", brief, "--model", model, "--dangerously-skip-permissions", "--output-format", "json",
+                "--print-timeout", f"{timeout_min}m"], {}
     if harness == "opencode":
         bash = {"*": "deny"}
         for c in ALLOW:
