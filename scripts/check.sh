@@ -31,7 +31,7 @@ step "Godot bench on the GPU"
 out=$(mktemp -d)
 # BENCH_TIMEOUT (seconds) gives the bench longer where Vulkan falls back to the CPU (llvmpipe), as after a driver
 # update before a reboot.
-log=$(flock /tmp/portolan-gpu.lock timeout "${BENCH_TIMEOUT:-300}" xvfb-run -a -s "-screen 0 1920x1080x24" godot --path godot --resolution 1920x1080 -- --bench "$out" 2>&1)
+log=$(flock /tmp/portolan-gpu.lock timeout "${BENCH_TIMEOUT:-300}" xvfb-run -a -s "-screen 0 1920x1080x24" godot --path godot --resolution 1920x1080 -- --bench "$out" </dev/null 2>&1)
 grep BENCH <<<"$log" || { echo "$log"; echo "the bench didn't finish"; exit 1; }
 if grep -E "SCRIPT ERROR|^ERROR" <<<"$log"; then echo "Godot reported errors"; exit 1; fi
 step "Linux export"
