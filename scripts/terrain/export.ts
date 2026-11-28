@@ -34,7 +34,8 @@ import { join } from "node:path";
 import { constants, zstdCompressSync, zstdDecompressSync } from "node:zlib";
 import { fromFile } from "geotiff";
 import sharp from "sharp";
-import { OUT_DIR, ROOT } from "../map/paths.ts";
+import { LAKE_RULES, OUT_DIR, OUT_TOPO, ROOT } from "../map/paths.ts";
+import { slug } from "../map/lib.ts";
 import { coverGrid, WATER_UNKNOWN } from "./cover.ts";
 
 const RAW = join(ROOT, "data/raw/terrain");
@@ -166,6 +167,20 @@ const lakeLevels = shores.map((s) => {
   return Math.round(s[Math.floor(s.length * 0.25)]!);
 });
 lakeLevels[0] = 0;
+
+// A hand-kept lake can have a surveyed historical surface. ETOPO's minute-of-arc ground around a drained basin can
+// stand far above its old water (especially the Fucine's mountains and Bientina's very shallow plain).
+const historicRules = (JSON.parse(readFileSync(LAKE_RULES, "utf8")) as { historic: { name: string; surfaceMetres?: number }[] }).historic;
+if (historicRules.some((lake) => lake.surfaceMetres !== undefined)) {
+  const topo = JSON.parse(readFileSync(OUT_TOPO("max"), "utf8")) as { objects: { lakes: { geometries: { properties: { id: string } }[] } } };
+  const ids = topo.objects.lakes.geometries.map((g) => g.properties.id);
+  for (const lake of historicRules) {
+    if (lake.surfaceMetres === undefined) continue;
+    const at = ids.indexOf(slug(lake.name));
+    if (at < 0) throw new Error(`${lake.name}: no finest-detail lake for its historical surface`);
+    lakeLevels[at + 1] = lake.surfaceMetres;
+  }
+}
 
 // The level of the water each pixel is, or (for land within EASE_PX + 1 of the shore) meets: the sea's 0 or a lake's
 // surface, carried in from the water breadth first.
