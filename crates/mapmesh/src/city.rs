@@ -1417,10 +1417,8 @@ impl Line {
 /// The grade a road climbs at no great cost near a town, as the ground rises on the map: the relief is drawn about
 /// twelve times taller than it is (terrain.gd's relief_scale), so a road five in a hundred up looks to climb a third
 /// as steep as a roof, and one steeper as a ladder up the hill (the user, 20 November: roads that "directly goes
-/// upward to reach the city ... we should create some 'natural' looking paths for them"). The great roads over the
-/// country take steeper grades (ROAD_GRADE), as they did over the passes, rather than wind across every slope.
+/// upward to reach the city ... we should create some 'natural' looking paths for them").
 pub(crate) const EASY_GRADE: f32 = 0.05;
-pub(crate) const ROAD_GRADE: f32 = 0.08;
 
 /// What going from `p` to `q` costs a road for each unit of its length (at least 1), or `None` where no road can
 /// go (the water): the climb on the ground as it is drawn (`height`, in metres: the relief, or a town's level ground
