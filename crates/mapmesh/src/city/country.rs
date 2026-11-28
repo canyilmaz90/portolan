@@ -10,19 +10,22 @@
 //! - **Each block cut into fields.** On a grid of cells (CELL) a block is cut again and again, each piece across its
 //!   long side as the land lies there (along the nearest way or river, else along the contour on a slope or the old
 //!   grid in the Po plain), where the pieces come out nearest a field's drawn size and proportion, until each is a
-//!   field (Vanegas, Aliaga and Benes 2012, their parcels, cut by the lie of the land). The cuts bend a little with
-//!   one smooth noise, so neighbors' sides run on together and never quite straight. Every cell of a block belongs
-//!   to one field; between fields there is nothing but their common border.
+//!   field (Vanegas, Aliaga and Benes 2012, their parcels, cut by the lie of the land). The cuts sway with one broad
+//!   noise, so neighbors' sides run on together, and each turns a little off its frame. Every cell of a block
+//!   belongs to one field; between fields there is nothing but their common border.
 //! - **Outlines traced and shared.** Each field's outline is traced from its cells, border by border: each border
 //!   between two fields is traced once, simplified and smoothed, and both fields take it, so they share it exactly.
-//!   A border on a way's verge, the water's edge or a farmstead's yard is laid on that edge itself.
+//!   A border on a way's verge, the water's edge or a farmstead's yard is laid on that edge itself. A border between
+//!   two fields is drawn as walked and ploughed, never ruled (`Plan::natural`: its own bow, now and then a kink, a
+//!   fine wobble, its nodes moved off the grid); a field's corners are rounded as drawn (`eased_corners`).
 //! - **Sizes and proportions.** As laid, a field's area runs from some 10 to 100 times a house's footprint as drawn
 //!   (HOUSE), about 50 in the plain and 30 in the hills, less on the slopes (the user: "20x-100x"); its proportion
 //!   about 2 (median 1.95), within 1 and 3 for all but a few (the Emilian piantata's strips ran some 30-35 by 60-80
 //!   metres, IGM, Atlante dei tipi geografici; the Ager Centuriatus of the Po plain, its 710-metre squares cut into
 //!   strips and plots).
-//! - **Borders.** Many borders carry a hedge or a line of trees (the piantata and the alberata of the plain, the
-//!   hedgerows of the hills), some a field path; the rivers' banks their willows and poplars.
+//! - **Borders.** Many borders carry a hedge or a line of trees (the hedgerows of the hills, the plain's rows of
+//!   pollards), standing with their shadows on the fields; the rest a margin of grass and weeds; some a field path;
+//!   the rivers' banks their willows and poplars. Every tree casts its shadow on the ground.
 //! - **Farms first.** The farmsteads stand square to the lanes and a little back from them (a cascina every 1.2-2
 //!   units in the plain, a podere every 0.8-1.2 in the hills), some deeper in their fields, each with its track to
 //!   the nearest way. The farmed land reaches out along the ways and around the farms and villages and thins out
@@ -112,13 +115,33 @@ const ASPECT: f32 = 2.4;
 const ASPECT_SPREAD: f32 = 0.4;
 const PLAIN_AREA: f32 = 78.0 * HOUSE;
 const HILL_AREA: f32 = 52.0 * HOUSE;
-const AREA_SPREAD: f32 = 0.42;
+const AREA_SPREAD: f32 = 0.5;
 const LEAST_FIELD: f32 = 6.0 * HOUSE;
 /// How farmed the land must be to be cut into fields (`Plan::farmed`): the fields there show hardly at all.
 const FARMED_FROM: f32 = 0.1;
-/// How far the cuts between fields bend, and over what length.
-const BEND: f32 = 0.02;
-const BEND_LENGTH: f32 = 0.85;
+/// How far the cuts between fields bend, and over what length: one broad sway over the country, so neighbors' sides
+/// run on together.
+const BEND: f32 = 0.035;
+const BEND_LENGTH: f32 = 0.6;
+/// How far each cut turns off its frame (radians, N(0, CUT_TURN)): sides never quite parallel, fields a little
+/// trapezoid.
+const CUT_TURN: f32 = 0.05;
+/// Each border between two fields, as it was walked and ploughed, never ruled (the user, 28 November: "the lines are
+/// more straight than the real-world screenshot ... drawn with a ruler"; measured on the user's photograph, a border
+/// bows a median 4% of its length, the clean ones some 3%): its own bow (N(0, BOW) of its chord, at most BOW_MOST),
+/// now and then a kink of 3-8 degrees where an old bound stood (KINKED of them), and a fine wobble along it (WOBBLE
+/// high, over WOBBLE_LENGTH). Each node where only fields meet is moved off the cells' grid by up to NUDGE.
+const BOW: f32 = 0.04;
+const BOW_MOST: f32 = 0.06;
+const KINKED: f32 = 0.4;
+const WOBBLE: (f32, f32) = (0.004, 0.006);
+const WOBBLE_LENGTH: (f32, f32) = (0.15, 0.25);
+const NUDGE: f32 = 0.02;
+/// The points kept of a border between fields: none nearer than this to the line through those kept.
+const BORDER_TOLERANCE: f32 = 0.002;
+/// A cut meeting its piece's side at less than this (radians) leaves a wedge: it costs WEDGE more.
+const SHARPEST: f32 = 0.87;
+const WEDGE: f32 = 1.0;
 /// How far beyond a way's corridor, the water's edge or a yard a field's side on it is laid, so its chords never
 /// cut in.
 const SNAP_OUT: f32 = 0.0025;
@@ -202,6 +225,21 @@ impl Crop {
         }
     }
 
+    /// Its surface as city_ground.gdshader draws it (its mark's spare, whole): 0 rough grass, 1 a mown meadow, 2 bare
+    /// or low (ploughland, stubble, the vines' earth), 3 standing corn; and how far apart its furrows or drill rows run
+    /// (FURROW times): ploughland's coarse, the corn's fine.
+    fn surface(self) -> (f32, f32) {
+        match self {
+            Crop::Pasture | Crop::Fallow | Crop::Olives => (0.0, 1.0),
+            Crop::Meadow | Crop::WaterMeadow => (1.0, 1.0),
+            Crop::Ploughed => (2.0, 1.4),
+            Crop::Stubble => (2.0, 1.1),
+            Crop::Vines => (2.0, 1.0),
+            Crop::Wheat | Crop::Barley => (3.0, 0.8),
+            Crop::Green => (3.0, 0.9),
+        }
+    }
+
     /// How far a field's light strays from its crop's, each way (as the photograph's clusters spread): ploughland
     /// from dark earth to light tan, the young corn from the darkest green to mid, the rest less.
     fn spread(self) -> (f32, f32) {
@@ -223,9 +261,15 @@ impl Crop {
 struct Plot {
     outline: Vec<P2>,
     holes: Vec<Vec<P2>>,
+    /// Its outline's corners: where its borders meet.
+    corners: Vec<P2>,
     crop: Crop,
     color: (f32, f32, f32),
     furrows: f32,
+    /// How far apart its furrows run (FURROW times), and its look (`Crop::surface`'s kind, and a number of its own
+    /// below 1: city_ground.gdshader's mark.y).
+    spacing: f32,
+    look: f32,
     shown: f32,
     deep: f32,
 }
@@ -239,6 +283,8 @@ struct Hedge {
     off: f32,
     bank: bool,
     shows: f32,
+    /// A margin: the unploughed balk of grass and weeds along a border with no hedge (its color), lying flat.
+    margin: Option<Rgb>,
 }
 
 /// A border between a field and what lies beside it, traced once: its line (the field on its right), the field,
@@ -416,6 +462,8 @@ struct Plan<'p, 'a> {
     trees: Vec<Tree>,
     farms: Vec<Farm>,
     added: Vec<Way>,
+    /// The borders between fields as traced (to measure how they bow).
+    traced: std::cell::RefCell<Vec<Vec<P2>>>,
     /// Which query last met each shape (so that a query meets each once), and the last query's number.
     met: std::cell::RefCell<(u32, Vec<u32>)>,
 }
@@ -727,12 +775,9 @@ fn plan<'p, 'a>(c: &'p Country<'a>, ways: &[Way]) -> Plan<'p, 'a> {
     for j in 0..m {
         for i in 0..n {
             let k = j * n + i;
-            // What the town built, and a cell about it: its houses keep their yards and gardens.
-            let taken = built[k]
-                || (i > 0 && built[k - 1])
-                || (i + 1 < n && built[k + 1])
-                || (j > 0 && built[k - n])
-                || (j + 1 < m && built[k + n]);
+            // What the town built (its houses claimed with a margin about them; their yards and gardens, drawn over
+            // the fields, hide a field's edge under them): fields come up close to it, never round it in a blob.
+            let taken = built[k];
             let held = open.data[(j / 3).min(open.m - 1) * open.n + (i / 3).min(open.n - 1)];
             let coarse = (j / 5).min(grade.m - 1) * grade.n + (i / 5).min(grade.n - 1);
             let p = land.point(k);
@@ -830,6 +875,7 @@ fn plan<'p, 'a>(c: &'p Country<'a>, ways: &[Way]) -> Plan<'p, 'a> {
         trees: Vec::new(),
         farms: Vec::new(),
         added: Vec::new(),
+        traced: std::cell::RefCell::new(Vec::new()),
         met: std::cell::RefCell::new((0, Vec::new())),
     };
     for k in 0..plan.rivers.len() {
@@ -1386,9 +1432,13 @@ impl Plan<'_, '_> {
                 // Cut as the land lies there (its grain, along the nearest way or river) or square to the piece's own
                 // long side (as a piece near a field's size is cut).
                 let range = |x: &[f32]| x.iter().fold((f32::MAX, f32::MIN), |(lo, hi), y| (lo.min(*y), hi.max(*y)));
-                // (A great piece is cut by the grain alone.)
-                let ways: &[P2] = if a > 4.0 * want { &[self.lie(mid)] } else { &[self.lie(mid), own] };
-                let frames: Vec<(Vec<f32>, Vec<f32>)> = ways
+                // (Each frame turned a little off its way, so sides side by side are never quite parallel.)
+                // (A great piece is cut by the grain, and by its own frame only where the grain lies slantwise across
+                // it, which would leave wedges.)
+                let ways =
+                    [rotate(self.lie(mid), CUT_TURN * normal(&mut rng)), rotate(own, CUT_TURN * normal(&mut rng))];
+                let slantwise = dot(ways[0], ways[1]).abs().min(cross(ways[0], ways[1]).abs()) > 0.26;
+                let frames: Vec<(Vec<f32>, Vec<f32>)> = ways[..if a > 4.0 * want && !slantwise { 1 } else { 2 }]
                     .iter()
                     .map(|e| {
                         let u = turn(*e);
@@ -1432,6 +1482,19 @@ impl Plan<'_, '_> {
                         }
                         // Across the piece's long side, or along it (which makes for long strips: less often).
                         let across = (dim == 0) == (ls >= lv);
+                        // A cut meeting the piece's side slantwise leaves a wedge either side of it (its side's way
+                        // from a little before the cut to a little after, against the cut's).
+                        let slant = |b: usize| -> f32 {
+                            let (p, q) = (b.saturating_sub(2), (b + 1).min(bins - 1));
+                            if q <= p || cnt[p] == 0 || cnt[q] == 0 {
+                                return 0.0;
+                            }
+                            let dt = (q - p) as f32 * CELL;
+                            [lo[q] - lo[p], hi[q] - hi[p]]
+                                .iter()
+                                .map(|d| if dt.atan2(d.abs()) < SHARPEST { WEDGE } else { 0.0 })
+                                .sum()
+                        };
                         for cut_at in 1..bins {
                             let (c1, l1, h1, last) = before[cut_at];
                             let (c2, l2, h2, first) = after[cut_at];
@@ -1443,6 +1506,7 @@ impl Plan<'_, '_> {
                             let lean = if !across && proportion > 1.5 { 0.15 } else { 0.0 };
                             let total = k1
                                 + k2
+                                + slant(cut_at)
                                 + lean
                                 + grain
                                 + 0.05 * (c1 as f32 / c2 as f32).ln().abs()
@@ -1664,6 +1728,49 @@ impl Plan<'_, '_> {
         add(at, mul(unit(sub(p, at)), side * (SNAP_OUT + 0.002)))
     }
 
+    /// A border between two fields (`line`, eased off the cells' grid) as it was walked and ploughed, never ruled: its
+    /// own bow, now and then a kink, a fine wobble along it, its ends moved with their nodes (`moved`) and the line
+    /// between with them, evenly. A point that would come onto a way or the water stays where it was.
+    fn natural(&self, line: &[P2], key: u32, (from, to): (P2, P2)) -> Vec<P2> {
+        let pts = resample(line, 0.0125);
+        let n = pts.len();
+        let mut along = vec![0.0f32; n];
+        for i in 1..n {
+            along[i] = along[i - 1] + length(sub(pts[i], pts[i - 1]));
+        }
+        let total = along[n - 1].max(1e-6);
+        let chord = length(sub(pts[n - 1], pts[0]));
+        let mut rng = Rng(mix(self.c.seed ^ key.wrapping_mul(0x2545_f491) ^ 0xb0e5));
+        let bow = (BOW * normal(&mut rng)).clamp(-BOW_MOST, BOW_MOST) * chord;
+        let kink = rng.chance(KINKED).then(|| {
+            let slope = rng.range(3.0f32, 8.0).to_radians().tan() * if rng.chance(0.5) { 1.0 } else { -1.0 };
+            (rng.range(0.25, 0.75) * total, slope)
+        });
+        let (high, long, wobble) = (rng.range(WOBBLE.0, WOBBLE.1), rng.range(WOBBLE_LENGTH.0, WOBBLE_LENGTH.1), rng.0);
+        let clear = |p: P2| {
+            self.clearance(p) > 0.0
+                && self.land.get(p) != Some(WATER)
+                && self.river_buckets.near(p).all(|id| {
+                    let (a, b, r) = self.rivers[id as usize];
+                    seg_dist(p, a, b) > r
+                })
+        };
+        (0..n)
+            .map(|i| {
+                let (s, t) = (along[i], along[i] / total);
+                let mut off = bow * 4.0 * t * (1.0 - t);
+                if let Some((at, slope)) = kink {
+                    off += slope * ((s - at).max(0.0) - (total - at) * t);
+                }
+                off += high * (2.0 * smooth(s / long, wobble) - 1.0) * smoothstep(0.0, 0.06, s.min(total - s));
+                let side = turn(unit(sub(pts[(i + 2).min(n - 1)], pts[i.saturating_sub(2)])));
+                let carried = add(pts[i], lerp(from, to, t));
+                let moved = add(carried, mul(side, off));
+                if i == 0 || i == n - 1 || clear(moved) { moved } else { carried }
+            })
+            .collect()
+    }
+
     /// Each field's outline traced from its cells, border by border; each border traced once and shared by both its
     /// sides. The borders, for the hedges.
     fn outlines(&mut self, leaves: &[Vec<u32>]) -> Vec<Border> {
@@ -1682,6 +1789,20 @@ impl Plan<'_, '_> {
                 }
             }
             distinct >= 3 || (distinct == 2 && c[0] == c[3] && c[1] == c[2])
+        };
+        // A node where only fields meet is moved off the grid a little, each the same way for every border that
+        // ends at it (the borders between it and the next node move with it, evenly).
+        let seed = self.c.seed;
+        let nudge = |v: u32| -> P2 {
+            let (i, j) = at(v);
+            let c = [self.code(i - 1, j - 1), self.code(i, j - 1), self.code(i - 1, j), self.code(i, j)];
+            if c.iter().any(|x| *x <= FIELD_CODE) || !node(v) {
+                return [0.0, 0.0];
+            }
+            let h = mix(seed ^ v.wrapping_mul(0x9e37_79b1) ^ 0x70de);
+            let angle = (h & 0xffff) as f32 / 65536.0 * TAU;
+            let far = NUDGE * (0.35 + 0.65 * (h >> 16) as f32 / 65536.0);
+            [far * angle.cos(), far * angle.sin()]
         };
         let mut spots: HashMap<u32, P2> = HashMap::new();
         let mut done: HashMap<u32, (u32, u32, Vec<P2>)> = HashMap::new();
@@ -1717,7 +1838,7 @@ impl Plan<'_, '_> {
                 [(b0 - a0) as f32, (b1 - a1) as f32]
             };
             let mut used = vec![false; edges.len()];
-            let mut rings: Vec<Vec<P2>> = Vec::new();
+            let mut rings: Vec<(Vec<P2>, Vec<P2>)> = Vec::new();
             for first in 0..edges.len() {
                 if used[first] {
                     continue;
@@ -1746,6 +1867,7 @@ impl Plan<'_, '_> {
                     (0..count).min_by_key(|x| edges[lp[*x]].0).unwrap()
                 };
                 let mut ring: Vec<P2> = Vec::new();
+                let mut ends: Vec<P2> = Vec::new();
                 let mut x = 0;
                 while x < count {
                     // A border from this node to the next.
@@ -1773,36 +1895,53 @@ impl Plan<'_, '_> {
                             let pts: Vec<P2> =
                                 corners.iter().map(|v| *spots.entry(*v).or_insert_with(|| self.spot(*v))).collect();
                             let exact = [BY_WAY, BY_RIVER, BY_SHORE, BY_YARD].map(|b| b as u32).contains(&other);
-                            let line = if exact { simplify(&pts, 0.0015) } else { simplify(&eased(&pts), 0.003) };
+                            let line = if exact {
+                                simplify(&pts, 0.0015)
+                            } else if other > FIELD_CODE {
+                                let moved = (nudge(corners[0]), nudge(corners[corners.len() - 1]));
+                                let line = simplify(&self.natural(&eased(&pts), key, moved), BORDER_TOLERANCE);
+                                self.traced.borrow_mut().push(line.clone());
+                                line
+                            } else {
+                                simplify(&eased(&pts), 0.003)
+                            };
                             done.insert(key, (corners[0], corners[1], line.clone()));
                             borders.push(Border { line: line.clone(), field: f, other });
                             line
                         }
                     };
+                    ends.push(line[0]);
                     ring.extend(&line[..line.len() - 1]);
                 }
                 ring.dedup_by(|a, b| length(sub(*a, *b)) < 1e-6);
                 if ring.len() >= 3 {
-                    rings.push(ring);
+                    // (Its corners: where its borders meet, if it has nodes at all.)
+                    if !nodes.iter().any(|b| *b) {
+                        ends.clear();
+                    }
+                    rings.push((ring, ends));
                 }
             }
             // The outline (the greatest ring) and its holes.
-            let outer = (0..rings.len()).max_by(|a, b| area(&rings[*a]).total_cmp(&area(&rings[*b])));
+            let outer = (0..rings.len()).max_by(|a, b| area(&rings[*a].0).total_cmp(&area(&rings[*b].0)));
             let Some(outer) = outer else {
                 fields.push(None);
                 continue;
             };
-            let outline = rings.swap_remove(outer);
-            let holes: Vec<Vec<P2>> = rings.into_iter().filter(|r| area(r) < 0.0).collect();
-            fields.push(Some((outline, holes)));
+            let (outline, corners) = rings.swap_remove(outer);
+            let holes: Vec<Vec<P2>> = rings.into_iter().map(|r| r.0).filter(|r| area(r) < 0.0).collect();
+            fields.push(Some((outline, holes, corners)));
         }
-        for (outline, holes) in fields.into_iter().flatten() {
+        for (outline, holes, corners) in fields.into_iter().flatten() {
             self.fields.push(Plot {
                 outline,
                 holes,
+                corners,
                 crop: Crop::Fallow,
                 color: (0.0, 0.0, 0.0),
                 furrows: 0.0,
+                spacing: 1.0,
+                look: 0.0,
                 shown: 0.0,
                 deep: 0.0,
             });
@@ -1828,6 +1967,12 @@ impl Plan<'_, '_> {
             let grazed = (0.12 + 0.55 * margin + 0.4 * steep).min(0.9);
             let copse = rng.chance(0.01 + 0.25 * steep + 0.15 * margin * margin);
             let crop = if copse { Crop::Pasture } else { self.crop(mid, farm, grazed, &mut rng) };
+            // Vines as most grew in 1490: hung on rows of maples, elms and poplars with the corn sown between them
+            // (the piantata of the plain, the alberata of the hills: Sereni, Storia del paesaggio agrario italiano,
+            // 1961; the rows of trees in Leonardo's drawing of the Arno valley, 1473); a vineyard of its own now and
+            // then on the hills.
+            let piantata = crop == Crop::Vines && (self.plain || !rng.chance(0.35));
+            let crop = if piantata { rng.pick(&[Crop::Wheat, Crop::Green, Crop::Green, Crop::Stubble]) } else { crop };
             let (look, kind) = crop.look();
             let (least, most) = crop.spread();
             let tone = rng.range(least, most);
@@ -1840,12 +1985,19 @@ impl Plan<'_, '_> {
             // (Each field a little more or less, so the farmland's edge is ragged field by field, never a line.)
             let deep = smoothstep(0.1, 0.8, self.farmed.sample(mid) + rng.range(-0.18, 0.18));
             (plot.crop, plot.color, plot.furrows, plot.shown, plot.deep) = (crop, color, furrows, shown, deep);
+            // Its furrows a little finer or coarser than another's; its own number (its patches, its headland).
+            let (surface, spacing) = crop.surface();
+            plot.spacing = spacing * rng.range(0.8, 1.25);
+            plot.look = surface + rng.range(0.0, 0.98);
             // None on the fields fading out at the edge of the farmed land.
             if shown < 0.4 {
                 continue;
             }
             let size = area(&outline).abs();
-            if copse {
+            if piantata {
+                let gap = rng.range(0.12, 0.2);
+                self.olive_rows(&outline, mid, long, (gap, 0.058, (0.45, 0.62), 0.12), 99, 1, &mut rng);
+            } else if copse {
                 // A few great clumps of old standards over the grazing.
                 for _ in 0..(size / 0.12).ceil() as usize {
                     if let Some(p) = inside(&outline, &mut rng) {
@@ -1860,10 +2012,10 @@ impl Plan<'_, '_> {
                 let along = if length(up) > 0.5 { turn(up) } else { long };
                 let gap = if crop == Crop::Olives { 0.075 } else { 0.11 };
                 let rows = if crop == Crop::Olives { 99 } else { rng.pick(&[1, 1, 2]) };
-                self.olive_rows(&outline, mid, along, gap, rows, 3, &mut rng);
+                self.olive_rows(&outline, mid, along, (gap, 0.068, (0.5, 0.95), 0.2), rows, 3, &mut rng);
             } else if farm.is_some_and(|x| length(sub(self.farms[x].yard, mid)) < 0.7) && rng.chance(0.06) {
                 // An orchard by the farm.
-                self.olive_rows(&outline, mid, long, 0.085, 99, 1, &mut rng);
+                self.olive_rows(&outline, mid, long, (0.085, 0.068, (0.5, 0.95), 0.2), 99, 1, &mut rng);
             } else if rng.chance(0.3) {
                 // A lone tree or a few in the field, an oak or a walnut left standing.
                 for _ in 0..rng.pick(&[1, 2, 3, 4]) {
@@ -1877,11 +2029,20 @@ impl Plan<'_, '_> {
         }
     }
 
-    /// Rows of trees across a field along `along`, `gap` apart (at most `rows` of them about its middle), of `kind`
-    /// (3 olives, 1 fruit trees): loose, the trees of every size, a third of a spacing off their places and some
-    /// missing.
+    /// Rows of trees across a field along `along`, `gap` apart (at most `rows` of them about its middle), a tree
+    /// about every `step` along them, of `sizes` and of `kind` (3 olives, 1 fruit trees or a piantata's maples):
+    /// loose, the trees of every size, a third of a spacing off their places and `missing` of them gone.
     #[allow(clippy::too_many_arguments)]
-    fn olive_rows(&mut self, outline: &[P2], mid: P2, along: P2, gap: f32, rows: usize, kind: u32, rng: &mut Rng) {
+    fn olive_rows(
+        &mut self,
+        outline: &[P2],
+        mid: P2,
+        along: P2,
+        (gap, step, sizes, missing): (f32, f32, (f32, f32), f32),
+        rows: usize,
+        kind: u32,
+        rng: &mut Rng,
+    ) {
         let across = turn(along);
         let (mut lo, mut hi) = (f32::MAX, f32::MIN);
         for p in outline {
@@ -1899,12 +2060,12 @@ impl Plan<'_, '_> {
             for (t0, t1) in chords(outline, o, along) {
                 let mut t = t0 + rng.range(0.02, 0.05);
                 while t < t1 - 0.02 {
-                    if !rng.chance(0.2) {
+                    if !rng.chance(missing) {
                         let p = add(add(o, mul(along, t)), mul(across, rng.range(-0.01, 0.01)));
-                        let size = rng.range(0.5, 0.95);
+                        let size = rng.range(sizes.0, sizes.1);
                         self.tree(p, size, kind, rng);
                     }
-                    t += 0.068 * rng.range(0.7, 1.3);
+                    t += step * rng.range(0.7, 1.3);
                 }
             }
         }
@@ -1989,11 +2150,23 @@ impl Plan<'_, '_> {
                 let other = (border.other - FIELD_CODE - 1) as usize;
                 let shown = own.min(self.fields.get(other).map_or(0.0, |f| f.shown));
                 let deep = deep.min(self.fields.get(other).map_or(0.0, |f| f.deep));
-                if shown < 0.5 || !rng.chance(if self.plain { 0.4 } else { 0.34 }) {
+                if shown < 0.5 {
                     continue;
                 }
-                let wide = rng.range(0.018, 0.028);
+                if !rng.chance(if self.plain { 0.4 } else { 0.34 }) {
+                    // No hedge: its balk of grass and weeds, the plough's turning strip, a ditch's lip.
+                    self.margin(&line, deep, &mut rng);
+                    continue;
+                }
+                let wide = rng.range(0.024, 0.04);
                 let pieces = self.hedge(&line, (wide, 0.0), false, deep, &mut rng);
+                // Where it meets another border, now and then a clump: a hedge swells into a copse at its corners.
+                for end in [line[0], line[line.len() - 1]] {
+                    if rng.chance(0.2) {
+                        let count = rng.pick(&[2, 3, 4]);
+                        self.clump(end, 0.035, count, &[1, 1, 3], 0.85, &mut rng);
+                    }
+                }
                 if rng.chance(if self.plain { 0.3 } else { 0.18 }) {
                     let kind = if self.plain { rng.pick(&[1, 1, 0]) } else { rng.pick(&[1, 2, 0]) };
                     for piece in pieces {
@@ -2049,12 +2222,33 @@ impl Plan<'_, '_> {
                             * (0.35 + 0.65 * ends)
                     })
                     .collect();
-                self.hedges.push(Hedge { line: pts.clone(), width, off, bank, shows });
+                self.hedges.push(Hedge { line: pts.clone(), width, off, bank, shows, margin: None });
                 pieces.push(pts);
             }
             a = end + if bank { rng.range(0.04, 0.4) } else { rng.range(0.02, 0.15) };
         }
         pieces
+    }
+
+    /// A border's margin along `line`: a strip of grass and weeds unbroken along it, some 0.006-0.012 wide and
+    /// uneven, its color a weedy pasture's, a little different border by border.
+    fn margin(&mut self, line: &[P2], deep: f32, rng: &mut Rng) {
+        let shows = smoothstep(0.0, 0.45, deep) * rng.range(0.5, 0.8);
+        let (wide, seed) = (rng.range(0.006, 0.012), rng.0);
+        let path = Line::new(line.to_vec());
+        let mut along = 0.0;
+        let width = (0..line.len())
+            .map(|i| {
+                if i > 0 {
+                    along += length(sub(line[i], line[i - 1]));
+                }
+                let ends = smoothstep(0.0, 0.04, along.min(path.length() - along));
+                wide * (0.6 + 0.8 * smooth(along * 6.0, seed)) * (0.5 + 0.5 * ends)
+            })
+            .collect();
+        let tone = rng.range(0.94, 1.06) * 0.95;
+        let color = rgb(0.372 * tone, 0.421 * tone, 0.275 * tone);
+        self.hedges.push(Hedge { line: line.to_vec(), width, off: 0.0, bank: false, shows, margin: Some(color) });
     }
 
     /// A loose row of trees along `line`, `off` to its right.
@@ -2158,6 +2352,76 @@ fn farm_crops(rng: &mut Rng) -> [f32; 11] {
     out
 }
 
+/// A field's outline with its corners eased where the plough turned (`corners`: where its borders meet), as a field's
+/// corners are seen from above, a little round, the scrub or the grass of the border filling them: each corner
+/// sharper than about 150 degrees and bulging out (never one turned in, which would reach into a neighbor), by some
+/// 0.02-0.04, less where its sides are short. Only as drawn: the borders the fields share stay as they are.
+fn eased_corners(ring: &[P2], corners: &[P2], seed: u32) -> Vec<P2> {
+    let n = ring.len();
+    if n < 4 || corners.is_empty() {
+        return ring.to_vec();
+    }
+    let mut along = vec![0.0f32; n + 1];
+    for i in 0..n {
+        along[i + 1] = along[i] + length(sub(ring[(i + 1) % n], ring[i]));
+    }
+    let total = along[n];
+    let turning = area(ring).signum();
+    // The point `s` round the ring.
+    let at = |s: f32| {
+        let s = s.rem_euclid(total);
+        let i = along.partition_point(|x| *x <= s).clamp(1, n) - 1;
+        let t = (s - along[i]) / (along[i + 1] - along[i]).max(1e-9);
+        lerp(ring[i], ring[(i + 1) % n], t)
+    };
+    let mut marked: Vec<usize> = (0..n).filter(|i| corners.contains(&ring[*i])).collect();
+    marked.sort_unstable();
+    marked.dedup();
+    // Each corner rounded: its place round the ring and how far each way.
+    let mut round: Vec<(usize, f32)> = Vec::new();
+    for (k, &i) in marked.iter().enumerate() {
+        let (before, after) = (marked[(k + marked.len() - 1) % marked.len()], marked[(k + 1) % marked.len()]);
+        let gap = |a: usize, b: usize| (along[b] - along[a]).rem_euclid(total);
+        let room = gap(before, i).min(gap(i, after));
+        let room = if marked.len() == 1 { total / 3.0 } else { room };
+        let h = mix(seed ^ (i as u32).wrapping_mul(0x27d4_eb2d) ^ 0xc0e2);
+        let r = (0.02 + 0.02 * (h >> 8) as f32 / 16_777_216.0).min(0.3 * room);
+        if r < 0.006 {
+            continue;
+        }
+        let (p, a, b) = (ring[i], at(along[i] - r), at(along[i] + r));
+        let (u, v) = (unit(sub(p, a)), unit(sub(b, p)));
+        // How far it turns, and whether outward (a corner of the field, not a notch in it).
+        let bulge = cross(u, v) * turning > 0.0;
+        if bulge && dot(u, v) < 0.866 {
+            round.push((i, r));
+        }
+    }
+    if round.is_empty() {
+        return ring.to_vec();
+    }
+    let near = |j: usize| {
+        round.iter().any(|(i, r)| {
+            let d = (along[j] - along[*i]).rem_euclid(total);
+            *i != j && d.min(total - d) < *r
+        })
+    };
+    let mut out = Vec::with_capacity(n + 4 * round.len());
+    for j in 0..n {
+        if let Some((_, r)) = round.iter().find(|(i, _)| *i == j) {
+            let (a, p, b) = (at(along[j] - r), ring[j], at(along[j] + r));
+            for k in 0..=4 {
+                let t = k as f32 / 4.0;
+                out.push(add(add(mul(a, (1.0 - t) * (1.0 - t)), mul(p, 2.0 * t * (1.0 - t))), mul(b, t * t)));
+            }
+        } else if !near(j) {
+            out.push(ring[j]);
+        }
+    }
+    out.dedup_by(|a, b| length(sub(*a, *b)) < 1e-6);
+    out
+}
+
 /// A hedge's strip: its quads, left side then right, at each piece of its line.
 fn hedge_quads(h: &Hedge) -> Vec<[P2; 4]> {
     let n = h.line.len();
@@ -2173,8 +2437,20 @@ fn hedge_color(bank: bool) -> Rgb {
     if bank { rgb(0.25, 0.32, 0.16) } else { rgb(0.2, 0.26, 0.12) }
 }
 
-/// The country drawn: its fields on the ground and the hedges along their borders, its farmsteads and trees
-/// standing.
+/// The way a shadow falls on the ground (city_shadow.gdshader's: away from SUN, as the layout lies), and how far for
+/// each unit of height (the sun some 43 degrees high).
+const SHADOW_WAY: P2 = [0.7534, 0.6575];
+const SHADOW_LONG: f32 = 1.074;
+/// How high a hedge and a bank's scrub stand (their shadows'), and how dark a shadow is.
+const HEDGE_HIGH: f32 = 0.012;
+const BANK_HIGH: f32 = 0.014;
+const HEDGE_SHADE: f32 = 0.38;
+const TREE_SHADE: f32 = 0.42;
+/// How far a hedge's foot darkens the field beside it on its sunny side.
+const FOOT: f32 = 0.008;
+
+/// The country drawn: its fields on the ground; the shadows of its hedges, the hedges and the margins along their
+/// borders; the shadows of its trees; its farmsteads and trees standing.
 fn draw(c: &Country, plan: &Plan, fields: &mut Geometry, standing: &mut Geometry) {
     for plot in &plan.fields {
         if plot.shown < 0.06 {
@@ -2182,15 +2458,71 @@ fn draw(c: &Country, plan: &Plan, fields: &mut Geometry, standing: &mut Geometry
         }
         let color = rgb_of(plot.color);
         let kind = plot.crop.look().1;
-        let mut rings: Vec<&[P2]> = vec![&plot.outline];
+        let outline = eased_corners(&plot.outline, &plot.corners, c.seed);
+        let mut rings: Vec<&[P2]> = vec![&outline];
         rings.extend(plot.holes.iter().map(|h| h.as_slice()));
         // How deep in the farmed land it lies, as one (city_ground.gdshader fades a field in by it, and its color
         // into the plain's over a wider belt): the patchwork thins into the plain field by field, each even inside.
-        fields.plot(&rings, |_| plot.deep, plot.furrows, color, kind);
+        fields.plot(&rings, |_| plot.deep, (plot.furrows, plot.spacing), plot.look, color, kind);
     }
+    // A hedge stands: its shadow falls on the fields away from the sun, and its foot darkens them a little.
+    for h in plan.hedges.iter().filter(|h| h.margin.is_none()) {
+        let shift = mul(SHADOW_WAY, SHADOW_LONG * if h.bank { BANK_HIGH } else { HEDGE_HIGH });
+        let n = h.line.len();
+        let (mut left, mut right) = (Vec::with_capacity(n), Vec::with_capacity(n));
+        for i in 0..n {
+            let side = turn(unit(sub(h.line[(i + 1).min(n - 1)], h.line[i.saturating_sub(1)])));
+            let base = add(h.line[i], mul(side, h.off));
+            let across = dot(shift, side);
+            let on = add(base, sub(shift, mul(side, across)));
+            let half = 0.5 * h.width[i];
+            left.push(add(on, mul(side, (-half).min(across - half) - FOOT)));
+            right.push(add(on, mul(side, half.max(across + half) + FOOT)));
+        }
+        let shade = HEDGE_SHADE * h.shows;
+        for i in 0..n - 1 {
+            let feet =
+                [[1.0, 0.0, shade, -1.0], [1.0, 0.0, shade, -1.0], [1.0, 0.0, shade, 1.0], [1.0, 0.0, shade, 1.0]];
+            fields.marked(&[left[i], left[i + 1], right[i + 1], right[i]], &feet, SHADOW, SHADE);
+        }
+    }
+    // The hedges, the banks' scrub and the margins (city_ground.gdshader: a hedge or a bank lit as the mass of crowns
+    // it is, a margin feathered into its fields), each across from -1 to 1.
     for h in &plan.hedges {
+        let (color, what) = match h.margin {
+            Some(color) => (color, 3.0),
+            None => (hedge_color(h.bank), if h.bank { 2.0 } else { 1.0 }),
+        };
         for quad in hedge_quads(h) {
-            fields.lay(&quad, &[[h.shows, 0.0]], hedge_color(h.bank), GRASS);
+            let feet = [
+                [1.0, what, h.shows, -1.0],
+                [1.0, what, h.shows, -1.0],
+                [1.0, what, h.shows, 1.0],
+                [1.0, what, h.shows, 1.0],
+            ];
+            fields.marked(&quad, &feet, color, GRASS);
+        }
+    }
+    // Each tree's shadow: its crown's, an ellipse thrown away from the sun, and its trunk's.
+    for t in &plan.trees {
+        let (r, low, rise) = if t.kind == 0 { (0.021 * t.size, 0.0, 0.178 * t.size) } else { crown(t.kind, t.size) };
+        let reach = (low + 0.5 * rise) * SHADOW_LONG;
+        let mid = add(t.at, mul(SHADOW_WAY, reach));
+        let (along, across) = ((r * r + (0.5 * rise * SHADOW_LONG).powi(2)).sqrt(), r);
+        let side = turn(SHADOW_WAY);
+        let mut fan = vec![mid];
+        for k in 0..=10 {
+            let a = TAU * k as f32 / 10.0;
+            fan.push(add(mid, add(mul(SHADOW_WAY, along * a.cos()), mul(side, across * a.sin()))));
+        }
+        fields.marked(&fan, &[[1.0, 1.0, TREE_SHADE, 0.0], [0.0, 1.0, TREE_SHADE, 0.0]], SHADOW, SHADE);
+        if t.kind != 3 && reach > along {
+            let w = 0.006 * t.size;
+            let to = sub(mid, mul(SHADOW_WAY, along * 0.8));
+            let quad =
+                [add(t.at, mul(side, -w)), add(to, mul(side, -w)), add(to, mul(side, w)), add(t.at, mul(side, w))];
+            let feet = [[1.0, 1.0, TREE_SHADE, -1.0], [1.0, 1.0, TREE_SHADE, -1.0], [1.0, 1.0, TREE_SHADE, 1.0]];
+            fields.marked(&quad, &feet, SHADOW, SHADE);
         }
     }
     for f in &plan.farms {
@@ -2205,6 +2537,10 @@ fn draw(c: &Country, plan: &Plan, fields: &mut Geometry, standing: &mut Geometry
         standing.tree(t.at, t.size, t.kind, t.tone);
     }
 }
+
+/// A shadow's color on the ground (as dark as city_shadow.gdshader's).
+const SHADOW: Rgb = [0.006, 0.007, 0.012];
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -2627,7 +2963,7 @@ mod tests {
             with_country(style, REACH, |c, ways, _| {
                 let plan = plan(c, ways);
                 let paths = plan.added.iter().filter(|w| w.rank == SENTIERO).count();
-                let hedges = plan.hedges.iter().filter(|h| !h.bank).count();
+                let hedges = plan.hedges.iter().filter(|h| !h.bank && h.margin.is_none()).count();
                 let banks = plan.hedges.iter().filter(|h| h.bank).count();
                 assert!(paths >= 3, "style {style}: {paths} field paths");
                 assert!(hedges >= 20, "style {style}: {hedges} hedges");
@@ -2637,6 +2973,43 @@ mod tests {
                     let on = ways.iter().map(|x| away(&x.line, w.line[0])).fold(f32::MAX, f32::min);
                     assert!(on < 0.02, "style {style}: a field path begins {on} from a way");
                 }
+            });
+        }
+    }
+
+    /// How far each border between two fields bows: its greatest distance from the straight line between its ends,
+    /// over that line's length (borders of at least `least` long), sorted.
+    fn bows(plan: &Plan, least: f32) -> Vec<f32> {
+        let mut out: Vec<f32> = plan
+            .traced
+            .borrow()
+            .iter()
+            .filter_map(|line| {
+                let (a, b) = (line[0], line[line.len() - 1]);
+                let chord = length(sub(b, a));
+                (chord >= least).then(|| line.iter().map(|p| seg_dist(*p, a, b)).fold(0.0, f32::max) / chord)
+            })
+            .collect();
+        out.sort_by(f32::total_cmp);
+        out
+    }
+
+    #[test]
+    fn borders_bow_as_walked_never_ruled() {
+        for style in [LOMBARD, TUSCAN] {
+            with_country(style, REACH, |c, ways, _| {
+                let plan = plan(c, ways);
+                let b = bows(&plan, 0.2);
+                assert!(b.len() > 60, "style {style}: {} borders", b.len());
+                let median = b[b.len() / 2];
+                let straight = b.iter().filter(|x| **x < 0.012).count() as f32 / b.len() as f32;
+                let (p25, p75) = (b[b.len() / 4], b[3 * b.len() / 4]);
+                println!(
+                    "style {style}: {} borders, bow median {median} (p25 {p25}, p75 {p75}), {straight} under 0.012",
+                    b.len()
+                );
+                assert!((0.03..=0.045).contains(&median), "style {style}: the median border bows {median}");
+                assert!(straight < 0.1, "style {style}: {straight} of the borders ruler-straight");
             });
         }
     }
@@ -2765,6 +3138,14 @@ mod tests {
             let (mut fields, mut standing) = (Geometry::default(), Geometry::default());
             let added = lay(&country, &ways, &mut fields, &mut standing);
             let took = started.elapsed();
+            let started = std::time::Instant::now();
+            let p = plan(&country, &ways);
+            println!(
+                "  (its plan alone in {:?}, {} trees, {} fields)",
+                started.elapsed(),
+                p.trees.len(),
+                p.fields.len()
+            );
             let trees = standing.trees();
             println!(
                 "{name}: the country in {took:?}: {} triangles of fields and farmyards, {} of farmsteads, {} of trees, {} tracks and paths",
@@ -2904,7 +3285,10 @@ mod tests {
             let kind = f.crop.look().1;
             let (s, k) = f.furrows.sin_cos();
             let color = [f.color.0, f.color.1, f.color.2];
-            fill(&mut px, &rings(f), &|p, _| {
+            let eased = eased_corners(&f.outline, &f.corners, c.seed);
+            let mut drawn: Vec<&[P2]> = vec![&eased];
+            drawn.extend(f.holes.iter().map(|h| h.as_slice()));
+            fill(&mut px, &drawn, &|p, _| {
                 let k0 = ((p[0] - low[0]) * scale) as usize + ((p[1] - low[1]) * scale) as usize * size;
                 let k0 = k0.min(plain.len() - 1);
                 let under = plain[k0];
@@ -2929,7 +3313,11 @@ mod tests {
         }
         // The hedges and the banks.
         for h in &plan.hedges {
-            let color = if h.bank { [0.22, 0.32, 0.15] } else { [0.19, 0.27, 0.12] };
+            let color = match h.margin {
+                Some(m) => m.map(|v| v.powf(1.0 / 2.2)),
+                None if h.bank => [0.22, 0.32, 0.15],
+                None => [0.19, 0.27, 0.12],
+            };
             for quad in hedge_quads(h) {
                 fill(&mut px, &[&quad], &|p, b| {
                     let k0 = (((p[0] - low[0]) * scale) as usize + ((p[1] - low[1]) * scale) as usize * size)

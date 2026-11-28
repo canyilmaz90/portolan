@@ -51,6 +51,24 @@ vec3 grain(float layer, float size) {
 	return texture(surfaces, vec3(map_xz / (unit * size), layer)).rgb * 2.0;
 }
 
+// How a value `f` changes across the map here (its gradient in map x and z), from its change across the screen.
+vec2 map_gradient(float f) {
+	vec2 dx = dFdx(map_xz);
+	vec2 dy = dFdy(map_xz);
+	float det = dx.x * dy.y - dx.y * dy.x;
+	if (abs(det) < 1e-14) {
+		return vec2(0.0);
+	}
+	float fx = dFdx(f);
+	float fy = dFdy(f);
+	return vec2(fx * dy.y - fy * dx.y, fy * dx.x - fx * dy.x) / det;
+}
+
+vec2 unit_or_zero(vec2 v) {
+	float l = length(v);
+	return l > 1e-9 ? v / l : vec2(0.0);
+}
+
 // A grain's light, with a little of its own hue.
 vec3 grey_most(vec3 g) {
 	return mix(vec3(dot(g, vec3(0.2126, 0.7152, 0.0722))), g, 0.2);
@@ -127,19 +145,89 @@ void fragment() {
 		// some 5%), with fine furrows up close.
 		vec3 earth_grain = mix(vec3(1.0), grey_most(grain(6.0, 0.6)), 0.45);
 		vec3 sward = mix(vec3(1.0), grey_most(grain(7.0, 0.7)), 0.5);
-		float furrow = smoothstep(0.15, 0.85, abs(fract(UV.x) - 0.5) * 2.0);
+		// Its surface (crates/mapmesh's Crop::surface: 0 rough grass, 1 a mown meadow, 2 bare or low, 3 standing
+		// corn) and a number of its own; how far in from its edge (exact across the band inside it, 1 where unknown).
+		float surface = floor(mark.y + 0.001);
+		float own = fract(mark.y);
+		float edge = mark.x;
+		vec2 sun_way = normalize(SUN.xz);
+		// Across its furrows, and in from its edge, on the map.
+		vec2 across = unit_or_zero(map_gradient(UV.x));
+		vec2 inward = edge < 0.029 ? unit_or_zero(map_gradient(edge)) : vec2(0.0);
+		// Uneven inside: damp and dry, thick and thin patches of its own, some 0.4 across, +-5%.
+		float patches = texture(noise_map, map_xz / (unit * 0.42) + vec2(own * 7.31, own * 3.17)).g;
+		color *= 0.95 + 0.1 * patches;
+		// Its headland, where the plough turned: a strip along the sides its furrows end on, its furrows across.
+		float ends = 1.0 - abs(dot(inward, across));
+		float headland = (surface > 1.5 && mark.w < 0.5) ? (1.0 - smoothstep(0.012 + 0.012 * own, 0.016 + 0.012 * own, edge)) * smoothstep(0.55, 0.85, ends) * step(0.001, length(inward)) : 0.0;
+		float rows = mix(UV.x, UV.y, step(0.5, headland));
+		vec2 rows_across = headland > 0.5 ? vec2(-across.y, across.x) : across;
 		if (mark.w < 0.5) {
-			color *= mix(earth_grain, sward, 0.5) * mix(1.0, 0.92 + 0.12 * furrow, shown);
+			// Furrows (drill rows in the corn, coarse ridges in ploughland): each ridge's flank toward the sun lit and
+			// the other shaded, strongly where they run across the sun, faintly where they run with it.
+			float facing = dot(rows_across, sun_way);
+			float ridge = sin(TAU * rows) * (0.015 + 0.075 * abs(facing)) * sign(facing);
+			float strength = surface > 2.5 ? 0.6 : (surface > 1.5 ? 1.0 : 0.8);
+			ridge *= ridge > 0.0 ? 0.8 : 1.0;
+			color *= mix(earth_grain, sward, 0.5) * mix(1.0, 1.0 + ridge * strength, shown);
+			color *= 1.0 + 0.05 * headland;
 		} else if (mark.w < 1.5) {
 			color *= sward * (0.95 + 0.1 * broad.b);
+			// A meadow mown in broad strips, light and dark as the scythe laid the swathes.
+			if (surface > 0.5 && surface < 1.5) {
+				vec2 swathe = fwidth(UV / 3.0);
+				float swathes = 1.0 - smoothstep(0.3, 0.8, max(swathe.x, swathe.y));
+				color *= 1.0 + 0.04 * clamp(sin(TAU * UV.x / 3.0) * 3.0, -1.0, 1.0) * swathes;
+			}
 		} else {
-			float row = step(0.45, fract(UV.x * 0.5)) * step(0.3, fract(UV.y * 0.7 + floor(UV.x * 0.5) * 0.37));
-			color = mix(color * earth_grain, vec3(0.1, 0.17, 0.05) * sward, row * mix(0.3, 0.7, shown));
+			// Vines in continuous rows over their earth, each wandering a little, a gap now and then; the side of
+			// each row toward the sun lit, the other in its shade.
+			float u = UV.x * 0.7 + 0.12 * (texture(noise_map, vec2(UV.y * 0.013, own)).r - 0.5);
+			float off_row = fract(u) - 0.5;
+			float row = 1.0 - smoothstep(0.08, 0.16, abs(off_row));
+			row *= smoothstep(0.08, 0.14, texture(noise_map, vec2(UV.y * 0.05, floor(u) * 0.173 + own)).g);
+			float lit_side = clamp(off_row * 4.0 * dot(across, sun_way), -1.0, 1.0);
+			vec3 leaves = vec3(0.1, 0.17, 0.05) * sward * (1.0 + 0.35 * lit_side);
+			float shade_beside = (1.0 - smoothstep(0.16, 0.26, abs(off_row))) * step(0.0, -off_row * dot(across, sun_way));
+			color *= earth_grain * (1.0 - 0.15 * shade_beside * shown);
+			color = mix(color, leaves, row * mix(0.2, 0.6, shown));
+		}
+		// Standing corn has height: its edge toward the sun lit, the edge away from it in its own shade.
+		if (surface > 2.5 && length(inward) > 0.5) {
+			float facing = dot(-inward, sun_way);
+			float rim = 1.0 - smoothstep(0.002, 0.007, edge);
+			color *= 1.0 + rim * (0.08 * max(facing, 0.0) - 0.12 * max(-facing, 0.0));
 		}
 		color *= 0.97 + 0.06 * broad.r;
-		alpha = smoothstep(0.0, 0.45, mark.z);
+		// Its edge feathered into the border beside it, a hand's breadth.
+		alpha = smoothstep(0.0, 0.45, mark.z) * smoothstep(0.0, 0.005, edge);
 	} else if (material == 3) {
 		color *= mix(vec3(1.0), grain(7.0, 0.5), 0.8);
+		// A country's border (crates/mapmesh's country: mark.y 1 a hedge, 2 a bank's scrub, 3 a margin; mark.w from -1
+		// to 1 across it). A hedge stands, a mass of crowns: lumpy at its edges, lit on its sunny side and dark on the
+		// other, as a row of round crowns is seen from above. A margin of grass and weeds feathers into its fields.
+		if (mark.y > 0.5) {
+			float w = abs(mark.w);
+			float lumps = texture(noise_map, map_xz / (unit * 0.045)).r;
+			if (mark.y < 2.5) {
+				vec2 out_way = unit_or_zero(map_gradient(mark.w)) * mark.w;
+				vec2 bump = (vec2(texture(noise_map, map_xz / (unit * 0.03)).g, lumps) - 0.5) * 0.9;
+				vec3 n = normalize(vec3(out_way.x + bump.x, sqrt(max(1.0 - w * w, 0.0)) * 1.1 + 0.15, out_way.y + bump.y));
+				color *= 0.5 + 0.8 * max(dot(n, normalize(SUN)), 0.0);
+				alpha = 1.0 - smoothstep(0.72, 1.0, w + 0.5 * (lumps - 0.5));
+			} else {
+				alpha = 1.0 - smoothstep(0.3, 1.0, w + 0.35 * (lumps - 0.5));
+			}
+		}
+	} else if (material == 7) {
+		// A shadow on the ground, of a hedge or a tree: soft to its edges (mark.x 1 in its middle, 0 at its rim; mark.w
+		// from -1 to 1 across a strip), as dark as mark.z. A tree's (mark.y 1) goes as its tree does, past some 12
+		// units off (settlements.gd's TREES_SEEN_TO).
+		float soft = clamp(mark.x - abs(mark.w), 0.0, 1.0);
+		alpha = smoothstep(0.0, 0.5, soft);
+		if (mark.y > 0.5) {
+			alpha *= 1.0 - smoothstep(9.0, 12.0, length(VERTEX));
+		}
 	} else if (material == 4) {
 		// A way of trodden earth, part of the ground (the user, 15 November: roads "shiny ... artificial", to be
 		// "soil roads as part of the ground"): the land's soil bared and beaten, warmer and paler than what grows

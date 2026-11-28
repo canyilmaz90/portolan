@@ -73,6 +73,8 @@ pub const GRASS: f32 = 0.3;
 pub const ROAD: f32 = 0.4;
 pub const EARTH: f32 = 0.5;
 pub const CANAL: f32 = 0.6;
+/// A shadow cast on the ground by what stands in the country (a hedge, a tree): dark, soft at its edges.
+pub const SHADE: f32 = 0.7;
 /// A field's kind, in its mark: sown in furrows, meadow (an olive grove's dry grass too, its trees standing on it),
 /// or rows of vines.
 pub const SOWN: f32 = 0.0;
@@ -94,6 +96,8 @@ const ALONG: f32 = 2.2;
 const GRADE_MOST: f32 = 1500.0;
 /// Map pixels a furrow of a field, and a merlon of a great wall (as high as it is wide, with as wide a gap).
 const FURROW: f32 = 0.028;
+/// How far in from a field's edge the distance to it is known exactly (`Geometry::plot`).
+const BAND: f32 = 0.03;
 const MERLON: f32 = 0.042;
 
 /// A town to build: its seat (map pixels), its county's number, its people, its seed and its walls as the sim has
@@ -733,11 +737,75 @@ impl Geometry {
 
     /// A field on `rings` (its outline, then its holes: a farmstead's yard it lies round), of any shape, cut into
     /// triangles: each point knows how far it is from the field's edge and how much of it shows; its furrows run at
-    /// `angle`. A triangle reaching well into the field is split at its middle, so the distance from the edge
-    /// reaches in.
-    fn plot(&mut self, rings: &[&[P2]], shows: impl Fn(P2) -> f32, angle: f32, color: Rgb, kind: f32) {
+    /// `angle`, `spacing` times FURROW apart; `look` is its mark's spare (city_ground.gdshader: its crop's kind of
+    /// surface and a number of its own). A field of one ring is laid as a band BAND wide inside its outline and its
+    /// core within, so the distance from its edge is exact across the band (where the shader draws its feathered
+    /// edge, its headland and its crop's lit or shaded side); one with holes, or too thin for the band, knows none
+    /// (1 throughout).
+    #[allow(clippy::too_many_arguments)]
+    pub(crate) fn plot(
+        &mut self,
+        rings: &[&[P2]],
+        shows: impl Fn(P2) -> f32,
+        (angle, spacing): (f32, f32),
+        look: f32,
+        color: Rgb,
+        kind: f32,
+    ) {
         let (sin, cos) = angle.sin_cos();
-        let uv = |p: P2| [(p[0] * cos + p[1] * sin) / FURROW, (p[1] * cos - p[0] * sin) / FURROW];
+        let step = FURROW * spacing;
+        let uv = |p: P2| [(p[0] * cos + p[1] * sin) / step, (p[1] * cos - p[0] * sin) / step];
+        let first = self.positions.len() as u32;
+        let vertex = |g: &mut Self, p: P2, from_edge: f32| {
+            g.positions.push(up(p, 0.0));
+            g.normals.push([0.0, 1.0, 0.0]);
+            g.colors.push([color[0], color[1], color[2], PLOT]);
+            g.uvs.push(uv(p));
+            g.feet.push([from_edge, look, shows(p), kind]);
+        };
+        let outline = rings[0];
+        if rings.len() == 1
+            && let Some(inner) = inset(outline, BAND)
+        {
+            let n = outline.len();
+            for p in outline {
+                vertex(self, *p, 0.0);
+            }
+            for p in &inner {
+                vertex(self, *p, BAND);
+            }
+            let n32 = n as u32;
+            for i in 0..n32 {
+                let j = (i + 1) % n32;
+                self.indices.extend([
+                    first + i,
+                    first + j,
+                    first + n32 + j,
+                    first + i,
+                    first + n32 + j,
+                    first + n32 + i,
+                ]);
+            }
+            let mut triangles: Vec<u32> = Vec::new();
+            earcut::Earcut::new().earcut(inner.iter().copied(), &[], &mut triangles);
+            let mut next = first + 2 * n32;
+            for t in triangles.as_chunks::<3>().0 {
+                let [a, b, c] = *t;
+                let mid = mul(add(add(inner[a as usize], inner[b as usize]), inner[c as usize]), 1.0 / 3.0);
+                let from_edge = ring_distance(outline, mid);
+                let base = first + n32;
+                if from_edge > BAND + 0.02 {
+                    vertex(self, mid, from_edge);
+                    for (p, q) in [(a, b), (b, c), (c, a)] {
+                        self.indices.extend([base + p, base + q, next]);
+                    }
+                    next += 1;
+                } else {
+                    self.indices.extend([base + a, base + b, base + c]);
+                }
+            }
+            return;
+        }
         let mut points: Vec<P2> = Vec::new();
         let mut holes: Vec<u32> = Vec::new();
         for (k, ring) in rings.iter().enumerate() {
@@ -751,43 +819,27 @@ impl Geometry {
         }
         let mut triangles: Vec<u32> = Vec::new();
         earcut::Earcut::new().earcut(points.iter().copied(), &holes, &mut triangles);
-        let edge = |p: P2| {
-            let mut best = f32::MAX;
-            for ring in rings {
-                for k in 0..ring.len() {
-                    let (a, b) = (ring[k], ring[(k + 1) % ring.len()]);
-                    let ab = sub(b, a);
-                    let t = (dot(sub(p, a), ab) / dot(ab, ab).max(1e-12)).clamp(0.0, 1.0);
-                    best = best.min(length(sub(p, add(a, mul(ab, t)))));
-                }
-            }
-            best
-        };
-        let first = self.positions.len() as u32;
-        let vertex = |g: &mut Self, p: P2, from_edge: f32| {
-            g.positions.push(up(p, 0.0));
-            g.normals.push([0.0, 1.0, 0.0]);
-            g.colors.push([color[0], color[1], color[2], PLOT]);
-            g.uvs.push(uv(p));
-            g.feet.push([from_edge, 0.0, shows(p), kind]);
-        };
         for p in &points {
-            vertex(self, *p, 0.0);
+            vertex(self, *p, 1.0);
         }
-        let mut next = first + points.len() as u32;
         for t in triangles.as_chunks::<3>().0 {
-            let [a, b, c] = *t;
-            let mid = mul(add(add(points[a as usize], points[b as usize]), points[c as usize]), 1.0 / 3.0);
-            let from_edge = edge(mid);
-            if from_edge > 0.02 {
-                vertex(self, mid, from_edge);
-                for (p, q) in [(a, b), (b, c), (c, a)] {
-                    self.indices.extend([first + p, first + q, next]);
-                }
-                next += 1;
-            } else {
-                self.indices.extend([first + a, first + b, first + c]);
-            }
+            self.indices.extend(t.iter().map(|v| first + v));
+        }
+    }
+
+    /// A piece of ground through `corners`, each with its own mark (`feet`, as CUSTOM0: the last for the corners past
+    /// the list), its UV its place on the map in bays.
+    pub(crate) fn marked(&mut self, corners: &[P2], feet: &[[f32; 4]], color: Rgb, material: f32) {
+        let first = self.positions.len() as u32;
+        for (k, p) in corners.iter().enumerate() {
+            self.positions.push(up(*p, 0.0));
+            self.normals.push([0.0, 1.0, 0.0]);
+            self.colors.push([color[0], color[1], color[2], material]);
+            self.uvs.push(mul(*p, 1.0 / BAY));
+            self.feet.push(feet[k.min(feet.len() - 1)]);
+        }
+        for k in 1..corners.len() as u32 - 1 {
+            self.indices.extend([first, first + k, first + k + 1]);
         }
     }
 
@@ -1144,6 +1196,80 @@ fn tree_green(kind: u32) -> Rgb {
 }
 
 /// A tree's crown by its kind and size: how wide, how high it begins and how far it rises.
+/// How far `p` is from the nearest side of `ring`.
+fn ring_distance(ring: &[P2], p: P2) -> f32 {
+    let mut best = f32::MAX;
+    for k in 0..ring.len() {
+        let (a, b) = (ring[k], ring[(k + 1) % ring.len()]);
+        let ab = sub(b, a);
+        let t = (dot(sub(p, a), ab) / dot(ab, ab).max(1e-12)).clamp(0.0, 1.0);
+        best = best.min(length(sub(p, add(a, mul(ab, t)))));
+    }
+    best
+}
+
+/// `ring` moved in `d` all round (each corner along its bisector, a sharp one at most 2.5 d), if that leaves it a
+/// ring of its own: no side turned back, none crossing another.
+fn inset(ring: &[P2], d: f32) -> Option<Vec<P2>> {
+    let n = ring.len();
+    if n < 3 {
+        return None;
+    }
+    let mut a = 0.0;
+    for k in 0..n {
+        let (p, q) = (ring[k], ring[(k + 1) % n]);
+        a += p[0] * q[1] - p[1] * q[0];
+    }
+    let inward = if a > 0.0 { 1.0 } else { -1.0 };
+    let mut out = Vec::with_capacity(n);
+    for i in 0..n {
+        let (p, q, r) = (ring[(i + n - 1) % n], ring[i], ring[(i + 1) % n]);
+        let (e0, e1) = (sub(q, p), sub(r, q));
+        if length(e0) < 1e-7 || length(e1) < 1e-7 {
+            return None;
+        }
+        let (n0, n1) = (mul(turn(unit(e0)), inward), mul(turn(unit(e1)), inward));
+        let m = add(n0, n1);
+        if length(m) < 1e-4 {
+            return None;
+        }
+        let m = unit(m);
+        let reach = d / dot(m, n0).max(0.4);
+        out.push(add(q, mul(m, reach)));
+    }
+    // No side turned back against its own.
+    for i in 0..n {
+        let j = (i + 1) % n;
+        if dot(sub(out[j], out[i]), sub(ring[j], ring[i])) <= 0.0 {
+            return None;
+        }
+    }
+    // None crossing another (swept along x).
+    let mut sides: Vec<(f32, f32, usize)> =
+        (0..n).map(|i| (out[i][0].min(out[(i + 1) % n][0]), out[i][0].max(out[(i + 1) % n][0]), i)).collect();
+    sides.sort_by(|x, y| x.0.total_cmp(&y.0));
+    let crosses = |i: usize, j: usize| {
+        let (a, b, c, e) = (out[i], out[(i + 1) % n], out[j], out[(j + 1) % n]);
+        let side = |p: P2, q: P2, r: P2| (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
+        let (d1, d2) = (side(a, b, c), side(a, b, e));
+        let (d3, d4) = (side(c, e, a), side(c, e, b));
+        d1 * d2 < 0.0 && d3 * d4 < 0.0
+    };
+    for x in 0..n {
+        let (_, hi, i) = sides[x];
+        for &(lo, _, j) in &sides[x + 1..] {
+            if lo > hi {
+                break;
+            }
+            let near = (i + 1) % n == j || (j + 1) % n == i;
+            if !near && crosses(i, j) {
+                return None;
+            }
+        }
+    }
+    Some(out)
+}
+
 fn crown(kind: u32, size: f32) -> (f32, f32, f32) {
     match kind {
         2 => (0.058 * size, 0.085 * size, 0.03 * size),
@@ -2059,6 +2185,36 @@ fn turned(outline: &[P2; 4], angle: f32) -> [P2; 4] {
 }
 
 /// Corners about `at` in a frame of its own: `u` along `way`, `v` along `back`.
+/// A kitchen garden on `quad` (its corners in order round it), dug by hand: its corners a little off true, its beds
+/// of unequal width side by side along it, each a little lighter or darker than the next, its furrows at `angle`.
+fn beds(soil: &mut Geometry, quad: &[P2; 4], angle: f32, tone: Rgb, kind: f32, rng: &mut Rng) {
+    let size = length(sub(quad[1], quad[0])).min(length(sub(quad[3], quad[0])));
+    let q = quad.map(|p| add(p, mul([rng.range(-1.0, 1.0), rng.range(-1.0, 1.0)], 0.08 * size)));
+    let count = rng.pick(&[2, 3, 3, 4]);
+    let widths: Vec<f32> = (0..count).map(|_| rng.range(0.6, 1.4)).collect();
+    let total: f32 = widths.iter().sum();
+    let mut from = 0.0;
+    for w in widths {
+        let to = from + w / total;
+        let bed = [lerp(q[0], q[1], from), lerp(q[0], q[1], to), lerp(q[3], q[2], to), lerp(q[3], q[2], from)];
+        soil.field(middle(&bed), &bed, |_| 1.0, angle, shade(tone, rng.range(0.92, 1.08)), kind);
+        from = to;
+    }
+    // Most hedged about, against the beasts (city_ground.gdshader draws it standing, as the country's hedges).
+    if rng.chance(0.7) {
+        let c = middle(&q);
+        let at = |p: P2, by: f32| add(p, mul(unit(sub(p, c)), by * std::f32::consts::SQRT_2));
+        let wide = rng.range(0.005, 0.008);
+        let (outer, inner) = (q.map(|p| at(p, wide)), q.map(|p| at(p, -wide)));
+        let color = shade(rgb(0.2, 0.26, 0.12), rng.range(0.9, 1.1));
+        for k in 0..4 {
+            let j = (k + 1) % 4;
+            let feet = [[1.0, 1.0, 1.0, -1.0], [1.0, 1.0, 1.0, -1.0], [1.0, 1.0, 1.0, 1.0], [1.0, 1.0, 1.0, 1.0]];
+            soil.marked(&[outer[k], outer[j], inner[j], inner[k]], &feet, color, GRASS);
+        }
+    }
+}
+
 fn framed(at: P2, way: P2, back: P2, (u0, u1): (f32, f32), (v0, v1): (f32, f32)) -> [P2; 4] {
     let p = |u: f32, v: f32| add(at, add(mul(way, u), mul(back, v)));
     [p(u0, v0), p(u1, v0), p(u1, v1), p(u0, v1)]
@@ -3270,7 +3426,7 @@ fn outskirts(
                 (MEADOW, (0.33, 0.4, 0.25)),
             ]);
             let tone = shade(rgb_of(crop), rng.range(0.9, 1.08));
-            soil.field(at, &garden, |_| 1.0, facing[1].atan2(facing[0]), tone, kind);
+            beds(soil, &garden, facing[1].atan2(facing[0]), tone, kind, rng);
         }
     }
     // A way worn from `from` (a door, a yard's edge: `leaving` it) round what is built to the nearest way `which`
