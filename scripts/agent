@@ -67,7 +67,9 @@ POOLS = {
         "harness": "opencode",
         "label": "opencode Go",
         "visual": False,  # not yet tried on screenshots
-        "models": {"hard": "opencode-go/kimi-k3.1-pro", "medium": "opencode-go/glm-5.3", "easy": "opencode-go/glm-5.3-flash"},
+        # By ability and by price: Go's allowance (opencode.ai/docs/go, 28 Nov) buys about 43,300 requests in 5 hours
+        # of DeepSeek V4.1 Flash, 2,640 of GLM-5.3, 1,040 of DeepSeek V4 Pro and 147 of Kimi K3.1 Pro (by --model only).
+        "models": {"hard": "opencode-go/deepseek-v4-pro", "medium": "opencode-go/glm-5.3", "easy": "opencode-go/deepseek-v4.1-flash"},
     },
 }
 TIERS = ("easy", "medium", "hard")
