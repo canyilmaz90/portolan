@@ -412,7 +412,7 @@ def harness_command(harness, model, brief, timeout_min, wt):
         allow = [f"command({c})" for c in ALLOW] + [f"write_file({wt}/**)"]
         settings = {"permissions": {"allow": allow, "deny": [f"command({c})" for c in DENY]}}
         home = Path.home()
-        jail = ["bwrap", "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc", "--bind", "/tmp", "/tmp"]
+        jail = ["bwrap", "--ro-bind", "/", "/", "--dev-bind", "/dev", "/dev", "--proc", "/proc", "--bind", "/tmp", "/tmp"]  # the GPU and X need the real /dev
         for d in (wt, home / ".gemini", home / ".config/antigravity", home / ".cargo", home / ".cache",
                   home / ".local/share/godot", home / ".npm"):
             if Path(d).exists():
