@@ -2,6 +2,7 @@
 // Usage: npm run map:download                (Natural Earth vectors: scripts/map/sources.json)
 //        npm run terrain:download            (rasters: scripts/terrain/sources.json)
 //        npm run flags:download              (the banners' heraldic figures: data/flags/charges.json)
+//        npm run places:download             (the gazetteers and town sizes: data/places/sources.json)
 
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
@@ -15,6 +16,9 @@ interface Source {
   sha256: string;
   /** What to save it as, when the URL doesn't end in the file's name. */
   file?: string;
+  /** A source its publisher rebuilds in place (GeoNames' daily dumps): `sha256` is the copy the committed output was
+   * built from, and a newer copy is kept with a warning instead of failing. */
+  moving?: boolean;
 }
 
 const sha256 = (buf: Uint8Array): string => createHash("sha256").update(buf).digest("hex");
@@ -40,12 +44,14 @@ for (const source of JSON.parse(readFileSync(sources, "utf8")) as Source[]) {
   if (!source.url) continue;
   const archive = source.url.endsWith(".zip");
   const file = join(dir, source.file ?? (archive ? `${source.name}.zip` : basename(source.url)));
-  if (!existsSync(file) || sha256(readFileSync(file)) !== source.sha256) {
+  if (!existsSync(file) || (!source.moving && sha256(readFileSync(file)) !== source.sha256)) {
     console.log(`downloading ${source.url}`);
     const res = await fetchPolitely(source.url);
     const data = new Uint8Array(await res.arrayBuffer());
     const actual = sha256(data);
-    if (actual !== source.sha256) {
+    if (actual !== source.sha256 && source.moving) {
+      console.warn(`warning: ${source.name} has changed since ${source.sha256.slice(0, 12)} (now ${actual.slice(0, 12)}); a build from it may differ`);
+    } else if (actual !== source.sha256) {
       throw new Error(`${source.name}: checksum mismatch (expected ${source.sha256}, got ${actual})`);
     }
     writeFileSync(file, data);

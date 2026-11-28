@@ -31,7 +31,11 @@
     "ui:download": "node scripts/map/download.ts data/ui/sources.json data/raw/ui",
     "ui:build": "node scripts/ui/build.ts",
     "city:download": "node scripts/map/download.ts data/city/sources.json data/raw/city",
-    "city:build": "node scripts/city/build.ts"
+    "city:build": "node scripts/city/build.ts",
+    "places:download": "node scripts/map/download.ts data/places/sources.json data/raw/places",
+    "places:build": "node --max-old-space-size=8192 scripts/places/build.ts",
+    "places:review": "node scripts/places/review.ts",
+    "places:sheet": "node --max-old-space-size=8192 scripts/places/sheet.ts"
   },
   "devDependencies": {
     "@iconify-json/game-icons": "1.2.4",

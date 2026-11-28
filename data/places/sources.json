@@ -1,0 +1,79 @@
+[
+ {
+  "name": "geonames-IT",
+  "url": "https://download.geonames.org/export/dump/IT.zip",
+  "sha256": "8dc9458f57eaad2467475b284c2972fd9fb00783e221315e379818de4f382047",
+  "moving": true,
+  "title": "GeoNames gazetteer, Italy (dump of 28 November 2026)",
+  "page": "https://www.geonames.org/",
+  "author": "GeoNames",
+  "license": "CC BY 4.0",
+  "use": "where the places are: every populated place in the Italian counties"
+ },
+ {
+  "name": "geonames-FR",
+  "url": "https://download.geonames.org/export/dump/FR.zip",
+  "sha256": "0e01ae7929251e61bedc7c86b488292b3fdfdc9977600aacf917420506cad6b0",
+  "moving": true,
+  "title": "GeoNames gazetteer, France (dump of 28 November 2026)",
+  "page": "https://www.geonames.org/",
+  "author": "GeoNames",
+  "license": "CC BY 4.0",
+  "use": "Corsica and Nice"
+ },
+ {
+  "name": "geonames-CH",
+  "url": "https://download.geonames.org/export/dump/CH.zip",
+  "sha256": "86756fded249760d9f8f9188327e5cdb8fe5512af1663722cc5ac57a5f961f69",
+  "moving": true,
+  "title": "GeoNames gazetteer, Switzerland (dump of 28 November 2026)",
+  "page": "https://www.geonames.org/",
+  "author": "GeoNames",
+  "license": "CC BY 4.0",
+  "use": "Ticino and the Alpine valleys our Italian counties take in"
+ },
+ {
+  "name": "geonames-SI",
+  "url": "https://download.geonames.org/export/dump/SI.zip",
+  "sha256": "ff636ed3ace13491ca96c11e6503dc0daf9ce4a27f9bd265da822e8eeb1216be",
+  "moving": true,
+  "title": "GeoNames gazetteer, Slovenia (dump of 28 November 2026)",
+  "page": "https://www.geonames.org/",
+  "author": "GeoNames",
+  "license": "CC BY 4.0",
+  "use": "the Karst and the coast of Istria"
+ },
+ {
+  "name": "geonames-HR",
+  "url": "https://download.geonames.org/export/dump/HR.zip",
+  "sha256": "843025c4cb7cfdcf0ddab34b13cfe39ec05361c27f501b720c757a887de30f5f",
+  "moving": true,
+  "title": "GeoNames gazetteer, Croatia (dump of 28 November 2026)",
+  "page": "https://www.geonames.org/",
+  "author": "GeoNames",
+  "license": "CC BY 4.0",
+  "use": "Istria"
+ },
+ {
+  "name": "geonames-SM",
+  "url": "https://download.geonames.org/export/dump/SM.zip",
+  "sha256": "9962bd4feba8ebc0c86d9b8d5a17a9914237b22d2c35dccfadec0c48832b27ac",
+  "moving": true,
+  "title": "GeoNames gazetteer, San Marino (dump of 28 November 2026)",
+  "page": "https://www.geonames.org/",
+  "author": "GeoNames",
+  "license": "CC BY 4.0",
+  "use": "San Marino's castelli"
+ },
+ {
+  "name": "buringh",
+  "url": "https://ssh.datastations.nl/api/access/datafile/20415",
+  "file": "buringh-eup.tab",
+  "sha256": "d799dbeaafe7e00f897696cf828e55146394ae1bdd7618aee3d37d0364291a31",
+  "title": "European urban population, 700-2000 (Buringh 2021), the tab-separated table",
+  "page": "https://doi.org/10.17026/dans-xzy-u62q",
+  "author": "Eltjo Buringh, DANS",
+  "license": "CC0",
+  "use": "how many people the larger places had in 1500"
+ }
+]
