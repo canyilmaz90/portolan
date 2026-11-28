@@ -886,6 +886,12 @@ func _bench(dir: String, views_only: bool) -> void:
 		["asti-close", map.project(8.21, 44.90), MapCamera.MIN_HEIGHT, 30.0, 45.0],
 		["alps-mid", map.project(9.8, 46.3), 25.0, 0.0, 45.0],
 		["apennine", map.project(10.6, 44.25), 10.0, 0.0, 45.0],
+		# The Apennines between Bologna and Florence, over the Futa and the Raticosa.
+		["apennine-pass", map.project(11.27, 44.15), 10.0, 0.0, 45.0],
+		# Closer, the roads over two passes: from Genoa up the Polcevera to the Bocchetta, from the Mugello over the
+		# main ridge.
+		["genoa-pass", map.project(8.9, 44.5), 6.0, 0.0, 45.0],
+		["mugello-pass", map.project(11.4, 44.08), 6.0, 0.0, 45.0],
 		["siena-hill", map.project(11.33, 43.32), 4.0, 200.0, MapCamera.MIN_PITCH],
 		["potenza-hill", map.project(15.8, 40.64), 4.0, 100.0, MapCamera.MIN_PITCH],
 		["pistoia-slope", map.project(10.9134, 43.9284), MapCamera.MIN_HEIGHT, 0.0, 40.0],
