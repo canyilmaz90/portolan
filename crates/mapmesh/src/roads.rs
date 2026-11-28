@@ -11,21 +11,28 @@
 //!   unless the roads already made join the two within a detour of `ALREADY` (a search over what is built: through
 //!   its junctions, not only its towns); and every town the land joins to others leaves by two ways at least, as
 //!   towns did (one road is all that a town at the end of a peninsula has).
-//! - Each finds the easiest way over the land, as a road does (the user, 28 November: "They naturally follow the
-//!   easiest paths they could"): the cheapest on one lattice (`least_way`, exact), costed by `city::going` on the
-//!   ground as it is shaded (its valleys and ridges, at its latitude), so it runs along the coast, up a valley and
-//!   over its lowest pass, slants or winds up the slopes and keeps off rough ground; dearer and dearer past `PITCH`
-//!   of ROAD_GRADE, never over `HIGHEST`. A link the land makes far dearer than the straight way (`DEAREST`: over a
-//!   ridge no road would cross) is not made. Along a road already trodden a way costs less (`WORN`: shortest paths
-//!   on a cost of the land, merged where they meet, as in Galin and others' hierarchical road networks, 2011),
-//!   beside one more (`BESIDE`), so roads going the same way share it and part at forks, and none runs alongside
-//!   another; out of a town each goes its own way, by its own gate.
+//! - Each finds the easiest way over the land, not the closest (the user, 28 November: "It's the easiest way, not the
+//!   closest. Natural paths do zig-zags to follow the land, following the valleys instead of mountain slopes, even
+//!   though it's a much longer path"): the cheapest on one lattice (`least_way_with`, exact, with an admissible
+//!   elevation heuristic) over a precomputed regional terrain field (`Terrain`: local topographic position TPI,
+//!   dimensionless ground slope, river-terrace distance, and row latitude scale). Valley floors and dry river terraces
+//!   are the cheapest ground, ridges and steep cross-slopes are dear, climbing is priced far above distance as a pack
+//!   animal feels it (`CLIMB_LINEAR`, after Minetti et al. 2002 and Alpine/Apennine pack-mule rates), and grades past
+//!   `MAX_GRADE` (10.5%, after the Via Francigena over the Cisa, Gotthard's Val Tremola and Apennine mulattiere) are
+//!   impassable along the road's direction, never over `HIGHEST`. A link the land makes far dearer than the straight
+//!   way (`DEAREST`: over a sheer ridge with no pass a road would take) is not made. Along a road already trodden a
+//!   way costs less (`WORN`: shortest paths on a cost of the land, merged where they meet, as in Galin and others'
+//!   hierarchical road networks, 2011), beside one more (`BESIDE`), so roads going the same way share it and part at
+//!   forks, and none runs alongside another; out of a town each goes its own way, by its own gate.
 //! - Drawn once (`Network::drawn`): the lattice's paths make a graph whose junctions are where roads meet, cross or
-//!   part; its stretches are strung into strokes through the junctions (the straightest of the same rank going on),
-//!   each eased into bends at its own scale (`city::natural`, `bent`) and wandering a little as roads do round a
-//!   field's bound or a rise (`city::wandering`, more on broken ground), eased less up a slope, and neither where it
-//!   would make the way climb steeper than it was found (`kept`: its hairpins stay); a branch's end is set on the road
-//!   it leaves. Each road's own line (a town's `Link`) is pieced from the same strokes, so towns and the net agree.
+//!   part; its stretches are strung into strokes through the junctions (the straightest of the same rank going on).
+//!   On steep climbing stretches (never on the plain), each stroke is refined on a finer lattice (`FINE_STEP`,
+//!   heading-aware A* in `refine_climb` with `TURN_COST` after Llobera & Sluckin 2007 and `terrain.gdshader`'s
+//!   first-octave eroded spur/gully relief) so natural switchbacks (tornanti) form where a road climbs a mountain face.
+//!   The whole spliced stroke is then eased seamlessly (`bent`: wide bends on the plain, tight ~350 m hairpin radius
+//!   on steep climbs), wanders gently on flat and rolling ground only (`city::wandering`), and is guarded by `kept`
+//!   against exceeding `MAX_GRADE`; a branch's end is set on the road it leaves. Each road's own line (a town's `Link`)
+//!   is pieced from the same strokes, so towns and the net agree.
 //!
 //! A road runs from one town's middle to the next's. Within a town's circle (`reach`), a town that is built draws its
 //! own streets from its gates out to where the road leaves the circle; the network draws the rest (`lay`).
@@ -34,8 +41,8 @@ use std::cmp::Reverse;
 use std::collections::{BTreeMap, BinaryHeap, HashMap, HashSet};
 
 use crate::city::{
-    Geometry, Ground, HALF_WIDE, MAESTRA, P2, ROAD_GRADE, STRADA, Stretch, VICINALE, climb, dot, going, hash, lay_way,
-    length, lerp, natural, smoothstep, squared, sub, town_half, unit, wandering,
+    Geometry, Ground, HALF_WIDE, MAESTRA, P2, STRADA, Stretch, VICINALE, away, dot, hash, lay_way, length, lerp,
+    natural, smooth2, smoothstep, squared, sub, town_half, unit, wandering,
 };
 
 /// The people of a great city, which the great roads join.
@@ -49,39 +56,63 @@ const LONGEST: f32 = 50.0;
 const NEIGHBORS: f32 = 30.0;
 /// The lattice the roads are found on, in the layout's units (a town's: the map at its drawn size).
 const STEP: f32 = 0.2;
-/// What going along a road already trodden costs a unit of its length (off the roads at least 1.6), and what going
-/// beside one, not on it, adds.
+/// The finer lattice used on mountain slopes (`refine_climb`), small enough for switchbacks (tornanti) to form where
+/// a road climbs a steep face, while staying wide enough that legs never merge (some 220 metres in Italy, over five
+/// times a great road's drawn width).
+const FINE_STEP: f32 = 0.05;
+/// What going along a road already trodden costs a unit of its length (off the roads at least 0.9 in a valley floor
+/// or river terrace, 1.6 on open plain), and what going beside one, not on it, adds.
 const WORN: f32 = 0.8;
 const BESIDE: f32 = 0.7;
-/// What a unit of a way over level ground costs at least, off the roads (`city::going`).
+/// What a unit of a way over flat open plain costs, off the roads.
 const OFF_ROAD: f32 = 1.6;
-/// How much dearer than the straight way over level ground a way may cost before the link is left unmade (the land
-/// between the two too hard: a ridge with no pass a road would take), and how far aside of its way its search looks
-/// (a share of its length, and no less than `NEAR` for a road, half that for a lane).
-const DEAREST: [f32; 3] = [4.0, 2.5, 2.5];
-const ASIDE: f32 = 0.6;
-const NEAR: f32 = 3.0;
-/// The share of ROAD_GRADE past which a way's climb costs it far more (`CLIMB` times the square of how far past), so
-/// that the way found climbs with room to spare.
-const PITCH: f32 = 0.8;
-const CLIMB: f32 = 10.0;
+/// How much dearer than the straight way over level ground a way may cost before the link is left unmade (high enough
+/// to allow long valley detours round a massif while still leaving sheer ridges unjoined), and how far aside of its
+/// way its search looks (a share of its length, and no less than `NEAR` for a road, half that for a lane).
+const DEAREST: [f32; 3] = [9.5, 6.5, 4.2];
+const ASIDE_ROAD: f32 = 0.95;
+const ASIDE_LANE: f32 = 0.65;
+const NEAR: f32 = 4.2;
+/// Pack-animal and pass-road grades (metres up a metre along), after period mountain routes:
+/// - The Via Francigena over the Cisa Pass (Passo della Cisa): sustained 8–12% along valley approaches and paved track;
+/// - The Gotthard's Val Tremola (engineered over the medieval pack-mule pass): 7–7.6% average, 9–10% maximum via
+///   switchbacks (tornanti);
+/// - Traditional Apennine and Alpine mulattiere (Passo della Bocchetta, Passo del Giogo, Passo della Mulattiera):
+///   10–12% sustained limit for loaded pack mules, 6–8% for wheeled carts.
+///
+/// Above `MAX_GRADE` (10.5%), a step along the road's own direction is impassable, forcing the way to traverse across
+/// the slope and switch back. `EASY_PASS` (4.5%) sets Llobera & Sluckin's (2007) critical slope near ~4.8% on the
+/// 1.75 km DEM (which smooths steeper real mountain faces): below it a road climbs steadily; past it, zig-zagging
+/// across the slope beats climbing straight up.
+const MAX_GRADE: f32 = 0.105;
+const EASY_PASS: f32 = 0.045;
+/// Pack animal's vertical effort per vertical metre relative to horizontal travel (after Minetti et al. 2002 and
+/// Alpine Säumer / Apennine mulattieri rates): climbing 100 m up and 100 m down costs roughly 10 km of flat valley
+/// floor, so a road follows valleys and river terraces even when much longer, leaving them only for the lowest saddle.
+const CLIMB_LINEAR: f32 = 48.0;
+/// Superlinear steepness penalty past `EASY_PASS`, driving switchbacks on slopes steeper than ~5%.
+const CLIMB_STEEP: f32 = 1.4;
+const CLIMB_WALL: f32 = 18.0;
+/// Fixed effort of building and negotiating a hairpin switchback turn (tornante) during fine slope refinement,
+/// spacing switchback legs naturally instead of jagged cell-by-cell steps (Llobera & Sluckin 2007).
+const TURN_COST: f32 = 0.22;
+/// Half-width of the local corridor (layout units) refined on `FINE_STEP` along steep climbing stretches.
+const CORR_HALF: f32 = 0.48;
 /// The highest a way goes (metres, on the ground as it is shaded): the Great St Bernard's height, the highest of the
 /// passes the roads of 1490 took over the Alps (2,469 metres; the Septimer 2,310, the Gotthard 2,106, the Mont Cenis
 /// 2,083), and a little over it. A link that would go higher is not made.
 const HIGHEST: f32 = 2600.0;
-/// The ground's slope (`Ground::grade`, metres a map pixel: some 2 and 10 in a hundred) below which a way is eased and
-/// wanders freely, and past which it keeps closer to the line its climb needs.
-const LEVEL: f32 = 70.0;
-const STEEP: f32 = 350.0;
+/// Dimensionless terrain slope below which a way is eased and wanders freely (2%), and past which easing and
+/// wandering fade out so the climb's line and switchbacks stay intact (5%).
+const SLOPE_LEVEL: f32 = 0.02;
+const SLOPE_STEEP: f32 = 0.05;
 /// How long a road's long bends are, in the layout's units (some 1.8 map pixels: six kilometres of the map, as far
-/// as a road between two villages), and how far it wanders from its course at most on level ground, by rank (some 300
-/// and 450 metres of the map; twice that on broken ground, where `kept` lets it).
+/// as a road between two villages), and how far it wanders from its course at most on level ground, by rank.
 const WAVE: f32 = 1.4;
 const SWING: [f32; 5] = [0.06, 0.09, 0.1, 0.1, 0.1];
 /// How tight a way of each rank may turn on level ground: the reach of its easing (a Gaussian over its length, in the
-/// network's units: some 1.4, 1.2 and 0.9 kilometres of the map for the great roads, the roads and the lanes; a
-/// quarter of that up a slope), so a bend is never sharper than a cart could take it; up a mountain the hairpins its
-/// climb needs stay (`kept`).
+/// network's units: some 1.4, 1.2 and 0.9 kilometres of the map for the great roads, the roads and the lanes); up a
+/// mountain slope it fades out so the switchbacks stay intact.
 const BEND: [f32; 5] = [0.3, 0.25, 0.19, 0.12, 0.12];
 /// How far apart the hamlets of the open country lie (`lanes`, in the network's units: some three map pixels), how
 /// far from a town of the region they still lie, and how far a lane between two of them goes at most.
@@ -156,9 +187,313 @@ struct Made {
     rank: u8,
 }
 
+/// Precomputed regional terrain fields over the map area the network covers: local topographic position (TPI:
+/// negative in valley floors, positive on ridges), true dimensionless ground slope, distance to the nearest river
+/// bank (for river terraces), and metres per layout unit by row. Built once in `network()` so every A* edge reads
+/// valley floors, terraces and grades in O(1).
+struct Terrain {
+    x0: f32,
+    y0: f32,
+    cell: f32,
+    w: usize,
+    h: usize,
+    tpi: Vec<f32>,
+    slope: Vec<f32>,
+    river_dist: Vec<f32>,
+    metres_row: Vec<f32>,
+}
+
+impl Terrain {
+    fn new(ground: &Ground, at: &[P2], considered: &[bool], pad_px: f32) -> Self {
+        let cell = ground.heights.cell.max(0.5);
+        let (mut low, mut high) = ([f32::MAX; 2], [f32::MIN; 2]);
+        for (p, &on) in at.iter().zip(considered) {
+            if on {
+                let r = ground.real(*p);
+                low = [low[0].min(r[0]), low[1].min(r[1])];
+                high = [high[0].max(r[0]), high[1].max(r[1])];
+            }
+        }
+        if low[0] > high[0] {
+            return Self {
+                x0: 0.0,
+                y0: 0.0,
+                cell,
+                w: 1,
+                h: 1,
+                tpi: vec![0.0],
+                slope: vec![0.0],
+                river_dist: vec![99.0],
+                metres_row: vec![ground.metres_a_unit([0.0, 0.0])],
+            };
+        }
+        let x0 = (low[0] - pad_px).max(0.0).floor();
+        let y0 = (low[1] - pad_px).max(0.0).floor();
+        let x1 = (high[0] + pad_px).min(ground.width as f32).ceil();
+        let y1 = (high[1] + pad_px).min(ground.height as f32).ceil();
+        let w = (((x1 - x0) / cell).ceil() as usize + 1).max(2);
+        let h = (((y1 - y0) / cell).ceil() as usize + 1).max(2);
+        let mut heights = vec![0.0f32; w * h];
+        let mut metres_row = Vec::with_capacity(h);
+        for j in 0..h {
+            let y = y0 + (j as f32 + 0.5) * cell;
+            metres_row.push(ground.metres_a_unit(ground.local([x0, y])));
+            for i in 0..w {
+                let x = x0 + (i as f32 + 0.5) * cell;
+                heights[j * w + i] = ground.heights.surface_at(x, y);
+            }
+        }
+        // Two scales of smoothed surrounding height (~7 km and ~17 km in Italy): negative TPI marks valley floors
+        // (even narrow ones with no drawn river), positive TPI marks ridges and exposed spurs.
+        let r_near = (2.0 / cell).round().max(1.0) as usize;
+        let r_wide = (5.0 / cell).round().max(2.0) as usize;
+        let near = box_blur_2(&heights, w, h, r_near);
+        let wide = box_blur_2(&heights, w, h, r_wide);
+        let mut tpi = vec![0.0f32; w * h];
+        let mut slope = vec![0.0f32; w * h];
+        for j in 0..h {
+            let m_cell = (metres_row[j] / ground.scale) * cell;
+            let jm = j.saturating_sub(1);
+            let jp = (j + 1).min(h - 1);
+            let dy = ((jp - jm) as f32 * m_cell).max(1.0);
+            for i in 0..w {
+                let k = j * w + i;
+                tpi[k] = heights[k] - 0.5 * (near[k] + wide[k]);
+                let im = i.saturating_sub(1);
+                let ip = (i + 1).min(w - 1);
+                let dx = ((ip - im) as f32 * m_cell).max(1.0);
+                let gx = (heights[j * w + ip] - heights[j * w + im]) / dx;
+                let gy = (heights[jp * w + i] - heights[jm * w + i]) / dy;
+                slope[k] = (gx * gx + gy * gy).sqrt();
+            }
+        }
+        // Distance to nearest river bank (map pixels) via 2-pass chamfer transform.
+        let mut river_dist = vec![99.0f32; w * h];
+        if let Some(wet) = ground.wet {
+            for j in 0..h {
+                let y = y0 + (j as f32 + 0.5) * cell;
+                for i in 0..w {
+                    let x = x0 + (i as f32 + 0.5) * cell;
+                    let off = 0.25 * cell;
+                    if wet.wet([x, y])
+                        && (wet.water([x, y])
+                            || wet.water([x - off, y - off])
+                            || wet.water([x + off, y - off])
+                            || wet.water([x - off, y + off])
+                            || wet.water([x + off, y + off]))
+                    {
+                        river_dist[j * w + i] = 0.0;
+                    }
+                }
+            }
+            let d1 = cell;
+            let d2 = cell * std::f32::consts::SQRT_2;
+            for j in 0..h {
+                for i in 0..w {
+                    let k = j * w + i;
+                    let mut v = river_dist[k];
+                    if i > 0 {
+                        v = v.min(river_dist[k - 1] + d1);
+                    }
+                    if j > 0 {
+                        v = v.min(river_dist[k - w] + d1);
+                    }
+                    if i > 0 && j > 0 {
+                        v = v.min(river_dist[k - w - 1] + d2);
+                    }
+                    if i + 1 < w && j > 0 {
+                        v = v.min(river_dist[k - w + 1] + d2);
+                    }
+                    river_dist[k] = v;
+                }
+            }
+            for j in (0..h).rev() {
+                for i in (0..w).rev() {
+                    let k = j * w + i;
+                    let mut v = river_dist[k];
+                    if i + 1 < w {
+                        v = v.min(river_dist[k + 1] + d1);
+                    }
+                    if j + 1 < h {
+                        v = v.min(river_dist[k + w] + d1);
+                    }
+                    if i + 1 < w && j + 1 < h {
+                        v = v.min(river_dist[k + w + 1] + d2);
+                    }
+                    if i > 0 && j + 1 < h {
+                        v = v.min(river_dist[k + w - 1] + d2);
+                    }
+                    river_dist[k] = v;
+                }
+            }
+        }
+        Self { x0, y0, cell, w, h, tpi, slope, river_dist, metres_row }
+    }
+
+    fn sample(&self, grid: &[f32], real: [f32; 2]) -> f32 {
+        let fx = ((real[0] - self.x0) / self.cell - 0.5).clamp(0.0, (self.w - 1) as f32);
+        let fy = ((real[1] - self.y0) / self.cell - 0.5).clamp(0.0, (self.h - 1) as f32);
+        let (x0, y0) = (fx.floor() as usize, fy.floor() as usize);
+        let (x1, y1) = ((x0 + 1).min(self.w - 1), (y0 + 1).min(self.h - 1));
+        let (tx, ty) = (fx - x0 as f32, fy - y0 as f32);
+        let top = grid[y0 * self.w + x0] * (1.0 - tx) + grid[y0 * self.w + x1] * tx;
+        let bot = grid[y1 * self.w + x0] * (1.0 - tx) + grid[y1 * self.w + x1] * tx;
+        top * (1.0 - ty) + bot * ty
+    }
+
+    fn tpi_at(&self, ground: &Ground, p: P2) -> f32 {
+        self.sample(&self.tpi, ground.real(p))
+    }
+
+    fn slope_at(&self, ground: &Ground, p: P2) -> f32 {
+        self.sample(&self.slope, ground.real(p))
+    }
+
+    fn river_dist_at(&self, ground: &Ground, p: P2) -> f32 {
+        self.sample(&self.river_dist, ground.real(p))
+    }
+
+    fn metres_a_unit(&self, ground: &Ground, p: P2) -> f32 {
+        let r = ground.real(p);
+        let fy = ((r[1] - self.y0) / self.cell - 0.5).clamp(0.0, (self.h - 1) as f32);
+        let y0 = fy.floor() as usize;
+        let y1 = (y0 + 1).min(self.h - 1);
+        let ty = fy - y0 as f32;
+        self.metres_row[y0] * (1.0 - ty) + self.metres_row[y1] * ty
+    }
+
+    fn grade_fast(&self, ground: &Ground, a: P2, b: P2) -> f32 {
+        let (ra, rb) = (ground.real(a), ground.real(b));
+        let dh = (ground.heights.surface_at(rb[0], rb[1]) - ground.heights.surface_at(ra[0], ra[1])).abs();
+        dh / (length(sub(b, a)).max(1e-6) * self.metres_a_unit(ground, lerp(a, b, 0.5)))
+    }
+
+    /// Base cost per unit length of traversing open ground at `m`: valley floors and dry river terraces are cheapest,
+    /// flat plain is `OFF_ROAD`, steep cross-slopes and exposed ridges cost more. Always `>= 0.9 > WORN`.
+    fn ground_cost(&self, ground: &Ground, m: P2, in_river: bool) -> f32 {
+        let tpi = self.tpi_at(ground, m);
+        let slope = self.slope_at(ground, m);
+        let rdist = self.river_dist_at(ground, m);
+        let valley = 0.62 * smoothstep(12.0, 120.0, -tpi);
+        let terrace = if !in_river {
+            0.60 * (1.0 - smoothstep(0.15, 1.0, rdist)) * (1.0 - smoothstep(0.0, 45.0, tpi))
+        } else {
+            0.0
+        };
+        let base = (OFF_ROAD - valley.max(terrace) - 0.15 * valley.min(terrace)).max(0.9);
+        let ridge = 3.2 * smoothstep(20.0, 200.0, tpi);
+        let side = 2.0 * smoothstep(0.035, 0.14, slope);
+        let rough = 0.30 * smooth2(m[0] * 0.8, m[1] * 0.8, 0x5d);
+        base + ridge + side + rough
+    }
+}
+
+/// First-octave eroded spur-and-gully height perturbation matching `godot/map/terrain.gdshader`'s `gullies()`
+/// (`scale = 1.4` map pixels, running downhill), in metres. Zero on flat plains and gentle valley bottoms
+/// (`grade < 75 m/px`, ~2.1%), rising smoothly on mountain slopes up to ~25 m so fine slope refinement weaves
+/// around the exact spurs and ravines shaded on screen.
+fn gully_height(ground: &Ground, rx: f32, rz: f32) -> f32 {
+    let e = ground.heights.cell;
+    let hx = ground.heights.surface_at(rx + e, rz) - ground.heights.surface_at(rx - e, rz);
+    let hz = ground.heights.surface_at(rx, rz + e) - ground.heights.surface_at(rx, rz - e);
+    let (sx, sz) = (hx / (2.0 * e), hz / (2.0 * e));
+    let grade_px = (sx * sx + sz * sz).sqrt();
+    let rough = (grade_px / 250.0).clamp(0.0, 1.0);
+    let steep = smoothstep(0.3, 0.85, rough);
+    if steep <= 1e-4 {
+        return 0.0;
+    }
+    let inv = 1.0 / (grade_px + 1e-4);
+    let (dx, dz) = (sx * inv, sz * inv);
+    let (ax, az) = (-dz, dx);
+    let (px, pz) = (rx * 1.4, rz * 1.4);
+    let (cx, cz) = (px.floor(), pz.floor());
+    let (fx, fz) = (px - cx, pz - cz);
+    let h = |x: f32, y: f32| -> f32 {
+        let qx = (x.floor() as i32 as u32).wrapping_mul(1_597_334_673);
+        let qy = (y.floor() as i32 as u32).wrapping_mul(3_812_015_801);
+        let n = (qx ^ qy).wrapping_mul(1_597_334_673);
+        (n >> 8) as f32 / 16_777_216.0
+    };
+    let mut sum = 0.0f32;
+    let mut weights = 0.0f32;
+    for j in -1..=1 {
+        for i in -1..=1 {
+            let (ox, oz) = (i as f32, j as f32);
+            let (kx, kz) = (cx + ox, cz + oz);
+            let jx = h(kx, kz);
+            let jz = h(kx + 1031.0, kz + 2617.0);
+            let (rx0, rz0) = (fx - ox - jx, fz - oz - jz);
+            let w = (-2.0 * (rx0 * rx0 + rz0 * rz0)).exp();
+            let phase = (rx0 * ax + rz0 * az) * std::f32::consts::TAU;
+            sum += w * phase.cos();
+            weights += w;
+        }
+    }
+    24.0 * steep * (sum / weights.max(1e-6))
+}
+
+/// Two passes of a separable box blur of radius `r` (approximates a Gaussian in O(w * h)).
+fn box_blur_2(src: &[f32], w: usize, h: usize, r: usize) -> Vec<f32> {
+    let mut cur = src.to_vec();
+    let mut tmp = vec![0.0f32; w * h];
+    for _ in 0..2 {
+        for j in 0..h {
+            let row = j * w;
+            let mut sum = 0.0f32;
+            let mut count = 0usize;
+            for i in 0..=r.min(w - 1) {
+                sum += cur[row + i];
+                count += 1;
+            }
+            for i in 0..w {
+                tmp[row + i] = sum / count as f32;
+                if i + r + 1 < w {
+                    sum += cur[row + i + r + 1];
+                    count += 1;
+                }
+                if i >= r {
+                    sum -= cur[row + i - r];
+                    count -= 1;
+                }
+            }
+        }
+        for i in 0..w {
+            let mut sum = 0.0f32;
+            let mut count = 0usize;
+            for j in 0..=r.min(h - 1) {
+                sum += tmp[j * w + i];
+                count += 1;
+            }
+            for j in 0..h {
+                cur[j * w + i] = sum / count as f32;
+                if j + r + 1 < h {
+                    sum += tmp[(j + r + 1) * w + i];
+                    count += 1;
+                }
+                if j >= r {
+                    sum -= tmp[(j - r) * w + i];
+                    count -= 1;
+                }
+            }
+        }
+    }
+    cur
+}
+
+/// Pack animal's climbing effort per unit horizontal distance for dimensionless grade `g` (metres up a metre along):
+/// linear vertical work (pricing elevation gain far above distance, so valleys win even when much longer) plus a
+/// steep superlinear rise past `EASY_PASS` (so switchbacks win over straight climbs on slopes above ~5%).
+fn climb_effort(g: f32) -> f32 {
+    let r = g / EASY_PASS;
+    let wall = ((g - 0.050) / 0.04).max(0.0);
+    CLIMB_LINEAR * g + CLIMB_STEEP * r.powi(4) + CLIMB_WALL * wall * wall
+}
+
 /// The net as it is made, on the network's ground (`at` and `circle` in its layout's units).
 struct Net<'a> {
     ground: &'a Ground<'a>,
+    terrain: Terrain,
     at: Vec<P2>,
     circle: Vec<f32>,
     /// The seats by the cell of a coarse grid (`grid`) they stand in.
@@ -228,18 +563,29 @@ impl<'a> Net<'a> {
         // The ground as it is shaded, its valleys and ridges (the relief raised under it is smoothed over some seven
         // kilometres, and would let a road cross a ridge the shading shows).
         let ground = self.ground;
+        let terrain = &self.terrain;
         let land = |p: P2| {
             let r = ground.real(p);
             ground.heights.surface_at(r[0], r[1])
         };
-        // Past `PITCH` of ROAD_GRADE far dearer still, so that the way the lattice finds climbs with room to spare.
-        let too_steep = |p: P2, q: P2| CLIMB * (grade(ground, p, q) / ROAD_GRADE - PITCH).max(0.0).powi(2);
-        // No dearer than `DEAREST` times the straight way over level ground: a link the land makes dearer than that
-        // (over a ridge with no pass a road would take, round a gulf) is not made. Looking no further aside than
-        // `ASIDE` of the way (and no less than `NEAR`): a way that must go further round is not one a road takes.
+        // No dearer than `DEAREST` times the straight way over level ground: allows long valley detours round a ridge
+        // while still leaving impossible mountain walls unjoined.
         let cap = OFF_ROAD * (dearest * span + 1.0);
         let cost = |p: P2, q: P2| {
             if land(q) > HIGHEST {
+                return None;
+            }
+            let m = lerp(p, q, 0.5);
+            if ground.shore(q) < 0.06 || ground.shore(m) < 0.06 {
+                return None;
+            }
+            // Hard grade cap along the road's own direction (pack-mule limit: 11%). For longer knight's moves, check
+            // both halves so a step cannot hop across a steep scarp.
+            let mut g = terrain.grade_fast(ground, p, q);
+            if length(sub(q, p)) > 1.25 * STEP {
+                g = g.max(terrain.grade_fast(ground, p, m)).max(terrain.grade_fast(ground, m, q));
+            }
+            if g > MAX_GRADE {
                 return None;
             }
             let (cp, cq) = (tread(p), tread(q));
@@ -259,29 +605,37 @@ impl<'a> Net<'a> {
                     return None;
                 }
             }
+            let in_river = ground.river(m);
+            let ford = if in_river { 6.0 } else { 0.0 };
+            let effort = climb_effort(g);
             // Within its own towns' circles each road goes its own way, by its own gate.
             let home = ends.is_some_and(|e| e.iter().any(|&k| length(sub(q, self.at[k])) < 1.1 * self.circle[k]));
             if !home && worn {
-                let m = lerp(p, q, 0.5);
-                if self.ground.shore(q) < 0.06 || self.ground.shore(m) < 0.06 {
-                    return None;
-                }
-                let ford = if self.ground.river(m) { 6.0 } else { 0.0 };
-                return Some(WORN + 0.5 * climb(self.ground, p, q, &land, ROAD_GRADE) + ford + too_steep(p, q));
+                return Some(WORN + 0.55 * effort + ford);
             }
             let beside = !home
                 && !self.cells.contains(&cq)
                 && (-1..=1).any(|i| (-1..=1).any(|j| self.cells.contains(&(cq.0 + i, cq.1 + j))));
-            going(self.ground, p, q, false, 0, (&land, ROAD_GRADE))
-                .map(|c| c + too_steep(p, q) + if beside { BESIDE } else { 0.0 })
+            Some(terrain.ground_cost(ground, m, in_river) + effort + ford + if beside { BESIDE } else { 0.0 })
         };
-        let (path, _) = least_way(from, to, (WORN, cap, margin), cost)?;
+        // Admissible elevation heuristic: even along trodden roads, every metre climbed costs at least
+        // `0.55 * CLIMB_LINEAR / max_m_unit`.
+        let y_south = from[1].max(to[1]) + margin;
+        let max_m = terrain.metres_a_unit(ground, [from[0], y_south]).max(terrain.metres_a_unit(ground, from)).max(1.0);
+        let h_to = land(to);
+        let dh_slack = 1.5 * STEP * MAX_GRADE * max_m;
+        let elev_left = |p: P2| {
+            let dh = ((h_to - land(p)).abs() - dh_slack).max(0.0);
+            0.55 * CLIMB_LINEAR * (dh / max_m)
+        };
+        let (path, _) = least_way_with(from, to, (WORN, cap, margin), cost, elev_left)?;
         (path.len() >= 2).then_some(path)
     }
 
     /// How far aside of the way from `from` to `to` its search looks (see `search`), for its room in a round.
     fn margin(from: P2, to: P2, road: bool) -> f32 {
-        (ASIDE * length(sub(to, from))).max(if road { NEAR } else { 0.5 * NEAR })
+        let aside = if road { ASIDE_ROAD } else { ASIDE_LANE };
+        (aside * length(sub(to, from))).max(if road { NEAR } else { 0.45 * NEAR })
     }
 
     /// Whether the lattice's link from `p` to `q` is trodden.
@@ -451,25 +805,44 @@ pub fn network(ground: &Ground, seats: &[Seat], wanted: &[bool], built: &[bool],
     let circle: Vec<f32> = seats.iter().map(|s| reach(s.pop) * town_scale / ground.scale).collect();
     let (longest, neighbors) = (LONGEST / ground.scale, NEIGHBORS / ground.scale);
     let gap = |a: P2, b: P2| dot(sub(a, b), sub(a, b));
+    let grid = 8.0;
+    let mut seats_in: HashMap<Cell, Vec<usize>> = HashMap::new();
+    for (k, p) in at.iter().enumerate() {
+        let cell = ((p[0] / grid).floor() as i32, (p[1] / grid).floor() as i32);
+        seats_in.entry(cell).or_default().push(k);
+    }
+    let around_init = |p: P2, r: f32| -> Vec<usize> {
+        let cell = |v: f32| (v / grid).floor() as i32;
+        let mut out = Vec::new();
+        for i in cell(p[0] - r)..=cell(p[0] + r) {
+            for j in cell(p[1] - r)..=cell(p[1] + r) {
+                for &k in seats_in.get(&(i, j)).map_or(&[][..], |v| &v[..]) {
+                    if length(sub(at[k], p)) <= r {
+                        out.push(k);
+                    }
+                }
+            }
+        }
+        out
+    };
+    // The seats the net is made over: the region's and those near enough to it to be joined to it.
+    let considered: Vec<bool> =
+        (0..n).map(|k| wanted[k] || around_init(at[k], neighbors).iter().any(|&j| wanted[j])).collect();
+    let pad_px = LONGEST * ASIDE_ROAD + NEAR * ground.scale + 12.0;
+    let terrain = Terrain::new(ground, &at, &considered, pad_px);
     let mut net = Net {
         ground,
+        terrain,
         at: at.clone(),
         circle: circle.clone(),
-        grid: 8.0,
-        seats_in: HashMap::new(),
+        grid,
+        seats_in,
         links: BTreeMap::new(),
         next: BTreeMap::new(),
         cells: HashSet::new(),
         trodden: HashSet::new(),
         made: Vec::new(),
     };
-    for (k, p) in at.iter().enumerate() {
-        let cell = ((p[0] / net.grid).floor() as i32, (p[1] / net.grid).floor() as i32);
-        net.seats_in.entry(cell).or_default().push(k);
-    }
-    // The seats the net is made over: the region's and those near enough to it to be joined to it.
-    let considered: Vec<bool> =
-        (0..n).map(|k| wanted[k] || net.around(at[k], neighbors).iter().any(|&j| wanted[j])).collect();
     let land = lands(ground, &at, &considered);
 
     // The great roads, each leg from town to town along it; a leg two great roads share is made once.
@@ -746,11 +1119,23 @@ fn lanes(net: &mut Net, wanted: &[bool], considered: &[bool], land: &[Option<u32
 /// can go), if one costs no more than `cap`, looking no further than `margin` beyond the two: exact (A*, its estimate
 /// `least` a unit of the straight way left, which no way undercuts). Its first and last points are `from` and `to`,
 /// those between on the lattice.
+#[cfg(test)]
 fn least_way(
+    from: P2,
+    to: P2,
+    bounds: (f32, f32, f32),
+    cost: impl Fn(P2, P2) -> Option<f32>,
+) -> Option<(Vec<P2>, f32)> {
+    least_way_with(from, to, bounds, cost, |_| 0.0)
+}
+
+/// `least_way` with an extra admissible lower-bound heuristic `extra_left(p)` (e.g. vertical climb remaining).
+fn least_way_with(
     from: P2,
     to: P2,
     (least, cap, margin): (f32, f32, f32),
     cost: impl Fn(P2, P2) -> Option<f32>,
+    extra_left: impl Fn(P2) -> f32,
 ) -> Option<(Vec<P2>, f32)> {
     const MOVES: [(i32, i32); 16] = [
         (1, 0),
@@ -777,9 +1162,14 @@ fn least_way(
     let point = |k: usize| [(i0 + k as i32 % wide) as f32 * STEP, (j0 + k as i32 / wide) as f32 * STEP];
     let index = |(i, j): Cell| ((j - j0).clamp(0, high - 1) * wide + (i - i0).clamp(0, wide - 1)) as usize;
     let start = index(tread(from));
-    // It ends at the first cell within a step and a half of `to` (a town on the shore may stand on a cell of the
-    // water): the estimate is the straight way to that ring.
-    let left = |p: P2| least * (length(sub(to, p)) - 1.5 * STEP).max(0.0);
+    let goal = index(tread(to));
+    // A town on the shore may stand on a water pixel whose cell cannot be entered: allow ending on its ring only if
+    // the final hop `p -> to` is legal or `to` itself is unenterable.
+    let to_pt = point(goal);
+    let to_blocked = cost(to_pt, to).is_none();
+    // It ends at the first cell within a step and a half of `to`: the estimate is the straight way to that ring plus
+    // any admissible extra lower bound.
+    let left = |p: P2| least * (length(sub(to, p)) - 1.5 * STEP).max(0.0) + extra_left(p);
     let mut best = vec![f32::MAX; (wide * high) as usize];
     let mut came = vec![usize::MAX; best.len()];
     let mut open = BinaryHeap::new();
@@ -792,7 +1182,7 @@ fn least_way(
         if f32::from_bits(f) > g + left(p) + 1e-4 {
             continue;
         }
-        if length(sub(to, p)) < 1.5 * STEP {
+        if length(sub(to, p)) < 1.5 * STEP && (k == goal || to_blocked || cost(p, to).is_some()) {
             end = Some(k);
             break;
         }
@@ -962,38 +1352,30 @@ fn drawn_net(net: &Net, built: &[bool]) -> Network {
     }
     let ranks: Vec<u8> = strokes.iter().map(|s| net.links[&link(s[0], s[1])]).collect();
     let widest = net.circle.iter().copied().fold(0.0, f32::max);
-    // Each eased into bends at its own scale, wandering a little (more on broken ground; never into the water, nor
-    // into a town it passes by, nor steeper than the way found), square over the rivers to its bridges.
-    let mut curves: Vec<Vec<P2>> = strokes
-        .iter()
-        .zip(&ranks)
-        .map(|(nodes, &rank)| {
-            let points: Vec<P2> = nodes.iter().map(|node| net.place(*node)).collect();
-            // Never in the water, nor into a town it does not come into.
-            let ok = |from: P2, to: P2| {
-                ground.shore(to) > 0.1
-                    && net.around(to, widest).into_iter().all(|k| {
-                        length(sub(to, net.at[k])) > net.circle[k] || length(sub(from, net.at[k])) <= net.circle[k]
+    // Each stroke: refined on a fine lattice along steep climbs so switchbacks (tornanti) can form; eased and
+    // wandering over level ground, never into the water, a town it passes by, or steeper than allowed; square over
+    // the rivers to its bridges. Built in parallel across strokes, in deterministic order.
+    let threads = std::thread::available_parallelism().map_or(4, |n| n.get()).min(16);
+    let mut curves: Vec<Vec<P2>> = if strokes.len() < 16 {
+        strokes.iter().zip(&ranks).map(|(nodes, &rank)| build_curve(net, nodes, rank, widest)).collect()
+    } else {
+        let chunk = strokes.len().div_ceil(threads).max(1);
+        std::thread::scope(|scope| {
+            let parts: Vec<_> = strokes
+                .chunks(chunk)
+                .zip(ranks.chunks(chunk))
+                .map(|(st, rk)| {
+                    scope.spawn(move || {
+                        st.iter()
+                            .zip(rk)
+                            .map(|(nodes, &rank)| build_curve(net, nodes, rank, widest))
+                            .collect::<Vec<_>>()
                     })
-            };
-            // Eased fully over level ground, less and less up a slope, where its bends are the climb's.
-            let gentle = |p: P2| 1.0 - 0.75 * smoothstep(LEVEL, STEEP, ground.grade(p));
-            let eased = bent(&natural(&points, 0.45 * STEP), BEND[rank as usize], ok, gentle);
-            let swing = |p: P2| {
-                if ground.shore(p) < 0.3 || ground.river(p) {
-                    return 0.0;
-                }
-                let by_town = net
-                    .around(p, widest + 0.6)
-                    .into_iter()
-                    .map(|k| smoothstep(net.circle[k], net.circle[k] + 0.6, length(sub(p, net.at[k]))))
-                    .fold(1.0, f32::min);
-                SWING[rank as usize] * (1.0 + smoothstep(LEVEL, STEEP, ground.grade(p))) * by_town
-            };
-            let wandered = wandering(&eased, (WAVE, SETTLE), 0x51ab_3e07, swing);
-            squared(ground, &kept(&points, &wandered, BEND[rank as usize], |a, b| grade(ground, a, b)))
+                })
+                .collect();
+            parts.into_iter().flat_map(|h| h.join().unwrap_or_default()).collect()
         })
-        .collect();
+    };
     // Where each node of a stroke lies on its curve: the nearest point, in order along it.
     let marks: Vec<Vec<usize>> = strokes
         .iter()
@@ -1012,7 +1394,7 @@ fn drawn_net(net: &Net, built: &[bool]) -> Network {
                     let d = length(sub(*q, p));
                     if d < best.0 {
                         best = (d, k);
-                    } else if d > best.0 + 3.0 * STEP {
+                    } else if d > best.0 + 6.0 * STEP {
                         break;
                     }
                 }
@@ -1146,6 +1528,7 @@ fn drawn_net(net: &Net, built: &[bool]) -> Network {
 
 /// The grade from `a` to `b` on the ground as it is shaded (`Ground::heights`: its valleys and ridges), metres up a
 /// metre along.
+#[cfg(test)]
 fn grade(ground: &Ground, a: P2, b: P2) -> f32 {
     let height = |p: P2| {
         let r = ground.real(p);
@@ -1165,11 +1548,12 @@ fn bent(line: &[P2], reach: f32, ok: impl Fn(P2, P2) -> bool, gentle: impl Fn(P2
         along[k] = along[k - 1] + length(sub(line[k], line[k - 1]));
     }
     let long = along.last().copied().unwrap_or(0.0);
-    if line.len() < 3 || long < 3.0 * reach {
+    if line.len() < 3 || long < 0.12 {
         return line.to_vec();
     }
-    // Evenly along it, a quarter of the reach apart.
-    let count = (long / (0.25 * reach)).ceil() as usize;
+    // Evenly along it, fine enough to curve tight mountain hairpins smoothly (~0.025 units).
+    let step = (0.25 * reach).min(0.025);
+    let count = (long / step).ceil().max(2.0) as usize;
     let h = long / count as f32;
     let mut even = Vec::with_capacity(count + 1);
     let mut k = 0;
@@ -1186,7 +1570,7 @@ fn bent(line: &[P2], reach: f32, ok: impl Fn(P2, P2) -> bool, gentle: impl Fn(P2
         .map(|c| {
             let p = even[c];
             let s = c as f32 * h;
-            let sigma = (reach * gentle(p)).min(s / 2.5).min((long - s) / 2.5);
+            let sigma = (reach * gentle(p)).min(s / 2.2).min((long - s) / 2.2);
             if sigma < 0.5 * h {
                 return p;
             }
@@ -1204,10 +1588,373 @@ fn bent(line: &[P2], reach: f32, ok: impl Fn(P2, P2) -> bool, gentle: impl Fn(P2
         .collect()
 }
 
+/// Turns a stroke's coarse lattice nodes into a drawn curve: steep climbing stretches are refined on `FINE_STEP` with
+/// heading-aware A* so switchbacks (tornanti) form where a road climbs a mountain face and nowhere on the plain; then
+/// the whole spliced stroke is eased smoothly (wide bends on the plain, tight ~300 m hairpin radius on steep climbs,
+/// zero sharp seams) and guarded by `kept` against exceeding `MAX_GRADE`.
+fn build_curve(net: &Net, nodes: &[Node], rank: u8, widest: f32) -> Vec<P2> {
+    let ground = net.ground;
+    let terrain = &net.terrain;
+    let points: Vec<P2> = nodes.iter().map(|node| net.place(*node)).collect();
+    if points.len() < 3 {
+        return squared(ground, &points);
+    }
+
+    // Pin endpoints, interior junctions, town circles and rivers so refinement never disturbs forks, gates or bridges.
+    let protected: Vec<bool> = (0..nodes.len())
+        .map(|i| {
+            i == 0
+                || i == nodes.len() - 1
+                || net.next[&nodes[i]].len() >= 3
+                || ground.river(points[i])
+                || net
+                    .around(points[i], widest + 0.25)
+                    .into_iter()
+                    .any(|k| length(sub(points[i], net.at[k])) <= net.circle[k] + 0.25)
+        })
+        .collect();
+    // Mark vertices on steep climbing stretches (terrain steeper than 4.5% or path climbing steeper than 4.2%).
+    // On flat plains or gentle valley floors, nothing is marked and refinement is skipped entirely.
+    let mut steep = vec![false; nodes.len()];
+    for i in 0..nodes.len() {
+        if protected[i] {
+            continue;
+        }
+        let s = terrain.slope_at(ground, points[i]);
+        let g_prev = if i > 0 { terrain.grade_fast(ground, points[i - 1], points[i]) } else { 0.0 };
+        let g_next = if i + 1 < nodes.len() { terrain.grade_fast(ground, points[i], points[i + 1]) } else { 0.0 };
+        if s > 0.045 || g_prev > 0.042 || g_next > 0.042 {
+            steep[i] = true;
+        }
+    }
+    // Collect maximal steep runs strictly within unpinned spans.
+    let mut runs: Vec<(usize, usize)> = Vec::new();
+    let mut span_start = 0;
+    while span_start + 1 < nodes.len() {
+        let mut span_end = span_start + 1;
+        while span_end < nodes.len() && !protected[span_end] {
+            span_end += 1;
+        }
+        let mut i = span_start + 1;
+        while i < span_end {
+            if !steep[i] {
+                i += 1;
+                continue;
+            }
+            let s = i.saturating_sub(1).max(span_start);
+            let mut j = i;
+            while j < span_end {
+                if steep[j] {
+                    j += 1;
+                } else if j + 1 < span_end && steep[j + 1] {
+                    j += 2;
+                } else if j + 2 < span_end && steep[j + 2] {
+                    j += 3;
+                } else {
+                    break;
+                }
+            }
+            let e = j.min(span_end);
+            if e > s {
+                let run_len: f32 = points[s..=e].windows(2).map(|w| length(sub(w[1], w[0]))).sum();
+                if run_len >= 0.25 {
+                    if let Some(last) = runs.last_mut()
+                        && s <= last.1 + 1
+                    {
+                        last.1 = e;
+                    } else {
+                        runs.push((s, e));
+                    }
+                }
+            }
+            i = j + 1;
+        }
+        span_start = span_end;
+    }
+
+    // Build the raw spliced polyline: coarse `natural` on plain/gentle stretches, fine A* on steep climbs.
+    let raw: Vec<P2> = if runs.is_empty() {
+        natural(&points, 0.45 * STEP)
+    } else {
+        let mut spliced: Vec<P2> = Vec::new();
+        let push_piece = |out: &mut Vec<P2>, piece: &[P2]| {
+            for &p in piece {
+                if out.last().is_none_or(|q| length(sub(*q, p)) > 1e-5) {
+                    out.push(p);
+                }
+            }
+        };
+        let mut cur = 0;
+        for (s, e) in runs {
+            if s > cur {
+                push_piece(&mut spliced, &natural(&points[cur..=s], 0.45 * STEP));
+            }
+            let mut cs = s;
+            while cs < e {
+                let mut ce = cs + 1;
+                let mut acc = length(sub(points[ce], points[cs]));
+                while ce < e && acc < 2.2 {
+                    acc += length(sub(points[ce + 1], points[ce]));
+                    ce += 1;
+                }
+                if let Some(fine) = refine_climb(net, &points[cs..=ce], widest) {
+                    push_piece(&mut spliced, &fine);
+                } else {
+                    push_piece(&mut spliced, &natural(&points[cs..=ce], 0.45 * STEP));
+                }
+                cs = ce;
+            }
+            cur = e;
+        }
+        if cur + 1 < points.len() {
+            push_piece(&mut spliced, &natural(&points[cur..], 0.45 * STEP));
+        }
+        spliced
+    };
+
+    // Unified seamless easing over the whole stroke: full `BEND[rank]` on flat plain, smoothly narrowing to a
+    // ~0.085-unit (~350 m) hairpin radius on mountain slopes so every tornante and splice seam is buttery smooth
+    // without flattening switchbacks.
+    let ok = |from: P2, to: P2| {
+        ground.shore(to) > 0.1
+            && net
+                .around(to, widest)
+                .into_iter()
+                .all(|k| length(sub(to, net.at[k])) > net.circle[k] || length(sub(from, net.at[k])) <= net.circle[k])
+    };
+    let reach = BEND[rank as usize];
+    let min_ratio = (0.085 / reach).min(0.65);
+    let gentle = |p: P2| 1.0 - (1.0 - min_ratio) * smoothstep(SLOPE_LEVEL, SLOPE_STEEP, terrain.slope_at(ground, p));
+    let eased = bent(&raw, reach, ok, gentle);
+    let swing = |p: P2| {
+        if ground.shore(p) < 0.3 || ground.river(p) {
+            return 0.0;
+        }
+        let by_town = net
+            .around(p, widest + 0.6)
+            .into_iter()
+            .map(|k| smoothstep(net.circle[k], net.circle[k] + 0.6, length(sub(p, net.at[k]))))
+            .fold(1.0, f32::min);
+        let flat = 1.0 - smoothstep(0.03, SLOPE_STEEP, terrain.slope_at(ground, p));
+        SWING[rank as usize] * flat * by_town
+    };
+    let wandered = wandering(&eased, (WAVE, SETTLE), 0x51ab_3e07, swing);
+    let guarded = kept(&raw, &wandered, 0.14, |a, b| terrain.grade_fast(ground, a, b));
+    squared(ground, &guarded)
+}
+
+/// Heading-aware exact A* on `FINE_STEP` inside a local corridor around a steep coarse stretch `coarse`: enforces
+/// `MAX_GRADE`, prices pack-animal climbing and hairpin turns (`TURN_COST`), so natural switchbacks form where a slope
+/// exceeds the critical climbing grade (~6%) and steady curves form where it does not.
+fn refine_climb(net: &Net, coarse: &[P2], widest: f32) -> Option<Vec<P2>> {
+    const MOVES: [(i32, i32); 16] = [
+        (1, 0),
+        (0, 1),
+        (-1, 0),
+        (0, -1),
+        (1, 1),
+        (1, -1),
+        (-1, 1),
+        (-1, -1),
+        (2, 1),
+        (1, 2),
+        (-1, 2),
+        (-2, 1),
+        (-2, -1),
+        (-1, -2),
+        (1, -2),
+        (2, -1),
+    ];
+    // Compass octant (0..8) for each of the 16 moves.
+    const OCTANT: [u8; 16] = [0, 2, 4, 6, 1, 7, 3, 5, 0, 2, 2, 4, 4, 6, 6, 0];
+    let from = coarse[0];
+    let to = coarse[coarse.len() - 1];
+    let ground = net.ground;
+    let terrain = &net.terrain;
+    let (mut lo, mut hi) = ([f32::MAX; 2], [f32::MIN; 2]);
+    for p in coarse {
+        lo = [lo[0].min(p[0]), lo[1].min(p[1])];
+        hi = [hi[0].max(p[0]), hi[1].max(p[1])];
+    }
+    let pad = CORR_HALF + 2.0 * FINE_STEP;
+    let lattice = |v: f32| (v / FINE_STEP).floor() as i32;
+    let (i0, j0) = (lattice(lo[0] - pad), lattice(lo[1] - pad));
+    let wide = lattice(hi[0] + pad) - i0 + 2;
+    let high = lattice(hi[1] + pad) - j0 + 2;
+    if wide <= 0 || high <= 0 || (wide as usize * high as usize) > 16_384 {
+        return None;
+    }
+    let cells = (wide * high) as usize;
+    let point = |c: usize| [(i0 + c as i32 % wide) as f32 * FINE_STEP, (j0 + c as i32 / wide) as f32 * FINE_STEP];
+    let cell_of = |p: P2| {
+        let i = ((p[0] / FINE_STEP).round() as i32 - i0).clamp(0, wide - 1);
+        let j = ((p[1] / FINE_STEP).round() as i32 - j0).clamp(0, high - 1);
+        (j * wide + i) as usize
+    };
+    let start_cell = cell_of(from);
+    let goal_cell = cell_of(to);
+    if start_cell == goal_cell {
+        return Some(vec![from, to]);
+    }
+    // Nearby towns to keep out of.
+    let mid = lerp(lo, hi, 0.5);
+    let box_r = 0.5 * length(sub(hi, lo)) + pad + widest;
+    let towns = net.around(mid, box_r);
+
+    // Precompute corridor distance, true DEM height (for hard MAX_GRADE) and visual spur/gully height (matching
+    // terrain.gdshader's first-octave gullies) per fine cell.
+    let mut corr_d = vec![f32::MAX; cells];
+    let mut cell_h = vec![0.0f32; cells];
+    let mut vis_h = vec![0.0f32; cells];
+    let mut max_m_unit = 0.0f32;
+    for c in 0..cells {
+        let p = point(c);
+        let d = away(coarse, p);
+        if d > CORR_HALF && c != start_cell && c != goal_cell {
+            continue;
+        }
+        let r = ground.real(p);
+        let h = ground.heights.surface_at(r[0], r[1]);
+        cell_h[c] = h;
+        if c != start_cell
+            && c != goal_cell
+            && (h > HIGHEST
+                || ground.shore(p) < 0.08
+                || ground.river(p)
+                || towns.iter().any(|&k| length(sub(p, net.at[k])) < net.circle[k]))
+        {
+            continue;
+        }
+        corr_d[c] = d;
+        vis_h[c] = h + gully_height(ground, r[0], r[1]);
+        max_m_unit = max_m_unit.max(terrain.metres_a_unit(ground, p));
+    }
+    if corr_d[start_cell] == f32::MAX {
+        corr_d[start_cell] = 0.0;
+        let r = ground.real(point(start_cell));
+        cell_h[start_cell] = ground.heights.surface_at(r[0], r[1]);
+        vis_h[start_cell] = cell_h[start_cell] + gully_height(ground, r[0], r[1]);
+    }
+    if corr_d[goal_cell] == f32::MAX {
+        corr_d[goal_cell] = 0.0;
+        let r = ground.real(point(goal_cell));
+        cell_h[goal_cell] = ground.heights.surface_at(r[0], r[1]);
+        vis_h[goal_cell] = cell_h[goal_cell] + gully_height(ground, r[0], r[1]);
+    }
+    max_m_unit = max_m_unit.max(terrain.metres_a_unit(ground, from)).max(1.0);
+    let goal_vis_h = vis_h[goal_cell];
+
+    // Admissible heuristic: minimum ground cost (0.9) * flat distance left + linear vertical climb remaining.
+    let left = |c: usize| {
+        let p = point(c);
+        let dist = length(sub(point(goal_cell), p));
+        let dh = (goal_vis_h - vis_h[c]).abs();
+        0.9 * dist + CLIMB_LINEAR * (dh / max_m_unit)
+    };
+    let coarse_len: f32 = coarse.windows(2).map(|w| length(sub(w[1], w[0]))).sum();
+    let cap = (coarse_len * 26.0 + 16.0).max(left(start_cell) * 3.5);
+
+    // 9 heading slots per cell: 0..8 compass octants, 8 = initial (no prior heading).
+    let states = cells * 9;
+    let mut best = vec![f32::MAX; states];
+    let mut came = vec![u32::MAX; states];
+    let mut open = BinaryHeap::new();
+    let start_state = start_cell * 9 + 8;
+    best[start_state] = 0.0;
+    open.push(Reverse((left(start_cell).to_bits(), start_state as u32)));
+    let mut end_state = None;
+    let mut pops = 0usize;
+
+    while let Some(Reverse((f, s))) = open.pop() {
+        let s = s as usize;
+        let c = s / 9;
+        let dir = (s % 9) as u8;
+        let g_cost = best[s];
+        if f32::from_bits(f) > g_cost + left(c) + 1e-4 {
+            continue;
+        }
+        pops += 1;
+        if pops > 80_000 {
+            return None;
+        }
+        if c == goal_cell {
+            end_state = Some(s);
+            break;
+        }
+        let p = point(c);
+        let (i, j) = (c as i32 % wide, c as i32 / wide);
+        for (mi, &(di, dj)) in MOVES.iter().enumerate() {
+            let (ni, nj) = (i + di, j + dj);
+            if ni < 0 || nj < 0 || ni >= wide || nj >= high {
+                continue;
+            }
+            let nc = (nj * wide + ni) as usize;
+            if corr_d[nc] == f32::MAX {
+                continue;
+            }
+            let q = point(nc);
+            let run = length(sub(q, p));
+            let ndir = OCTANT[mi];
+            let turn = if dir == 8 {
+                0.0
+            } else {
+                let d_oct = (ndir as i32 - dir as i32).abs();
+                let diff = d_oct.min(8 - d_oct);
+                match diff {
+                    0 => 0.0,
+                    1 => 0.02,
+                    2 => 0.10,
+                    _ => TURN_COST,
+                }
+            };
+            let ns = nc * 9 + ndir as usize;
+            if g_cost + 0.9 * run + turn >= best[ns] {
+                continue;
+            }
+            let m = lerp(p, q, 0.5);
+            let m_unit = terrain.metres_a_unit(ground, m);
+            let mut gr = (cell_h[nc] - cell_h[c]).abs() / (run * m_unit);
+            if run > 1.25 * FINE_STEP {
+                let rm = ground.real(m);
+                let hm = ground.heights.surface_at(rm[0], rm[1]);
+                let half = 0.5 * run * m_unit;
+                gr = gr.max((hm - cell_h[c]).abs() / half).max((cell_h[nc] - hm).abs() / half);
+            }
+            if gr > MAX_GRADE {
+                continue;
+            }
+            let gr_vis = ((vis_h[nc] - vis_h[c]).abs() / (run * m_unit)).max(gr);
+            let pull = 0.35 * (corr_d[nc] / CORR_HALF).powi(2);
+            let step_c = terrain.ground_cost(ground, m, false) + climb_effort(gr_vis) + pull;
+            let further = g_cost + run * step_c + turn;
+            let est = further + left(nc);
+            if further < best[ns] && est <= cap {
+                best[ns] = further;
+                came[ns] = s as u32;
+                open.push(Reverse((est.to_bits(), ns as u32)));
+            }
+        }
+    }
+    let mut s = end_state?;
+    let mut path = Vec::new();
+    while s != u32::MAX as usize {
+        path.push(point(s / 9));
+        s = came[s] as usize;
+    }
+    path.reverse();
+    path[0] = from;
+    if length(sub(*path.last().unwrap(), to)) < 0.5 * FINE_STEP && path.len() > 1 {
+        *path.last_mut().unwrap() = to;
+    } else {
+        path.push(to);
+    }
+    Some(path)
+}
+
 /// `line` (eased and wandering from `found`, the way as the lattice found it) brought back toward `found` wherever it
-/// climbs steeper (by `grade`) than ROAD_GRADE (and a tenth) and than `found` does there, over `reach` about it: up a
-/// mountain the hairpins and the slant the climb needs stay, and a way is eased only where that costs it nothing in
-/// steepness.
+/// climbs steeper (by `grade`) than allowed (`MAX_GRADE`, or past `EASY_PASS` steeper than `found` does there), over
+/// `reach` about it: up a mountain the hairpins and the slant the climb needs stay, and a way is eased only where that
+/// costs it nothing in steepness.
 fn kept(found: &[P2], line: &[P2], reach: f32, grade: impl Fn(P2, P2) -> f32) -> Vec<P2> {
     if found.len() < 2 || line.len() < 3 {
         return line.to_vec();
@@ -1240,14 +1987,14 @@ fn kept(found: &[P2], line: &[P2], reach: f32, grade: impl Fn(P2, P2) -> f32) ->
     }
     let mut keep = vec![1.0f32; line.len()];
     let mixed = |keep: &[f32]| -> Vec<P2> { (0..line.len()).map(|k| lerp(near[k], line[k], keep[k])).collect() };
-    for _ in 0..6 {
+    for _ in 0..8 {
         let out = mixed(&keep);
         let steep: Vec<usize> = (1..line.len())
             .filter(|&k| {
                 let g = grade(out[k - 1], out[k]);
+                let fg = grade(near[k - 1], near[k]);
                 length(sub(out[k], out[k - 1])) > 1e-4
-                    && g > 1.1 * ROAD_GRADE
-                    && g > 1.05 * grade(near[k - 1], near[k]) + 0.002
+                    && ((g > 0.96 * MAX_GRADE && g > fg + 0.0005) || (g > 0.88 * MAX_GRADE && g > 1.06 * fg + 0.003))
             })
             .collect();
         if steep.is_empty() {
@@ -1257,8 +2004,10 @@ fn kept(found: &[P2], line: &[P2], reach: f32, grade: impl Fn(P2, P2) -> f32) ->
             let at = 0.5 * (along[k - 1] + along[k]);
             let (low, high) = (along.partition_point(|a| *a < at - reach), along.partition_point(|a| *a <= at + reach));
             for (j, w) in keep.iter_mut().enumerate().take(high).skip(low) {
-                *w = w.min(smoothstep(0.3 * reach, reach, (along[j] - at).abs()));
+                *w = w.min(smoothstep(0.45 * reach, reach, (along[j] - at).abs()));
             }
+            keep[k - 1] = 0.0;
+            keep[k] = 0.0;
         }
     }
     mixed(&keep)
@@ -1583,8 +2332,389 @@ mod tests {
             for k in 0..(long / window).floor() as usize {
                 let (a, b) = (at(k as f32 * window), at((k + 1) as f32 * window));
                 let g = grade(&ground, a, b);
-                assert!(g < 1.25 * ROAD_GRADE, "a way of rank {} climbs {g} at {:?}", stretch.rank, ground.real(a));
+                assert!(g <= MAX_GRADE, "a way of rank {} climbs {g} at {:?}", stretch.rank, ground.real(a));
             }
         }
+    }
+
+    #[test]
+    fn steep_ridge_climbs_by_switchbacks_within_grade_limit() {
+        // Two towns separated by a broad uniform steep escarpment (~18% direct grade across the whole map, no low pass
+        // to go round): the road must climb diagonally / by switchbacks (longer than straight) and never exceed
+        // `MAX_GRADE` on any drawn stretch.
+        let parts = mountains(|_, y| {
+            // Smooth 500 m ramp over ~4 map pixels (~2.7 km at 82 N -> ~18% max slope).
+            100.0 + 500.0 * smoothstep(58.0, 68.0, y)
+        });
+        let ground = Ground {
+            width: parts.2.width,
+            height: parts.2.height,
+            ids: &parts.0,
+            coast: &parts.1,
+            zero: 128.0,
+            steps: 8.0,
+            heights: &parts.2,
+            relief: &parts.2,
+            anchor: [0.0, 0.0],
+            scale: 1.3,
+            wet: None,
+        };
+        let seats = [seat([40.0, 50.0], 14_000.0), seat([40.0, 76.0], 14_000.0)];
+        let net = network(&ground, &seats, &[true; 2], &[true; 2], 0.37);
+        let Some(road) = net.roads.iter().find(|r| r.ends == [Some(0), Some(1)]) else {
+            panic!("the towns over the escarpment are not joined");
+        };
+        let straight = length(sub(seats[1].at, seats[0].at));
+        let path_len: f32 = road.points.windows(2).map(|w| length(sub(w[1], w[0]))).sum();
+        assert!(
+            path_len > 1.15 * straight,
+            "the road climbed straight up ({path_len:.2} vs straight {straight:.2}) instead of traversing/zig-zagging"
+        );
+        // No drawn stretch exceeds MAX_GRADE (over 250 m windows, allowing tiny bilinear rounding slack).
+        let window = 0.35;
+        for stretch in &net.drawn {
+            let line: Vec<P2> = stretch.points.iter().map(|p| ground.local(*p)).collect();
+            let mut along = vec![0.0];
+            for w in line.windows(2) {
+                along.push(along[along.len() - 1] + length(sub(w[1], w[0])));
+            }
+            let at = |s: f32| {
+                let k = along.partition_point(|a| *a < s).clamp(1, line.len() - 1);
+                lerp(line[k - 1], line[k], ((s - along[k - 1]) / (along[k] - along[k - 1]).max(1e-9)).clamp(0.0, 1.0))
+            };
+            let long = along[along.len() - 1];
+            for k in 0..(long / window).floor() as usize {
+                let (a, b) = (at(k as f32 * window), at((k + 1) as f32 * window));
+                let g = grade(&ground, a, b);
+                assert!(
+                    g <= MAX_GRADE + 0.005,
+                    "a way of rank {} exceeds MAX_GRADE ({:.1}% > {:.1}%) at {:?}",
+                    stretch.rank,
+                    g * 100.0,
+                    MAX_GRADE * 100.0,
+                    ground.real(a)
+                );
+            }
+        }
+    }
+
+    #[test]
+    #[ignore]
+    fn italy_roads_audit() {
+        use std::io::Read;
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let zst = |rel: &str| {
+            let mut out = Vec::new();
+            ruzstd::decoding::StreamingDecoder::new(std::fs::File::open(root.join(rel)).unwrap())
+                .unwrap()
+                .read_to_end(&mut out)
+                .unwrap();
+            out
+        };
+        let ids = zst("godot/data/map/county_ids.rg8.zst");
+        let coast = zst("godot/data/map/coast.r8.zst");
+        let heights =
+            HeightField::from_row_deltas(&zst("godot/data/terrain/height.i16.zst"), 16384, 8192, 0.5).unwrap();
+        let relief = HeightField::from_row_deltas(&zst("godot/data/terrain/relief.i16.zst"), 8192, 4096, 1.0).unwrap();
+        let rivers = crate::parse_rivers(&zst("godot/data/map/rivers.bin.zst")).unwrap();
+        let shapes = crate::parse(&zst("godot/data/map/shapes_max.bin.zst")).unwrap();
+
+        let project = |lon: f32, lat: f32| -> [f32; 2] {
+            let w = 8192.0f32;
+            let miller = |d: f32| 1.25 * (std::f32::consts::FRAC_PI_4 + 0.4 * d.to_radians()).tan().ln();
+            [(lon + 180.0) / 360.0 * w, (miller(84.0) - miller(lat)) * (w / std::f32::consts::TAU)]
+        };
+        let in_poly = |p: [f32; 2], poly: &[[f32; 2]]| -> bool {
+            let mut odd = false;
+            for i in 0..poly.len() {
+                let (a, b) = (poly[i], poly[(i + 1) % poly.len()]);
+                if (a[1] > p[1]) != (b[1] > p[1]) && p[0] < a[0] + (p[1] - a[1]) * (b[0] - a[0]) / (b[1] - a[1]) {
+                    odd = !odd;
+                }
+            }
+            odd
+        };
+        let italy_a = [
+            [6.6, 43.5],
+            [6.6, 46.05],
+            [13.7, 46.2],
+            [13.7, 45.4],
+            [12.6, 44.2],
+            [14.5, 42.3],
+            [16.2, 42.0],
+            [18.6, 40.3],
+            [18.6, 39.6],
+            [15.8, 37.7],
+            [15.8, 36.5],
+            [12.2, 36.5],
+            [12.2, 38.3],
+            [10.6, 42.6],
+            [9.9, 43.6],
+        ];
+        let italy_b = [[8.0, 38.7], [10.0, 38.7], [10.0, 43.2], [8.0, 43.2]];
+
+        // Parse seats from data/content/provinces/**/*.json.
+        let mut names = Vec::new();
+        let mut seats = Vec::new();
+        let mut wanted = Vec::new();
+        let mut stack = vec![root.join("data/content/provinces")];
+        let mut files = Vec::new();
+        while let Some(dir) = stack.pop() {
+            for entry in std::fs::read_dir(dir).unwrap() {
+                let p = entry.unwrap().path();
+                if p.is_dir() {
+                    stack.push(p);
+                } else if p.extension().is_some_and(|e| e == "json") {
+                    files.push(p);
+                }
+            }
+        }
+        files.sort();
+        for file in files {
+            let text = std::fs::read_to_string(file).unwrap();
+            let Some(pos) = text.find("\"counties\"") else { continue };
+            let mut rest = &text[pos..];
+            while let Some(spos) = rest.find("\"seat\"") {
+                let chunk = &rest[..spos + 120.min(rest.len() - spos)];
+                let name = chunk
+                    .rfind("\"name\"")
+                    .and_then(|i| {
+                        let s = &chunk[i + 6..];
+                        let q1 = s.find('"')? + 1;
+                        let q2 = s[q1..].find('"')?;
+                        Some(s[q1..q1 + q2].to_string())
+                    })
+                    .unwrap_or_default();
+                let after = &rest[spos..];
+                let b1 = after.find('[').unwrap() + 1;
+                let b2 = after[b1..].find(']').unwrap();
+                let nums: Vec<f32> = after[b1..b1 + b2].split(',').map(|v| v.trim().parse().unwrap()).collect();
+                let pop_pos = after.find("\"pop\"").unwrap();
+                let p_after = &after[pop_pos + 5..];
+                let colon = p_after.find(':').unwrap() + 1;
+                let pop: f32 = p_after[colon..]
+                    .trim_start()
+                    .split(|c: char| !c.is_ascii_digit() && c != '.')
+                    .next()
+                    .unwrap()
+                    .parse()
+                    .unwrap();
+                let at = project(nums[0], nums[1]);
+                let is_it = in_poly([nums[0], nums[1]], &italy_a) || in_poly([nums[0], nums[1]], &italy_b);
+                if (4.0..=21.0).contains(&nums[0]) && (35.0..=49.0).contains(&nums[1]) {
+                    seats.push(Seat { at, pop, county: (seats.len() + 1) as u16 });
+                    names.push(name);
+                    wanted.push(is_it);
+                }
+                rest = &after[pop_pos + 5..];
+            }
+        }
+        let (mut low, mut high) = ([f32::MAX; 2], [f32::MIN; 2]);
+        for (s, &w) in seats.iter().zip(&wanted) {
+            if w {
+                low = [low[0].min(s.at[0] - 40.0), low[1].min(s.at[1] - 40.0)];
+                high = [high[0].max(s.at[0] + 40.0), high[1].max(s.at[1] + 40.0)];
+            }
+        }
+        let (borders, shores) = (crate::borders(&shapes), crate::shores(&shapes));
+        let bands = crate::rivers::river_bands(&rivers, &borders, &shores, 8192.0)
+            .into_iter()
+            .filter(|b| b.points.iter().any(|p| p[0] > low[0] && p[0] < high[0] && p[1] > low[1] && p[1] < high[1]))
+            .collect();
+        let wet = crate::city::Wet::new(bands, low, high);
+        let ground = Ground {
+            width: 8192,
+            height: 4096,
+            ids: &ids,
+            coast: &coast,
+            zero: 128.0,
+            steps: 8.0,
+            heights: &heights,
+            relief: &relief,
+            anchor: [0.0, 0.0],
+            scale: 1.3,
+            wet: Some(&wet),
+        };
+        let t0 = std::time::Instant::now();
+        let net = network(&ground, &seats, &wanted, &wanted, 0.37);
+        let took = t0.elapsed();
+        println!(
+            "Italy network built in {:.3} s: {} roads, {} drawn stretches",
+            took.as_secs_f32(),
+            net.roads.len(),
+            net.drawn.len()
+        );
+
+        // Grade stats over 500 m windows and 200 m windows, plus wasted climbing.
+        let mut steepest: Vec<(f32, u8, [f32; 2], f32)> = Vec::new();
+        for (rank_name, rank) in [("MAESTRA", MAESTRA), ("STRADA", STRADA), ("VICINALE", VICINALE)] {
+            let mut total_m = 0.0f64;
+            let mut over_8 = 0.0f64;
+            let mut over_10 = 0.0f64;
+            let mut over_12 = 0.0f64;
+            let mut max_g = 0.0f32;
+            let mut max_h = 0.0f32;
+            for s in net.drawn.iter().filter(|s| s.rank == rank) {
+                let line: Vec<P2> = s.points.iter().map(|p| ground.local(*p)).collect();
+                let mut along = vec![0.0f32];
+                for w in line.windows(2) {
+                    let dm = length(sub(w[1], w[0])) * ground.metres_a_unit(lerp(w[0], w[1], 0.5));
+                    along.push(along[along.len() - 1] + dm);
+                }
+                for p in &s.points {
+                    max_h = max_h.max(heights.surface_at(p[0], p[1]));
+                }
+                let long = *along.last().unwrap();
+                let at = |dist: f32| {
+                    let k = along.partition_point(|a| *a < dist).clamp(1, line.len() - 1);
+                    lerp(
+                        line[k - 1],
+                        line[k],
+                        ((dist - along[k - 1]) / (along[k] - along[k - 1]).max(1e-6)).clamp(0.0, 1.0),
+                    )
+                };
+                let win = 500.0;
+                for k in 0..(long / win).floor() as usize {
+                    let (a, b) = (at(k as f32 * win), at((k + 1) as f32 * win));
+                    let g = grade(&ground, a, b);
+                    total_m += win as f64;
+                    if g > 0.08 {
+                        over_8 += win as f64;
+                    }
+                    if g > 0.10 {
+                        over_10 += win as f64;
+                    }
+                    if g > 0.12 {
+                        over_12 += win as f64;
+                        let ra = ground.real(a);
+                        let near_seat = seats.iter().map(|st| length(sub(ra, st.at))).fold(f32::MAX, f32::min);
+                        steepest.push((g, rank, ra, near_seat));
+                    }
+                    max_g = max_g.max(g);
+                }
+            }
+            println!(
+                "  {rank_name:8}: {:.0} km, >8%={:.2}%, >10%={:.2}%, >12%={:.2}%, max={:.1}%, max_h={:.0}m",
+                total_m / 1000.0,
+                100.0 * over_8 / total_m.max(1.0),
+                100.0 * over_10 / total_m.max(1.0),
+                100.0 * over_12 / total_m.max(1.0),
+                max_g * 100.0,
+                max_h,
+            );
+        }
+        steepest.sort_by(|a, b| b.0.total_cmp(&a.0));
+        for &(g, rank, ra, ns) in steepest.iter().take(10) {
+            println!(
+                "    steepest: g={:.1}% rank={rank} at=({:.1},{:.1}) dist_to_nearest_seat={:.2}px",
+                g * 100.0,
+                ra[0],
+                ra[1],
+                ns
+            );
+        }
+
+        // Road-level stats: wasted climbing, detour ratio, and key mountain links.
+        for (rank_name, rank) in [("MAESTRA", MAESTRA), ("STRADA", STRADA)] {
+            let mut wasted_m = 0.0f64;
+            let mut total_climb_m = 0.0f64;
+            let mut detour_sum = 0.0f64;
+            let mut mtn_detour_sum = 0.0f64;
+            let mut mtn_count = 0usize;
+            let mut count = 0usize;
+            for r in net.roads.iter().filter(|r| r.rank == rank) {
+                if r.points.len() < 2 {
+                    continue;
+                }
+                let h0 = heights.surface_at(r.points[0][0], r.points[0][1]);
+                let h1 = heights.surface_at(r.points.last().unwrap()[0], r.points.last().unwrap()[1]);
+                let mut hmax = h0.max(h1);
+                let mut up = 0.0f32;
+                let mut down = 0.0f32;
+                let mut path_px = 0.0f32;
+                for w in r.points.windows(2) {
+                    let ha = heights.surface_at(w[0][0], w[0][1]);
+                    let hb = heights.surface_at(w[1][0], w[1][1]);
+                    hmax = hmax.max(hb);
+                    if hb > ha {
+                        up += hb - ha;
+                    } else {
+                        down += ha - hb;
+                    }
+                    path_px += length(sub(w[1], w[0]));
+                }
+                let straight = length(sub(*r.points.last().unwrap(), r.points[0])).max(1e-3);
+                let min_up = hmax - h0;
+                let min_down = hmax - h1;
+                wasted_m += ((up - min_up).max(0.0) + (down - min_down).max(0.0)) as f64;
+                total_climb_m += (up + down) as f64;
+                detour_sum += (path_px / straight) as f64;
+                count += 1;
+                if hmax > 500.0 {
+                    mtn_detour_sum += (path_px / straight) as f64;
+                    mtn_count += 1;
+                }
+            }
+            println!(
+                "  {rank_name:8} roads ({count}): total_vert={:.0} km, wasted={:.1} km, avg_detour={:.3} (mtn {mtn_count}: {:.3})",
+                total_climb_m / 1000.0,
+                wasted_m / 1000.0,
+                detour_sum / count.max(1) as f64,
+                mtn_detour_sum / mtn_count.max(1) as f64,
+            );
+        }
+
+        // Check specific key links.
+        let key_pairs = [
+            ("Genoa", "Alessandria"),
+            ("Genoa", "Piacenza"),
+            ("Genoa", "Savona"),
+            ("Bologna", "Mugello"),
+            ("Mugello", "Florence"),
+            ("Bologna", "Pistoia"),
+            ("Bologna", "Florence"),
+            ("Aosta", "Sion"),
+            ("Milan", "Pavia"),
+        ];
+        for (na, nb) in key_pairs {
+            let found = net.roads.iter().find(|r| {
+                if let [Some(a), Some(b)] = r.ends {
+                    (names[a] == na && names[b] == nb) || (names[a] == nb && names[b] == na)
+                } else {
+                    false
+                }
+            });
+            if let Some(r) = found {
+                let straight = length(sub(*r.points.last().unwrap(), r.points[0])).max(1e-3);
+                let path_px: f32 = r.points.windows(2).map(|w| length(sub(w[1], w[0]))).sum();
+                let hmax = r.points.iter().map(|p| heights.surface_at(p[0], p[1])).fold(0.0f32, f32::max);
+                let up_down: f32 = r
+                    .points
+                    .windows(2)
+                    .map(|w| (heights.surface_at(w[1][0], w[1][1]) - heights.surface_at(w[0][0], w[0][1])).abs())
+                    .sum();
+                let max_g = r
+                    .points
+                    .windows(2)
+                    .map(|w| grade(&ground, ground.local(w[0]), ground.local(w[1])))
+                    .fold(0.0f32, f32::max);
+                println!(
+                    "  link {na}-{nb} (rank {}): detour={:.2}x, hmax={:.0}m, vert={:.0}m, max_seg_g={:.1}%",
+                    r.rank,
+                    path_px / straight,
+                    hmax,
+                    up_down,
+                    max_g * 100.0
+                );
+            } else {
+                println!("  link {na}-{nb}: NOT DIRECTLY LINKED");
+            }
+        }
+        // Count isolated wanted seats.
+        let iso: Vec<&str> = (0..seats.len())
+            .filter(|&k| wanted[k] && !net.roads.iter().any(|r| r.ends.contains(&Some(k))))
+            .map(|k| names[k].as_str())
+            .collect();
+        println!("  isolated wanted seats ({}): {:?}", iso.len(), iso);
     }
 }
