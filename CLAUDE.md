@@ -36,7 +36,7 @@ Everything on the map, terrain mode above all, must look natural and belong to t
 - **Other harnesses.** `scripts/agent run P-n` hands a task to Antigravity (Gemini, and Claude or GPT on Google's quota) or opencode Go. Each run gets its own worktree, a brief made from the task and the standards, and a command allow-list. Their rules are in AGENTS.md.
   - `scripts/agent quota` shows every pool's use, Claude's included (recorded by the status line). `scripts/agent pick <tier>` ranks the pools for a task of that tier.
   - Send work where the headroom is, and easy work to the flash models. Keep Claude's own plan for orchestrating and reviewing.
-  - Start a run as a background task, then review its worktree like any agent's before committing.
+  - Start a run as a background task. When it ends, its work is committed on its own branch (`agent/<run>`): review it with `git diff main...agent/<run>` and its screenshots, then merge the branch.
 - **Links to the user** never point at localhost: give the server's LAN and Tailscale addresses. `sudo` is the user's alone.
 - **The user's usage is limited:** if the main task is blocked, stop and say so, with no side work.
 

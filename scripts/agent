@@ -543,11 +543,16 @@ def cmd_run(a):
 
     report, usage, status = read_result(harness, rdir)
     status_lines, stat, commits = changes(wt, base)
+    if status_lines:  # the run's work goes on its branch, for review and a merge (the user, 28 Nov)
+        sh(["git", "add", "-A", "--", ".", ":!out"], cwd=wt)
+        sh(["git", "-c", f"user.name={pool}-agent", "-c", "user.email=agent@portolan.invalid", "commit", "-q",
+            "-m", f"wip({task['key']}): {task['title']}\n\nRun {rid} by {model}, not yet reviewed.\n\n{report.strip()[:4000]}"],
+           cwd=wt)
     main_after = git("status", "--porcelain")
     took = time.time() - meta["started"]
     warn = []
     if commits:
-        warn.append(f"it made {commits} commit(s), against the rules")
+        warn.append(f"it made {commits} commit(s) itself, against the rules")
     if main_after != main_before:
         warn.append("the main tree changed during the run (check that it wasn't this agent)")
     if usage.get("denied"):
@@ -564,7 +569,8 @@ def cmd_run(a):
     tok = f"{usage.get('input', 0):,} in, {usage.get('cached', 0):,} cached, {usage.get('output', 0):,} out"
     body = (f"**Run {rid} ended** ({status}, {ago(took)}, {model}; {tok}).\n"
             + "".join(f"\n**Warning:** {w}." for w in warn)
-            + f"\n\n{report.strip() or '(no report)'}\n\n**Changes in .claude/worktrees/{rid}** (not yet reviewed):\n```\n"
+            + f"\n\n{report.strip() or '(no report)'}\n\n**Changes on branch {branch}** (not yet reviewed; "
+            + f"`git diff main...{branch}`):\n```\n"
             + (status_lines or "(none)") + "\n```")
     tracker("comment", task["key"], body, actor=actor)
     print(f"run {rid}: {status}, exit {code}, {ago(took)}; {meta['changed']} files changed; {tok}")
