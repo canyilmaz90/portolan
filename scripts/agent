@@ -53,33 +53,39 @@ POOLS = {
         "harness": "agy",
         "label": "Antigravity: Gemini",
         "visual": True,
-        "edits": False,  # headless agy can't edit files safely yet: research and reviews only
         "models": {"hard": "gemini-4-neon-high", "medium": "gemini-4-hydrogen-high", "easy": "gemini-3.8-flash-medium"},
     },
     "agy-claude": {
         "harness": "agy",
         "label": "Antigravity: Claude and GPT",
         "visual": True,
-        "edits": False,
         "models": {"hard": "claude-opus-5-5-high", "medium": "claude-sonnet-5-5-medium", "easy": "claude-sonnet-5-5-low"},
     },
     "go": {
         "harness": "opencode",
         "label": "opencode Go",
         "visual": False,  # not yet tried on screenshots
-        # By ability and by price: Go's allowance (opencode.ai/docs/go, 28 Nov) buys about 43,300 requests in 5 hours
-        # of DeepSeek V4.1 Flash, 2,640 of GLM-5.3, 1,040 of DeepSeek V4 Pro and 147 of Kimi K3.1 Pro (by --model only).
-        "models": {"hard": "opencode-go/deepseek-v4-pro", "medium": "opencode-go/glm-5.3", "easy": "opencode-go/deepseek-v4.1-flash"},
+        # Value for money, as the user asked (28 Nov): Go's allowance (opencode.ai/docs/go) buys about 43,300 requests
+        # in 5 hours of DeepSeek V4.1 Flash, 1,040 of DeepSeek V4 Pro and 147 of Kimi K3.1 Pro. Kimi only by --model,
+        # and only when Claude and Gemini are both out (cmd_run checks).
+        "models": {"hard": "opencode-go/deepseek-v4-pro", "medium": "opencode-go/deepseek-v4.1-flash", "easy": "opencode-go/deepseek-v4.1-flash"},
+    },
+    "free": {
+        "harness": "opencode",
+        "label": "opencode free models",
+        "visual": False,
+        "models": {"trivial": "opencode/deepseek-v4.1-flash-free"},  # the easiest tasks only (the user, 28 Nov)
     },
 }
-TIERS = ("easy", "medium", "hard")
+TIERS = ("trivial", "easy", "medium", "hard")
 # Which pool suits each tier, best first. Claude, the scarcest and the orchestrator's own, comes last.
 PREFER = {
+    "trivial": ["free", "go", "agy-gemini", "agy-claude", "claude"],
     "easy": ["go", "agy-gemini", "agy-claude", "claude"],
     "medium": ["agy-gemini", "go", "agy-claude", "claude"],
     "hard": ["agy-gemini", "agy-claude", "claude", "go"],
 }
-FIT = (1.0, 0.85, 0.7, 0.55)
+FIT = (1.0, 0.85, 0.7, 0.55, 0.4)
 
 # The commands a run may use (each matches the command and its arguments); everything else is refused.
 ALLOW = [
@@ -225,21 +231,22 @@ def score(pool, windows, now):
     """(usable, headroom, binding window): headroom is the tightest window's share left over its share of time left;
     above 1, the pool is below an even spend and will lose what it doesn't use at the reset."""
     if not windows:
-        return pool != "claude", 1.0, "?"
+        return pool != "claude", 1.0, "?", 1.0
     reserve = POOLS[pool].get("reserve", 0.0)
-    usable, worst, binding = True, None, "?"
+    usable, worst, binding, least = True, None, "?", 1.0
     for w in windows:
         if w["resets"] > now:
             time_left, used = min(1.0, (w["resets"] - now) / WINDOW[w["name"]]), w["used"]
         else:
             time_left, used = 1.0, 0.0  # reset since, or not started
         left = 1.0 - used - reserve
+        least = min(least, left)
         if w.get("limited") or left < 0.10:
             usable = False
         r = max(left, 0.0) / max(time_left, 0.05)
         if worst is None or r < worst:
             worst, binding = r, w["name"]
-    return usable, worst, binding
+    return usable, worst, binding, least
 
 
 def running_runs():
@@ -259,9 +266,11 @@ def ranking(tier, visual, q=None, edits=False):
         p = POOLS[pool]
         if (visual and not p["visual"]) or (edits and not p.get("edits", True)):
             continue
-        usable, head, binding = score(pool, q["pools"].get(pool, []), now)
+        usable, head, binding, least = score(pool, q["pools"].get(pool, []), now)
+        if busy.count(pool) and least < 0.5:  # no second run on a pool already half spent
+            usable = False
         value = head * FIT[rank] * 0.7 ** busy.count(pool)
-        rows.append({"pool": pool, "model": p["models"][tier], "usable": usable, "headroom": round(head, 2),
+        rows.append({"pool": pool, "model": p["models"].get(tier) or p["models"]["easy"], "usable": usable, "headroom": round(head, 2),
                      "binding": binding, "running": busy.count(pool), "value": round(value if usable else 0, 3)})
     rows.sort(key=lambda r: (-r["usable"], -r["value"]))
     return rows
@@ -281,7 +290,7 @@ def cmd_quota(a):
         for w in ws:
             live = w["resets"] > now
             parts.append(f"{w['name']} {round(w['used'] * 100) if live else 0}%" + (f" (resets in {ago(w['resets'] - now)})" if live else " (not started)"))
-        usable, head, binding = score(pool, ws, now)
+        usable, head, binding, _ = score(pool, ws, now)
         if not ws:
             state = "unknown until the status line records it" if pool == "claude" else "unknown"
         else:
@@ -402,8 +411,16 @@ def harness_command(harness, model, brief, timeout_min, wt):
         # Edits of existing files need an approval headless mode can't ask for: allow them inside the worktree only.
         allow = [f"command({c})" for c in ALLOW] + [f"write_file({wt}/**)"]
         settings = {"permissions": {"allow": allow, "deny": [f"command({c})" for c in DENY]}}
-        return ["agy", "-p", brief, "--model", model, "--settings", json.dumps(settings),
-                "--output-format", "json", "--print-timeout", f"{timeout_min}m"], {}
+        home = Path.home()
+        jail = ["bwrap", "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc", "--bind", "/tmp", "/tmp"]
+        for d in (wt, home / ".gemini", home / ".config/antigravity", home / ".cargo", home / ".cache",
+                  home / ".local/share/godot", home / ".npm"):
+            if Path(d).exists():
+                jail += ["--bind", str(d), str(d)]
+        # agy's own modes can't keep edits inside the worktree headless; bubblewrap makes the rest of the disk read-only.
+        return jail + ["--chdir", str(wt), "agy", "-p", brief, "--model", model, "--mode", "accept-edits",
+                       "--settings", json.dumps(settings), "--output-format", "json",
+                       "--print-timeout", f"{timeout_min}m"], {}
     if harness == "opencode":
         bash = {"*": "deny"}
         for c in ALLOW:
@@ -461,14 +478,21 @@ def cmd_run(a):
     task = task_json(a.key)
     tier = a.tier or tier_of(task)
     visual = looks(task) if a.visual is None else a.visual
-    pool = a.via or next((r["pool"] for r in ranking(tier, visual, edits=not a.read_only) if r["usable"]), None)
+    q = quota(max_age=60)  # fresh: a run can spend a lot
+    rows = ranking(tier, visual, q=q, edits=not a.read_only)
+    pool = a.via or next((r["pool"] for r in rows if r["usable"]), None)
     if not pool:
         die(f"no pool has room for a {tier} task now (scripts/agent quota)")
     if POOLS[pool]["harness"] == "claude":
         die(f"the best pool is Claude's own: start a Claude agent with the Agent tool ({POOLS[pool]['models'][tier]})")
     if not a.read_only and not POOLS[pool].get("edits", True):
         die(f"{pool} can't edit files yet: give it research or a review with --read-only")
-    model = a.model or POOLS[pool]["models"][tier]
+    model = a.model or POOLS[pool]["models"].get(tier) or POOLS[pool]["models"]["hard"]
+    if "kimi" in model:
+        now = time.time()
+        open_ = [p for p in ("claude", "agy-gemini") if score(p, q["pools"].get(p, []), now)[0]]
+        if open_:
+            die(f"Kimi is for when Claude and Gemini are both out, and {', '.join(open_)} has room")
     harness = POOLS[pool]["harness"]
     extra = Path(a.brief_file).read_text() if a.brief_file else ""
     if not (task.get("description") or "").strip() and not extra.strip():
