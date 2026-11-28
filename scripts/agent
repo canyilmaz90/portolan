@@ -12,6 +12,7 @@
                                        report goes to the task. Start it as a background task: it exits when the run ends.
   agent runs                           every run and its state
   agent show RUN [--brief | --log]     a run's report and changes
+  agent publish RUN                    push a run's branch and open its draft pull request (run does it itself)
   agent clean RUN                      remove a run's worktree and branch, once merged or dropped
   agent statusline                     Claude Code's status line (its JSON on stdin); keeps Claude's limits for `quota`
 
@@ -465,6 +466,32 @@ def changes(wt, base):
     return status, stat, int(commits or 0)
 
 
+def publish(m, report=""):
+    """Push a run's branch to GitHub and open a draft pull request for it (the user, 28 Nov: review there, and the
+    repo is kept off this machine). Returns the pull request's URL, or an empty string."""
+    branch, wt = m["branch"], Path(m["worktree"])
+    if not int(git("rev-list", "--count", f"{m['base']}..{branch}") or 0):
+        return ""
+    r = sh(["git", "push", "-q", "-u", "origin", branch], cwd=wt)
+    if r.returncode:
+        print(f"agent: push {branch}: {r.stderr.strip()}", file=sys.stderr)
+        return ""
+    found = sh(["gh", "pr", "list", "--head", branch, "--json", "url", "--jq", ".[0].url"], cwd=ROOT).stdout.strip()
+    if found:
+        return found
+    title = f"{m['key']}: {m.get('title', '')} ({m['model']})".strip()
+    body = (f"Run `{m['id']}` by **{m['model']}** ({POOLS[m['pool']]['label']}), sent by scripts/agent.\n\n"
+            f"A draft until Claude has reviewed it; merged only with every check green.\n\n"
+            f"## The agent's report\n\n{(report or '(none)').strip()[:20000]}\n\n"
+            "🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\n"
+            "https://claude.ai/code/session_01ReUVap1QNYRXJbYHFwyCkx\n")
+    r = sh(["gh", "pr", "create", "--draft", "--base", "main", "--head", branch, "--title", title, "--body", body], cwd=ROOT)
+    if r.returncode:
+        print(f"agent: pull request for {branch}: {r.stderr.strip()}", file=sys.stderr)
+        return ""
+    return r.stdout.strip().splitlines()[-1]
+
+
 def cmd_run(a):
     task = task_json(a.key)
     tier = a.tier or tier_of(task)
@@ -504,7 +531,7 @@ def cmd_run(a):
                   "orchestrator will look at them. Make no claim about how anything looks.\n")
     (rdir / "brief.md").write_text(brief)
     main_before = git("status", "--porcelain")
-    meta = {"id": rid, "key": task["key"], "pool": pool, "harness": harness, "model": model, "tier": tier,
+    meta = {"id": rid, "key": task["key"], "title": task["title"], "pool": pool, "harness": harness, "model": model, "tier": tier,
             "visual": visual, "worktree": str(wt), "branch": branch, "base": base, "started": time.time(), "state": "running"}
     save_json(rdir / "meta.json", meta)
 
@@ -548,6 +575,7 @@ def cmd_run(a):
         sh(["git", "-c", f"user.name={pool}-agent", "-c", "user.email=agent@portolan.invalid", "commit", "-q",
             "-m", f"wip({task['key']}): {task['title']}\n\nRun {rid} by {model}, not yet reviewed.\n\n{report.strip()[:4000]}"],
            cwd=wt)
+    pr = publish(meta, report)
     main_after = git("status", "--porcelain")
     took = time.time() - meta["started"]
     warn = []
@@ -562,13 +590,14 @@ def cmd_run(a):
     if code not in (0,):
         warn.append(f"the harness exited with {code}")
     (rdir / "report.md").write_text(report)
-    meta.update({"state": "ended", "exit": code, "status": status, "took": took, "usage": usage,
+    meta.update({"pr": pr, "state": "ended", "exit": code, "status": status, "took": took, "usage": usage,
                  "changed": len(status_lines.splitlines()), "warnings": warn})
     save_json(rdir / "meta.json", meta)
 
     tok = f"{usage.get('input', 0):,} in, {usage.get('cached', 0):,} cached, {usage.get('output', 0):,} out"
     body = (f"**Run {rid} ended** ({status}, {ago(took)}, {model}; {tok}).\n"
             + "".join(f"\n**Warning:** {w}." for w in warn)
+            + (f"\n\nPull request: {pr}" if pr else "")
             + f"\n\n{report.strip() or '(no report)'}\n\n**Changes on branch {branch}** (not yet reviewed; "
             + f"`git diff main...{branch}`):\n```\n"
             + (status_lines or "(none)") + "\n```")
@@ -610,6 +639,15 @@ def cmd_show(a):
         print(git("status", "--porcelain", cwd=Path(m["worktree"])))
 
 
+def cmd_publish(a):
+    rdir, m = find_run(a.run)
+    report = (rdir / "report.md").read_text() if (rdir / "report.md").exists() else ""
+    m.setdefault("title", task_json(m["key"]).get("title", ""))
+    m["pr"] = publish(m, report)
+    save_json(rdir / "meta.json", m)
+    print(m["pr"] or "nothing to publish")
+
+
 def cmd_clean(a):
     rdir, m = find_run(a.run)
     wt = Path(m["worktree"])
@@ -621,6 +659,8 @@ def cmd_clean(a):
         if r.returncode:
             die(r.stderr.strip())
     sh(["git", "branch", "-D", m["branch"]], cwd=ROOT)
+    if m.get("pr"):  # a merged pull request's branch, or a dropped one's, isn't needed on GitHub either
+        sh(["git", "push", "-q", "origin", "--delete", m["branch"]], cwd=ROOT)
     m["state"] = "cleaned"
     save_json(rdir / "meta.json", m)
     print(f"removed {wt} and {m['branch']}")
@@ -700,9 +740,11 @@ def main():
     s.add_argument("--log", action="store_true")
     s = sub.add_parser("clean")
     s.add_argument("run")
+    s = sub.add_parser("publish")
+    s.add_argument("run")
     sub.add_parser("statusline")
     a = ap.parse_args()
-    {"quota": cmd_quota, "pick": cmd_pick, "run": cmd_run, "runs": cmd_runs, "show": cmd_show, "clean": cmd_clean,
+    {"quota": cmd_quota, "pick": cmd_pick, "run": cmd_run, "runs": cmd_runs, "show": cmd_show, "clean": cmd_clean, "publish": cmd_publish,
      "statusline": cmd_statusline}[a.cmd](a)
 
 
