@@ -53,12 +53,14 @@ POOLS = {
         "harness": "agy",
         "label": "Antigravity: Gemini",
         "visual": True,
+        "edits": False,  # headless agy can't edit files safely yet: research and reviews only
         "models": {"hard": "gemini-4-neon-high", "medium": "gemini-4-hydrogen-high", "easy": "gemini-3.8-flash-medium"},
     },
     "agy-claude": {
         "harness": "agy",
         "label": "Antigravity: Claude and GPT",
         "visual": True,
+        "edits": False,
         "models": {"hard": "claude-opus-5-5-high", "medium": "claude-sonnet-5-5-medium", "easy": "claude-sonnet-5-5-low"},
     },
     "go": {
@@ -247,13 +249,13 @@ def running_runs():
     return out
 
 
-def ranking(tier, visual, q=None):
+def ranking(tier, visual, q=None, edits=False):
     q = q or quota()
     now, busy = time.time(), [m["pool"] for m in running_runs()]
     rows = []
     for rank, pool in enumerate(PREFER[tier]):
         p = POOLS[pool]
-        if visual and not p["visual"]:
+        if (visual and not p["visual"]) or (edits and not p.get("edits", True)):
             continue
         usable, head, binding = score(pool, q["pools"].get(pool, []), now)
         value = head * FIT[rank] * 0.7 ** busy.count(pool)
@@ -288,7 +290,7 @@ def cmd_quota(a):
 
 
 def cmd_pick(a):
-    rows = ranking(a.tier, a.visual)
+    rows = ranking(a.tier, a.visual, edits=a.edits)
     if a.json:
         print(json.dumps(rows, indent=1))
         return
@@ -456,11 +458,13 @@ def cmd_run(a):
     task = task_json(a.key)
     tier = a.tier or tier_of(task)
     visual = looks(task) if a.visual is None else a.visual
-    pool = a.via or next((r["pool"] for r in ranking(tier, visual) if r["usable"]), None)
+    pool = a.via or next((r["pool"] for r in ranking(tier, visual, edits=not a.read_only) if r["usable"]), None)
     if not pool:
         die(f"no pool has room for a {tier} task now (scripts/agent quota)")
     if POOLS[pool]["harness"] == "claude":
         die(f"the best pool is Claude's own: start a Claude agent with the Agent tool ({POOLS[pool]['models'][tier]})")
+    if not a.read_only and not POOLS[pool].get("edits", True):
+        die(f"{pool} can't edit files yet: give it research or a review with --read-only")
     model = a.model or POOLS[pool]["models"][tier]
     harness = POOLS[pool]["harness"]
     extra = Path(a.brief_file).read_text() if a.brief_file else ""
@@ -475,6 +479,11 @@ def cmd_run(a):
     git("worktree", "add", "-q", "-b", branch, str(wt), base)
     prepare_worktree(wt, a.pipeline)
     brief = brief_for(task, rid, pool, model, wt, extra, a.pipeline)
+    if a.read_only:
+        brief += "\nThis run is read-only: change no file in the repo. Your findings, with their sources, are your report.\n"
+    if not POOLS[pool]["visual"]:
+        brief += ("\nYou can't see images: shoot the views anyway, list their paths and what each should show, and the "
+                  "orchestrator will look at them. Make no claim about how anything looks.\n")
     (rdir / "brief.md").write_text(brief)
     main_before = git("status", "--porcelain")
     meta = {"id": rid, "key": task["key"], "pool": pool, "harness": harness, "model": model, "tier": tier,
@@ -646,6 +655,7 @@ def main():
     s = sub.add_parser("pick")
     s.add_argument("tier", choices=TIERS)
     s.add_argument("--visual", action="store_true")
+    s.add_argument("--edits", action="store_true", help="only pools whose agents can edit files")
     s.add_argument("--json", action="store_true")
     s = sub.add_parser("run")
     s.add_argument("key")
@@ -658,6 +668,7 @@ def main():
     s.add_argument("--timeout", type=int, default=90, help="minutes")
     s.add_argument("--base", default="HEAD")
     s.add_argument("--pipeline", action="store_true", help="copy build/ so the map pipeline can run")
+    s.add_argument("--read-only", action="store_true", help="research or a review: no changes, so Antigravity can take it")
     sub.add_parser("runs")
     s = sub.add_parser("show")
     s.add_argument("run")
