@@ -6,6 +6,6 @@ cd "$(dirname "$0")/.."
 dir=$(realpath -m "${1:?a directory for the screenshots}")
 w=${2:-1920}
 h=${3:-1080}
-log=$(timeout 300 xvfb-run -a -s "-screen 0 ${w}x${h}x24" godot --path godot --resolution "${w}x${h}" -- --views "$dir" ${ONLY:+--only "$ONLY"} 2>&1)
+log=$(flock /tmp/portolan-gpu.lock timeout 300 xvfb-run -a -s "-screen 0 ${w}x${h}x24" godot --path godot --resolution "${w}x${h}" -- --views "$dir" ${ONLY:+--only "$ONLY"} 2>&1)
 if grep -E "SCRIPT ERROR|^ERROR" <<<"$log"; then exit 1; fi
 ls "$dir"

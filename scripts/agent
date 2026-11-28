@@ -1,0 +1,668 @@
+#!/usr/bin/env python3
+"""Portolan's dispatcher: hand tracker tasks to agents in other harnesses, and spend every pool of usage evenly.
+
+  agent quota [--json] [--fresh]       each pool's use and reset: Claude's (from Claude Code's status line), Antigravity's
+                                       Gemini and Claude/GPT pools (`agy /usage`), opencode Go's (its server's limits)
+  agent pick <easy|medium|hard> [--visual] [--json]
+                                       the pools and models for a task of that tier now, best first
+  agent run P-52 [--tier T] [--visual | --no-visual] [--via POOL] [--model M] [--brief-file F]
+                 [--timeout MIN] [--base REV] [--pipeline]
+                                       a worktree of its own, a brief from the task (the user's words), the orchestrator's
+                                       brief and the standards, the harness headless with a command allow-list; the
+                                       report goes to the task. Start it as a background task: it exits when the run ends.
+  agent runs                           every run and its state
+  agent show RUN [--brief | --log]     a run's report and changes
+  agent clean RUN                      remove a run's worktree and branch, once merged or dropped
+  agent statusline                     Claude Code's status line (its JSON on stdin); keeps Claude's limits for `quota`
+
+Pools: claude (this plan; it also runs the orchestrator, so a reserve is kept and its agents go through the Agent
+tool), agy-gemini and agy-claude (Antigravity, on the Google AI Pro plan), go (opencode Go). A pool is scored by how
+far below an even spend it is in its tightest window: what is left of the window over the time left of it.
+State: $XDG_STATE_HOME/portolan (default ~/.local/state/portolan).
+"""
+import argparse
+import json
+import os
+import shutil
+import signal
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+STATE = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local/state") / "portolan"
+RUNS = STATE / "agents"
+QUOTA = STATE / "quota.json"
+CLAUDE_USAGE = STATE / "claude-usage.json"
+WORKTREES = ROOT / ".claude/worktrees"
+TASK = ROOT / "scripts/task"
+WINDOW = {"5h": 5 * 3600, "7d": 7 * 86400, "30d": 30 * 86400}
+QUOTA_MAX_AGE = 600  # seconds before `pick` and the status line refresh the cache
+
+POOLS = {
+    "claude": {
+        "harness": "claude",
+        "label": "Claude (this plan)",
+        "visual": True,
+        "reserve": 0.30,  # kept for the orchestrating session
+        "models": {"hard": "opus-5.5", "medium": "sonnet-5.5", "easy": "haiku-5.5"},
+    },
+    "agy-gemini": {
+        "harness": "agy",
+        "label": "Antigravity: Gemini",
+        "visual": True,
+        "models": {"hard": "gemini-4-neon-high", "medium": "gemini-4-hydrogen-high", "easy": "gemini-3.8-flash-medium"},
+    },
+    "agy-claude": {
+        "harness": "agy",
+        "label": "Antigravity: Claude and GPT",
+        "visual": True,
+        "models": {"hard": "claude-opus-5-5-high", "medium": "claude-sonnet-5-5-medium", "easy": "claude-sonnet-5-5-low"},
+    },
+    "go": {
+        "harness": "opencode",
+        "label": "opencode Go",
+        "visual": False,  # not yet tried on screenshots
+        "models": {"hard": "opencode-go/kimi-k3.1-pro", "medium": "opencode-go/glm-5.3", "easy": "opencode-go/glm-5.3-flash"},
+    },
+}
+TIERS = ("easy", "medium", "hard")
+# Which pool suits each tier, best first. Claude, the scarcest and the orchestrator's own, comes last.
+PREFER = {
+    "easy": ["go", "agy-gemini", "agy-claude", "claude"],
+    "medium": ["agy-gemini", "go", "agy-claude", "claude"],
+    "hard": ["agy-gemini", "agy-claude", "claude", "go"],
+}
+FIT = (1.0, 0.85, 0.7, 0.55)
+
+# The commands a run may use (each matches the command and its arguments); everything else is refused.
+ALLOW = [
+    "ls", "cat", "head", "tail", "grep", "rg", "find", "wc", "sort", "uniq", "diff", "cmp", "file", "stat", "du",
+    "df", "pwd", "echo", "printf", "sed", "awk", "jq", "tr", "cut", "xargs", "basename", "dirname", "realpath",
+    "readlink", "date", "which", "true", "test", "nproc", "free", "pgrep", "sleep", "mkdir", "cp", "mv", "touch",
+    "git status", "git diff", "git log", "git show", "git ls-files", "git grep", "git blame", "git rev-parse",
+    "cargo", "rustfmt", "npm", "npx", "node", "tsc", "python3", "godot", "xvfb-run", "timeout", "flock",
+    "convert", "magick", "identify", "zstd",
+    *[f"{d}scripts/{s}" for d in ("", "./") for s in ("build-bridge.sh", "check.sh", "shots.sh", "views.sh", "pair.py")],
+]
+DENY = [
+    "sudo", "su", "rm", "kill", "pkill", "killall", "systemctl", "ssh", "scp", "curl", "wget", "scripts/task",
+    "git commit", "git push", "git reset", "git checkout", "git switch", "git restore", "git rebase", "git merge",
+    "git stash", "git worktree", "git branch", "git tag", "git config", "git clean", "git remote",
+]
+
+
+def die(msg):
+    print(f"agent: {msg}", file=sys.stderr)
+    sys.exit(1)
+
+
+def sh(cmd, **kw):
+    kw.setdefault("capture_output", True)
+    kw.setdefault("text", True)
+    return subprocess.run(cmd, **kw)
+
+
+def git(*args, cwd=ROOT):
+    r = sh(["git", *args], cwd=cwd)
+    if r.returncode:
+        die(f"git {' '.join(args)}: {r.stderr.strip()}")
+    return r.stdout.strip()
+
+
+def ago(seconds):
+    s = int(max(seconds, 0))
+    if s >= 86400:
+        return f"{s // 86400}d{s % 86400 // 3600}h"
+    if s >= 3600:
+        return f"{s // 3600}h{s % 3600 // 60:02d}m"
+    return f"{s // 60}m"
+
+
+def iso_seconds(text):
+    try:
+        t = datetime.fromisoformat(text.strip().replace("Z", "+00:00")).timestamp()
+    except ValueError:
+        return 0.0
+    return t if t > 86400 else 0.0  # 1970 means the window has not started
+
+
+def save_json(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + f".{os.getpid()}.tmp")
+    tmp.write_text(json.dumps(data, indent=1))
+    tmp.replace(path)
+
+
+def load_json(path, default=None):
+    try:
+        return json.loads(path.read_text())
+    except (OSError, ValueError):
+        return default
+
+
+# ---- the pools' usage
+
+
+def claude_windows():
+    d = load_json(CLAUDE_USAGE)
+    if not d:
+        return {"windows": [], "at": 0, "note": "no reading yet (the status line records it)"}
+    rl = d.get("rate_limits") or {}
+    out = []
+    for key, name in (("five_hour", "5h"), ("seven_day", "7d")):
+        w = rl.get(key)
+        if w:
+            out.append({"name": name, "used": float(w.get("used_percentage") or 0) / 100, "resets": float(w.get("resets_at") or 0)})
+    return {"windows": out, "at": d.get("at", 0)}
+
+
+def agy_windows():
+    r = sh(["agy", "-p", "/usage"], cwd=STATE, timeout=90)
+    pools = {"agy-gemini": [], "agy-claude": []}
+    for line in r.stdout.splitlines():
+        parts = line.split("\t")
+        if len(parts) != 4:
+            continue
+        group, label, pct, reset = parts
+        pool = "agy-gemini" if "gemini" in group.lower() else "agy-claude" if "claude" in group.lower() else None
+        name = "7d" if "week" in label.lower() else "5h" if "five" in label.lower() else None
+        if not pool or not name:
+            continue
+        remaining = float(pct.strip().rstrip("%")) / 100
+        if "remaining" not in label.lower():
+            remaining = 1 - remaining
+        pools[pool].append({"name": name, "used": 1 - remaining, "resets": iso_seconds(reset)})
+    if not any(pools.values()):
+        raise RuntimeError((r.stdout + r.stderr).strip()[:300] or "no quota lines")
+    return pools
+
+
+def go_windows():
+    r = sh(["opencode", "api", "GET", "/api/experimental/usage/limits"], cwd=STATE, timeout=60)
+    go = json.loads(r.stdout)["data"]["go"]
+    out = []
+    for key, name in (("rolling", "5h"), ("weekly", "7d"), ("monthly", "30d")):
+        w = go.get(key)
+        if w:
+            out.append({"name": name, "used": float(w.get("percent") or 0) / 100, "resets": float(w.get("resetsAt") or 0) / 1000,
+                        "limited": bool(w.get("limited"))})
+    return out
+
+
+def refresh_quota():
+    STATE.mkdir(parents=True, exist_ok=True)
+    q = {"at": time.time(), "pools": {}, "errors": {}}
+    try:
+        q["pools"].update(agy_windows())
+    except Exception as e:  # noqa: BLE001 - a pool that can't be read is reported, not fatal
+        q["errors"]["agy"] = str(e)[:300]
+    try:
+        q["pools"]["go"] = go_windows()
+    except Exception as e:  # noqa: BLE001
+        q["errors"]["go"] = str(e)[:300]
+    save_json(QUOTA, q)
+    return q
+
+
+def quota(max_age=QUOTA_MAX_AGE):
+    q = load_json(QUOTA)
+    if not q or time.time() - q.get("at", 0) > max_age:
+        q = refresh_quota()
+    c = claude_windows()
+    q["pools"]["claude"] = c["windows"]
+    q["claude_at"] = c["at"]
+    return q
+
+
+def score(pool, windows, now):
+    """(usable, headroom, binding window): headroom is the tightest window's share left over its share of time left;
+    above 1, the pool is below an even spend and will lose what it doesn't use at the reset."""
+    if not windows:
+        return pool != "claude", 1.0, "?"
+    reserve = POOLS[pool].get("reserve", 0.0)
+    usable, worst, binding = True, None, "?"
+    for w in windows:
+        if w["resets"] > now:
+            time_left, used = min(1.0, (w["resets"] - now) / WINDOW[w["name"]]), w["used"]
+        else:
+            time_left, used = 1.0, 0.0  # reset since, or not started
+        left = 1.0 - used - reserve
+        if w.get("limited") or left < 0.10:
+            usable = False
+        r = max(left, 0.0) / max(time_left, 0.05)
+        if worst is None or r < worst:
+            worst, binding = r, w["name"]
+    return usable, worst, binding
+
+
+def running_runs():
+    out = []
+    for meta_path in sorted(RUNS.glob("*/meta.json")):
+        m = load_json(meta_path, {})
+        if m.get("state") == "running" and m.get("pid") and Path(f"/proc/{m['pid']}").exists():
+            out.append(m)
+    return out
+
+
+def ranking(tier, visual, q=None):
+    q = q or quota()
+    now, busy = time.time(), [m["pool"] for m in running_runs()]
+    rows = []
+    for rank, pool in enumerate(PREFER[tier]):
+        p = POOLS[pool]
+        if visual and not p["visual"]:
+            continue
+        usable, head, binding = score(pool, q["pools"].get(pool, []), now)
+        value = head * FIT[rank] * 0.7 ** busy.count(pool)
+        rows.append({"pool": pool, "model": p["models"][tier], "usable": usable, "headroom": round(head, 2),
+                     "binding": binding, "running": busy.count(pool), "value": round(value if usable else 0, 3)})
+    rows.sort(key=lambda r: (-r["usable"], -r["value"]))
+    return rows
+
+
+def cmd_quota(a):
+    q = refresh_quota() if a.fresh else quota()
+    c_at = q.get("claude_at", 0)
+    if a.json:
+        print(json.dumps(q, indent=1))
+        return
+    now = time.time()
+    print(f"other pools read {ago(now - q['at'])} ago; Claude's {ago(now - c_at) + ' ago' if c_at else 'never'}")
+    for pool, p in POOLS.items():
+        ws = q["pools"].get(pool, [])
+        parts = []
+        for w in ws:
+            live = w["resets"] > now
+            parts.append(f"{w['name']} {round(w['used'] * 100) if live else 0}%" + (f" (resets in {ago(w['resets'] - now)})" if live else " (not started)"))
+        usable, head, binding = score(pool, ws, now)
+        if not ws:
+            state = "unknown until the status line records it" if pool == "claude" else "unknown"
+        else:
+            state = f"headroom {head:.2f} ({binding})" if usable else "low: wait for its reset"
+        print(f"{pool:11} {p['label']:28} {'; '.join(parts) or 'unknown':60} {state}")
+    for k, e in q.get("errors", {}).items():
+        print(f"error reading {k}: {e}")
+
+
+def cmd_pick(a):
+    rows = ranking(a.tier, a.visual)
+    if a.json:
+        print(json.dumps(rows, indent=1))
+        return
+    for r in rows:
+        via = " (Agent tool)" if r["pool"] == "claude" else ""
+        flag = "" if r["usable"] else "  [low]"
+        print(f"{r['pool']:11} {r['model'] + via:34} headroom {r['headroom']:.2f} ({r['binding']}), running {r['running']}, value {r['value']:.2f}{flag}")
+
+
+# ---- the tracker
+
+
+def tracker(*args, actor="claude"):
+    r = sh([str(TASK), "--as", actor, *args], cwd=ROOT)
+    if r.returncode:
+        print(f"agent: task {' '.join(args[:2])}: {r.stderr.strip()}", file=sys.stderr)
+    return r.stdout
+
+
+def task_json(key):
+    out = tracker("show", key, "--json")
+    try:
+        return json.loads(out)
+    except ValueError:
+        die(f"no task {key}")
+
+
+def tier_of(task):
+    m = (task.get("model") or "").lower()
+    return "hard" if "opus" in m else "easy" if "haiku" in m else "medium"
+
+
+def looks(task):
+    return (task.get("group_path") or "").startswith(("Terrain look", "Map modes"))
+
+
+# ---- a run
+
+
+def brief_for(task, rid, pool, model, wt, extra, pipeline):
+    user_words = [task.get("description") or ""]
+    for c in task.get("comments_list") or []:
+        who = c.get("actor") or c.get("author") or "?"
+        user_words.append(f"[{who}, {c.get('created_at', '')}] {c.get('body') or c.get('text') or ''}")
+    words = "\n\n".join(w for w in user_words if w.strip()) or "(no description: the orchestrator's brief below says what to do)"
+    parent = task.get("parent") or {}
+    pipeline_note = (
+        "build/ is a copy of the main tree's and data/raw/ links to its downloads, so the map and terrain pipelines run here."
+        if pipeline else "There is no build/ here: if the task needs the map or terrain pipeline, stop and say so in your report."
+    )
+    return f"""You are an agent working on Portolan, a grand strategy game on the map of 1490 (Godot 4.7.2 and a Rust sim).
+You run in {POOLS[pool]['label']} as {model}. Claude, the orchestrating session, sent you this task with scripts/agent;
+the user steers. Claude reviews your work, renders it, and commits it.
+
+Your workspace is a git worktree of your own: {wt}
+Work only inside it. Never read or write the main tree ({ROOT}) or another worktree.
+
+First read AGENTS.md and CLAUDE.md: CLAUDE.md is the project's guide and binds you as it binds Claude, above all
+"The look: natural first" and "How we work". Read docs/design.md before any structural change.
+
+# Task {task['key']}: {task['title']}
+Group: {task.get('group_path', '')}. Parent: {parent.get('key', '-')} {parent.get('title', '')}.
+
+The task as written in the tracker (the user's own words are the goal: don't narrow them):
+
+{words}
+
+# The orchestrator's brief
+
+{extra.strip() or '(none)'}
+
+# How this run works
+- Commands outside the run's allow-list are refused (git is read-only; no rm, curl, kill or sudo). If you need one,
+  say so in your report instead of working around it.
+- Don't commit, push or branch: leave your changes in the working tree. Don't use the tracker: this report goes to it.
+- {pipeline_note}
+- To render: build the bridge here first (`scripts/build-bridge.sh linux`; the first build takes several minutes),
+  then `scripts/shots.sh <dir> 1920 1080 <view>...` (views are the names in godot/main.gd's _bench). Put screenshots
+  in out/ in this worktree, and look at them before you say anything about how they look.
+- Before you finish, run `scripts/check.sh --quick` and give its result.
+
+# Your last message is your report, in this shape
+## Done
+## Checked (each command and what it showed)
+## Screenshots (paths, and what you saw in each)
+## Sources (for any visual feature)
+## Still wrong (plainly)
+## Files changed
+"""
+
+
+def prepare_worktree(wt, pipeline):
+    for rel in ("node_modules", "data/raw"):
+        src, dst = ROOT / rel, wt / rel
+        if src.exists() and not dst.exists():
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            dst.symlink_to(src)
+    cache = ROOT / "godot/.godot"
+    if cache.is_dir() and not (wt / "godot/.godot").exists():
+        sh(["cp", "-a", "--reflink=auto", str(cache), str(wt / "godot/.godot")])
+    if pipeline and (ROOT / "build").is_dir() and not (wt / "build").exists():
+        sh(["cp", "-a", "--reflink=auto", str(ROOT / "build"), str(wt / "build")])
+
+
+def harness_command(harness, model, brief, timeout_min):
+    if harness == "agy":
+        settings = {"permissions": {"allow": [f"command({c})" for c in ALLOW], "deny": [f"command({c})" for c in DENY]}}
+        return ["agy", "-p", brief, "--model", model, "--settings", json.dumps(settings),
+                "--output-format", "json", "--print-timeout", f"{timeout_min}m"], {}
+    if harness == "opencode":
+        bash = {"*": "deny"}
+        for c in ALLOW:
+            bash[c] = bash[f"{c} *"] = "allow"
+        for c in DENY:
+            bash[c] = bash[f"{c} *"] = "deny"
+        config = {"permission": {"edit": "allow", "webfetch": "allow", "external_directory": "deny", "bash": bash}}
+        return ["opencode", "run", "--standalone", "-m", model, "--auto", "--format", "json", "--archived", brief], \
+            {"OPENCODE_CONFIG_CONTENT": json.dumps(config)}
+    die(f"no harness {harness}")
+
+
+def read_result(harness, rdir):
+    raw = (rdir / "out.json").read_text(errors="replace") if (rdir / "out.json").exists() else ""
+    if harness == "agy":
+        try:
+            d = json.loads(raw[raw.index("{"):]) if "{" in raw else {}
+        except ValueError:
+            d = {}
+        u = d.get("usage") or {}
+        return d.get("response") or "", {"input": u.get("input_tokens", 0), "output": u.get("output_tokens", 0),
+                                         "cached": u.get("cache_read_tokens", 0)}, d.get("status", "?")
+    texts, usage, status = [], {"input": 0, "output": 0, "cached": 0, "cost": 0.0}, "?"
+    for line in raw.splitlines():
+        try:
+            e = json.loads(line)
+        except ValueError:
+            continue
+        p = e.get("part") or {}
+        if e.get("type") == "text" and p.get("text"):
+            texts.append(p["text"])
+        elif e.get("type") == "step_finish":
+            t = p.get("tokens") or {}
+            usage["input"] += t.get("input", 0)
+            usage["output"] += t.get("output", 0) + t.get("reasoning", 0)
+            usage["cached"] += (t.get("cache") or {}).get("read", 0)
+            usage["cost"] += p.get("cost") or 0
+            status = p.get("reason", status)
+        elif e.get("type") == "error":
+            status = "error"
+            texts.append(f"(error: {(e.get('error') or {}).get('message', '')})")
+    return (texts[-1] if texts else ""), usage, status
+
+
+def changes(wt, base):
+    status = git("status", "--porcelain", cwd=wt)
+    stat = git("diff", "--stat", base, cwd=wt)
+    commits = git("rev-list", "--count", f"{base}..HEAD", cwd=wt)
+    return status, stat, int(commits or 0)
+
+
+def cmd_run(a):
+    task = task_json(a.key)
+    tier = a.tier or tier_of(task)
+    visual = looks(task) if a.visual is None else a.visual
+    pool = a.via or next((r["pool"] for r in ranking(tier, visual) if r["usable"]), None)
+    if not pool:
+        die(f"no pool has room for a {tier} task now (scripts/agent quota)")
+    if POOLS[pool]["harness"] == "claude":
+        die(f"the best pool is Claude's own: start a Claude agent with the Agent tool ({POOLS[pool]['models'][tier]})")
+    model = a.model or POOLS[pool]["models"][tier]
+    harness = POOLS[pool]["harness"]
+    extra = Path(a.brief_file).read_text() if a.brief_file else ""
+    if not (task.get("description") or "").strip() and not extra.strip():
+        die(f"{a.key} has no description: give the run a brief (--brief-file)")
+
+    rid = f"{task['key'].lower()}-{pool}-{datetime.now().strftime('%m%d-%H%M%S')}"
+    rdir, wt, branch = RUNS / rid, WORKTREES / rid, f"agent/{rid}"
+    rdir.mkdir(parents=True)
+    base = git("rev-parse", a.base)
+    WORKTREES.mkdir(parents=True, exist_ok=True)
+    git("worktree", "add", "-q", "-b", branch, str(wt), base)
+    prepare_worktree(wt, a.pipeline)
+    brief = brief_for(task, rid, pool, model, wt, extra, a.pipeline)
+    (rdir / "brief.md").write_text(brief)
+    main_before = git("status", "--porcelain")
+    meta = {"id": rid, "key": task["key"], "pool": pool, "harness": harness, "model": model, "tier": tier,
+            "visual": visual, "worktree": str(wt), "branch": branch, "base": base, "started": time.time(), "state": "running"}
+    save_json(rdir / "meta.json", meta)
+
+    actor = f"{pool}-agent"
+    sets = [f"assignee={actor}", f"model={model}"]
+    if task.get("status") in ("backlog", "todo"):
+        sets.append("status=in_progress")
+    tracker("set", task["key"], *sets)
+    tracker("comment", task["key"], f"Sent to {POOLS[pool]['label']} ({model}) as run {rid}, in its own worktree "
+            f".claude/worktrees/{rid} on branch {branch}. Its report comes here when it ends.")
+
+    cmd, env_extra = harness_command(harness, model, brief, a.timeout)
+    env = {**os.environ, **env_extra, "PATH": f"{Path.home() / '.cargo/bin'}:{os.environ.get('PATH', '')}"}
+    with open(rdir / "out.json", "w") as out, open(rdir / "err.log", "w") as err:
+        proc = subprocess.Popen(cmd, cwd=wt, stdout=out, stderr=err, env=env, start_new_session=True)
+        meta["pid"] = proc.pid
+        save_json(rdir / "meta.json", meta)
+
+        def stop(signum, _frame):
+            os.killpg(proc.pid, signal.SIGTERM)
+            meta["state"] = "stopped"
+            save_json(rdir / "meta.json", meta)
+            sys.exit(128 + signum)
+
+        signal.signal(signal.SIGTERM, stop)
+        signal.signal(signal.SIGINT, stop)
+        try:
+            code = proc.wait(timeout=a.timeout * 60 + 300)
+        except subprocess.TimeoutExpired:
+            os.killpg(proc.pid, signal.SIGTERM)
+            try:
+                proc.wait(timeout=20)
+            except subprocess.TimeoutExpired:
+                os.killpg(proc.pid, signal.SIGKILL)
+            code = "timeout"
+
+    report, usage, status = read_result(harness, rdir)
+    status_lines, stat, commits = changes(wt, base)
+    main_after = git("status", "--porcelain")
+    took = time.time() - meta["started"]
+    warn = []
+    if commits:
+        warn.append(f"it made {commits} commit(s), against the rules")
+    if main_after != main_before:
+        warn.append("the main tree changed during the run (check that it wasn't this agent)")
+    if code not in (0,):
+        warn.append(f"the harness exited with {code}")
+    (rdir / "report.md").write_text(report)
+    meta.update({"state": "ended", "exit": code, "status": status, "took": took, "usage": usage,
+                 "changed": len(status_lines.splitlines()), "warnings": warn})
+    save_json(rdir / "meta.json", meta)
+
+    tok = f"{usage.get('input', 0):,} in, {usage.get('cached', 0):,} cached, {usage.get('output', 0):,} out"
+    body = (f"**Run {rid} ended** ({status}, {ago(took)}, {model}; {tok}).\n"
+            + "".join(f"\n**Warning:** {w}." for w in warn)
+            + f"\n\n{report.strip() or '(no report)'}\n\n**Changes in .claude/worktrees/{rid}** (not yet reviewed):\n```\n"
+            + (status_lines or "(none)") + "\n```")
+    tracker("comment", task["key"], body, actor=actor)
+    print(f"run {rid}: {status}, exit {code}, {ago(took)}; {meta['changed']} files changed; {tok}")
+    for w in warn:
+        print(f"warning: {w}")
+    print(f"report: {rdir / 'report.md'}\nworktree: {wt}")
+
+
+def find_run(rid):
+    hits = [p for p in RUNS.glob(f"*{rid}*") if (p / "meta.json").exists()]
+    if len(hits) != 1:
+        die(f"{len(hits)} runs match {rid}")
+    return hits[0], load_json(hits[0] / "meta.json", {})
+
+
+def cmd_runs(_a):
+    for meta_path in sorted(RUNS.glob("*/meta.json")):
+        m = load_json(meta_path, {})
+        alive = m.get("state") == "running" and m.get("pid") and Path(f"/proc/{m['pid']}").exists()
+        state = "running" if alive else m.get("state", "?")
+        took = ago(time.time() - m["started"]) if alive else ago(m.get("took", 0))
+        kept = "kept" if Path(m.get("worktree", "/nonexistent")).exists() else "cleaned"
+        print(f"{m.get('id', meta_path.parent.name):42} {state:8} {took:7} {m.get('model', ''):30} {m.get('changed', '-')} files, worktree {kept}")
+
+
+def cmd_show(a):
+    rdir, m = find_run(a.run)
+    if a.brief:
+        print((rdir / "brief.md").read_text())
+        return
+    if a.log:
+        print((rdir / "err.log").read_text(errors="replace")[-8000:])
+        return
+    print(json.dumps({k: v for k, v in m.items() if k != "usage"}, indent=1))
+    print((rdir / "report.md").read_text() if (rdir / "report.md").exists() else "(no report yet)")
+    if Path(m["worktree"]).exists():
+        print(git("status", "--porcelain", cwd=Path(m["worktree"])))
+
+
+def cmd_clean(a):
+    rdir, m = find_run(a.run)
+    wt = Path(m["worktree"])
+    if wt.exists():
+        for rel in ("node_modules", "data/raw"):
+            if (wt / rel).is_symlink():
+                (wt / rel).unlink()
+        r = sh(["git", "worktree", "remove", "--force", str(wt)], cwd=ROOT)
+        if r.returncode:
+            die(r.stderr.strip())
+    sh(["git", "branch", "-D", m["branch"]], cwd=ROOT)
+    m["state"] = "cleaned"
+    save_json(rdir / "meta.json", m)
+    print(f"removed {wt} and {m['branch']}")
+
+
+# ---- Claude Code's status line
+
+
+def cmd_statusline(_a):
+    try:
+        d = json.loads(sys.stdin.read() or "{}")
+    except ValueError:
+        d = {}
+    rl = d.get("rate_limits")
+    if rl:
+        save_json(CLAUDE_USAGE, {"at": time.time(), "rate_limits": rl})
+    now = time.time()
+    q = load_json(QUOTA) or {"at": 0, "pools": {}}
+    if now - q.get("at", 0) > QUOTA_MAX_AGE:  # refresh the others in the background, once at a time
+        lock = STATE / "quota.refreshing"
+        if not lock.exists() or now - lock.stat().st_mtime > 300:
+            STATE.mkdir(parents=True, exist_ok=True)
+            lock.touch()
+            subprocess.Popen(f"{sys.executable} {Path(__file__).resolve()} quota --fresh >/dev/null 2>&1; rm -f {lock}",
+                             shell=True, start_new_session=True, stdin=subprocess.DEVNULL,
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    def worst(ws):
+        live = [w for w in ws if w["resets"] > now]
+        return max((w["used"] for w in live), default=0.0)
+
+    model = (d.get("model") or {}).get("display_name", "")
+    ctx = (d.get("context_window") or {}).get("used_percentage")
+    parts = [model] if model else []
+    if ctx is not None:
+        parts.append(f"ctx {round(ctx)}%")
+    c = [f"{name} {round((rl.get(key) or {}).get('used_percentage', 0))}%" for key, name in (("five_hour", "5h"), ("seven_day", "7d"))
+         if rl and rl.get(key)]
+    parts.append("Claude " + (" ".join(c) if c else "?"))
+    pools = q.get("pools", {})
+    for pool, label in (("agy-gemini", "Gemini"), ("agy-claude", "agy-Claude"), ("go", "Go")):
+        if pool in pools:
+            parts.append(f"{label} {round(worst(pools[pool]) * 100)}%")
+    busy = len(running_runs())
+    if busy:
+        parts.append(f"{busy} agent{'s' if busy > 1 else ''} running")
+    print(" · ".join(parts))
+
+
+def main():
+    ap = argparse.ArgumentParser(prog="agent", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    s = sub.add_parser("quota")
+    s.add_argument("--json", action="store_true")
+    s.add_argument("--fresh", action="store_true")
+    s = sub.add_parser("pick")
+    s.add_argument("tier", choices=TIERS)
+    s.add_argument("--visual", action="store_true")
+    s.add_argument("--json", action="store_true")
+    s = sub.add_parser("run")
+    s.add_argument("key")
+    s.add_argument("--tier", choices=TIERS)
+    s.add_argument("--visual", dest="visual", action="store_true", default=None)
+    s.add_argument("--no-visual", dest="visual", action="store_false")
+    s.add_argument("--via", choices=[p for p in POOLS if p != "claude"])
+    s.add_argument("--model")
+    s.add_argument("--brief-file")
+    s.add_argument("--timeout", type=int, default=90, help="minutes")
+    s.add_argument("--base", default="HEAD")
+    s.add_argument("--pipeline", action="store_true", help="copy build/ so the map pipeline can run")
+    sub.add_parser("runs")
+    s = sub.add_parser("show")
+    s.add_argument("run")
+    s.add_argument("--brief", action="store_true")
+    s.add_argument("--log", action="store_true")
+    s = sub.add_parser("clean")
+    s.add_argument("run")
+    sub.add_parser("statusline")
+    a = ap.parse_args()
+    {"quota": cmd_quota, "pick": cmd_pick, "run": cmd_run, "runs": cmd_runs, "show": cmd_show, "clean": cmd_clean,
+     "statusline": cmd_statusline}[a.cmd](a)
+
+
+if __name__ == "__main__":
+    main()
