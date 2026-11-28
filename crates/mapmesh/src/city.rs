@@ -421,11 +421,12 @@ impl Ground<'_> {
         ]
     }
 
-    /// Metres on the ground one unit of the layout spans (east to west at its anchor's latitude: the map is Miller's,
-    /// its x the longitude).
-    pub(crate) fn metres_a_unit(&self) -> f32 {
+    /// Metres on the ground one unit of the layout spans at `p` (east to west at its latitude: the map is Miller's,
+    /// its x the longitude). Read where the way goes, not at the anchor: the network's layout is anchored at the
+    /// map's corner, at 84 degrees north, where a unit spans a seventh of what it does over Italy.
+    pub(crate) fn metres_a_unit(&self, p: [f32; 2]) -> f32 {
         let top = 1.25 * (PI / 4.0 + 0.4 * 84f32.to_radians()).tan().ln();
-        let y = top - self.anchor[1] / (self.width as f32 / TAU);
+        let y = top - self.real(p)[1] / (self.width as f32 / TAU);
         let latitude = 2.5 * (0.8 * y).exp().atan() - 0.625 * PI;
         40_075_000.0 / self.width as f32 * latitude.cos() * self.scale
     }
@@ -1327,7 +1328,7 @@ pub(crate) fn going(
 /// `easy` grade, then fast (to the fourth power), so a road twice as steep as easy costs ten times as much and
 /// turns along the slope instead, in bends up it.
 pub(crate) fn climb(ground: &Ground, p: P2, q: P2, height: &dyn Fn(P2) -> f32, easy: f32) -> f32 {
-    let run = length(sub(q, p)).max(1e-6) * ground.metres_a_unit();
+    let run = length(sub(q, p)).max(1e-6) * ground.metres_a_unit(lerp(p, q, 0.5));
     let r = (height(q) - height(p)).abs() / run / easy;
     r * r + 0.4 * r.powi(4)
 }
@@ -4164,7 +4165,8 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
         }
         let by_ring = if by_walls && outside(m) < RING + 0.12 { 2.5 } else { 0.0 };
         let worn = trodden.contains(&tread(p)) && trodden.contains(&tread(q));
-        going(ground, p, q, worn, site.seed, (&|p| ground.raised(p), EASY_GRADE)).map(|c| c + by_ring)
+        // On the ground as it is shaded, its valleys and ridges (the relief is smoothed over some seven kilometres).
+        going(ground, p, q, worn, site.seed, (&|p| ground.metres(p), EASY_GRADE)).map(|c| c + by_ring)
     };
     let tread_all = |path: &[P2], trodden: &mut HashSet<(i32, i32)>| {
         for p in &path[1..path.len().saturating_sub(1)] {

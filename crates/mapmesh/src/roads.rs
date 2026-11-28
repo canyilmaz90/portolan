@@ -11,16 +11,21 @@
 //!   unless the roads already made join the two within a detour of `ALREADY` (a search over what is built: through
 //!   its junctions, not only its towns); and every town the land joins to others leaves by two ways at least, as
 //!   towns did (one road is all that a town at the end of a peninsula has).
-//! - Each finds its way over the land as a road does (`city::going`: along the coast, up a valley and over its lowest
-//!   pass, slanting up the slopes, round rough ground), all on one lattice: along a road already trodden it costs
-//!   less (`WORN`: shortest paths on a cost of the land, merged where they meet, as in Galin and others' hierarchical
-//!   road networks, 2011), beside one more (`BESIDE`), so roads going the same way share it and part at forks, and
-//!   none runs alongside another; out of a town each goes its own way, by its own gate.
+//! - Each finds the easiest way over the land, as a road does (the user, 28 November: "They naturally follow the
+//!   easiest paths they could"): the cheapest on one lattice (`least_way`, exact), costed by `city::going` on the
+//!   ground as it is shaded (its valleys and ridges, at its latitude), so it runs along the coast, up a valley and
+//!   over its lowest pass, slants or winds up the slopes and keeps off rough ground; dearer and dearer past `PITCH`
+//!   of ROAD_GRADE, never over `HIGHEST`. A link the land makes far dearer than the straight way (`DEAREST`: over a
+//!   ridge no road would cross) is not made. Along a road already trodden a way costs less (`WORN`: shortest paths
+//!   on a cost of the land, merged where they meet, as in Galin and others' hierarchical road networks, 2011),
+//!   beside one more (`BESIDE`), so roads going the same way share it and part at forks, and none runs alongside
+//!   another; out of a town each goes its own way, by its own gate.
 //! - Drawn once (`Network::drawn`): the lattice's paths make a graph whose junctions are where roads meet, cross or
 //!   part; its stretches are strung into strokes through the junctions (the straightest of the same rank going on),
-//!   each eased into bends at its own scale (`city::natural`) and wandering a little as roads do round a field's bound
-//!   or a rise (`city::wandering`, more on broken ground), and a branch's end is set on the road it leaves. Each
-//!   road's own line (a town's `Link`) is pieced from the same strokes, so towns and the net agree.
+//!   each eased into bends at its own scale (`city::natural`, `bent`) and wandering a little as roads do round a
+//!   field's bound or a rise (`city::wandering`, more on broken ground), eased less up a slope, and neither where it
+//!   would make the way climb steeper than it was found (`kept`: its hairpins stay); a branch's end is set on the road
+//!   it leaves. Each road's own line (a town's `Link`) is pieced from the same strokes, so towns and the net agree.
 //!
 //! A road runs from one town's middle to the next's. Within a town's circle (`reach`), a town that is built draws its
 //! own streets from its gates out to where the road leaves the circle; the network draws the rest (`lay`).
@@ -30,7 +35,7 @@ use std::collections::{BTreeMap, BinaryHeap, HashMap, HashSet};
 
 use crate::city::{
     Geometry, Ground, HALF_WIDE, MAESTRA, P2, ROAD_GRADE, STRADA, Stretch, VICINALE, climb, dot, going, hash, lay_way,
-    length, lerp, natural, route_by, smoothstep, squared, sub, town_half, unit, wandering,
+    length, lerp, natural, smoothstep, squared, sub, town_half, unit, wandering,
 };
 
 /// The people of a great city, which the great roads join.
@@ -48,15 +53,35 @@ const STEP: f32 = 0.2;
 /// beside one, not on it, adds.
 const WORN: f32 = 0.8;
 const BESIDE: f32 = 0.7;
+/// What a unit of a way over level ground costs at least, off the roads (`city::going`).
+const OFF_ROAD: f32 = 1.6;
+/// How much dearer than the straight way over level ground a way may cost before the link is left unmade (the land
+/// between the two too hard: a ridge with no pass a road would take), and how far aside of its way its search looks
+/// (a share of its length, and no less than `NEAR` for a road, half that for a lane).
+const DEAREST: [f32; 3] = [4.0, 2.5, 2.5];
+const ASIDE: f32 = 0.6;
+const NEAR: f32 = 3.0;
+/// The share of ROAD_GRADE past which a way's climb costs it far more (`CLIMB` times the square of how far past), so
+/// that the way found climbs with room to spare.
+const PITCH: f32 = 0.8;
+const CLIMB: f32 = 10.0;
+/// The highest a way goes (metres, on the ground as it is shaded): the Great St Bernard's height, the highest of the
+/// passes the roads of 1490 took over the Alps (2,469 metres; the Septimer 2,310, the Gotthard 2,106, the Mont Cenis
+/// 2,083), and a little over it. A link that would go higher is not made.
+const HIGHEST: f32 = 2600.0;
+/// The ground's slope (`Ground::grade`, metres a map pixel: some 2 and 10 in a hundred) below which a way is eased and
+/// wanders freely, and past which it keeps closer to the line its climb needs.
+const LEVEL: f32 = 70.0;
+const STEEP: f32 = 350.0;
 /// How long a road's long bends are, in the layout's units (some 1.8 map pixels: six kilometres of the map, as far
-/// as a road between two villages), and how far it wanders from its course at most on level ground, by rank (twice
-/// that on broken ground: some 300 and 450 metres of the map).
+/// as a road between two villages), and how far it wanders from its course at most on level ground, by rank (some 300
+/// and 450 metres of the map; twice that on broken ground, where `kept` lets it).
 const WAVE: f32 = 1.4;
 const SWING: [f32; 5] = [0.06, 0.09, 0.1, 0.1, 0.1];
-/// How tight a way of each rank may turn: the reach of its easing (a Gaussian over its length, in the network's
-/// units: some 400, 330 and 250 metres of the map for the great roads, the roads and the lanes), so a bend is never
-/// sharper than a cart could take it, and a climb the lattice found as a stack of hairpins goes up the slope as one
-/// steep way, as the mule tracks over the Apennines did.
+/// How tight a way of each rank may turn on level ground: the reach of its easing (a Gaussian over its length, in the
+/// network's units: some 1.4, 1.2 and 0.9 kilometres of the map for the great roads, the roads and the lanes; a
+/// quarter of that up a slope), so a bend is never sharper than a cart could take it; up a mountain the hairpins its
+/// climb needs stay (`kept`).
 const BEND: [f32; 5] = [0.3, 0.25, 0.19, 0.12, 0.12];
 /// How far apart the hamlets of the open country lie (`lanes`, in the network's units: some three map pixels), how
 /// far from a town of the region they still lie, and how far a lane between two of them goes at most.
@@ -177,24 +202,46 @@ impl<'a> Net<'a> {
     /// The way over the land from seat `a` to seat `b` on the lattice (its first and last points the seats), or none
     /// if none goes over the land; it keeps out of every other town's circle, and out of seat `shut.0`'s circle the
     /// ways its roads already leave it by (`shut.1`), so it leaves by another.
-    fn find(&self, a: usize, b: usize, shut: Option<(usize, &[P2])>) -> Option<Vec<P2>> {
-        self.search(self.at[a], self.at[b], Some([a, b]), shut).filter(|path| path.len() >= 3)
+    fn find(&self, a: usize, b: usize, rank: u8, shut: Option<(usize, &[P2])>) -> Option<Vec<P2>> {
+        self.search(self.at[a], self.at[b], Some([a, b]), DEAREST[rank as usize], shut).filter(|path| path.len() >= 3)
     }
 
     /// The way over the land from `from` to `to` on the lattice: a road's between the seats `ends` (out of every other
     /// town's circle; see `find`), or a lane's (`ends` none), which comes into a town's circle only along a road.
-    fn search(&self, from: P2, to: P2, ends: Option<[usize; 2]>, shut: Option<(usize, &[P2])>) -> Option<Vec<P2>> {
+    fn search(
+        &self,
+        from: P2,
+        to: P2,
+        ends: Option<[usize; 2]>,
+        dearest: f32,
+        shut: Option<(usize, &[P2])>,
+    ) -> Option<Vec<P2>> {
         let span = length(sub(to, from));
+        let margin = Self::margin(from, to, ends.is_some());
+        // The towns whose circles its box may reach.
+        let reach = self.circle.iter().copied().fold(0.0, f32::max);
         let others: Vec<usize> = self
-            .around(lerp(from, to, 0.5), 0.5 * span + 4.0)
+            .around(lerp(from, to, 0.5), 0.5 * span + 1.5 * margin + reach)
             .into_iter()
             .filter(|k| ends.is_none_or(|e| !e.contains(k)))
             .collect();
-        let relief = |p: P2| self.ground.raised(p);
-        // A lane looks less far aside, and its search goes straight for its end (it may miss a road's going its way
-        // a little, but is found some ten times faster).
-        let (least, margin) = if ends.is_some() { (WORN, 2.5) } else { (1.6, 1.2) };
-        let path = route_by(from, to, STEP, (least, margin), |p, q| {
+        // The ground as it is shaded, its valleys and ridges (the relief raised under it is smoothed over some seven
+        // kilometres, and would let a road cross a ridge the shading shows).
+        let ground = self.ground;
+        let land = |p: P2| {
+            let r = ground.real(p);
+            ground.heights.surface_at(r[0], r[1])
+        };
+        // Past `PITCH` of ROAD_GRADE far dearer still, so that the way the lattice finds climbs with room to spare.
+        let too_steep = |p: P2, q: P2| CLIMB * (grade(ground, p, q) / ROAD_GRADE - PITCH).max(0.0).powi(2);
+        // No dearer than `DEAREST` times the straight way over level ground: a link the land makes dearer than that
+        // (over a ridge with no pass a road would take, round a gulf) is not made. Looking no further aside than
+        // `ASIDE` of the way (and no less than `NEAR`): a way that must go further round is not one a road takes.
+        let cap = OFF_ROAD * (dearest * span + 1.0);
+        let cost = |p: P2, q: P2| {
+            if land(q) > HIGHEST {
+                return None;
+            }
             let (cp, cq) = (tread(p), tread(q));
             let worn = self.trodden.contains(&(cp.min(cq), cp.max(cq)));
             if others.iter().any(|&k| length(sub(q, self.at[k])) < self.circle[k])
@@ -220,14 +267,21 @@ impl<'a> Net<'a> {
                     return None;
                 }
                 let ford = if self.ground.river(m) { 6.0 } else { 0.0 };
-                return Some(WORN + 0.5 * climb(self.ground, p, q, &relief, ROAD_GRADE) + ford);
+                return Some(WORN + 0.5 * climb(self.ground, p, q, &land, ROAD_GRADE) + ford + too_steep(p, q));
             }
             let beside = !home
                 && !self.cells.contains(&cq)
                 && (-1..=1).any(|i| (-1..=1).any(|j| self.cells.contains(&(cq.0 + i, cq.1 + j))));
-            going(self.ground, p, q, false, 0, (&relief, ROAD_GRADE)).map(|c| c + if beside { BESIDE } else { 0.0 })
-        });
-        (path.len() >= 2 && length(sub(path[path.len() - 1], to)) < 1e-3).then_some(path)
+            going(self.ground, p, q, false, 0, (&land, ROAD_GRADE))
+                .map(|c| c + too_steep(p, q) + if beside { BESIDE } else { 0.0 })
+        };
+        let (path, _) = least_way(from, to, (WORN, cap, margin), cost)?;
+        (path.len() >= 2).then_some(path)
+    }
+
+    /// How far aside of the way from `from` to `to` its search looks (see `search`), for its room in a round.
+    fn margin(from: P2, to: P2, road: bool) -> f32 {
+        (ASIDE * length(sub(to, from))).max(if road { NEAR } else { 0.5 * NEAR })
     }
 
     /// Whether the lattice's link from `p` to `q` is trodden.
@@ -448,13 +502,13 @@ pub fn network(ground: &Ground, seats: &[Seat], wanted: &[bool], built: &[bool],
     }
     // The shortest first, so the longer take to them where they go the same way.
     legs.sort_by(|x, y| gap(at[x.0], at[x.1]).total_cmp(&gap(at[y.0], at[y.1])).then(x.cmp(y)));
-    let room = |a: usize, b: usize| boxed(at[a], at[b], 2.5 + 2.0 * STEP);
+    let room = |a: usize, b: usize| boxed(at[a], at[b], Net::margin(at[a], at[b], true) + 2.0 * STEP);
     in_rounds(
         &mut net,
         legs,
         |&(a, b)| room(a, b),
         |_, _| true,
-        |net, &(a, b)| net.find(a, b, None),
+        |net, &(a, b)| net.find(a, b, MAESTRA, None),
         |net, &(a, b), path| net.make(&path, a, b, MAESTRA),
     );
 
@@ -483,7 +537,7 @@ pub fn network(ground: &Ground, seats: &[Seat], wanted: &[bool], built: &[bool],
         pairs,
         |&(_, a, b)| room(a, b),
         |net, &(span, a, b)| !net.joined(a, b, ALREADY * span),
-        |net, &(_, a, b)| net.find(a, b, None),
+        |net, &(_, a, b)| net.find(a, b, STRADA, None),
         |net, &(_, a, b), path| net.make(&path, a, b, STRADA),
     );
 
@@ -505,7 +559,7 @@ pub fn network(ground: &Ground, seats: &[Seat], wanted: &[bool], built: &[bool],
             if ways.len() >= 2 {
                 break;
             }
-            let Some(mut path) = net.find(k, j, Some((k, &ways))) else { continue };
+            let Some(mut path) = net.find(k, j, STRADA, Some((k, &ways))) else { continue };
             // Found from `k`'s side, made from the lesser seat's, as the rest are.
             let (a, b) = if k < j { (k, j) } else { (j, k) };
             if a != k {
@@ -622,9 +676,9 @@ fn lanes(net: &mut Net, wanted: &[bool], considered: &[bool], land: &[Option<u32
         in_rounds(
             net,
             pending,
-            |&(a, b, _)| boxed(place(a), place(b), 1.2 + 2.0 * STEP),
+            |&(a, b, _)| boxed(place(a), place(b), Net::margin(place(a), place(b), false) + 2.0 * STEP),
             |net, &(a, b, limit)| !net.joins(node(a), node(b), limit),
-            |net, &(a, b, _)| net.search(place(a), place(b), None, None),
+            |net, &(a, b, _)| net.search(place(a), place(b), None, DEAREST[VICINALE as usize], None),
             |net, &(_, b, _), mut path| {
                 // Toward a town, as far as the road it meets.
                 if b >= count
@@ -685,6 +739,103 @@ fn lanes(net: &mut Net, wanted: &[bool], considered: &[bool], land: &[Option<u32
             }
         }
     }
+}
+
+/// The cheapest way on the lattice (the net's: a cell every `STEP`, as `Net::place` has them) from `from` to `to` by
+/// `cost` (what going from one point to the next costs a unit of its length: at least `least`; `None` where no way
+/// can go), if one costs no more than `cap`, looking no further than `margin` beyond the two: exact (A*, its estimate
+/// `least` a unit of the straight way left, which no way undercuts). Its first and last points are `from` and `to`,
+/// those between on the lattice.
+fn least_way(
+    from: P2,
+    to: P2,
+    (least, cap, margin): (f32, f32, f32),
+    cost: impl Fn(P2, P2) -> Option<f32>,
+) -> Option<(Vec<P2>, f32)> {
+    const MOVES: [(i32, i32); 16] = [
+        (1, 0),
+        (0, 1),
+        (-1, 0),
+        (0, -1),
+        (1, 1),
+        (1, -1),
+        (-1, 1),
+        (-1, -1),
+        (2, 1),
+        (1, 2),
+        (-1, 2),
+        (-2, 1),
+        (-2, -1),
+        (-1, -2),
+        (1, -2),
+        (2, -1),
+    ];
+    let lattice = |v: f32| (v / STEP).floor() as i32;
+    let (i0, j0) = (lattice(from[0].min(to[0]) - margin), lattice(from[1].min(to[1]) - margin));
+    let wide = lattice(from[0].max(to[0]) + margin) - i0 + 2;
+    let high = lattice(from[1].max(to[1]) + margin) - j0 + 2;
+    let point = |k: usize| [(i0 + k as i32 % wide) as f32 * STEP, (j0 + k as i32 / wide) as f32 * STEP];
+    let index = |(i, j): Cell| ((j - j0).clamp(0, high - 1) * wide + (i - i0).clamp(0, wide - 1)) as usize;
+    let start = index(tread(from));
+    // It ends at the first cell within a step and a half of `to` (a town on the shore may stand on a cell of the
+    // water): the estimate is the straight way to that ring.
+    let left = |p: P2| least * (length(sub(to, p)) - 1.5 * STEP).max(0.0);
+    let mut best = vec![f32::MAX; (wide * high) as usize];
+    let mut came = vec![usize::MAX; best.len()];
+    let mut open = BinaryHeap::new();
+    best[start] = 0.0;
+    open.push(Reverse((left(point(start)).to_bits(), start)));
+    let mut end = None;
+    while let Some(Reverse((f, k))) = open.pop() {
+        let p = point(k);
+        let g = best[k];
+        if f32::from_bits(f) > g + left(p) + 1e-4 {
+            continue;
+        }
+        if length(sub(to, p)) < 1.5 * STEP {
+            end = Some(k);
+            break;
+        }
+        let (i, j) = (k as i32 % wide, k as i32 / wide);
+        for (di, dj) in MOVES {
+            let (ni, nj) = (i + di, j + dj);
+            if ni < 0 || nj < 0 || ni >= wide || nj >= high {
+                continue;
+            }
+            let n = (nj * wide + ni) as usize;
+            let q = point(n);
+            let run = length(sub(q, p));
+            // No cheaper than `least` a unit: if that is no better, what it costs is not looked at.
+            if g + run * least >= best[n] {
+                continue;
+            }
+            let Some(c) = cost(p, q) else { continue };
+            let further = g + run * c;
+            let estimate = further + left(q);
+            if further < best[n] && estimate <= cap {
+                best[n] = further;
+                came[n] = k;
+                open.push(Reverse((estimate.to_bits(), n)));
+            }
+        }
+    }
+    let end = end?;
+    let mut path = Vec::new();
+    let mut k = end;
+    while k != usize::MAX {
+        path.push(point(k));
+        k = came[k];
+    }
+    path.reverse();
+    path[0] = from;
+    // Onto `to` from its own cell, or from the cell it stopped at beside it.
+    let last = path.len() - 1;
+    if tread(path[last]) == tread(to) && last > 0 {
+        path[last] = to;
+    } else {
+        path.push(to);
+    }
+    Some((path, best[end]))
 }
 
 /// The box about `p` and `q`, `r` wider each way: [low x, low y, high x, high y].
@@ -812,7 +963,7 @@ fn drawn_net(net: &Net, built: &[bool]) -> Network {
     let ranks: Vec<u8> = strokes.iter().map(|s| net.links[&link(s[0], s[1])]).collect();
     let widest = net.circle.iter().copied().fold(0.0, f32::max);
     // Each eased into bends at its own scale, wandering a little (more on broken ground; never into the water, nor
-    // into a town it passes by), square over the rivers to its bridges.
+    // into a town it passes by, nor steeper than the way found), square over the rivers to its bridges.
     let mut curves: Vec<Vec<P2>> = strokes
         .iter()
         .zip(&ranks)
@@ -825,7 +976,9 @@ fn drawn_net(net: &Net, built: &[bool]) -> Network {
                         length(sub(to, net.at[k])) > net.circle[k] || length(sub(from, net.at[k])) <= net.circle[k]
                     })
             };
-            let eased = bent(&natural(&points, 0.45 * STEP), BEND[rank as usize], ok);
+            // Eased fully over level ground, less and less up a slope, where its bends are the climb's.
+            let gentle = |p: P2| 1.0 - 0.75 * smoothstep(LEVEL, STEEP, ground.grade(p));
+            let eased = bent(&natural(&points, 0.45 * STEP), BEND[rank as usize], ok, gentle);
             let swing = |p: P2| {
                 if ground.shore(p) < 0.3 || ground.river(p) {
                     return 0.0;
@@ -835,9 +988,10 @@ fn drawn_net(net: &Net, built: &[bool]) -> Network {
                     .into_iter()
                     .map(|k| smoothstep(net.circle[k], net.circle[k] + 0.6, length(sub(p, net.at[k]))))
                     .fold(1.0, f32::min);
-                SWING[rank as usize] * (1.0 + smoothstep(150.0, 600.0, ground.grade(p))) * by_town
+                SWING[rank as usize] * (1.0 + smoothstep(LEVEL, STEEP, ground.grade(p))) * by_town
             };
-            squared(ground, &wandering(&eased, (WAVE, SETTLE), 0x51ab_3e07, swing))
+            let wandered = wandering(&eased, (WAVE, SETTLE), 0x51ab_3e07, swing);
+            squared(ground, &kept(&points, &wandered, BEND[rank as usize], |a, b| grade(ground, a, b)))
         })
         .collect();
     // Where each node of a stroke lies on its curve: the nearest point, in order along it.
@@ -990,11 +1144,22 @@ fn drawn_net(net: &Net, built: &[bool]) -> Network {
     Network { roads, drawn, inner }
 }
 
-/// `line` eased so that it never turns tighter than `reach` allows: each point the mean of those about it along the
-/// line (a Gaussian of `reach`, less toward its ends, which stay put), where `ok` takes the point moved (from where
-/// it was), else half way, else where it was. A bend wider than `reach` keeps its course, its corner rounded; a
-/// stack of zigzags narrower than it becomes the one way up their middle.
-fn bent(line: &[P2], reach: f32, ok: impl Fn(P2, P2) -> bool) -> Vec<P2> {
+/// The grade from `a` to `b` on the ground as it is shaded (`Ground::heights`: its valleys and ridges), metres up a
+/// metre along.
+fn grade(ground: &Ground, a: P2, b: P2) -> f32 {
+    let height = |p: P2| {
+        let r = ground.real(p);
+        ground.heights.surface_at(r[0], r[1])
+    };
+    (height(b) - height(a)).abs() / (length(sub(b, a)).max(1e-6) * ground.metres_a_unit(lerp(a, b, 0.5)))
+}
+
+/// `line` eased so that it never turns tighter than `reach` (times `gentle` there: 1 on level ground, less up a slope)
+/// allows: each point the mean of those about it along the line (a Gaussian of that reach, less toward its ends, which
+/// stay put), where `ok` takes the point moved (from where it was), else half way, else where it was. A bend wider
+/// than the reach keeps its course, its corner rounded; zigzags narrower than it become one way through their middle
+/// (`kept` gives back the hairpins a climb needs).
+fn bent(line: &[P2], reach: f32, ok: impl Fn(P2, P2) -> bool, gentle: impl Fn(P2) -> f32) -> Vec<P2> {
     let mut along = vec![0.0; line.len()];
     for k in 1..line.len() {
         along[k] = along[k - 1] + length(sub(line[k], line[k - 1]));
@@ -1021,7 +1186,7 @@ fn bent(line: &[P2], reach: f32, ok: impl Fn(P2, P2) -> bool) -> Vec<P2> {
         .map(|c| {
             let p = even[c];
             let s = c as f32 * h;
-            let sigma = reach.min(s / 2.5).min((long - s) / 2.5);
+            let sigma = (reach * gentle(p)).min(s / 2.5).min((long - s) / 2.5);
             if sigma < 0.5 * h {
                 return p;
             }
@@ -1037,6 +1202,66 @@ fn bent(line: &[P2], reach: f32, ok: impl Fn(P2, P2) -> bool) -> Vec<P2> {
             [q, lerp(p, q, 0.5)].into_iter().find(|q| ok(p, *q)).unwrap_or(p)
         })
         .collect()
+}
+
+/// `line` (eased and wandering from `found`, the way as the lattice found it) brought back toward `found` wherever it
+/// climbs steeper (by `grade`) than ROAD_GRADE (and a tenth) and than `found` does there, over `reach` about it: up a
+/// mountain the hairpins and the slant the climb needs stay, and a way is eased only where that costs it nothing in
+/// steepness.
+fn kept(found: &[P2], line: &[P2], reach: f32, grade: impl Fn(P2, P2) -> f32) -> Vec<P2> {
+    if found.len() < 2 || line.len() < 3 {
+        return line.to_vec();
+    }
+    // Each point's nearest on `found`, in order along it.
+    let mut near = Vec::with_capacity(line.len());
+    let mut from = 0;
+    for p in line {
+        let mut best = (f32::MAX, found[from], from);
+        for k in from..found.len() - 1 {
+            let (a, ab) = (found[k], sub(found[k + 1], found[k]));
+            let t = (dot(sub(*p, a), ab) / dot(ab, ab).max(1e-12)).clamp(0.0, 1.0);
+            let q = [a[0] + ab[0] * t, a[1] + ab[1] * t];
+            let d = length(sub(*p, q));
+            if d < best.0 {
+                best = (d, q, k);
+            } else if d > best.0 + 4.0 * STEP {
+                break;
+            }
+        }
+        from = best.2;
+        near.push(best.1);
+    }
+    let last = line.len() - 1;
+    near[0] = line[0];
+    near[last] = line[last];
+    let mut along = vec![0.0; line.len()];
+    for k in 1..line.len() {
+        along[k] = along[k - 1] + length(sub(line[k], line[k - 1]));
+    }
+    let mut keep = vec![1.0f32; line.len()];
+    let mixed = |keep: &[f32]| -> Vec<P2> { (0..line.len()).map(|k| lerp(near[k], line[k], keep[k])).collect() };
+    for _ in 0..6 {
+        let out = mixed(&keep);
+        let steep: Vec<usize> = (1..line.len())
+            .filter(|&k| {
+                let g = grade(out[k - 1], out[k]);
+                length(sub(out[k], out[k - 1])) > 1e-4
+                    && g > 1.1 * ROAD_GRADE
+                    && g > 1.05 * grade(near[k - 1], near[k]) + 0.002
+            })
+            .collect();
+        if steep.is_empty() {
+            return out;
+        }
+        for k in steep {
+            let at = 0.5 * (along[k - 1] + along[k]);
+            let (low, high) = (along.partition_point(|a| *a < at - reach), along.partition_point(|a| *a <= at + reach));
+            for (j, w) in keep.iter_mut().enumerate().take(high).skip(low) {
+                *w = w.min(smoothstep(0.3 * reach, reach, (along[j] - at).abs()));
+            }
+        }
+    }
+    mixed(&keep)
 }
 
 /// The net as it is drawn on the ground (map pixels), each stretch as wide as the towns draw a way of its rank; towns
@@ -1277,5 +1502,89 @@ mod tests {
         assert!(HALF_WIDE.windows(2).all(|w| w[0] > w[1]), "{HALF_WIDE:?}");
         // Each at least half again as wide as the next, so they read apart up close.
         assert!(HALF_WIDE.windows(2).all(|w| w[0] >= 1.4 * w[1]), "{HALF_WIDE:?}");
+    }
+
+    #[test]
+    fn the_search_finds_the_cheapest_way() {
+        // Rough ground and a wall with two gaps, the nearer one dear: what A* finds costs what a search over all of
+        // it (Dijkstra's: no estimate) finds.
+        let cost = |p: P2, q: P2| {
+            let m = lerp(p, q, 0.5);
+            if (m[0] - 3.0).abs() < 0.15 && !(m[1] > 1.0 && m[1] < 1.4) && !(m[1] > 4.2 && m[1] < 4.6) {
+                return None;
+            }
+            let dear = if m[1] < 2.0 && (m[0] - 3.0).abs() < 0.4 { 6.0 } else { 0.0 };
+            Some(1.0 + 2.0 * hash((m[0] * 10.0) as i32, (m[1] * 10.0) as i32, 7) + dear)
+        };
+        for (from, to) in [([1.0, 1.1], [5.0, 1.3]), ([0.4, 0.2], [5.6, 2.9]), ([1.2, 4.0], [4.9, 0.3])] {
+            let (path, found) = least_way(from, to, (1.0, f32::MAX, 3.0), cost).expect("a way");
+            let (_, all) = least_way(from, to, (0.0, f32::MAX, 3.0), cost).expect("a way");
+            assert!((found - all).abs() < 1e-3 * all, "{found} against {all}");
+            assert!(path[0] == from && path[path.len() - 1] == to);
+            // None dearer than `cap` is taken.
+            assert!(least_way(from, to, (1.0, 0.9 * all, 3.0), cost).is_none());
+        }
+    }
+
+    /// A land at some 82 degrees north (a map pixel there some 650 metres across, as over the Alps a pixel is some
+    /// 3.5 km: grades as steep as there with heights a fifth as tall), level but for `height` (metres).
+    fn mountains(height: impl Fn(f32, f32) -> f32) -> (Vec<u8>, Vec<u8>, HeightField) {
+        const WIDE: usize = 8192;
+        const HIGH: usize = 128;
+        let ids = [1u8, 0].repeat(WIDE * HIGH);
+        let coast = vec![248u8; WIDE * HIGH];
+        let metres =
+            (0..WIDE * HIGH).map(|i| height((i % WIDE) as f32 + 0.5, (i / WIDE) as f32 + 0.5).round() as i16).collect();
+        (ids, coast, HeightField { width: WIDE, height: HIGH, cell: 1.0, metres })
+    }
+
+    #[test]
+    fn roads_cross_a_ridge_by_its_pass_and_climb_no_steeper_than_they_may() {
+        // Two towns either side of a ridge 1,500 metres high, a saddle in it some way aside 1,200 metres lower.
+        let parts = mountains(|x, y| {
+            let ridge = (-((y - 64.0) / 4.0).powi(2)).exp();
+            let saddle = 1.0 - 0.85 * (-((x - 52.0) / 4.0).powi(2)).exp();
+            100.0 + 1500.0 * ridge * saddle
+        });
+        let ground = Ground {
+            width: parts.2.width,
+            height: parts.2.height,
+            ids: &parts.0,
+            coast: &parts.1,
+            zero: 128.0,
+            steps: 8.0,
+            heights: &parts.2,
+            relief: &parts.2,
+            anchor: [0.0, 0.0],
+            scale: 1.3,
+            wet: None,
+        };
+        let seats = [seat([40.0, 50.0], 12_000.0), seat([40.0, 78.0], 10_000.0)];
+        let net = network(&ground, &seats, &[true; 2], &[true; 2], 0.37);
+        let Some(road) = net.roads.iter().find(|r| r.ends == [Some(0), Some(1)]) else {
+            panic!("the towns are not joined: {:?}", net.roads.iter().map(|r| r.ends).collect::<Vec<_>>())
+        };
+        let height = |p: [f32; 2]| parts.2.surface_at(p[0], p[1]);
+        let top = road.points.iter().map(|p| height(*p)).fold(0.0, f32::max);
+        assert!(top < 600.0, "the road climbs to {top} m, not by the pass");
+        // No stretch of a way, as drawn, steeper than ROAD_GRADE beyond a little (over some 400 metres).
+        let window = 0.5;
+        for stretch in &net.drawn {
+            let line: Vec<P2> = stretch.points.iter().map(|p| ground.local(*p)).collect();
+            let mut along = vec![0.0];
+            for w in line.windows(2) {
+                along.push(along[along.len() - 1] + length(sub(w[1], w[0])));
+            }
+            let at = |s: f32| {
+                let k = along.partition_point(|a| *a < s).clamp(1, line.len() - 1);
+                lerp(line[k - 1], line[k], ((s - along[k - 1]) / (along[k] - along[k - 1]).max(1e-9)).clamp(0.0, 1.0))
+            };
+            let long = along[along.len() - 1];
+            for k in 0..(long / window).floor() as usize {
+                let (a, b) = (at(k as f32 * window), at((k + 1) as f32 * window));
+                let g = grade(&ground, a, b);
+                assert!(g < 1.25 * ROAD_GRADE, "a way of rank {} climbs {g} at {:?}", stretch.rank, ground.real(a));
+            }
+        }
     }
 }

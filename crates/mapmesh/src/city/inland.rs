@@ -1298,9 +1298,11 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         if sum.1 > 0.0 { sum.0 / sum.1 } else { ground.raised(heart) }
     };
     let (flat, ramp) = (0.55 * walled + 0.15, 1.0 / ground.scale);
+    // The ground the roads find their way on: as it is shaded, its valleys and ridges (the relief is smoothed over some
+    // seven kilometres), level under the town.
     let lie = |p: P2| {
         let w = 1.0 - smoothstep(flat, flat + ramp, length(sub(p, heart)));
-        ground.raised(p) + (level - ground.raised(p)) * w
+        ground.metres(p) + (level - ground.metres(p)) * w
     };
     let cost = |p: P2, q: P2, trodden: &HashSet<(i32, i32)>| -> Option<f32> {
         let worn = trodden.contains(&tread(p)) && trodden.contains(&tread(q));
