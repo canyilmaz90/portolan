@@ -393,9 +393,11 @@ def prepare_worktree(wt, pipeline):
         sh(["cp", "-a", "--reflink=auto", str(ROOT / "build"), str(wt / "build")])
 
 
-def harness_command(harness, model, brief, timeout_min):
+def harness_command(harness, model, brief, timeout_min, wt):
     if harness == "agy":
-        settings = {"permissions": {"allow": [f"command({c})" for c in ALLOW], "deny": [f"command({c})" for c in DENY]}}
+        # Edits of existing files need an approval headless mode can't ask for: allow them inside the worktree only.
+        allow = [f"command({c})" for c in ALLOW] + [f"write_file({wt}/**)"]
+        settings = {"permissions": {"allow": allow, "deny": [f"command({c})" for c in DENY]}}
         return ["agy", "-p", brief, "--model", model, "--settings", json.dumps(settings),
                 "--output-format", "json", "--print-timeout", f"{timeout_min}m"], {}
     if harness == "opencode":
@@ -418,8 +420,9 @@ def read_result(harness, rdir):
         except ValueError:
             d = {}
         u = d.get("usage") or {}
+        denied = ", ".join(sorted({x.get("action", "?") for x in d.get("denied_actions") or []}))
         return d.get("response") or "", {"input": u.get("input_tokens", 0), "output": u.get("output_tokens", 0),
-                                         "cached": u.get("cache_read_tokens", 0)}, d.get("status", "?")
+                                         "cached": u.get("cache_read_tokens", 0), "denied": denied}, d.get("status", "?")
     texts, usage, status = [], {"input": 0, "output": 0, "cached": 0, "cost": 0.0}, "?"
     for line in raw.splitlines():
         try:
@@ -479,14 +482,14 @@ def cmd_run(a):
     save_json(rdir / "meta.json", meta)
 
     actor = f"{pool}-agent"
-    sets = [f"assignee={actor}", f"model={model}"]
+    sets = [f"assignee={actor}"]  # the tracker's model field names Claude's models only
     if task.get("status") in ("backlog", "todo"):
         sets.append("status=in_progress")
     tracker("set", task["key"], *sets)
     tracker("comment", task["key"], f"Sent to {POOLS[pool]['label']} ({model}) as run {rid}, in its own worktree "
             f".claude/worktrees/{rid} on branch {branch}. Its report comes here when it ends.")
 
-    cmd, env_extra = harness_command(harness, model, brief, a.timeout)
+    cmd, env_extra = harness_command(harness, model, brief, a.timeout, wt)
     env = {**os.environ, **env_extra, "PATH": f"{Path.home() / '.cargo/bin'}:{os.environ.get('PATH', '')}"}
     with open(rdir / "out.json", "w") as out, open(rdir / "err.log", "w") as err:
         proc = subprocess.Popen(cmd, cwd=wt, stdout=out, stderr=err, env=env, start_new_session=True)
@@ -520,6 +523,10 @@ def cmd_run(a):
         warn.append(f"it made {commits} commit(s), against the rules")
     if main_after != main_before:
         warn.append("the main tree changed during the run (check that it wasn't this agent)")
+    if usage.get("denied"):
+        warn.append(f"the harness refused: {usage['denied']}")
+    if not report.strip():
+        warn.append("it gave no report")
     if code not in (0,):
         warn.append(f"the harness exited with {code}")
     (rdir / "report.md").write_text(report)

@@ -8,7 +8,7 @@ target/
 # Builds and downloads
 /build/
 /data/raw
-node_modules/
+node_modules
 
 # Reference pictures from other games, kept on the server only
 /docs/art/
