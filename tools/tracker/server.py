@@ -17,6 +17,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, quote, unquote, urlsplit
 
+import dashboard
+
 STATIC = Path(__file__).resolve().parent / "static"
 STATUSES = ("backlog", "todo", "in_progress", "review", "done", "closed")
 RESOLVED = ("done", "closed")  # a subtask or dependency in one of these no longer holds its parent or dependent back
@@ -797,6 +799,11 @@ class Handler(BaseHTTPRequestHandler):
         parts = route.split("/")
         if parts == ["board"] and m == "GET":
             return self.send(200, S.board(brief=(query.get("brief") or ["0"])[0] == "1"))
+        if len(parts) == 2 and parts[0] == "dash" and m == "GET":
+            d = dashboard.part(parts[1], S)
+            if d is None:
+                raise ApiError(404, "no such dashboard part")
+            return self.send(200, d)
         if parts == ["events"] and m == "GET":
             try:
                 since = int((query.get("since") or ["0"])[0])

@@ -34,6 +34,8 @@ out=$(mktemp -d)
 log=$(flock /tmp/portolan-gpu.lock timeout "${BENCH_TIMEOUT:-300}" xvfb-run -a -s "-screen 0 1920x1080x24" godot --path godot --resolution 1920x1080 -- --bench "$out" </dev/null 2>&1)
 grep BENCH <<<"$log" || { echo "$log"; echo "the bench didn't finish"; exit 1; }
 if grep -E "SCRIPT ERROR|^ERROR" <<<"$log"; then echo "Godot reported errors"; exit 1; fi
+# Keep each view and mode's GPU time with the commit and date, for the tracker dashboard's trend.
+python3 tools/tracker/bench_record.py "$(git rev-parse --short HEAD)" <<<"$log" || true
 step "Linux export"
 godot --headless --path godot --export-release "Linux" ../build/linux/portolan.x86_64 >"$out/export.log" 2>&1 || { cat "$out/export.log"; exit 1; }
 if grep -E "SCRIPT ERROR|^ERROR" "$out/export.log"; then echo "the export reported errors"; exit 1; fi

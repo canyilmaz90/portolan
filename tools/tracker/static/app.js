@@ -8,7 +8,7 @@ const PRIORITIES = ["low", "normal", "high", "urgent"];
 const KINDS = ["feature", "bug", "research", "chore"];
 const MODELS = ["", "opus-5.5", "sonnet-5.5", "haiku-5.5"];
 
-const state = { board: null, view: "board", gtop: null, gsub: null, q: "", open: null, cursor: 0 };
+const state = { board: null, view: "dashboard", gtop: null, gsub: null, q: "", open: null, cursor: 0 };
 let sheetCtl = null;
 
 // ---------- small helpers ----------
@@ -277,7 +277,7 @@ function render() {
   for (const b of document.querySelectorAll("#tabs button")) b.setAttribute("aria-selected", String(b.dataset.view === state.view));
   const y = window.scrollY;
   const v = $("#view");
-  v.replaceChildren(state.view === "board" ? boardView() : groupsView());
+  v.replaceChildren(state.view === "dashboard" ? dashboardView() : state.view === "board" ? boardView() : groupsView());
   window.scrollTo(0, y);
 }
 
@@ -598,8 +598,8 @@ function buildSheet(key, sheet) {
 
 // ---------- boot ----------
 async function boot() {
-  const savedView = ls("view", "board");
-  state.view = savedView === "groups" || location.hash === "#groups" ? "groups" : "board";
+  // the dashboard is the first view; #board and #groups open those instead
+  state.view = location.hash === "#groups" ? "groups" : location.hash === "#board" ? "board" : "dashboard";
   for (const b of document.querySelectorAll("#tabs button")) b.addEventListener("click", () => { state.view = b.dataset.view; lsSet("view", state.view); render(); });
   $("#search").addEventListener("input", (e) => { state.q = e.target.value; render(); });
   $("#new-task").addEventListener("click", () => (state.board ? newTask() : null));

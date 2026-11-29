@@ -8,11 +8,13 @@ import sqlite3
 import sys
 import tempfile
 import threading
+import time
 import unittest
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import dashboard  # noqa: E402
 import server  # noqa: E402
 
 CLI = HERE.parent.parent / "scripts" / "task"
@@ -222,11 +224,11 @@ class ApiTests(Base):
 
 class UiSourceTests(unittest.TestCase):
     def test_app_never_uses_unescaped_html(self):
-        src = (HERE / "static" / "app.js").read_text()
-        code = re.sub(r"//.*", "", src)
-        for bad in ("innerHTML", "outerHTML", "insertAdjacentHTML", "document.write", "eval(", "new Function", "srcdoc"):
-            self.assertNotIn(bad, code, f"app.js must not use {bad}")
-        for f in ("index.html", "app.js", "style.css"):
+        for js in ("app.js", "dashboard.js"):
+            code = re.sub(r"//.*", "", (HERE / "static" / js).read_text())
+            for bad in ("innerHTML", "outerHTML", "insertAdjacentHTML", "document.write", "eval(", "new Function", "srcdoc"):
+                self.assertNotIn(bad, code, f"{js} must not use {bad}")
+        for f in ("index.html", "app.js", "dashboard.js", "style.css", "dashboard.css"):
             self.assertNotRegex((HERE / "static" / f).read_text(), r"""(src|href)=["']?https?://|url\(["']?https?://""", f)
 
 
@@ -302,6 +304,136 @@ CREATE TABLE attachments(id INTEGER PRIMARY KEY AUTOINCREMENT, task_id INTEGER N
 CREATE TABLE events(id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, actor TEXT NOT NULL, kind TEXT NOT NULL,
   task_id INTEGER, summary TEXT NOT NULL DEFAULT '', data TEXT NOT NULL DEFAULT '{}');
 """
+
+
+class DashboardTests(Base):
+    @classmethod
+    def setUpClass(cls):
+        cls.state = tempfile.TemporaryDirectory()
+        cls.env = {k: os.environ.get(k) for k in ("PORTOLAN_STATE", "TRACKER_NO_REFRESH")}
+        os.environ["PORTOLAN_STATE"], os.environ["TRACKER_NO_REFRESH"] = cls.state.name, "1"
+        cls.real_run = dashboard.run
+        super().setUpClass()
+
+    @classmethod
+    def tearDownClass(cls):
+        super().tearDownClass()
+        dashboard.run = cls.real_run
+        for k, v in cls.env.items():
+            os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
+        cls.state.cleanup()
+
+    def state_file(self, name, data):
+        p = Path(self.state.name) / name
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(data if isinstance(data, str) else json.dumps(data))
+
+    def test_needs_key_and_known_part(self):
+        for part in ("quota", "agents", "tasks", "prs", "repo"):
+            self.assertEqual(self.req("GET", f"/api/dash/{part}", key=False)[0], 401)
+        self.bad("GET", "/api/dash/nope", status=404)
+
+    def test_quota_pools_and_pace(self):
+        now = time.time()
+        self.state_file("quota.json", {"at": now, "pools": {
+            "go": [{"name": "5h", "used": 0.05, "resets": now + 2.5 * 3600}, {"name": "7d", "used": 0.9, "resets": now + 6 * 86400},
+                   {"name": "30d", "used": 0.0, "resets": 0.0}]}, "errors": {"agy": "boom"}})
+        self.state_file("claude-usage.json", {"at": now, "rate_limits": {"five_hour": {"used_percentage": 15, "resets_at": now + 3600}}})
+        q = self.ok("GET", "/api/dash/quota")
+        self.assertEqual([p["id"] for p in q["pools"]], ["claude", "agy-gemini", "agy-claude", "go", "free"])
+        by = {p["id"]: p for p in q["pools"]}
+        self.assertEqual(by["claude"]["windows"][0]["used"], 0.15)
+        go = {w["name"]: w for w in by["go"]["windows"]}
+        self.assertEqual(go["5h"]["state"], "under")  # 5% used with half the window gone
+        self.assertAlmostEqual(go["5h"]["elapsed"], 0.5, places=2)
+        self.assertEqual(go["7d"]["state"], "over")  # 90% used with a seventh gone
+        self.assertEqual(go["30d"]["state"], "idle")
+        self.assertEqual(by["agy-gemini"]["note"], "no reading yet")
+        self.assertTrue(by["free"]["note"])
+        self.assertEqual(q["errors"], {"agy": "boom"})
+
+    def test_quota_without_state_files(self):
+        old = os.environ["PORTOLAN_STATE"]
+        os.environ["PORTOLAN_STATE"] = str(Path(self.state.name) / "empty")
+        try:
+            q = self.ok("GET", "/api/dash/quota")
+        finally:
+            os.environ["PORTOLAN_STATE"] = old
+        self.assertTrue(all(p["windows"] == [] for p in q["pools"]))
+
+    def test_agents_running_first(self):
+        now = time.time()
+        base = {"key": "P-1", "title": "T", "pool": "go", "model": "m"}
+        self.state_file("agents/a-1/meta.json", {**base, "id": "a-1", "started": now - 5000, "state": "cleaned", "took": 600,
+                                                  "usage": {"input": 10, "output": 20, "cached": 0}, "changed": 3,
+                                                  "pr": "https://example.invalid/pull/7", "warnings": ["w"]})
+        self.state_file("agents/a-2/meta.json", {**base, "id": "a-2", "started": now - 60, "state": "running", "pid": os.getpid()})
+        self.state_file("agents/a-3/meta.json", {**base, "id": "a-3", "started": now - 90, "state": "running", "pid": 2 ** 22 + 12345})
+        self.state_file("agents/a-4/meta.json", "not json")
+        a = self.ok("GET", "/api/dash/agents")
+        self.assertEqual([r["id"] for r in a["running"]], ["a-2", "a-3"])
+        self.assertEqual(a["running"][1]["state"], "lost")  # its process is gone
+        self.assertGreaterEqual(a["running"][0]["seconds"], 60)
+        fin = a["finished"][0]
+        self.assertEqual((fin["id"], fin["seconds"], fin["changed"], fin["warnings"], fin["tokens"]["output"]), ("a-1", 600, 3, ["w"], 20))
+        self.assertEqual(a["week_by_pool"]["go"], {"runs": 1, "output": 20})
+
+    def test_task_statistics(self):
+        a = self.ok("POST", "/api/tasks", {"title": "Alpha", "status": "review", "assignee": "claude"}, actor="claude")
+        b = self.ok("POST", "/api/tasks", {"title": "Beta", "assignee": "gemini", "model": "opus-5.5"}, actor="gemini")
+        c = self.ok("POST", "/api/tasks", {"title": "Gamma"})
+        self.ok("POST", f"/api/tasks/{c['key']}/dependencies", {"depends_on": b["key"]})
+        self.ok("PATCH", f"/api/tasks/{b['key']}", {"status": "done"}, actor="gemini")
+        d = self.ok("POST", "/api/tasks", {"title": "Delta", "assignee": "gemini"})
+        self.ok("PATCH", f"/api/tasks/{d['key']}", {"status": "in_progress"})
+        s = self.ok("GET", "/api/dash/tasks")
+        self.assertEqual(s["counts"]["review"], 1)
+        self.assertEqual(s["counts"]["done"], 1)
+        self.assertEqual(s["total"], 4)
+        self.assertEqual([r["key"] for r in s["review"]], [a["key"]])
+        self.assertGreaterEqual(s["review"][0]["waited"], 0)
+        self.assertEqual(s["blocked"], [])  # its dependency is done
+        self.assertEqual(len(s["done_per_day"]), 14)
+        self.assertEqual(s["done_per_day"][-1]["n"], 1)
+        self.assertEqual(s["done_last_7"], 1)
+        self.assertEqual(s["done_by_assignee"], [{"name": "gemini", "n": 1}])
+        self.assertEqual(s["done_by_model"], [{"name": "opus-5.5", "n": 1}])
+        self.assertEqual(s["stalled"], [])
+        self.assertTrue(s["activity"])
+        e = self.ok("POST", "/api/tasks", {"title": "Epsilon"})
+        self.ok("POST", f"/api/tasks/{e['key']}/dependencies", {"depends_on": d["key"]})
+        self.assertEqual([r["key"] for r in self.ok("GET", "/api/dash/tasks")["blocked"]], [e["key"]])
+
+    def test_prs_and_repo_fail_quietly(self):
+        dashboard.run = lambda cmd, timeout=10: None
+        dashboard._prs.at = dashboard._repo.at = 0
+        p = self.ok("GET", "/api/dash/prs")
+        self.assertEqual((p["prs"], p["unavailable"]), ([], True))
+        self.assertEqual(self.ok("GET", "/api/dash/repo")["commits"], [])
+
+    def test_prs_repo_and_bench(self):
+        def fake(cmd, timeout=10):
+            if cmd[0] == "gh":
+                return json.dumps([{"number": 3, "title": "T", "state": "MERGED", "url": "https://x.invalid/3", "updatedAt": "2026-01-01T00:00:00Z", "extra": 1}])
+            return "abc1234\t1795000000\tAda\tfeat: a\ttab\n"
+        dashboard.run = fake
+        dashboard._prs.at = dashboard._repo.at = 0
+        p = self.ok("GET", "/api/dash/prs")
+        self.assertEqual(p["prs"][0]["number"], 3)
+        self.assertNotIn("extra", p["prs"][0])
+        self.state_file("bench.jsonl", json.dumps({"at": "2026-11-29T00:00:00Z", "commit": "abc", "modes": {"europe/terrain": 3.5}}) + "\nbroken\n")
+        r = self.ok("GET", "/api/dash/repo")
+        self.assertEqual(r["commits"][0], {"hash": "abc1234", "at": 1795000000, "author": "Ada", "subject": "feat: a\ttab"})
+        self.assertEqual(r["bench"], [{"at": "2026-11-29T00:00:00Z", "commit": "abc", "modes": {"europe/terrain": 3.5}}])
+
+    def test_bench_record(self):
+        log = "BENCH europe, terrain mode: GPU median 3.21 ms\nBENCH alps, political mode: GPU median 1.00 ms\nBENCH other line\n"
+        with tempfile.TemporaryDirectory() as d:
+            r = subprocess.run([sys.executable, str(HERE / "bench_record.py"), "abc1234"], input=log, text=True,
+                               env=dict(os.environ, PORTOLAN_STATE=d), capture_output=True)
+            self.assertEqual((r.returncode, r.stdout), (0, ""))
+            row = json.loads((Path(d) / "bench.jsonl").read_text())
+        self.assertEqual((row["commit"], row["modes"]), ("abc1234", {"europe/terrain": 3.21, "alps/political": 1.0}))
 
 
 class MigrationTests(unittest.TestCase):
