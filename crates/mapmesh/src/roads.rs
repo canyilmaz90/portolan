@@ -2517,7 +2517,8 @@ mod tests {
             }
         }
         let (borders, shores) = (crate::borders(&shapes), crate::shores(&shapes));
-        let bands = crate::rivers::river_bands(&rivers, &borders, &shores, 8192.0)
+        let towns: Vec<[f32; 2]> = seats.iter().map(|s| s.at).collect();
+        let bands = crate::rivers::river_bands(&rivers, &borders, &shores, Some(&heights), &towns, 8192.0)
             .into_iter()
             .filter(|b| b.points.iter().any(|p| p[0] > low[0] && p[0] < high[0] && p[1] > low[1] && p[1] < high[1]))
             .collect();

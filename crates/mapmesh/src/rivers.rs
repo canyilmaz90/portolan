@@ -6,6 +6,7 @@
 use std::collections::{BTreeMap, HashMap};
 
 use crate::build::{Mesh, Shore, strip};
+use crate::heights::HeightField;
 use crate::water::{self, Mouths, Water};
 
 /// "RIV1" read as a little-endian i32.
@@ -85,16 +86,26 @@ fn corrected(point: [f32; 2]) -> [f32; 2] {
 /// free end that stops short of the water is drawn on to its shore. An end at the water is a mouth: `MOUTH` is added
 /// to its distance, and the river runs on `RUN_IN` past it into the water, turning toward it, where the distance is
 /// negative (the shader opens the river into the water there, as one piece with it). Any other free end is a spring.
+///
+/// `custom2`, per vertex: how its width varies along it (about 0.7 to 1.4), how many times wider than its water its
+/// gravel bed is (1 where it runs in one channel), how much it wanders among islands (0 to 1), and how sharply its
+/// course bends (1 / its radius in map pixels, positive toward the first side): what the ground (`heights`, read for
+/// how steeply each river falls: `beds`) makes of it, but within a town (`towns`: the county seats, map pixels) a
+/// river runs between banks, in one channel. Without heights every river runs in one channel. `custom3`: how
+/// many of its bed's widths along it is (so the bars and threads drawn along it keep their size as it widens), how
+/// braided it would be but for the towns (its water as clear), and two zeros.
 pub fn build_rivers(
     rivers: &[River],
     borders: &[Vec<[f32; 2]>],
     shores: &[Shore],
+    heights: Option<&HeightField>,
+    towns: &[[f32; 2]],
     map_width: f32,
     tile_size: f32,
 ) -> Vec<(usize, Mesh)> {
     // Where Natural Earth's line is too coarse, a long straight stretch is given bends first (`bent`).
     let rivers: Vec<River> = rivers.iter().map(|r| River { weight: r.weight, points: bent(&r.points) }).collect();
-    strips(&rivers, borders, shores, map_width, tile_size, &mut Vec::new())
+    strips(&rivers, borders, shores, (heights, towns), map_width, tile_size, &mut Vec::new())
 }
 
 /// Where the rivers run as they are drawn (`build_rivers`), for what stands on the land to keep off them: each one's
@@ -148,10 +159,17 @@ fn meander(p: f32) -> f32 {
 }
 
 /// The rivers' bands, as `build_rivers` draws them.
-pub fn river_bands(rivers: &[River], borders: &[Vec<[f32; 2]>], shores: &[Shore], map_width: f32) -> Vec<RiverBand> {
+pub fn river_bands(
+    rivers: &[River],
+    borders: &[Vec<[f32; 2]>],
+    shores: &[Shore],
+    heights: Option<&HeightField>,
+    towns: &[[f32; 2]],
+    map_width: f32,
+) -> Vec<RiverBand> {
     let rivers: Vec<River> = rivers.iter().map(|r| River { weight: r.weight, points: bent(&r.points) }).collect();
     let mut bands = Vec::new();
-    strips(&rivers, borders, shores, map_width, 512.0, &mut bands);
+    strips(&rivers, borders, shores, (heights, towns), map_width, 512.0, &mut bands);
     bands
 }
 
@@ -162,15 +180,18 @@ const WIDTH_PER_WEIGHT: f32 = 0.12;
 const BANKS: f32 = 1.3;
 
 /// `build_rivers`, of rivers drawn as their points have them; each one's band into `bands`.
+/// `ground`: the terrain's heights, if known, and the towns (`build_rivers`).
 fn strips(
     rivers: &[River],
     borders: &[Vec<[f32; 2]>],
     shores: &[Shore],
+    (heights, towns): (Option<&HeightField>, &[[f32; 2]]),
     map_width: f32,
     tile_size: f32,
     bands: &mut Vec<RiverBand>,
 ) -> Vec<(usize, Mesh)> {
     let borders = Borders::new(borders);
+    let towns = Towns::new(towns);
     let water = Water::new(shores);
     let (rivers, mouths): (Vec<River>, Vec<Mouths>) =
         water::cut(rivers, &water).into_iter().map(|cut| (cut.river, cut.mouths)).unzip();
@@ -419,7 +440,8 @@ fn strips(
         let downstream =
             if free_end { None } else { heaviest(starting.get(&key(last))).map(|w| 0.5 * (w + weight_out)) };
 
-        let mut path = smooth(points, STEP);
+        let rounded = round_corners(points, |p| nearest_meeting(p) < 0.05);
+        let mut path = smooth(&rounded, STEP);
         path.dedup();
         unkink(&mut path);
         if path.len() < 2 {
@@ -497,6 +519,28 @@ fn strips(
             }
         }
         let ease = EASE.min(0.5 * length);
+        // What the ground makes of it (`beds`), and how sharply it bends at each point (`bends`), smoothed along the
+        // course so point bars and deep channels swell and taper cleanly into each bend.
+        let Beds { braid: braids, wander: wanders, stony, free } = beds(&path, &along, heights, &towns);
+        let raw_bends = bends(&path, &along);
+        let mut signed_bends: Vec<f32> = (0..path.len())
+            .map(|k| {
+                let v = (base + 2 * k) * 4;
+                let push = [mesh.custom[v], mesh.custom[v + 1]];
+                raw_bends[k]
+                    .map_or(0.0, |(toward, curvature)| curvature * (toward[0] * push[0] + toward[1] * push[1]).signum())
+            })
+            .collect();
+        if signed_bends.len() >= 3 {
+            signed_bends[0] = signed_bends[1];
+            let last = signed_bends.len() - 1;
+            signed_bends[last] = signed_bends[last - 1];
+        }
+        let smooth_bends = smooth_along(&signed_bends, &along, 0.35);
+        let seed = (index as f32 * 0.754_877_7).fract() * 512.0;
+        let mut vary_phase = 0.0;
+        let mut bed_phase = 0.0;
+        let mut last_half: Option<(f32, f32)> = None;
         let mut band = RiverBand {
             points: path.clone(),
             reach: Vec::with_capacity(path.len()),
@@ -547,23 +591,245 @@ fn strips(
             let tightest = (k.saturating_sub(FOLD_REACH)..=(k + FOLD_REACH).min(path.len() - 1))
                 .filter_map(|j| inner[j].map(|(_, radius)| radius))
                 .fold(f32::INFINITY, f32::min);
-            let swing = (SWING * wavelength).min(MOST_SWING).min(0.5 * tightest) * calm;
+            let mouth =
+                (if mouth_start.is_some() { s } else { JOINED }).min(if mouth_end.is_some() { e } else { JOINED });
+            // Its bed: braided where the ground makes it so, settling into one channel toward its mouth; its width
+            // swelling and narrowing along it, some widths apart (more in a braided bed, which runs between wide
+            // reaches and narrow nodes), but the same as the river it meets where they meet, and at its mouth.
+            let open = smoothstep(0.5, 3.0, mouth);
+            let braid = braids[k] * open;
+            let width = LEAST_WIDTH + WIDTH_PER_WEIGHT * weight;
+            if k > 0 {
+                vary_phase += (s - along[k - 1]) / (VARY_WAVE * width);
+            }
+            // Even through a town a river varies gently in width (its `RiverBand` tells the town the same width), while
+            // swelling more freely in the open country and on bends where point bars form.
+            let urban_vary = 0.55 + 0.45 * free[k];
+            let settle = smoothstep(0.1, 1.0, nearest_meeting(path[k])) * open;
+            let wave = 0.65 * noise1(vary_phase + seed) + 0.35 * noise1(2.2 * vary_phase + seed + 40.0);
+            let bend = smooth_bends[k];
+            let bend_swell = 0.18 * smoothstep(0.12, 0.65, bend.abs()) * settle * urban_vary;
+            let vary =
+                (1.0 + (VARY + VARY_BRAIDED * braid) * wave * settle * urban_vary + bend_swell).clamp(0.72, 1.45);
+            let bed = 1.0 + BED * braid;
+            // A braided river runs straight down its bed: its threads wander, not its course.
+            let swing = (SWING * wavelength).min(MOST_SWING).min(0.5 * tightest) * calm * (1.0 - braid);
+            let v = (base + 2 * k) * 4;
+            let push = [mesh.custom[v], mesh.custom[v + 1]];
+            let half = 0.5 * width * vary * bed;
+            if let Some((s0, h0)) = last_half {
+                bed_phase += (s - s0) / (h0 + half);
+            }
+            last_half = Some((s, half));
             for side in 0..2 {
                 mesh.custom[(base + 2 * k + side) * 4 + 2] = weight;
                 mesh.custom1.extend([from_start, from_end, phase, swing]);
+                mesh.custom2.extend([vary, bed, wanders[k] * open, bend]);
+                mesh.custom3.extend([bed_phase, stony[k], free[k], 0.0]);
             }
-            band.reach.push(BANKS * 0.5 * (LEAST_WIDTH + WIDTH_PER_WEIGHT * weight) + swing);
-            let v = (base + 2 * k) * 4;
-            band.push.push([mesh.custom[v], mesh.custom[v + 1]]);
+            band.reach.push(BANKS * half + swing);
+            band.push.push(push);
             band.phase.push(phase);
-            let mouth =
-                (if mouth_start.is_some() { s } else { JOINED }).min(if mouth_end.is_some() { e } else { JOINED });
             band.swing.push(swing * smoothstep(0.0, 1.5, mouth));
-            band.half.push(0.5 * (LEAST_WIDTH + WIDTH_PER_WEIGHT * weight));
+            band.half.push(half);
         }
         bands.push(band);
     }
     tiles.into_iter().collect()
+}
+
+/// How a river's width swells and narrows along it: how far (in its widths) between swellings, and by how much at
+/// most (a share of its width), more in a braided bed.
+const VARY_WAVE: f32 = 4.0;
+const VARY: f32 = 0.27;
+const VARY_BRAIDED: f32 = 0.16;
+/// How much wider than its water a braided river's gravel bed is: the Piave's and the Tagliamento's beds were a
+/// kilometre and more across, their threads of water a few tens of metres each (Comiti et al. 2011; Tockner et al.
+/// 2003), against some 300 metres of water in one channel.
+const BED: f32 = 2.2;
+/// How steeply a river falls, in metres a map pixel (some 3.5 km in Italy), where its bed braids: from the gravel
+/// rivers' fans on the plain (the Piave's 0.4%, Comiti et al.; the Brenta's, the Tagliamento's) to the gorges of the
+/// mountains, where a torrent runs in one narrow channel; and where it wanders among islands, between the middle Po's
+/// 0.01 to 0.03%, which meanders, and its upper course's 0.06 to 0.15% (Brenna, Bizzi and Surian 2024), as the Ticino
+/// and the Adda below their lakes do. The Arno at Florence (some 0.1%) and the Adige at Verona (0.1 to 0.15%) ran
+/// between banks in one channel with sandbanks and islands, not braided.
+const BRAID_FROM: f32 = 7.0;
+const BRAID_FULL: f32 = 13.0;
+const TORRENT_FROM: f32 = 45.0;
+const TORRENT_FULL: f32 = 90.0;
+const WANDER_FROM: f32 = 1.2;
+const WANDER_FULL: f32 = 3.5;
+/// Over how far along a river (map pixels) the heights are averaged, how far either way its fall is measured, and
+/// over how far its bed's braiding eases.
+const PROFILE: f32 = 2.0;
+const FALL_REACH: f32 = 5.0;
+/// How far about each point of its course the ground's lowest is taken as the river's (map pixels): Natural Earth's
+/// line strays onto the slopes of its valley.
+const VALLEY_FLOOR: f32 = 0.6;
+const BED_EASE: f32 = 1.5;
+/// How far either way of a point (map pixels) its bend is measured.
+const BEND_REACH: f32 = 0.55;
+
+/// Every `SAMPLE` map pixels along a river the ground is read for how it falls (whatever the spacing of its points).
+const SAMPLE: f32 = 0.25;
+
+/// The mean of `values` (one every `SAMPLE` along a river) over each one's stretch of `reach` either way.
+fn sample_mean(values: &[f32], reach: f32) -> Vec<f32> {
+    let mut sums = Vec::with_capacity(values.len() + 1);
+    sums.push(0.0f64);
+    for &v in values {
+        sums.push(sums.last().unwrap() + v as f64);
+    }
+    let r = (reach / SAMPLE).round() as usize;
+    (0..values.len())
+        .map(|i| {
+            let (lo, hi) = (i.saturating_sub(r), (i + r).min(values.len() - 1));
+            ((sums[hi + 1] - sums[lo]) / (hi + 1 - lo) as f64) as f32
+        })
+        .collect()
+}
+
+/// At each point of a river (`path`, `along` it): how braided its bed is and how much it wanders among islands (0 to
+/// 1 each; none within a town, `Towns::free`), from how steeply it falls there on the `heights` (`BRAID_FROM` and the rest), read every `SAMPLE` along
+/// it (the lowest ground within `VALLEY_FLOOR`), averaged over `PROFILE`, measured over `FALL_REACH` either way and eased over `BED_EASE`. None of either
+/// without heights.
+fn beds(path: &[[f32; 2]], along: &[f32], heights: Option<&HeightField>, towns: &Towns) -> Beds {
+    let none = || Beds {
+        braid: vec![0.0; path.len()],
+        wander: vec![0.0; path.len()],
+        stony: vec![0.0; path.len()],
+        free: path.iter().map(|&p| towns.free(p)).collect(),
+    };
+    let (Some(heights), Some(&first), Some(&last)) = (heights, along.first(), along.last()) else { return none() };
+    if last - first < 2.0 * PROFILE {
+        return none();
+    }
+    // Where along the river each sample lies, between which of its points.
+    let at = |s: f32, j: &mut usize| {
+        while *j + 2 < along.len() && along[*j + 1] < s {
+            *j += 1;
+        }
+        let t = ((s - along[*j]) / (along[*j + 1] - along[*j]).max(1e-6)).clamp(0.0, 1.0);
+        let (a, b) = (path[*j], path[*j + 1]);
+        [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
+    };
+    let count = ((last - first) / SAMPLE).ceil() as usize + 1;
+    let mut j = 0;
+    let points: Vec<[f32; 2]> = (0..count).map(|i| at((first + i as f32 * SAMPLE).min(last), &mut j)).collect();
+    let metres: Vec<f32> = points
+        .iter()
+        .map(|&p| {
+            (0..9)
+                .map(|n| {
+                    let (r, a) =
+                        if n == 0 { (0.0, 0.0) } else { (VALLEY_FLOOR, n as f32 * std::f32::consts::FRAC_PI_4) };
+                    heights.surface_at(p[0] + r * a.cos(), p[1] + r * a.sin())
+                })
+                .fold(f32::MAX, f32::min)
+        })
+        .collect();
+    let profile = sample_mean(&metres, 0.5 * PROFILE);
+    let r = (FALL_REACH / SAMPLE).round() as usize;
+    let (mut braid, mut wander) = (Vec::with_capacity(count), Vec::with_capacity(count));
+    for i in 0..count {
+        let (lo, hi) = (i.saturating_sub(r), (i + r).min(count - 1));
+        let span = (hi - lo) as f32 * SAMPLE;
+        let fall = if span < PROFILE { 0.0 } else { (profile[hi] - profile[lo]).abs() / span };
+        let torrent = smoothstep(TORRENT_FROM, TORRENT_FULL, fall);
+        let b = smoothstep(BRAID_FROM, BRAID_FULL, fall) * (1.0 - torrent);
+        braid.push(b);
+        wander.push(smoothstep(WANDER_FROM, WANDER_FULL, fall) * (1.0 - b) * (1.0 - torrent));
+    }
+    // Eased along it, then held in by the towns (after the easing, which would carry the open bed into them).
+    let stony = sample_mean(&braid, BED_EASE);
+    let free: Vec<f32> = points.iter().map(|&p| towns.free(p)).collect();
+    let braid: Vec<f32> = stony.iter().zip(&free).map(|(b, f)| b * f).collect();
+    let wander: Vec<f32> = sample_mean(&wander, BED_EASE).iter().zip(&free).map(|(w, f)| w * f).collect();
+    // Each point of the river takes the samples about it.
+    let read = |values: &[f32], s: f32| {
+        let f = ((s - first) / SAMPLE).clamp(0.0, (count - 1) as f32);
+        let i = (f.floor() as usize).min(count - 1);
+        let next = (i + 1).min(count - 1);
+        values[i] + (values[next] - values[i]) * (f - i as f32)
+    };
+    let each = |values: &[f32]| along.iter().map(|&s| read(values, s)).collect();
+    Beds { braid: each(&braid), wander: each(&wander), stony: each(&stony), free: each(&free) }
+}
+
+/// What the ground makes of a river at each of its points (`beds`): how braided its bed is, how much it wanders among
+/// islands, how braided it would be but for the towns (its water is as clear), and how free of a town it runs.
+struct Beds {
+    braid: Vec<f32>,
+    wander: Vec<f32>,
+    stony: Vec<f32>,
+    free: Vec<f32>,
+}
+
+/// How near a town (map pixels) a river runs in one channel between banks, as the walls and embankments of Florence,
+/// Verona and Turin held their rivers (the Carta della Catena's Arno, and the Adige under Verona's walls), and how far
+/// out its bed is free to braid: clear of the walled town and its watergate bridges, while letting the open valley
+/// outside the walls take its natural gravel bed.
+const CONFINED: f32 = 1.35;
+const CONFINED_FAR: f32 = 2.6;
+
+/// The towns, kept in cells of `CONFINED_FAR`, for how far a river runs from the nearest.
+struct Towns {
+    cells: HashMap<(i64, i64), Vec<[f32; 2]>>,
+}
+
+impl Towns {
+    fn new(towns: &[[f32; 2]]) -> Self {
+        let mut cells: HashMap<_, Vec<_>> = HashMap::new();
+        for &t in towns {
+            cells.entry(Self::cell(t)).or_default().push(t);
+        }
+        Self { cells }
+    }
+
+    fn cell(p: [f32; 2]) -> (i64, i64) {
+        ((p[0] / CONFINED_FAR).floor() as i64, (p[1] / CONFINED_FAR).floor() as i64)
+    }
+
+    /// How free a river is to braid at `p`: 0 within `CONFINED` of a town, 1 from `CONFINED_FAR` out.
+    fn free(&self, p: [f32; 2]) -> f32 {
+        let (cx, cy) = Self::cell(p);
+        let mut nearest = f32::INFINITY;
+        for x in cx - 1..=cx + 1 {
+            for y in cy - 1..=cy + 1 {
+                for t in self.cells.get(&(x, y)).into_iter().flatten() {
+                    nearest = nearest.min((t[0] - p[0]).hypot(t[1] - p[1]));
+                }
+            }
+        }
+        smoothstep(CONFINED, CONFINED_FAR, nearest)
+    }
+}
+
+/// At each point of a river but its ends: toward the inside of its bend, and how sharply it bends there (1 / the
+/// radius, in map pixels), measured over `BEND_REACH` either way.
+fn bends(path: &[[f32; 2]], along: &[f32]) -> Vec<Option<([f32; 2], f32)>> {
+    let (mut lo, mut hi) = (0, 0);
+    let mut out = Vec::with_capacity(path.len());
+    for (k, &s) in along.iter().enumerate() {
+        while along[lo] < s - BEND_REACH {
+            lo += 1;
+        }
+        while hi + 1 < along.len() && along[hi + 1] <= s + BEND_REACH {
+            hi += 1;
+        }
+        // At least the points either side, where they lie further apart than the reach.
+        let (a, b, c) = (path[lo.min(k.saturating_sub(1))], path[k], path[hi.max((k + 1).min(path.len() - 1))]);
+        let (u, v) = ([b[0] - a[0], b[1] - a[1]], [c[0] - b[0], c[1] - b[1]]);
+        let (lu, lv) = (u[0].hypot(u[1]), v[0].hypot(v[1]));
+        if lu < 1e-4 || lv < 1e-4 {
+            out.push(None);
+            continue;
+        }
+        let (u, v) = ([u[0] / lu, u[1] / lu], [v[0] / lv, v[1] / lv]);
+        let turn = (u[0] * v[1] - u[1] * v[0]).atan2(u[0] * v[0] + u[1] * v[1]);
+        out.push(Some(([v[0] - u[0], v[1] - u[1]], turn.abs() / (0.5 * (lu + lv)))));
+    }
+    out
 }
 
 /// A river's meanders: how far apart (map pixels per unit of stroke weight, some fifteen of its widths as drawn), at
@@ -663,8 +929,73 @@ fn unkink(path: &mut Vec<[f32; 2]>) {
     }
 }
 
+/// Averages `values` along a polyline (`along`: arc length at each point) within `reach` map pixels either way.
+fn smooth_along(values: &[f32], along: &[f32], reach: f32) -> Vec<f32> {
+    let n = values.len();
+    let (mut lo, mut hi) = (0, 0);
+    let mut out = Vec::with_capacity(n);
+    for (k, &s) in along.iter().enumerate() {
+        while along[lo] < s - reach {
+            lo += 1;
+        }
+        while hi + 1 < n && along[hi + 1] <= s + reach {
+            hi += 1;
+        }
+        let mut sum = 0.0f32;
+        let mut wsum = 0.0f32;
+        for j in lo..=hi {
+            let w = 1.0 - ((along[j] - s).abs() / reach.max(1e-4)).min(1.0);
+            let w = w * w * (3.0 - 2.0 * w) + 0.15;
+            sum += values[j] * w;
+            wsum += w;
+        }
+        out.push(if wsum > 0.0 { sum / wsum } else { values[k] });
+    }
+    out
+}
+
+/// Rounds sharp polygonal corners (kinks from Natural Earth or border joins) with a capped corner fillet: a sharp
+/// interior corner (turning more than `FILLET_TURN` radians) is replaced by two shoulder points along its legs (at
+/// most `FILLET_MAX` map pixels from the corner, so straight stretches stay on their valleys and borders), keeping
+/// endpoints and `pinned` meeting points fixed.
+const FILLET_MAX: f32 = 0.55;
+const FILLET_TURN: f32 = 0.50;
+
+fn round_corners(points: &[[f32; 2]], pinned: impl Fn([f32; 2]) -> bool) -> Vec<[f32; 2]> {
+    let n = points.len();
+    if n < 3 {
+        return points.to_vec();
+    }
+    let mut next = Vec::with_capacity(n + n / 8);
+    next.push(points[0]);
+    for i in 1..n - 1 {
+        let (a, b, c) = (points[i - 1], points[i], points[i + 1]);
+        let (u, v) = ([b[0] - a[0], b[1] - a[1]], [c[0] - b[0], c[1] - b[1]]);
+        let (lu, lv) = (u[0].hypot(u[1]), v[0].hypot(v[1]));
+        if pinned(b) || lu < 1e-4 || lv < 1e-4 {
+            next.push(b);
+            continue;
+        }
+        let cos = ((u[0] * v[0] + u[1] * v[1]) / (lu * lv)).clamp(-1.0, 1.0);
+        let turn = cos.acos();
+        if turn <= FILLET_TURN {
+            next.push(b);
+            continue;
+        }
+        let share = 0.34 * smoothstep(FILLET_TURN, 1.35, turn);
+        let du = (lu * share).min(FILLET_MAX);
+        let dv = (lv * share).min(FILLET_MAX);
+        let p1 = [b[0] - u[0] * (du / lu), b[1] - u[1] * (du / lu)];
+        let p2 = [b[0] + v[0] * (dv / lv), b[1] + v[1] * (dv / lv)];
+        next.push(p1);
+        next.push(p2);
+    }
+    next.push(points[n - 1]);
+    next
+}
+
 /// How many vertices either way a bend's radius holds a vertex in; and the push in map pixels that stands for none.
-const FOLD_REACH: usize = 3;
+const FOLD_REACH: usize = 4;
 const UNFOLDED: f32 = 1.0e4;
 
 /// At each vertex of `path` that turns: toward the inside of the turn, and the radius of the bend there (how far a
@@ -692,7 +1023,7 @@ fn folds(path: &[[f32; 2]]) -> Vec<Option<([f32; 2], f32)>> {
 /// How far a vertex of a river may be pushed out at a turn, in half widths.
 const MOST_STRETCH: f32 = 1.25;
 /// How many times a river's points are relaxed toward their neighbours before it's smoothed.
-const RELAXING: usize = 4;
+const RELAXING: usize = 6;
 
 /// `points` with each but its ends relaxed toward its neighbours, `RELAXING` times: the zigzags of a line drawn for a
 /// smaller scale smoothed out, its bends kept.
@@ -1000,12 +1331,12 @@ const MOUTH: f32 = 2.0e4;
 const EASE: f32 = 4.0;
 
 /// The longest stretch of a smoothed river, in map pixels (a pixel is some 5 km; the closest zoom shows about 15
-/// across the screen).
-const STEP: f32 = 0.3;
+/// across the screen). Fine enough that close-up bends curve smoothly without polygonal kinks.
+const STEP: f32 = 0.22;
 /// The turn (radians) at which a stretch is cut into pieces `STEP` long; gentler turns are cut more coarsely.
-const FULL_TURN: f32 = 1.0;
+const FULL_TURN: f32 = 0.85;
 /// The most pieces one stretch between points is cut into.
-const MOST_PIECES: usize = 16;
+const MOST_PIECES: usize = 20;
 
 /// A centripetal Catmull-Rom curve through `points`, cut into stretches of at most `step` where it turns sharply (it
 /// passes through every point, and never loops or overshoots where the points are unevenly spaced).
@@ -1081,11 +1412,11 @@ mod tests {
         assert_eq!(rivers[0], River { weight: 0.5, points: vec![[10.0, 10.0], [20.0, 10.0], [20.0, 30.0]] });
         assert_eq!(rivers[1].points, vec![[1000.0, 2.0], [1025.0, 2.0]]);
 
-        let tiles = strips(&rivers, &[], &[], 2048.0, 512.0, &mut Vec::new());
+        let tiles = strips(&rivers, &[], &[], (None, &[]), 2048.0, 512.0, &mut Vec::new());
         assert_eq!(tiles.iter().map(|(i, _)| *i).collect::<Vec<_>>(), [0, 1]);
         let mesh = &tiles[0].1;
         // A pair of vertices per point of the smoothed river, two triangles per stretch between points.
-        let points = smooth(&relax(&rivers[0].points), STEP).len();
+        let points = smooth(&round_corners(&relax(&rivers[0].points), |_| false), STEP).len();
         assert_eq!(mesh.positions.len(), 2 * points);
         assert_eq!(mesh.indices.len(), 6 * (points - 1));
         assert_eq!(mesh.custom1.len(), 4 * mesh.positions.len());
@@ -1139,7 +1470,7 @@ mod tests {
             points: vec![[10.0, 0.0], [20.0, 0.0], [20.0, 10.0], [10.0, 10.0], [10.0, 0.0]],
             water_right: true,
         }];
-        let mesh = &strips(&rivers, &[], &shores, 2048.0, 512.0, &mut Vec::new())[0].1;
+        let mesh = &strips(&rivers, &[], &shores, (None, &[]), 2048.0, 512.0, &mut Vec::new())[0].1;
         let n = mesh.positions.len();
         let along: Vec<[f32; 2]> = mesh.custom1.chunks(4).map(|c| [c[0], c[1]]).collect();
         // A spring at its start; at its end a mouth, `RUN_IN` past the shore, in the lake.
@@ -1160,7 +1491,7 @@ mod tests {
             (2000, &[[200, 400], [200, 800]]),
         ]);
         let rivers = parse_rivers(&bytes).unwrap();
-        let mesh = &strips(&rivers, &[], &[], 2048.0, 512.0, &mut Vec::new())[0].1;
+        let mesh = &strips(&rivers, &[], &[], (None, &[]), 2048.0, 512.0, &mut Vec::new())[0].1;
         let along: Vec<[f32; 2]> = mesh.custom1.chunks(4).map(|c| [c[0], c[1]]).collect();
         let swing: Vec<f32> = mesh.custom1.chunks(4).map(|c| c[3]).collect();
         let weight: Vec<f32> = mesh.custom.chunks(4).map(|c| c[2]).collect();
@@ -1238,5 +1569,82 @@ mod tests {
         assert!(curve.iter().all(|p| p[0] > -0.05 && p[0] < 3.05 && p[1] > -0.1 && p[1] < 1.25));
         // Two points stay a straight line.
         assert_eq!(smooth(&points[..2], 0.2), points[..2].to_vec());
+    }
+
+    /// A field of `width` x 64 cells a map pixel each, its height at each column `fall(x)` metres.
+    fn ground(width: usize, fall: impl Fn(f32) -> f32) -> HeightField {
+        let metres = (0..64).flat_map(|_| (0..width).map(|x| fall(x as f32 + 0.5) as i16)).collect();
+        HeightField { width, height: 64, cell: 1.0, metres }
+    }
+
+    #[test]
+    fn a_river_braids_where_it_falls_steeply_and_runs_in_one_channel_on_the_plain() {
+        let river = River { weight: 0.3, points: vec![[2.0, 32.0], [20.0, 32.3], [40.0, 31.8], [62.0, 32.0]] };
+        let built = |field: Option<&HeightField>| {
+            let mut bands = Vec::new();
+            let tiles = strips(std::slice::from_ref(&river), &[], &[], (field, &[]), 2048.0, 512.0, &mut bands);
+            (tiles[0].1.custom2.clone(), bands.remove(0))
+        };
+        // Some 0.5% (17 metres a map pixel), as the Piave falls across its fan: a gravel bed BED times wider than its
+        // water again, braided, away from its ends.
+        let (c, band) = built(Some(&ground(64, |x| 1200.0 - 17.0 * x)));
+        let n = c.len() / 4;
+        let middle = &c[4 * (n / 2)..4 * (n / 2) + 4];
+        assert!((middle[1] - (1.0 + BED)).abs() < 0.05, "{middle:?}");
+        assert_eq!(middle[2], 0.0, "a braided bed has no islands of its own");
+        // The towns keep off the whole bed: its half width is the water's times its swelling and its bed.
+        let k = band.points.len() / 2;
+        let width = LEAST_WIDTH + WIDTH_PER_WEIGHT * 0.3;
+        let at = &c[8 * k..8 * k + 4];
+        assert!((band.half[k] - 0.5 * width * at[0] * at[1]).abs() < 1e-5);
+        assert_eq!(band.swing[k], 0.0, "a braided river runs straight down its bed");
+        // The middle Po's 0.02% (0.7 metres a map pixel): one channel, no islands; the upper Po's 0.1%: islands.
+        let (flat, _) = built(Some(&ground(64, |x| 100.0 - 0.7 * x)));
+        assert!(flat.chunks(4).all(|v| v[1] == 1.0 && v[2] < 0.01), "{:?}", &flat[..8]);
+        let (upper, _) = built(Some(&ground(64, |x| 400.0 - 4.0 * x)));
+        let middle = &upper[4 * (n / 2)..4 * (n / 2) + 4];
+        assert!(middle[1] < 1.05 && middle[2] > 0.9, "{middle:?}");
+        // No heights, no beds; and the width swells and narrows along it, never by more than a third.
+        let (none, _) = built(None);
+        assert!(none.chunks(4).all(|v| v[1] == 1.0 && v[2] == 0.0));
+        let (least, most) = none.chunks(4).fold((f32::MAX, f32::MIN), |(a, b), v| (a.min(v[0]), b.max(v[0])));
+        assert!(least > 0.65 && most < 1.35 && most - least > 0.1, "{least} {most}");
+    }
+
+    #[test]
+    fn a_bend_is_told_toward_its_inside() {
+        // A quarter circle of radius 5 turning from +x toward +y: its inside is toward its centre at (0, 5).
+        let points: Vec<[f32; 2]> = (0..=12)
+            .map(|i| (i as f32 / 12.0) * std::f32::consts::FRAC_PI_2)
+            .map(|a| [5.0 * a.sin(), 5.0 - 5.0 * a.cos()])
+            .collect();
+        let river = River { weight: 0.3, points };
+        let tiles = strips(std::slice::from_ref(&river), &[], &[], (None, &[]), 2048.0, 512.0, &mut Vec::new());
+        let mesh = &tiles[0].1;
+        let n = mesh.positions.len() / 2;
+        let pad = (n / 8).max(3);
+        for k in pad..n - pad {
+            let (push, bend) = ([mesh.custom[8 * k], mesh.custom[8 * k + 1]], mesh.custom2[8 * k + 3]);
+            let p = mesh.positions[2 * k];
+            let side = (push[0] * -p[0] + push[1] * (5.0 - p[2])).signum();
+            // Relaxing pulls the curve in a little: its radius is about 5 still.
+            assert!(bend * side > 0.15 && bend * side < 0.35, "{k}: {bend} {side}");
+        }
+    }
+
+    #[test]
+    fn sharp_corners_are_rounded_without_drifting_straight_legs() {
+        let elbow = [[0.0, 0.0], [4.0, 0.0], [4.0, 4.0]];
+        let rounded = round_corners(&elbow, |_| false);
+        let curve = smooth(&rounded, STEP);
+        // The straight legs away from the elbow stay close to y = 0 and x = 4.
+        assert!(curve.iter().filter(|p| p[0] < 2.5).all(|p| p[1].abs() < 0.2));
+        assert!(curve.iter().filter(|p| p[1] > 1.5).all(|p| (p[0] - 4.0).abs() < 0.2));
+        // Every turn along the smoothed curve is gentle (no polygonal kinks).
+        for w in curve.windows(3) {
+            let (u, v) = ([w[1][0] - w[0][0], w[1][1] - w[0][1]], [w[2][0] - w[1][0], w[2][1] - w[1][1]]);
+            let cos = (u[0] * v[0] + u[1] * v[1]) / (u[0].hypot(u[1]) * v[0].hypot(v[1])).max(1e-9);
+            assert!(cos.clamp(-1.0, 1.0).acos() < 0.35, "{w:?}");
+        }
     }
 }

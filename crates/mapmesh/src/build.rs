@@ -17,6 +17,12 @@ pub struct Mesh {
     /// Rivers, four per vertex: how far along the river it is from either end, and its meanders' phase and swing
     /// (`build_rivers`).
     pub custom1: Vec<f32>,
+    /// Rivers, four per vertex: how its width varies, how much wider its gravel bed is than its water, how much it
+    /// wanders among islands, and how sharply it bends (`build_rivers`).
+    pub custom2: Vec<f32>,
+    /// Rivers, four per vertex: how many of its bed's widths along it is, how braided it would be but for the towns,
+    /// and 0, 0 (`build_rivers`).
+    pub custom3: Vec<f32>,
     pub indices: Vec<u32>,
 }
 
