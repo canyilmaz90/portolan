@@ -364,7 +364,7 @@ for (let level = DETAIL_LEVELS.length - 1; level >= 0; level--) {
   const detail = DETAIL_LEVELS[level]!.name;
   const { lakeKm2, riverRank } = INLAND[detail];
   const simplified = await mapshaper.applyCommands(
-    `-i in.json -filter target=lakes "km2 >= ${lakeKm2}" -filter target=rivers "rank <= ${riverRank}" ` +
+    `-i in.json -filter target=lakes "km2 >= ${lakeKm2} || (${lakeKm2 === MIN_LAKE_KM2} && typeof authored != 'undefined' && authored)" -filter target=rivers "rank <= ${riverRank}" ` +
       `-simplify planar interval=${intervalFor(level)} keep-shapes -o format=topojson no-quantization ${LAYERS} out.json`,
     { "in.json": source },
   );

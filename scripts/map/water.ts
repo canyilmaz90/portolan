@@ -2,7 +2,8 @@
 // water (Michigan's 250,057 km² include its share of the Great Lakes), so lakes are drawn on top of the regions
 // rather than cut out of them, and region areas subtract them (build.ts). Dam reservoirs are left out, apart from
 // natural lakes a dam has only raised (data/map/lakes.json), and their rivers run where the reservoir is now;
-// lakes that have shrunk since (the Aral Sea, Lake Chad) take their historic extent.
+// lakes that have shrunk since (the Aral Sea, Lake Chad) take their historic extent; lakes missing from those sources
+// are hand-kept in data/map/lakes.json with their historical evidence.
 
 import type { Feature, FeatureCollection, LineString, MultiLineString, MultiPolygon, Polygon, Position } from "geojson";
 import mapshaper from "mapshaper";
@@ -30,10 +31,16 @@ export interface LakeRules {
    * the lake holding `at` (lon, lat) is left out, and its river runs on where it ran before the dam.
    */
   reservoirs: { name: string; at: [number, number] }[];
-  /** Display names by source name. */
+  /** Display names by source name, or by `ne_id:<id>` where only one source feature is mislabeled. */
   rename: Record<string, string>;
+  /** Display names of lakes whose Natural Earth outline is too coarse (a few ruled sides): drawn rounded at the finest detail. */
+  smooth?: string[];
   /** Source names of lakes to leave out: parts of a bigger lake that Natural Earth also has on their own. */
   ignore: string[];
+  /** Lakes absent from the modern sources, drawn from the named historical evidence, with their surface where known. */
+  /** Rivers Natural Earth draws that did not run in 1490, erased inside each ring (Fucino had no outlet before Claudius's tunnel was reopened in 1855). */
+  noRivers?: { name: string; source: string; ring: [number, number][] }[];
+  historic: { name: string; source: string; surfaceMetres?: number; ring: [number, number][] }[];
 }
 
 export interface LakeProps {
@@ -41,6 +48,8 @@ export interface LakeProps {
   /** "" when the source has none. */
   name: string;
   km2: number;
+  /** A hand-kept lake stays at the finest detail even when it is below the general 50 km² cutoff. */
+  authored?: boolean;
 }
 
 export interface RiverProps {
@@ -87,7 +96,7 @@ const insideAny = (lake: Feature<Shape>, others: Feature<Shape>[]) => {
 /** A name that says the lake is a dam's: "Presa Miguel Hidalgo", "Koka Reservoir". */
 const RESERVOIR_NAME = /\b(reservoir|presa|embalse|barrage|vodokhranilishche)\b/i;
 
-/** The lakes to draw, before cutting to land: historic extents first, then Natural Earth's lakes, then the extra European and North American ones. */
+/** The lakes to draw, before cutting to land: historic extents first, then Natural Earth's lakes, the extra European and North American ones, and the hand-kept outlines. */
 async function sourceLakes(rules: LakeRules): Promise<Feature<Shape, LakeProps>[]> {
   const isLake = (f: Feature<Shape, SourceProps>) => {
     const name = f.properties.name ?? "";
@@ -106,11 +115,18 @@ async function sourceLakes(rules: LakeRules): Promise<Feature<Shape, LakeProps>[
     ...(await read<Shape>(LAKES_EUROPE, "name,name_en,featurecla,ne_id")),
     ...(await read<Shape>(LAKES_NORTH_AMERICA, "name,featurecla,ne_id")),
   ].filter((f) => isLake(f) && !insideAny(f, kept));
-  return [...kept, ...extra].map((f) => {
+  const modern = [...kept, ...extra].map((f): Feature<Shape, LakeProps> => {
     const source = f.properties.name ?? "";
-    const name = rules.rename[source] ?? lakeName(source, f.properties.name_en ?? "");
+    const neId = f.properties.ne_id === undefined || f.properties.ne_id === null ? "" : `ne_id:${f.properties.ne_id}`;
+    const name = rules.rename[neId] ?? rules.rename[source] ?? lakeName(source, f.properties.name_en ?? "");
     return { type: "Feature", properties: { id: "", name, km2: 0 }, geometry: f.geometry };
   });
+  const authored = rules.historic.map((lake): Feature<Shape, LakeProps> => ({
+    type: "Feature",
+    properties: { id: "", name: lake.name, km2: 0, authored: true },
+    geometry: { type: "Polygon", coordinates: [[...lake.ring, lake.ring[0]!]] },
+  }));
+  return [...modern, ...authored];
 }
 
 /** Canals, dug long after 1000 AD, including those Natural Earth files as rivers; the Casiquiare "canal" is a natural river. */
@@ -152,22 +168,26 @@ async function sourceRivers(): Promise<Feature<Line, RiverProps>[]> {
 }
 
 /**
- * Lakes cut to the land and at least MIN_LAKE_KM2, with ids (from the name, else the order), and rivers cut to
- * the land, minus the lakes they run through.
+ * Lakes cut to the land (at least MIN_LAKE_KM2 unless hand-kept), with ids (from the name, else the order), and
+ * rivers cut to the land, minus the lakes they run through.
  */
 export async function inlandWaters(
   land: FeatureCollection<Shape, { id: string }>,
   rules: LakeRules,
 ): Promise<{ lakes: FeatureCollection<Shape, LakeProps>; rivers: FeatureCollection<Line, RiverProps> }> {
   const out = await mapshaper.applyCommands(
-    "-i land.json lakes.json rivers.json combine-files -dissolve2 target=land " +
-      `-clip land target=lakes -each target=lakes "km2=Math.round(this.area / 1e6)" -filter target=lakes "km2 >= ${MIN_LAKE_KM2}" ` +
-      "-clip land target=rivers -erase lakes target=rivers -dissolve name,rank,w target=rivers " +
+    "-i land.json lakes.json rivers.json nowhere.json combine-files -dissolve2 target=land " +
+      `-clip land target=lakes -each target=lakes "km2=Math.round(this.area / 1e6)" -filter target=lakes "km2 >= ${MIN_LAKE_KM2} || (typeof authored != 'undefined' && authored)" ` +
+      "-clip land target=rivers -erase lakes target=rivers -erase nowhere target=rivers -dissolve name,rank,w target=rivers " +
       "-o format=geojson target=lakes lakes.json -o format=geojson target=rivers rivers.json",
     {
       "land.json": land,
       "lakes.json": { type: "FeatureCollection", features: await sourceLakes(rules) },
       "rivers.json": { type: "FeatureCollection", features: await sourceRivers() },
+      "nowhere.json": {
+        type: "FeatureCollection",
+        features: (rules.noRivers ?? []).map((r): Feature<Polygon> => ({ type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [[...r.ring, r.ring[0]!]] } })),
+      },
     },
   );
   const lakes = JSON.parse(String(out["lakes.json"])) as FeatureCollection<Shape, LakeProps>;

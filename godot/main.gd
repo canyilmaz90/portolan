@@ -889,6 +889,10 @@ func _bench(dir: String, views_only: bool) -> void:
 		["hongze", map.project(118.6, 33.2), 40.0],
 		["anqing", map.project(116.8, 30.3), 30.0],
 		["pearl", map.project(113.4, 22.9), 40.0],
+		# Italian lakes of 1490: the Fucine and Bientina drained in the nineteenth century, and Bolsena.
+		["fucino", map.project(13.54, 41.99), 18.0],
+		["bientina", map.project(10.665, 43.754), 12.0],
+		["bolsena", map.project(11.93, 42.60), 15.0],
 		# Bands on winding borders: Wallachia's with Transylvania and Moldavia, and its corner by the Iron Gates; where
 		# Venice, Milan and the Empire's subjects meet in the mountains by Brescia; the Swiss among the Empire's subjects.
 		["buzau", map.project(26.4, 45.5), 25.0],
