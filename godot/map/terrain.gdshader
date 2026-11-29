@@ -137,14 +137,28 @@ void fragment() {
 	float hx = ground_metres(map_xz + vec2(e, 0.0), lod) - ground_metres(map_xz - vec2(e, 0.0), lod);
 	float hz = ground_metres(map_xz + vec2(0.0, e), lod) - ground_metres(map_xz - vec2(0.0, e), lod);
 	float metres = ground_metres(map_xz, lod);
-	float grade = length(vec2(hx, hz)) / (2.0 * e);
-	float rough = clamp(grade / 250.0, 0.0, 1.0);
 	vec4 fine = noise4(map_xz, 24.0);
+	vec4 c = texture(cover, uv);
+	vec4 broad = noise4(map_xz, 1.5);
+	// Rock and gullies belong on truly steep, high, open mountains — never on flats, ordinary rolling hills,
+	// farmland (crops c.b), or wooded hills (c.r). The true slope is in metres of rise per metre of ground
+	// (Miller's east/south pixel scale); because the heights are smoothed over ~5 km, high alpine ridges
+	// already show steep relief from a 5 km grade of 0.025..0.07, while low hills (< 550 m) need cliff-steep
+	// grades (>= 0.15).
+	float lat = abs(latitude(map_xz.y));
+	float px_east = max(4892.0 * cos(radians(lat)), 489.0);
+	float px_south = max(4892.0 * cos(radians(0.8 * lat)), 489.0);
+	float true_grade = length(vec2(hx / px_east, hz / px_south)) / (2.0 * e);
+	float open_land = 1.0 - smoothstep(0.22, 0.52, c.r + 2.2 * c.b + 0.08 * (broad.a - 0.5));
+	float alpine = smoothstep(550.0, 1250.0, metres);
+	float min_grade = mix(0.15, 0.025, alpine);
+	float full_grade = mix(0.24, 0.070, alpine);
+	float mountain = smoothstep(min_grade, full_grade, true_grade) * open_land;
 	// Gullies finer than the heights, running downhill as water cuts them, in two octaves; each also tells how deep
 	// in a gully the point lies (snow lingers there, rock shows on the ridges between).
 	float fine_shown = 1.0 - smoothstep(0.035, 0.14, footprint);
 	float gully = 0.0;
-	float steep = smoothstep(0.3, 0.85, rough) * (0.5 + fine.b);
+	float steep = mountain * (0.5 + fine.b);
 	if (fine_shown * steep > 0.01) {
 		vec2 slope = vec2(hx, hz) / (2.0 * e);
 		for (int o = 0; o < 2; o++) {
@@ -170,9 +184,7 @@ void fragment() {
 	// shared with the towns' ground); its grain up close.
 	vec3 base = land_color(map_xz, footprint);
 	float grey = land_grey(uv);
-	vec4 c = texture(cover, uv);
 	float bare = 1.0 - c.a;
-	vec4 broad = noise4(map_xz, 1.5);
 	float grain_shown = 1.0 - smoothstep(0.012, 0.035, footprint);
 	if (grain_shown > 0.0) {
 		base *= mix(vec3(1.0), grain(map_xz, clamp(0.3 * bare + 0.4 * (fine.a - 0.3), 0.0, 1.0)), 0.6 * grain_shown);
@@ -180,7 +192,6 @@ void fragment() {
 	// Sand ripples where the land is bare, up close.
 	base *= 1.0 + 0.08 * bare * (noise4(map_xz * vec2(1.0, 3.0), 30.0).r - 0.5) * (1.0 - smoothstep(0.03, 0.08, footprint));
 
-	float lat = abs(latitude(map_xz.y));
 	// How fast the raw heights rise a few km inland (metres per km, as haven_of tells rocky coasts from low ones).
 	// The heights ease up from the water over two map pixels, so sample 0.5 to 1.5 map pixels inland.
 	float shore_detail = 1.0 - smoothstep(0.03, 0.12, footprint);
@@ -204,10 +215,11 @@ void fragment() {
 	float shore_w = d + 0.08 * (broad.g - 0.5) + 0.05 * (fine.g - 0.5);
 	float shore_rock = (1.0 - smoothstep(0.04, 0.22, shore_w)) * smoothstep(9.0, 25.0, rise_per_km) * shore_detail;
 
-	// Rock on steep slopes, in strata; scree a little below; coastal rock where steep ground meets the sea.
+	// Rock on steep, high, open mountain slopes, in strata; scree a little below; coastal rock where steep ground
+	// meets the sea. Gated by `mountain` so ordinary hills, woods and farmland never turn grey.
 	float slope = 1.0 - n.y;
 	float rocky = max(
-		smoothstep(0.32, 0.62, slope + 0.2 * (fine.r - 0.5) + 0.25 * gully) * (1.0 - 0.6 * c.r),
+		smoothstep(0.32, 0.62, slope + 0.2 * (fine.r - 0.5) + 0.25 * gully) * mountain,
 		shore_rock * (0.45 + 0.55 * fine.r)
 	);
 	vec3 rock = mix(rock_dark, rock_light, 0.25 + 0.6 * fine.r * fine.g);
