@@ -203,7 +203,8 @@ func set_ground(terrain: Terrain) -> void:
 	for kind in ["lines", "bands", "band_colors", "rivers"]:
 		_materials[kind].set_shader_parameter("relief_map", terrain.relief_texture)
 		_materials[kind].set_shader_parameter("map_size", Vector2(width, height))
-	_materials.rivers.set_shader_parameter("noise_map", terrain.noise_texture)
+	for kind in ["bands", "band_colors", "rivers"]:
+		_materials[kind].set_shader_parameter("noise_map", terrain.noise_texture)
 	_materials.rivers.set_shader_parameter("depth_map", terrain.depth_texture)
 	for kind in ["bands", "band_colors", "rivers"]:
 		terrain.share_coast(_materials[kind])
