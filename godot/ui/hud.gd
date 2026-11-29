@@ -4,9 +4,10 @@ extends Control
 ## pane, whose tabs (overview, government, economy, military, production, diplomacy, faith and culture) run down
 ## beneath the banner. On the right, a pane for what's picked on the map: a province and its counties, another nation,
 ## an army or a war. In the top right corner the astrolabe keeps the time; in the bottom right corner a medallion
-## unfolds the map's modes, and in the bottom left one opens the game's menu. News comes as slips at the foot of the
-## screen. Everything clickable is a medallion or tile with a symbol, named on hover (ui/tips.gd; on a phone, by a
-## long press).
+## unfolds the map's modes, and in the bottom left one opens the game's menu. News comes as parchment slips at the foot
+## of the screen, but only what touches the player's realm and its known world (its allies, its enemies and the realms
+## along its borders); what happens beyond them is tallied on a slip there and kept in the ledger it opens.
+## Everything clickable is a medallion or tile with a symbol, named on hover (ui/tips.gd; on a phone, by a long press).
 ##
 ## It shows what main.gd hands it and says what was pressed or ordered; it holds no game state. `check` says why an
 ## order can't be given now ("" if it can), so medallions grey out with the reason.
@@ -39,9 +40,12 @@ const MENU_SIZE := 52.0
 ## The least time between refreshing the realm's pane as days pass (ms).
 const REFRESH_MS := 2000
 const MARGIN := 12.0
-## News slips kept, and how long each shows (seconds).
-const NEWS_LINES := 5
-const NEWS_SECONDS := 14.0
+## News slips kept, how long each shows (seconds), and the width of their column at the foot of the screen.
+const NEWS_LINES := 3
+const NEWS_SECONDS := 18.0
+const NEWS_WIDTH := 520.0
+## How many tidings the ledger keeps (the oldest fall away).
+const LEDGER_MAX := 300
 ## The map's modes in WorldMap.Mode's order: name, key, symbol, what it shows.
 const MODES := [
 	["Terrain", "1", "mountains", "The land as it lies, with each realm's border in its colors"],
@@ -101,6 +105,20 @@ var _mode := 0
 var _mode_button: TextureButton
 var _mode_row := HBoxContainer.new()
 var _news := VBoxContainer.new()
+## The ledger's tally at the foot of the screen, and the sheet it opens.
+var _ledger_slip: Slip
+var _ledger_count: Label
+var _ledger_sheet: Sheet
+var _ledger_list: VBoxContainer
+## What happened beyond the player's realm and its known world, newest first: {date, text, icon, nation}.
+var _ledger: Array[Dictionary] = []
+## How many tidings came since the ledger was last opened, and whether its sheet needs drawing again.
+var _ledger_new := 0
+var _ledger_dirty := false
+## When the ledger's sheet was last written, so a stream of tidings doesn't rebuild it every frame.
+var _ledger_at := 0
+## Whether the game is paused: news doesn't fade while it is, so it can be read.
+var _paused := true
 var _dev: Label
 var _offer: Sheet
 var _popups: Array[PopupMenu] = []
@@ -188,11 +206,26 @@ func _ready() -> void:
 	_dev.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_dev)
 
-	_news.add_theme_constant_override("separation", 4)
+	_news.add_theme_constant_override("separation", 6)
 	_news.alignment = BoxContainer.ALIGNMENT_END
 	_news.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_news.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	add_child(_news)
+
+	# The ledger's tally: a slip at the foot, its scroll medallion opening what happened beyond the known world.
+	_ledger_slip = Slip.new()
+	_ledger_slip.visible = false
+	var tally := HBoxContainer.new()
+	tally.add_theme_constant_override("separation", 8)
+	var open := Style.medallion("scroll-quill", "The wider world: what happened beyond your realm", 30)
+	open.pressed.connect(_toggle_ledger)
+	tally.add_child(open)
+	_ledger_count = Style.label("", "body", 15)
+	_ledger_count.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_ledger_count.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tally.add_child(_ledger_count)
+	_ledger_slip.add_child(tally)
+	add_child(_ledger_slip)
 
 	set_mode(WorldMap.Mode.TERRAIN)
 	_lay_out()
@@ -231,12 +264,32 @@ func _process(_delta: float) -> void:
 		_side.size = side.size
 	if _realm.size != Vector2(PANE_WIDTH, tall):
 		_realm.size = Vector2(PANE_WIDTH, tall)
-	# The news stands at the foot of the screen, right of the realm's pane when it's open.
+	# The news stands at the foot of the screen, right of the realm's pane when it's open, with the ledger's tally
+	# beneath it and the ledger's sheet unrolled above.
 	var left := MARGIN + EMBLEM.x + 8.0 + (PANE_WIDTH + MARGIN if _realm.visible else 0.0)
-	_news.position = Vector2(left, screen.y - MARGIN - _news.get_combined_minimum_size().y)
-	_news.size.x = 520.0
+	var foot := screen.y - MARGIN
+	if _ledger_slip.visible:
+		_ledger_slip.size = Vector2(NEWS_WIDTH, _ledger_slip.get_combined_minimum_size().y)
+		_ledger_slip.position = Vector2(left, foot - _ledger_slip.size.y)
+		foot -= _ledger_slip.size.y + 6.0
+	_news.position = Vector2(left, foot - _news.get_combined_minimum_size().y)
+	_news.size.x = NEWS_WIDTH
+	# The ledger, unrolled, takes the news' place: the slips wait behind it.
+	_news.visible = not ledger_open()
+	if _ledger_sheet:
+		if _ledger_dirty and Time.get_ticks_msec() - _ledger_at > 400:
+			_fill_ledger()
+		if _ledger_sheet.visible:
+			var unrolled := minf(540.0, screen.y - MARGIN * 2.0 - 120.0)
+			_ledger_sheet.size = Vector2(520, unrolled)
+			_ledger_sheet.position = Vector2(left, foot - unrolled - 8.0)
 	var now := Time.get_ticks_msec() / 1000.0
 	for line in _news.get_children():
+		# Paused, the news waits to be read: it keeps the time it has left.
+		if _paused:
+			line.modulate.a = 1.0
+			line.set_meta("at", now)
+			continue
 		var age: float = now - line.get_meta("at")
 		line.modulate.a = clampf((NEWS_SECONDS - age) / 3.0, 0.0, 1.0)
 		if age > NEWS_SECONDS:
@@ -273,31 +326,163 @@ func refresh() -> void:
 		_show_realm(info)
 
 
-## A slip of news at the foot of the screen, fading after a while: SimHost.take_messages' {text, icon, nation}, or text.
+## A tiding of the day: a parchment slip at the foot of the screen if it touches the player's realm or known world
+## (fading after a while), else an entry in the ledger. Takes SimHost.take_messages' {text, icon, nation, near}, or text.
 func add_news(item) -> void:
 	var news: Dictionary = item if item is Dictionary else {"text": str(item), "icon": "", "nation": 0}
-	var line := PanelContainer.new()
-	line.add_theme_stylebox_override("panel", Style.slip())
-	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	line.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	if not news.get("near", true):
+		_add_to_ledger(news)
+		return
+	var slip := Slip.new()
+	slip.set_tear(float(absi(news.text.hash() % 997)) / 97.0)
+	slip.size_flags_horizontal = Control.SIZE_FILL
+	var banner: int = news.get("nation", 0)
+	var symbol: String = news.get("icon", "")
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
-	if news.nation:
-		row.add_child(Banners.rect(news.nation, 20))
-	if news.icon != "":
-		row.add_child(Style.icon(news.icon, 20, Style.RUBRIC))
-	var text := Style.label(news.text, "body", 17)
+	if banner:
+		row.add_child(Banners.rect(banner, 24))
+	if symbol != "":
+		row.add_child(Style.icon(symbol, 20, Style.RUBRIC))
+	var parts := _tidings(news.text)
+	if parts[0] != "":
+		var day := Style.label(parts[0], "date", 15)
+		day.add_theme_color_override("font_color", Style.INK_SOFT)
+		day.custom_minimum_size.x = 74
+		day.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		day.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(day)
+	var text := Style.label(parts[1], "body", 17)
+	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	text.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(text)
-	line.add_child(row)
-	line.set_meta("at", Time.get_ticks_msec() / 1000.0)
-	_news.add_child(line)
+	slip.add_child(row)
+	slip.set_meta("at", Time.get_ticks_msec() / 1000.0)
+	_news.add_child(slip)
 	while _news.get_child_count() > NEWS_LINES:
 		var oldest := _news.get_child(0)
 		_news.remove_child(oldest)
 		oldest.queue_free()
 
 
+## A line of news as its date and its words ("2 Jan 1490: Florence and Milan ally" -> the date, "Florence and Milan
+## ally"); a line with no date ("Saved: ...") keeps all its words.
+func _tidings(text: String) -> Array:
+	var at := text.find(": ")
+	if at > 0 and text.substr(0, at).right(4).is_valid_int():
+		return [text.substr(0, at), text.substr(at + 2)]
+	return ["", text]
+
+
+## Files a tiding that happened beyond the player's realm and its known world in the ledger, and tallies it on the
+## slip at the foot of the screen.
+func _add_to_ledger(news: Dictionary) -> void:
+	var parts := _tidings(news.text)
+	_ledger.push_front({"date": parts[0], "text": parts[1], "icon": news.get("icon", ""), "nation": news.get("nation", 0)})
+	if _ledger.size() > LEDGER_MAX:
+		_ledger.resize(LEDGER_MAX)
+	_ledger_new += 1
+	_ledger_slip.visible = true
+	_set_ledger_count()
+	if _ledger_sheet and _ledger_sheet.visible:
+		_ledger_dirty = true
+
+
+func _set_ledger_count() -> void:
+	var count := _ledger.size()
+	var words := "%d %s" % [count, "tiding" if count == 1 else "tidings"]
+	if _ledger_new:
+		words += " · %d new" % _ledger_new
+	_ledger_count.text = words
+
+
+## Whether the ledger's sheet is open (Escape closes it).
+func ledger_open() -> bool:
+	return _ledger_sheet != null and _ledger_sheet.visible
+
+
+func close_ledger() -> void:
+	if _ledger_sheet:
+		_ledger_sheet.visible = false
+
+
+## Opens the ledger's sheet if it's closed (the tools' screenshots open it).
+func open_ledger() -> void:
+	if not ledger_open():
+		_toggle_ledger()
+
+
+func _toggle_ledger() -> void:
+	if ledger_open():
+		close_ledger()
+		return
+	_build_ledger()
+	_ledger_sheet.visible = true
+	_ledger_new = 0
+	_set_ledger_count()
+	_process(0.0)
+
+
+## Unrolls the ledger: a sheet headed as the interface's panes are, its tidings newest first, scrolled.
+func _build_ledger() -> void:
+	if _ledger_sheet:
+		_ledger_sheet.queue_free()
+	_ledger_sheet = Sheet.new()
+	_ledger_sheet.custom_minimum_size.x = 520
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 8)
+	var head := PanelContainer.new()
+	head.add_theme_stylebox_override("panel", Style.band())
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	row.add_child(Style.icon("scroll-quill", 26, Style.GOLD_BRIGHT))
+	row.add_child(Style.label("The wider world", "title", 21))
+	head.add_child(row)
+	column.add_child(head)
+	var note := Style.label("What happened beyond your realm and its known world.", "italic", 16)
+	column.add_child(note)
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_ledger_list = VBoxContainer.new()
+	_ledger_list.add_theme_constant_override("separation", 6)
+	_ledger_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(_ledger_list)
+	column.add_child(scroll)
+	_ledger_sheet.add_child(column)
+	add_child(_ledger_sheet)
+	_fill_ledger()
+
+
+## Writes the ledger's tidings on its sheet, newest first: each its date, its symbol and its words.
+func _fill_ledger() -> void:
+	_ledger_dirty = false
+	_ledger_at = Time.get_ticks_msec()
+	for child in _ledger_list.get_children():
+		_ledger_list.remove_child(child)
+		child.queue_free()
+	if _ledger.is_empty():
+		_ledger_list.add_child(Style.label("Nothing yet: the world beyond has been quiet.", "italic", 17))
+		return
+	for entry in _ledger:
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 8)
+		var day := Style.label(entry.date, "date", 15)
+		day.add_theme_color_override("font_color", Style.INK_SOFT)
+		day.custom_minimum_size.x = 88
+		row.add_child(day)
+		if entry.icon != "":
+			row.add_child(Style.icon(entry.icon, 17, Style.INK_SOFT))
+		var words := Style.label(entry.text, "body", 17)
+		words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(words)
+		_ledger_list.add_child(row)
+
+
 func set_status(date: String, paused: bool, speed: int, speeds: int) -> void:
+	_paused = paused
 	_clock.set_status(date, paused, speed, speeds)
 
 

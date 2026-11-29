@@ -98,6 +98,8 @@ var _started := Time.get_ticks_msec()
 var _autosaved := ""
 ## The realm lit on the map while choosing one to play.
 var _choosing := 0
+## Whether the tools' news view has put its sample tidings about the news and the ledger.
+var _news_shown := false
 
 
 func _ready() -> void:
@@ -415,6 +417,8 @@ func _step_back() -> void:
 		_select_nation(selected_nation)
 	elif selected_nation or selected_army or selected_war or selected_county:
 		_clear_selection()
+	elif hud.ledger_open():
+		hud.close_ledger()
 	elif hud.realm_open():
 		hud.close_realm()
 	else:
@@ -792,6 +796,25 @@ func _show_hover() -> void:
 	tips.show_map(text, mouse, holder)
 
 
+## The tools' news view: a few sample tidings through the HUD's own way, so the slips and the ledger's tally can be
+## looked at (the sim is paused, so they stay). Near ones are of the Ottomans' known world, the far ones go to the ledger.
+func _demo_news() -> void:
+	var nation := func(id: String) -> int: return sim.nation_number(id)
+	var at := "2 Jan 1490"
+	hud.add_news({"text": "%s: Order refused: the way to Vienna crosses Kingdom of Hungary's land" % at,
+		"icon": "tired-eye", "nation": nation.call("ottomans"), "near": true})
+	hud.add_news({"text": "4 Jan 1490: The Mamluks declare war on the Ottomans",
+		"icon": "crossed-swords", "nation": nation.call("mamluks"), "near": true})
+	hud.add_news({"text": "6 Jan 1490: Venice and Florence ally",
+		"icon": "shaking-hands", "nation": nation.call("venice"), "near": true})
+	hud.add_news({"text": at + ": France and Castile ally", "icon": "shaking-hands",
+		"nation": nation.call("france"), "near": false})
+	hud.add_news({"text": at + ": Muscovy and Ryazan ally", "icon": "shaking-hands",
+		"nation": nation.call("muscovy"), "near": false})
+	hud.add_news({"text": "3 Jan 1490: Peace between England and Scotland: 2 counties change hands",
+		"icon": "dove", "nation": nation.call("england"), "near": false})
+
+
 func _bench(dir: String, views_only: bool) -> void:
 	dir = ProjectSettings.globalize_path(dir)
 	DirAccess.make_dir_recursive_absolute(dir)
@@ -917,6 +940,10 @@ func _bench(dir: String, views_only: bool) -> void:
 		["roads", map.project(9.1, 44.85), 60.0],
 		["alps-turned", map.project(9.5, 46.3), 110.0, 135.0, MapCamera.MIN_PITCH],
 		["brescia-turned", map.project(10.35, 45.85), 30.0, -90.0, MapCamera.MIN_PITCH],
+		# The news: the realm's own slips at the foot of the screen, the rest tallied on the ledger's slip over Venice,
+		# where the audit saw five of the world's alliances piled up; and the ledger unrolled.
+		["news", map.project(12.32, 45.47), 6.0],
+		["ledger", map.project(12.32, 45.47), 6.0],
 	]
 	var bursa := 0
 	for c in map.counties.size():
@@ -935,7 +962,14 @@ func _bench(dir: String, views_only: bool) -> void:
 			cam.yaw = deg_to_rad(view[3]) if view.size() > 3 else 0.0
 			cam.near_pitch = view[4] if view.size() > 4 else MapCamera.NEAR_PITCH
 			cam.look_at_map(view[1], view[2])
+			if view[0] in ["news", "ledger"] and not _news_shown:
+				_news_shown = true
+				_demo_news()
+			if view[0] == "ledger":
+				hud.open_ledger()
 			await _shoot(dir, prefix + view[0])
+			if view[0] == "ledger":
+				hud.close_ledger()
 		cam.yaw = 0.0
 		cam.near_pitch = MapCamera.NEAR_PITCH
 		if not only.is_empty():

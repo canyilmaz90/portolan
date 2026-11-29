@@ -35,6 +35,7 @@ const TILES := {
 	"disabled": preload("res://ui/art/tile_disabled.png"),
 }
 const PARCHMENT := preload("res://ui/parchment.gdshader")
+const SLIP := preload("res://ui/slip.gdshader")
 const GILT := preload("res://ui/gilt.gdshader")
 
 static var title_font: Font
