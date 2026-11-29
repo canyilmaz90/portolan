@@ -12,6 +12,7 @@
                                        report goes to the task. Start it as a background task: it exits when the run ends.
   agent runs                           every run and its state
   agent show RUN [--brief | --log]     a run's report and changes
+  agent publish RUN                    push a run's branch and open its draft pull request (run does it itself)
   agent clean RUN                      remove a run's worktree and branch, once merged or dropped
   agent statusline                     Claude Code's status line (its JSON on stdin); keeps Claude's limits for `quota`
 
@@ -53,33 +54,39 @@ POOLS = {
         "harness": "agy",
         "label": "Antigravity: Gemini",
         "visual": True,
-        "edits": False,  # headless agy can't edit files safely yet: research and reviews only
         "models": {"hard": "gemini-4-neon-high", "medium": "gemini-4-hydrogen-high", "easy": "gemini-3.8-flash-medium"},
     },
     "agy-claude": {
         "harness": "agy",
         "label": "Antigravity: Claude and GPT",
         "visual": True,
-        "edits": False,
         "models": {"hard": "claude-opus-5-5-high", "medium": "claude-sonnet-5-5-medium", "easy": "claude-sonnet-5-5-low"},
     },
     "go": {
         "harness": "opencode",
         "label": "opencode Go",
         "visual": False,  # not yet tried on screenshots
-        # By ability and by price: Go's allowance (opencode.ai/docs/go, 28 Nov) buys about 43,300 requests in 5 hours
-        # of DeepSeek V4.1 Flash, 2,640 of GLM-5.3, 1,040 of DeepSeek V4 Pro and 147 of Kimi K3.1 Pro (by --model only).
-        "models": {"hard": "opencode-go/deepseek-v4-pro", "medium": "opencode-go/glm-5.3", "easy": "opencode-go/deepseek-v4.1-flash"},
+        # Value for money, as the user asked (28 Nov): Go's allowance (opencode.ai/docs/go) buys about 43,300 requests
+        # in 5 hours of DeepSeek V4.1 Flash, 1,040 of DeepSeek V4 Pro and 147 of Kimi K3.1 Pro. Kimi only by --model,
+        # and only when Claude and Gemini are both out (cmd_run checks).
+        "models": {"hard": "opencode-go/deepseek-v4-pro", "medium": "opencode-go/deepseek-v4.1-flash", "easy": "opencode-go/deepseek-v4.1-flash"},
+    },
+    "free": {
+        "harness": "opencode",
+        "label": "opencode free models",
+        "visual": False,
+        "models": {"trivial": "opencode/deepseek-v4.1-flash-free"},  # the easiest tasks only (the user, 28 Nov)
     },
 }
-TIERS = ("easy", "medium", "hard")
+TIERS = ("trivial", "easy", "medium", "hard")
 # Which pool suits each tier, best first. Claude, the scarcest and the orchestrator's own, comes last.
 PREFER = {
+    "trivial": ["free", "go", "agy-gemini", "agy-claude", "claude"],
     "easy": ["go", "agy-gemini", "agy-claude", "claude"],
     "medium": ["agy-gemini", "go", "agy-claude", "claude"],
     "hard": ["agy-gemini", "agy-claude", "claude", "go"],
 }
-FIT = (1.0, 0.85, 0.7, 0.55)
+FIT = (1.0, 0.85, 0.7, 0.55, 0.4)
 
 # The commands a run may use (each matches the command and its arguments); everything else is refused.
 ALLOW = [
@@ -225,21 +232,22 @@ def score(pool, windows, now):
     """(usable, headroom, binding window): headroom is the tightest window's share left over its share of time left;
     above 1, the pool is below an even spend and will lose what it doesn't use at the reset."""
     if not windows:
-        return pool != "claude", 1.0, "?"
+        return pool != "claude", 1.0, "?", 1.0
     reserve = POOLS[pool].get("reserve", 0.0)
-    usable, worst, binding = True, None, "?"
+    usable, worst, binding, least = True, None, "?", 1.0
     for w in windows:
         if w["resets"] > now:
             time_left, used = min(1.0, (w["resets"] - now) / WINDOW[w["name"]]), w["used"]
         else:
             time_left, used = 1.0, 0.0  # reset since, or not started
         left = 1.0 - used - reserve
+        least = min(least, left)
         if w.get("limited") or left < 0.10:
             usable = False
         r = max(left, 0.0) / max(time_left, 0.05)
         if worst is None or r < worst:
             worst, binding = r, w["name"]
-    return usable, worst, binding
+    return usable, worst, binding, least
 
 
 def running_runs():
@@ -259,9 +267,11 @@ def ranking(tier, visual, q=None, edits=False):
         p = POOLS[pool]
         if (visual and not p["visual"]) or (edits and not p.get("edits", True)):
             continue
-        usable, head, binding = score(pool, q["pools"].get(pool, []), now)
+        usable, head, binding, least = score(pool, q["pools"].get(pool, []), now)
+        if busy.count(pool) and least < 0.5:  # no second run on a pool already half spent
+            usable = False
         value = head * FIT[rank] * 0.7 ** busy.count(pool)
-        rows.append({"pool": pool, "model": p["models"][tier], "usable": usable, "headroom": round(head, 2),
+        rows.append({"pool": pool, "model": p["models"].get(tier) or p["models"]["easy"], "usable": usable, "headroom": round(head, 2),
                      "binding": binding, "running": busy.count(pool), "value": round(value if usable else 0, 3)})
     rows.sort(key=lambda r: (-r["usable"], -r["value"]))
     return rows
@@ -281,7 +291,7 @@ def cmd_quota(a):
         for w in ws:
             live = w["resets"] > now
             parts.append(f"{w['name']} {round(w['used'] * 100) if live else 0}%" + (f" (resets in {ago(w['resets'] - now)})" if live else " (not started)"))
-        usable, head, binding = score(pool, ws, now)
+        usable, head, binding, _ = score(pool, ws, now)
         if not ws:
             state = "unknown until the status line records it" if pool == "claude" else "unknown"
         else:
@@ -399,18 +409,18 @@ def prepare_worktree(wt, pipeline):
 
 def harness_command(harness, model, brief, timeout_min, wt):
     if harness == "agy":
-        # Edits of existing files need an approval headless mode can't ask for: allow them inside the worktree only.
-        allow = [f"command({c})" for c in ALLOW] + [f"write_file({wt}/**)"]
-        settings = {"permissions": {"allow": allow, "deny": [f"command({c})" for c in DENY]}}
-        return ["agy", "-p", brief, "--model", model, "--settings", json.dumps(settings),
-                "--output-format", "json", "--print-timeout", f"{timeout_min}m"], {}
+        # All permissions, as the user chose (28 Nov): the sandbox and allow-list caused more trouble than they saved.
+        # The worktree, the brief's rules and the after-run check of the main tree remain.
+        return ["agy", "-p", brief, "--model", model, "--dangerously-skip-permissions", "--output-format", "json",
+                "--print-timeout", f"{timeout_min}m"], {}
     if harness == "opencode":
         bash = {"*": "deny"}
         for c in ALLOW:
             bash[c] = bash[f"{c} *"] = "allow"
         for c in DENY:
             bash[c] = bash[f"{c} *"] = "deny"
-        config = {"permission": {"edit": "allow", "webfetch": "allow", "external_directory": "deny", "bash": bash}}
+        config = {"permission": {"edit": "allow", "webfetch": "allow", "websearch": "deny", "codesearch": "allow",  # websearch stops to ask which provider: Tavily and Brave (MCP) serve instead
+                                 "external_directory": "deny", "bash": bash}}
         return ["opencode", "run", "--standalone", "-m", model, "--auto", "--format", "json", "--archived", brief], \
             {"OPENCODE_CONFIG_CONTENT": json.dumps(config)}
     die(f"no harness {harness}")
@@ -456,18 +466,51 @@ def changes(wt, base):
     return status, stat, int(commits or 0)
 
 
+def publish(m, report=""):
+    """Push a run's branch to GitHub and open a draft pull request for it (the user, 28 Nov: review there, and the
+    repo is kept off this machine). Returns the pull request's URL, or an empty string."""
+    branch, wt = m["branch"], Path(m["worktree"])
+    if not int(git("rev-list", "--count", f"{m['base']}..{branch}") or 0):
+        return ""
+    r = sh(["git", "push", "-q", "-u", "origin", branch], cwd=wt)
+    if r.returncode:
+        print(f"agent: push {branch}: {r.stderr.strip()}", file=sys.stderr)
+        return ""
+    found = sh(["gh", "pr", "list", "--head", branch, "--json", "url", "--jq", ".[0].url"], cwd=ROOT).stdout.strip()
+    if found:
+        return found
+    title = f"{m['key']}: {m.get('title', '')} ({m['model']})".strip()
+    body = (f"Run `{m['id']}` by **{m['model']}** ({POOLS[m['pool']]['label']}), sent by scripts/agent.\n\n"
+            f"A draft until Claude has reviewed it; merged only with every check green.\n\n"
+            f"## The agent's report\n\n{(report or '(none)').strip()[:20000]}\n\n"
+            "🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\n"
+            "https://claude.ai/code/session_01ReUVap1QNYRXJbYHFwyCkx\n")
+    r = sh(["gh", "pr", "create", "--draft", "--base", "main", "--head", branch, "--title", title, "--body", body], cwd=ROOT)
+    if r.returncode:
+        print(f"agent: pull request for {branch}: {r.stderr.strip()}", file=sys.stderr)
+        return ""
+    return r.stdout.strip().splitlines()[-1]
+
+
 def cmd_run(a):
     task = task_json(a.key)
     tier = a.tier or tier_of(task)
     visual = looks(task) if a.visual is None else a.visual
-    pool = a.via or next((r["pool"] for r in ranking(tier, visual, edits=not a.read_only) if r["usable"]), None)
+    q = quota(max_age=60)  # fresh: a run can spend a lot
+    rows = ranking(tier, visual, q=q, edits=not a.read_only)
+    pool = a.via or next((r["pool"] for r in rows if r["usable"]), None)
     if not pool:
         die(f"no pool has room for a {tier} task now (scripts/agent quota)")
     if POOLS[pool]["harness"] == "claude":
         die(f"the best pool is Claude's own: start a Claude agent with the Agent tool ({POOLS[pool]['models'][tier]})")
     if not a.read_only and not POOLS[pool].get("edits", True):
         die(f"{pool} can't edit files yet: give it research or a review with --read-only")
-    model = a.model or POOLS[pool]["models"][tier]
+    model = a.model or POOLS[pool]["models"].get(tier) or POOLS[pool]["models"]["hard"]
+    if "kimi" in model:
+        now = time.time()
+        open_ = [p for p in ("claude", "agy-gemini") if score(p, q["pools"].get(p, []), now)[0]]
+        if open_:
+            die(f"Kimi is for when Claude and Gemini are both out, and {', '.join(open_)} has room")
     harness = POOLS[pool]["harness"]
     extra = Path(a.brief_file).read_text() if a.brief_file else ""
     if not (task.get("description") or "").strip() and not extra.strip():
@@ -488,7 +531,7 @@ def cmd_run(a):
                   "orchestrator will look at them. Make no claim about how anything looks.\n")
     (rdir / "brief.md").write_text(brief)
     main_before = git("status", "--porcelain")
-    meta = {"id": rid, "key": task["key"], "pool": pool, "harness": harness, "model": model, "tier": tier,
+    meta = {"id": rid, "key": task["key"], "title": task["title"], "pool": pool, "harness": harness, "model": model, "tier": tier,
             "visual": visual, "worktree": str(wt), "branch": branch, "base": base, "started": time.time(), "state": "running"}
     save_json(rdir / "meta.json", meta)
 
@@ -527,11 +570,17 @@ def cmd_run(a):
 
     report, usage, status = read_result(harness, rdir)
     status_lines, stat, commits = changes(wt, base)
+    if status_lines:  # the run's work goes on its branch, for review and a merge (the user, 28 Nov)
+        sh(["git", "add", "-A", "--", ".", ":!out"], cwd=wt)
+        sh(["git", "-c", f"user.name={pool}-agent", "-c", "user.email=agent@portolan.invalid", "commit", "-q",
+            "-m", f"wip({task['key']}): {task['title']}\n\nRun {rid} by {model}, not yet reviewed.\n\n{report.strip()[:4000]}"],
+           cwd=wt)
+    pr = publish(meta, report)
     main_after = git("status", "--porcelain")
     took = time.time() - meta["started"]
     warn = []
     if commits:
-        warn.append(f"it made {commits} commit(s), against the rules")
+        warn.append(f"it made {commits} commit(s) itself, against the rules")
     if main_after != main_before:
         warn.append("the main tree changed during the run (check that it wasn't this agent)")
     if usage.get("denied"):
@@ -541,14 +590,16 @@ def cmd_run(a):
     if code not in (0,):
         warn.append(f"the harness exited with {code}")
     (rdir / "report.md").write_text(report)
-    meta.update({"state": "ended", "exit": code, "status": status, "took": took, "usage": usage,
+    meta.update({"pr": pr, "state": "ended", "exit": code, "status": status, "took": took, "usage": usage,
                  "changed": len(status_lines.splitlines()), "warnings": warn})
     save_json(rdir / "meta.json", meta)
 
     tok = f"{usage.get('input', 0):,} in, {usage.get('cached', 0):,} cached, {usage.get('output', 0):,} out"
     body = (f"**Run {rid} ended** ({status}, {ago(took)}, {model}; {tok}).\n"
             + "".join(f"\n**Warning:** {w}." for w in warn)
-            + f"\n\n{report.strip() or '(no report)'}\n\n**Changes in .claude/worktrees/{rid}** (not yet reviewed):\n```\n"
+            + (f"\n\nPull request: {pr}" if pr else "")
+            + f"\n\n{report.strip() or '(no report)'}\n\n**Changes on branch {branch}** (not yet reviewed; "
+            + f"`git diff main...{branch}`):\n```\n"
             + (status_lines or "(none)") + "\n```")
     tracker("comment", task["key"], body, actor=actor)
     print(f"run {rid}: {status}, exit {code}, {ago(took)}; {meta['changed']} files changed; {tok}")
@@ -588,6 +639,15 @@ def cmd_show(a):
         print(git("status", "--porcelain", cwd=Path(m["worktree"])))
 
 
+def cmd_publish(a):
+    rdir, m = find_run(a.run)
+    report = (rdir / "report.md").read_text() if (rdir / "report.md").exists() else ""
+    m.setdefault("title", task_json(m["key"]).get("title", ""))
+    m["pr"] = publish(m, report)
+    save_json(rdir / "meta.json", m)
+    print(m["pr"] or "nothing to publish")
+
+
 def cmd_clean(a):
     rdir, m = find_run(a.run)
     wt = Path(m["worktree"])
@@ -599,6 +659,8 @@ def cmd_clean(a):
         if r.returncode:
             die(r.stderr.strip())
     sh(["git", "branch", "-D", m["branch"]], cwd=ROOT)
+    if m.get("pr"):  # a merged pull request's branch, or a dropped one's, isn't needed on GitHub either
+        sh(["git", "push", "-q", "origin", "--delete", m["branch"]], cwd=ROOT)
     m["state"] = "cleaned"
     save_json(rdir / "meta.json", m)
     print(f"removed {wt} and {m['branch']}")
@@ -678,9 +740,11 @@ def main():
     s.add_argument("--log", action="store_true")
     s = sub.add_parser("clean")
     s.add_argument("run")
+    s = sub.add_parser("publish")
+    s.add_argument("run")
     sub.add_parser("statusline")
     a = ap.parse_args()
-    {"quota": cmd_quota, "pick": cmd_pick, "run": cmd_run, "runs": cmd_runs, "show": cmd_show, "clean": cmd_clean,
+    {"quota": cmd_quota, "pick": cmd_pick, "run": cmd_run, "runs": cmd_runs, "show": cmd_show, "clean": cmd_clean, "publish": cmd_publish,
      "statusline": cmd_statusline}[a.cmd](a)
 
 
