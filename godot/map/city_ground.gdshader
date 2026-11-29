@@ -179,14 +179,19 @@ void fragment() {
 				color *= 1.0 + 0.04 * clamp(sin(TAU * UV.x / 3.0) * 3.0, -1.0, 1.0) * swathes;
 			}
 		} else {
-			// Vines in continuous rows over their earth, each wandering a little, a gap now and then; the side of
-			// each row toward the sun lit, the other in its shade.
-			float u = UV.x * 0.7 + 0.12 * (texture(noise_map, vec2(UV.y * 0.013, own)).r - 0.5);
+			// Vines in continuous rows over their earth, wandering a little, now and then thinning where a plant
+			// failed; the side of each row toward the sun lit, the other in its shade. Not a hatch of dashes: a
+			// row runs as a low leafy band, however little of it the eye catches from above.
+			float u = UV.x * 0.7 + 0.1 * (texture(noise_map, vec2(UV.y * 0.013, own)).r - 0.5)
+				+ 0.05 * (texture(noise_map, vec2(UV.y * 0.031, own + 3.7)).g - 0.5);
 			float off_row = fract(u) - 0.5;
-			float row = 1.0 - smoothstep(0.08, 0.16, abs(off_row));
-			row *= smoothstep(0.08, 0.14, texture(noise_map, vec2(UV.y * 0.05, floor(u) * 0.173 + own)).g);
+			float wide = 0.07 + 0.05 * texture(noise_map, vec2(UV.y * 0.02, own + 1.3)).b;
+			float row = 1.0 - smoothstep(wide, wide * 2.2, abs(off_row));
+			float thin = texture(noise_map, vec2(UV.y * 0.05, floor(u) * 0.173 + own)).g;
+			row *= mix(0.6, 1.0, smoothstep(0.02, 0.24, thin));
 			float lit_side = clamp(off_row * 4.0 * dot(across, sun_way), -1.0, 1.0);
-			vec3 leaves = vec3(0.1, 0.17, 0.05) * sward * (1.0 + 0.35 * lit_side);
+			vec3 leaves = vec3(0.1, 0.17, 0.05) * sward * (1.0 + 0.35 * lit_side)
+				* (0.85 + 0.3 * texture(noise_map, vec2(UV.y * 0.09, own + 5.1)).r);
 			float shade_beside = (1.0 - smoothstep(0.16, 0.26, abs(off_row))) * step(0.0, -off_row * dot(across, sun_way));
 			color *= earth_grain * (1.0 - 0.15 * shade_beside * shown);
 			color = mix(color, leaves, row * mix(0.2, 0.6, shown));

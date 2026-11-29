@@ -2657,13 +2657,11 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                 continue;
             }
             taken.claim(&plot);
-            soil.lay(&plot, &[[1.0, 0.0]], shade(rgb(0.46, 0.5, 0.28), rng.range(0.9, 1.08)), GRASS);
-            for i in 0..4 {
-                for j in 0..3 {
-                    let at = add(p, add(mul(way, -0.066 + 0.044 * i as f32), mul(across, -0.044 + 0.044 * j as f32)));
-                    standing.tree(at, rng.range(0.55, 0.75), 3, rng.unit());
-                }
-            }
+            // Its grass patch has no true corners: each gives a little.
+            let mut wob = Rng(mix(rng.0 ^ 0x51e3_9a07));
+            let loose = plot.map(|q| add(q, [wob.range(-0.015, 0.015), wob.range(-0.015, 0.015)]));
+            soil.lay(&loose, &[[1.0, 0.0]], shade(rgb(0.46, 0.5, 0.28), rng.range(0.9, 1.08)), GRASS);
+            orchard_trees(&mut standing, p, way, across, &mut rng);
         } else {
             let disc = ngon(p, 0.1, 8, 0.0);
             if !taken.free(&disc) {
