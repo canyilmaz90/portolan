@@ -1305,10 +1305,19 @@ struct MapMeshes;
 impl MapMeshes {
     /// One dictionary per tile with rivers: {tile, positions, custom (per vertex: the push direction, the river's
     /// stroke weight, how far it may be pushed inward at a bend), custom1 (per vertex: how far from either end, and its meanders' phase and swing:
-    /// build_rivers), indices}. Rivers are cut to the land of `shapes` (the finest detail level's file), reach its
-    /// shores, and are drawn on the borders they run along. Empty if the rivers file can't be read.
+    /// build_rivers), custom2 (per vertex: its width's swelling, its gravel bed, its islands and its bend, from the
+    /// terrain's `heights`; in one channel by the `towns`, the seats in map pixels), custom3 (per vertex: how many of
+    /// its bed's widths along it is), indices}. Rivers are cut to the land of `shapes` (the finest detail level's file), reach
+    /// its shores, and are drawn on the borders they run along. Empty if the rivers file can't be read.
     #[func]
-    fn rivers(bytes: PackedByteArray, shapes: PackedByteArray, map_width: f32, tile_size: f32) -> Array<VarDictionary> {
+    fn rivers(
+        bytes: PackedByteArray,
+        shapes: PackedByteArray,
+        heights: Gd<Heights>,
+        towns: PackedVector2Array,
+        map_width: f32,
+        tile_size: f32,
+    ) -> Array<VarDictionary> {
         let rivers = match portolan_mapmesh::parse_rivers(bytes.as_slice()) {
             Ok(rivers) => rivers,
             Err(e) => {
@@ -1327,7 +1336,11 @@ impl MapMeshes {
             }
         };
         let mut out = Array::new();
-        for (tile, mesh) in portolan_mapmesh::build_rivers(&rivers, &borders, &shores, map_width, tile_size) {
+        let field = heights.bind().field.clone();
+        let towns: Vec<[f32; 2]> = towns.as_slice().iter().map(|t| [t.x, t.y]).collect();
+        for (tile, mesh) in
+            portolan_mapmesh::build_rivers(&rivers, &borders, &shores, field.as_deref(), &towns, map_width, tile_size)
+        {
             let positions: PackedVector3Array = mesh.positions.iter().map(|p| Vector3::new(p[0], p[1], p[2])).collect();
             let indices: PackedInt32Array = mesh.indices.iter().map(|&i| i as i32).collect();
             out.push(&vdict! {
@@ -1335,6 +1348,8 @@ impl MapMeshes {
                 "positions" => &positions.to_variant(),
                 "custom" => &PackedFloat32Array::from(mesh.custom.as_slice()).to_variant(),
                 "custom1" => &PackedFloat32Array::from(mesh.custom1.as_slice()).to_variant(),
+                "custom2" => &PackedFloat32Array::from(mesh.custom2.as_slice()).to_variant(),
+                "custom3" => &PackedFloat32Array::from(mesh.custom3.as_slice()).to_variant(),
                 "indices" => &indices.to_variant(),
             });
         }
@@ -1525,7 +1540,14 @@ impl TownWork {
                 let near = |b: &portolan_mapmesh::RiverBand| {
                     b.points.iter().any(|p| p[0] > low[0] && p[0] < high[0] && p[1] > low[1] && p[1] < high[1])
                 };
-                let bands = portolan_mapmesh::river_bands(&rivers, &borders, &shores, self.width as f32);
+                let bands = portolan_mapmesh::river_bands(
+                    &rivers,
+                    &borders,
+                    &shores,
+                    Some(&self.heights),
+                    &self.seats.iter().map(|s| s.at).collect::<Vec<_>>(),
+                    self.width as f32,
+                );
                 bands.into_iter().filter(near).collect()
             }
             _ => Vec::new(),

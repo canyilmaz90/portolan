@@ -132,23 +132,8 @@ func load_map() -> void:
 	river_bytes = FileAccess.get_file_as_bytes(DATA + table.rivers.file).decompress(int(table.rivers.bytes), FileAccess.COMPRESSION_ZSTD)
 	var finest: Dictionary = table.shapes[LEVELS[-1]]
 	finest_bytes = FileAccess.get_file_as_bytes(DATA + finest.file).decompress(int(finest.bytes), FileAccess.COMPRESSION_ZSTD)
-	for part in MapMeshes.rivers(river_bytes, finest_bytes, width, TILE):
-		var arrays := []
-		arrays.resize(Mesh.ARRAY_MAX)
-		arrays[Mesh.ARRAY_VERTEX] = part.positions
-		arrays[Mesh.ARRAY_INDEX] = part.indices
-		arrays[Mesh.ARRAY_CUSTOM0] = part.custom
-		arrays[Mesh.ARRAY_CUSTOM1] = part.custom1
-		var mesh := ArrayMesh.new()
-		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {},
-			Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT | Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM1_SHIFT)
-		for copy in [-1, 0, 1]:
-			var instance := MeshInstance3D.new()
-			instance.mesh = mesh
-			instance.material_override = rivers
-			instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			instance.position.x = copy * width
-			add_child(instance)
+	# The rivers themselves are built once the terrain's heights and the towns are known (build_rivers): how steeply
+	# each falls makes its bed, and a town holds it in one channel.
 
 	for name in LEVELS:
 		var start := Time.get_ticks_msec()
@@ -203,9 +188,20 @@ func set_ground(terrain: Terrain) -> void:
 	for kind in ["lines", "bands", "band_colors", "rivers"]:
 		_materials[kind].set_shader_parameter("relief_map", terrain.relief_texture)
 		_materials[kind].set_shader_parameter("map_size", Vector2(width, height))
-	for kind in ["bands", "band_colors", "rivers"]:
+	for kind in ["bands", "band_colors"]:
 		_materials[kind].set_shader_parameter("noise_map", terrain.noise_texture)
-	_materials.rivers.set_shader_parameter("depth_map", terrain.depth_texture)
+	var rivers: ShaderMaterial = _materials.rivers
+	rivers.set_shader_parameter("noise_map", terrain.noise_texture)
+	rivers.set_shader_parameter("depth_map", terrain.depth_texture)
+	# The land's colour as the terrain has it (land_color.gdshaderinc), for the banks and the gravel to take theirs
+	# from the ground around them.
+	rivers.set_shader_parameter("height_map", terrain.height_texture)
+	rivers.set_shader_parameter("height_cell", terrain.height_cell)
+	for name in ["ground", "cover", "meadow", "soil", "haze", "shade_relief", "lift", "gain", "saturation", "warm_saturation", "warmth"]:
+		var value: Variant = terrain.material.get_shader_parameter(name)
+		if value == null:
+			value = RenderingServer.shader_get_parameter_default(terrain.material.shader.get_rid(), name)
+		rivers.set_shader_parameter(name, value)
 	for kind in ["bands", "band_colors", "rivers"]:
 		terrain.share_coast(_materials[kind])
 	var sea := ShaderMaterial.new()
@@ -232,6 +228,34 @@ func set_ground(terrain: Terrain) -> void:
 	_sea.position = Vector3(0.5 * width, 0.0, 0.5 * height)
 	_sea.visible = false
 	add_child(_sea)
+
+
+## The rivers' strips (MapMeshes.rivers), their beds read from the terrain's `heights` and held in one channel by
+## the `towns` (each county's seat, in map pixels, as the towns are built about them: settlements.gd), each tile three
+## times over as the world wraps.
+func build_rivers(heights: Heights, towns: PackedVector2Array) -> void:
+	for part in MapMeshes.rivers(river_bytes, finest_bytes, heights, towns, width, TILE):
+		var arrays := []
+		arrays.resize(Mesh.ARRAY_MAX)
+		arrays[Mesh.ARRAY_VERTEX] = part.positions
+		arrays[Mesh.ARRAY_INDEX] = part.indices
+		arrays[Mesh.ARRAY_CUSTOM0] = part.custom
+		arrays[Mesh.ARRAY_CUSTOM1] = part.custom1
+		arrays[Mesh.ARRAY_CUSTOM2] = part.custom2
+		arrays[Mesh.ARRAY_CUSTOM3] = part.custom3
+		var mesh := ArrayMesh.new()
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {},
+			Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT
+			| Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM1_SHIFT
+			| Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM2_SHIFT
+			| Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM3_SHIFT)
+		for copy in [-1, 0, 1]:
+			var instance := MeshInstance3D.new()
+			instance.mesh = mesh
+			instance.material_override = _materials.rivers
+			instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			instance.position.x = copy * width
+			add_child(instance)
 
 
 ## Gives another material (map.gdshaderinc's) who holds each county, each holder's color and ties.

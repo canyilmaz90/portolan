@@ -126,6 +126,10 @@ func _ready() -> void:
 		push_error(error)
 	map.set_politics(sim.holders(), sim.province_numbers())
 	map.set_overlords(sim.overlords())
+	var towns := PackedVector2Array()
+	for seat in sim.seats().seat:
+		towns.append(map.project(seat.x, seat.y))
+	map.build_rivers(terrain.heights, towns)
 	Banners.setup(sim.flags())
 	var settlements_start := Time.get_ticks_msec()
 	settlements.build(map, sim, terrain)
@@ -971,6 +975,10 @@ func _bench(dir: String, views_only: bool) -> void:
 		["country-mid", map.project(9.33, 45.27), 8.0, 30.0, 45.0],
 		# The net of roads over the Po plain between Milan, Pavia, Lodi and Piacenza, from mid height.
 		["plain-net", map.project(9.42, 45.25), 18.0, 0.0, 55.0],
+		# A braided gravel bed where an Alpine river comes out onto the plain: the Piave between Vidor and the Priula
+		# (Natural Earth has no Tagliamento); and the Adige in its Alpine valley above Trento.
+		["piave", map.project(12.15, 45.84), 8.0, 0.0, 50.0],
+		["adige-valley", map.project(11.12, 46.1), 8.0, 0.0, 50.0],
 		["siena-roads", map.project(11.33, 43.32), 2.5, 120.0, 40.0],
 		# The walls over the Arno below Florence and over the Ticino above Pavia, low: the arches, the water gate.
 		["florence-watergate", Vector2(4351.29, 1544.73), MapCamera.MIN_HEIGHT, 90.0, MapCamera.MIN_PITCH],
