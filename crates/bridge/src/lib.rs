@@ -11,7 +11,7 @@ use std::sync::{Arc, Condvar, Mutex, RwLock, mpsc};
 use godot::prelude::*;
 use portolan_sim::calendar;
 use portolan_sim::command::Command;
-use portolan_sim::content::{BuildingScope, Content, GovernmentForm, World};
+use portolan_sim::content::{BuildingScope, Content, County, GovernmentForm, World};
 use portolan_sim::event::Event;
 use portolan_sim::fx;
 use portolan_sim::ids::{ArmyId, BuildingId, CountyId, NationId, ProvinceId, ResourceId, UnitId, WarId};
@@ -38,8 +38,12 @@ struct SimHost {
     /// The nation the player plays, if any.
     player: Option<NationId>,
     /// What happened that GDScript hasn't taken yet, in words.
-    /// News for the player: the line, a symbol's name and the nation it's about (0 for none).
-    messages: Vec<(String, &'static str, i32)>,
+    /// News for the player: the line, a symbol's name, the nation it's about (0 for none), and whether it's near (of
+    /// their realm or its known world: a slip) or far (of the world beyond: the ledger).
+    messages: Vec<(String, &'static str, i32, bool)>,
+    /// The realms whose tidings the player hears: their own, their allies', the realms they war with and those along
+    /// their borders (see `known_realms`). Near news makes a slip; the rest goes to the ledger.
+    known: Vec<bool>,
     /// Peace offered to the player, waiting for them to answer.
     offers: Vec<portolan_sim::session::PeaceOffer>,
 }
@@ -454,6 +458,7 @@ impl SimHost {
     #[func]
     fn set_player(&mut self, n: i32) {
         self.player = nation_of(n);
+        self.known = self.known_realms();
         self.send(Request::Players(self.player.into_iter().collect()));
     }
 
@@ -687,8 +692,10 @@ impl SimHost {
                     holders.extend([number(county.0), number(to.0)]);
                 }
                 if let Some((line, icon, nation)) = self.describe(event) {
+                    let text = format!("{}: {line}", calendar::format(self.day));
+                    let near = self.is_near(event);
                     let nation = nation.map_or(0, |n| number(n.0));
-                    self.messages.push((format!("{}: {line}", calendar::format(self.day)), icon, nation));
+                    self.messages.push((text, icon, nation, near));
                 }
             }
             self.offers.extend(update.offers.into_iter().filter(|o| self.player == Some(o.to)));
@@ -706,6 +713,7 @@ impl SimHost {
             overlords = self.politics.overlords != now.overlords;
             wars = self.politics.wars != now.wars || self.politics.alliances != now.alliances;
             self.politics = now;
+            self.known = self.known_realms();
         }
         vdict! {
             "holders" => &PackedInt32Array::from(holders.as_slice()).to_variant(),
@@ -780,13 +788,19 @@ impl SimHost {
         bp * 100 / claims::COALITION
     }
 
-    /// Messages for the player since the last call, oldest first.
+    /// Messages for the player since the last call, oldest first. `near` says whether the news is of their realm or
+    /// its known world (the slips at the foot of the screen) or of the world beyond (the ledger).
     #[func]
     fn take_messages(&mut self) -> Array<VarDictionary> {
         std::mem::take(&mut self.messages)
             .iter()
-            .map(|(text, icon, nation)| {
-                vdict! { "text" => &text.to_variant(), "icon" => &icon.to_variant(), "nation" => &nation.to_variant() }
+            .map(|(text, icon, nation, near)| {
+                vdict! {
+                    "text" => &text.to_variant(),
+                    "icon" => &icon.to_variant(),
+                    "nation" => &nation.to_variant(),
+                    "near" => &near.to_variant(),
+                }
             })
             .collect()
     }
@@ -824,6 +838,7 @@ impl SimHost {
         self.politics = Politics::of(session.state());
         self.field = Field::of(&session);
         self.world = Some(world);
+        self.known = self.known_realms();
         self.runner = Some(Runner::start(session, days_per_second.max(0) as u32, paused));
         self.send(Request::Players(self.player.into_iter().collect()));
     }
@@ -920,10 +935,106 @@ impl SimHost {
         }
     }
 
+    /// The realms whose tidings the player hears: their own, their allies', the realms they war with, and the realms
+    /// along their borders. Each counts with its subjects, since a realm answers as one.
+    fn known_realms(&self) -> Vec<bool> {
+        let counties = self.world.as_ref().map_or(&[][..], |w| &w.content.counties[..]);
+        known_realms(counties, &self.politics, self.player)
+    }
+
+    /// Whether an event is near (of the player's realm or its known world, a slip at the foot of the screen) or far
+    /// (of the world beyond, the ledger). With nobody playing, the whole world is near: that's what watching is for.
+    fn is_near(&self, event: &Event) -> bool {
+        is_near(&self.politics.overlords, &self.known, self.player, event)
+    }
+
     fn send(&self, request: Request) {
         if let Some(runner) = &self.runner {
             runner.send(request);
         }
+    }
+}
+
+/// The head of a nation's realm: itself, or the nation at the top of its chain of overlords.
+fn realm_head(overlords: &[Option<NationId>], n: NationId) -> NationId {
+    let mut head = n;
+    for _ in 0..8 {
+        match overlords.get(head.index()).copied().flatten() {
+            Some(overlord) if overlord != head => head = overlord,
+            _ => break,
+        }
+    }
+    head
+}
+
+/// The realms whose tidings the player hears: their own, their allies', the realms they war with, and the realms
+/// along their borders. Each counts with its subjects, since a realm answers as one. With nobody playing, none.
+fn known_realms(counties: &[County], politics: &Politics, player: Option<NationId>) -> Vec<bool> {
+    let mut known = vec![false; politics.overlords.len()];
+    let Some(player) = player else { return known };
+    let home = realm_head(&politics.overlords, player);
+    known[home.index()] = true;
+    let member = |n: NationId| realm_head(&politics.overlords, n) == home;
+    for &(a, b) in &politics.alliances {
+        if member(a) {
+            known[realm_head(&politics.overlords, b).index()] = true;
+        }
+        if member(b) {
+            known[realm_head(&politics.overlords, a).index()] = true;
+        }
+    }
+    for war in &politics.wars {
+        if war.attackers.iter().chain(&war.defenders).any(|&n| member(n)) {
+            for &n in war.attackers.iter().chain(&war.defenders) {
+                known[realm_head(&politics.overlords, n).index()] = true;
+            }
+        }
+    }
+    // The realms whose land touches the player's own (or their subjects'): the world they can see from home.
+    for (c, county) in politics.counties.iter().enumerate() {
+        let Some(holder) = county.holder else { continue };
+        if !member(holder) {
+            continue;
+        }
+        let links = counties.get(c).map_or(&[][..], |county| &county.links[..]);
+        for link in links {
+            let neighbour = politics.counties.get(link.to.index()).and_then(|c| c.holder).filter(|&n| !member(n));
+            if let Some(neighbour) = neighbour {
+                known[realm_head(&politics.overlords, neighbour).index()] = true;
+            }
+        }
+    }
+    known
+}
+
+/// Whether the player hears of a nation's doings: it's of their realm or of its known world.
+fn heard_of(overlords: &[Option<NationId>], known: &[bool], n: NationId) -> bool {
+    known.get(realm_head(overlords, n).index()).copied().unwrap_or(false)
+}
+
+/// Whether an event is near (of the player's realm or its known world, a slip at the foot of the screen) or far (of
+/// the world beyond, the ledger). With nobody playing, the whole world is near: that's what watching is for.
+fn is_near(overlords: &[Option<NationId>], known: &[bool], player: Option<NationId>, event: &Event) -> bool {
+    if player.is_none() {
+        return true;
+    }
+    let near = |n: &NationId| heard_of(overlords, known, *n);
+    match event {
+        Event::CommandRejected { issuer, .. } => near(issuer),
+        Event::WarDeclared { attacker, defender, .. } => near(attacker) || near(defender),
+        Event::PeaceMade { attacker, defender, subject, .. } => {
+            near(attacker) || near(defender) || subject.is_some_and(|s| near(&s))
+        }
+        Event::BattleFought { winner, loser, .. } => near(winner) || near(loser),
+        Event::CountyControlChanged { holder, occupier, .. } => near(holder) || occupier.is_some_and(|o| near(&o)),
+        Event::ArmyDestroyed { owner, .. } => near(owner),
+        Event::ClaimMade { nation, .. }
+        | Event::Trained { nation, .. }
+        | Event::BuildingDone { nation, .. }
+        | Event::NationFell { nation } => near(nation),
+        Event::AccessGranted { host, guest } | Event::AccessEnded { host, guest } => near(host) || near(guest),
+        Event::AllianceMade { a, b } | Event::AllianceBroken { a, b } => near(a) || near(b),
+        Event::CountyTaken { .. } | Event::ProvincesChanged { .. } => false,
     }
 }
 
@@ -1905,4 +2016,113 @@ fn labels_to_godot(labels: &[portolan_mapmesh::Label]) -> Array<VarDictionary> {
             }
         })
         .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use portolan_sim::content::{County, Link, Terrain};
+    use portolan_sim::state::{CountyState, War};
+
+    /// A county with no content but the ways out of it.
+    fn county(links: Vec<Link>) -> County {
+        County {
+            id: String::new(),
+            name: String::new(),
+            province: ProvinceId(0),
+            terrain: Terrain::Plains,
+            seat: [0, 0],
+            port: None,
+            pop: 0,
+            slots: 0,
+            resources: Vec::new(),
+            landmarks: Vec::new(),
+            people: None,
+            links,
+        }
+    }
+
+    /// A county held by one nation in province 0, with nothing else about it.
+    fn held(holder: Option<NationId>) -> CountyState {
+        CountyState {
+            holder,
+            province: ProvinceId(0),
+            occupier: None,
+            siege: None,
+            pop: 0,
+            buildings: Vec::new(),
+            construction: None,
+            training: None,
+            garrison: 0,
+        }
+    }
+
+    fn link(to: u32) -> Link {
+        Link { to: CountyId(to), km: 100, strait: false }
+    }
+
+    /// Four nations in a line of four counties: alba, its neighbour, and two realms beyond. Alba is the player's.
+    fn world() -> (Vec<County>, Politics) {
+        let counties = vec![
+            county(vec![link(1)]),
+            county(vec![link(0), link(2)]),
+            county(vec![link(1), link(3)]),
+            county(vec![link(2)]),
+        ];
+        let politics = Politics {
+            counties: (0..4).map(|n| held(Some(NationId(n)))).collect(),
+            overlords: vec![None; 4],
+            ..Politics::default()
+        };
+        (counties, politics)
+    }
+
+    #[test]
+    fn the_known_world_is_the_realm_its_allies_its_enemies_and_its_neighbours() {
+        let (counties, mut politics) = world();
+        let me = Some(NationId(0));
+        let known = known_realms(&counties, &politics, me);
+        assert!(known[0] && known[1], "the realm and the realm along its border");
+        assert!(!known[2] && !known[3], "the realms beyond are not heard of yet");
+
+        let ally = Event::AllianceMade { a: NationId(0), b: NationId(2) };
+        let far = Event::AllianceMade { a: NationId(2), b: NationId(3) };
+        assert!(is_near(&politics.overlords, &known, me, &ally));
+        assert!(!is_near(&politics.overlords, &known, me, &far), "alliances beyond the known world go to the ledger");
+
+        // An alliance brings the other realm into the known world, and its news with it.
+        politics.alliances.push((NationId(0), NationId(2)));
+        let known = known_realms(&counties, &politics, me);
+        assert!(known[2]);
+        assert!(is_near(&politics.overlords, &known, me, &far));
+
+        // A war does the same for its other side, and a subject answers as its realm.
+        politics.alliances.clear();
+        politics.wars.push(War {
+            id: WarId(0),
+            attackers: vec![NationId(0)],
+            defenders: vec![NationId(3)],
+            start: 0,
+            claim: None,
+            losses: [0, 0],
+        });
+        let known = known_realms(&counties, &politics, me);
+        assert!(known[3]);
+        politics.overlords[3] = Some(NationId(0));
+        assert!(is_near(
+            &politics.overlords,
+            &known,
+            me,
+            &Event::Trained { nation: NationId(3), county: CountyId(3), unit: UnitId(0), count: 1 }
+        ));
+    }
+
+    #[test]
+    fn watching_hears_of_the_whole_world() {
+        let (counties, politics) = world();
+        let known = known_realms(&counties, &politics, None);
+        assert!(known.iter().all(|&k| !k));
+        let far = Event::AllianceMade { a: NationId(2), b: NationId(3) };
+        assert!(is_near(&politics.overlords, &known, None, &far));
+    }
 }
