@@ -1,9 +1,10 @@
 // Land cover for the terrain's cover layer (scripts/map/terrain.ts): the Copernicus Global Land Service's 2019 land
 // cover map (LC100: 100 m, discrete classes, CC BY 4.0) reduced to the terrain grid of a minute of arc. Per cell:
 // the share of its land under trees (open forest counting half), the share under crops, the share of the trees
-// that are conifers (mixed or unknown forest counting half), the share of bare or sparsely grown land, and the share
-// of the whole cell under water (sea, lakes, reservoirs; WATER_UNKNOWN where the map has no data). It's today's land, not 1000 AD's: Europe and China
-// were more wooded then. The map holds about 50 billion pixels, so worker threads each reduce a band of rows.
+// that are conifers (mixed or unknown forest counting half), the share of bare or sparsely grown land, the share
+// built up (class 50), and the share of the whole cell under water (sea, lakes, reservoirs; WATER_UNKNOWN where the
+// map has no data). It's today's land, not 1000 AD's: Europe and China were more wooded then. The map holds about
+// 50 billion pixels, so worker threads each reduce a band of rows.
 
 import { availableParallelism } from "node:os";
 import { isMainThread, parentPort, Worker, workerData } from "node:worker_threads";
@@ -22,17 +23,19 @@ export interface CoverGrid {
   conifers: Uint8Array<ArrayBuffer>;
   bare: Uint8Array<ArrayBuffer>;
   water: Uint8Array<ArrayBuffer>;
+  urban: Uint8Array<ArrayBuffer>;
 }
 
 /** The water share of a cell the map holds no data for. */
 export const WATER_UNKNOWN = 128;
-const KEYS = ["trees", "crops", "conifers", "bare", "water"] as const;
+const KEYS = ["trees", "crops", "conifers", "bare", "water", "urban"] as const;
 const grid = (n: number): CoverGrid => ({
   trees: new Uint8Array(n),
   crops: new Uint8Array(n),
   conifers: new Uint8Array(n),
   bare: new Uint8Array(n),
   water: new Uint8Array(n).fill(WATER_UNKNOWN),
+  urban: new Uint8Array(n),
 });
 
 interface Job {
@@ -96,7 +99,7 @@ async function reduce({ file, rows: [r0, r1] }: Job): Promise<CoverGrid> {
   const { tree, conifer, crop } = classWeights();
   const out = grid((r1 - r0) * W);
   const counts = () => new Uint32Array(BAND_ROWS * W);
-  const [land, trees, conifers, crops, bare, seen, water] = [counts(), counts(), counts(), counts(), counts(), counts(), counts()];
+  const [land, trees, conifers, crops, bare, seen, water, urban] = [counts(), counts(), counts(), counts(), counts(), counts(), counts(), counts()];
   for (let band = r0; band < r1; band += BAND_ROWS) {
     const rows = Math.min(BAND_ROWS, r1 - band);
     // Input rows whose centers lie in the band's latitudes.
@@ -105,7 +108,7 @@ async function reduce({ file, rows: [r0, r1] }: Job): Promise<CoverGrid> {
     const y0 = Math.max(0, Math.ceil((north! - top) / py - 0.5));
     const y1 = Math.min(height, Math.ceil((north! - bottom) / py - 0.5));
     if (y0 >= y1) continue;
-    for (const a of [land, trees, conifers, crops, bare, seen, water]) a.fill(0);
+    for (const a of [land, trees, conifers, crops, bare, seen, water, urban]) a.fill(0);
     const [data] = (await image.readRasters({ window: [0, y0, width, y1], samples: [0] })) as unknown as [Uint8Array];
     for (let y = y0; y < y1; y++) {
       const row = Math.min(rows - 1, Math.max(0, Math.floor((90 - (north! - (y + 0.5) * py)) * CELLS_PER_DEGREE) - band));
@@ -118,6 +121,7 @@ async function reduce({ file, rows: [r0, r1] }: Job): Promise<CoverGrid> {
         if (v === 80 || v === 200) water[o]!++;
         if (v === 200) continue;
         land[o]!++;
+        if (v === 50) urban[o]!++;
         if (v === 60) bare[o]!++;
         trees[o]! += tree[v]!;
         conifers[o]! += conifer[v]!;
@@ -131,6 +135,7 @@ async function reduce({ file, rows: [r0, r1] }: Job): Promise<CoverGrid> {
       out.bare[o] = Math.round((255 * bare[i]!) / land[i]!);
       out.trees[o] = Math.round((255 * trees[i]!) / (2 * land[i]!));
       out.crops[o] = Math.round((255 * crops[i]!) / land[i]!);
+      out.urban[o] = Math.round((255 * urban[i]!) / land[i]!);
       out.conifers[o] = trees[i] ? Math.round((255 * conifers[i]!) / (2 * trees[i]!)) : 0;
     }
   }
