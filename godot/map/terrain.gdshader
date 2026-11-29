@@ -144,19 +144,21 @@ void fragment() {
 	// it, so a vineyard or a field never turns grey.
 	float farmed = smoothstep(0.1, 0.45, c.b + 0.3 * (broad.a - 0.5));
 	// The true slope in metres a metre, from the heights' scale on the map: the map is Miller's, so a pixel is
-	// 4.887 km east times the cosine of the latitude, and 4.887 km south times the cosine of 0.8 times it. Not the
+	// 4.892 km east times the cosine of the latitude, and 4.892 km south times the cosine of 0.8 times it. Not the
 	// shading normal's exaggerated slope: rock and gullies belong on ground that truly stands steep, above a real
 	// threshold, not on every ordinary hill.
 	float lat = abs(latitude(map_xz.y));
-	float px_east = max(4887.0 * cos(radians(lat)), 489.0);
-	float px_south = max(4887.0 * cos(radians(0.8 * lat)), 489.0);
+	float px_east = max(4892.0 * cos(radians(lat)), 489.0);
+	float px_south = max(4892.0 * cos(radians(0.8 * lat)), 489.0);
 	float true_grade = length(vec2(hx / px_east, hz / px_south)) / (2.0 * e);
 	// Gullies finer than the heights, running downhill as water cuts them, in two octaves, on steep ground only and
-	// off the fields; each also tells how deep in a gully the point lies (snow lingers there, and the ridges between
-	// catch the light). Water cuts gullies from about 18 degrees (33%) up, and they are in full by 35 (70%).
+	// off the fields and woods; each also tells how deep in a gully the point lies (snow lingers there, and the ridges
+	// between catch the light). The heights are smoothed over some 5 km before they get here, so these are the slopes
+	// of 5 km of ground, not of a face: water cuts gullies from about 0.17 (10 degrees) up, and they are in full by
+	// 0.36 (20).
 	float fine_shown = 1.0 - smoothstep(0.035, 0.14, footprint);
 	float gully = 0.0;
-	float steep = smoothstep(0.33, 0.70, true_grade + 0.10 * (fine.a - 0.5)) * (1.0 - 0.85 * farmed) * (0.6 + 0.8 * fine.b);
+	float steep = smoothstep(0.17, 0.36, true_grade + 0.10 * (fine.a - 0.5)) * (1.0 - 0.85 * farmed) * (1.0 - 0.7 * c.r) * (0.6 + 0.8 * fine.b);
 	if (fine_shown * steep > 0.01) {
 		vec2 slope = vec2(hx, hz) / (2.0 * e);
 		for (int o = 0; o < 2; o++) {
@@ -214,11 +216,12 @@ void fragment() {
 	float shore_rock = (1.0 - smoothstep(0.04, 0.22, shore_w)) * smoothstep(9.0, 25.0, rise_per_km) * shore_detail;
 
 	// Rock on steep slopes, in strata; scree a little below; coastal rock where steep ground meets the sea. Bare rock
-	// from about 30 degrees (58%) up, and in full by 45 (100%), where soil no longer holds; woods and fields keep it
-	// off, so a forested mountain side stays green and a vineyard slope stays a vineyard.
+	// from 0.20 (11 degrees of the heights' slope over some 5 km) up, and in full by 0.40 (22), where soil no longer
+	// holds; woods and fields keep it off, so a forested mountain side stays green and a vineyard slope stays a
+	// vineyard.
 	float slope = 1.0 - n.y;
 	float rocky = max(
-		smoothstep(0.58, 1.0, true_grade + 0.10 * (fine.r - 0.5)) * (1.0 - 0.75 * c.r) * (1.0 - 0.9 * farmed),
+		smoothstep(0.20, 0.40, true_grade + 0.08 * (fine.r - 0.5)) * (1.0 - 0.75 * c.r) * (1.0 - 0.9 * farmed),
 		shore_rock * (0.45 + 0.55 * fine.r)
 	);
 	vec3 rock = mix(rock_dark, rock_light, 0.25 + 0.6 * fine.r * fine.g);
