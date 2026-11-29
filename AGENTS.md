@@ -11,7 +11,7 @@ Agents from other harnesses (Antigravity, opencode) work on Portolan for the orc
 - **No tracker.** Don't use the tracker (`scripts/task`): the dispatcher posts your report to the task.
 - **Hands off.** No `sudo`, no installs. Never stop a process you didn't start: a Godot render or the user's local model may be running.
 - **The allow-list.** Commands outside the run's allow-list are refused. If you need one, say so in your report instead of working around it.
-- **The GPU is shared.** Render only through `scripts/shots.sh` or `scripts/views.sh`, which wait for `/tmp/portolan-gpu.lock`.
+- **The GPU is shared.** Render only through `scripts/shots.sh` or `scripts/views.sh`. They wait for `/tmp/portolan-gpu.lock` and give Godot no terminal input. Never run `godot` or `xvfb-run` for a render yourself: under an agent's terminal it can freeze while holding the lock, and every other agent waits on it.
 - **The bridge.** Build it in your worktree before rendering, with `scripts/build-bridge.sh linux`. The first build takes several minutes.
 - **Judge by looking.** Look at your screenshots before you say anything about how they look. Never claim a result you haven't seen.
 - **Checks.** Before you finish, run `scripts/check.sh --quick` and give its result.
