@@ -262,7 +262,8 @@ mod tests {
         runner.send(Request::Players(vec![ottomans]));
         runner.send(Request::Submit { issuer: ottomans, command: Command::DebugConquer { count: 500 } });
         runner.send(Request::Submit { issuer: ottomans, command: Command::DebugConquer { count: 0 } });
-        let deadline = Instant::now() + Duration::from_secs(5);
+        // A cap, not a speed test: the loop ends as soon as the days are run, and agents may load the machine.
+        let deadline = Instant::now() + Duration::from_secs(30);
         let (mut day, mut taken, mut rejected) = (0, 0, 0);
         while (day < 40 || taken < 450) && Instant::now() < deadline {
             for u in runner.drain() {
