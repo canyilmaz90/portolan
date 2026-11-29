@@ -1156,8 +1156,9 @@ func _gpu_by_mode() -> void:
 func _shoot(dir: String, name: String) -> void:
 	await _towns_built()
 	# Whatever the towns hand over late (their level ground, in quarter seconds) has arrived once this much time passes.
-	await get_tree().create_timer(0.5).timeout
-	await _towns_built()
+	if _still_clock:
+		await get_tree().create_timer(0.5).timeout
+		await _towns_built()
 	for i in 8:
 		await get_tree().process_frame
 	await RenderingServer.frame_post_draw
