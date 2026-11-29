@@ -90,6 +90,8 @@ var material: ShaderMaterial
 ## and the towns' own: the same shader as the ground, drawn after it).
 var city_materials: Array[ShaderMaterial] = []
 var houses := 0
+## The skirt of contact shade round every foot (a chain of coats: `_city_materials`).
+var _skirt: ShaderMaterial
 var towns := Towns.new()
 var _meshes := {}
 var _sim: SimHost
@@ -272,7 +274,24 @@ func _city_materials(map: WorldMap, terrain: Terrain) -> void:
 	# rivers and shadows after them (world_map.gd's order: the sea, the fills, the ground, the roads, the bands, the
 	# lines, the rivers, the shadows, the names). Each town's its own instance, so only the near ones cast shadows.
 	city_materials[3].render_priority = 1
-	city_materials[1].render_priority = 6
+	# The shadows and the skirt of contact shade over the rivers' water (drawn at 5) but under their lines.
+	city_materials[1].render_priority = 4
+	city_materials[1].set_shader_parameter("coast_map", terrain.coast_texture)
+	# The skirt: three coats, each wider and fainter, so the shade is soft, deepest at the foot.
+	var next: ShaderMaterial = null
+	for widths in [[0.7, 0.10], [0.4, 0.12], [0.18, 0.14]]:
+		var coat := ShaderMaterial.new()
+		coat.shader = load("res://map/city_skirt.gdshader")
+		for k in ["relief_map", "height_map"]:
+			coat.set_shader_parameter(k, city_materials[1].get_shader_parameter(k))
+		coat.set_shader_parameter("map_size", Vector2(map.width, map.height))
+		coat.set_shader_parameter("coast_map", terrain.coast_texture)
+		coat.set_shader_parameter("skirt", widths[0])
+		coat.set_shader_parameter("strength", widths[1])
+		coat.render_priority = 4
+		coat.next_pass = next
+		next = coat
+	_skirt = next
 
 
 ## Gives a ground material (anything drawn with land_color.gdshaderinc) the land's colour as the terrain has it: the
@@ -360,16 +379,11 @@ func _process(delta: float) -> void:
 				if done.kind == "town":
 					var standing := _add_mesh(done.standing, city_materials[0], node, TOWN_SEEN_TO, done.style)
 					if standing:
-						var shadows := MeshInstance3D.new()
-						shadows.mesh = standing.mesh
-						shadows.custom_aabb = standing.custom_aabb
-						shadows.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-						shadows.material_override = city_materials[1]
-						shadows.visibility_range_end = SHADOWS_SEEN_TO
-						node.add_child(shadows)
+						_shade(standing.mesh, node)
 					var trees := _add_mesh(done.trees, city_materials[0], node, TREES_WHOLE_TO, done.style)
 					if trees:
 						_on_ground(trees)
+						_shade(trees.mesh, node)
 					var far_trees := _add_mesh(done.far_trees, city_materials[0], node, TREES_SEEN_TO, done.style)
 					if far_trees:
 						_on_ground(far_trees)
@@ -377,6 +391,20 @@ func _process(delta: float) -> void:
 					_add_mesh(done.ground, city_materials[2], node, GROUND_SEEN_TO, done.style)
 					_add_mesh(done.roads, city_materials[3], node, GROUND_SEEN_TO, done.style)
 				_inner_shown(i)
+
+
+## The shadow on the ground of what a mesh holds, and the darker skirt round its feet where it meets the ground.
+## Their boxes are set about the ground, as the trees' are (`_on_ground`), or Godot would measure the seen range to
+## a box raised over the town and draw nothing.
+func _shade(mesh: Mesh, parent: Node3D) -> void:
+	for drawn_with in [city_materials[1], _skirt]:
+		var shade := MeshInstance3D.new()
+		shade.mesh = mesh
+		shade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		shade.material_override = drawn_with
+		shade.visibility_range_end = SHADOWS_SEEN_TO
+		parent.add_child(shade)
+		_on_ground(shade)
 
 
 ## A town's trees are seen out to a distance from the ground they stand on: Godot measures it to the middle of a
