@@ -36,6 +36,7 @@ varying vec3 base;
 varying float made_of;
 varying vec3 at;
 varying float above;
+varying float hide_flat;
 
 const vec3 SUN = vec3(-0.55, 0.68, -0.48);
 const vec3 SUNLIGHT = vec3(1.0, 0.92, 0.78);
@@ -71,6 +72,7 @@ void vertex() {
 	normal_w = NORMAL;
 	base = COLOR.rgb;
 	made_of = COLOR.a;
+	hide_flat = (CUSTOM0.w > 1.5 || CUSTOM0.w < -0.5) ? 1.0 : 0.0;
 }
 
 // The normal `n` turned by a surface's own (`grain`, in the surface's frame, which runs with `uv`).
@@ -92,6 +94,10 @@ vec3 grained(vec3 n, vec2 uv, vec3 grain) {
 }
 
 void fragment() {
+	bool flat_map = map_mode != MODE_TERRAIN;
+	if (flat_map && hide_flat > 0.5) {
+		discard;
+	}
 	int material = int(made_of * 10.0 + 0.5);
 	vec2 uv = UV;
 	vec2 span = fwidth(uv);
@@ -201,7 +207,6 @@ void fragment() {
 	}
 	vec3 sun_way = normalize(SUN);
 	float sun = max(dot(n, sun_way), 0.0);
-	bool flat_map = map_mode != MODE_TERRAIN;
 	vec3 sky = flat_map ? vec3(0.54, 0.50, 0.43) : SKYLIGHT;
 	vec3 bounce = flat_map ? vec3(0.44, 0.39, 0.31) : BOUNCE;
 	vec3 light = SUNLIGHT * sun * (flat_map ? 0.88 : 1.02) + mix(bounce, sky, n.y * 0.5 + 0.5) * 0.92;

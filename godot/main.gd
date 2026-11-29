@@ -143,6 +143,8 @@ func _ready() -> void:
 	_update_field()
 
 	var names_start := Time.get_ticks_msec()
+	names.cam = cam
+	names.relief = terrain.relief
 	names.setup(map, terrain.relief_texture)
 	var realms := {}
 	for h in range(1, map.holders.size() + 1):

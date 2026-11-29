@@ -276,8 +276,8 @@ func _city_materials(map: WorldMap, terrain: Terrain) -> void:
 	# rivers and shadows after them (world_map.gd's order: the sea, the fills, the ground, the roads, the bands, the
 	# lines, the rivers, the shadows, the names). Each town's its own instance, so only the near ones cast shadows.
 	city_materials[3].render_priority = 1
-	# The shadows and the skirt of contact shade over the rivers' water (drawn at 5) but under their lines.
-	city_materials[1].render_priority = 4
+	# The shadows over the rivers' water (drawn at 5) and under the names (7+), so shadow stencils never cut rivers.
+	city_materials[1].render_priority = 6
 	terrain.share_coast(city_materials[1])
 	# The skirt: three coats, each wider and fainter, so the shade is soft, deepest at the foot.
 	var next: ShaderMaterial = null

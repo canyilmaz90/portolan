@@ -37,7 +37,7 @@ uniform float relief_scale = 0.006;
 uniform vec3 vellum : source_color = vec3(0.92, 0.86, 0.72);
 uniform vec3 aged : source_color = vec3(0.84, 0.74, 0.56);
 uniform float wash = 0.6;
-uniform float resource_wash = 0.62;
+uniform float resource_wash = 0.74;
 
 const vec3 SUN = vec3(-0.55, 0.68, -0.48);
 const float NOISE_PX = 48.0;

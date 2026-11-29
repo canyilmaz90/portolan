@@ -851,6 +851,21 @@ impl Geometry {
         }
     }
 
+    /// Its vertices from `from` on are a garden enclosure wall (following the ground in terrain mode, hidden in flat
+    /// maps so an enclosure without its garden never shows as a lone empty box).
+    fn garden_wall(&mut self, from: usize) {
+        for foot in &mut self.feet[from..] {
+            foot[3] = 2.0;
+        }
+    }
+
+    /// Its vertices from `from` on belong only to a garden setting (hidden on flat maps where gardens are omitted).
+    fn hide_flat(&mut self, from: usize) {
+        for foot in &mut self.feet[from..] {
+            foot[3] = -1.0;
+        }
+    }
+
     /// `other`'s triangles after this one's: drawn over them.
     fn append(&mut self, other: Geometry) {
         let first = self.positions.len() as u32;
@@ -2355,13 +2370,13 @@ fn villa(out: &mut Geometry, soil: &mut Geometry, at: P2, way: P2, back: P2, big
     let plaster = shade(rgb_of(rng.pick(&[(0.86, 0.66, 0.46), (0.88, 0.74, 0.55), (0.84, 0.6, 0.5)])), 1.0);
     soil.lay(&q((-0.2, 0.2), (0.0, 0.34)), &[[1.0, 0.1]], rgb(0.74, 0.66, 0.52), EARTH);
     // Its walls, with the gate between.
-    // Stuccoed garden walls, following the lie of the land.
+    // Stuccoed garden walls, following the lie of the land (hidden on flat maps so no empty box stands without its garden).
     let wall = |out: &mut Geometry, a: P2, b: P2| {
         let side = mul(unit(turn(sub(b, a))), 0.006);
         let slab = [sub(a, side), sub(b, side), add(b, side), add(a, side)];
         let from = out.positions.len();
         out.prism(middle(&slab), &slab, 0.0, 0.024, shade(plaster, 0.92), STONE);
-        out.following(from);
+        out.garden_wall(from);
     };
     let gate = 0.03 / big;
     wall(out, p(-0.2, 0.0), p(-gate, 0.0));
@@ -2374,7 +2389,9 @@ fn villa(out: &mut Geometry, soil: &mut Geometry, at: P2, way: P2, back: P2, big
         let (u0, v0) = (if u < 0.0 { -0.13 } else { 0.02 }, 0.04 + v * 0.085);
         soil.lay(&q((u0, u0 + 0.11), (v0, v0 + 0.07)), &[[1.0, 0.0]], rgb(0.33, 0.44, 0.22), GRASS);
     }
+    let well_from = out.positions.len();
     well(out, p(0.0, 0.115));
+    out.hide_flat(well_from);
     // Cypresses along the side walls, as far apart in a great garden as in a small one.
     let rows = ((0.27 * big - 0.03) / 0.04) as usize + 1;
     for k in 0..rows {
