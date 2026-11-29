@@ -23,9 +23,8 @@ stencil_mode read, compare_not_equal, 2;
 
 #include "res://map/terrain.gdshaderinc"
 #include "res://map/behind.gdshaderinc"
+#include "res://map/coast.gdshaderinc"
 
-// 128 + 8 x the signed distance to the shore in map pixels, positive on land.
-uniform sampler2D coast_map : filter_linear_mipmap, repeat_enable;
 // The terrain's tiling noise, NOISE_PX map pixels across.
 uniform sampler2D noise_map : filter_linear_mipmap, repeat_enable;
 // 255 x sqrt(metres / 6000): the water's depth.
@@ -191,7 +190,7 @@ void fragment() {
 	vec2 uv = map_uv(here);
 	float footprint = length(fwidth(here));
 	// How far the shore is (map pixels, positive on land), and whether this is land.
-	float d = (texture(coast_map, uv).r * 255.0 - 128.0) / 8.0;
+	float d = coast_dist(here, map_size, footprint);
 	float waterline = max(fwidth(d), 1e-4);
 	float land = smoothstep(-waterline, waterline, d);
 	// How far the land is, in map pixels, as the map's water has it by a shore: the river's bank; past a mouth, in the
@@ -226,15 +225,12 @@ void fragment() {
 		float depth = pow(texture(depth_map, uv).r, 2.0) * 6000.0;
 		color = mix(flat_shelf, flat_deep, smoothstep(150.0, 2500.0, depth));
 		color = mix(color, flat_coastal, exp(-2.0 * from_land / max(1.5, 10.0 * footprint)));
-		vec2 o = 8.0 / map_size;
-		float wide = 0.25 * (textureLod(coast_map, uv + vec2(o.x, o.y), 4.0).r + textureLod(coast_map, uv + vec2(-o.x, o.y), 4.0).r
-			+ textureLod(coast_map, uv + vec2(o.x, -o.y), 4.0).r + textureLod(coast_map, uv - o, 4.0).r);
-		float lake = smoothstep(1.0, 4.0, (wide * 255.0 - 128.0) / 8.0);
+		float lake = smoothstep(1.0, 4.0, coast_wide(uv, map_size));
 		color = mix(color, flat_shallows, flat_shallow_tint * (1.0 - 0.7 * lake) * exp(-2.5 * from_land / max(0.4, 4.0 * footprint)));
 		// In the water, the land's shadow on it, as the flat sea has it.
 		float reach = max(0.25, 2.5 * footprint);
 		vec2 sunward = here + normalize(SUN.xz) * reach;
-		float land_there = smoothstep(0.0, 0.3, (texture(coast_map, map_uv(sunward)).r * 255.0 - 128.0) / 8.0);
+		float land_there = smoothstep(0.0, 0.3, coast_dist(sunward, map_size, footprint));
 		color *= 1.0 - (1.0 - land) * land_shadow * land_there * exp(-1.5 * max(-d, 0.0) / reach) * (1.0 - smoothstep(2.0, 4.0, footprint));
 		// The coasts' brown line along the banks.
 		float shore_line = 0.55 * (1.0 - smoothstep(0.45, 1.1, abs(off - edge))) * smoothstep(2.0, 4.0, edge) * banked;

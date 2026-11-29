@@ -10,9 +10,8 @@ shader_type spatial;
 render_mode unshaded, cull_disabled, fog_disabled, depth_test_disabled, blend_mix;
 
 #include "res://map/paper.gdshaderinc"
+#include "res://map/coast.gdshaderinc"
 
-// 128 + 8 x the signed distance to the shore in map pixels, positive on land.
-uniform sampler2D coast_map : filter_linear_mipmap, repeat_enable;
 // 255 x sqrt(metres / 6000).
 uniform sampler2D depth_map : filter_linear_mipmap, repeat_enable;
 uniform sampler2D rose_map : source_color, filter_linear_mipmap;
@@ -77,9 +76,9 @@ const vec2 CIRCLE[16] = vec2[](vec2(1.0, 0.0), vec2(0.92388, 0.38268), vec2(0.70
 
 void fragment() {
 	vec2 uv = vec2(map_xz.x / map_size.x, clamp(map_xz.y / map_size.y, 0.0, 1.0));
-	float d = (texture(coast_map, uv).r * 255.0 - 128.0) / 8.0;
 	// Map pixels a screen pixel spans here.
 	float footprint = max(length(fwidth(map_xz)) * 0.7071, 1e-4);
+	float d = coast_dist(map_xz, map_size, footprint);
 	float land = smoothstep(-footprint, footprint, d);
 
 	// The vellum: darker and browner in broad patches, its grain and fibres, foxing, the rings of old stains.
@@ -98,7 +97,8 @@ void fragment() {
 
 	// Land: a wash along its coasts, a few screen pixels deep; small islands painted.
 	color = mix(color, mix(color, ochre, 0.45), land * (1.0 - smoothstep(1.0, 7.0, d / footprint)));
-	float around = (textureLod(coast_map, uv, 3.5).r * 255.0 - 128.0) / 8.0;
+	float around_mip = 3.5 + log2(max(coast_size.x / map_size.x, 1.0));
+	float around = (textureLod(coast_map, uv, around_mip).r * 255.0 - coast_zero) / coast_steps;
 	float island = land * (1.0 - smoothstep(-6.0, -3.0, around));
 	float pick = paper_hash(floor(map_xz / 30.0) + 0.5);
 	vec3 paint = pick < 0.4 ? red_ink : (pick < 0.7 ? gold : blue);

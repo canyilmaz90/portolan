@@ -2522,13 +2522,21 @@ mod tests {
             .filter(|b| b.points.iter().any(|p| p[0] > low[0] && p[0] < high[0] && p[1] > low[1] && p[1] < high[1]))
             .collect();
         let wet = crate::city::Wet::new(bands, low, high);
+        let counties_json = std::fs::read_to_string(root.join("godot/data/map/counties.json")).unwrap();
+        let coast_steps: f32 = counties_json
+            .find("\"stepsPerPixel\":")
+            .and_then(|i| {
+                let s = &counties_json[i + "\"stepsPerPixel\":".len()..];
+                s.trim_start().split(|c: char| !c.is_ascii_digit() && c != '.').next()?.parse().ok()
+            })
+            .unwrap_or(8.0);
         let ground = Ground {
             width: 8192,
             height: 4096,
             ids: &ids,
             coast: &coast,
             zero: 128.0,
-            steps: 8.0,
+            steps: coast_steps,
             heights: &heights,
             relief: &relief,
             anchor: [0.0, 0.0],

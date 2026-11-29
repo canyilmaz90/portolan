@@ -1690,7 +1690,10 @@ impl Towns {
         let (width, height) = (width as usize, height as usize);
         let Some(field) = heights.bind().field.clone() else { return PackedByteArray::new() };
         let Some(raised) = relief.bind().field.clone() else { return PackedByteArray::new() };
-        if ids.len() != width * height * 2 || coast.len() != width * height || seats.len() != pops.len() {
+        if ids.len() != width * height * 2
+            || portolan_mapmesh::coast_detail(coast.len(), width, height).is_none()
+            || seats.len() != pops.len()
+        {
             godot_error!("towns: the county image, the coast field or the seats don't fit");
             return PackedByteArray::new();
         }

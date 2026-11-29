@@ -7,10 +7,7 @@ stencil_mode read, write, compare_not_equal, 2;
 
 #include "res://map/terrain.gdshaderinc"
 #include "res://map/behind.gdshaderinc"
-
-// 128 + 8 x the signed distance to the shore in map pixels, positive on land: a shadow falls on the ground it stands
-// on, not on the water, so it fades out over the sea and the lakes.
-uniform sampler2D coast_map : filter_linear_mipmap, repeat_enable;
+#include "res://map/coast.gdshaderinc"
 
 uniform float fade = 1.0;
 uniform vec3 dark : source_color = vec3(0.06, 0.07, 0.11);
@@ -39,6 +36,6 @@ void fragment() {
 		discard;
 	}
 	ALBEDO = dark;
-	float shore = (texture(coast_map, map_uv(map_xz)).r * 255.0 - 128.0) / 8.0;
+	float shore = coast_dist(map_xz, map_size, length(fwidth(map_xz)));
 	ALPHA = strength * fade * smoothstep(0.1, 0.9, shore);
 }

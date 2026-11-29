@@ -400,20 +400,11 @@ impl Ground<'_> {
         u16::from_le_bytes([self.ids[i], self.ids[i + 1]])
     }
 
-    /// The signed distance to the shore (map pixels, positive on land), bilinear; x wraps.
+    /// The signed distance to the shore (layout units, positive on land), smooth C2 B-spline + coastal wandering
+    /// matching `coast.gdshaderinc`; x wraps.
     pub(crate) fn shore(&self, p: [f32; 2]) -> f32 {
         let p = self.real(p);
-        let (fx, fy) = (p[0] - 0.5, (p[1] - 0.5).clamp(0.0, (self.height - 1) as f32));
-        let (x0, y0) = (fx.floor(), fy.floor());
-        let (tx, ty) = (fx - x0, fy - y0);
-        let at = |x: f32, y: f32| {
-            let column = (x as i64).rem_euclid(self.width as i64) as usize;
-            let row = (y as usize).min(self.height - 1);
-            (self.coast[row * self.width + column] as f32 - self.zero) / self.steps
-        };
-        let top = at(x0, y0) * (1.0 - tx) + at(x0 + 1.0, y0) * tx;
-        let bottom = at(x0, y0 + 1.0) * (1.0 - tx) + at(x0 + 1.0, y0 + 1.0) * tx;
-        (top * (1.0 - ty) + bottom * ty) / self.scale
+        crate::coast::smooth_coast(self.coast, self.width, self.height, self.zero, self.steps, p[0], p[1]) / self.scale
     }
 
     /// The way the shore field rises (toward the land), by the map pixel.

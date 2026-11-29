@@ -94,6 +94,98 @@ export function contours(value: (x: number, y: number) => number, width: number,
   return rings;
 }
 
+/**
+ * Like `contours`, but evaluates an arbitrary continuous signed field `evalAt(mx, my)` (in map pixels, positive on
+ * land) directly on each cell of a `width x height` grid (`scale` grid cells per map pixel) cut `sub` times either way.
+ * `skipCell(cx, cy)` may return true when the cell (corners (cx,cy)..(cx+1,cy+1)) cannot cross 0.
+ */
+export function contoursField(
+  evalAt: (mx: number, my: number) => number,
+  skipCell: (cx: number, cy: number) => boolean,
+  width: number,
+  height: number,
+  sub: number,
+  scale: number,
+): Ring[] {
+  const mapWidth = width / scale;
+  const mapHeight = height / scale;
+  const columns = width * sub;
+  const edgeKey = (X: number, Y: number, vertical: boolean) => (Y * columns + (((X % columns) + columns) % columns)) * 2 + (vertical ? 1 : 0);
+  const next = new Map<number, number>();
+  const point = new Map<number, [number, number]>();
+  const v = new Float64Array((sub + 1) * (sub + 1));
+  type Crossing = { key: number; leaving: boolean };
+  const found: Crossing[] = [];
+  for (let cy = -1; cy < height; cy++) {
+    for (let cx = 0; cx < width; cx++) {
+      if (cy >= 0 && cy < height - 1 && skipCell(cx, cy)) continue;
+      let anyPos = false;
+      let anyNeg = false;
+      for (let j = 0; j <= sub; j++) {
+        const my = (cy + j / sub + 0.5) / scale;
+        const outsideY = my < 0.5 / scale || my > mapHeight - 0.5 / scale;
+        for (let i = 0; i <= sub; i++) {
+          const mx = (cx + i / sub + 0.5) / scale;
+          const val = outsideY ? -1 : evalAt(mx, my);
+          v[j * (sub + 1) + i] = val;
+          if (val > 0) anyPos = true;
+          else anyNeg = true;
+        }
+      }
+      if (!anyPos || !anyNeg) continue;
+      for (let j = 0; j < sub; j++) {
+        for (let i = 0; i < sub; i++) {
+          const X = cx * sub + i;
+          const Y = (cy + 1) * sub + j;
+          const corners = [v[j * (sub + 1) + i]!, v[j * (sub + 1) + i + 1]!, v[(j + 1) * (sub + 1) + i + 1]!, v[(j + 1) * (sub + 1) + i]!];
+          const fine = (corners[0]! > 0 ? 1 : 0) + (corners[1]! > 0 ? 1 : 0) + (corners[2]! > 0 ? 1 : 0) + (corners[3]! > 0 ? 1 : 0);
+          if (fine === 0 || fine === 4) continue;
+          const spots: [number, number][] = [[X, Y], [X + 1, Y], [X + 1, Y + 1], [X, Y + 1]];
+          const keys = [edgeKey(X, Y, false), edgeKey(X + 1, Y, true), edgeKey(X, Y + 1, false), edgeKey(X, Y, true)];
+          found.length = 0;
+          for (let k = 0; k < 4; k++) {
+            const [p, q] = [corners[k]!, corners[(k + 1) % 4]!];
+            if (p > 0 === q > 0) continue;
+            const key = keys[k]!;
+            if (!point.has(key)) {
+              const f = p / (p - q);
+              const [P, Q] = [spots[k]!, spots[(k + 1) % 4]!];
+              point.set(key, [((P[0] + f * (Q[0] - P[0])) / sub + 0.5) / scale, ((P[1] + f * (Q[1] - P[1])) / sub - 1 + 0.5) / scale]);
+            }
+            found.push({ key, leaving: p > 0 });
+          }
+          const middle = corners[0]! + corners[1]! + corners[2]! + corners[3]! > 0;
+          for (let k = 0; k < found.length; k++) {
+            if (!found[k]!.leaving) continue;
+            const partner = found[(k + (middle || found.length === 2 ? 1 : found.length - 1)) % found.length]!;
+            next.set(found[k]!.key, partner.key);
+          }
+        }
+      }
+    }
+  }
+  const rings: Ring[] = [];
+  for (const start of next.keys()) {
+    if (!point.has(start)) continue;
+    const ring: Ring = [];
+    let key: number | undefined = start;
+    let shift = 0;
+    while (key !== undefined && point.has(key)) {
+      const [px, py] = point.get(key)!;
+      point.delete(key);
+      if (ring.length) {
+        const last = ring[ring.length - 1]!;
+        if (px + shift - last[0] > mapWidth / 2) shift -= mapWidth;
+        else if (last[0] - (px + shift) > mapWidth / 2) shift += mapWidth;
+      }
+      ring.push([px + shift, py]);
+      key = next.get(key);
+    }
+    rings.push(ring);
+  }
+  return rings;
+}
+
 /** Twice a ring's signed area: positive for a ring running clockwise on screen (y down). */
 export function area2(ring: Ring): number {
   let sum = 0;

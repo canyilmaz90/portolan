@@ -15,9 +15,8 @@ stencil_mode read, compare_not_equal, 2;
 
 #include "res://map/land_color.gdshaderinc"
 #include "res://map/behind.gdshaderinc"
+#include "res://map/coast.gdshaderinc"
 
-// 128 + 8 x the signed distance to the shore in map pixels, positive on land: the ground stays on the land.
-uniform sampler2D coast_map : filter_linear_mipmap, repeat_enable;
 uniform sampler2DArray surfaces : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float fade = 1.0;
 // Map pixels to one of the city's own measure (the size it is drawn at).
@@ -296,7 +295,7 @@ void fragment() {
 		color = dress_land(map_xz, color, sun_at, footprint);
 	}
 	// On the land only; but Venice's islands stand in its lagoon.
-	float shore = (texture(coast_map, map_uv(map_xz)).r * 255.0 - 128.0) / 8.0;
+	float shore = coast_dist(map_xz, map_size, footprint);
 	if (style != 6) {
 		alpha *= smoothstep(-0.5, 0.5, shore / max(fwidth(shore), 1e-4));
 	}

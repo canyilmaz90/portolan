@@ -6,6 +6,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { zstdDecompressSync } from "node:zlib";
 import sharp from "sharp";
+import { CoastGrid } from "../map/coast.ts";
 import { ROOT } from "../map/paths.ts";
 
 export const MAP_DIR = join(ROOT, "godot/data/map");
@@ -118,8 +119,12 @@ export async function loadGround(box: Box): Promise<Ground> {
   const { x0, y0, x1, y1 } = box;
   const ids = unzst(join(MAP_DIR, "county_ids.rg8.zst"));
   const coast = unzst(join(MAP_DIR, "coast.r8.zst"));
-  const table = JSON.parse(readFileSync(join(MAP_DIR, "counties.json"), "utf8")) as { coast: { zero: number; stepsPerPixel: number } };
-  const { zero, stepsPerPixel } = table.coast;
+  const table = JSON.parse(readFileSync(join(MAP_DIR, "counties.json"), "utf8")) as {
+    coast: { width?: number; height?: number; zero: number; stepsPerPixel: number };
+  };
+  const coastW = table.coast.width ?? WIDTH;
+  const coastH = table.coast.height ?? HEIGHT;
+  const coastGrid = new CoastGrid(coast, coastW, coastH, WIDTH, HEIGHT, table.coast.zero, table.coast.stepsPerPixel);
 
   // Heights: 16-bit metres on a grid twice the map's, each row's values the differences from the one before.
   const D = 2;
@@ -173,7 +178,6 @@ export async function loadGround(box: Box): Promise<Ground> {
 
   const clampX = (x: number) => Math.min(WIDTH - 1, Math.max(0, x));
   const clampY = (y: number) => Math.min(HEIGHT - 1, Math.max(0, y));
-  const coastAt = (cx: number, cy: number) => (coast[clampY(cy) * WIDTH + clampX(cx)]! - zero) / stepsPerPixel;
   const heightAt = (c: number, r: number) =>
     heights[Math.min(hh - 1, Math.max(0, r)) * hw + Math.min(hw - 1, Math.max(0, c))]!;
   const height = (x: number, y: number): number => {
@@ -193,17 +197,7 @@ export async function loadGround(box: Box): Promise<Ground> {
       const i = (clampY(Math.floor(y)) * WIDTH + clampX(Math.floor(x))) * 2;
       return ids[i]! | (ids[i + 1]! << 8);
     },
-    shore: (x, y) => {
-      const fx = x - 0.5;
-      const fy = y - 0.5;
-      const cx = Math.floor(fx);
-      const cy = Math.floor(fy);
-      const tx = fx - cx;
-      const ty = fy - cy;
-      const top = coastAt(cx, cy) * (1 - tx) + coastAt(cx + 1, cy) * tx;
-      const bottom = coastAt(cx, cy + 1) * (1 - tx) + coastAt(cx + 1, cy + 1) * tx;
-      return top * (1 - ty) + bottom * ty;
-    },
+    shore: (x, y) => coastGrid.signed(x, y),
     height,
     grade: (x, y) => {
       const gx = height(x + 0.5, y) - height(x - 0.5, y);

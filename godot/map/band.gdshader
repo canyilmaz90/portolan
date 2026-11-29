@@ -28,9 +28,8 @@ stencil_mode read, compare_not_equal, 2;
 
 #include "res://map/map.gdshaderinc"
 #include "res://map/terrain.gdshaderinc"
+#include "res://map/coast.gdshaderinc"
 
-// 128 + 8 x the signed distance to the shore in map pixels, positive on land: the bands stay on the land.
-uniform sampler2D coast_map : filter_linear_mipmap, repeat_enable;
 uniform vec3 border_color : source_color = vec3(0.16, 0.12, 0.09);
 uniform vec3 gold : source_color = vec3(0.95, 0.66, 0.2);
 uniform vec3 light : source_color = vec3(1.0, 0.96, 0.86);
@@ -201,7 +200,7 @@ void fragment() {
 	}
 	// On the land only, where a border meets the water.
 	vec2 here = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xz;
-	float shore = (texture(coast_map, map_uv(here)).r * 255.0 - 128.0) / 8.0;
+	float shore = coast_dist(here, map_size, map_px);
 	band.a *= smoothstep(-0.5, 0.5, shore / max(fwidth(shore), 1e-4));
 	ALBEDO = band.rgb;
 	ALPHA = depth_only ? 0.0 : band.a;

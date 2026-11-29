@@ -11,18 +11,17 @@ shader_type spatial;
 render_mode unshaded, cull_disabled, fog_disabled, depth_test_disabled, blend_mix;
 
 #include "res://map/map.gdshaderinc"
+#include "res://map/coast.gdshaderinc"
 
 // Resource n's color at (n, 0).
 uniform sampler2D resource_colors : source_color, filter_nearest;
 uniform vec3 no_resource : source_color = vec3(0.8, 0.77, 0.7);
 // The stripes' spacing on occupied land, in map pixels (set as the camera moves).
 uniform float stripe_period = 4.0;
-// The terrain's heights (metres), its coast field (128 + 8 x the signed distance to the shore in map pixels, positive
-// on land) and its tiling noise (NOISE_PX map pixels across).
+// The terrain's heights (metres) and its tiling noise (NOISE_PX map pixels across).
 uniform sampler2D height_map : filter_linear_mipmap, repeat_enable;
 // Map pixels a cell of height_map.
 uniform float height_cell = 1.0;
-uniform sampler2D coast_map : filter_linear_mipmap, repeat_enable;
 uniform sampler2D noise_map : filter_linear_mipmap, repeat_enable;
 uniform vec2 map_size = vec2(8192.0, 4096.0);
 // The shore's earth, and how strongly it tints the land's rim.
@@ -58,8 +57,8 @@ float metres(vec2 xz, float lod) {
 	return max(textureLod(height_map, map_uv(xz), lod).r, 0.0);
 }
 
-float shore_at(vec2 xz) {
-	return (texture(coast_map, map_uv(xz)).r * 255.0 - 128.0) / 8.0;
+float shore_at(vec2 xz, float footprint) {
+	return coast_dist(xz, map_size, footprint);
 }
 
 void fragment() {
@@ -108,23 +107,20 @@ void fragment() {
 		color *= 1.0 + 0.05 * near * (grain.r + grain.g - 1.0);
 	}
 	// The rim: a few screen pixels from afar, a kilometre or two up close.
-	float shore = shore_at(map_xz);
+	float shore = shore_at(map_xz, footprint);
 	float rim = exp(-2.5 * max(shore, 0.0) / max(0.3, 3.0 * footprint));
 	// Softer by lakes: water with land all around it (the coast field's average over some 32 pixels around is on
 	// land; along a sea's coast it is about the shore).
 	vec2 uv = map_uv(map_xz);
-	vec2 o = 8.0 / map_size;
-	float wide = 0.25 * (textureLod(coast_map, uv + vec2(o.x, o.y), 4.0).r + textureLod(coast_map, uv + vec2(-o.x, o.y), 4.0).r
-		+ textureLod(coast_map, uv + vec2(o.x, -o.y), 4.0).r + textureLod(coast_map, uv - o, 4.0).r);
-	rim *= 1.0 - 0.6 * smoothstep(1.0, 4.0, (wide * 255.0 - 128.0) / 8.0);
+	rim *= 1.0 - 0.6 * smoothstep(1.0, 4.0, coast_wide(uv, map_size));
 	// Gone from a continent's width away, where every pond in the coast field would speck the land.
 	rim *= 1.0 - smoothstep(2.0, 4.0, footprint);
 	color = mix(color, shore_earth, shore_tint * rim);
 	// The coast's slope: lit where the land falls toward the sun, shaded where it falls away, a little wider than the
 	// rim.
 	float s = max(0.2, 2.0 * footprint);
-	vec2 inland = vec2(shore_at(map_xz + vec2(s, 0.0)) - shore_at(map_xz - vec2(s, 0.0)),
-		shore_at(map_xz + vec2(0.0, s)) - shore_at(map_xz - vec2(0.0, s)));
+	vec2 inland = vec2(shore_at(map_xz + vec2(s, 0.0), footprint) - shore_at(map_xz - vec2(s, 0.0), footprint),
+		shore_at(map_xz + vec2(0.0, s), footprint) - shore_at(map_xz - vec2(0.0, s), footprint));
 	float facing = dot(-inland / max(length(inland), 1e-4), normalize(SUN.xz));
 	float slope = exp(-2.0 * max(shore, 0.0) / max(0.45, 4.0 * footprint)) * (1.0 - smoothstep(2.0, 4.0, footprint));
 	color *= 1.0 + shore_relief * slope * facing;
