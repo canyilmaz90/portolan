@@ -440,7 +440,8 @@ fn strips(
         let downstream =
             if free_end { None } else { heaviest(starting.get(&key(last))).map(|w| 0.5 * (w + weight_out)) };
 
-        let mut path = smooth(points, STEP);
+        let rounded = round_corners(points, |p| nearest_meeting(p) < 0.05);
+        let mut path = smooth(&rounded, STEP);
         path.dedup();
         unkink(&mut path);
         if path.len() < 2 {
@@ -518,9 +519,24 @@ fn strips(
             }
         }
         let ease = EASE.min(0.5 * length);
-        // What the ground makes of it (`beds`), and how sharply it bends at each point (`bends`).
+        // What the ground makes of it (`beds`), and how sharply it bends at each point (`bends`), smoothed along the
+        // course so point bars and deep channels swell and taper cleanly into each bend.
         let Beds { braid: braids, wander: wanders, stony, free } = beds(&path, &along, heights, &towns);
-        let bent_by = bends(&path, &along);
+        let raw_bends = bends(&path, &along);
+        let mut signed_bends: Vec<f32> = (0..path.len())
+            .map(|k| {
+                let v = (base + 2 * k) * 4;
+                let push = [mesh.custom[v], mesh.custom[v + 1]];
+                raw_bends[k]
+                    .map_or(0.0, |(toward, curvature)| curvature * (toward[0] * push[0] + toward[1] * push[1]).signum())
+            })
+            .collect();
+        if signed_bends.len() >= 3 {
+            signed_bends[0] = signed_bends[1];
+            let last = signed_bends.len() - 1;
+            signed_bends[last] = signed_bends[last - 1];
+        }
+        let smooth_bends = smooth_along(&signed_bends, &along, 0.35);
         let seed = (index as f32 * 0.754_877_7).fract() * 512.0;
         let mut vary_phase = 0.0;
         let mut bed_phase = 0.0;
@@ -586,17 +602,20 @@ fn strips(
             if k > 0 {
                 vary_phase += (s - along[k - 1]) / (VARY_WAVE * width);
             }
-            // A town holds its river to one width (so it is built about it as it always was).
-            let settle = smoothstep(0.1, 1.0, nearest_meeting(path[k])) * open * free[k];
-            let wave = 0.7 * noise1(vary_phase + seed) + 0.3 * noise1(2.3 * vary_phase + seed + 40.0);
-            let vary = 1.0 + (VARY + VARY_BRAIDED * braid) * wave * settle;
+            // Even through a town a river varies gently in width (its `RiverBand` tells the town the same width), while
+            // swelling more freely in the open country and on bends where point bars form.
+            let urban_vary = 0.55 + 0.45 * free[k];
+            let settle = smoothstep(0.1, 1.0, nearest_meeting(path[k])) * open;
+            let wave = 0.65 * noise1(vary_phase + seed) + 0.35 * noise1(2.2 * vary_phase + seed + 40.0);
+            let bend = smooth_bends[k];
+            let bend_swell = 0.18 * smoothstep(0.12, 0.65, bend.abs()) * settle * urban_vary;
+            let vary =
+                (1.0 + (VARY + VARY_BRAIDED * braid) * wave * settle * urban_vary + bend_swell).clamp(0.72, 1.45);
             let bed = 1.0 + BED * braid;
             // A braided river runs straight down its bed: its threads wander, not its course.
             let swing = (SWING * wavelength).min(MOST_SWING).min(0.5 * tightest) * calm * (1.0 - braid);
             let v = (base + 2 * k) * 4;
             let push = [mesh.custom[v], mesh.custom[v + 1]];
-            let bend = bent_by[k]
-                .map_or(0.0, |(toward, curvature)| curvature * (toward[0] * push[0] + toward[1] * push[1]).signum());
             let half = 0.5 * width * vary * bed;
             if let Some((s0, h0)) = last_half {
                 bed_phase += (s - s0) / (h0 + half);
@@ -606,7 +625,7 @@ fn strips(
                 mesh.custom[(base + 2 * k + side) * 4 + 2] = weight;
                 mesh.custom1.extend([from_start, from_end, phase, swing]);
                 mesh.custom2.extend([vary, bed, wanders[k] * open, bend]);
-                mesh.custom3.extend([bed_phase, stony[k], 0.0, 0.0]);
+                mesh.custom3.extend([bed_phase, stony[k], free[k], 0.0]);
             }
             band.reach.push(BANKS * half + swing);
             band.push.push(push);
@@ -621,9 +640,9 @@ fn strips(
 
 /// How a river's width swells and narrows along it: how far (in its widths) between swellings, and by how much at
 /// most (a share of its width), more in a braided bed.
-const VARY_WAVE: f32 = 7.0;
-const VARY: f32 = 0.2;
-const VARY_BRAIDED: f32 = 0.15;
+const VARY_WAVE: f32 = 4.0;
+const VARY: f32 = 0.27;
+const VARY_BRAIDED: f32 = 0.16;
 /// How much wider than its water a braided river's gravel bed is: the Piave's and the Tagliamento's beds were a
 /// kilometre and more across, their threads of water a few tens of metres each (Comiti et al. 2011; Tockner et al.
 /// 2003), against some 300 metres of water in one channel.
@@ -649,7 +668,7 @@ const FALL_REACH: f32 = 5.0;
 const VALLEY_FLOOR: f32 = 0.6;
 const BED_EASE: f32 = 1.5;
 /// How far either way of a point (map pixels) its bend is measured.
-const BEND_REACH: f32 = 0.4;
+const BEND_REACH: f32 = 0.55;
 
 /// Every `SAMPLE` map pixels along a river the ground is read for how it falls (whatever the spacing of its points).
 const SAMPLE: f32 = 0.25;
@@ -748,10 +767,10 @@ struct Beds {
 
 /// How near a town (map pixels) a river runs in one channel between banks, as the walls and embankments of Florence,
 /// Verona and Turin held their rivers (the Carta della Catena's Arno, and the Adige under Verona's walls), and how far
-/// out its bed is free to braid: past the town and its country as they are drawn (larger than life: CITY_SCALE), so
-/// a town is laid about its river as before.
-const CONFINED: f32 = 2.5;
-const CONFINED_FAR: f32 = 4.0;
+/// out its bed is free to braid: clear of the walled town and its watergate bridges, while letting the open valley
+/// outside the walls take its natural gravel bed.
+const CONFINED: f32 = 1.35;
+const CONFINED_FAR: f32 = 2.6;
 
 /// The towns, kept in cells of `CONFINED_FAR`, for how far a river runs from the nearest.
 struct Towns {
@@ -910,8 +929,73 @@ fn unkink(path: &mut Vec<[f32; 2]>) {
     }
 }
 
+/// Averages `values` along a polyline (`along`: arc length at each point) within `reach` map pixels either way.
+fn smooth_along(values: &[f32], along: &[f32], reach: f32) -> Vec<f32> {
+    let n = values.len();
+    let (mut lo, mut hi) = (0, 0);
+    let mut out = Vec::with_capacity(n);
+    for (k, &s) in along.iter().enumerate() {
+        while along[lo] < s - reach {
+            lo += 1;
+        }
+        while hi + 1 < n && along[hi + 1] <= s + reach {
+            hi += 1;
+        }
+        let mut sum = 0.0f32;
+        let mut wsum = 0.0f32;
+        for j in lo..=hi {
+            let w = 1.0 - ((along[j] - s).abs() / reach.max(1e-4)).min(1.0);
+            let w = w * w * (3.0 - 2.0 * w) + 0.15;
+            sum += values[j] * w;
+            wsum += w;
+        }
+        out.push(if wsum > 0.0 { sum / wsum } else { values[k] });
+    }
+    out
+}
+
+/// Rounds sharp polygonal corners (kinks from Natural Earth or border joins) with a capped corner fillet: a sharp
+/// interior corner (turning more than `FILLET_TURN` radians) is replaced by two shoulder points along its legs (at
+/// most `FILLET_MAX` map pixels from the corner, so straight stretches stay on their valleys and borders), keeping
+/// endpoints and `pinned` meeting points fixed.
+const FILLET_MAX: f32 = 0.55;
+const FILLET_TURN: f32 = 0.50;
+
+fn round_corners(points: &[[f32; 2]], pinned: impl Fn([f32; 2]) -> bool) -> Vec<[f32; 2]> {
+    let n = points.len();
+    if n < 3 {
+        return points.to_vec();
+    }
+    let mut next = Vec::with_capacity(n + n / 8);
+    next.push(points[0]);
+    for i in 1..n - 1 {
+        let (a, b, c) = (points[i - 1], points[i], points[i + 1]);
+        let (u, v) = ([b[0] - a[0], b[1] - a[1]], [c[0] - b[0], c[1] - b[1]]);
+        let (lu, lv) = (u[0].hypot(u[1]), v[0].hypot(v[1]));
+        if pinned(b) || lu < 1e-4 || lv < 1e-4 {
+            next.push(b);
+            continue;
+        }
+        let cos = ((u[0] * v[0] + u[1] * v[1]) / (lu * lv)).clamp(-1.0, 1.0);
+        let turn = cos.acos();
+        if turn <= FILLET_TURN {
+            next.push(b);
+            continue;
+        }
+        let share = 0.34 * smoothstep(FILLET_TURN, 1.35, turn);
+        let du = (lu * share).min(FILLET_MAX);
+        let dv = (lv * share).min(FILLET_MAX);
+        let p1 = [b[0] - u[0] * (du / lu), b[1] - u[1] * (du / lu)];
+        let p2 = [b[0] + v[0] * (dv / lv), b[1] + v[1] * (dv / lv)];
+        next.push(p1);
+        next.push(p2);
+    }
+    next.push(points[n - 1]);
+    next
+}
+
 /// How many vertices either way a bend's radius holds a vertex in; and the push in map pixels that stands for none.
-const FOLD_REACH: usize = 3;
+const FOLD_REACH: usize = 4;
 const UNFOLDED: f32 = 1.0e4;
 
 /// At each vertex of `path` that turns: toward the inside of the turn, and the radius of the bend there (how far a
@@ -939,7 +1023,7 @@ fn folds(path: &[[f32; 2]]) -> Vec<Option<([f32; 2], f32)>> {
 /// How far a vertex of a river may be pushed out at a turn, in half widths.
 const MOST_STRETCH: f32 = 1.25;
 /// How many times a river's points are relaxed toward their neighbours before it's smoothed.
-const RELAXING: usize = 4;
+const RELAXING: usize = 6;
 
 /// `points` with each but its ends relaxed toward its neighbours, `RELAXING` times: the zigzags of a line drawn for a
 /// smaller scale smoothed out, its bends kept.
@@ -1247,12 +1331,12 @@ const MOUTH: f32 = 2.0e4;
 const EASE: f32 = 4.0;
 
 /// The longest stretch of a smoothed river, in map pixels (a pixel is some 5 km; the closest zoom shows about 15
-/// across the screen).
-const STEP: f32 = 0.3;
+/// across the screen). Fine enough that close-up bends curve smoothly without polygonal kinks.
+const STEP: f32 = 0.22;
 /// The turn (radians) at which a stretch is cut into pieces `STEP` long; gentler turns are cut more coarsely.
-const FULL_TURN: f32 = 1.0;
+const FULL_TURN: f32 = 0.85;
 /// The most pieces one stretch between points is cut into.
-const MOST_PIECES: usize = 16;
+const MOST_PIECES: usize = 20;
 
 /// A centripetal Catmull-Rom curve through `points`, cut into stretches of at most `step` where it turns sharply (it
 /// passes through every point, and never loops or overshoots where the points are unevenly spaced).
@@ -1332,7 +1416,7 @@ mod tests {
         assert_eq!(tiles.iter().map(|(i, _)| *i).collect::<Vec<_>>(), [0, 1]);
         let mesh = &tiles[0].1;
         // A pair of vertices per point of the smoothed river, two triangles per stretch between points.
-        let points = smooth(&relax(&rivers[0].points), STEP).len();
+        let points = smooth(&round_corners(&relax(&rivers[0].points), |_| false), STEP).len();
         assert_eq!(mesh.positions.len(), 2 * points);
         assert_eq!(mesh.indices.len(), 6 * (points - 1));
         assert_eq!(mesh.custom1.len(), 4 * mesh.positions.len());
@@ -1538,12 +1622,29 @@ mod tests {
         let tiles = strips(std::slice::from_ref(&river), &[], &[], (None, &[]), 2048.0, 512.0, &mut Vec::new());
         let mesh = &tiles[0].1;
         let n = mesh.positions.len() / 2;
-        for k in 3..n - 3 {
+        let pad = (n / 8).max(3);
+        for k in pad..n - pad {
             let (push, bend) = ([mesh.custom[8 * k], mesh.custom[8 * k + 1]], mesh.custom2[8 * k + 3]);
             let p = mesh.positions[2 * k];
             let side = (push[0] * -p[0] + push[1] * (5.0 - p[2])).signum();
             // Relaxing pulls the curve in a little: its radius is about 5 still.
             assert!(bend * side > 0.15 && bend * side < 0.35, "{k}: {bend} {side}");
+        }
+    }
+
+    #[test]
+    fn sharp_corners_are_rounded_without_drifting_straight_legs() {
+        let elbow = [[0.0, 0.0], [4.0, 0.0], [4.0, 4.0]];
+        let rounded = round_corners(&elbow, |_| false);
+        let curve = smooth(&rounded, STEP);
+        // The straight legs away from the elbow stay close to y = 0 and x = 4.
+        assert!(curve.iter().filter(|p| p[0] < 2.5).all(|p| p[1].abs() < 0.2));
+        assert!(curve.iter().filter(|p| p[1] > 1.5).all(|p| (p[0] - 4.0).abs() < 0.2));
+        // Every turn along the smoothed curve is gentle (no polygonal kinks).
+        for w in curve.windows(3) {
+            let (u, v) = ([w[1][0] - w[0][0], w[1][1] - w[0][1]], [w[2][0] - w[1][0], w[2][1] - w[1][1]]);
+            let cos = (u[0] * v[0] + u[1] * v[1]) / (u[0].hypot(u[1]) * v[0].hypot(v[1])).max(1e-9);
+            assert!(cos.clamp(-1.0, 1.0).acos() < 0.35, "{w:?}");
         }
     }
 }
