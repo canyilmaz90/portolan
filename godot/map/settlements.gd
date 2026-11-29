@@ -67,15 +67,11 @@ const HAVEN := {"Palermo": 1, "Messina": 1, "Syracuse": 1, "Trapani": 1, "Brindi
 ## at most TOWNS_KEPT are kept.
 const BUILD_WITHIN := 90.0
 const TOWNS_KEPT := 40
-## How far from the camera (world units, as map pixels) a town is drawn, its ground, its trees and its shadows:
+## How far from the camera (world units, as map pixels) a town is drawn, its ground and its shadows:
 ## further off they are specks, and drawing every town in view at once costs the GPU too dear. (The user, 19
 ## November: "we load the cities too close to the ground ... show the cities from a little more zoom out".)
 const TOWN_SEEN_TO := 70.0
 const GROUND_SEEN_TO := 60.0
-const TREES_SEEN_TO := 12.0
-## Nearer than this a town's trees are drawn whole; beyond it, out to TREES_SEEN_TO, each as a few faces (crates/
-## mapmesh's far_trees), where a crown is a few pixels across.
-const TREES_WHOLE_TO := 5.0
 const SHADOWS_SEEN_TO := 8.0
 ## How often (seconds) the sim's walls are asked again, so a town whose walls changed is built anew.
 const WALLS_EVERY := 3.0
@@ -378,34 +374,19 @@ func _process(delta: float) -> void:
 				_let_go(i)
 				var node := Node3D.new()
 				add_child(node)
-				var town_trees: Array[MeshInstance3D] = []
-				_towns[i] = {"walls": done.walls, "node": node, "trees": town_trees}
+				_towns[i] = {"walls": done.walls, "node": node}
 				if done.kind == "town":
 					var standing := _add_mesh(done.standing, city_materials[0], node, TOWN_SEEN_TO, done.style)
 					if standing:
 						_shade(standing.mesh, node)
-					var trees := _add_mesh(done.trees, city_materials[0], node, TREES_WHOLE_TO, done.style)
-					if trees:
-						_on_ground(trees)
-						trees.visible = not _chart
-						town_trees.append(trees)
-						for s in _shade(trees.mesh, node):
-							s.visible = not _chart
-							town_trees.append(s)
-					var far_trees := _add_mesh(done.far_trees, city_materials[0], node, TREES_SEEN_TO, done.style)
-					if far_trees:
-						_on_ground(far_trees)
-						far_trees.visibility_range_begin = TREES_WHOLE_TO
-						far_trees.visible = not _chart
-						town_trees.append(far_trees)
 					_add_mesh(done.ground, city_materials[2], node, GROUND_SEEN_TO, done.style)
 					_add_mesh(done.roads, city_materials[3], node, GROUND_SEEN_TO, done.style)
 				_inner_shown(i)
 
 
 ## The shadow on the ground of what a mesh holds, and the darker skirt round its feet where it meets the ground.
-## Their boxes are set about the ground, as the trees' are (`_on_ground`), or Godot would measure the seen range to
-## a box raised over the town and draw nothing.
+## Their boxes are set about the ground, or Godot would measure the seen range to a box raised over the town and
+## draw nothing.
 func _shade(mesh: Mesh, parent: Node3D) -> Array[MeshInstance3D]:
 	var out: Array[MeshInstance3D] = []
 	for drawn_with in [city_materials[1], _skirt]:
@@ -420,9 +401,8 @@ func _shade(mesh: Mesh, parent: Node3D) -> Array[MeshInstance3D]:
 	return out
 
 
-## A town's trees are seen out to a distance from the ground they stand on: Godot measures it to the middle of a
-## mesh's box, so their box is set about that ground (from the relief under the town's middle), not raised far over
-## it as the other meshes' boxes are, which would keep them from ever being near enough.
+## Seen out to a distance from the ground it stands on: Godot measures it to the middle of a mesh's box, so the box
+## is set about that ground (from the relief under the town's middle).
 func _on_ground(instance: MeshInstance3D) -> void:
 	var aabb := instance.mesh.get_aabb()
 	var mid := aabb.get_center()
@@ -520,11 +500,7 @@ static func _roof(lon_lat: Vector2) -> Color:
 func set_view(camera_height: float, height_scale: float, chart: bool) -> void:
 	var band: Array = FLAT_CLOSE_UP_TO if chart else CLOSE_UP_TO
 	var fade := 1.0 - smoothstep(band[0], band[1], camera_height)
-	if chart != _chart:
-		_chart = chart
-		for town in _towns.values():
-			for t: MeshInstance3D in town.trees:
-				t.visible = not chart
+	_chart = chart
 	visible = fade > 0.0
 	if visible:
 		material.set_shader_parameter("height_scale", height_scale)

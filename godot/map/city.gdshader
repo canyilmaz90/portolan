@@ -1,5 +1,5 @@
-// What stands in a port city (settlements.gd, from crates/mapmesh's city): its houses, churches, walls, quays, ships
-// and trees, one mesh. Each vertex carries its height above the ground its piece stands on (VERTEX.y), where that
+// What stands in a port city (settlements.gd, from crates/mapmesh's city): its houses, churches, walls, quays and
+// ships, one mesh. Each vertex carries its height above the ground its piece stands on (VERTEX.y), where that
 // piece stands (CUSTOM0.xy, so a house stands level on a slope), its color, and in the color's alpha what its face
 // is made of. Each stuff has its surface, a photograph of the real thing (plaster, masonry, tiles, planks, brick:
 // `surfaces`, with which way each point of it faces in `reliefs`), tinted by the face's color and catching the sun
@@ -191,11 +191,6 @@ void fragment() {
 	} else if (material == 9) {
 		// Lead or copper: smooth, and it shines.
 		gloss = 0.5;
-	} else if (material == 10) {
-		// Leaves: clumps, light and dark.
-		vec4 leaves = texture(noise_map, at.xz * 1.9 + at.y * 3.0);
-		color *= 0.72 + 0.6 * leaves.r;
-		n = normalize(n + (leaves.gba - 0.5) * 0.9);
 	}
 	if (layer >= 0.0) {
 		vec3 place = vec3(on / size, layer);
