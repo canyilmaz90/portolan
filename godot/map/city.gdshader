@@ -201,11 +201,18 @@ void fragment() {
 	}
 	vec3 sun_way = normalize(SUN);
 	float sun = max(dot(n, sun_way), 0.0);
-	vec3 light = SUNLIGHT * sun * 1.02 + mix(BOUNCE, SKYLIGHT, n.y * 0.5 + 0.5) * 0.92;
+	bool flat_map = map_mode != MODE_TERRAIN;
+	vec3 sky = flat_map ? vec3(0.54, 0.50, 0.43) : SKYLIGHT;
+	vec3 bounce = flat_map ? vec3(0.44, 0.39, 0.31) : BOUNCE;
+	vec3 light = SUNLIGHT * sun * (flat_map ? 0.88 : 1.02) + mix(bounce, sky, n.y * 0.5 + 0.5) * 0.92;
 	vec3 lit = color * light;
 	if (gloss > 0.0) {
 		vec3 eye = normalize(CAMERA_POSITION_WORLD - at);
 		lit += SUNLIGHT * gloss * pow(max(dot(n, normalize(sun_way + eye)), 0.0), 24.0);
+	}
+	if (flat_map) {
+		// Soften photoreal contrast slightly toward hand-painted vellum vignette warmth.
+		lit = mix(lit, vec3(0.78, 0.72, 0.60) * color, 0.14);
 	}
 	ALBEDO = lit;
 }

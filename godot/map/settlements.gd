@@ -27,8 +27,9 @@ const SPACING := 0.7
 const BLOCK := 64.0
 ## How soon blocks take their models' simpler versions (Godot's LOD bias: 1 is its default).
 const DETAIL := 0.05
-## Camera heights over which settlements fade out.
+## Camera heights over which settlements fade out (terrain mode, and the flat political/resources maps).
 const CLOSE_UP_TO := [260.0, 380.0]
+const FLAT_CLOSE_UP_TO := [70.0, 100.0]
 
 ## The lands whose seats are built as towns, in longitude and latitude: Italy with its islands (the user, 15
 ## November: "Northern Italy first", then on).
@@ -117,6 +118,7 @@ var _flat_texture: ImageTexture
 var _flats_wait := 0.0
 ## The relief the towns stand on (`_on_ground`).
 var _terrain: Terrain
+var _chart := false
 
 
 func build(map: WorldMap, sim: SimHost, terrain: Terrain) -> void:
@@ -307,9 +309,10 @@ func _share_land(m: ShaderMaterial, terrain: Terrain) -> void:
 ## Asks for the towns near `focus` (map pixels) while the camera is low enough to show them, nearest first, and lets
 ## go of the farthest beyond TOWNS_KEPT.
 func follow(focus: Vector2, camera_height: float) -> void:
+	var limit: float = FLAT_CLOSE_UP_TO[1] if _chart else CLOSE_UP_TO[1]
 	for mesh in _net_meshes:
-		mesh.visible = camera_height <= CLOSE_UP_TO[1]
-	if camera_height > CLOSE_UP_TO[1]:
+		mesh.visible = camera_height <= limit
+	if camera_height > limit:
 		return
 	var now := Time.get_ticks_msec() / 1000.0
 	if now - _walls_asked > WALLS_EVERY:
@@ -375,7 +378,8 @@ func _process(delta: float) -> void:
 				_let_go(i)
 				var node := Node3D.new()
 				add_child(node)
-				_towns[i] = {"walls": done.walls, "node": node}
+				var town_trees: Array[MeshInstance3D] = []
+				_towns[i] = {"walls": done.walls, "node": node, "trees": town_trees}
 				if done.kind == "town":
 					var standing := _add_mesh(done.standing, city_materials[0], node, TOWN_SEEN_TO, done.style)
 					if standing:
@@ -383,11 +387,17 @@ func _process(delta: float) -> void:
 					var trees := _add_mesh(done.trees, city_materials[0], node, TREES_WHOLE_TO, done.style)
 					if trees:
 						_on_ground(trees)
-						_shade(trees.mesh, node)
+						trees.visible = not _chart
+						town_trees.append(trees)
+						for s in _shade(trees.mesh, node):
+							s.visible = not _chart
+							town_trees.append(s)
 					var far_trees := _add_mesh(done.far_trees, city_materials[0], node, TREES_SEEN_TO, done.style)
 					if far_trees:
 						_on_ground(far_trees)
 						far_trees.visibility_range_begin = TREES_WHOLE_TO
+						far_trees.visible = not _chart
+						town_trees.append(far_trees)
 					_add_mesh(done.ground, city_materials[2], node, GROUND_SEEN_TO, done.style)
 					_add_mesh(done.roads, city_materials[3], node, GROUND_SEEN_TO, done.style)
 				_inner_shown(i)
@@ -396,7 +406,8 @@ func _process(delta: float) -> void:
 ## The shadow on the ground of what a mesh holds, and the darker skirt round its feet where it meets the ground.
 ## Their boxes are set about the ground, as the trees' are (`_on_ground`), or Godot would measure the seen range to
 ## a box raised over the town and draw nothing.
-func _shade(mesh: Mesh, parent: Node3D) -> void:
+func _shade(mesh: Mesh, parent: Node3D) -> Array[MeshInstance3D]:
+	var out: Array[MeshInstance3D] = []
 	for drawn_with in [city_materials[1], _skirt]:
 		var shade := MeshInstance3D.new()
 		shade.mesh = mesh
@@ -405,6 +416,8 @@ func _shade(mesh: Mesh, parent: Node3D) -> void:
 		shade.visibility_range_end = SHADOWS_SEEN_TO
 		parent.add_child(shade)
 		_on_ground(shade)
+		out.append(shade)
+	return out
 
 
 ## A town's trees are seen out to a distance from the ground they stand on: Godot measures it to the middle of a
@@ -502,14 +515,25 @@ static func _roof(lon_lat: Vector2) -> Color:
 	return Color(0.72, 0.34, 0.22)
 
 
-## Shows the settlements up close in the terrain and political modes, standing on ground `height_scale` world units a
-## metre high.
+## Shows the settlements up close in every mode (a closer vignette range on the flat maps), standing on ground
+## `height_scale` world units a metre high.
 func set_view(camera_height: float, height_scale: float, chart: bool) -> void:
-	var fade := 1.0 - smoothstep(CLOSE_UP_TO[0], CLOSE_UP_TO[1], camera_height)
-	visible = not chart and fade > 0.0
+	var band: Array = FLAT_CLOSE_UP_TO if chart else CLOSE_UP_TO
+	var fade := 1.0 - smoothstep(band[0], band[1], camera_height)
+	if chart != _chart:
+		_chart = chart
+		for town in _towns.values():
+			for t: MeshInstance3D in town.trees:
+				t.visible = not chart
+	visible = fade > 0.0
 	if visible:
 		material.set_shader_parameter("height_scale", height_scale)
 		material.set_shader_parameter("fade", fade)
 		for m in city_materials:
 			m.set_shader_parameter("height_scale", height_scale)
 			m.set_shader_parameter("fade", fade)
+		var s: Material = _skirt
+		while s is ShaderMaterial:
+			s.set_shader_parameter("height_scale", height_scale)
+			s.set_shader_parameter("fade", fade)
+			s = s.next_pass

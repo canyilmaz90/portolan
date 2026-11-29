@@ -14,13 +14,13 @@ enum Kind { REALM, PROVINCE, COUNTY }
 const STYLE := {
 	Kind.REALM: {font = "res://fonts/Cinzel.ttf", weight = 600, spacing = 0.18, fill = 0.55, max_height = 70.0,
 		min_px = 8.0, max_px = 110.0, ink = Color(0.18, 0.12, 0.08), halo_alpha = 0.35,
-		heights = [260.0, 420.0, INF, INF]},
-	Kind.PROVINCE: {font = "res://fonts/EBGaramond-Italic.ttf", weight = 500, spacing = 0.04, fill = 0.5,
-		max_height = 8.0, min_px = 11.0, max_px = 48.0, ink = Color(0.2, 0.14, 0.1), halo_alpha = 0.4,
-		heights = [45.0, 80.0, 650.0, 1000.0]},
-	Kind.COUNTY: {font = "res://fonts/EBGaramond.ttf", weight = 450, spacing = 0.03, fill = 0.45, max_height = 1.4,
-		min_px = 10.0, max_px = 60.0, ink = Color(0.22, 0.16, 0.12), halo_alpha = 0.4,
-		heights = [0.0, 0.0, 120.0, 210.0]},
+		heights = [280.0, 440.0, INF, INF]},
+	Kind.PROVINCE: {font = "res://fonts/EBGaramond-Italic.ttf", weight = 500, spacing = 0.04, fill = 0.42,
+		max_height = 5.5, min_px = 10.0, max_px = 76.0, ink = Color(0.2, 0.14, 0.1), halo_alpha = 0.4,
+		heights = [55.0, 78.0, 320.0, 480.0]},
+	Kind.COUNTY: {font = "res://fonts/EBGaramond.ttf", weight = 450, spacing = 0.03, fill = 0.40, max_height = 0.28,
+		min_px = 8.0, max_px = 220.0, ink = Color(0.22, 0.16, 0.12), halo_alpha = 0.4,
+		heights = [0.0, 0.0, 42.0, 58.0]},
 }
 ## Kinds of names each mode shows (WorldMap.Mode's order).
 const SHOWN := [

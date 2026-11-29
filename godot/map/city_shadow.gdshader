@@ -35,7 +35,8 @@ void fragment() {
 	if (int(made_of * 10.0 + 0.5) == 3 && UV.y > 1.0 && fract(UV.x) < 0.5) {
 		discard;
 	}
-	ALBEDO = dark;
+	bool flat_map = map_mode != MODE_TERRAIN;
+	ALBEDO = flat_map ? vec3(0.16, 0.11, 0.08) : dark;
 	float shore = coast_dist(map_xz, map_size, length(fwidth(map_xz)));
-	ALPHA = strength * fade * smoothstep(0.1, 0.9, shore);
+	ALPHA = strength * (flat_map ? 0.65 : 1.0) * fade * smoothstep(0.1, 0.9, shore);
 }
