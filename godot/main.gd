@@ -106,6 +106,9 @@ func _ready() -> void:
 	var start := Time.get_ticks_msec()
 	var args := OS.get_cmdline_user_args()
 	var tool := ["--gpu", "--war", "--bench", "--views", "--watch"].any(func(a): return args.has(a))
+	if args.has("--date"):
+		_season_override = _day_of_year(args[args.find("--date") + 1] if args.find("--date") + 1 < args.size() else "")
+	_set_season()
 	Settings.load_saved()
 	Settings.apply(get_tree(), tool or DisplayServer.get_name() == "headless")
 	map.load_map()
@@ -292,6 +295,7 @@ func _process(delta: float) -> void:
 	map.show_level_for(cam.pixels_per_map_pixel())
 	_show_hover()
 	hud.set_status(sim.date(), paused, speed, SPEEDS.size())
+	_set_season()
 	_show_dev()
 
 
@@ -685,6 +689,30 @@ func _setup_resources() -> void:
 	resource_icons.visible = false
 	$Hud.add_child(resource_icons)
 	$Hud.move_child(resource_icons, 0)
+
+
+## The days before each month begins in a year of 1490 (not a leap year) and the months' names.
+const MONTH_DAYS := [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334]
+const MONTHS := ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+## The day of the year the views show instead of the game's (--date 1-Apr), or -1.
+var _season_override := -1.0
+var _season_set := -1.0
+
+
+## The day of the year (0 on 1 January) of a date like "17 Feb 1490" or "1-Apr", or -1.
+func _day_of_year(date: String) -> float:
+	var parts := date.replace("-", " ").split(" ", false)
+	if parts.size() < 2 or not parts[0].is_valid_int() or not parts[1].substr(0, 3) in MONTHS:
+		return -1.0
+	return float(MONTH_DAYS[MONTHS.find(parts[1].substr(0, 3))] + parts[0].to_int() - 1)
+
+
+## Hands the land's shaders the day of the year, as the sim's date gives it (smoothly: the hour of the day is not kept).
+func _set_season() -> void:
+	var day := _season_override if _season_override >= 0.0 else _day_of_year(sim.date())
+	if day >= 0.0 and day != _season_set:
+		_season_set = day
+		RenderingServer.global_shader_parameter_set("season_day", day)
 
 
 func _set_mode(new_mode: WorldMap.Mode) -> void:

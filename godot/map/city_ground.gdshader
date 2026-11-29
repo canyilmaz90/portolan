@@ -138,6 +138,10 @@ void fragment() {
 		vec3 crop = color / FLAT_LIGHT * pow(clamp(plain / plain_ref, vec3(0.25), vec3(4.0)), vec3(PLAIN_PULL));
 		// (A country field's mark.z is how deep in the farmed land it lies: 0 at its ragged edge, 1 well in; a town's
 		// garden's is 1. It shows from 0 to 0.45, its color its crop's from 0.1 to 1.)
+		// (Its crop's colour is June's; the season turns it: shoots, plough, gold or stubble, the plough again.)
+		int crop_kind = mark.w > 1.5 ? 2 : (mark.w > 0.5 || floor(mark.y + 0.001) < 1.5 ? (crop.g > crop.r * 1.05 ? 3 : 4)
+			: (floor(mark.y + 0.001) > 2.5 ? (crop.g > crop.r ? 1 : 0) : 2));
+		crop = season_crop(crop, crop_kind, fract(mark.y));
 		color = mix(plain, crop, smoothstep(0.1, 1.0, mark.z));
 		lit = land_light(map_xz, footprint, sun_at);
 		// The grain of the earth and the sward in their light only, nearly: their own browns and greens would turn
@@ -187,10 +191,12 @@ void fragment() {
 			float row = 1.0 - smoothstep(0.08, 0.16, abs(off_row));
 			row *= smoothstep(0.08, 0.14, texture(noise_map, vec2(UV.y * 0.05, floor(u) * 0.173 + own)).g);
 			float lit_side = clamp(off_row * 4.0 * dot(across, sun_way), -1.0, 1.0);
-			vec3 leaves = vec3(0.1, 0.17, 0.05) * sward * (1.0 + 0.35 * lit_side);
+			// (Bare canes grey brown from November to March, the leaves russet in October: the woods' colour.)
+			float foliage = season_foliage();
+			vec3 leaves = mix(vec3(0.17, 0.14, 0.1), vec3(0.1, 0.17, 0.05) * pow(season_leaf(), vec3(2.2)), foliage) * sward * (1.0 + 0.35 * lit_side);
 			float shade_beside = (1.0 - smoothstep(0.16, 0.26, abs(off_row))) * step(0.0, -off_row * dot(across, sun_way));
 			color *= earth_grain * (1.0 - 0.15 * shade_beside * shown);
-			color = mix(color, leaves, row * mix(0.2, 0.6, shown));
+			color = mix(color, leaves, row * mix(0.2, 0.6, shown) * mix(0.6, 1.0, foliage));
 		}
 		// Standing corn has height: its edge toward the sun lit, the edge away from it in its own shade.
 		if (surface > 2.5 && length(inward) > 0.5) {

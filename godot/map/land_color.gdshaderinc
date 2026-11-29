@@ -31,6 +31,118 @@ uniform float saturation = 0.68;
 uniform float warm_saturation = 0.85;
 uniform vec3 warmth = vec3(1.08, 1.0, 0.88);
 
+// The season (the user's audit, 21 November: the land was drawn in high summer on 1 January). main.gd sets the day of
+// the year, 0 on 1 January, as a global; every colour that follows the calendar reads it here. The tables hold one
+// value a month, at the middle of the month, and the day eases between them (cyclic, smoothly), so nothing jumps.
+// What they rest on: the Tres Riches Heures' months (the Limbourgs, about 1410 to 1416: February's snow over the
+// farmyard and the bare fields, March's ploughing and pruned vines, June's hay, July's reaping, October's sowing in
+// brown earth); Bruegel's months of 1565 for the north (bare brown-grey woods in the Hunters in the Snow, the gold of
+// the Harvesters, the russet of the Gloomy Day); Ambrogio Lorenzetti's Good Government (Siena, about 1338: ploughed
+// brown, green and gold fields side by side); the Italian husbandry of the age (Pietro de' Crescenzi, about 1305:
+// winter wheat sown October and November, green shoots through the winter, reaped June and July, the stubble burnt
+// and the land ploughed in September and October); and the Alps' snowline, seasonal (Swiss and Italian surveys: the
+// snow of the winter lies down to some 800 to 1,000 m in January, retreats to 1,500 m in April and to the summit
+// snowline of 2,800 m at 46 N by July and August, first snow back on the heights in October).
+global uniform float season_day;
+
+// Days of the year at the middle of each month, the table's index (0 on 1 January).
+float season_month_pos(float day) {
+	return mod((day - 15.0) / 30.4167 + 12.0, 12.0);
+}
+
+// The two months a day lies between, `a` and `b`, and how far between them, eased.
+float season_blend(float day, out int a, out int b) {
+	float pos = season_month_pos(day);
+	a = int(floor(pos)) % 12;
+	b = (a + 1) % 12;
+	float f = fract(pos);
+	return f * f * (3.0 - 2.0 * f);
+}
+
+// The snowline's fall in metres below the summer's at 46 N (the lower the farther from it as seen at the heights).
+const float SNOW_DROP[12] = float[12](1900.0, 1950.0, 1800.0, 1300.0, 700.0, 250.0, 0.0, 0.0, 150.0, 700.0, 1300.0, 1750.0);
+// The land's tint by month, over the colours from space (which are of the summer): the winter's grey brown, the
+// spring's green, the dry gold of high summer in its place, the russet of the autumn.
+const vec3 LAND_TINT[12] = vec3[12](
+	vec3(0.86, 0.86, 0.84), vec3(0.87, 0.87, 0.84), vec3(0.92, 0.95, 0.86), vec3(0.93, 1.07, 0.84),
+	vec3(0.94, 1.08, 0.86), vec3(0.98, 1.0, 0.9), vec3(1.02, 0.97, 0.86), vec3(1.03, 0.95, 0.85),
+	vec3(1.0, 0.93, 0.84), vec3(0.98, 0.9, 0.8), vec3(0.92, 0.86, 0.8), vec3(0.87, 0.86, 0.83));
+// The broadleaved woods' colour by month: bare brown-grey from December to March, the fresh green of April, the
+// deep green of summer (the terrain's `broadleaf`), the russet and brown of October and November.
+const vec3 LEAF_COLOR[12] = vec3[12](
+	vec3(0.31, 0.27, 0.22), vec3(0.31, 0.27, 0.22), vec3(0.32, 0.28, 0.2), vec3(0.34, 0.4, 0.17),
+	vec3(0.3, 0.37, 0.14), vec3(0.29, 0.34, 0.15), vec3(0.29, 0.33, 0.15), vec3(0.29, 0.32, 0.15),
+	vec3(0.32, 0.31, 0.14), vec3(0.42, 0.3, 0.12), vec3(0.34, 0.26, 0.17), vec3(0.31, 0.26, 0.21));
+// The fields' colours by crop and month (as the palette of crates/mapmesh's country looks, June's the palette's own):
+// 0 winter corn (sown October, green shoots all winter, gold in June and July, stubble, the plough), 1 spring corn
+// (bare earth till April, green in May and June, gold in August, stubble), 2 ploughland and stubble (wet and dark
+// in winter, pale and dry in August), 3 meadow and pasture (dormant in winter, lush in May, hay and dry grass in
+// July and August), 4 fallow and dry grass (green in the winter rains, tawny in the summer).
+const vec3 CROP_COLOR[60] = vec3[60](
+	// 0 winter corn
+	vec3(0.3, 0.38, 0.22), vec3(0.3, 0.39, 0.22), vec3(0.27, 0.38, 0.19), vec3(0.22, 0.35, 0.16), vec3(0.24, 0.35, 0.17), vec3(0.706, 0.591, 0.376),
+	vec3(0.7, 0.58, 0.39), vec3(0.708, 0.585, 0.434), vec3(0.58, 0.46, 0.35), vec3(0.41, 0.34, 0.27), vec3(0.38, 0.36, 0.25), vec3(0.33, 0.38, 0.23),
+	// 1 spring corn
+	vec3(0.4, 0.31, 0.24), vec3(0.4, 0.31, 0.24), vec3(0.42, 0.33, 0.25), vec3(0.37, 0.34, 0.22), vec3(0.2, 0.33, 0.15), vec3(0.184, 0.285, 0.164),
+	vec3(0.26, 0.34, 0.17), vec3(0.62, 0.52, 0.3), vec3(0.66, 0.55, 0.38), vec3(0.44, 0.37, 0.28), vec3(0.39, 0.33, 0.26), vec3(0.38, 0.32, 0.25),
+	// 2 ploughland and stubble
+	vec3(0.37, 0.29, 0.22), vec3(0.38, 0.3, 0.23), vec3(0.42, 0.33, 0.25), vec3(0.45, 0.36, 0.27), vec3(0.5, 0.41, 0.3), vec3(0.62, 0.5, 0.38),
+	vec3(0.64, 0.52, 0.39), vec3(0.66, 0.54, 0.4), vec3(0.53, 0.45, 0.35), vec3(0.39, 0.33, 0.26), vec3(0.36, 0.31, 0.25), vec3(0.36, 0.3, 0.24),
+	// 3 meadow and pasture
+	vec3(0.27, 0.33, 0.21), vec3(0.27, 0.34, 0.21), vec3(0.28, 0.38, 0.21), vec3(0.27, 0.42, 0.2), vec3(0.28, 0.43, 0.21), vec3(0.297, 0.405, 0.243),
+	vec3(0.42, 0.42, 0.26), vec3(0.48, 0.44, 0.28), vec3(0.4, 0.39, 0.25), vec3(0.31, 0.37, 0.22), vec3(0.28, 0.34, 0.21), vec3(0.27, 0.32, 0.2),
+	// 4 fallow and dry grass
+	vec3(0.38, 0.4, 0.26), vec3(0.38, 0.41, 0.26), vec3(0.36, 0.42, 0.24), vec3(0.38, 0.45, 0.25), vec3(0.5, 0.5, 0.3), vec3(0.55, 0.5, 0.375),
+	vec3(0.58, 0.52, 0.38), vec3(0.58, 0.52, 0.38), vec3(0.55, 0.5, 0.37), vec3(0.46, 0.45, 0.3), vec3(0.4, 0.4, 0.27), vec3(0.38, 0.38, 0.26));
+// The month the fields' palette was measured in (June, the table's index 5).
+const int CROP_REFERENCE = 5;
+
+// How the snowline stands today against its summer line: metres to take off it at this latitude.
+float season_snow_drop(float lat) {
+	int a;
+	int b;
+	float w = season_blend(season_day, a, b);
+	return mix(SNOW_DROP[a], SNOW_DROP[b], w) * smoothstep(28.0, 40.0, lat);
+}
+
+// The land's tint today, to multiply the colours from space by.
+vec3 season_land_tint() {
+	int a;
+	int b;
+	float w = season_blend(season_day, a, b);
+	return mix(LAND_TINT[a], LAND_TINT[b], w);
+}
+
+// How much of its leaves a vine or a deciduous tree carries today, 0 bare to 1 in full leaf (budding in April, yellowing
+// and falling in October and November).
+const float FOLIAGE[12] = float[12](0.03, 0.03, 0.12, 0.7, 1.0, 1.0, 1.0, 1.0, 0.95, 0.65, 0.2, 0.05);
+float season_foliage() {
+	int a;
+	int b;
+	float w = season_blend(season_day, a, b);
+	return mix(FOLIAGE[a], FOLIAGE[b], w);
+}
+
+// What the woods' broadleaf colour is today against its summer's, by channel.
+vec3 season_leaf() {
+	int a;
+	int b;
+	float w = season_blend(season_day, a, b);
+	return mix(LEAF_COLOR[a], LEAF_COLOR[b], w) / LEAF_COLOR[6];
+}
+
+// A field's colour today: `color` as it is in June (linear), `crop` (0 to 4, above) and the field's own number
+// (0 to 1), which sets its sowing and reaping some days before or after its neighbour's.
+vec3 season_crop(vec3 color, int crop, float own) {
+	int a;
+	int b;
+	float w = season_blend(season_day + (own - 0.5) * 24.0, a, b);
+	vec3 now = mix(CROP_COLOR[crop * 12 + a], CROP_COLOR[crop * 12 + b], w);
+	vec3 then = CROP_COLOR[crop * 12 + CROP_REFERENCE];
+	return color * pow(clamp(now / then, vec3(0.2), vec3(5.0)), vec3(2.2));
+}
+
+
 const float NOISE_PX = 48.0;
 
 // The four noises at a point, `scale` times finer than the tile.
@@ -69,6 +181,7 @@ vec3 land_color(vec2 xz, float footprint) {
 	vec3 base = gain * pow(texture(ground, uv).rgb, vec3(lift));
 	float grey = dot(base, vec3(0.2126, 0.7152, 0.0722));
 	base = mix(vec3(grey), base, mix(warm_saturation, saturation, smoothstep(-0.02, 0.04, base.g - base.r))) * warmth;
+	base *= pow(season_land_tint(), vec3(2.2));
 	vec4 c = texture(cover, uv);
 	vec4 broad = noise4(xz, 1.5);
 	base *= 0.9 + 0.2 * broad.b;
