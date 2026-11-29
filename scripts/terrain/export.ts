@@ -17,7 +17,8 @@
 //   depth.webp     a quarter of the terrain's size: the sea's depth, as 255 x sqrt(metres / MAX_DEPTH_M) (grey).
 //   ground.webp    the land's colors from space: NASA's Blue Marble Next Generation for July 2004 (Reto Stöckli,
 //                  NASA Earth Observatory; public domain), without its water (today's reservoirs and shrunken lakes
-//                  among it), spread out over the water and over land the source shows as water.
+//                  among it) or today's built-up areas (masked from LC100 and inpainted from surrounding farmland),
+//                  spread out over the water and over land the source shows as water.
 //   cover.webp     red the share of the land under trees, green the share of the trees that are conifers, blue the
 //                  share under crops, alpha the share that isn't bare or sparsely grown (Copernicus land cover,
 //                  scripts/terrain/cover.ts). Alpha is that way round so that only deserts are transparent: an
@@ -37,6 +38,7 @@ import sharp from "sharp";
 import { CoastGrid } from "../map/coast.ts";
 import { OUT_DIR, ROOT } from "../map/paths.ts";
 import { coverGrid, WATER_UNKNOWN } from "./cover.ts";
+import { INPAINT_FILL, INPAINT_SKIP, inpaintGrid, landSourceWeight, URBAN_MASK } from "./inpaint.ts";
 
 const RAW = join(ROOT, "data/raw/terrain");
 const MAP = join(ROOT, "godot/data/map");
@@ -419,13 +421,28 @@ const read = async (file: string, channels: number): Promise<Uint8Array> => {
 };
 const source = await read("world.200407.3x21600x10800.png", 3);
 // Water in the source is today's, not the map's: cells the land cover finds mostly under water, or (where it has no
-// data) as dark and blue as the sea, count out of the mean: alpha 0, and their color with it.
-const weighted = new Uint8Array(SW * SH * 4);
+// data) as dark and blue as the sea, count out of the mean: alpha 0, and their color with it. Built-up cells are
+// masked from LC100 and inpainted from surrounding farmland before resampling.
+const inpaintTag = new Uint8Array(SW * SH);
 for (let i = 0; i < SW * SH; i++) {
   const [r, g, b] = [source[3 * i]!, source[3 * i + 1]!, source[3 * i + 2]!];
   const water = lc.water[i]!;
   const seaLike = b > r + 8 && r + g + b < 240;
-  if (water === WATER_UNKNOWN ? seaLike : water > WATER_UNKNOWN) continue;
+  if (water === WATER_UNKNOWN ? seaLike : water > WATER_UNKNOWN) {
+    inpaintTag[i] = INPAINT_SKIP;
+  } else if (lc.urban[i]! >= URBAN_MASK) {
+    inpaintTag[i] = INPAINT_FILL;
+  } else {
+    inpaintTag[i] = landSourceWeight(lc.trees[i]!, lc.crops[i]!, lc.bare[i]!);
+  }
+}
+inpaintGrid(source, inpaintTag, SW, SH);
+time("urban inpainted", t0);
+
+t0 = performance.now();
+const weighted = new Uint8Array(SW * SH * 4);
+for (let i = 0; i < SW * SH; i++) {
+  if (inpaintTag[i] === INPAINT_SKIP) continue;
   weighted.set(source.subarray(3 * i, 3 * i + 3), 4 * i);
   weighted[4 * i + 3] = 1;
 }
