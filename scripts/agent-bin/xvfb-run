@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Agents' runs put this ahead of /usr/bin on PATH (scripts/agent). Under an agent harness's terminal, xvfb-run's
+# `stty size` gets SIGTTOU and stops the whole render while it holds /tmp/portolan-gpu.lock. Run it in a session of
+# its own with no terminal, so it can't.
+exec setsid -w /usr/bin/xvfb-run "$@" </dev/null

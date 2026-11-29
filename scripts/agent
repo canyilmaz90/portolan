@@ -544,7 +544,8 @@ def cmd_run(a):
             f".claude/worktrees/{rid} on branch {branch}. Its report comes here when it ends.")
 
     cmd, env_extra = harness_command(harness, model, brief, a.timeout, wt)
-    env = {**os.environ, **env_extra, "PATH": f"{Path.home() / '.cargo/bin'}:{os.environ.get('PATH', '')}"}
+    env = {**os.environ, **env_extra,
+           "PATH": f"{ROOT / 'scripts/agent-bin'}:{Path.home() / '.cargo/bin'}:{os.environ.get('PATH', '')}"}
     with open(rdir / "out.json", "w") as out, open(rdir / "err.log", "w") as err:
         proc = subprocess.Popen(cmd, cwd=wt, stdout=out, stderr=err, env=env, start_new_session=True)
         meta["pid"] = proc.pid
