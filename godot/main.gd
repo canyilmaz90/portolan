@@ -94,6 +94,7 @@ var _names_at := 0
 var _press_at = null
 var _right_press_at = null
 var _started := Time.get_ticks_msec()
+var _still_clock := false
 ## The date of the last autosave.
 var _autosaved := ""
 ## The realm lit on the map while choosing one to play.
@@ -218,7 +219,10 @@ func _ready() -> void:
 		hud.dev_visible = true
 		# The tools play the Ottomans (or watch) at once, without the menu.
 		_begin(0 if args.has("--watch") else sim.nation_number(PLAYER))
-		_pause(false)
+		# Shooting views the clock stays at 1 Jan 1490 from the first frame (no days, news or alliances), and the water's
+		# waves stand still (the shaders' `clock`), so a view is the same every run.
+		_pause(args.has("--views"))
+		_still_clock = args.has("--views")
 	else:
 		hud.visible = false
 		_set_mode(WorldMap.Mode.POLITICAL)
@@ -242,6 +246,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	frames.append(delta * 1000.0)
+	RenderingServer.global_shader_parameter_set("clock", 0.0 if _still_clock else Time.get_ticks_msec() / 1000.0)
 	if frames.size() > 240:
 		frames = frames.slice(-240)
 	var changes := sim.poll()
@@ -1149,6 +1154,9 @@ func _gpu_by_mode() -> void:
 
 
 func _shoot(dir: String, name: String) -> void:
+	await _towns_built()
+	# Whatever the towns hand over late (their level ground, in quarter seconds) has arrived once this much time passes.
+	await get_tree().create_timer(0.5).timeout
 	await _towns_built()
 	for i in 8:
 		await get_tree().process_frame
