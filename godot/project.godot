@@ -48,10 +48,6 @@ map_mode={
 "type": "int",
 "value": 0
 }
-clock={
-"type": "float",
-"value": 0.0
-}
 town_flats={
 "type": "sampler2D",
 "value": ""
