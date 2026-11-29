@@ -36,10 +36,11 @@ import { ADJACENCY_OVERRIDES, ADMIN1, GEO_REGIONS, LAKE_RULES, OUT_META, OUT_TOP
 import { type NamedArea, namePlaces } from "./places.ts";
 import { MinHeap } from "./heap.ts";
 import { detachRemote, type RemoteDecision } from "./remote.ts";
+import { recutRuledBorders } from "./recut.ts";
 import { cutSubregions, type Splits, subregionShapes } from "./subregions.ts";
 import { heightGrid, physicalStats } from "./terrain-stats.ts";
 import { areaKm2, KM_PER_DEG, lineKm, mercatorLat, mercatorY, sampleKm, sphericalVoronoi } from "./sphere.ts";
-import { inlandWaters, type LakeRules, lakesInRegions, MIN_LAKE_KM2 } from "./water.ts";
+import { inlandWaters, type LakeRules, lakesInRegions, MIN_LAKE_KM2, sourceRivers } from "./water.ts";
 
 /** Coordinate grid per detail level (steps across 360°): about a third of a pixel at the level's closest zoom. */
 const QUANTIZATION: Record<DetailName, number> = { lo: 10_000, mid: 40_000, hi: 100_000, max: 400_000 };
@@ -153,6 +154,10 @@ const districts = readDistricts();
 const facts = contentFacts();
 const cut = await cutSubregions(mapping, splits, districts, facts.places, facts.holders);
 if (cut.problems.length > 0) throw new Error(`subregions (run npm run map:check):\n${cut.problems.join("\n")}`);
+const heights = await heightGrid();
+const recut = await recutRuledBorders(cut.parts, heights, await sourceRivers(), cut.seats, facts.holders);
+cut.parts = recut.parts;
+cut.strays.push(...recut.strays);
 const pieces = cut.parts.map((f): Feature<Shape, { region_id: string }> => ({ type: "Feature", properties: { region_id: f.properties.region }, geometry: f.geometry }));
 const dissolved = await mapshaper.applyCommands(
   `-i "${ADMIN1}" pieces.json combine-files snap ` +
@@ -218,7 +223,7 @@ for (const [lake, subs] of subLakeWater.regions) for (const sub of subs) if (lak
 const subPhysical = new Map<string, MapPhysical>();
 if (subregions.shapes.features.length > 0) {
   const stats = physicalStats(
-    await heightGrid(),
+    heights,
     subregions.shapes.features.map((f) => f.geometry),
     subregions.shapes.features.map((f) => labelPoint(f.geometry)),
     inland.rivers,

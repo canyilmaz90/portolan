@@ -117,7 +117,7 @@ async function sourceLakes(rules: LakeRules): Promise<Feature<Shape, LakeProps>[
 const isCanal = (p: { featurecla?: string | null; name?: string | null }) => p.featurecla === "Canal" || (/\bcanal\b/i.test(p.name ?? "") && !/casiquiare/i.test(p.name ?? ""));
 
 /** Rivers from Natural Earth (canals left out: they're modern), plus the bigger extra rivers of Europe and North America. */
-async function sourceRivers(): Promise<Feature<Line, RiverProps>[]> {
+export async function sourceRivers(): Promise<Feature<Line, RiverProps>[]> {
   const fields = "name,name_en,featurecla,scalerank,strokeweig";
   const main = (await read<Line>(RIVERS, fields)).filter((f) => !isCanal(f.properties));
   const near = new Set<string>();

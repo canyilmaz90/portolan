@@ -58,15 +58,24 @@ void vertex() {
 		line_color = vec4(coast_color, flat_map ? 0.55 : 0.0);
 	} else if (hp != hm) {
 		bool realms = realm_of(hp) != realm_of(hm);
-		// On the terrain, a fine seam between the two holders' bands.
-		width = terrain ? 1.0 : (realms ? realm_width : holder_width);
-		line_color = vec4(dark, terrain ? 0.3 : (realms ? 0.9 : 0.75));
+		bool frontier = (hp == 0) != (hm == 0);
+		if (frontier) {
+			// A realm meeting unheld land fades into the wild (band.gdshader): no hard ink line.
+			width = 0.0;
+			line_color = vec4(dark, 0.0);
+		} else {
+			// On the terrain, a fine seam between the two holders' bands.
+			width = terrain ? 1.0 : (realms ? realm_width : holder_width);
+			line_color = vec4(dark, terrain ? 0.3 : (realms ? 0.9 : 0.75));
+		}
 	} else if (pp != pm) {
+		bool wild = hp == 0 && hm == 0;
 		width = terrain ? 1.0 : province_width;
-		line_color = vec4(dark, (terrain ? 0.4 : 0.6) * province_fade);
+		line_color = vec4(dark, (terrain ? 0.4 : 0.6) * province_fade * (wild ? 0.45 : 1.0));
 	} else {
+		bool wild = hp == 0 && hm == 0;
 		width = county_width;
-		line_color = vec4(dark, (terrain ? 0.32 : 0.45) * county_fade);
+		line_color = vec4(dark, (terrain ? 0.32 : 0.45) * county_fade * (wild ? 0.5 : 1.0));
 		if (pp == selected_province && selected_province != 0) {
 			// The selected province's counties, from further out than the rest.
 			width = 1.2;

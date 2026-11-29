@@ -976,6 +976,12 @@ func _bench(dir: String, views_only: bool) -> void:
 		# where the audit saw five of the world's alliances piled up; and the ledger unrolled.
 		["news", map.project(12.32, 45.47), 6.0],
 		["ledger", map.project(12.32, 45.47), 6.0],
+		# Frontier and ruled-border views (P-43): North America's plains and Mississippi, the Sahara and Sudan, the Aral,
+		# and Italy (for checking that settled realms stay untouched).
+		["north-america", map.project(-96.0, 36.0), 1400.0],
+		["sahara", map.project(22.0, 21.0), 1600.0],
+		["aral", map.project(60.0, 44.0), 900.0],
+		["italy", map.project(12.0, 43.5), 450.0],
 	]
 	var bursa := 0
 	for c in map.counties.size():
