@@ -419,7 +419,7 @@ def harness_command(harness, model, brief, timeout_min, wt):
             bash[c] = bash[f"{c} *"] = "allow"
         for c in DENY:
             bash[c] = bash[f"{c} *"] = "deny"
-        config = {"permission": {"edit": "allow", "webfetch": "allow", "websearch": "allow", "codesearch": "allow",
+        config = {"permission": {"edit": "allow", "webfetch": "allow", "websearch": "deny", "codesearch": "allow",  # websearch stops to ask which provider: Tavily and Brave (MCP) serve instead
                                  "external_directory": "deny", "bash": bash}}
         return ["opencode", "run", "--standalone", "-m", model, "--auto", "--format", "json", "--archived", brief], \
             {"OPENCODE_CONFIG_CONTENT": json.dumps(config)}
