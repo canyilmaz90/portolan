@@ -341,8 +341,7 @@ func follow(focus: Vector2, camera_height: float) -> void:
 
 ## Whether a town asked for, or the roads, are still being built.
 func building() -> bool:
-	# The level ground reaches the shader up to a quarter second after the towns.
-	return not _roads_laid or not _wanted.is_empty() or _flats_wait > 0.0
+	return not _roads_laid or not _wanted.is_empty()
 
 
 func _process(delta: float) -> void:
