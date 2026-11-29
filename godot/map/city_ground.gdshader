@@ -21,6 +21,12 @@ uniform sampler2DArray surfaces : source_color, filter_linear_mipmap_anisotropic
 uniform float fade = 1.0;
 // Map pixels to one of the city's own measure (the size it is drawn at).
 uniform float unit = 1.7;
+// The flat maps' water, shore ink, vellum and period road tones (matching sea.gdshader and river.gdshader).
+uniform vec3 flat_coastal : source_color = vec3(0.5, 0.68, 0.71);
+uniform vec3 coast_color : source_color = vec3(0.3, 0.22, 0.14);
+uniform vec3 vellum : source_color = vec3(0.92, 0.86, 0.72);
+uniform vec3 flat_road : source_color = vec3(0.91, 0.84, 0.69);
+uniform vec3 flat_road_edge : source_color = vec3(0.32, 0.21, 0.13);
 // The town's region (crates/mapmesh's Site::style): Tuscany's and Rome's streets of flagstones, the south's of dark
 // lava stone, the rest of cobbles.
 instance uniform int style = 1;
@@ -107,6 +113,7 @@ void fragment() {
 		discard;
 	}
 	int material = int(made_of * 10.0 + 0.5);
+	bool flat_map = map_mode != MODE_TERRAIN;
 	vec2 span = fwidth(UV);
 	float shown = 1.0 - smoothstep(0.3, 0.8, max(span.x, span.y));
 	float lit = -1.0;
@@ -115,7 +122,44 @@ void fragment() {
 	vec4 broad = texture(noise_map, map_xz / (unit * 1.7));
 	vec3 color = base;
 	float alpha = 1.0;
-	if (material == 0) {
+	if (flat_map) {
+		// On the flat maps, keep only roads and canals/moats (plus Venice's islands over the lagoon): no terrain
+		// fields, grass, earth or country shadows showing through the political/resource wash.
+		if (material == 2 || material == 3 || material == 7) {
+			discard;
+		} else if (material == 0 || material == 1 || material == 5) {
+			if (style != 6) {
+				discard;
+			}
+			// Venice's islands on the flat lagoon: warm vellum-ochre islands matching the parchment.
+			color = mix(vellum, vec3(0.70, 0.58, 0.42), material == 5 ? 0.28 : 0.36) * (0.95 + 0.08 * broad.g);
+		} else if (material == 4) {
+			// Period map roads: cream-ochre track cased in sepia ink, fading smoothly by rank.
+			float rank = mark.w;
+			if (rank > 3.5) {
+				discard;
+			}
+			float across_road = abs(mark.y);
+			float near = smoothstep(2.0, 7.0, way_px);
+			float edge = smoothstep(0.46, 0.78, across_road) * near;
+			color = mix(mix(flat_road_edge, flat_road, 0.35), mix(flat_road, flat_road_edge, edge * 0.82), near);
+			color *= 0.94 + 0.12 * broad.g;
+			float verge = 1.0 - smoothstep(0.6, 0.98, across_road);
+			float tent = clamp(1.0 - across_road, 0.0, 1.0);
+			int r = int(rank + 0.5);
+			vec3 fades = r == 0 ? vec3(0.85, 0.07, 0.2) : (r == 1 ? vec3(0.6, 0.03, 0.08) : (r == 2 ? vec3(0.42, 0.012, 0.025)
+				: vec3(0.26, 0.005, 0.012)));
+			float seen = max(coverage, fades.x) * (1.0 - smoothstep(fades.y, fades.z, map_px));
+			alpha = (0.88 - 0.12 * rank) * mix(tent, verge, near) * seen;
+		} else if (material == 6) {
+			// Canals, moats and brooks in the flat sea's coastal water with a soft ink-brown bank line.
+			float across_stream = abs(mark.y);
+			float bank = smoothstep(0.65, 0.95, across_stream);
+			color = mix(flat_coastal, coast_color, bank * 0.45);
+			alpha *= 1.0 - smoothstep(0.85, 1.0, across_stream);
+		}
+	} else {
+		if (material == 0) {
 		// Cobbles, worn and patched; flagstones in Tuscany and Rome, lava stone in the south.
 		float street = style == 3 || style == 4 ? 15.0 : (style == 5 ? 16.0 : 5.0);
 		color *= mix(vec3(1.0), grain(street, style == 1 || style == 2 ? 0.3 : 0.45), 0.8) * (0.9 + 0.2 * broad.g);
@@ -291,25 +335,26 @@ void fragment() {
 		vec3 bare = color * mix(vec3(1.0), grain(6.0, 0.5), 0.85);
 		vec3 grown = vec3(0.13, 0.17, 0.055) * mix(vec3(1.0), grain(7.0, 0.6), 0.8);
 		color = mix(bare, grown, green) * (0.9 + 0.2 * broad.b);
-	}
-	// Lit as the terrain is.
-	float e = max(height_cell, length(fwidth(map_xz)));
-	float lod = log2(e / height_cell);
-	float hx = ground_metres(map_xz + vec2(e, 0.0), lod) - ground_metres(map_xz - vec2(e, 0.0), lod);
-	float hz = ground_metres(map_xz + vec2(0.0, e), lod) - ground_metres(map_xz - vec2(0.0, e), lod);
-	vec3 n = normalize(vec3(-hx * shade_relief, 2.0 * e, -hz * shade_relief));
-	float sun = clamp((dot(n, normalize(SUN)) + 0.2) / 1.2, 0.0, 1.0);
-	color *= lit >= 0.0 ? lit : 0.5 + 0.62 * sun;
-	if (material == 2 || material == 4) {
-		// A field or a way is dressed as the land it lies on is: what its county's occupier, the player's pick and an
-		// army's reach do to it.
-		color = dress_land(map_xz, color, sun_at, footprint);
+		}
+		// Lit as the terrain is.
+		float e = max(height_cell, length(fwidth(map_xz)));
+		float lod = log2(e / height_cell);
+		float hx = ground_metres(map_xz + vec2(e, 0.0), lod) - ground_metres(map_xz - vec2(e, 0.0), lod);
+		float hz = ground_metres(map_xz + vec2(0.0, e), lod) - ground_metres(map_xz - vec2(0.0, e), lod);
+		vec3 n = normalize(vec3(-hx * shade_relief, 2.0 * e, -hz * shade_relief));
+		float sun = clamp((dot(n, normalize(SUN)) + 0.2) / 1.2, 0.0, 1.0);
+		color *= lit >= 0.0 ? lit : 0.5 + 0.62 * sun;
+		if (material == 2 || material == 4) {
+			// A field or a way is dressed as the land it lies on is: what its county's occupier, the player's pick and an
+			// army's reach do to it.
+			color = dress_land(map_xz, color, sun_at, footprint);
+		}
 	}
 	// On the land only; but Venice's islands stand in its lagoon.
 	float shore = coast_dist(map_xz, map_size, footprint);
 	if (style != 6) {
 		alpha *= smoothstep(-0.5, 0.5, shore / max(fwidth(shore), 1e-4));
 	}
-	ALBEDO = land_haze(color, VERTEX, CAMERA_POSITION_WORLD.y);
-	ALPHA = alpha * (material == 2 ? 1.0 : mark.z) * fade;
+	ALBEDO = flat_map ? color : land_haze(color, VERTEX, CAMERA_POSITION_WORLD.y);
+	ALPHA = alpha * (material == 2 && !flat_map ? 1.0 : mark.z) * fade;
 }

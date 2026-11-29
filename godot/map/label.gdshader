@@ -8,7 +8,9 @@ render_mode unshaded, cull_disabled, fog_disabled, depth_test_disabled, blend_mi
 #include "res://map/terrain.gdshaderinc"
 
 uniform sampler2D atlas : filter_linear_mipmap;
+uniform sampler2D visible_labels : filter_nearest;
 uniform float pixel_range = 8.0;
+uniform float clamp_px = 0.0;
 uniform vec3 ink : source_color = vec3(0.16, 0.11, 0.07);
 // For names marked red (CUSTOM0.y), as the charts wrote their great ports.
 uniform vec3 red_ink : source_color = vec3(0.62, 0.16, 0.1);
@@ -23,11 +25,25 @@ uniform float opacity = 0.85;
 varying vec2 map_xz;
 varying float letters;
 varying float red;
+varying flat float label_slot;
 
 void vertex() {
 	map_xz = VERTEX.xz;
 	letters = CUSTOM0.x;
 	red = CUSTOM0.y;
+	label_slot = CUSTOM0.z;
+	if (clamp_px > 0.0) {
+		float oy = ground_height(UV2, log2(max(4.0 * letters, 1.0))) + 0.02;
+		vec4 seen = MODELVIEW_MATRIX * vec4(UV2.x, oy, UV2.y, 1.0);
+		float map_px = max(-seen.z, 1e-3) * 2.0 / (abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y);
+		float screen_h = letters / map_px;
+		if (screen_h > clamp_px) {
+			float s = clamp_px / screen_h;
+			map_xz = mix(UV2, map_xz, s);
+			VERTEX.xz = map_xz;
+			letters *= s;
+		}
+	}
 	// Over the ground's broad swell (its mip a few letters wide), not draped over every ridge and valley: a name
 	// keeps its shape on the mountains, drawn over them.
 	VERTEX.y = ground_height(VERTEX.xz, log2(max(4.0 * letters, 1.0))) + 0.02;
@@ -38,10 +54,14 @@ float median(vec3 v) {
 }
 
 void fragment() {
+	int slot = int(label_slot + 0.5);
+	if (texelFetch(visible_labels, ivec2(slot % 128, slot / 128), 0).r < 0.5) {
+		discard;
+	}
 	// The letters' height on screen, from how many map pixels a screen pixel spans here.
 	vec2 span = fwidth(map_xz);
 	float screen = letters / max(0.5 * (span.x + span.y), 1e-5);
-	float shown = smoothstep(min_px, min_px * 1.35, screen) * (1.0 - smoothstep(max_px * 0.75, max_px, screen));
+	float shown = smoothstep(min_px, min_px * 1.3, screen) * (1.0 - smoothstep(max_px * 0.85, max_px, screen));
 	if (shown <= 0.001) {
 		discard;
 	}

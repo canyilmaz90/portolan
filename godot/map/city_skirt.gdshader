@@ -18,6 +18,7 @@ uniform float skirt = 0.3;
 
 varying float made_of;
 varying vec2 map_xz;
+varying float hide_flat;
 
 void vertex() {
 	// No sun: the footprint alone, widened by `skirt` where a wall stands. Several of these, each wider and fainter,
@@ -26,17 +27,19 @@ void vertex() {
 	VERTEX.y = ground_height(VERTEX.xz, 0.0);
 	map_xz = VERTEX.xz;
 	made_of = COLOR.a;
+	hide_flat = (CUSTOM0.w > 1.5 || CUSTOM0.w < -0.5) ? 1.0 : 0.0;
 }
 
 void fragment() {
-	if (behind_ground(SCREEN_UV, VERTEX, INV_PROJECTION_MATRIX)) {
+	bool flat_map = map_mode != MODE_TERRAIN;
+	if ((flat_map && hide_flat > 0.5) || behind_ground(SCREEN_UV, VERTEX, INV_PROJECTION_MATRIX)) {
 		discard;
 	}
 	// A battlement's gaps let the light through.
 	if (int(made_of * 10.0 + 0.5) == 3 && UV.y > 1.0 && fract(UV.x) < 0.5) {
 		discard;
 	}
-	ALBEDO = dark;
+	ALBEDO = flat_map ? vec3(0.16, 0.11, 0.08) : dark;
 	float shore = coast_dist(map_xz, map_size, length(fwidth(map_xz)));
-	ALPHA = strength * fade * smoothstep(0.1, 0.9, shore);
+	ALPHA = strength * (flat_map ? 0.75 : 1.0) * fade * smoothstep(0.1, 0.9, shore);
 }
