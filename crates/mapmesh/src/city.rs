@@ -3900,11 +3900,12 @@ fn village(
 /// The outskirts between the roads out of a town, as they filled (the user, 20 November: the suburbs were "too
 /// perfectly aligned with the roads ... Of course they can be denser around the roads, but the rest can't be
 /// empty"): at each of `tries` places `pick`ed, as `chance` has it (by the place and how far its nearest road is,
-/// `road_at`), a few houses together, neighbours built by one another, each its own way, its front more or less to
-/// the road, with its yard, a shed or a tree, and their kitchen garden; or, off the road, a farmstead round its yard.
+/// `road_at`), a few houses in a row along the lane, neighbours built by one another, each with its front to the
+/// lane, its yard and its kitchen garden behind, a tree and now and then a shed: no house without its plot (a house
+/// is built whole or not at all, so the field under it is cleared); or, off the road, a farmstead round its yard.
 /// Then each finds its way to the nearest way (the user, 21 November: "very tiny paths are enough to connect a house
 /// to others or to a larger road"), the nearest first, so the farther join the paths of the nearer and they fork: a
-/// farmstead by its cart track, a group of houses standing off the street by a footpath from the first house's door,
+/// farmstead by its cart track, a row of houses standing off the street by a footpath from the first house's door,
 /// the others' doors onto it, each round what is built (`trodden`). Only where it `fits` and is not taken.
 #[allow(clippy::type_complexity, clippy::too_many_arguments)]
 fn outskirts(
@@ -3934,7 +3935,6 @@ fn outskirts(
             continue;
         }
         let facing = unit(sub(p, on_road));
-        let base = facing[1].atan2(facing[0]) + rng.range(-0.5, 0.5);
         if by_road > 0.3 && rng.chance(0.22) {
             let room = ngon(p, 0.17, 8, 0.0);
             if all_fit(&room) && taken.free(&room) {
@@ -3944,59 +3944,58 @@ fn outskirts(
             }
             continue;
         }
+        // A short row along the lane, each house on its own plot: its front to the lane, its yard and its kitchen
+        // garden behind, a tree in the garden and a shed in the yard now and then. A house is built whole or not at
+        // all, so none stands without its plot; neighbours come one after another along the lane, each a little set
+        // back or turned from the last, as each was put up in its own time.
+        let along = turn(facing);
         let together = rng.pick(&[1, 2, 2, 3, 3, 4]);
         let mut doors: Vec<P2> = Vec::new();
-        for h in 0..together {
-            let at = if h == 0 {
-                p
-            } else {
-                let a = rng.range(0.0, TAU);
-                add(p, mul([a.cos(), a.sin()], rng.range(0.1, 0.16)))
-            };
-            let angle = base + rng.range(-0.35, 0.35) + if rng.chance(0.25) { PI / 2.0 } else { 0.0 };
-            let back = [angle.cos(), angle.sin()];
-            let way = turn(back);
+        let mut run = -rng.range(0.0, 0.12);
+        for _ in 0..together {
             let (wide, deep) = (rng.range(0.06, 0.1), rng.range(0.055, 0.085));
+            let (yard_deep, garden_deep) = (rng.range(0.05, 0.09), rng.range(0.05, 0.09));
+            let gap = rng.range(0.06, 0.1);
+            let at_u = run + wide / 2.0;
+            run += wide + gap;
+            // Its front a little nearer or farther from the lane than its neighbour's, and turned a little.
+            let set = by_road + rng.range(-0.012, 0.018);
+            let tilt = rng.range(-0.05, 0.05);
+            let (s, c) = tilt.sin_cos();
+            let turned_by = |v: P2| [v[0] * c - v[1] * s, v[0] * s + v[1] * c];
+            let (way, back) = (turned_by(along), turned_by(facing));
+            let at = add(on_road, add(mul(along, at_u), mul(facing, set)));
             let house = framed(at, way, back, (-wide / 2.0, wide / 2.0), (0.0, deep));
-            if !all_fit(&house) || !taken.free(&grown(&house, 0.012)) {
+            let yard = framed(at, way, back, (-wide / 2.0 - 0.01, wide / 2.0 + 0.02), (deep, deep + yard_deep));
+            let garden = framed(
+                at,
+                way,
+                back,
+                (-wide / 2.0 - 0.005, wide / 2.0 + rng.range(0.005, 0.02)),
+                (deep + yard_deep, deep + yard_deep + garden_deep),
+            );
+            let lot = framed(
+                at,
+                way,
+                back,
+                (-wide / 2.0 - 0.015, wide / 2.0 + 0.03),
+                (0.0, deep + yard_deep + garden_deep + 0.01),
+            );
+            let centre = middle(&lot);
+            let inside = [centre, lerp(centre, middle(&house), 0.5), lerp(centre, middle(&garden), 0.5)];
+            if !all_fit(&lot) || !inside.iter().all(|q| fits(*q)) || !taken.free(&grown(&lot, 0.008)) {
                 continue;
             }
-            taken.claim(&grown(&house, 0.02));
+            taken.claim(&grown(&lot, 0.008));
             let storeys = if by_road < 0.25 { rng.pick(&[1.0, 2.0, 2.0]) } else { rng.pick(&[1.0, 1.0, 2.0]) };
             cottage(standing, &house, storeys, false, rng);
             doors.push(sub(at, mul(back, 0.018)));
-            let yard =
-                framed(at, way, back, (-wide / 2.0 - 0.01, wide / 2.0 + 0.02), (deep, deep + rng.range(0.05, 0.09)));
-            if !all_fit(&yard) || !taken.free(&yard) {
-                continue;
-            }
-            taken.claim(&yard);
             let (color, stuff) = if rng.chance(0.5) {
                 (shade(rgb(0.44, 0.49, 0.27), rng.range(0.88, 1.08)), GRASS)
             } else {
                 (shade(rgb(0.6, 0.52, 0.38), rng.range(0.9, 1.05)), EARTH)
             };
             soil.lay(&yard, &[[1.0, 0.1]], color, stuff);
-            if rng.chance(0.35) {
-                let shed = framed(add(middle(&yard), mul(way, wide * 0.25)), way, back, (-0.02, 0.02), (-0.018, 0.018));
-                standing.hall(&shed, 0.025, rgb(0.5, 0.39, 0.27), WOOD, STOREY, rgb_of(rng.pick(&TILES)), false);
-            } else if rng.chance(0.6) {
-                standing.tree(middle(&yard), rng.range(0.6, 0.85), rng.pick(&[1, 1, 3]), rng.unit());
-            }
-        }
-        if doors.is_empty() {
-            continue;
-        }
-        if by_road > 0.1 {
-            groups.push(doors);
-        }
-        let side = turn(facing);
-        let hand = if rng.chance(0.5) { 1.0 } else { -1.0 };
-        let at = add(p, mul(side, hand * rng.range(0.16, 0.22)));
-        let (long, wide) = (rng.range(0.1, 0.18), rng.range(0.07, 0.11));
-        let garden = framed(at, facing, side, (-long / 2.0, long / 2.0), (-wide / 2.0, wide / 2.0));
-        if all_fit(&garden) && taken.free(&garden) {
-            taken.claim(&garden);
             let (kind, crop) = rng.pick(&[
                 (SOWN, (0.31, 0.39, 0.2)),
                 (VINES, (0.55, 0.46, 0.35)),
@@ -4004,8 +4003,18 @@ fn outskirts(
                 (MEADOW, (0.33, 0.4, 0.25)),
             ]);
             let tone = shade(rgb_of(crop), rng.range(0.9, 1.08));
-            beds(soil, &garden, facing[1].atan2(facing[0]), tone, kind, rng);
+            beds(soil, &garden, way[1].atan2(way[0]), tone, kind, rng);
+            let tree_at = lerp(lerp(garden[3], garden[2], rng.range(0.15, 0.85)), middle(&garden), rng.range(0.1, 0.3));
+            standing.tree(tree_at, rng.range(0.6, 0.9), rng.pick(&[1, 1, 3]), rng.unit());
+            if rng.chance(0.35) {
+                let shed = framed(add(middle(&yard), mul(way, wide * 0.25)), way, back, (-0.02, 0.02), (-0.018, 0.018));
+                standing.hall(&shed, 0.025, rgb(0.5, 0.39, 0.27), WOOD, STOREY, rgb_of(rng.pick(&TILES)), false);
+            }
         }
+        if doors.is_empty() {
+            continue;
+        }
+        groups.push(doors);
     }
     // A way worn from `from` (a door, a yard's edge: `leaving` it) round what is built to the nearest way `which`
     // takes, within `within`; on to that way's middle.
@@ -4135,6 +4144,19 @@ fn farmstead(out: &mut Geometry, soil: &mut Geometry, yard: P2, rng: &mut Rng, f
         let plaster = shade(rgb_of(rng.pick(&PLASTERS)), rng.range(0.8, 1.0));
         let storeys = rng.pick(&[1.0, 1.0, 2.0]);
         out.hall(&outline, STOREY * storeys, plaster, PLASTER, STOREY, shade(roof, rng.range(0.85, 1.05)), straw);
+    }
+    // Its kitchen garden between two of the buildings, and a tree by the yard: no farm without either.
+    let gap = turned + TAU * (rng.range(0.0, 1.0) + 0.5) / count as f32;
+    let toward = [gap.cos(), gap.sin()];
+    let garden = rect(add(yard, mul(toward, 0.115)), turn(toward), rng.range(0.022, 0.032), rng.range(0.014, 0.02));
+    if fits(&garden) {
+        let (kind, crop) =
+            rng.pick(&[(SOWN, (0.31, 0.39, 0.2)), (VINES, (0.55, 0.46, 0.35)), (SOWN, (0.5, 0.41, 0.32))]);
+        beds(soil, &garden, toward[1].atan2(toward[0]), shade(rgb_of(crop), rng.range(0.9, 1.08)), kind, rng);
+    }
+    let tree_at = add(yard, mul([(-toward[0]), (-toward[1])], rng.range(0.06, 0.08)));
+    if fits(&[tree_at]) {
+        out.tree(tree_at, rng.range(0.7, 0.95), rng.pick(&[1, 1, 0]), rng.unit());
     }
 }
 
@@ -6611,6 +6633,20 @@ fn cascina(out: &mut Geometry, soil: &mut Geometry, at: P2, way: P2, back: P2, r
     haystack(out, p(-0.03, 0.05), rng.range(1.0, 1.3));
     haystack(out, p(-0.035, 0.11), rng.range(0.9, 1.2));
     well(out, p(0.15, 0.135));
+    // Its kitchen garden behind the yard, and a tree or two by it: no farm without either.
+    let garden = fr((0.04, 0.19), (0.275, 0.316));
+    let (kind, crop) = rng.pick(&[(SOWN, (0.31, 0.39, 0.2)), (VINES, (0.55, 0.46, 0.35)), (SOWN, (0.5, 0.41, 0.32))]);
+    soil.field(
+        middle(&garden),
+        &garden,
+        |_| 1.0,
+        way[1].atan2(way[0]) + PI / 2.0,
+        shade(rgb_of(crop), rng.range(0.9, 1.08)),
+        kind,
+    );
+    for u in [0.05, 0.21] {
+        out.tree(p(u, 0.3), rng.range(0.8, 1.05), rng.pick(&[1, 1, 0]), rng.unit());
+    }
 }
 
 /// A town built: onto the map, at the size it is drawn, its trees apart. Each thing that stands stands on the highest

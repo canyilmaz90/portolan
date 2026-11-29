@@ -28,8 +28,9 @@
 //!   the rivers' banks their willows and poplars. Every tree casts its shadow on the ground.
 //! - **Farms first.** The farmsteads stand square to the lanes and a little back from them (a cascina every 1.2-2
 //!   units in the plain, a podere every 0.8-1.2 in the hills), some deeper in their fields, each with its track to
-//!   the nearest way. The farmed land reaches out along the ways and around the farms and villages and thins out
-//!   between them, its last fields grazed, broken by scrub and copses and fading into the wild.
+//!   the nearest way, its yard, its kitchen garden and its trees. The farmed land reaches out along the ways and around
+//!   the farms and villages and thins out between them, its last fields grazed, broken by scrub and copses and fading
+//!   into the wild.
 //! - **Crops by farm and place:** wheat ripe and green, barley, stubble, fallow, ploughland, meadows and vines; the
 //!   plain's water meadows by its rivers; olives on the slopes of Tuscany and the south, none in the Po plain; more
 //!   pasture and coppice toward the margins and on the steep ground. Each field's color is its crop's own, as it
