@@ -33,7 +33,7 @@
 // On the flat maps, the flat sea's water with the coasts' brown shore line, as the lakes have there, its width
 // swelling as on the terrain but with no gravel bed.
 shader_type spatial;
-render_mode unshaded, cull_disabled, fog_disabled, depth_test_disabled, blend_mix;
+render_mode unshaded, cull_disabled, fog_disabled, depth_draw_always, blend_mix;
 // What stands on the ground (towns' houses and bridges, soldiers) marks its pixels in the stencil: the water keeps off
 // them, so a bridge stands over its river.
 stencil_mode read, compare_not_equal, 2;
@@ -85,6 +85,9 @@ uniform float wander = 0.3;
 uniform float unevenness = 0.22;
 // The screen pixels across over which a gravel bed opens out of the river's water as the camera comes in.
 uniform vec2 bed_shown_px = vec2(12.0, 28.0);
+// Two-pass closest-to-course resolution (as band.gdshader): first depth alone so overlapping bend rectangles and
+// confluences resolve to the single nearest piece without doubling translucent alpha, then color.
+uniform bool depth_only = false;
 
 // As rivers.rs: added to the distance from an end that joins another river, or that is a mouth; how far a mouth
 // runs on into its water, in map pixels; how much wider than its water a fully braided bed is.
@@ -98,17 +101,22 @@ const vec3 SUN = vec3(-0.55, 0.68, -0.48);
 // v_geom:    (across, strip_reach, half_width, water_half)
 // v_course:  (along_river, map_px, mouth, shown)
 // v_meander: (phase, swing, bend, beds)
-// v_bed:     (braid, stony, isles, town_free)
+// v_bed:     (braid, stony, isles, per_map_px)
 varying vec4 v_geom;
 varying vec4 v_course;
 varying vec4 v_meander;
 varying vec4 v_bed;
 
 void vertex() {
+	float place = VERTEX.y;
 	vec2 course = VERTEX.xz;
-	VERTEX.y = ground_height(course, 0.0) + 0.01;
+	float center_y = ground_height(course, 0.0);
+	VERTEX.y = center_y + 0.01;
 	// Map pixels per screen pixel at this depth (the projection's y is flipped on Vulkan, hence abs).
-	float depth = -(MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).z;
+	// Floor depth by camera height above ground so vertices just behind the near plane on tilted close views never
+	// get negative/tiny map_px (which would flip reach backwards into a bowtie wedge).
+	float cam_h = max(CAMERA_POSITION_WORLD.y - VERTEX.y, 0.5);
+	float depth = max(-(MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).z, 0.5 * cam_h);
 	float map_px = 2.0 * depth / (abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y);
 	float shown = smoothstep(0.3, 1.0, width_scale * CUSTOM0.z / map_px);
 	// Its water as wide as its weight and its swelling make it; its gravel bed wider, shown once it is some pixels
@@ -123,16 +131,19 @@ void vertex() {
 	float isles = CUSTOM2.z;
 	float beds = CUSTOM3.x;
 	float bend = CUSTOM2.w;
-	float town_free = CUSTOM3.z;
+	// Exact meander phase rate per map pixel (1 / min(MEANDER * weight, MOST_MEANDER)), avoiding screen derivatives.
+	float per_map_px = 1.0 / max(min(10.0 * CUSTOM0.z, 4.0), 0.1);
 
 	// Each end: a mouth, joined to another river, or a spring.
 	float from_start = CUSTOM1.x;
 	float from_end = CUSTOM1.y;
 	bool mouth_start = from_start > 0.75 * MOUTH;
 	bool mouth_end = from_end > 0.75 * MOUTH;
+	bool joined_start = !mouth_start && from_start > 0.75 * JOINED;
 	from_start -= mouth_start ? MOUTH : 0.0;
 	from_end -= mouth_end ? MOUTH : 0.0;
-	float along_river = from_start;
+	// Strip JOINED (10000) too so along_river stays small with full float32 precision at closest zoom.
+	float along_river = from_start - (joined_start ? JOINED : 0.0);
 	float mouth = min(mouth_start ? from_start : JOINED, mouth_end ? from_end : JOINED);
 	// Opening toward the mouth over its last widths, and on into the water.
 	float opening = mouth_length * 2.0 * half_w * map_px;
@@ -153,18 +164,20 @@ void vertex() {
 	swing *= smoothstep(0.0, 1.5, mouth);
 	swing *= smoothstep(2.0, 6.0, swing);
 
-	// Room for the meanders, the wandering, the banks, and soft edges; never past what the bend allows on its inside.
+	// Room for the meanders, the wandering, the banks and soft edges; shared miters stay inside CUSTOM0.w (only active
+	// at far zoom; tight bends split into non-folding rectangles + fans with UNFOLDED).
 	float bank_pad = max(2.0, 0.26 * half_w) * step(3.5, half_w);
-	float reach = half_w * (1.0 + wander + unevenness) + 1.25 * swing + bank_pad + 2.0;
+	float reach = half_w * (1.0 + wander + unevenness + 0.24 * braid) + 1.4 * swing + bank_pad + 2.0;
 	reach = min(reach, CUSTOM0.w / map_px);
 	VERTEX.xz += CUSTOM0.xy * reach * map_px;
-	VERTEX.y = ground_height(VERTEX.xz, 0.0) + 0.01;
-	float across = (VERTEX_ID % 2 == 0 ? 1.0 : -1.0) * reach;
+	// Keep wide braided quads from dipping below a convex alluvial fan or town-flat step into behind_ground().
+	VERTEX.y = max(ground_height(VERTEX.xz, 0.0), center_y) + 0.01;
+	float across = place * reach;
 
 	v_geom = vec4(across, reach, half_w, water_w);
 	v_course = vec4(along_river, map_px, mouth, shown);
 	v_meander = vec4(phase, swing, bend, beds);
-	v_bed = vec4(braid, stony, isles, town_free);
+	v_bed = vec4(braid, stony, isles, per_map_px);
 }
 
 // A number from 0 to 1 for each integer.
@@ -250,7 +263,7 @@ void fragment() {
 	float braid = v_bed.x;
 	float stony = v_bed.y;
 	float isles = v_bed.z;
-	float town_free = v_bed.w;
+	float per_map_px = v_bed.w;
 
 	if (shown <= 0.001) {
 		discard;
@@ -269,8 +282,7 @@ void fragment() {
 		cells *= 0.3;
 	}
 	// Screen pixels from the course as it meanders and wanders: across, less where it is, shortened where the course
-	// swings at a slant (so it's as wide there as anywhere).
-	float per_map_px = length(vec2(dFdx(phase), dFdy(phase))) / max(length(vec2(dFdx(along_river), dFdy(along_river))), 1e-6);
+	// swings at a slant (so it's as wide there as anywhere). Uses analytical per_map_px (no dFdx quantization).
 	float swung = meander(phase);
 	float slope = swing * (meander(phase + 0.01) - meander(phase - 0.01)) * 50.0 * per_map_px * map_px;
 	float x = (across - swing * swung - shift) / sqrt(1.0 + min(slope * slope, 4.0));
@@ -282,12 +294,21 @@ void fragment() {
 	float off = abs(x);
 	float in_bed = 1.0 - smoothstep(edge - 0.7, edge + 0.7, off);
 	vec2 here = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xz;
+	vec2 here_rel = (mat3(INV_VIEW_MATRIX) * VERTEX).xz;
 	vec2 uv = map_uv(here);
-	float footprint = length(fwidth(here));
+	float footprint = max(length(fwidth(here_rel)), map_px * 0.5);
 	// How far the shore is (map pixels, positive on land), and whether this is land.
 	float d = coast_dist(here, map_size, footprint);
 	float waterline = max(fwidth(d), 1e-4);
 	float land = smoothstep(-waterline, waterline, d);
+	// On land only, as sharp as the map's waterline; but over its mouth whatever is drawn there (the shore across it),
+	// and past it over the water only, fading out toward the end of its run.
+	float over = mix(land, 1.0, 1.0 - smoothstep(0.3, 0.6, mouth));
+	over *= mix(1.0, 1.0 - land, smoothstep(0.3, 0.5, -mouth));
+	over *= 1.0 - smoothstep(0.3 * RUN_IN, RUN_IN, -mouth);
+	if (over <= 0.001) {
+		discard;
+	}
 	// How far the land is, in map pixels, as the map's water has it by a shore: the river's bank; past a mouth, in the
 	// water, the shore there or the opening river's edge, whichever is further.
 	float from_land = max(max(edge - off, 0.0) * map_px, -d);
@@ -296,11 +317,25 @@ void fragment() {
 	// Across the bed, from -1 to 1.
 	float xn = clamp(x / edge, -1.5, 1.5);
 
-	vec3 color;
-	float alpha;
+	vec3 color = vec3(0.0);
+	float alpha = 0.0;
 	if (map_mode == MODE_TERRAIN) {
-		// The water: the river's own toward its middle, darker where deep (the deep thalweg runs along the outside of
-		// a bend); the terrain's water by a shore at and past its mouth, with waves and close-up current ripples.
+		// Discard empty outer margin and resolve overlapping bend/confluence pieces to the single piece closest to its
+		// river course (in [0.91, 0.99], in front of both the terrain and the border bands' 0.5..0.9).
+		float max_off = edge + 0.8;
+		if (half_width > 3.5 && banked > 0.01) {
+			float max_bank = max(1.6, edge * 0.28);
+			float max_wood = max(3.5, (0.72 + 0.35 * braid) * edge) * 1.15;
+			max_off = edge + max(max_bank, max_wood);
+		}
+		if (off > max_off) {
+			discard;
+		}
+		float norm_dist = clamp(off / max(edge, 1.0), 0.0, 4.0);
+		DEPTH = 0.91 + 0.08 * (1.0 - 0.25 * norm_dist) + (depth_only ? 0.0 : 2e-6);
+		if (!depth_only) {
+			// The water: the river's own toward its middle, darker where deep (the deep thalweg runs along the outside of
+			// a bend); the terrain's water by a shore at and past its mouth, with waves and close-up current ripples.
 		float depth_lod = log2(max(footprint / 4.0, 1.0)) + 1.0;
 		float sea_depth = max(pow(textureLod(depth_map, uv, depth_lod).r, 2.0) * 6000.0, from_land * 25.0);
 		vec3 sea = mix(shallow_water, deep_water, pow(smoothstep(0.0, 4000.0, sea_depth), 0.6));
@@ -321,7 +356,7 @@ void fragment() {
 		float ripple_shown = (1.0 - smoothstep(0.015, 0.045, footprint)) * banked;
 		if (ripple_shown > 0.01) {
 			float r1 = gnoise(vec2(beds * 3.8 - clock * 0.25, xn * 8.5 + 2.3));
-			float r2 = gnoise(vec2(beds * 8.5 - clock * 0.45, xn * 17.0 + 13.7));
+			float r2 = gnoise(vec2(beds * 8.5 - clock * 0.45, xn * 17.0 + 13.7)) * smoothstep(16.0, 40.0, edge);
 			float current = 0.65 * r1 + 0.35 * r2;
 			water_color *= 1.0 + 0.095 * current * ripple_shown;
 		}
@@ -365,23 +400,25 @@ void fragment() {
 			float braided = smoothstep(0.02, 0.55, braid);
 			if (braided > 0.0) {
 				vec2 q = vec2(beds / 2.6, xn * 1.5);
+				// World-space organic warp softens bend-bisector kinks in wide braided beds up close.
+				q += 0.16 * vec2(gnoise(here * 5.5 + 3.1), gnoise(here * 5.5 + 19.7));
 				q.y += 0.35 * gnoise(q * vec2(1.7, 0.8) + 40.0);
 				float n = gnoise(q + vec2(0.0, 3.7)) + 0.32 * gnoise(q * vec2(2.3, 2.0) + 11.1);
-				float n_w = max(fwidth(n), 1e-4);
+				float n_w = clamp(fwidth(n), 1e-4, 0.25);
 				float thread_w = 0.068 * braided;
 				float thread = 1.0 - smoothstep(thread_w - n_w, thread_w + n_w, abs(n));
 				thread = mix(0.18 * braided, thread, smoothstep(0.4, 1.2, thread_w / n_w));
 				thread *= 1.0 - smoothstep(0.68, 0.90, abs(xn));
 				// Secondary finer anastomosing runnels.
 				float n2 = gnoise(q * vec2(1.9, 2.4) + vec2(13.0, 29.0));
-				float n2_w = max(fwidth(n2), 1e-4);
+				float n2_w = clamp(fwidth(n2), 1e-4, 0.25);
 				float runnel_w = 0.032 * braided;
 				float runnel = (1.0 - smoothstep(runnel_w - n2_w, runnel_w + n2_w, abs(n2)))
 					* smoothstep(0.4, 1.2, runnel_w / n2_w)
 					* (1.0 - smoothstep(0.55, 0.85, abs(xn))) * 0.8;
 				float main_at = 0.46 * noise1(beds / 3.0 + 3.0) * braided * braided;
 				float main_half = mix(1.35, 0.155 * (0.75 + 0.5 * noise1(beds / 1.2 + 8.0)), smoothstep(0.0, 0.85, braided));
-				float x_w = max(fwidth(xn), 1e-4);
+				float x_w = clamp(fwidth(xn), 1e-4, 0.15);
 				float main = 1.0 - smoothstep(main_half - x_w, main_half + x_w, abs(xn - main_at));
 				float wet = max(main, max(thread, runnel));
 				// Submerged shallow water beside gravel bars.
@@ -477,32 +514,35 @@ void fragment() {
 		}
 		alpha = under_a;
 		color = land_haze(under_c, VERTEX, CAMERA_POSITION_WORLD.y);
+		}
 	} else {
 		// The flat maps' water by a shore (sea.gdshader): coastal water, the earth going under it at the waterline,
 		// less in a lake and inland (land all around: the coast field's average over some 32 pixels around is on land).
 		// No gravel bed: the river at its water's width.
 		float w_edge = max(water_half + (x > 0.0 ? bank_plus : bank_minus), 0.5);
-		float water = 1.0 - smoothstep(w_edge - 0.6, w_edge + 0.6, off);
-		float depth = pow(texture(depth_map, uv).r, 2.0) * 6000.0;
-		color = mix(flat_shelf, flat_deep, smoothstep(150.0, 2500.0, depth));
-		color = mix(color, flat_coastal, exp(-2.0 * from_land / max(1.5, 10.0 * footprint)));
-		float lake = smoothstep(1.0, 4.0, coast_wide(uv, map_size));
-		color = mix(color, flat_shallows, flat_shallow_tint * (1.0 - 0.7 * lake) * exp(-2.5 * from_land / max(0.4, 4.0 * footprint)));
-		// In the water, the land's shadow on it, as the flat sea has it.
-		float reach = max(0.25, 2.5 * footprint);
-		vec2 sunward = here + normalize(SUN.xz) * reach;
-		float land_there = smoothstep(0.0, 0.3, coast_dist(sunward, map_size, footprint));
-		color *= 1.0 - (1.0 - land) * land_shadow * land_there * exp(-1.5 * max(-d, 0.0) / reach) * (1.0 - smoothstep(2.0, 4.0, footprint));
-		// The coasts' brown line along the banks.
-		float shore_line = 0.55 * (1.0 - smoothstep(0.45, 1.1, abs(off - w_edge))) * smoothstep(2.0, 4.0, w_edge) * banked;
-		alpha = shore_line + water * (1.0 - shore_line);
-		color = (coast_color * shore_line + color * water * (1.0 - shore_line)) / max(alpha, 1e-4);
+		if (off > w_edge + 1.2) {
+			discard;
+		}
+		float norm_dist = clamp(off / max(w_edge, 1.0), 0.0, 4.0);
+		DEPTH = 0.91 + 0.08 * (1.0 - 0.25 * norm_dist) + (depth_only ? 0.0 : 2e-6);
+		if (!depth_only) {
+			float water = 1.0 - smoothstep(w_edge - 0.6, w_edge + 0.6, off);
+			float depth = pow(texture(depth_map, uv).r, 2.0) * 6000.0;
+			color = mix(flat_shelf, flat_deep, smoothstep(150.0, 2500.0, depth));
+			color = mix(color, flat_coastal, exp(-2.0 * from_land / max(1.5, 10.0 * footprint)));
+			float lake = smoothstep(1.0, 4.0, coast_wide(uv, map_size));
+			color = mix(color, flat_shallows, flat_shallow_tint * (1.0 - 0.7 * lake) * exp(-2.5 * from_land / max(0.4, 4.0 * footprint)));
+			// In the water, the land's shadow on it, as the flat sea has it.
+			float reach = max(0.25, 2.5 * footprint);
+			vec2 sunward = here + normalize(SUN.xz) * reach;
+			float land_there = smoothstep(0.0, 0.3, coast_dist(sunward, map_size, footprint));
+			color *= 1.0 - (1.0 - land) * land_shadow * land_there * exp(-1.5 * max(-d, 0.0) / reach) * (1.0 - smoothstep(2.0, 4.0, footprint));
+			// The coasts' brown line along the banks.
+			float shore_line = 0.55 * (1.0 - smoothstep(0.45, 1.1, abs(off - w_edge))) * smoothstep(2.0, 4.0, w_edge) * banked;
+			alpha = shore_line + water * (1.0 - shore_line);
+			color = (coast_color * shore_line + color * water * (1.0 - shore_line)) / max(alpha, 1e-4);
+		}
 	}
 	ALBEDO = color;
-	// On land only, as sharp as the map's waterline; but over its mouth whatever is drawn there (the shore across it),
-	// and past it over the water only, fading out toward the end of its run.
-	float over = mix(land, 1.0, 1.0 - smoothstep(0.3, 0.6, mouth));
-	over *= mix(1.0, 1.0 - land, smoothstep(0.3, 0.5, -mouth));
-	over *= 1.0 - smoothstep(0.3 * RUN_IN, RUN_IN, -mouth);
-	ALPHA = alpha * shown * over;
+	ALPHA = depth_only ? 0.0 : alpha * shown * over;
 }
