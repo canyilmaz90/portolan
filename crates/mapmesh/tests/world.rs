@@ -215,3 +215,25 @@ fn rivers_run_over_the_land() {
     let vertices = tiles.iter().map(|(_, m)| m.positions.len()).sum::<usize>();
     assert!(vertices > 2 * all && vertices < 4 * all, "{vertices} vertices for {all} points");
 }
+
+#[test]
+fn the_arno_runs_south_of_florences_duomo() {
+    // Natural Earth's Arno ran north of Florence's Duomo, the town's heart across it (`COURSES`): as read, the river
+    // runs south of the Duomo (11.2558 E, 43.7731 N, map pixel 4352.132, 1545.104).
+    let path = format!("{}/../../godot/data/map/rivers.bin.zst", env!("CARGO_MANIFEST_DIR"));
+    let mut bytes = Vec::new();
+    ruzstd::decoding::StreamingDecoder::new(std::fs::File::open(&path).unwrap())
+        .unwrap()
+        .read_to_end(&mut bytes)
+        .unwrap();
+    let rivers = portolan_mapmesh::parse_rivers(&bytes).unwrap();
+    let (x, y) = (4352.132f32, 1545.104f32);
+    let arno = rivers
+        .iter()
+        .flat_map(|r| r.points.windows(2))
+        .filter(|w| (w[0][0] - x) * (w[1][0] - x) <= 0.0 && w[0][0] != w[1][0])
+        .map(|w| w[0][1] + (w[1][1] - w[0][1]) * (x - w[0][0]) / (w[1][0] - w[0][0]))
+        .filter(|c| (c - y).abs() < 1.5)
+        .fold(f32::NAN, f32::min);
+    assert!(arno > y + 0.1, "the Arno runs at row {arno}, the Duomo at {y}");
+}
