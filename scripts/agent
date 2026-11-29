@@ -506,6 +506,11 @@ def cmd_run(a):
     if not a.read_only and not POOLS[pool].get("edits", True):
         die(f"{pool} can't edit files yet: give it research or a review with --read-only")
     model = a.model or POOLS[pool]["models"].get(tier) or POOLS[pool]["models"]["hard"]
+    if not a.model and pool == "go" and tier in ("easy", "medium"):
+        # Go's allowance is lost at its reset: when it is well below an even spend, a task gets the next tier's model
+        # (DeepSeek V4 Pro rather than Flash), so the money buys more ability instead of going unused (29 Nov).
+        if score(pool, q["pools"].get(pool, []), time.time())[1] > 1.3:
+            model = POOLS[pool]["models"]["hard"]
     if "kimi" in model:
         now = time.time()
         open_ = [p for p in ("claude", "agy-gemini") if score(p, q["pools"].get(p, []), now)[0]]
