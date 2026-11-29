@@ -125,10 +125,18 @@ func load_map() -> void:
 	materials.bands.render_priority = 2
 	materials.band_colors.render_priority = 3
 	materials.lines.render_priority = 4
+	# The rivers in two passes (river.gdshader): closest-to-course depth first, then colors, so overlapping bend
+	# rectangles and confluences never double-blend translucent banks or woods.
 	var rivers := ShaderMaterial.new()
 	rivers.shader = load("res://map/river.gdshader")
+	rivers.set_shader_parameter("depth_only", true)
 	rivers.render_priority = 5
+	var river_colors := ShaderMaterial.new()
+	river_colors.shader = rivers.shader
+	river_colors.render_priority = 6
+	rivers.next_pass = river_colors
 	materials.rivers = rivers
+	materials.river_colors = river_colors
 	river_bytes = FileAccess.get_file_as_bytes(DATA + table.rivers.file).decompress(int(table.rivers.bytes), FileAccess.COMPRESSION_ZSTD)
 	var finest: Dictionary = table.shapes[LEVELS[-1]]
 	finest_bytes = FileAccess.get_file_as_bytes(DATA + finest.file).decompress(int(finest.bytes), FileAccess.COMPRESSION_ZSTD)
@@ -185,24 +193,25 @@ func set_ground(terrain: Terrain) -> void:
 	var image := Image.create_from_data(width, height, false, Image.FORMAT_RG8, ids)
 	_county_ids_texture = ImageTexture.create_from_image(image)
 	terrain.material.set_shader_parameter("county_ids", _county_ids_texture)
-	for kind in ["lines", "bands", "band_colors", "rivers"]:
+	for kind in ["lines", "bands", "band_colors", "rivers", "river_colors"]:
 		_materials[kind].set_shader_parameter("relief_map", terrain.relief_texture)
 		_materials[kind].set_shader_parameter("map_size", Vector2(width, height))
 	for kind in ["bands", "band_colors"]:
 		_materials[kind].set_shader_parameter("noise_map", terrain.noise_texture)
-	var rivers: ShaderMaterial = _materials.rivers
-	rivers.set_shader_parameter("noise_map", terrain.noise_texture)
-	rivers.set_shader_parameter("depth_map", terrain.depth_texture)
-	# The land's colour as the terrain has it (land_color.gdshaderinc), for the banks and the gravel to take theirs
-	# from the ground around them.
-	rivers.set_shader_parameter("height_map", terrain.height_texture)
-	rivers.set_shader_parameter("height_cell", terrain.height_cell)
-	for name in ["ground", "cover", "meadow", "soil", "haze", "shade_relief", "lift", "gain", "saturation", "warm_saturation", "warmth"]:
-		var value: Variant = terrain.material.get_shader_parameter(name)
-		if value == null:
-			value = RenderingServer.shader_get_parameter_default(terrain.material.shader.get_rid(), name)
-		rivers.set_shader_parameter(name, value)
-	for kind in ["bands", "band_colors", "rivers"]:
+	for kind in ["rivers", "river_colors"]:
+		var mat: ShaderMaterial = _materials[kind]
+		mat.set_shader_parameter("noise_map", terrain.noise_texture)
+		mat.set_shader_parameter("depth_map", terrain.depth_texture)
+		# The land's colour as the terrain has it (land_color.gdshaderinc), for the banks and the gravel to take theirs
+		# from the ground around them.
+		mat.set_shader_parameter("height_map", terrain.height_texture)
+		mat.set_shader_parameter("height_cell", terrain.height_cell)
+		for name in ["ground", "cover", "meadow", "soil", "haze", "shade_relief", "lift", "gain", "saturation", "warm_saturation", "warmth"]:
+			var value: Variant = terrain.material.get_shader_parameter(name)
+			if value == null:
+				value = RenderingServer.shader_get_parameter_default(terrain.material.shader.get_rid(), name)
+			mat.set_shader_parameter(name, value)
+	for kind in ["bands", "band_colors", "rivers", "river_colors"]:
 		terrain.share_coast(_materials[kind])
 	var sea := ShaderMaterial.new()
 	sea.shader = load("res://map/sea.gdshader")
@@ -303,7 +312,7 @@ func set_stripes(period: float) -> void:
 
 ## Stands the lines, bands and rivers on ground `height_scale` world units a metre high.
 func set_view(height_scale: float) -> void:
-	for kind in ["lines", "bands", "band_colors", "rivers"]:
+	for kind in ["lines", "bands", "band_colors", "rivers", "river_colors"]:
 		_materials[kind].set_shader_parameter("height_scale", height_scale)
 
 

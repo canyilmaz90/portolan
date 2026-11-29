@@ -4,8 +4,9 @@
 //! is found from the points they share: an end no other river passes through is a spring or a mouth.
 
 use std::collections::{BTreeMap, HashMap};
+use std::f32::consts::FRAC_PI_2;
 
-use crate::build::{Mesh, Shore, strip};
+use crate::build::{Mesh, Shore};
 use crate::heights::HeightField;
 use crate::water::{self, Mouths, Water};
 
@@ -440,10 +441,13 @@ fn strips(
         let downstream =
             if free_end { None } else { heaviest(starting.get(&key(last))).map(|w| 0.5 * (w + weight_out)) };
 
-        let rounded = round_corners(points, |p| nearest_meeting(p) < 0.05);
+        let pinned = |p: [f32; 2]| nearest_meeting(p) < 0.05;
+        let cleaned = clean_short(points, MIN_GAP, &pinned);
+        let rounded = round_corners(&cleaned, &pinned);
         let mut path = smooth(&rounded, STEP);
         path.dedup();
         unkink(&mut path);
+        path = clean_short(&path, 0.5 * MIN_GAP, &pinned);
         if path.len() < 2 {
             continue;
         }
@@ -490,43 +494,46 @@ fn strips(
             }
         }
 
-        let mesh = tiles.entry(tile_of(first, tile_size, columns)).or_default();
-        let base = mesh.positions.len();
-        strip(mesh, &path, false, weight_in, 0.0);
-        debug_assert_eq!(mesh.positions.len() - base, 2 * path.len());
-        // A wide river at a sharp turn would spike out past its corner: its outside is pulled in instead.
-        for push in mesh.custom[base * 4..].chunks_mut(4) {
-            let stretch = (push[0] * push[0] + push[1] * push[1]).sqrt();
-            if stretch > MOST_STRETCH {
-                push[0] *= MOST_STRETCH / stretch;
-                push[1] *= MOST_STRETCH / stretch;
-            }
-        }
-        // On the inside of a bend, a vertex pushed further than the bend's radius would cross its neighbours and fold
-        // the strip over (spikes): how far each may go, in map pixels (the shader holds it there).
+        let n = path.len();
+        let seg_len: Vec<f32> = path.windows(2).map(|w| gap(w[0], w[1]).max(1e-6)).collect();
+        let seg_dir: Vec<[f32; 2]> = path
+            .windows(2)
+            .zip(&seg_len)
+            .map(|(w, &l)| [(w[1][0] - w[0][0]) / l, (w[1][1] - w[0][1]) / l])
+            .collect();
+        let seg_norm: Vec<[f32; 2]> = seg_dir.iter().map(|&d| [-d[1], d[0]]).collect();
+        let ref_push: Vec<[f32; 2]> = (0..n)
+            .map(|k| {
+                let m = if k == 0 {
+                    seg_norm[0]
+                } else if k + 1 == n {
+                    seg_norm[n - 2]
+                } else {
+                    miter_capped(seg_norm[k - 1], seg_norm[k])
+                };
+                m
+            })
+            .collect();
+        let turns: Vec<f32> = (0..n)
+            .map(|k| {
+                if k == 0 || k + 1 == n {
+                    0.0
+                } else {
+                    let (u, v) = (seg_dir[k - 1], seg_dir[k]);
+                    (u[0] * v[1] - u[1] * v[0]).atan2(u[0] * v[0] + u[1] * v[1])
+                }
+            })
+            .collect();
+
         let inner = folds(&path);
-        for k in 0..path.len() {
-            for side in 0..2 {
-                let v = (base + 2 * k + side) * 4;
-                let push = [mesh.custom[v], mesh.custom[v + 1]];
-                let stretch = (push[0] * push[0] + push[1] * push[1]).sqrt().max(1e-6);
-                let (from, to) = (k.saturating_sub(FOLD_REACH), (k + FOLD_REACH).min(path.len() - 1));
-                let most = (from..=to)
-                    .filter_map(|j| inner[j].filter(|&(toward, _)| push[0] * toward[0] + push[1] * toward[1] > 0.0))
-                    .map(|(_, radius)| radius)
-                    .fold(f32::INFINITY, f32::min);
-                mesh.custom[v + 3] = (most / stretch).min(UNFOLDED);
-            }
-        }
         let ease = EASE.min(0.5 * length);
         // What the ground makes of it (`beds`), and how sharply it bends at each point (`bends`), smoothed along the
         // course so point bars and deep channels swell and taper cleanly into each bend.
         let Beds { braid: braids, wander: wanders, stony, free } = beds(&path, &along, heights, &towns);
         let raw_bends = bends(&path, &along);
-        let mut signed_bends: Vec<f32> = (0..path.len())
+        let mut signed_bends: Vec<f32> = (0..n)
             .map(|k| {
-                let v = (base + 2 * k) * 4;
-                let push = [mesh.custom[v], mesh.custom[v + 1]];
+                let push = ref_push[k];
                 raw_bends[k]
                     .map_or(0.0, |(toward, curvature)| curvature * (toward[0] * push[0] + toward[1] * push[1]).signum())
             })
@@ -541,17 +548,30 @@ fn strips(
         let mut vary_phase = 0.0;
         let mut bed_phase = 0.0;
         let mut last_half: Option<(f32, f32)> = None;
-        let mut band = RiverBand {
-            points: path.clone(),
-            reach: Vec::with_capacity(path.len()),
-            push: Vec::with_capacity(path.len()),
-            phase: Vec::with_capacity(path.len()),
-            swing: Vec::with_capacity(path.len()),
-            half: Vec::with_capacity(path.len()),
-        };
         // Each river's meanders start at a phase of their own.
         let mut phase = (index as f32 * 0.618_034).fract() * 64.0;
         let mut last: Option<(f32, f32)> = None;
+
+        // First compute every station's river attributes and its maximum close-zoom reach so we know exactly which
+        // bends must split into non-folding rectangles + outside fans (zero folded or inverted triangles at any zoom).
+        struct Station {
+            weight: f32,
+            from_start: f32,
+            from_end: f32,
+            phase: f32,
+            swing: f32,
+            mouth: f32,
+            vary: f32,
+            bed: f32,
+            wander: f32,
+            bend: f32,
+            bed_phase: f32,
+            stony: f32,
+            free: f32,
+            half: f32,
+            reach_max: f32,
+        }
+        let mut stations = Vec::with_capacity(n);
         for (k, &s) in along.iter().enumerate() {
             let e = length - s;
             let mut weight = weight_in;
@@ -583,12 +603,12 @@ fn strips(
             }
             last = Some((s, wavelength));
             // Calm where rivers meet, and along a border (the river lies on it).
-            let (before, after) = (path[k.saturating_sub(1)], path[(k + 1).min(path.len() - 1)]);
+            let (before, after) = (path[k.saturating_sub(1)], path[(k + 1).min(n - 1)]);
             let on_border = borders.distance(path[k], [after[0] - before[0], after[1] - before[1]]);
             let calm = smoothstep(0.25 * wavelength, 1.25 * wavelength, nearest_meeting(path[k]))
                 * smoothstep(0.1, 0.8, on_border);
             // Never more than half the bends' radius about it: a meander swung into a tight bend runs off its strip.
-            let tightest = (k.saturating_sub(FOLD_REACH)..=(k + FOLD_REACH).min(path.len() - 1))
+            let tightest = (k.saturating_sub(FOLD_REACH)..=(k + FOLD_REACH).min(n - 1))
                 .filter_map(|j| inner[j].map(|(_, radius)| radius))
                 .fold(f32::INFINITY, f32::min);
             let mouth =
@@ -614,24 +634,236 @@ fn strips(
             let bed = 1.0 + BED * braid;
             // A braided river runs straight down its bed: its threads wander, not its course.
             let swing = (SWING * wavelength).min(MOST_SWING).min(0.5 * tightest) * calm * (1.0 - braid);
-            let v = (base + 2 * k) * 4;
-            let push = [mesh.custom[v], mesh.custom[v + 1]];
             let half = 0.5 * width * vary * bed;
             if let Some((s0, h0)) = last_half {
                 bed_phase += (s - s0) / (h0 + half);
             }
             last_half = Some((s, half));
-            for side in 0..2 {
-                mesh.custom[(base + 2 * k + side) * 4 + 2] = weight;
-                mesh.custom1.extend([from_start, from_end, phase, swing]);
-                mesh.custom2.extend([vary, bed, wanders[k] * open, bend]);
-                mesh.custom3.extend([bed_phase, stony[k], free[k], 0.0]);
+            // Mouth funnels widen up to 4x; include that in the close-zoom reach bound.
+            let mouth_open = if mouth < 6.0 * 2.0 * half {
+                let toward_m = 1.0 - (mouth / (12.0 * half).max(1e-4)).clamp(0.0, 1.0);
+                1.0 + toward_m * toward_m + 3.0 * (-mouth / RUN_IN).clamp(0.0, 1.0)
+            } else {
+                1.0
+            };
+            let h_full = half * mouth_open;
+            let reach_max = h_full * (2.6 + 0.85 * braid) + 1.4 * swing;
+            stations.push(Station {
+                weight,
+                from_start,
+                from_end,
+                phase,
+                swing,
+                mouth,
+                vary,
+                bed,
+                wander: wanders[k] * open,
+                bend,
+                bed_phase,
+                stony: stony[k],
+                free: free[k],
+                half,
+                reach_max,
+            });
+        }
+
+        // Split any bend where a shared miter could fold or pinch at close zoom into exact perpendicular rectangles
+        // with an outside round fan (bands.rs's geometry, resolved by two-pass depth in river.gdshader).
+        let mut split = vec![false; n];
+        for k in 1..n.saturating_sub(1) {
+            let theta = turns[k].abs();
+            if theta >= GENTLE_TURN {
+                split[k] = true;
             }
-            band.reach.push(BANKS * half + swing);
-            band.push.push(push);
-            band.phase.push(phase);
-            band.swing.push(swing * smoothstep(0.0, 1.5, mouth));
-            band.half.push(half);
+        }
+        // Verify every segment between shared miters stays strictly unfolded at close-zoom reach; split only where
+        // an inner miter edge would actually cross or pinch.
+        for _ in 0..3 {
+            let mut changed = false;
+            for k in 0..n - 1 {
+                let p0 = if split[k] { seg_norm[k] } else { ref_push[k] };
+                let p1 = if split[k + 1] { seg_norm[k] } else { ref_push[k + 1] };
+                let d = seg_dir[k];
+                let r = 1.03 * stations[k].reach_max.max(stations[k + 1].reach_max);
+                let dot_plus = (p1[0] - p0[0]) * d[0] + (p1[1] - p0[1]) * d[1];
+                let dot_minus = -dot_plus;
+                if seg_len[k] + dot_plus.min(dot_minus) * r <= 0.08 * seg_len[k] {
+                    let pick_left =
+                        k > 0 && !split[k] && (k + 1 == n - 1 || split[k + 1] || turns[k].abs() >= turns[k + 1].abs());
+                    if pick_left {
+                        split[k] = true;
+                        changed = true;
+                    } else if k + 1 < n - 1 && !split[k + 1] {
+                        split[k + 1] = true;
+                        changed = true;
+                    } else if k > 0 && !split[k] {
+                        split[k] = true;
+                        changed = true;
+                    }
+                }
+            }
+            if !changed {
+                break;
+            }
+        }
+
+        // Calm meanders smoothly to zero approaching any split bend so adjacent rectangles always meet on the exact
+        // centerline with zero lateral offset jump.
+        let mut dist_split = vec![f32::INFINITY; n];
+        let mut last_s = f32::NEG_INFINITY;
+        for k in 0..n {
+            if split[k] {
+                last_s = along[k];
+            }
+            if last_s.is_finite() {
+                dist_split[k] = dist_split[k].min(along[k] - last_s);
+            }
+        }
+        let mut next_s = f32::INFINITY;
+        for k in (0..n).rev() {
+            if split[k] {
+                next_s = along[k];
+            }
+            if next_s.is_finite() {
+                dist_split[k] = dist_split[k].min(next_s - along[k]);
+            }
+        }
+        for k in 0..n {
+            stations[k].swing *= smoothstep(0.0, 1.5, dist_split[k]);
+        }
+
+        // Safe far-zoom push cap for each shared miter vertex (strictly >= 1.35 * reach_max, so never clamps up close).
+        let mut miter_limit = vec![[UNFOLDED; 2]; n];
+        for k in 0..n - 1 {
+            let p0 = if split[k] { seg_norm[k] } else { ref_push[k] };
+            let p1 = if split[k + 1] { seg_norm[k] } else { ref_push[k + 1] };
+            let d = seg_dir[k];
+            let dot_plus = (p1[0] - p0[0]) * d[0] + (p1[1] - p0[1]) * d[1];
+            for (side, dot) in [(0usize, dot_plus), (1usize, -dot_plus)] {
+                if dot < -1e-4 {
+                    let cap = 0.92 * seg_len[k] / (-dot);
+                    if !split[k] {
+                        miter_limit[k][side] = miter_limit[k][side].min(cap);
+                    }
+                    if !split[k + 1] {
+                        miter_limit[k + 1][side] = miter_limit[k + 1][side].min(cap);
+                    }
+                }
+            }
+        }
+
+        let mesh = tiles.entry(tile_of(first, tile_size, columns)).or_default();
+        let emit_vertex = |mesh: &mut Mesh, p: [f32; 2], place: f32, push: [f32; 2], limit: f32, st: &Station| -> u32 {
+            mesh.positions.push([p[0], place, p[1]]);
+            mesh.custom.extend([push[0], push[1], st.weight, limit]);
+            mesh.custom1.extend([st.from_start, st.from_end, st.phase, st.swing]);
+            mesh.custom2.extend([st.vary, st.bed, st.wander, st.bend]);
+            mesh.custom3.extend([st.bed_phase, st.stony, st.free, 0.0]);
+            (mesh.positions.len() - 1) as u32
+        };
+        let cap_start = !free_start && mouth_start.is_none();
+        let cap_end = !free_end && mouth_end.is_none();
+        // Semicircular end cap around a joined endpoint so rivers meeting at an angle never leave an outside pie-slice
+        // gap between their square ends (resolved cleanly by two-pass depth).
+        let emit_cap = |mesh: &mut Mesh, p: [f32; 2], apex: u32, plus: u32, minus: u32, out_ang: f32, st: &Station| {
+            // `out_ang` points outward past the end of the river (opposite seg_dir at start, along seg_dir at end).
+            // Plus side lies at `out_ang + sign * PI/2`; find which of +PI/2 or -PI/2 matches `plus`!
+            let p_push = [mesh.custom[4 * plus as usize], mesh.custom[4 * plus as usize + 1]];
+            let plus_ang = p_push[1].atan2(p_push[0]);
+            let d_plus = (out_ang - plus_ang + std::f32::consts::PI).rem_euclid(std::f32::consts::TAU) - std::f32::consts::PI;
+            let mid_p_ang = plus_ang + 0.5 * d_plus;
+            let mid_p = emit_vertex(mesh, p, PLUS, [mid_p_ang.cos(), mid_p_ang.sin()], UNFOLDED, st);
+            let back_p = emit_vertex(mesh, p, PLUS, [out_ang.cos(), out_ang.sin()], UNFOLDED, st);
+            mesh.indices.extend([apex, plus, mid_p, apex, mid_p, back_p]);
+
+            let m_push = [mesh.custom[4 * minus as usize], mesh.custom[4 * minus as usize + 1]];
+            let minus_ang = m_push[1].atan2(m_push[0]);
+            let d_minus = (out_ang - minus_ang + std::f32::consts::PI).rem_euclid(std::f32::consts::TAU) - std::f32::consts::PI;
+            let mid_m_ang = minus_ang + 0.5 * d_minus;
+            let mid_m = emit_vertex(mesh, p, MINUS, [mid_m_ang.cos(), mid_m_ang.sin()], UNFOLDED, st);
+            let back_m = emit_vertex(mesh, p, MINUS, [out_ang.cos(), out_ang.sin()], UNFOLDED, st);
+            mesh.indices.extend([apex, minus, mid_m, apex, mid_m, back_m]);
+        };
+        let mut prev_leave: Option<([u32; 2], Option<u32>)> = None;
+        for k in 0..n {
+            let p = path[k];
+            let st = &stations[k];
+            let (arrive, leave, apex_opt) = if !split[k] {
+                let m = ref_push[k];
+                let plus = emit_vertex(mesh, p, PLUS, m, miter_limit[k][0], st);
+                let minus = emit_vertex(mesh, p, MINUS, [-m[0], -m[1]], miter_limit[k][1], st);
+                let apex_opt = if (k == 0 && cap_start) || (k + 1 == n && cap_end) {
+                    let apex = emit_vertex(mesh, p, MIDDLE, [0.0, 0.0], UNFOLDED, st);
+                    let out = if k == 0 {
+                        [-seg_dir[0][0], -seg_dir[0][1]]
+                    } else {
+                        seg_dir[n - 2]
+                    };
+                    emit_cap(mesh, p, apex, plus, minus, out[1].atan2(out[0]), st);
+                    Some(apex)
+                } else {
+                    None
+                };
+                ([plus, minus], [plus, minus], apex_opt)
+            } else {
+                let nu = seg_norm[k - 1];
+                let nv = seg_norm[k];
+                let a_plus = emit_vertex(mesh, p, PLUS, nu, UNFOLDED, st);
+                let a_minus = emit_vertex(mesh, p, MINUS, [-nu[0], -nu[1]], UNFOLDED, st);
+                let b_plus = emit_vertex(mesh, p, PLUS, nv, UNFOLDED, st);
+                let b_minus = emit_vertex(mesh, p, MINUS, [-nv[0], -nv[1]], UNFOLDED, st);
+                // Rounded fan around the outside of the bend so the outer edge never gaps or spikes.
+                let apex = emit_vertex(mesh, p, MIDDLE, [0.0, 0.0], UNFOLDED, st);
+                let theta = turns[k];
+                let base_ang = seg_dir[k - 1][1].atan2(seg_dir[k - 1][0]);
+                let (place, start_ang, from_v, to_v) = if theta > 0.0 {
+                    (MINUS, base_ang - FRAC_PI_2, a_minus, b_minus)
+                } else {
+                    (PLUS, base_ang + FRAC_PI_2, a_plus, b_plus)
+                };
+                let steps = (theta.abs() / ROUND_STEP).ceil().max(1.0) as usize;
+                let mut prev_rim = from_v;
+                for i in 1..=steps {
+                    let next_rim = if i == steps {
+                        to_v
+                    } else {
+                        let a = start_ang + theta * i as f32 / steps as f32;
+                        emit_vertex(mesh, p, place, [a.cos(), a.sin()], UNFOLDED, st)
+                    };
+                    mesh.indices.extend([apex, prev_rim, next_rim]);
+                    prev_rim = next_rim;
+                }
+                ([a_plus, a_minus], [b_plus, b_minus], Some(apex))
+            };
+            // Connect through any split apex vertex so segment quads and outside fans share exact edges (no T-junction
+            // hairline cracks).
+            if let Some(([r0, l0], m0)) = prev_leave {
+                let [r1, l1] = arrive;
+                match (m0, apex_opt) {
+                    (None, None) => mesh.indices.extend([r0, l0, r1, l0, l1, r1]),
+                    (None, Some(m1)) => mesh.indices.extend([r0, l0, m1, r0, m1, r1, l0, l1, m1]),
+                    (Some(m0), None) => mesh.indices.extend([r0, m0, r1, m0, l1, r1, m0, l0, l1]),
+                    (Some(m0), Some(m1)) => {
+                        mesh.indices.extend([r0, m0, r1, m0, m1, r1, m0, l0, m1, l0, l1, m1]);
+                    }
+                }
+            }
+            prev_leave = Some((leave, apex_opt));
+        }
+
+        let mut band = RiverBand {
+            points: path,
+            reach: Vec::with_capacity(n),
+            push: ref_push,
+            phase: Vec::with_capacity(n),
+            swing: Vec::with_capacity(n),
+            half: Vec::with_capacity(n),
+        };
+        for st in &stations {
+            band.reach.push(BANKS * st.half + st.swing);
+            band.phase.push(st.phase);
+            band.swing.push(st.swing * smoothstep(0.0, 1.5, st.mouth));
+            band.half.push(st.half);
         }
         bands.push(band);
     }
@@ -982,7 +1214,7 @@ fn round_corners(points: &[[f32; 2]], pinned: impl Fn([f32; 2]) -> bool) -> Vec<
             next.push(b);
             continue;
         }
-        let share = 0.34 * smoothstep(FILLET_TURN, 1.35, turn);
+        let share = 0.34 * smoothstep(FILLET_TURN, 1.05, turn);
         let du = (lu * share).min(FILLET_MAX);
         let dv = (lv * share).min(FILLET_MAX);
         let p1 = [b[0] - u[0] * (du / lu), b[1] - u[1] * (du / lu)];
@@ -1018,6 +1250,64 @@ fn folds(path: &[[f32; 2]]) -> Vec<Option<([f32; 2], f32)>> {
         out[k] = Some((toward, lu.min(lv) / (2.0 * (0.5 * turn).tan())));
     }
     out
+}
+
+/// A vertex's place across its river strip (stored in `positions[i][1]`): pushed to the plus side, minus side, or
+/// on the centerline (fan apex at the outside of a split bend).
+const PLUS: f32 = 1.0;
+const MINUS: f32 = -1.0;
+const MIDDLE: f32 = 0.0;
+/// Sharpest turn (radians) that may share a mitered vertex when its bend radius is wide enough; sharper bends split
+/// into perpendicular rectangles plus an outside round fan turning at most `ROUND_STEP` radians per wedge.
+const GENTLE_TURN: f32 = 0.45;
+const ROUND_STEP: f32 = 0.35;
+/// Shortest allowed spacing between unpinned consecutive points (map pixels): removes degenerate micro-segments from
+/// border joins or tributary insertions that would otherwise create sharp curvature spikes.
+const MIN_GAP: f32 = 0.08;
+
+/// Drops unpinned interior points closer than `min_gap` to the previously kept point (and an unpinned penultimate point
+/// closer than `min_gap` to the last point), preserving endpoints and pinned river junctions.
+fn clean_short(points: &[[f32; 2]], min_gap: f32, pinned: impl Fn([f32; 2]) -> bool) -> Vec<[f32; 2]> {
+    let n = points.len();
+    if n <= 2 {
+        return points.to_vec();
+    }
+    let min2 = min_gap * min_gap;
+    let mut out = Vec::with_capacity(n);
+    out.push(points[0]);
+    for &p in &points[1..n - 1] {
+        let prev = *out.last().unwrap();
+        let d2 = (p[0] - prev[0]).powi(2) + (p[1] - prev[1]).powi(2);
+        if pinned(p) || d2 >= min2 {
+            out.push(p);
+        }
+    }
+    let last = points[n - 1];
+    while out.len() > 1 {
+        let prev = *out.last().unwrap();
+        let d2 = (last[0] - prev[0]).powi(2) + (last[1] - prev[1]).powi(2);
+        if !pinned(prev) && d2 < min2 {
+            out.pop();
+        } else {
+            break;
+        }
+    }
+    if out.last() != Some(&last) {
+        out.push(last);
+    }
+    out
+}
+
+/// Mitered normal between two unit segment normals `u` and `v`, capped at `MOST_STRETCH`.
+fn miter_capped(u: [f32; 2], v: [f32; 2]) -> [f32; 2] {
+    let s = [u[0] + v[0], u[1] + v[1]];
+    let length = s[0].hypot(s[1]);
+    if length < 1e-6 {
+        return u;
+    }
+    let m = [s[0] / length, s[1] / length];
+    let stretch = (1.0 / (m[0] * u[0] + m[1] * u[1]).max(0.4)).min(MOST_STRETCH);
+    [m[0] * stretch, m[1] * stretch]
 }
 
 /// How far a vertex of a river may be pushed out at a turn, in half widths.
@@ -1332,9 +1622,9 @@ const EASE: f32 = 4.0;
 
 /// The longest stretch of a smoothed river, in map pixels (a pixel is some 5 km; the closest zoom shows about 15
 /// across the screen). Fine enough that close-up bends curve smoothly without polygonal kinks.
-const STEP: f32 = 0.22;
+const STEP: f32 = 0.26;
 /// The turn (radians) at which a stretch is cut into pieces `STEP` long; gentler turns are cut more coarsely.
-const FULL_TURN: f32 = 0.85;
+const FULL_TURN: f32 = 0.90;
 /// The most pieces one stretch between points is cut into.
 const MOST_PIECES: usize = 20;
 
@@ -1361,7 +1651,8 @@ pub(crate) fn smooth(points: &[[f32; 2]], step: f32) -> Vec<[f32; 2]> {
             let cos = (u[0] * v[0] + u[1] * v[1]) / (gap(a, b) * gap(b, c)).max(1e-9);
             cos.clamp(-1.0, 1.0).acos()
         };
-        let bend = (turn(p0, p1, p2).max(turn(p1, p2, p3)) / FULL_TURN).min(1.0);
+        let max_turn = turn(p0, p1, p2).max(turn(p1, p2, p3));
+        let bend = (max_turn / FULL_TURN).min(1.0);
         let pieces = ((length * bend / step).ceil() as usize).clamp(1, MOST_PIECES);
         if pieces == 1 {
             continue;

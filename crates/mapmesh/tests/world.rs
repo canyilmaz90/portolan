@@ -237,3 +237,72 @@ fn the_arno_runs_south_of_florences_duomo() {
         .fold(f32::NAN, f32::min);
     assert!(arno > y + 0.1, "the Arno runs at row {arno}, the Duomo at {y}");
 }
+
+#[test]
+fn rivers_never_fold_at_closest_zoom() {
+    let path = format!("{}/../../godot/data/map/rivers.bin.zst", env!("CARGO_MANIFEST_DIR"));
+    let mut bytes = Vec::new();
+    ruzstd::decoding::StreamingDecoder::new(std::fs::File::open(&path).unwrap())
+        .unwrap()
+        .read_to_end(&mut bytes)
+        .unwrap();
+    let rivers = portolan_mapmesh::parse_rivers(&bytes).unwrap();
+    let path = format!("{}/../../godot/data/map/shapes_max.bin.zst", env!("CARGO_MANIFEST_DIR"));
+    let mut shapes = Vec::new();
+    ruzstd::decoding::StreamingDecoder::new(std::fs::File::open(&path).unwrap())
+        .unwrap()
+        .read_to_end(&mut shapes)
+        .unwrap();
+    let shapes = portolan_mapmesh::parse(&shapes).unwrap();
+    let (borders, shores) = (portolan_mapmesh::borders(&shapes), portolan_mapmesh::shores(&shapes));
+    // Load real terrain heights so braided Alpine beds (3.2x wider) are tested too!
+    let hpath = format!("{}/../../godot/data/terrain/height.i16.zst", env!("CARGO_MANIFEST_DIR"));
+    let mut hbytes = Vec::new();
+    ruzstd::decoding::StreamingDecoder::new(std::fs::File::open(&hpath).unwrap())
+        .unwrap()
+        .read_to_end(&mut hbytes)
+        .unwrap();
+    let heights = portolan_mapmesh::HeightField::from_row_deltas(&hbytes, 16384, 8192, 0.5).unwrap();
+    let tiles = portolan_mapmesh::build_rivers(&rivers, &borders, &shores, Some(&heights), &[], MAP_WIDTH, 1024.0);
+    // At closest zoom (height 1.0, map_px ≈ 0.0006), no river triangle may invert/fold and no vertex's strip cap
+    // (CUSTOM0.w) may clip inside its own water/bank/wood reach.
+    let map_px = 0.0006f32;
+    let mut folded = 0usize;
+    let mut clipped = 0usize;
+    for (_, m) in &tiles {
+        let mut expanded = Vec::with_capacity(m.positions.len());
+        for i in 0..m.positions.len() {
+            let c0 = &m.custom[4 * i..4 * i + 4];
+            let c1 = &m.custom1[4 * i..4 * i + 4];
+            let c2 = &m.custom2[4 * i..4 * i + 4];
+            let braid = ((c2[1] - 1.0) / 2.2).clamp(0.0, 1.0);
+            let half_w = 0.5 * (0.1 + 0.12 * c0[2]) * c2[0] * c2[1] / map_px;
+            let swing = c1[3] / map_px;
+            let wood_pad = (5.5f32).max((1.05 + 0.55 * braid) * half_w);
+            let raw_reach = half_w * (1.52 + 0.24 * braid) + 1.4 * swing + wood_pad + 2.0;
+            if c0[3] < raw_reach * map_px {
+                clipped += 1;
+            }
+            let reach = raw_reach.min(c0[3] / map_px);
+            let p = m.positions[i];
+            expanded.push([p[0] + c0[0] * reach * map_px, p[2] + c0[1] * reach * map_px]);
+        }
+        for t in m.indices.chunks(3) {
+            let (i0, i1, i2) = (t[0] as usize, t[1] as usize, t[2] as usize);
+            let [a, b, c] = [expanded[i0], expanded[i1], expanded[i2]];
+            let area = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1]);
+            let tiny = |idx: usize| {
+                let p = m.positions[idx];
+                let c0 = &m.custom[4 * idx..4 * idx + 4];
+                [p[0] + c0[0] * 1e-4, p[2] + c0[1] * 1e-4]
+            };
+            let [ta, tb, tc] = [tiny(i0), tiny(i1), tiny(i2)];
+            let tarea = (tb[0] - ta[0]) * (tc[1] - ta[1]) - (tc[0] - ta[0]) * (tb[1] - ta[1]);
+            if area * tarea < -1e-9 {
+                folded += 1;
+            }
+        }
+    }
+    assert_eq!(folded, 0, "{folded} river triangles folded at closest zoom");
+    assert_eq!(clipped, 0, "{clipped} river vertices clipped inside their close-zoom reach");
+}

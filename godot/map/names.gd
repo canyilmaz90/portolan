@@ -114,8 +114,8 @@ func setup(map: WorldMap, relief_texture: Texture2D) -> void:
 		material.set_shader_parameter("max_px", style.max_px)
 		material.set_shader_parameter("ink", style.ink)
 		material.set_shader_parameter("halo_alpha", style.halo_alpha)
-		# Counties under provinces under realms, all over the towns' shadows (6: settlements.gd).
-		material.render_priority = 6 + (Kind.size() - kind)
+		# Counties under provinces under realms, all over the towns' shadows (7: settlements.gd).
+		material.render_priority = 7 + (Kind.size() - kind)
 		_materials[kind] = material
 		var node := Node3D.new()
 		node.name = Kind.keys()[kind].to_lower()
