@@ -18,3 +18,15 @@ A small Jira-like tracker: Python 3 standard library only, SQLite, plain HTML/JS
 - A task is "blocked" while any dependency is open (badge on cards and lists); a parent shows its settled subtasks, e.g. 2/5.
 - API: `POST /api/tasks/P-n/dependencies {"depends_on": "P-4"}`, `DELETE /api/tasks/P-n/dependencies/P-4`, `PUT /api/tasks/P-n/parent {"parent": "P-3"}`, `DELETE /api/tasks/P-n/parent` (`PATCH` with `parent` still works); `GET /api/tasks/P-n` carries `parent`, `subtasks_list`, `depends_on`, `blocks`, `blocked_by` with statuses; `GET /api/board` also lists `dependencies` as `[task, depends_on]` id pairs. Events: `dependency_added`, `dependency_removed` (on the dependent task), and `task_updated` for parent changes; from the UI the actor is `user`, which wakes `task watch`.
 - Schema changes are numbered `MIGRATIONS` in `server.py` (`PRAGMA user_version`). On start an older db is first copied to `tracker.db.before-v<N>` (when it holds tasks), then migrated in one transaction.
+
+## Dashboard
+
+The page opens on the Dashboard tab (`#board` and `#groups` open the others). Each part has its own endpoint, `GET /api/dash/<part>` (same key as every endpoint), and paints as it arrives; the page refreshes every 30 s.
+
+- `quota`: every pool of usage (claude, agy-gemini, agy-claude, go, free) with each window's used share, reset time and even-pace mark (`elapsed`, the share of the window's time gone); `state` is under (below an even spend: allowance lost at the reset), even, over, out or idle. Read from `quota.json` and `claude-usage.json` in `$PORTOLAN_STATE` (default `${XDG_STATE_HOME:-~/.local/state}/portolan/`), the files `scripts/agent` keeps. When `quota.json` is over 10 minutes old the server starts `scripts/agent quota --fresh` in the background (one at a time; `TRACKER_NO_REFRESH=1` turns that off).
+- `agents`: the dispatcher's runs from `agents/*/meta.json` (running first, a run whose process is gone shows as lost; then the last 12 finished) and the last 7 days' spend per pool.
+- `tasks`: counts by status, the review queue (oldest first, with the wait), blocked and stalled (in progress, idle 12 h) tasks, done per day for 14 days, done per assignee and model, median time to done, latest activity. Times come from the event log.
+- `prs`: `gh pr list` run in a background thread, cached 4 minutes; empty and `unavailable` if gh is missing.
+- `repo`: the last commits on main (`git log`) and the GPU bench's history. `scripts/check.sh` appends each full run's `BENCH ... mode: GPU median` lines, with commit and date, to `bench.jsonl` in the state directory through `bench_record.py`; the dashboard draws the terrain-mode trend per view.
+
+The code is in `dashboard.py`, `static/dashboard.js` and `static/dashboard.css`.
