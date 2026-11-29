@@ -14,11 +14,10 @@ render_mode unshaded, world_vertex_coords, cull_disabled;
 #include "res://map/terrain.gdshaderinc"
 #include "res://map/map.gdshaderinc"
 #include "res://map/land_color.gdshaderinc"
+#include "res://map/coast.gdshaderinc"
 
 // 255 x sqrt(metres / 6000).
 uniform sampler2D depth_map : filter_linear_mipmap, repeat_enable;
-// 128 + 8 x the signed distance to the shore in map pixels, positive on land.
-uniform sampler2D coast_map : filter_linear_mipmap, repeat_enable;
 uniform float lat_top = 84.0;
 uniform vec3 broadleaf : source_color = vec3(0.29, 0.33, 0.15);
 uniform vec3 needleleaf : source_color = vec3(0.17, 0.25, 0.17);
@@ -126,7 +125,8 @@ vec3 gullies(vec2 p, vec2 down) {
 void fragment() {
 	vec2 uv = map_uv(map_xz);
 	float footprint = length(fwidth(map_xz));
-	float d = (texture(coast_map, uv).r * 255.0 - 128.0) / 8.0;
+	vec2 cg;
+	float d = coast_signed(map_xz, map_size, footprint, cg);
 	float edge = max(fwidth(d), 1e-4);
 	float land = smoothstep(-edge, edge, d);
 
@@ -186,10 +186,6 @@ void fragment() {
 	float shore_detail = 1.0 - smoothstep(0.03, 0.12, footprint);
 	float rise_per_km = 0.0;
 	if (d > -0.05 && d < 0.4 && shore_detail > 0.0) {
-		vec2 cg = vec2(
-			textureLod(coast_map, map_uv(map_xz + vec2(0.25, 0.0)), 0.0).r - textureLod(coast_map, map_uv(map_xz - vec2(0.25, 0.0)), 0.0).r,
-			textureLod(coast_map, map_uv(map_xz + vec2(0.0, 0.25)), 0.0).r - textureLod(coast_map, map_uv(map_xz - vec2(0.0, 0.25)), 0.0).r
-		);
 		float cl = length(cg);
 		if (cl > 1e-5) {
 			vec2 inland = cg / cl;

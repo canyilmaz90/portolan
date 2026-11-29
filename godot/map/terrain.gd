@@ -7,11 +7,12 @@ extends Node3D
 ## Heights), so the camera finds the ground it sees.
 
 const DATA := "res://data/terrain/"
-## The coast field written by scripts/map/export.ts: COAST_ZERO + COAST_STEPS x the signed distance to the shore (as the
-## shaders read it).
+## The coast field written by scripts/map/export.ts (metadata in counties.json): coast_zero + coast_steps x the signed
+## distance to the shore in map pixels, positive on land.
+const MAP_META := "res://data/map/counties.json"
 const COAST := "res://data/map/coast.r8.zst"
 const COAST_ZERO := 128.0
-const COAST_STEPS := 8.0
+const COAST_STEPS := 12.0
 ## Quads along a chunk's side, and the largest and smallest chunks' sides in map pixels.
 const QUADS := 32
 const ROOT := 1024.0
@@ -33,8 +34,11 @@ var coast_texture: ImageTexture
 var depth_texture: Texture2D
 ## The tiling noise the ground's patterns read (the flat maps' grain too).
 var noise_texture: ImageTexture
-## The coast field's bytes, for placing the chart's port names.
+## The coast field's bytes and encoding, for towns and port names.
 var coast_bytes: PackedByteArray
+var coast_size := Vector2(8192.0, 4096.0)
+var coast_zero := COAST_ZERO
+var coast_steps := COAST_STEPS
 ## Chunks drawn now.
 var chunks := 0
 var _map_size: Vector2
@@ -75,8 +79,18 @@ func load_terrain(map_size: Vector2, lat_top: float) -> void:
 	image = Image.create_from_data(cells.x, cells.y, false, Image.FORMAT_RH, relief.half_floats())
 	image.generate_mipmaps()
 	relief_texture = ImageTexture.create_from_image(image)
-	coast_bytes = FileAccess.get_file_as_bytes(COAST).decompress(w * h, FileAccess.COMPRESSION_ZSTD)
-	var coast := Image.create_from_data(w, h, false, Image.FORMAT_R8, coast_bytes)
+	var cw := w
+	var ch := h
+	if FileAccess.file_exists(MAP_META):
+		var meta: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(MAP_META))
+		var cm: Dictionary = meta.get("coast", {})
+		cw = int(cm.get("width", w))
+		ch = int(cm.get("height", h))
+		coast_zero = float(cm.get("zero", COAST_ZERO))
+		coast_steps = float(cm.get("stepsPerPixel", COAST_STEPS))
+	coast_size = Vector2(cw, ch)
+	coast_bytes = FileAccess.get_file_as_bytes(COAST).decompress(cw * ch, FileAccess.COMPRESSION_ZSTD)
+	var coast := Image.create_from_data(cw, ch, false, Image.FORMAT_R8, coast_bytes)
 	coast.generate_mipmaps()
 	coast_texture = ImageTexture.create_from_image(coast)
 
@@ -85,7 +99,7 @@ func load_terrain(map_size: Vector2, lat_top: float) -> void:
 	material.set_shader_parameter("relief_map", relief_texture)
 	material.set_shader_parameter("relief_cell", float(relief_cell))
 	material.set_shader_parameter("height_cell", height_cell)
-	material.set_shader_parameter("coast_map", coast_texture)
+	share_coast(material)
 	material.set_shader_parameter("ground", load(DATA + "ground.webp"))
 	material.set_shader_parameter("cover", load(DATA + "cover.webp"))
 	material.set_shader_parameter("meadow", _grain("grass"))
@@ -111,6 +125,14 @@ func load_terrain(map_size: Vector2, lat_top: float) -> void:
 	# The shader lifts the ground, and chunks reach a map's width either side for the wrap.
 	instance.custom_aabb = AABB(Vector3(-map_size.x, -100.0, 0.0), Vector3(3.0 * map_size.x, 200.0, map_size.y))
 	add_child(instance)
+
+
+## Sets the coast field and its encoding on any shader material that includes coast.gdshaderinc.
+func share_coast(m: ShaderMaterial) -> void:
+	m.set_shader_parameter("coast_map", coast_texture)
+	m.set_shader_parameter("coast_size", coast_size)
+	m.set_shader_parameter("coast_zero", coast_zero)
+	m.set_shader_parameter("coast_steps", coast_steps)
 
 
 ## Sets how high the ground stands (world units a metre) for every shader that uses terrain.gdshaderinc.

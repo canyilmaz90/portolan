@@ -35,25 +35,15 @@ const NEAR_SHORE: f32 = 3.0;
 
 impl CoastField {
     pub fn new(bytes: Vec<u8>, width: usize, height: usize, zero: f32, steps: f32) -> Result<Self, String> {
-        if bytes.len() != width * height {
-            return Err(format!("{} bytes of coast, expected {}", bytes.len(), width * height));
+        if crate::coast::coast_detail(bytes.len(), width, height).is_none() {
+            return Err(format!("{} bytes of coast, expected a square multiple of {}", bytes.len(), width * height));
         }
         Ok(Self { width, height, bytes, zero, steps })
     }
 
-    /// The signed distance to the shore at a point (pixel centers at +0.5), bilinear; x wraps.
+    /// The signed distance to the shore at a point (map pixels, positive on land), smooth; x wraps.
     pub fn distance(&self, x: f32, y: f32) -> f32 {
-        let (fx, fy) = (x - 0.5, (y - 0.5).clamp(0.0, (self.height - 1) as f32));
-        let (x0, y0) = (fx.floor(), fy.floor());
-        let (tx, ty) = (fx - x0, fy - y0);
-        let at = |x: f32, y: f32| {
-            let column = (x as i64).rem_euclid(self.width as i64) as usize;
-            let row = (y as usize).min(self.height - 1);
-            (self.bytes[row * self.width + column] as f32 - self.zero) / self.steps
-        };
-        let top = at(x0, y0) * (1.0 - tx) + at(x0 + 1.0, y0) * tx;
-        let bottom = at(x0, y0 + 1.0) * (1.0 - tx) + at(x0 + 1.0, y0 + 1.0) * tx;
-        top * (1.0 - ty) + bottom * ty
+        crate::coast::smooth_coast(&self.bytes, self.width, self.height, self.zero, self.steps, x, y)
     }
 
     /// Names for as many `ports` as fit with letters `letters` map pixels high, the weightiest first.

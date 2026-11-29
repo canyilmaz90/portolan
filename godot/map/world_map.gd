@@ -206,17 +206,17 @@ func set_ground(terrain: Terrain) -> void:
 	_materials.rivers.set_shader_parameter("noise_map", terrain.noise_texture)
 	_materials.rivers.set_shader_parameter("depth_map", terrain.depth_texture)
 	for kind in ["bands", "band_colors", "rivers"]:
-		_materials[kind].set_shader_parameter("coast_map", terrain.coast_texture)
+		terrain.share_coast(_materials[kind])
 	var sea := ShaderMaterial.new()
 	sea.shader = load("res://map/sea.gdshader")
-	sea.set_shader_parameter("coast_map", terrain.coast_texture)
+	terrain.share_coast(sea)
 	sea.set_shader_parameter("depth_map", terrain.depth_texture)
 	sea.set_shader_parameter("map_size", Vector2(width, height))
 	sea.set_shader_parameter("noise_map", terrain.noise_texture)
 	var fills: ShaderMaterial = _materials.fills
 	fills.set_shader_parameter("height_map", terrain.height_texture)
 	fills.set_shader_parameter("height_cell", terrain.height_cell)
-	fills.set_shader_parameter("coast_map", terrain.coast_texture)
+	terrain.share_coast(fills)
 	fills.set_shader_parameter("noise_map", terrain.noise_texture)
 	fills.set_shader_parameter("map_size", Vector2(width, height))
 	# Under the fills.

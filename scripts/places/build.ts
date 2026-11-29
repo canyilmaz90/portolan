@@ -418,6 +418,7 @@ async function main(): Promise<void> {
   const out = new Map<string, FileCounty>();
   const townPopOf = (c: Candidate & { s: Source }) => c.s.hand?.pop ?? c.s.buringh?.pop1500 ?? 2000;
   const bound = (s: Source) => !!s.see || s.hand?.rank === "town" || (s.buringh?.pop1500 ?? 0) > 0;
+  const laterAt = hand.later.filter((l) => l.at).map((l) => project(...l.at!));
   const standing = (w: (typeof work)[number], kind: "town" | "village") => {
     const ok: typeof w.cands = [];
     for (const c of w.cands) {
@@ -425,6 +426,10 @@ async function main(): Promise<void> {
       if (at.why) {
         if (kind === "village") w.review.dropped[at.why] = (w.review.dropped[at.why] ?? 0) + 1;
         else passedWhy.set(c.key, at.why);
+        continue;
+      }
+      if (kind === "village" && laterAt.some(([lx, ly]) => Math.hypot(at.x - lx, at.y - ly) < 0.15)) {
+        w.review.dropped.later = (w.review.dropped.later ?? 0) + 1;
         continue;
       }
       ok.push({ ...c, x: at.x, y: at.y, moved: at.moved });

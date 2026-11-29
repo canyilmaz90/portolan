@@ -141,7 +141,7 @@ func build(map: WorldMap, sim: SimHost, terrain: Terrain) -> void:
 		_at.append(map.project(seats[i].x, seats[i].y))
 		region.append(VENETIAN if names[i] == "Venice" else (_style(seats[i]) if not names[i] in LEFT_OUT else 0))
 		special.append(SPECIAL.get(names[i], 0) | HAVEN.get(names[i], 0) << 4)
-	_built = towns.start(map.ids, terrain.coast_bytes, map.width, map.height, Terrain.COAST_ZERO, Terrain.COAST_STEPS, terrain.heights, terrain.relief, _at, pops, region, special, map.river_bytes, map.finest_bytes)
+	_built = towns.start(map.ids, terrain.coast_bytes, map.width, map.height, terrain.coast_zero, terrain.coast_steps, terrain.heights, terrain.relief, _at, pops, region, special, map.river_bytes, map.finest_bytes)
 	_roads_laid = _built.is_empty()
 	# The towns' level ground, which every shader's ground and the camera's read.
 	var cells := towns.flat_size()
@@ -266,7 +266,7 @@ func _city_materials(map: WorldMap, terrain: Terrain) -> void:
 	city_materials[0].set_shader_parameter("reliefs", _surfaces("_n"))
 	# The ground and the roads over it alike.
 	for k in [2, 3]:
-		city_materials[k].set_shader_parameter("coast_map", terrain.coast_texture)
+		terrain.share_coast(city_materials[k])
 		city_materials[k].set_shader_parameter("height_cell", terrain.height_cell)
 		_share_land(city_materials[k], terrain)
 		map.share_ground(city_materials[k])
@@ -276,7 +276,7 @@ func _city_materials(map: WorldMap, terrain: Terrain) -> void:
 	city_materials[3].render_priority = 1
 	# The shadows and the skirt of contact shade over the rivers' water (drawn at 5) but under their lines.
 	city_materials[1].render_priority = 4
-	city_materials[1].set_shader_parameter("coast_map", terrain.coast_texture)
+	terrain.share_coast(city_materials[1])
 	# The skirt: three coats, each wider and fainter, so the shade is soft, deepest at the foot.
 	var next: ShaderMaterial = null
 	for widths in [[0.7, 0.10], [0.4, 0.12], [0.18, 0.14]]:
@@ -285,7 +285,7 @@ func _city_materials(map: WorldMap, terrain: Terrain) -> void:
 		for k in ["relief_map", "height_map"]:
 			coat.set_shader_parameter(k, city_materials[1].get_shader_parameter(k))
 		coat.set_shader_parameter("map_size", Vector2(map.width, map.height))
-		coat.set_shader_parameter("coast_map", terrain.coast_texture)
+		terrain.share_coast(coat)
 		coat.set_shader_parameter("skirt", widths[0])
 		coat.set_shader_parameter("strength", widths[1])
 		coat.render_priority = 4

@@ -34,6 +34,7 @@ import { join } from "node:path";
 import { constants, zstdCompressSync, zstdDecompressSync } from "node:zlib";
 import { fromFile } from "geotiff";
 import sharp from "sharp";
+import { CoastGrid } from "../map/coast.ts";
 import { OUT_DIR, ROOT } from "../map/paths.ts";
 import { coverGrid, WATER_UNKNOWN } from "./cover.ts";
 
@@ -45,7 +46,7 @@ const [SW, SH] = [21600, 10800];
 
 interface Table {
   image: { file: string; width: number; height: number; latTop: number };
-  coast: { file: string; zero: number; stepsPerPixel: number };
+  coast: { file: string; width?: number; height?: number; zero: number; stepsPerPixel: number };
 }
 const table = JSON.parse(readFileSync(join(MAP, "counties.json"), "utf8")) as Table;
 /** How many times finer than the map's pixels the terrain is (TERRAIN_DETAIL, 2 unless set: the sources' grid is a
@@ -53,39 +54,63 @@ const table = JSON.parse(readFileSync(join(MAP, "counties.json"), "utf8")) as Ta
 const DETAIL = Number(process.env.TERRAIN_DETAIL ?? 2);
 const { width: MW, height: MH, latTop } = table.image;
 const [W, H] = [MW * DETAIL, MH * DETAIL];
+const coastW = table.coast.width ?? MW;
+const coastH = table.coast.height ?? MH;
 const unpack = (file: string, bytes: number): Buffer => {
   const out = zstdDecompressSync(readFileSync(file));
   if (out.length !== bytes) throw new Error(`${file}: ${out.length} bytes, expected ${bytes}`);
   return out;
 };
 const asU16 = (b: Buffer): Uint16Array => new Uint16Array(b.buffer, b.byteOffset, b.length / 2);
-/** A map-sized grid on the terrain's: each terrain pixel the map pixel it lies in. */
-const finer = (src: Uint16Array): Uint16Array => {
-  if (DETAIL === 1) return src;
-  const out = new Uint16Array(W * H);
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) out[y * W + x] = src[Math.floor(y / DETAIL) * MW + Math.floor(x / DETAIL)]!;
-  return out;
-};
-const ids = finer(asU16(unpack(join(MAP, table.image.file), MW * MH * 2)));
-const lakes = finer(asU16(unpack(join(OUT_DIR, "lake_ids.r16.zst"), MW * MH * 2)));
-const coastBytes = unpack(join(MAP, table.coast.file), MW * MH);
-/** Signed distance to the shore in terrain pixels, positive on land (bilinear on the map's field). */
+const coastBytes = unpack(join(MAP, table.coast.file), coastW * coastH);
+const coastGrid = new CoastGrid(coastBytes, coastW, coastH, MW, MH, table.coast.zero, table.coast.stepsPerPixel);
+/** Signed distance to the shore in terrain pixels, positive on land (from the smooth coast field). */
 const coastField = new Float32Array(W * H);
 for (let y = 0; y < H; y++) {
-  const fy = Math.max(0, Math.min(MH - 1.001, (y + 0.5) / DETAIL - 0.5));
-  const y0 = Math.floor(fy);
-  const ty = fy - y0;
+  const my = (y + 0.5) / DETAIL;
+  const row = y * W;
   for (let x = 0; x < W; x++) {
-    const fx = (x + 0.5) / DETAIL - 0.5;
-    const x0 = Math.floor(fx);
-    const tx = fx - x0;
-    const at = (cx: number, cy: number) => (coastBytes[cy * MW + ((cx + MW) % MW)]! - table.coast.zero) / table.coast.stepsPerPixel;
-    const top = at(x0, y0) * (1 - tx) + at(x0 + 1, y0) * tx;
-    const bottom = at(x0, y0 + 1) * (1 - tx) + at(x0 + 1, y0 + 1) * tx;
-    coastField[y * W + x] = DETAIL * (top * (1 - ty) + bottom * ty);
+    coastField[row + x] = DETAIL * coastGrid.signed((x + 0.5) / DETAIL, my);
   }
 }
 const coast = (i: number): number => coastField[i]!;
+
+// Lake ids at the coast's resolution (matching W x H at DETAIL = 2); propagated across smoothed lake fringes so
+// every water pixel of an elevated lake keeps its lake's surface height.
+const rawLakesBuf = zstdDecompressSync(readFileSync(join(OUT_DIR, "lake_ids.r16.zst")));
+const rawLakes = asU16(rawLakesBuf);
+const lakes = new Uint16Array(W * H);
+if (rawLakes.length === W * H) {
+  lakes.set(rawLakes);
+} else {
+  const lw = Math.round(Math.sqrt((rawLakes.length * MW) / MH));
+  const lh = Math.round(rawLakes.length / lw);
+  for (let y = 0; y < H; y++) {
+    const sy = Math.min(lh - 1, Math.floor((y * lh) / H));
+    for (let x = 0; x < W; x++) lakes[y * W + x] = rawLakes[sy * lw + Math.floor((x * lw) / W)]!;
+  }
+}
+const lakeOf = new Uint16Array(W * H);
+let lakeFrontier: number[] = [];
+for (let i = 0; i < W * H; i++) {
+  if (coast(i) <= 0 && lakes[i]! > 0) {
+    lakeOf[i] = lakes[i]!;
+    lakeFrontier.push(i);
+  }
+}
+for (let step = 0; step < 3 && lakeFrontier.length > 0; step++) {
+  const next: number[] = [];
+  for (const i of lakeFrontier) {
+    const x = i % W;
+    const id = lakeOf[i]!;
+    for (const j of [i - x + ((x + 1) % W), i - x + ((x + W - 1) % W), i - W, i + W]) {
+      if (j < 0 || j >= W * H || lakeOf[j] !== 0 || coast(j) > 0) continue;
+      lakeOf[j] = id;
+      next.push(j);
+    }
+  }
+  lakeFrontier = next;
+}
 
 // --- Sampling ----------------------------------------------------------------------------------------------------
 
@@ -154,9 +179,9 @@ const shores: number[][] = Array.from({ length: lakeCount + 1 }, () => []);
 for (let y = 1; y < H - 1; y++) {
   for (let x = 0; x < W; x++) {
     const i = y * W + x;
-    if (ids[i] === 0) continue;
+    if (coast(i) <= 0) continue;
     for (const j of [y * W + ((x + 1) % W), y * W + ((x + W - 1) % W), i - W, i + W]) {
-      if (lakes[j]! > 0) shores[lakes[j]!]!.push(etopo[i]!);
+      if (lakeOf[j]! > 0) shores[lakeOf[j]!]!.push(etopo[i]!);
     }
   }
 }
@@ -173,8 +198,8 @@ const level = new Float32Array(W * H);
 const reached = new Uint8Array(W * H);
 let frontier: number[] = [];
 for (let i = 0; i < W * H; i++) {
-  if (ids[i] !== 0) continue;
-  level[i] = lakeLevels[lakes[i]!]!;
+  if (coast(i) > 0) continue;
+  level[i] = lakeLevels[lakeOf[i]!]!;
   reached[i] = 1;
   frontier.push(i);
 }
@@ -204,9 +229,9 @@ const seaDepth = new Float32Array(W * H);
 for (let i = 0; i < W * H; i++) {
   const d = coast(i);
   const e = etopo[i]!;
-  if (ids[i] !== 0) {
+  if (d > 0) {
     height[i] = Math.round(d >= EASE_PX ? e : level[i]! + Math.max(SHORE_RISE_M * d, (e - level[i]!) * smoothstep(0, EASE_PX, d)));
-  } else if (lakes[i]! > 0) {
+  } else if (lakeOf[i]! > 0) {
     height[i] = level[i]!;
   } else {
     // The sea's depth, at least a little deeper away from the shore wherever the source has land.
@@ -272,7 +297,7 @@ t0 = performance.now();
 const surface = new Float32Array(W * H);
 for (let i = 0; i < W * H; i++) surface[i] = RELIEF_KNEE_M * (1 - Math.exp(-Math.max(height[i]!, 0) / RELIEF_KNEE_M));
 const wet = new Uint8Array(W * H);
-for (let i = 0; i < W * H; i++) wet[i] = ids[i] === 0 ? 1 : 0;
+for (let i = 0; i < W * H; i++) wet[i] = coast(i) <= 0 ? 1 : 0;
 const broad = blur(surface, RELIEF_SIGMA_PX);
 const fine = blur(surface, RELIEF_FINE_PX);
 const smooth = new Float32Array(W * H);
@@ -306,7 +331,17 @@ for (let y = 0; y < RH; y++) {
 {
   const rise = (RELIEF_STEEPEST / RELIEF_SCALE) * (RELIEF_CELL / DETAIL);
   const water = new Uint8Array(RW * RH);
-  for (let y = 0; y < RH; y++) for (let x = 0; x < RW; x++) water[y * RW + x] = wet[RELIEF_CELL * y * W + RELIEF_CELL * x]!;
+  for (let y = 0; y < RH; y++) {
+    for (let x = 0; x < RW; x++) {
+      let allWet = 1;
+      for (let j = 0; j < RELIEF_CELL && allWet; j++) {
+        for (let i = 0; i < RELIEF_CELL && allWet; i++) {
+          if (!wet[(RELIEF_CELL * y + j) * W + RELIEF_CELL * x + i]) allWet = 0;
+        }
+      }
+      water[y * RW + x] = allWet;
+    }
+  }
   const steps: [number, number, number][] = [
     [-1, 0, rise],
     [0, -1, rise],
@@ -363,7 +398,7 @@ for (let y = 0; y < H / 4; y++) {
     for (let j = 0; j < 4; j++) {
       for (let i = 0; i < 4; i++) {
         const k = (4 * y + j) * W + 4 * x + i;
-        if (ids[k] === 0 && lakes[k] === 0) [sum, n] = [sum + seaDepth[k]!, n + 1];
+        if (coast(k) <= 0 && lakeOf[k] === 0) [sum, n] = [sum + seaDepth[k]!, n + 1];
       }
     }
     depth[y * (W / 4) + x] = n ? Math.round(255 * Math.sqrt(Math.min(1, sum / n / MAX_DEPTH_M))) : 0;
@@ -403,7 +438,7 @@ const done = new Uint8Array(W * H);
 frontier = [];
 for (let i = 0; i < W * H; i++) {
   const weight = colorSum[4 * i + 3]!;
-  if (ids[i] === 0 || weight < 0.5) continue;
+  if (coast(i) <= 0 || weight < 0.5) continue;
   for (let c = 0; c < 3; c++) ground[3 * i + c] = Math.round(colorSum[4 * i + c]! / weight);
   done[i] = 1;
   frontier.push(i);

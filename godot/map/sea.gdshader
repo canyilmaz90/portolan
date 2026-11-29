@@ -6,10 +6,10 @@
 shader_type spatial;
 render_mode unshaded, cull_disabled, fog_disabled, depth_test_disabled, blend_mix;
 
+#include "res://map/coast.gdshaderinc"
+
 // 255 x sqrt(metres / 6000).
 uniform sampler2D depth_map : filter_linear_mipmap, repeat_enable;
-// 128 + 8 x the signed distance to the shore in map pixels, positive on land.
-uniform sampler2D coast_map : filter_linear_mipmap, repeat_enable;
 // The terrain's tiling noise, NOISE_PX map pixels across.
 uniform sampler2D noise_map : filter_linear_mipmap, repeat_enable;
 uniform vec2 map_size = vec2(8192.0, 4096.0);
@@ -27,25 +27,6 @@ const vec3 SUN = vec3(-0.55, 0.68, -0.48);
 
 varying vec2 map_xz;
 
-// The distance to the shore in map pixels (positive at sea), read as a cubic B-spline of the coast field: its contours
-// curve smoothly where the bilinear ones break at every pixel's edge (Sigg and Hadwiger's four bilinear taps).
-float smooth_shore(vec2 uv) {
-	vec2 p = uv * map_size - 0.5;
-	vec2 i = floor(p);
-	vec2 f = p - i;
-	vec2 w0 = (1.0 - f) * (1.0 - f) * (1.0 - f) / 6.0;
-	vec2 w1 = (3.0 * f * f * f - 6.0 * f * f + 4.0) / 6.0;
-	vec2 w3 = f * f * f / 6.0;
-	vec2 w2 = 1.0 - w0 - w1 - w3;
-	vec2 g0 = w0 + w1;
-	vec2 g1 = w2 + w3;
-	vec2 h0 = (i - 0.5 + w1 / g0) / map_size;
-	vec2 h1 = (i + 1.5 + w3 / g1) / map_size;
-	float v = g0.y * (g0.x * textureLod(coast_map, h0, 0.0).r + g1.x * textureLod(coast_map, vec2(h1.x, h0.y), 0.0).r)
-		+ g1.y * (g0.x * textureLod(coast_map, vec2(h0.x, h1.y), 0.0).r + g1.x * textureLod(coast_map, h1, 0.0).r);
-	return -(v * 255.0 - 128.0) / 8.0;
-}
-
 void vertex() {
 	map_xz = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xz;
 }
@@ -54,12 +35,9 @@ void fragment() {
 	vec2 uv = vec2(map_xz.x / map_size.x, clamp(map_xz.y / map_size.y, 0.0, 1.0));
 	float footprint = length(fwidth(map_xz));
 	float depth = pow(texture(depth_map, uv).r, 2.0) * 6000.0;
-	// Map pixels out from the shore: as the fills' edge has it at the waterline, smoothed further out when close.
-	float shore = -(texture(coast_map, uv).r * 255.0 - 128.0) / 8.0;
+	// Map pixels out from the shore: smooth Catmull-Rom + wander near the waterline, matching the fills.
+	float shore = -coast_dist(map_xz, map_size, footprint);
 	float near = 1.0 - smoothstep(0.03, 0.25, footprint);
-	if (footprint < 0.3) {
-		shore = mix(shore, smooth_shore(uv), smoothstep(0.05, 0.4, shore) * (1.0 - smoothstep(0.2, 0.3, footprint)));
-	}
 	vec3 color = mix(shelf, deep, smoothstep(150.0, 2500.0, depth));
 	// Soft falloffs, not bands: the coast field is coarse out at sea, and a band's edge would show its facets.
 	shore = max(shore, 0.0);
@@ -67,15 +45,12 @@ void fragment() {
 	// The earth going under: brown at the waterline, fading into the water over about the land's rim; barely in lakes
 	// (water with land all around it: the coast field's average over some 32 pixels around is on land; along a sea's
 	// coast it is about the shore), which stay clear.
-	vec2 o = 8.0 / map_size;
-	float wide = 0.25 * (textureLod(coast_map, uv + vec2(o.x, o.y), 4.0).r + textureLod(coast_map, uv + vec2(-o.x, o.y), 4.0).r
-		+ textureLod(coast_map, uv + vec2(o.x, -o.y), 4.0).r + textureLod(coast_map, uv - o, 4.0).r);
-	float lake = smoothstep(1.0, 4.0, (wide * 255.0 - 128.0) / 8.0);
+	float lake = smoothstep(1.0, 4.0, coast_wide(uv, map_size));
 	color = mix(color, shallows, shallow_tint * (1.0 - 0.7 * lake) * exp(-2.5 * shore / max(0.4, 4.0 * footprint)));
 	// The land's shadow on the water, down from the sun: land a short way toward the sun darkens the water here.
 	float reach = max(0.25, 2.5 * footprint);
 	vec2 toward = map_xz + normalize(SUN.xz) * reach;
-	float land_there = smoothstep(0.0, 0.3, (texture(coast_map, vec2(toward.x / map_size.x, clamp(toward.y / map_size.y, 0.0, 1.0))).r * 255.0 - 128.0) / 8.0);
+	float land_there = smoothstep(0.0, 0.3, coast_dist(toward, map_size, footprint));
 	color *= 1.0 - land_shadow * land_there * exp(-1.5 * shore / reach) * (1.0 - smoothstep(2.0, 4.0, footprint));
 
 	// Water lines up close: three, further apart and fainter outward, each about a screen pixel thick.
