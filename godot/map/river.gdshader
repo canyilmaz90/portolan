@@ -316,7 +316,7 @@ void fragment() {
 		float bed_alpha = 1.0;
 		vec3 woods_c = water_color;
 		float woods_a = 0.0;
-		if (half_width > 4000.0) {
+		if (half_width > 4.0) {
 			// The ground about it: its colour and its light, for what is land in and along the river to take.
 			float sun;
 			float light = land_light(here, footprint, sun);
