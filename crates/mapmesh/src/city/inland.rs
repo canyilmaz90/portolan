@@ -28,6 +28,9 @@ const WATER: u8 = 2;
 const LANE: f32 = 0.032;
 const MAIN: f32 = 0.046;
 
+/// How far behind (in the cost of growing, in walled radii) the quarter across a town's river starts.
+const FAR_BANK: f32 = 0.8;
+
 /// The land about a town on a grid: what each cell is, what growing over it costs, and whether a main road runs
 /// through it (a river is crossed only there, on its bridge).
 struct Lie {
@@ -101,16 +104,17 @@ impl Lie {
         [self.low[0] + (k % self.n) as f32 * self.cell, self.low[1] + (k / self.n) as f32 * self.cell]
     }
 
-    /// What reaching each cell costs from the cells `from`, growing `along` times as cheaply on a main road.
-    fn spread(&self, from: &[usize], along: f32) -> Vec<f32> {
+    /// What reaching each cell costs from the cells `from` (each with the cost it starts at: a head start lost, as
+    /// the quarter across a river grows less far than the old town), growing `along` times as cheaply on a main road.
+    fn spread(&self, from: &[(usize, f32)], along: f32) -> Vec<f32> {
         use std::cmp::Reverse;
         use std::collections::BinaryHeap;
         let n = self.n as i32;
         let mut best = vec![f32::INFINITY; self.kind.len()];
         let mut open = BinaryHeap::new();
-        for &k in from {
-            best[k] = 0.0;
-            open.push(Reverse((0u32, k)));
+        for &(k, c) in from {
+            best[k] = c;
+            open.push(Reverse((c.to_bits(), k)));
         }
         while let Some(Reverse((bits, k))) = open.pop() {
             let c = f32::from_bits(bits);
@@ -1259,6 +1263,13 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                     !ground.river(add(p, [0.3 * a.cos(), 0.3 * a.sin()]))
                 })
         };
+        // The bank the seat's true position is on, by the river nearest it as drawn: the heart stays on it.
+        let bank = ground.wet.and_then(|w| w.nearest(ground.real(site.at), 1.6 * ground.scale)).map(|(q, way, _)| {
+            let (q, turned) = (ground.local(q), turn(way));
+            let side = dot(sub(site.at, q), turned) >= 0.0;
+            move |p: P2| (dot(sub(p, q), turned) >= 0.0) == side
+        });
+        let same_bank = |p: P2| bank.as_ref().is_none_or(|on| on(p));
         let mut best = site.at;
         if !dry(best) {
             'look: for ring in 1..=30 {
@@ -1266,7 +1277,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                 for k in 0..8 * ring {
                     let a = TAU * k as f32 / (8 * ring) as f32;
                     let p = add(site.at, [r * a.cos(), r * a.sin()]);
-                    if dry(p) {
+                    if same_bank(p) && dry(p) {
                         best = p;
                         break 'look;
                     }
@@ -1506,7 +1517,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
     let lie = Lie::new(ground, land, heart, extent, site.seed, &roads);
     let start = lie.index(heart)?;
     // The old town grew along its main streets too, though less than its borghi did along the roads.
-    let plain = lie.spread(&[start], if small { 0.4 } else { 0.7 });
+    let plain = lie.spread(&[(start, 0.0)], if small { 0.4 } else { 0.7 });
     let mut level = {
         let mut costs: Vec<f32> =
             (0..plain.len()).filter(|k| lie.kind[*k] == LAND && plain[*k].is_finite()).map(|k| plain[k]).collect();
@@ -1551,8 +1562,11 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
     // of growing; a small town grows from its heart only, and across its bridge only as far as that reaches.
     let both = !small && !landings.is_empty();
     let grown_from: Vec<f32> = if both {
-        let mut from = vec![start];
-        from.extend(landings.iter().filter_map(|(_, h)| lie.index(*h)));
+        // The old town on the seat's bank is the greater, the quarter across the bridge a lesser one in its own style:
+        // it starts some way behind (the user: both banks built alike, but Florence's walled city north of the Arno
+        // was some two thirds of the whole, the Oltrarno the rest).
+        let mut from = vec![(start, 0.0)];
+        from.extend(landings.iter().filter_map(|(_, h)| lie.index(*h)).map(|k| (k, FAR_BANK * walled)));
         let field = lie.spread(&from, 0.7);
         let mut costs: Vec<f32> =
             (0..field.len()).filter(|k| lie.kind[*k] == LAND && field[*k].is_finite()).map(|k| field[k]).collect();
@@ -2320,7 +2334,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
     // gardens, orchards and fields.
     let inside_cells: Vec<usize> =
         (0..lie.kind.len()).filter(|k| lie.kind[*k] == LAND && outside(lie.point(*k)) < 0.0).collect();
-    let grown_field = lie.spread(&inside_cells, 0.33);
+    let grown_field = lie.spread(&inside_cells.iter().map(|&k| (k, 0.0)).collect::<Vec<_>>(), 0.33);
     let suburb = |p: P2| 1.0 - smoothstep(0.0, spread.max(0.05), lie.at(&grown_field, p));
     let mut taken = Taken::new(heart, extent);
     {

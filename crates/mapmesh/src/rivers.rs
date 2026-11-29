@@ -40,7 +40,39 @@ pub fn parse_rivers(bytes: &[u8]) -> Result<Vec<River>, String> {
         }
         rivers.push(River { weight, points });
     }
+    for river in &mut rivers {
+        for point in &mut river.points {
+            *point = corrected(*point);
+        }
+    }
     Ok(rivers)
+}
+
+/// Where Natural Earth's line of a river runs on the wrong side of a great town's heart, and how far it must move
+/// (map pixels, a pixel being some 3.5 km): the centre of the stretch, its shift, how far the shift holds whole, and
+/// how far out it has died away. Each is the true course at the town against the line as the file has it:
+/// - Florence: the Arno runs 0.33 px (some 1.1 km) south of where the line has it, measured at the Ponte Vecchio
+///   (11.2531 E, 43.7679 N), so that the Baptistery, the Duomo and the Signoria stand on its north bank (the Oltrarno,
+///   Santo Spirito and the Pitti across it), as the Carta della Catena (c. 1470-1490) shows it; the line ran through
+///   the seat, putting the town's heart on the south bank.
+/// - Turin: the Po runs some 2.3 km east of where the line has it (at 7.703 E, 45.07 N), so that the Roman square and
+///   the cathedral stand on its west bank, the Borgo Po across; the line ran west of the seat.
+///
+/// (Pisa's, Pavia's, Verona's, Piacenza's and Rome's rivers were measured against their towns and stand right.)
+///
+/// Every point of every river moves by the same function of where it is, so rivers that meet still meet.
+const COURSES: [([f32; 2], [f32; 2], f32, f32); 2] =
+    [([4352.0, 1544.95], [0.0, 0.33], 1.4, 3.2), ([4271.0, 1508.8], [0.65, 0.0], 1.2, 3.0)];
+
+fn corrected(point: [f32; 2]) -> [f32; 2] {
+    let mut at = point;
+    for (center, shift, whole, out) in COURSES {
+        let d = ((point[0] - center[0]).powi(2) + (point[1] - center[1]).powi(2)).sqrt();
+        let t = ((out - d) / (out - whole)).clamp(0.0, 1.0);
+        let weight = t * t * (3.0 - 2.0 * t);
+        at = [at[0] + shift[0] * weight, at[1] + shift[1] * weight];
+    }
+    at
 }
 
 /// Each tile's rivers as strips, keyed by the tile of each river's first point, as `build` keys lines. Rivers that run
