@@ -9,11 +9,13 @@
 //! neighbour's land and on rough ground, cheaper along its roads, across a river only on a road's bridge. What
 //! growing reaches first is its old town, as much of it as its people fill; its walls go round that, wherever it
 //! ran (across its river at the bridgehead, as Florence's took in the Oltrarno, Pisa's Kinzica and Verona's both
-//! banks of the Adige; along a ridge, round a hill). Inside, it is laid out in order on one grid (the user, 20
-//! November: "there should be rows, blocks"), as the Roman grids still order Turin, Pavia, Piacenza, Verona and
-//! Florence's heart: rows of blocks between straight streets, its main streets through each quarter's heart, its
-//! bridge square across its river. Its square at the heart, its palace and cathedral on it, friaries toward the
-//! walls, each great building filling cells of the grid; the castle on the walls' highest ground. Beyond the gates the borghi run out along the roads, thick at the gate and thinning (as Bologna's grew,
+//! banks of the Adige; along a ridge, round a hill). Inside, it is laid out in order (the user, 20 November: "there
+//! should be rows, blocks"), but not on one rigid grid (P-24: "rows of blocks" means ordered streets, not a grid):
+//! its Roman core on its grid about its heart, as the Roman grids still order Turin, Pavia, Piacenza, Verona and
+//! Florence's heart; beyond it, as Milan's and Bologna's were, its streets out to the gates, ring streets on the
+//! lines of the walls it outgrew and blocks long toward the middle between them; across its river a quarter square
+//! to it; everything bending a little. Its square at the heart, its palace and cathedral on it, friaries toward the
+//! walls; the castle on the walls' highest ground. Beyond the gates the borghi run out along the roads, thick at the gate and thinning (as Bologna's grew,
 //! Assisi's and Montefalco's before their new walls took them in), kitchen gardens and orchards between them up to
 //! the walls; then the fields, the villages on the roads, the villas.
 
@@ -715,10 +717,11 @@ impl Quarter {
     }
 }
 
-/// A town's grid (the user, 20 November: "The city settlements must be organized, there should be rows, blocks";
-/// as the Roman grids still order Verona, Pavia, Turin, Piacenza and Florence's heart): about its heart along
-/// `axis`, its blocks' stretches along it (`cols`, a block's length) and across it (`rows`, a block's depth, two
-/// rows of houses back to back) between straight streets, its main streets on the lines through each quarter's
+/// The grid of a town's Roman core and of its quarters across the river (the user, 20 November: "The city
+/// settlements must be organized, there should be rows, blocks"; as the Roman grids still order Verona, Pavia,
+/// Turin, Piacenza and Florence's heart): about its heart along `axis`, its blocks' stretches along it (`cols`, a
+/// block's length) and across it (`rows`, a block's depth, two rows of houses back to back or round a yard)
+/// between its streets (bent a little afterwards: `Bend`), its main streets on the lines through each quarter's
 /// heart.
 struct Grid {
     heart: P2,
@@ -733,8 +736,8 @@ impl Grid {
         let mut grid = Self { heart, axis, cols: Vec::new(), rows: Vec::new() };
         let us: Vec<f32> = hearts.iter().map(|h| dot(sub(*h, heart), axis)).collect();
         let vs: Vec<f32> = hearts.iter().map(|h| dot(sub(*h, heart), side)).collect();
-        grid.cols = Self::cuts(&us, reach, (0.42, 0.72), rng);
-        grid.rows = Self::cuts(&vs, reach, (0.27, 0.33), rng);
+        grid.cols = Self::cuts(&us, reach, (0.42, 0.7), rng);
+        grid.rows = Self::cuts(&vs, reach, (0.28, 0.38), rng);
         grid
     }
 
@@ -785,41 +788,24 @@ impl Grid {
         [self.at(u0, v0), self.at(u1, v0), self.at(u1, v1), self.at(u0, v1)]
     }
 
-    /// Its blocks: in every cell, the longest stretch along its row where `ok` holds across it (none shorter than
-    /// a few houses), how near a heart each is by `heart_of`.
-    fn blocks(&self, ok: &dyn Fn(P2) -> bool, heart_of: &dyn Fn(P2) -> f32, plots: &mut Vec<Plot>) {
-        // The longest stretch of a cell's row from `u0` to `u1`, across from `v0` to `v1`, where `ok` holds.
-        let stretch = |(u0, u1): (f32, f32), (v0, v1): (f32, f32)| -> Option<(f32, f32)> {
-            let fits = |u: f32| [v0 + 0.01, 0.5 * (v0 + v1), v1 - 0.01].iter().all(|v| ok(self.at(u, *v)));
-            let steps = ((u1 - u0) / 0.02).round().max(1.0) as usize;
-            let (mut best, mut run) = ((0, 0), None);
-            for k in 0..=steps {
-                if fits(u0 + (u1 - u0) * k as f32 / steps as f32) {
-                    let from = *run.get_or_insert(k);
-                    if k - from > best.1 - best.0 {
-                        best = (from, k);
-                    }
-                } else {
-                    run = None;
-                }
-            }
-            let (a, b) = (u0 + (u1 - u0) * best.0 as f32 / steps as f32, u0 + (u1 - u0) * best.1 as f32 / steps as f32);
-            (b - a >= 0.2).then_some((a, b))
-        };
+    /// Its blocks: in every cell whose middle it `keep`s, the stretches along its row where `ok` holds across it
+    /// (`fitted`).
+    fn blocks(&self, keep: &dyn Fn(P2) -> bool, ok: &dyn Fn(P2) -> bool, out: &mut Vec<[P2; 4]>) {
         for &(v0, v1) in &self.rows {
             for &(u0, u1) in &self.cols {
-                // The whole block, or where it does not fit (by the walls, the river), a single row of houses on
-                // either street.
-                let found: Vec<((f32, f32), (f32, f32))> = match stretch((u0, u1), (v0, v1)) {
-                    Some(us) => vec![(us, (v0, v1))],
-                    None => [(v0, v0 + 0.12), (v1 - 0.12, v1)]
-                        .into_iter()
-                        .filter_map(|vs| stretch((u0, u1), vs).map(|us| (us, vs)))
-                        .collect(),
-                };
-                for (us, vs) in found {
-                    let quad = self.rect(us, vs);
-                    plots.push(Plot { quad, heart: heart_of(middle(&quad)) });
+                let quad = self.rect((u0, u1), (v0, v1));
+                if !keep(middle(&quad)) {
+                    continue;
+                }
+                // Most of the grid lies outside the walls: a cell none of whose points is good ground is passed by.
+                let some = (0..3).any(|i| {
+                    (0..3).any(|j| {
+                        let (a, b) = (0.1 + 0.4 * i as f32, 0.1 + 0.4 * j as f32);
+                        ok(lerp(lerp(quad[0], quad[1], a), lerp(quad[3], quad[2], a), b))
+                    })
+                });
+                if some {
+                    out.extend(fitted(&quad, ok));
                 }
             }
         }
@@ -851,6 +837,402 @@ impl Grid {
         }
         out
     }
+}
+
+#[cfg(test)]
+thread_local! {
+    /// The great buildings the last town built on this thread stood (for the tests).
+    pub(super) static BUILT: std::cell::RefCell<Vec<Kind>> = const { std::cell::RefCell::new(Vec::new()) };
+}
+
+/// Lines filed by where they run, to tell quickly how far a point is from the nearest of them (up to `CELL`).
+struct Near {
+    cells: HashMap<(i32, i32), Vec<(P2, P2)>>,
+}
+
+impl Near {
+    const CELL: f32 = 0.25;
+
+    fn new(lines: &[Vec<P2>]) -> Self {
+        let mut cells: HashMap<(i32, i32), Vec<(P2, P2)>> = HashMap::new();
+        let key = |p: P2| ((p[0] / Self::CELL).floor() as i32, (p[1] / Self::CELL).floor() as i32);
+        for line in lines {
+            for pair in line.windows(2) {
+                let (a, b) = (key(pair[0]), key(pair[1]));
+                for i in a.0.min(b.0) - 1..=a.0.max(b.0) + 1 {
+                    for j in a.1.min(b.1) - 1..=a.1.max(b.1) + 1 {
+                        cells.entry((i, j)).or_default().push((pair[0], pair[1]));
+                    }
+                }
+            }
+        }
+        Self { cells }
+    }
+
+    /// How far `p` is from the nearest line, or `CELL` if none is nearer.
+    fn away(&self, p: P2) -> f32 {
+        let k = ((p[0] / Self::CELL).floor() as i32, (p[1] / Self::CELL).floor() as i32);
+        self.cells
+            .get(&k)
+            .map_or(Self::CELL, |list| list.iter().map(|(a, b)| away(&[*a, *b], p)).fold(Self::CELL, f32::min))
+    }
+}
+
+/// Half the width of the ring streets on the old walls' lines (the Roman core's and the circuits between).
+const RING: f32 = 0.06;
+
+/// How a town's streets give to the land (the user's first rule, 21 November: "no perfect geometry ... every edge
+/// wanders a little"): everything laid out within its walls is moved a little, smoothly over a kilometre or so, so
+/// its streets bend a little and its blocks are a little out of true, as streets that were walked before they were
+/// drawn are; less toward its walls, and not at all at them (its gates and its bridges stay where its roads meet
+/// them).
+struct Bend {
+    rings: Vec<(P2, Vec<f32>)>,
+    seed: u32,
+    by: f32,
+}
+
+impl Bend {
+    fn at(&self, p: P2) -> P2 {
+        let inside = self.rings.iter().map(|(h, r)| within_ring(*h, r, p)).fold(f32::MIN, f32::max);
+        let fade = smoothstep(0.0, 0.6, inside);
+        if fade <= 0.0 {
+            return p;
+        }
+        let (x, y) = (p[0] / 1.4, p[1] / 1.4);
+        let d = [smooth2(x, y, self.seed) - 0.5, smooth2(x + 17.3, y - 5.1, self.seed ^ 0x5bd1) - 0.5];
+        add(p, mul(d, 2.0 * self.by * fade))
+    }
+
+    fn quad(&self, q: &[P2; 4]) -> [P2; 4] {
+        q.map(|p| self.at(p))
+    }
+}
+
+/// The old town about its heart as Milan's and Bologna's were laid out (Lafreri's plan of Milan, 1573: its Roman
+/// core a loose grid about the Duomo and the Broletto, its streets running out from it to the gates of the circle
+/// of the Navigli, the blocks between them long toward the middle, cut by lanes, and its ring streets on the lines
+/// of the walls it outgrew): the Roman core about its heart, a rounded square of the grid (Mediolanum's walls some
+/// 700 m a side, Turin's 770 by 710 m, Florence's castrum 530 by 450), and beyond it to its walls, the streets out
+/// to the gates (`Spoke`) and the rings between.
+struct Wheel {
+    heart: P2,
+    /// The Roman core's middle: the heart, or by a river a way inland of it, the core's edge along the bank (as
+    /// Florence's castrum came down to the Arno, its Piazza della Signoria near its edge).
+    centre: P2,
+    axis: P2,
+    /// The Roman core's half length along the grid's axis and half width across it.
+    half: (f32, f32),
+    /// The old town's walls' line, as far in as its houses keep from them.
+    ring: Vec<f32>,
+    /// That line smoothed, which its streets and blocks are laid out to (by a river the walls' line comes in and
+    /// out as the rays about the heart meet the water; the blocks laid out past it are cut back to the land).
+    shape: Vec<f32>,
+}
+
+impl Wheel {
+    /// How far out from the heart the Roman core's edge (its old walls' line, now a ring street) is at `angle`.
+    fn core_r(&self, angle: f32) -> f32 {
+        let d = [angle.cos(), angle.sin()];
+        let (mut low, mut high) = (0.0, 3.0 * self.half.0.max(self.half.1));
+        for _ in 0..22 {
+            let r = 0.5 * (low + high);
+            if self.in_core(add(self.heart, mul(d, r)), 0.0) {
+                low = r;
+            } else {
+                high = r;
+            }
+        }
+        low
+    }
+
+    /// How far the core reaches from its middle the way `d` points.
+    fn reach(half: (f32, f32), axis: P2, d: P2) -> f32 {
+        let (c, s) = (dot(d, axis).abs(), dot(d, turn(axis)).abs());
+        ((c / half.0).powi(4) + (s / half.1).powi(4)).powf(-0.25)
+    }
+
+    /// Whether the old town reaches so little beyond its Roman core at `angle` that the core's grid runs on to the
+    /// walls there (a lesser town's, as Turin's within its Roman square).
+    fn thin(&self, angle: f32) -> bool {
+        radius_at(&self.ring, angle) - self.core_r(angle) < 0.4
+    }
+
+    /// Whether `p` lies on the core's grid (or where the grid runs on to the walls); and whether it lies beyond it,
+    /// among the streets out to the gates, clear of it by a ring street.
+    fn on_grid(&self, p: P2) -> bool {
+        self.in_core(p, RING) || self.thin(angle_of(self.heart, p))
+    }
+
+    fn on_wheel(&self, p: P2) -> bool {
+        let (a, r) = (angle_of(self.heart, p), length(sub(p, self.heart)).max(0.1));
+        let d = LANE / r;
+        within_ring(self.heart, &self.ring, p) > 0.0
+            && !self.in_core(p, -RING)
+            && !self.thin(a)
+            && !self.thin(a - d)
+            && !self.thin(a + d)
+    }
+
+    /// Whether `p` is in the Roman core, `by` inside its edge (outside it, if less than 0).
+    fn in_core(&self, p: P2, by: f32) -> bool {
+        let q = sub(p, self.centre);
+        let (u, v) = (dot(q, self.axis), dot(q, turn(self.axis)));
+        let (hu, hv) = (self.half.0 - by, self.half.1 - by);
+        hu > 0.0 && hv > 0.0 && (u / hu).powi(4) + (v / hv).powi(4) <= 1.0
+    }
+
+    /// The point at `angle` about the heart, `rho` of the way out from the core's edge (0) to the walls (1).
+    fn at(&self, angle: f32, rho: f32) -> P2 {
+        let (r0, r1) = (self.core_r(angle), radius_at(&self.shape, angle).max(self.core_r(angle) + 0.3));
+        add(self.heart, mul([angle.cos(), angle.sin()], r0 + rho * (r1 - r0)))
+    }
+
+    /// The old town's streets and blocks beyond its core, between its `spokes`: in each stretch between two of them,
+    /// rings of blocks between the ring streets (each a little nearer or further than its neighbor's across the
+    /// spoke, as they were built one after the other), and in each ring lanes running out between blocks long
+    /// toward the middle, as many as its width holds (more in the outer rings: lanes fork as the town widens), each
+    /// block cut by its lanes across where it would be too long, none at the same place as its neighbor's; now and
+    /// then a little square where a ring street meets a street out to a gate. Its blocks as their streets' middle
+    /// lines run (their first side along the block) with how far in each side's street reaches, and its squares so.
+    #[allow(clippy::type_complexity)]
+    fn cells(&self, spokes: &[Spoke], rng: &mut Rng) -> (Vec<([P2; 4], [f32; 4])>, Vec<([P2; 4], [f32; 4])>) {
+        let mut spokes: Vec<Spoke> = spokes.to_vec();
+        if spokes.is_empty() {
+            spokes.push(Spoke { from: self.axis[1].atan2(self.axis[0]), by: 0.0, half: LANE, to: 1.0 });
+        }
+        spokes.sort_by(|a, b| a.angle(0.5).rem_euclid(TAU).total_cmp(&b.angle(0.5).rem_euclid(TAU)));
+        // Between gates far apart, lesser streets out toward the walls (to a postern, or only to the walls' street).
+        let mut lesser: Vec<Spoke> = Vec::new();
+        for j in 0..spokes.len() {
+            let (a, b) = (spokes[j], spokes[(j + 1) % spokes.len()]);
+            let d = (b.angle(1.0) - a.angle(1.0)).rem_euclid(TAU);
+            let d = if spokes.len() == 1 || d < 1e-3 { TAU } else { d };
+            let arc: f32 =
+                (0..8).map(|i| radius_at(&self.shape, a.angle(1.0) + d * (i as f32 + 0.5) / 8.0)).sum::<f32>() * d
+                    / 8.0;
+            let more = (arc / rng.range(1.5, 2.2)).floor() as usize;
+            for i in 1..=more {
+                let f = (i as f32 + rng.range(-0.2, 0.2)) / (more + 1) as f32;
+                let from = a.angle(0.0) + f * d;
+                lesser.push(Spoke { from, by: rng.range(-0.08, 0.08), half: LANE * rng.range(1.1, 1.35), to: 1.0 });
+            }
+        }
+        spokes.extend(lesser);
+        spokes.sort_by(|a, b| a.angle(0.5).rem_euclid(TAU).total_cmp(&b.angle(0.5).rem_euclid(TAU)));
+        let n = spokes.len();
+        let mut blocks = Vec::new();
+        let mut squares = Vec::new();
+        for j in 0..n {
+            let (a, b) = (spokes[j], spokes[(j + 1) % n]);
+            // The far spoke's angle, past the near one's (all round, if it is the only one).
+            let turns = {
+                let d = (b.angle(0.5) - a.angle(0.5)).rem_euclid(TAU);
+                if n == 1 || d < 1e-3 { a.angle(0.5) + TAU - b.angle(0.5) } else { a.angle(0.5) + d - b.angle(0.5) }
+            };
+            let angle_b = |rho: f32| b.angle(rho) + turns;
+            let span = |rho: f32| (angle_b(rho) - a.angle(rho)).max(0.0);
+            // How deep the stretch is, at its deepest (by a river it may be shallow on one side only).
+            let deep = (0..=8)
+                .map(|i| {
+                    let t = a.angle(0.5) + span(0.5) * i as f32 / 8.0;
+                    radius_at(&self.shape, t) - self.core_r(t)
+                })
+                .fold(0.0, f32::max);
+            if deep < 0.25 || span(0.5) < 0.02 {
+                continue;
+            }
+            // Its ring streets, each a little off its neighbors'.
+            let bands = (deep / rng.range(0.85, 1.25)).round().clamp(1.0, 4.0) as usize;
+            let mut rhos: Vec<f32> = (0..=bands)
+                .map(|k| {
+                    let f = k as f32 / bands as f32;
+                    if k == 0 || k == bands { f } else { f + rng.range(-0.2, 0.2) / bands as f32 }
+                })
+                .collect();
+            rhos.sort_by(f32::total_cmp);
+            let rings: Vec<f32> = (0..=bands)
+                .map(|k| match k {
+                    0 => RING,
+                    _ if k == bands => 0.0,
+                    _ => RING * rng.range(0.8, 1.15),
+                })
+                .collect();
+            for k in 0..bands {
+                let (r0, r1) = (rhos[k], rhos[k + 1]);
+                let rm = 0.5 * (r0 + r1);
+                // As wide as it is along its middle line (its arc, not the chord).
+                let wide = (0..8)
+                    .map(|i| {
+                        let (t0, t1) = (i as f32 / 8.0, (i + 1) as f32 / 8.0);
+                        let at = |t: f32| self.at(a.angle(rm) + t * span(rm), rm);
+                        length(sub(at(t1), at(t0)))
+                    })
+                    .sum::<f32>();
+                let strips = (wide / rng.range(0.32, 0.5)).round().max(1.0) as usize;
+                let mut ss: Vec<f32> = (0..=strips)
+                    .map(|i| {
+                        let f = i as f32 / strips as f32;
+                        if i == 0 || i == strips { f } else { f + rng.range(-0.2, 0.2) / strips as f32 }
+                    })
+                    .collect();
+                ss.sort_by(f32::total_cmp);
+                let lanes: Vec<f32> = (0..=strips)
+                    .map(|i| match i {
+                        0 => a.half,
+                        _ if i == strips => b.half,
+                        _ => LANE * rng.range(0.7, 1.2),
+                    })
+                    .collect();
+                let point = |s: f32, rho: f32| self.at(a.angle(rho) + s * span(rho), rho);
+                for i in 0..strips {
+                    let (s0, s1) = (ss[i], ss[i + 1]);
+                    let sm = 0.5 * (s0 + s1);
+                    let long = length(sub(point(sm, r1), point(sm, r0)));
+                    if long < 0.15 {
+                        continue;
+                    }
+                    let cells = (long / rng.range(0.45, 0.8)).round().max(1.0) as usize;
+                    let mut ts: Vec<f32> = (0..=cells)
+                        .map(|c| {
+                            let f = c as f32 / cells as f32;
+                            let f = if c == 0 || c == cells { f } else { f + rng.range(-0.22, 0.22) / cells as f32 };
+                            r0 + f * (r1 - r0)
+                        })
+                        .collect();
+                    ts.sort_by(f32::total_cmp);
+                    for c in 0..cells {
+                        let (t0, t1) = (ts[c], ts[c + 1]);
+                        // Along the block first: out from the inner end on its first lane's side.
+                        let quad = [point(s0, t0), point(s0, t1), point(s1, t1), point(s1, t0)];
+                        let inner = if c == 0 { rings[k] } else { LANE * rng.range(0.6, 1.0) };
+                        let outer = if c + 1 == cells { rings[k + 1] } else { LANE * rng.range(0.6, 1.0) };
+                        let by = [lanes[i], outer, lanes[i + 1], inner];
+                        // A little square where the ring street meets the street out to the gate.
+                        if i == 0 && c == 0 && a.half > MAIN && rng.chance(if k == 0 { 0.3 } else { 0.5 }) {
+                            squares.push((quad, by));
+                            continue;
+                        }
+                        blocks.push((quad, by));
+                    }
+                }
+            }
+        }
+        (blocks, squares)
+    }
+}
+
+/// A street of the old town from its Roman core out to a gate (Milan's corsi from the Duomo to the gates of the
+/// Navigli: Porta Romana, Ticinese, Vercellina, Comasina, Nuova, Orientale): from where the core's own street
+/// leaves it, at angle `from`, turning `by` on its way out, leaving the core and reaching the gate straight out.
+#[derive(Clone, Copy)]
+struct Spoke {
+    from: f32,
+    by: f32,
+    half: f32,
+    /// How far out (in `Wheel::at`'s measure) its gate is.
+    to: f32,
+}
+
+impl Spoke {
+    fn angle(&self, rho: f32) -> f32 {
+        let t = (rho / self.to).clamp(0.0, 1.0);
+        self.from + self.by * (0.4 * t + 0.6 * smoothstep(0.0, 1.0, t))
+    }
+}
+
+/// `line` (out from the town's heart) as a street of its old town: out from the heart along whichever of the grid's
+/// `arms` its way out is nearest, to the Roman core's edge, then out to its gate (`Spoke`), then on as it went
+/// (`None` if it does not leave the walls). Where the core reaches the walls on that side, round inside them as on
+/// the grid (`gridded`).
+fn spoked(wheel: &Wheel, arms: &[P2; 4], line: &Line) -> Option<(Line, Option<Spoke>)> {
+    let heart = wheel.heart;
+    // Where it leaves the walls for the last time (by a river the walls' line may come close in and out again).
+    let (a, x) = {
+        let mut last = None;
+        for k in 1..line.points.len() {
+            let (p, q) = (line.points[k - 1], line.points[k]);
+            let (dp, dq) = (within_ring(heart, &wheel.ring, p), within_ring(heart, &wheel.ring, q));
+            if dp >= 0.0 && dq < 0.0 {
+                let t = dp / (dp - dq);
+                last = Some((line.lengths[k - 1] + t * (line.lengths[k] - line.lengths[k - 1]), lerp(p, q, t)));
+            }
+            if length(sub(q, heart)) > 2.0 * radius_at(&wheel.ring, angle_of(heart, q)) + 1.0 {
+                break;
+            }
+        }
+        last?
+    };
+    let out = unit(sub(x, heart));
+    let arm = arms.iter().copied().max_by(|p, q| dot(*p, out).total_cmp(&dot(*q, out)))?;
+    let along = arm[1].atan2(arm[0]);
+    // It leaves the core some way round toward its gate, along the core's ring street (as Milan's corsi left the
+    // Roman town by its own gates, not all by one).
+    let from = along + 0.8 * between(along, angle_of(heart, x));
+    if wheel.thin(along) || wheel.thin(from) {
+        return gridded(heart, &wheel.ring, arms, line).map(|l| (l, None));
+    }
+    let to = {
+        let gate = angle_of(heart, x);
+        let (r0, r1) = (wheel.core_r(gate), length(sub(wheel.at(gate, 1.0), heart)));
+        (length(sub(x, heart)) - r0) / (r1 - r0)
+    };
+    if to < 0.15 {
+        return gridded(heart, &wheel.ring, arms, line).map(|l| (l, None));
+    }
+    let spoke = Spoke { from, by: between(from, angle_of(heart, x)), half: MAIN + 0.022, to };
+    let core = wheel.core_r(along);
+    let steps = (core / 0.08).ceil() as usize;
+    let mut points: Vec<P2> = (0..steps).map(|s| add(heart, mul(arm, core * s as f32 / steps as f32))).collect();
+    let round = between(along, from);
+    let steps = (round.abs() * core / 0.08).ceil() as usize;
+    points.extend((0..steps).map(|s| wheel.at(along + round * s as f32 / steps as f32, 0.0)));
+    let core = wheel.core_r(from);
+    let deep = length(sub(x, heart)) - core;
+    let steps = (deep / 0.08).ceil().max(2.0) as usize;
+    points.extend((0..=steps).map(|s| {
+        let rho = to * s as f32 / steps as f32;
+        wheel.at(spoke.angle(rho), rho)
+    }));
+    let k = line.lengths.partition_point(|l| *l <= a);
+    points.extend(line.points[k..].iter().copied());
+    Some((Line::new(points), Some(spoke)))
+}
+
+/// The parts of a block `quad` (its first side along it, its second across) where `ok` holds across it, each no
+/// shorter than a few houses; where none is, a single row of houses on either long side of it, as by the walls
+/// or the river.
+fn fitted(quad: &[P2; 4], ok: &dyn Fn(P2) -> bool) -> Vec<[P2; 4]> {
+    let at = |a: f32, b: f32| lerp(lerp(quad[0], quad[1], a), lerp(quad[3], quad[2], a), b);
+    let long = length(sub(quad[1], quad[0])).max(length(sub(quad[2], quad[3])));
+    let wide = length(sub(quad[3], quad[0])).max(length(sub(quad[2], quad[1])));
+    if long < 0.2 || wide < 0.05 {
+        return Vec::new();
+    }
+    let runs = |(b0, b1): (f32, f32)| -> Vec<[P2; 4]> {
+        let edge = (0.01 / wide).min(0.25 * (b1 - b0));
+        let fits = |a: f32| [b0 + edge, 0.5 * (b0 + b1), b1 - edge].iter().all(|b| ok(at(a, *b)));
+        let steps = (long / 0.02).round().max(1.0) as usize;
+        let mut out = Vec::new();
+        let mut run: Option<usize> = None;
+        for k in 0..=steps + 1 {
+            if k <= steps && fits(k as f32 / steps as f32) {
+                run.get_or_insert(k);
+            } else if let Some(from) = run.take() {
+                let (a0, a1) = (from as f32 / steps as f32, (k - 1) as f32 / steps as f32);
+                if (a1 - a0) * long >= 0.2 {
+                    out.push([at(a0, b0), at(a1, b0), at(a1, b1), at(a0, b1)]);
+                }
+            }
+        }
+        out
+    };
+    let whole = runs((0.0, 1.0));
+    if !whole.is_empty() || wide < 0.26 {
+        return whole;
+    }
+    let row = 0.12 / wide;
+    [(0.0, row), (1.0 - row, 1.0)].into_iter().flat_map(runs).collect()
 }
 
 /// A main road of the town: its way out from its heart (on along the network's road), how far of it the town draws,
@@ -1616,12 +1998,13 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
     let in_walls = |p: P2| circuits.iter().any(|c| within(c, p));
     let walls_ring = quarters[0].walls.clone();
 
-    // The town laid out in order on one grid (the user, 20 November, of towns laid in wedges about their hearts:
-    // "there is no order at all! The city settlements must be organized, there should be rows, blocks"; as the
-    // Roman grids still order Verona, Pavia, Turin, Piacenza and Florence's heart): along its bridge's road, square
-    // across its river, or else along its road to the greatest town it leads to; across the river the same grid
-    // goes on about the quarter there. Its main streets run out along the grid's lines through its heart (the
-    // cardo and the decumanus) and round inside its walls to their gates.
+    // The town laid out in order (the user, 20 November, of towns laid in wedges about their hearts: "there is no
+    // order at all! The city settlements must be organized, there should be rows, blocks"): its Roman core on a grid
+    // (as the Roman grids still order Verona, Pavia, Turin, Piacenza and Florence's heart) along its bridge's road,
+    // square across its river, or else along its road to the greatest town it leads to; across the river the same
+    // grid goes on about the quarter there. Its main streets run out along the grid's lines through its heart (the
+    // cardo and the decumanus) to the core's edge, then out to their gates (`spoked`); where the core reaches the
+    // walls, round inside them (`gridded`).
     let axis = match (bridge_main, river_way) {
         (Some(_), Some((_, d))) => d,
         _ => mains
@@ -1633,13 +2016,35 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             .map_or([1.0, 0.0], |m| unit(sub(m.line.at(0.8).0, heart))),
     };
     let arms = [axis, turn(axis), mul(axis, -1.0), mul(turn(axis), -1.0)];
+    let inner = |q: &Quarter| q.walls.iter().map(|r| r - 0.1).collect::<Vec<f32>>();
+    // Its Roman core about its heart (nearly every seat of Italy's north and middle was a Roman town on its grid),
+    // some 700 m a side as Mediolanum's, Turin's and Pavia's were: in a lesser town all its walls hold, in Milan a
+    // third of the way out, in Florence less.
+    let half = {
+        // Room in it about the heart's square for the palace and the cathedral facing it.
+        let room = if size > 5.5 { 0.21 + 0.012 * size + 0.62 + RING + MAIN + 0.05 } else { 0.0 };
+        // A lesser town of 1490 had hardly outgrown its Roman grid (Turin, Pavia, Piacenza, Verona in the Adige's
+        // bend): its core nearly all its walls hold; only a great city spread far past it (Milan, Florence, Bologna).
+        let share = 0.62 + (0.36 - 0.62) * smoothstep(1.9, 2.8, walled);
+        let h = rng.range(0.68, 0.82).max(share * walled).max(room);
+        (h, h * rng.range(0.78, 0.95))
+    };
+    let centre = match river_way {
+        Some((reach, d)) => {
+            let out = Wheel::reach(half, axis, d);
+            sub(heart, mul(d, (out - (reach - 0.1)).clamp(0.0, out - 0.2)))
+        }
+        None => heart,
+    };
+    let wheel =
+        Wheel { heart, centre, axis, half, ring: inner(&quarters[0]), shape: smoothed(&inner(&quarters[0]), 12) };
+    let mut spokes: Vec<Spoke> = Vec::new();
     if !small {
-        let inner = |q: &Quarter| q.walls.iter().map(|r| r - 0.1).collect::<Vec<f32>>();
-        let ring0 = inner(&quarters[0]);
         for m in &mut mains {
-            if let Some(line) = gridded(heart, &ring0, &arms, &m.line) {
+            if let Some((line, spoke)) = spoked(&wheel, &arms, &m.line) {
                 m.own = (m.own - (m.line.length() - line.length())).max(0.0);
                 m.line = line;
+                spokes.extend(spoke);
             }
         }
         for q in &quarters[1..] {
@@ -1661,9 +2066,22 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             }
         }
     }
+    // Its streets bend a little within its walls, and its blocks with them (`Bend`).
+    let bend = Bend {
+        rings: if small { Vec::new() } else { quarters.iter().map(|q| (q.heart, q.walls.clone())).collect() },
+        seed: site.seed ^ 0x2b3c,
+        by: 0.055,
+    };
     // Every road square over its river, to its bridge.
     for m in &mut mains {
-        let line = Line::new(squared(ground, &m.line.points));
+        let mut points: Vec<P2> = Vec::with_capacity(m.line.points.len());
+        for pair in m.line.points.windows(2) {
+            let bent = bend.at(pair[0]) != pair[0] || bend.at(pair[1]) != pair[1];
+            let steps = if bent { (length(sub(pair[1], pair[0])) / 0.08).ceil().max(1.0) as usize } else { 1 };
+            points.extend((0..steps).map(|s| bend.at(lerp(pair[0], pair[1], s as f32 / steps as f32))));
+        }
+        points.extend(m.line.points.last().map(|p| bend.at(*p)));
+        let line = Line::new(squared(ground, &points));
         m.own = (m.own - (m.line.length() - line.length())).max(0.0);
         m.line = line;
     }
@@ -1702,22 +2120,34 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             })
             .collect()
     } else {
-        framed(heart, axis, side, (-half_long, half_long), (-half_wide, half_wide)).to_vec()
+        bend.quad(&framed(heart, axis, side, (-half_long, half_long), (-half_wide, half_wide))).to_vec()
     };
     let squares: Vec<Vec<P2>> = quarters[1..]
         .iter()
         .map(|q| {
-            framed(q.heart, axis, side, (-0.75 * half_long, 0.75 * half_long), (-0.75 * half_wide, 0.75 * half_wide))
-                .to_vec()
+            bend.quad(&framed(
+                q.heart,
+                axis,
+                side,
+                (-0.75 * half_long, 0.75 * half_long),
+                (-0.75 * half_wide, 0.75 * half_wide),
+            ))
+            .to_vec()
         })
         .collect();
 
-    // The town's one grid, its streets through every quarter's heart, out over all its walls hold.
+    // The core's grid, its streets through every quarter's heart (laid out over all its walls hold, used where the
+    // core and the quarters across the river are).
     let grid = {
         let hearts: Vec<P2> = quarters.iter().map(|q| q.heart).collect();
         let reach = circuits.iter().flatten().map(|p| length(sub(*p, heart))).fold(0.0, f32::max) + 0.3;
         Grid::new(heart, axis, &hearts, reach, &mut rng)
     };
+    // Where the grid runs (before its streets' bend): the Roman core, and what the walls hold beyond the old town's
+    // own walls' line (the quarters across the river, laid square to it as Florence's Oltrarno was).
+    let on_grid = |p: P2| wheel.on_grid(p) || quarters[0].outside(p) > 0.0;
+    let on_grid_cell =
+        |m: P2| wheel.in_core(m, -0.12) || wheel.thin(angle_of(heart, m)) || quarters[0].outside(m) > 0.0;
     // Within the walls, by `by` at least.
     let inside_by = |p: P2, by: f32| {
         circuits.iter().any(|c| {
@@ -1827,30 +2257,116 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         };
         for (kind, at, sizes) in wants.iter().copied().filter(|w| !small && !matches!(w.1, Where::Walls)) {
             let mut best: Option<(f32, [P2; 4], P2, P2)> = None;
-            for facing in arms {
-                for (rect, front) in grid.spans(facing, sizes) {
-                    let c = middle(&rect);
-                    let jitter = 0.08 * hash((c[0] * 9.0) as i32, (c[1] * 9.0) as i32, site.seed ^ kind as u32);
-                    let apart = precincts.iter().map(|o| length(sub(middle(&o.outline), c))).fold(2.0, f32::min);
-                    let score = match at {
-                        Where::Square => {
-                            if dot(facing, sub(front, heart)) <= 0.0 {
-                                continue;
+            // The palace and the cathedral on the heart's square, in the Roman core about it, or where the core has
+            // no room for them (by a river), on the grid on the heart's own bank.
+            // (As a last resort, wherever the grid has room for them, as before the core was.)
+            for wider in 0..3 {
+                if best.is_some() || (wider > 0 && !matches!(at, Where::Square)) {
+                    break;
+                }
+                // On the grid's cells where the grid runs (the Roman core, the quarters across the river), its front on
+                // one of the grid's streets; or out among the streets to the gates, its front toward the heart.
+                let mut candidates: Vec<([P2; 4], P2, P2)> = Vec::new();
+                for facing in arms {
+                    for (rect, front) in grid.spans(facing, sizes) {
+                        let here = match at {
+                            Where::Square if wider == 2 => true,
+                            Where::Square if wider == 1 => {
+                                quarters[0].outside(front) < 0.0 && quarters[0].outside(middle(&rect)) < 0.0
                             }
-                            away(&edge.points, front)
+                            Where::Square => wheel.in_core(front, 0.0) && wheel.in_core(middle(&rect), 0.0),
+                            _ => rect.iter().chain([middle(&rect)].iter()).all(|p| on_grid(*p)),
+                        };
+                        if here {
+                            candidates.push((bend.quad(&rect), bend.at(front), facing));
                         }
-                        Where::Ring(f) => {
-                            (length(sub(c, heart)) / radius_at(&walls_ring, angle_of(heart, c)).max(0.2) - f).abs()
+                    }
+                }
+                if let Where::Ring(f) = at {
+                    for k in 0..72 {
+                        let a = TAU * k as f32 / 72.0;
+                        let d = [a.cos(), a.sin()];
+                        for f in [f - 0.1, f, f + 0.08] {
+                            let front = add(heart, mul(d, f * radius_at(&walls_ring, a)));
+                            let rect = grown(&Precinct::new(kind, front, d, sizes).outline, 0.05);
+                            if rect.iter().all(|p| wheel.on_wheel(*p)) {
+                                candidates.push((bend.quad(&rect), bend.at(front), d));
+                            }
                         }
-                        Where::Across(i, f) => {
-                            let q = &quarters[i];
-                            (length(sub(c, q.heart)) / radius_at(&q.walls, angle_of(q.heart, c)).max(0.2) - f).abs()
+                    }
+                }
+                {
+                    for (rect, front, facing) in candidates {
+                        let c = middle(&rect);
+                        let jitter = 0.08 * hash((c[0] * 9.0) as i32, (c[1] * 9.0) as i32, site.seed ^ kind as u32);
+                        let apart = precincts.iter().map(|o| length(sub(middle(&o.outline), c))).fold(2.0, f32::min);
+                        let score = match at {
+                            Where::Square => {
+                                if dot(facing, sub(front, heart)) <= 0.0 {
+                                    continue;
+                                }
+                                away(&edge.points, front)
+                            }
+                            Where::Ring(f) => {
+                                (length(sub(c, heart)) / radius_at(&walls_ring, angle_of(heart, c)).max(0.2) - f).abs()
+                            }
+                            Where::Across(i, f) => {
+                                let q = &quarters[i];
+                                (length(sub(c, q.heart)) / radius_at(&q.walls, angle_of(q.heart, c)).max(0.2) - f).abs()
+                            }
+                            Where::Walls => continue,
+                        } + jitter
+                            - 0.1 * apart;
+                        if best.as_ref().is_none_or(|b| score < b.0) && span_fits(&rect, &yards) {
+                            best = Some((score, rect, front, facing));
                         }
-                        Where::Walls => continue,
-                    } + jitter
-                        - 0.1 * apart;
-                    if best.as_ref().is_none_or(|b| score < b.0) && span_fits(&rect, &yards) {
-                        best = Some((score, rect, front, facing));
+                    }
+                }
+            }
+            // The palace and the cathedral are never left out (a town of their rank had them): where neither the
+            // core nor the grid has room (a river hems the old town in at its heart, as at Asti), the nearest open
+            // ground of the old town on the seat's bank that holds one, clear of the main streets and the squares,
+            // whatever blocks stood there giving way to it (they are laid after).
+            if best.is_none() && matches!(at, Where::Square) {
+                let near_streets = Near::new(&streets_in);
+                let probes = |rect: &[P2; 4]| -> Vec<P2> {
+                    (0..=4)
+                        .flat_map(|i| (0..=4).map(move |j| (i, j)))
+                        .map(|(i, j)| {
+                            let (a, b) = (i as f32 / 4.0, j as f32 / 4.0);
+                            lerp(lerp(rect[0], rect[1], a), lerp(rect[3], rect[2], a), b)
+                        })
+                        .collect()
+                };
+                let open = |rect: &[P2; 4], by: f32, yards: &[[P2; 4]]| {
+                    probes(rect).iter().all(|p| {
+                        quarters[0].outside(*p) < -by
+                            && inside_by(*p, by)
+                            && ground.buildable(land, *p, 0.12)
+                            && near_streets.away(*p) > MAIN
+                    }) && streets_in.iter().all(|m| m.iter().all(|q| !within(rect, *q)))
+                        && !overlap(rect, &square)
+                        && squares.iter().all(|q| !overlap(rect, q))
+                        && yards.iter().all(|y| !overlap(y, rect))
+                };
+                let reach = walls_ring.iter().fold(0.0, |a: f32, b| a.max(*b));
+                'find: for by in [0.08, 0.02] {
+                    for ring in 0..=((reach / 0.06) as usize) {
+                        let r = 0.06 * ring as f32;
+                        let n = (TAU * r / 0.06).ceil().max(1.0) as usize;
+                        for k in 0..n {
+                            let a = TAU * (k as f32 + 0.5 * (ring % 2) as f32) / n as f32;
+                            let d = [a.cos(), a.sin()];
+                            let front = add(heart, mul(d, r));
+                            // Square to the town's grid, its front toward the heart.
+                            for facing in arms.iter().copied().filter(|f| r < 1e-3 || dot(*f, d) > 0.3) {
+                                let rect = Precinct::new(kind, front, facing, sizes).outline;
+                                if open(&rect, by, &yards) {
+                                    best = Some((0.0, rect, front, facing));
+                                    break 'find;
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -1924,10 +2440,13 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             }
         }
     }
-    // Its blocks on the grid (`Grid::blocks`) in all its walls hold, clear of its squares, its main streets, its
-    // great buildings' grounds and the river.
+    // Its blocks (on the core's grid, `Grid::blocks`, and beyond it, `Wheel::cells`) in all its walls hold, clear of
+    // its squares, its main streets, its great buildings' grounds and the river.
     let mut plots: Vec<Plot> = Vec::new();
+    // Little squares where a ring street meets a street out to a gate.
+    let mut piazzas: Vec<[P2; 4]> = Vec::new();
     if !small {
+        let near_streets = Near::new(&streets_in);
         let off_square = |sq: &[P2], p: P2| {
             let ring: Vec<P2> = sq.iter().chain(sq.first()).copied().collect();
             !within(sq, p) && away(&ring, p) > 2.0 * LANE
@@ -1937,7 +2456,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                 && ground.buildable(land, p, 0.12)
                 && off_square(&square, p)
                 && squares.iter().all(|q| off_square(q, p))
-                && streets_in.iter().all(|m| away(m, p) > MAIN + 0.01)
+                && near_streets.away(p) > MAIN + 0.01
                 && yards.iter().all(|y| !within(&grown(y, LANE), p))
         };
         let heart_of = |p: P2| {
@@ -1950,7 +2469,50 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                 })
                 .fold(0.0, f32::max)
         };
-        grid.blocks(&ok, &heart_of, &mut plots);
+        // The core's blocks on its grid, and beyond it the old town's between its streets out to the gates; each laid
+        // out, then bent with its streets.
+        let mut quads: Vec<[P2; 4]> = Vec::new();
+        // A cell of the core's grid is kept whole where its middle is in the core (its blocks along the core's edge
+        // reach a little past it, as blocks do past an old wall's line; the streets beyond keep off them).
+        grid.blocks(&on_grid_cell, &|p: P2| ok(bend.at(p)), &mut quads);
+        let near_grid = Near::new(&quads.iter().map(|q| vec![q[0], q[1], q[2], q[3], q[0]]).collect::<Vec<_>>());
+        let gridded_blocks = quads.clone();
+        let (cells, little) = wheel.cells(&spokes, &mut rng);
+        let ok_wheel = |p: P2| {
+            let d = near_grid.away(p);
+            wheel.on_wheel(p)
+                && d > 2.0 * RING
+                && (d >= Near::CELL || !gridded_blocks.iter().any(|q| within(q, p)))
+                && ok(bend.at(p))
+        };
+        for (cell, by) in &cells {
+            if let Some(q) = inset(cell, *by) {
+                quads.extend(fitted(&q, &ok_wheel));
+            }
+        }
+        // What neither left (where a river hems the old town in and its streets out to the gates find no room, by
+        // the core's edge) is built on the core's grid, as the blocks there were laid against the old ones.
+        {
+            let mut taken: Vec<[P2; 4]> = quads.clone();
+            taken.extend(little.iter().filter_map(|(cell, by)| inset(cell, *by)));
+            let near = Near::new(&taken.iter().map(|q| vec![q[0], q[1], q[2], q[3], q[0]]).collect::<Vec<_>>());
+            let free = |p: P2| {
+                let d = near.away(p);
+                d > 2.0 * LANE && (d >= Near::CELL || !taken.iter().any(|q| within(q, p))) && ok(bend.at(p))
+            };
+            grid.blocks(&|m: P2| !on_grid_cell(m), &free, &mut quads);
+        }
+        for (cell, by) in &little {
+            if let Some(q) = inset(cell, *by)
+                && q.iter().chain([middle(&q)].iter()).all(|p| ok_wheel(*p))
+            {
+                piazzas.push(bend.quad(&q));
+            }
+        }
+        plots.extend(quads.iter().map(|q| {
+            let quad = bend.quad(q);
+            Plot { quad, heart: heart_of(middle(&quad)) }
+        }));
     }
     plots.retain(|p| p.quad.iter().all(|c| in_walls(*c)));
 
@@ -2062,6 +2624,10 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                 soil.lay(yard, &[[1.0, 0.0]], rgb(0.77, 0.67, 0.52), PAVED);
             }
         }
+        for piazza in &piazzas {
+            let tone = shade(rgb(0.77, 0.67, 0.51), 0.95 + 0.08 * hash((piazza[0][0] * 40.0) as i32, 3, site.seed));
+            soil.lay(piazza, &[[1.0, 0.0]], tone, PAVED);
+        }
         for paved in std::iter::once(&square).chain(&squares) {
             let fan: Vec<P2> =
                 std::iter::once(middle(paved)).chain(paved.iter().copied()).chain(paved.first().copied()).collect();
@@ -2092,6 +2658,15 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         for _ in 0..stalls {
             let at = lerp(c, rng.pick(&square), rng.range(0.25, 0.75));
             if streets_in.iter().all(|m| away(m, at) > MAIN + 0.02) && length(sub(at, c)) > 0.05 {
+                stall(&mut standing, at, unit(sub(at, c)), &mut rng);
+            }
+        }
+        // The little squares at the crossings, each with its well, a stall or two.
+        for piazza in &piazzas {
+            let c = middle(piazza);
+            well(&mut standing, c);
+            if rng.chance(0.5) {
+                let at = lerp(c, piazza[(rng.unit() * 4.0) as usize % 4], 0.55);
                 stall(&mut standing, at, unit(sub(at, c)), &mut rng);
             }
         }
@@ -2139,6 +2714,8 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
     for lane in &lanes_in {
         lay_road(&mut soil, lane, 0.016, rgb(0.64, 0.56, 0.43), |_| 1.0);
     }
+    #[cfg(test)]
+    BUILT.with(|b| *b.borrow_mut() = precincts.iter().map(|p| p.kind).collect());
     for (kind, precinct) in precincts.iter().map(|p| (p.kind, p)) {
         let town = Town {
             frame: &precinct.frame,
