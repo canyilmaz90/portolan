@@ -2323,6 +2323,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
     let grown_field = lie.spread(&inside_cells, 0.33);
     let suburb = |p: P2| 1.0 - smoothstep(0.0, spread.max(0.05), lie.at(&grown_field, p));
     let mut taken = Taken::new(heart, extent);
+    let mut streams: Vec<Vec<(P2, f32)>> = Vec::new();
     {
         for q in &quarters {
             let edge: Vec<P2> = (0..Rays::COUNT).map(|k| q.wall_point(k, 0.08)).collect();
@@ -2336,6 +2337,49 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         }
         for m in &mains {
             taken.claim_line(&m.line.points, MAIN);
+        }
+        // A great inland city's radial Navigli canals feeding its moat (Milan's Naviglio Grande and Martesana).
+        if great {
+            let mut angles: Vec<f32> = mains.iter().map(|m| angle_of(heart, m.line.at(1.2).0)).collect();
+            angles.sort_by(f32::total_cmp);
+            let mut gaps: Vec<(f32, f32)> = (0..angles.len())
+                .map(|i| {
+                    let a = angles[i];
+                    let b = if i + 1 < angles.len() { angles[i + 1] } else { angles[0] + TAU };
+                    (b - a, a + 0.5 * (b - a))
+                })
+                .filter(|(g, _)| *g > 0.55)
+                .collect();
+            gaps.sort_by(|a, b| b.0.total_cmp(&a.0));
+            for (_, theta) in gaps.into_iter().take(2) {
+                let k = ((theta.rem_euclid(TAU) / TAU * Rays::COUNT as f32).round() as usize) % Rays::COUNT;
+                let dir = [theta.cos(), theta.sin()];
+                let side = turn(dir);
+                let moat_pt = quarters[0].wall_point(k, 0.15);
+                let mut canal: Vec<(P2, f32)> = Vec::new();
+                let mut cur = moat_pt;
+                for s in 0..36 {
+                    let wobble = 0.06 * (smooth2(cur[0] * 0.9, cur[1] * 0.9, site.seed ^ (s as u32)) - 0.5);
+                    let next =
+                        if s == 0 { cur } else { add(moat_pt, add(mul(dir, s as f32 * 0.16), mul(side, wobble))) };
+                    if s > 2
+                        && (!ground.buildable(land, next, 0.2)
+                            || mains.iter().any(|m| away(&m.line.points, next) < 0.28))
+                    {
+                        break;
+                    }
+                    canal.push((next, 0.036));
+                    cur = next;
+                    if length(sub(cur, heart)) > extent - 0.4 {
+                        break;
+                    }
+                }
+                if canal.len() >= 8 {
+                    lay_stream(&mut soil, &canal, false);
+                    taken.claim_line(&canal.iter().map(|(p, _)| *p).collect::<Vec<_>>(), 0.08);
+                    streams.push(canal);
+                }
+            }
         }
     }
     let fits = |p: P2| {
@@ -2482,10 +2526,13 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
     // Each village on its street, its lane found over the land to its road; then lanes between the villages and to
     // the roads about them.
     for (v, way, q) in &villages {
-        village(&mut standing, &mut soil, &mut ways, ground, land, *v, *way, &mut rng);
+        village(&mut standing, &mut soil, &mut ways, ground, land, *v, *way, style, &mut streams, &mut rng);
         let from = sub(*v, mul(*way, 0.42));
         let line = lane(from, *q).unwrap_or_else(|| vec![from, *q]);
         ways.lay(ground, &line, VICINALE);
+    }
+    for s in &streams {
+        taken.claim_line(&s.iter().map(|(p, _)| *p).collect::<Vec<_>>(), 0.05);
     }
     cross_lanes(&mut ways, ground, &villages, &mut lane);
     for k in own_ways..ways.list.len() {
@@ -2528,6 +2575,36 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             avenue(&mut standing, avenue_line[0], avenue_line[1], &mut rng);
             ways.lay(ground, &avenue_line, CARRAIA);
             estates.push((at, foot, avenue_line, big));
+        }
+    }
+    // Downhill valley streams where no river or Naviglio runs near the town.
+    if !has_windmills(style) && !great && !has_wet_river(ground, heart, walled + 2.0) {
+        let mut avoid_roads: Vec<Vec<P2>> = mains.iter().map(|m| m.line.points.clone()).collect();
+        avoid_roads.extend(ways.list.iter().map(|w| w.line.clone()));
+        let at_villages: Vec<P2> = villages.iter().map(|(v, _, _)| *v).collect();
+        let want_streams = if size > 7.0 { 2 } else { 1 };
+        let mut heads: Vec<P2> = Vec::new();
+        for k in 0..24 {
+            if heads.len() >= want_streams {
+                break;
+            }
+            let r_idx = (k * Rays::COUNT / 24) % Rays::COUNT;
+            let p = quarters[0].wall_point(r_idx, rng.range(0.5, 1.1));
+            if outside(p) < 0.4
+                || taken.taken(p)
+                || heads.iter().any(|h| length(sub(*h, p)) < 1.8)
+                || streams.iter().any(|st| away(&st.iter().map(|(q, _)| *q).collect::<Vec<_>>(), p) < 1.2)
+            {
+                continue;
+            }
+            if let Some(stream) =
+                trace_stream(ground, land, p, &avoid_roads, &at_villages, heart, extent - 0.3, site.seed ^ (k as u32))
+            {
+                lay_stream(&mut soil, &stream, true);
+                taken.claim_line(&stream.iter().map(|(q, _)| *q).collect::<Vec<_>>(), 0.05);
+                heads.push(p);
+                streams.push(stream);
+            }
         }
     }
 
@@ -2617,28 +2694,101 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         }
     }
 
-    // A mill or two on the rises.
-    let mut mills: Vec<P2> = Vec::new();
-    for _ in 0..120 {
-        if mills.len() > (size / 8.0) as usize {
-            break;
-        }
-        let q = &quarters[(rng.unit() * quarters.len() as f32) as usize % quarters.len()];
-        let k = (rng.unit() * Rays::COUNT as f32) as usize % Rays::COUNT;
-        let p = q.wall_point(k, rng.range(0.6 + 2.0 * spread, 2.0 + 3.0 * spread));
-        let around =
-            [[0.3, 0.0], [-0.3, 0.0], [0.0, 0.3], [0.0, -0.3]].iter().map(|o| ground.metres(add(p, *o))).sum::<f32>()
+    // Mills: windmills only where attested; in Italy, watermills on rivers, streams and the Navigli, and floating
+    // mills on the Po, Adige and Tiber.
+    if has_windmills(style) {
+        let mut mills: Vec<P2> = Vec::new();
+        for _ in 0..120 {
+            if mills.len() > (size / 8.0) as usize {
+                break;
+            }
+            let q = &quarters[(rng.unit() * quarters.len() as f32) as usize % quarters.len()];
+            let k = (rng.unit() * Rays::COUNT as f32) as usize % Rays::COUNT;
+            let p = q.wall_point(k, rng.range(0.6 + 2.0 * spread, 2.0 + 3.0 * spread));
+            let around = [[0.3, 0.0], [-0.3, 0.0], [0.0, 0.3], [0.0, -0.3]]
+                .iter()
+                .map(|o| ground.metres(add(p, *o)))
+                .sum::<f32>()
                 / 4.0;
-        if !taken.taken(p)
-            && ground.buildable(land, p, 0.2)
-            && ground.metres(p) >= around
-            && mills.iter().all(|m| length(sub(*m, p)) > 0.6)
-            && villages.iter().all(|(v, _, _)| length(sub(*v, p)) > 0.7)
-            && mains.iter().all(|m| away(&m.line.points, p) > 0.1)
-        {
-            mills.push(p);
-            taken.claim(&ngon(p, 0.07, 8, 0.0));
-            windmill(&mut standing, p, unit([rng.range(-1.0, 1.0), rng.range(-1.0, 1.0)]));
+            if !taken.taken(p)
+                && ground.buildable(land, p, 0.2)
+                && ground.metres(p) >= around
+                && mills.iter().all(|m| length(sub(*m, p)) > 0.6)
+                && villages.iter().all(|(v, _, _)| length(sub(*v, p)) > 0.7)
+                && mains.iter().all(|m| away(&m.line.points, p) > 0.1)
+            {
+                mills.push(p);
+                taken.claim(&ngon(p, 0.07, 8, 0.0));
+                windmill(&mut standing, p, unit([rng.range(-1.0, 1.0), rng.range(-1.0, 1.0)]));
+            }
+        }
+    } else {
+        let want = (1 + (size / 5.5) as usize).clamp(1, 3);
+        let at_villages: Vec<P2> = villages.iter().map(|(v, _, _)| *v).collect();
+        let mut avoid_pts: Vec<P2> = gates.iter().map(|(g, _)| *g).collect();
+        avoid_pts.extend(at_villages.iter().copied());
+        let mut avoid_lines: Vec<Vec<P2>> = mains.iter().map(|m| m.line.points.clone()).collect();
+        avoid_lines.extend(circuits.iter().cloned());
+        avoid_lines.extend(ways.list.iter().map(|w| w.line.clone()));
+        let placed = river_mills(
+            &mut standing,
+            &mut soil,
+            &mut taken,
+            ground,
+            land,
+            (heart, walled + 2.5, style),
+            &avoid_pts,
+            &avoid_lines,
+            want,
+            &mut rng,
+        );
+        if great {
+            // Watermills along Milan's circular Naviglio moat and its feeding canals.
+            let mut moat_mills: Vec<P2> = Vec::new();
+            for step in (0..Rays::COUNT).step_by(6) {
+                if moat_mills.len() >= 2 {
+                    break;
+                }
+                let q = &quarters[0];
+                let moat_pt = q.wall_point(step, 0.15);
+                let mill_at = q.wall_point(step, 0.215);
+                let toward_water = unit(sub(moat_pt, mill_at));
+                let foot = framed(mill_at, turn(toward_water), toward_water, (-0.08, 0.08), (-0.1, -0.004));
+                let dry_ok = foot.iter().all(|p| ground.buildable(land, *p, 0.14) && ground.grade(*p) < 750.0);
+                let clear = avoid_pts.iter().all(|g| length(sub(*g, mill_at)) > 0.4)
+                    && mains.iter().all(|m| away(&m.line.points, mill_at) > 0.22)
+                    && moat_mills.iter().all(|m| length(sub(*m, mill_at)) > 1.2);
+                if dry_ok && clear && taken.free(&foot) {
+                    taken.claim(&foot);
+                    watermill(&mut standing, &mut soil, mill_at, toward_water, style, &mut rng);
+                    moat_mills.push(mill_at);
+                }
+            }
+            stream_mills(
+                &mut standing,
+                &mut soil,
+                &mut taken,
+                ground,
+                land,
+                (style, 2),
+                &streams,
+                &avoid_lines,
+                &avoid_pts,
+                &mut rng,
+            );
+        } else if placed == 0 {
+            stream_mills(
+                &mut standing,
+                &mut soil,
+                &mut taken,
+                ground,
+                land,
+                (style, want.min(2)),
+                &streams,
+                &avoid_lines,
+                &avoid_pts,
+                &mut rng,
+            );
         }
     }
 
@@ -2668,6 +2818,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             open: &open,
             taken: Some(&taken),
             villages: &at_villages,
+            streams: &streams,
         };
         for track in country::lay(&country, &ways.list, &mut fields, &mut standing) {
             ways.lay_as_is(track.line, track.rank);
@@ -2706,6 +2857,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             }
         }
         bridges(&mut standing, ground, &crossings, (heart, extent), (stuff.bridges(), tiles), &mut built);
+        stream_bridges(&mut standing, ground, &ways.list, &streams, (stuff.bridges(), tiles));
     }
 
     // By the sea or a lake, a small port's boats drawn up on the beach before it, a timber jetty or two out from

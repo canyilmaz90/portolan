@@ -425,14 +425,22 @@ impl Ground<'_> {
         ]
     }
 
+    /// Latitude and longitude in degrees at `p` (Miller's projection).
+    pub(crate) fn lat_lon(&self, p: [f32; 2]) -> (f32, f32) {
+        let r = self.real(p);
+        let top = 1.25 * (PI / 4.0 + 0.4 * 84f32.to_radians()).tan().ln();
+        let y = top - r[1] / (self.width as f32 / TAU);
+        let lat = (2.5 * (0.8 * y).exp().atan() - 0.625 * PI).to_degrees();
+        let lon = r[0] / self.width as f32 * 360.0 - 180.0;
+        (lat, lon)
+    }
+
     /// Metres on the ground one unit of the layout spans at `p` (east to west at its latitude: the map is Miller's,
     /// its x the longitude). Read where the way goes, not at the anchor: the network's layout is anchored at the
     /// map's corner, at 84 degrees north, where a unit spans a seventh of what it does over Italy.
     pub(crate) fn metres_a_unit(&self, p: [f32; 2]) -> f32 {
-        let top = 1.25 * (PI / 4.0 + 0.4 * 84f32.to_radians()).tan().ln();
-        let y = top - self.real(p)[1] / (self.width as f32 / TAU);
-        let latitude = 2.5 * (0.8 * y).exp().atan() - 0.625 * PI;
-        40_075_000.0 / self.width as f32 * latitude.cos() * self.scale
+        let (lat, _) = self.lat_lon(p);
+        40_075_000.0 / self.width as f32 * lat.to_radians().cos() * self.scale
     }
 
     fn metres(&self, p: [f32; 2]) -> f32 {
@@ -3123,6 +3131,21 @@ fn gatehouse(out: &mut Geometry, p: P2, q: P2, tall: f32, stone: Rgb, tiles: Opt
     }
 }
 
+/// Whether windmills are attested for a region's countryside (the Low Countries, England, the Aegean, Portugal;
+/// not Italy, where milling was by water).
+pub(crate) fn has_windmills(style: u8) -> bool {
+    !matches!(style, LIGURIAN | LOMBARD | TUSCAN | ROMAN | SOUTHERN | VENETIAN | 0)
+}
+
+/// Whether a river at `p` in `style` carried floating mills (*mulini natanti*): the Po and its major plain
+/// tributaries, the Adige (including Verona's), and the Tiber at Rome, away from sea mouths and small Romagna/Marche
+/// coastal rivers.
+fn uses_floating_mills(ground: &Ground, p: P2, style: u8) -> bool {
+    let (lat, lon) = ground.lat_lon(p);
+    let plain = style == LOMBARD && (ground.width < 1024 || lat >= 44.45 || lon < 12.0);
+    ground.shore(p) > 0.35 && (plain || style == ROMAN || style == VENETIAN)
+}
+
 /// A windmill: a white tower under a cap, its four sails toward `way`.
 fn windmill(out: &mut Geometry, at: P2, way: P2) {
     let white = rgb(0.87, 0.81, 0.68);
@@ -3147,6 +3170,477 @@ fn windmill(out: &mut Geometry, at: P2, way: P2) {
             PLAIN,
         );
     }
+}
+
+/// A vertical timber waterwheel centered at `center` (`hy` above `foot`): its axle along `axis`, its rim and
+/// paddles turning in the plane of `flow` so they read cleanly from above and tilted. No vertex lies at `y <= 0`,
+/// keeping the shader from pulling paddles down into the riverbed.
+#[allow(clippy::too_many_arguments)]
+fn waterwheel(out: &mut Geometry, foot: P2, center: P2, axis: P2, flow: P2, radius: f32, width: f32, hy: f32) {
+    let (axis, flow) = (unit(axis), unit(flow));
+    let wood = rgb(0.28, 0.2, 0.13);
+    let dark = rgb(0.2, 0.14, 0.09);
+    let mut beam = |a: P2, b: P2, y0: f32, y1: f32, half_t: f32, color: Rgb| {
+        let (y0, y1) = (y0.max(0.003), y1.max(0.004));
+        let across = mul(unit(turn(sub(b, a))), half_t);
+        let quad = [sub(a, across), sub(b, across), add(b, across), add(a, across)];
+        out.walls(foot, &quad, y0, y1, color, WOOD, (BAY, STOREY, 0.0), 0.85);
+        out.top(foot, &quad, y1, color, WOOD);
+    };
+    // Timber axle across the wheel.
+    beam(
+        sub(center, mul(axis, width * 0.85)),
+        add(center, mul(axis, width * 0.75)),
+        hy - 0.0045,
+        hy + 0.0045,
+        0.004,
+        dark,
+    );
+    // Two parallel octagonal rims and four diametric spokes.
+    let sides = 8;
+    for hand in [-1.0f32, 1.0] {
+        let c = add(center, mul(axis, hand * width * 0.42));
+        for k in 0..sides {
+            let (a0, a1) = (TAU * k as f32 / sides as f32, TAU * (k + 1) as f32 / sides as f32);
+            let p0 = add(c, mul(flow, radius * 0.85 * a0.cos()));
+            let p1 = add(c, mul(flow, radius * 0.85 * a1.cos()));
+            let y0 = (hy + radius * 0.85 * a0.sin()).max(0.003);
+            let y1 = (hy + radius * 0.85 * a1.sin()).max(0.003);
+            let (lo, hi) = if y0 <= y1 { (y0, y1 + 0.004) } else { (y1, y0 + 0.004) };
+            beam(p0, p1, lo, hi, 0.003, wood);
+        }
+        for k in 0..4 {
+            let a = PI * k as f32 / 4.0;
+            let (ca, sa) = (a.cos(), a.sin());
+            let p0 = sub(c, mul(flow, radius * 0.82 * ca));
+            let p1 = add(c, mul(flow, radius * 0.82 * ca));
+            let y0 = (hy - radius * 0.82 * sa).max(0.003);
+            let y1 = (hy + radius * 0.82 * sa).max(0.003);
+            beam(p0, p1, y0.min(y1), y0.max(y1) + 0.003, 0.0024, dark);
+        }
+    }
+    // Eight radial paddles spanning the wheel.
+    for k in 0..8 {
+        let a = TAU * k as f32 / 8.0 + 0.2;
+        let (ca, sa) = (a.cos(), a.sin());
+        let (r0, r1) = (radius * 0.72, radius * 1.08);
+        let p0 = add(center, mul(flow, r0 * ca));
+        let p1 = add(center, mul(flow, r1 * ca));
+        let y0 = (hy + r0 * sa).max(0.003);
+        let y1 = (hy + r1 * sa).max(0.003);
+        let (lo, hi) = (y0.min(y1), (y0.max(y1) + 0.0045).max(0.007));
+        let half_w = mul(axis, width * 0.48);
+        let pad = [sub(p0, half_w), sub(p1, half_w), add(p1, half_w), add(p0, half_w)];
+        if length(sub(p1, p0)) > 0.003 {
+            out.walls(foot, &pad, lo, hi, dark, WOOD, (BAY, STOREY, 0.0), 0.85);
+            out.top(foot, &pad, hi, shade(wood, 0.9), WOOD);
+        } else {
+            let tang = mul(flow, 0.0035);
+            let vert = [
+                sub(add(p0, tang), half_w),
+                sub(sub(p0, tang), half_w),
+                add(sub(p0, tang), half_w),
+                add(add(p0, tang), half_w),
+            ];
+            out.walls(foot, &vert, lo, hi + radius * 0.25, dark, WOOD, (BAY, STOREY, 0.0), 0.85);
+            out.top(foot, &vert, hi + radius * 0.25, shade(wood, 0.9), WOOD);
+        }
+    }
+}
+
+/// A fixed bankside watermill (*mulino ad acqua*) standing at `at` on the bank with its waterwheel toward
+/// `toward_water`: stone or brick mill-house in its region's style under a terracotta gable roof, grain shed,
+/// outer stone wheel-pit cheek, and wooden flume.
+fn watermill(out: &mut Geometry, soil: &mut Geometry, at: P2, toward_water: P2, style: u8, rng: &mut Rng) {
+    let toward = unit(toward_water);
+    let along = turn(toward);
+    let (wall, mat, stone) = match style {
+        LOMBARD | VENETIAN => (rgb(0.74, 0.5, 0.38), BRICK, rgb(0.68, 0.43, 0.32)),
+        TUSCAN => (rgb(0.76, 0.65, 0.48), STONE, rgb(0.74, 0.62, 0.44)),
+        ROMAN => (rgb(0.74, 0.52, 0.39), BRICK, rgb(0.74, 0.5, 0.38)),
+        SOUTHERN => (rgb(0.86, 0.77, 0.58), STONE, rgb(0.84, 0.74, 0.54)),
+        _ => (rgb(0.78, 0.7, 0.56), STONE, rgb(0.77, 0.67, 0.5)),
+    };
+    let tiles = shade(rgb_of(rng.pick(&TILES)), rng.range(0.85, 1.05));
+    let yard = framed(at, along, toward, (-0.1, 0.1), (-0.115, 0.01));
+    soil.lay(&yard, &[[1.0, 0.12]], shade(rgb(0.6, 0.52, 0.38), rng.range(0.92, 1.06)), EARTH);
+    let house = framed(at, along, toward, (-0.068, 0.068), (-0.082, -0.008));
+    let tall = rng.range(0.056, 0.068);
+    out.hall(&house, tall, shade(wall, rng.range(0.92, 1.06)), mat, STOREY, tiles, false);
+    let shed = framed(at, along, toward, (-0.058, 0.014), (-0.106, -0.082));
+    out.hall(&shed, 0.036, shade(wall, 0.9), mat, STOREY, shade(tiles, 0.92), false);
+    // Outer stone wheel-pit cheek supporting the axle on the water side.
+    let cheek = framed(at, along, toward, (-0.034, 0.034), (0.014, 0.026));
+    out.prism(at, &cheek, 0.0, 0.036, shade(stone, 0.85), STONE);
+    // Upstream wooden launder / millrace spout feeding the wheel.
+    let flume = framed(at, along, toward, (-0.082, -0.014), (-0.003, 0.009));
+    out.walls(at, &flume, 0.04, 0.048, rgb(0.36, 0.27, 0.18), WOOD, (BAY, STOREY, 0.0), 0.85);
+    out.top(at, &flume, 0.048, rgb(0.22, 0.32, 0.34), PLAIN);
+    waterwheel(out, at, add(at, mul(toward, 0.003)), toward, along, 0.03, 0.018, 0.033);
+}
+
+/// A floating mill (*mulino natante*) moored in a river at `at`, aligned with the current `flow`: twin wooden
+/// hulls (the main boat and its outrigger pontoon) joined by cross-beams, a timber cabin (*casèlo*) under a
+/// pitched roof, an undershot paddlewheel turning between the hulls, and an upstream mooring stake.
+fn floating_mill(out: &mut Geometry, at: P2, flow: P2, rng: &mut Rng) {
+    let flow = unit(flow);
+    let side = turn(flow);
+    let main_at = sub(at, mul(side, 0.026));
+    let outer_at = add(at, mul(side, 0.032));
+    let tone = rng.range(0.85, 1.1);
+    hull(out, main_at, flow, 0.165, 0.044, 0.015, (0.35, 0.35), 0.72, tone);
+    hull(out, outer_at, flow, 0.135, 0.026, 0.013, (0.35, 0.35), 0.68, tone * 0.95);
+    let beam_wood = rgb(0.34, 0.24, 0.16);
+    for u in [-0.042, 0.042] {
+        let beam = framed(at, flow, side, (u - 0.006, u + 0.006), (-0.028, 0.034));
+        out.walls(at, &beam, 0.015, 0.022, beam_wood, WOOD, (BAY, STOREY, 0.0), 0.85);
+        out.top(at, &beam, 0.022, beam_wood, WOOD);
+    }
+    let cabin = framed(main_at, flow, side, (-0.048, 0.048), (-0.02, 0.022));
+    let wood = shade(rgb(0.5, 0.37, 0.25), rng.range(0.9, 1.08));
+    let tiles = shade(rgb_of(rng.pick(&TILES)), rng.range(0.85, 1.05));
+    out.walls(at, &cabin, 0.012, 0.054, wood, WOOD, (BAY, STOREY, 0.0), 0.7);
+    out.roof(at, &cabin, 0.054, 0.024, tiles, shade(wood, 0.9), false);
+    // Bearing post on the outer pontoon supporting the wheel axle.
+    let post = framed(outer_at, flow, side, (-0.007, 0.007), (-0.005, 0.007));
+    out.walls(at, &post, 0.012, 0.04, beam_wood, WOOD, (BAY, STOREY, 0.0), 0.85);
+    out.top(at, &post, 0.04, beam_wood, WOOD);
+    waterwheel(out, at, add(at, mul(side, 0.007)), side, flow, 0.029, 0.018, 0.032);
+    // Upstream mooring stake and spar.
+    let stake_at = add(at, mul(flow, 0.11));
+    out.walls(at, &ngon(stake_at, 0.007, 6, 0.0), -0.02, 0.026, beam_wood, WOOD, (BAY, STOREY, 0.0), 0.85);
+    out.top(at, &ngon(stake_at, 0.007, 6, 0.0), 0.026, beam_wood, WOOD);
+    let mooring = [
+        sub(add(main_at, mul(flow, 0.075)), mul(side, 0.003)),
+        sub(stake_at, mul(side, 0.003)),
+        add(stake_at, mul(side, 0.003)),
+        add(add(main_at, mul(flow, 0.075)), mul(side, 0.003)),
+    ];
+    out.walls(at, &mooring, 0.015, 0.02, rgb(0.24, 0.18, 0.13), WOOD, (BAY, STOREY, 0.0), 0.85);
+    out.top(at, &mooring, 0.02, rgb(0.24, 0.18, 0.13), WOOD);
+}
+
+/// Whether any `Wet` river runs within `within` layout units of `center`.
+fn has_wet_river(ground: &Ground, center: P2, within: f32) -> bool {
+    let Some(wet) = ground.wet else { return false };
+    wet.bands.iter().any(|b| b.points.iter().any(|p| length(sub(ground.local(*p), center)) < within))
+}
+
+/// A brook or canal laid on `soil` with `CANAL` water, fading gently in from its spring if `fade_start`.
+fn lay_stream(soil: &mut Geometry, line: &[(P2, f32)], fade_start: bool) {
+    if line.len() < 2 {
+        return;
+    }
+    let water = rgb(0.18, 0.29, 0.31);
+    let n = line.len();
+    let dir = |i: usize| {
+        let a = line[i.saturating_sub(1)].0;
+        let b = line[(i + 1).min(n - 1)].0;
+        if length(sub(b, a)) > 1e-6 { unit(sub(b, a)) } else { [1.0, 0.0] }
+    };
+    let sides: Vec<P2> = (0..n).map(|i| mul(turn(dir(i)), line[i].1)).collect();
+    for k in 0..n - 1 {
+        let (p, q) = (line[k].0, line[k + 1].0);
+        let a0 = if fade_start { (k as f32 / 3.0).clamp(0.25, 1.0) } else { 1.0 };
+        let a1 = if fade_start { ((k + 1) as f32 / 3.0).clamp(0.25, 1.0) } else { 1.0 };
+        let quad = [sub(p, sides[k]), sub(q, sides[k + 1]), add(q, sides[k + 1]), add(p, sides[k])];
+        let marks = [[1.0, a0], [1.0, a1], [1.0, a1], [1.0, a0]];
+        let first = soil.positions.len() as u32;
+        for (pt, m) in quad.iter().zip(&marks) {
+            soil.positions.push(up(*pt, 0.0));
+            soil.normals.push([0.0, 1.0, 0.0]);
+            soil.colors.push([water[0], water[1], water[2], CANAL]);
+            soil.uvs.push(mul(*pt, 1.0 / BAY));
+            soil.feet.push([m[0], 0.0, m[1], 0.0]);
+        }
+        soil.indices.extend([first, first + 1, first + 2, first, first + 2, first + 3]);
+    }
+}
+
+/// Traces a natural downhill brook from `start` (in layout units) along valleys clear of `avoid_roads` and
+/// `avoid_points`, widening slightly downstream until it reaches the sea, a `Wet` river, or `max_reach` from
+/// `center`. Returns `None` if the ground has no real downhill fall (e.g. a flat karstic plain).
+#[allow(clippy::too_many_arguments)]
+fn trace_stream(
+    ground: &Ground,
+    land: &Land,
+    start: P2,
+    avoid_roads: &[Vec<P2>],
+    avoid_points: &[P2],
+    center: P2,
+    max_reach: f32,
+    seed: u32,
+) -> Option<Vec<(P2, f32)>> {
+    if !ground.buildable(land, start, 0.2) || avoid_roads.iter().any(|r| away(r, start) < 0.25) {
+        return None;
+    }
+    let grad = |p: P2| {
+        let e = 0.25;
+        [
+            ground.metres(add(p, [e, 0.0])) - ground.metres(sub(p, [e, 0.0])),
+            ground.metres(add(p, [0.0, e])) - ground.metres(sub(p, [0.0, e])),
+        ]
+    };
+    let g0 = grad(start);
+    let mut dir = if length(g0) > 0.2 { unit(mul(g0, -1.0)) } else { unit(sub(start, center)) };
+    let start_h = ground.metres(start);
+    let mut pts: Vec<P2> = vec![start];
+    let mut min_h = start_h;
+    let mut reached_water = false;
+    let step = 0.12;
+    let mut cur = start;
+    for s in 0..42 {
+        let mut best: Option<(f32, P2, P2)> = None;
+        let base_a = dir[1].atan2(dir[0]);
+        for k in -4..=4 {
+            let a = base_a + k as f32 * 0.28;
+            let cand_dir = [a.cos(), a.sin()];
+            let q = add(cur, mul(cand_dir, step));
+            let road_d = avoid_roads.iter().map(|r| away(r, q)).fold(f32::MAX, f32::min);
+            if road_d < 0.14 || avoid_points.iter().any(|p| length(sub(*p, q)) < 0.55) {
+                continue;
+            }
+            let turn_cost = 0.45 * (k as f32 * 0.28).powi(2);
+            let sway = 0.18 * (smooth2(q[0] * 1.4, q[1] * 1.4, seed ^ 0x57ea) - 0.5);
+            let h = ground.metres(q);
+            // Pull gently toward lower sea/river when near the coast.
+            let sea_pull = if ground.shore(q) < 1.0 { 1.5 * ground.shore(q) } else { 0.0 };
+            let score = h + turn_cost * 3.0 + sway * 4.0 + sea_pull;
+            if best.is_none_or(|b| score < b.0) {
+                best = Some((score, q, cand_dir));
+            }
+        }
+        let Some((_, next, next_dir)) = best else { break };
+        if pts.len() >= 3 && pts[..pts.len() - 2].iter().any(|p| length(sub(*p, next)) < 0.15) {
+            break;
+        }
+        pts.push(next);
+        dir = next_dir;
+        cur = next;
+        min_h = min_h.min(ground.metres(cur));
+        if ground.shore(cur) < -0.04 || ground.river(cur) {
+            // One extra step into the water so it merges cleanly.
+            pts.push(add(cur, mul(dir, step)));
+            reached_water = true;
+            break;
+        }
+        if s > 8 && length(sub(cur, center)) > max_reach {
+            break;
+        }
+    }
+    let total_len = pts.windows(2).map(|w| length(sub(w[1], w[0]))).sum::<f32>();
+    if pts.len() < 10 || total_len < 1.2 {
+        return None;
+    }
+    let drop = start_h - min_h;
+    if !(drop >= 14.0 || (reached_water && start_h >= 12.0 && drop >= 8.0)) {
+        return None;
+    }
+    let n = pts.len();
+    Some(
+        pts.into_iter()
+            .enumerate()
+            .map(|(i, p)| {
+                let f = i as f32 / (n - 1) as f32;
+                (p, 0.014 + 0.015 * f)
+            })
+            .collect(),
+    )
+}
+
+/// Bridges where any way in `ways` crosses a stream/canal in `streams`.
+fn stream_bridges(
+    standing: &mut Geometry,
+    ground: &Ground,
+    ways: &[Way],
+    streams: &[Vec<(P2, f32)>],
+    (stone, tiles): (Rgb, Rgb),
+) {
+    let mut built: Vec<P2> = Vec::new();
+    for stream in streams {
+        for pair in stream.windows(2) {
+            let ((sa, ha), (sb, hb)) = (pair[0], pair[1]);
+            let half_w = ha.max(hb);
+            for way in ways {
+                if way.rank > CARRAIA {
+                    continue;
+                }
+                for w in way.line.windows(2) {
+                    if let Some(t) = meet(sa, sb, w[0], w[1]) {
+                        let mid = lerp(sa, sb, t);
+                        if ground.shore(mid) > 0.08 && built.iter().all(|b| length(sub(*b, mid)) > 0.25) {
+                            let across = turn(unit(sub(sb, sa)));
+                            let span = half_w + 0.025;
+                            built.push(mid);
+                            bridge(
+                                standing,
+                                sub(mid, mul(across, span)),
+                                add(mid, mul(across, span)),
+                                false,
+                                stone,
+                                tiles,
+                            );
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/// Places floating mills (on Po, Adige, Tiber) or bankside watermills along `Wet` rivers within `reach` of `center`.
+#[allow(clippy::too_many_arguments)]
+fn river_mills(
+    standing: &mut Geometry,
+    soil: &mut Geometry,
+    taken: &mut Taken,
+    ground: &Ground,
+    land: &Land,
+    (center, reach, style): (P2, f32, u8),
+    avoid_points: &[P2],
+    avoid_lines: &[Vec<P2>],
+    want: usize,
+    rng: &mut Rng,
+) -> usize {
+    let Some(wet) = ground.wet else { return 0 };
+    if want == 0 {
+        return 0;
+    }
+    let mut placed: Vec<P2> = Vec::new();
+    let clear_of_avoid = |p: P2, pt_gap: f32, line_gap: f32| {
+        avoid_points.iter().all(|a| length(sub(*a, p)) > pt_gap) && avoid_lines.iter().all(|l| away(l, p) > line_gap)
+    };
+    let mut candidates: Vec<(P2, P2, f32)> = Vec::new();
+    for band in &wet.bands {
+        for k in 0..band.points.len().saturating_sub(1) {
+            let (ra, _) = band.course(k, 0.0);
+            let (rb, _) = band.course(k, 1.0);
+            let la = ground.local(ra);
+            let lb = ground.local(rb);
+            if length(sub(la, center)) > reach + 1.0 && length(sub(lb, center)) > reach + 1.0 {
+                continue;
+            }
+            let steps = ((length(sub(lb, la)) / 0.22).ceil().max(1.0)) as usize;
+            for j in 0..steps {
+                let f = (j as f32 + 0.5) / steps as f32;
+                let (at_r, half_r) = band.course(k, f);
+                let (a_r, _) = band.course(k, (f - 0.05).max(0.0));
+                let (b_r, _) = band.course(k, (f + 0.05).min(1.0));
+                let p = ground.local(at_r);
+                let flow = sub(ground.local(b_r), ground.local(a_r));
+                if length(sub(p, center)) <= reach && length(flow) > 1e-5 {
+                    candidates.push((p, unit(flow), half_r / ground.scale));
+                }
+            }
+        }
+    }
+    if candidates.is_empty() {
+        return 0;
+    }
+    // Sort deterministically from close to the town outward, with gentle variety.
+    candidates.sort_by(|a, b| length(sub(a.0, center)).total_cmp(&length(sub(b.0, center))));
+    for (p, flow, half_w) in candidates {
+        if placed.len() >= want {
+            break;
+        }
+        let side = turn(flow);
+        if uses_floating_mills(ground, p, style) {
+            let hand = rng.pick(&[-1.0, 1.0]);
+            let off = hand * (half_w * 0.32).min((half_w - 0.065).max(0.0));
+            let at = add(p, mul(side, off));
+            let probes = [
+                at,
+                add(at, mul(flow, 0.09)),
+                sub(at, mul(flow, 0.09)),
+                add(at, mul(side, 0.055)),
+                sub(at, mul(side, 0.055)),
+            ];
+            let afloat = probes.iter().all(|q| ground.river(*q) && ground.shore(*q) > 0.3);
+            if afloat && clear_of_avoid(at, 0.38, 0.28) && placed.iter().all(|m| length(sub(*m, at)) > 0.42) {
+                floating_mill(standing, at, flow, rng);
+                placed.push(at);
+            }
+        } else {
+            let hand = rng.pick(&[-1.0, 1.0]);
+            let out = mul(side, hand);
+            let mut t = half_w * 0.8;
+            while t < half_w + 0.45 && ground.river(add(p, mul(out, t))) {
+                t += 0.02;
+            }
+            if t >= half_w + 0.45 {
+                continue;
+            }
+            let mill_at = add(p, mul(out, t + 0.015));
+            let toward_water = mul(out, -1.0);
+            let along = turn(toward_water);
+            let foot = framed(mill_at, along, toward_water, (-0.08, 0.08), (-0.1, -0.004));
+            let dry_ok = foot.iter().all(|q| ground.buildable(land, *q, 0.16) && ground.grade(*q) < 750.0);
+            let wheel_wet = ground.river(add(mill_at, mul(toward_water, 0.03)));
+            if dry_ok
+                && wheel_wet
+                && taken.free(&foot)
+                && clear_of_avoid(mill_at, 0.38, 0.2)
+                && placed.iter().all(|m| length(sub(*m, mill_at)) > 0.65)
+            {
+                taken.claim(&foot);
+                watermill(standing, soil, mill_at, toward_water, style, rng);
+                placed.push(mill_at);
+            }
+        }
+    }
+    placed.len()
+}
+
+/// Places bankside watermills along drawn streams/canals in `streams`.
+#[allow(clippy::too_many_arguments)]
+fn stream_mills(
+    standing: &mut Geometry,
+    soil: &mut Geometry,
+    taken: &mut Taken,
+    ground: &Ground,
+    land: &Land,
+    (style, want): (u8, usize),
+    streams: &[Vec<(P2, f32)>],
+    avoid_lines: &[Vec<P2>],
+    avoid_points: &[P2],
+    rng: &mut Rng,
+) -> usize {
+    if want == 0 || streams.is_empty() {
+        return 0;
+    }
+    let mut placed: Vec<P2> = Vec::new();
+    for stream in streams {
+        if placed.len() >= want || stream.len() < 4 {
+            continue;
+        }
+        let from = (stream.len() / 4).max(1);
+        let to = (stream.len() * 4 / 5).max(from + 1).min(stream.len() - 1);
+        for k in (from..to).step_by(2) {
+            if placed.len() >= want {
+                break;
+            }
+            let (p, half_w) = stream[k];
+            let dir = unit(sub(stream[k + 1].0, stream[k - 1].0));
+            let side = turn(dir);
+            for hand in [1.0f32, -1.0] {
+                let out = mul(side, hand);
+                let mill_at = add(p, mul(out, half_w + 0.012));
+                let toward_water = mul(out, -1.0);
+                let foot = framed(mill_at, turn(toward_water), toward_water, (-0.08, 0.08), (-0.1, -0.004));
+                let dry_ok = foot.iter().all(|q| ground.buildable(land, *q, 0.16) && ground.grade(*q) < 750.0);
+                let clear = avoid_lines.iter().all(|l| away(l, mill_at) > 0.14)
+                    && avoid_points.iter().all(|a| length(sub(*a, mill_at)) > 0.45)
+                    && placed.iter().all(|m| length(sub(*m, mill_at)) > 0.7);
+                if dry_ok && clear && taken.free(&foot) {
+                    taken.claim(&foot);
+                    watermill(standing, soil, mill_at, toward_water, style, rng);
+                    placed.push(mill_at);
+                    break;
+                }
+            }
+        }
+    }
+    placed.len()
 }
 
 /// A harbor crane: a round wooden house on the quay (men tread the wheels inside it) under a cap, its jib out over
@@ -3215,7 +3709,7 @@ fn haystack(out: &mut Geometry, at: P2, size: f32) {
 
 /// A village around `at`, its lane along `way`: farmsteads in clusters around their yards (houses, a barn, hay),
 /// a green with its well and its great tree, the church in its yard at the lane's end, a granary, a stable, a
-/// smithy, a mill, garden plots and trees, on its own trodden ground.
+/// smithy, a mill where attested or beside water, garden plots and trees, on its own trodden ground.
 #[allow(clippy::too_many_arguments)]
 fn village(
     out: &mut Geometry,
@@ -3225,6 +3719,8 @@ fn village(
     land: &Land,
     at: P2,
     way: P2,
+    style: u8,
+    streams: &mut Vec<Vec<(P2, f32)>>,
     rng: &mut Rng,
 ) {
     let side = turn(way);
@@ -3307,10 +3803,29 @@ fn village(
         let chimney = add(middle(&smithy), mul(way, 0.03));
         out.prism(middle(&smithy), &ngon(chimney, 0.007, 4, 0.0), STOREY, STOREY + 0.045, rgb(0.5, 0.42, 0.36), STONE);
     }
-    // The mill, at the village's edge.
+    // The mill, at the village's edge: windmills only where attested; in Italy, a watermill when a stream or
+    // river runs beside it.
     let mill = place(-0.1, -0.4);
-    if fits(&ngon(mill, 0.08, 4, 0.0)) {
-        windmill(out, mill, unit([rng.range(-1.0, 1.0), rng.range(-1.0, 1.0)]));
+    if has_windmills(style) {
+        if fits(&ngon(mill, 0.08, 4, 0.0)) {
+            windmill(out, mill, unit([rng.range(-1.0, 1.0), rng.range(-1.0, 1.0)]));
+        }
+    } else if rng.chance(0.55) && fits(&ngon(mill, 0.1, 4, 0.0)) && !ground.river(mill) {
+        let avoid: Vec<Vec<P2>> = ways.list.iter().map(|w| w.line.clone()).collect();
+        let brook_start = place(-0.35, -0.43);
+        if let Some(brook) = trace_stream(ground, land, brook_start, &avoid, &[at], at, 1.6, rng.0) {
+            lay_stream(soil, &brook, true);
+            let k = (brook.len() / 3).max(1).min(brook.len() - 2);
+            let (p, half_w) = brook[k];
+            let d = unit(sub(brook[k + 1].0, brook[k - 1].0));
+            let side = turn(d);
+            let out_way = if dot(side, sub(at, p)) >= 0.0 { side } else { mul(side, -1.0) };
+            let m_at = add(p, mul(out_way, half_w + 0.012));
+            if fits(&ngon(m_at, 0.09, 4, 0.0)) {
+                watermill(out, soil, m_at, mul(out_way, -1.0), style, rng);
+            }
+            streams.push(brook);
+        }
     }
     for _ in 0..4 {
         let p = add(at, [rng.range(-0.55, 0.55), rng.range(-0.55, 0.55)]);
@@ -4530,8 +5045,9 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
             ways.known(road.clone(), *rank);
         }
     }
+    let mut streams: Vec<Vec<(P2, f32)>> = Vec::new();
     for (v, way) in villages.iter().zip(&heading) {
-        village(&mut standing, &mut soil, &mut ways, ground, land, *v, *way, &mut rng);
+        village(&mut standing, &mut soil, &mut ways, ground, land, *v, *way, style, &mut streams, &mut rng);
     }
     {
         let at_villages: Vec<(P2, P2, P2)> =
@@ -4988,6 +5504,38 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
             villa(&mut standing, &mut soil, e.at, e.way, e.back, e.big, &mut rng);
             avenue(&mut standing, e.avenue[0], e.avenue[1], &mut rng);
             ways.lay(ground, &e.avenue, CARRAIA);
+        }
+        // Village brooks already laid, plus downhill valley streams where no river runs nearby.
+        for s in &streams {
+            taken.claim_line(&s.iter().map(|(p, _)| *p).collect::<Vec<_>>(), 0.05);
+        }
+        if !has_windmills(style) && !has_wet_river(ground, center, half + 2.5) {
+            let avoid_roads: Vec<Vec<P2>> = roads.iter().map(|(r, _, _)| r.clone()).collect();
+            let want_streams = if size > 7.0 { 2 } else { 1 };
+            let mut heads: Vec<P2> = Vec::new();
+            for k in 0..24 {
+                if heads.len() >= want_streams {
+                    break;
+                }
+                let s = -half * 1.1 + 2.2 * half * (k as f32 + 0.5) / 24.0;
+                let t = if coastal { rng.range(deep + 0.4, deep + 1.2) } else { rng.range(0.5, 2.0 * across) };
+                let p = frame.at(s, t);
+                if outside(p) < 0.45
+                    || taken.taken(p)
+                    || heads.iter().any(|h| length(sub(*h, p)) < 1.8)
+                    || streams.iter().any(|st| away(&st.iter().map(|(q, _)| *q).collect::<Vec<_>>(), p) < 1.2)
+                {
+                    continue;
+                }
+                if let Some(stream) =
+                    trace_stream(ground, land, p, &avoid_roads, &villages, center, half + 4.5, site.seed ^ (k as u32))
+                {
+                    lay_stream(&mut soil, &stream, true);
+                    taken.claim_line(&stream.iter().map(|(q, _)| *q).collect::<Vec<_>>(), 0.05);
+                    heads.push(p);
+                    streams.push(stream);
+                }
+            }
         }
         let ring_hand = {
             let (p, u) = ring.at(ring.length() / 2.0);
@@ -5688,6 +6236,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
     // Bridges where the town's streets and roads cross a river (and the network's near it, `site.roads` and the
     // links), on piers, of the town's stone or brick; inland, a great town's main street crosses on a bridge roofed
     // over, as Pavia's did the Ticino.
+    let mut bridge_spans: Vec<[P2; 2]> = Vec::new();
     {
         // Each line, whether its bridge is roofed, and whether it is a street of the town's own.
         let mut crossings: Vec<(Vec<P2>, bool, bool)> =
@@ -5703,46 +6252,77 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
                 crossings.push((street, false, true));
             }
         }
-        let mut built: Vec<[P2; 2]> = Vec::new();
         // Over the moat at every gate.
         if great && !coastal {
             for (at, out) in &gates {
                 bridge(&mut standing, add(*at, mul(*out, 0.09)), add(*at, mul(*out, 0.21)), false, stone, town.tiles);
             }
         }
-        bridges(
-            &mut standing,
-            ground,
-            &crossings,
-            (center, half + 6.0),
-            (if brick { stone } else { pale_stone }, town.tiles),
-            &mut built,
-        );
+        let bridge_stone = if brick { stone } else { pale_stone };
+        bridges(&mut standing, ground, &crossings, (center, half + 6.0), (bridge_stone, town.tiles), &mut bridge_spans);
+        stream_bridges(&mut standing, ground, &ways.list, &streams, (bridge_stone, town.tiles));
     }
-    // A mill or two on the rises.
-    let mut mills: Vec<P2> = Vec::new();
-    for _ in 0..120 {
-        if mills.len() > (size / 8.0) as usize {
-            break;
-        }
-        let p = frame.at(rng.range(-(half + 2.0), half + 2.0), {
-            let (a, b) = around(0.4, 2.6);
-            rng.range(a, b)
-        });
-        let around =
-            [[0.3, 0.0], [-0.3, 0.0], [0.0, 0.3], [0.0, -0.3]].iter().map(|o| ground.metres(add(p, *o))).sum::<f32>()
+    // Mills: windmills only where attested; in Italy, watermills on rivers and streams, and floating mills on the Po,
+    // Adige and Tiber.
+    if has_windmills(style) {
+        let mut mills: Vec<P2> = Vec::new();
+        for _ in 0..120 {
+            if mills.len() > (size / 8.0) as usize {
+                break;
+            }
+            let p = frame.at(rng.range(-(half + 2.0), half + 2.0), {
+                let (a, b) = around(0.4, 2.6);
+                rng.range(a, b)
+            });
+            let around = [[0.3, 0.0], [-0.3, 0.0], [0.0, 0.3], [0.0, -0.3]]
+                .iter()
+                .map(|o| ground.metres(add(p, *o)))
+                .sum::<f32>()
                 / 4.0;
-        if (SUBURBS..SUBURBS + 1.0).contains(&outside(p))
-            && !taken.taken(p)
-            && ground.buildable(land, p, 0.2)
-            && ground.metres(p) >= around
-            && mills.iter().all(|m| length(sub(*m, p)) > 0.6)
-            && villages.iter().all(|v| length(sub(*v, p)) > 0.7)
-            && roads.iter().all(|(road, _, _)| away(road, p) > 0.1)
-        {
-            mills.push(p);
-            taken.claim(&ngon(p, 0.07, 8, 0.0));
-            windmill(&mut standing, p, unit([rng.range(-1.0, 1.0), rng.range(-1.0, 1.0)]));
+            if (SUBURBS..SUBURBS + 1.0).contains(&outside(p))
+                && !taken.taken(p)
+                && ground.buildable(land, p, 0.2)
+                && ground.metres(p) >= around
+                && mills.iter().all(|m| length(sub(*m, p)) > 0.6)
+                && villages.iter().all(|v| length(sub(*v, p)) > 0.7)
+                && roads.iter().all(|(road, _, _)| away(road, p) > 0.1)
+            {
+                mills.push(p);
+                taken.claim(&ngon(p, 0.07, 8, 0.0));
+                windmill(&mut standing, p, unit([rng.range(-1.0, 1.0), rng.range(-1.0, 1.0)]));
+            }
+        }
+    } else {
+        let want = (1 + (size / 6.0) as usize).clamp(1, 3);
+        let mut avoid_pts: Vec<P2> = bridge_spans.iter().map(|b| lerp(b[0], b[1], 0.5)).collect();
+        avoid_pts.extend(villages.iter().copied());
+        let mut avoid_lines: Vec<Vec<P2>> = roads.iter().map(|(r, _, _)| r.clone()).collect();
+        avoid_lines.push(outline.clone());
+        let placed = river_mills(
+            &mut standing,
+            &mut soil,
+            &mut taken,
+            ground,
+            land,
+            (center, half + 3.0, style),
+            &avoid_pts,
+            &avoid_lines,
+            want,
+            &mut rng,
+        );
+        if placed == 0 {
+            stream_mills(
+                &mut standing,
+                &mut soil,
+                &mut taken,
+                ground,
+                land,
+                (style, want.min(2)),
+                &streams,
+                &avoid_lines,
+                &villages,
+                &mut rng,
+            );
         }
     }
 
@@ -5764,6 +6344,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
             open: &open,
             taken: Some(&taken),
             villages: &villages,
+            streams: &streams,
         };
         for track in country::lay(&country, &ways.list, &mut fields, &mut standing) {
             ways.lay_as_is(track.line, track.rank);
@@ -6688,6 +7269,74 @@ mod tests {
                 "no walls toward {dx},{dy}"
             );
         }
+    }
+
+    #[test]
+    fn italian_towns_build_watermills_and_floating_mills_never_windmills() {
+        for style in [LIGURIAN, LOMBARD, TUSCAN, ROMAN, SOUTHERN, VENETIAN] {
+            assert!(!has_windmills(style), "style {style} in Italy must not have windmills");
+        }
+        let parts = coast(60.0);
+        // A river running south past the seat: LOMBARD places floating mills in the river, TUSCAN places
+        // bankside watermills on its bank.
+        let (x, half) = (33.0, 0.08);
+        let points: Vec<[f32; 2]> = (0..=128).map(|k| [x, k as f32 * 0.5]).collect();
+        let n = points.len();
+        let band = crate::rivers::RiverBand {
+            points,
+            reach: vec![1.3 * half; n],
+            push: vec![[1.0, 0.0]; n],
+            phase: vec![0.0; n],
+            swing: vec![0.0; n],
+            half: vec![half; n],
+        };
+        let wet = Wet::new(vec![band], [0.0, 0.0], [64.0, 64.0]);
+        let g = Ground { wet: Some(&wet), ..ground(&parts) };
+        let make_site = |style: u8, pop: u32| Site {
+            at: [32.0, 30.0],
+            county: 1,
+            pop,
+            seed: 11,
+            walls: 2,
+            links: vec![],
+            roads: vec![],
+            near: vec![],
+            style,
+            special: 0,
+            haven: 0,
+        };
+        // LOMBARD (lat ~ 52 on this test grid -> Po/Adige/plain rule): floating mills have WOOD wheels/hulls in the river.
+        let lombard = city(&g, &make_site(LOMBARD, 80_000)).expect("Lombard town");
+        let wood_in_river = (0..lombard.standing.feet.len())
+            .filter(|&k| lombard.standing.colors[k][3] == WOOD && (lombard.standing.feet[k][0] - x).abs() < half)
+            .count();
+        assert!(wood_in_river > 50, "expected floating mill wood in the river, got {wood_in_river}");
+
+        // TUSCAN: bankside watermills with WOOD waterwheels on the bank, none floating mid-river.
+        let tuscan = city(&g, &make_site(TUSCAN, 80_000)).expect("Tuscan town");
+        let wood_on_bank = (0..tuscan.standing.feet.len())
+            .filter(|&k| {
+                tuscan.standing.colors[k][3] == WOOD
+                    && (tuscan.standing.feet[k][0] - x).abs() >= half
+                    && (tuscan.standing.feet[k][0] - x).abs() < half + 0.35
+            })
+            .count();
+        assert!(wood_on_bank > 50, "expected bankside watermill wheel on the bank, got {wood_on_bank}");
+
+        // A hilly riverless town traces downhill brooks (CANAL) and builds watermills on them.
+        let (ids, coast_field, _) = coast(60.0);
+        let metres: Vec<i16> = (0..W * H)
+            .map(|i| {
+                let (px, py) = ((i % W) as f32, (i / W) as f32);
+                (300.0 - 15.0 * ((px - 32.0).hypot(py - 30.0))).max(10.0) as i16
+            })
+            .collect();
+        let hilly = (ids, coast_field, HeightField { width: W, height: H, cell: 1.0, metres });
+        let hill_town = city(&ground(&hilly), &make_site(TUSCAN, 70_000)).expect("hill town");
+        let canal_verts = hill_town.ground.colors.iter().filter(|c| (c[3] - CANAL).abs() < 0.01).count();
+        assert!(canal_verts > 0, "expected downhill brook (CANAL) for riverless hill town");
+        let wood_verts = hill_town.standing.colors.iter().filter(|c| (c[3] - WOOD).abs() < 0.01).count();
+        assert!(wood_verts > 50, "expected watermill wheels on the brook");
     }
 }
 #[cfg(test)]

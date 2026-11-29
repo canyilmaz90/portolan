@@ -7,7 +7,7 @@
 //! flats are merged into one raster over the region (`Flats`), which the shaders' `ground_height` and the camera's
 //! ground both read, so everything stands on the same ground.
 
-use crate::city::{City, Geometry, Ground, PLOT, ROAD};
+use crate::city::{CANAL, City, Geometry, Ground, PLOT, ROAD};
 use crate::heights::f16_bits;
 
 /// Cells of the flats a map pixel.
@@ -49,7 +49,7 @@ pub fn flat(ground: &Ground, city: &City) -> Option<Flat> {
     take(&city.standing, &|_| true);
     let own = |v: usize| {
         let made_of = city.ground.colors[v][3];
-        (made_of - PLOT).abs() > 0.01 && (made_of - ROAD).abs() > 0.01
+        (made_of - PLOT).abs() > 0.01 && (made_of - ROAD).abs() > 0.01 && (made_of - CANAL).abs() > 0.01
     };
     take(&city.ground, &own);
     if triangles.is_empty() {

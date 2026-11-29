@@ -61,6 +61,8 @@ pub(super) struct Country<'a> {
     pub taken: Option<&'a Taken>,
     /// Its villages, whose fields lie about them.
     pub villages: &'a [P2],
+    /// Local brooks and canals drawn by the town, which fields keep off and border.
+    pub streams: &'a [Vec<(P2, f32)>],
 }
 
 /// The country about a town laid out (`plan`) and drawn: its fields, their hedges and the rivers' banks onto
@@ -794,11 +796,11 @@ fn plan<'p, 'a>(c: &'p Country<'a>, ways: &[Way]) -> Plan<'p, 'a> {
             };
         }
     }
-    // The rivers' water and banks, from their courses as drawn (finer than `Wet`'s grid).
+    // The rivers' water and banks, from their courses as drawn (finer than `Wet`'s grid), plus local streams.
     let courses = courses(ground, low, high);
-    // Where a river runs near (its water meadows), on the coarse grid.
+    // Where a river or stream runs near (its water meadows), on the coarse grid.
     let mut by_water = Grid::new(low, high, COARSE, false);
-    for run in &courses {
+    for run in courses.iter().chain(c.streams) {
         for pair in run.windows(2) {
             let (a, b) = (pair[0].0, pair[1].0);
             let g = &mut by_water;
@@ -820,10 +822,10 @@ fn plan<'p, 'a>(c: &'p Country<'a>, ways: &[Way]) -> Plan<'p, 'a> {
     let bank = 0.012 / ground.scale;
     let mut rivers = Vec::new();
     let mut river_buckets = Buckets::new(low, high, BUCKET);
-    for run in &courses {
+    for (run, pad) in courses.iter().map(|r| (r, bank)).chain(c.streams.iter().map(|s| (s, 0.008))) {
         for pair in run.windows(2) {
             let ((a, ha), (b, hb)) = (pair[0], pair[1]);
-            let r = ha.max(hb) + bank;
+            let r = ha.max(hb) + pad;
             let (lo, hi) = ([a[0].min(b[0]) - r, a[1].min(b[1]) - r], [a[0].max(b[0]) + r, a[1].max(b[1]) + r]);
             river_buckets.insert(lo, hi, rivers.len() as u32);
             rivers.push((a, b, r));
@@ -2740,6 +2742,7 @@ mod tests {
             open: &open,
             taken: Some(&taken),
             villages: &villages,
+            streams: &[],
         };
         f(&country, &ways(), &scene)
     }
@@ -3133,6 +3136,7 @@ mod tests {
                 open: &open,
                 taken: Some(&taken),
                 villages: &[],
+                streams: &[],
             };
             let started = std::time::Instant::now();
             let (mut fields, mut standing) = (Geometry::default(), Geometry::default());
