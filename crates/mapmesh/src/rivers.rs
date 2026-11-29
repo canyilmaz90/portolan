@@ -442,12 +442,12 @@ fn strips(
             if free_end { None } else { heaviest(starting.get(&key(last))).map(|w| 0.5 * (w + weight_out)) };
 
         let pinned = |p: [f32; 2]| nearest_meeting(p) < 0.05;
-        let cleaned = clean_short(points, MIN_GAP, &pinned);
-        let rounded = round_corners(&cleaned, &pinned);
+        let cleaned = clean_short(points, MIN_GAP, pinned);
+        let rounded = round_corners(&cleaned, pinned);
         let mut path = smooth(&rounded, STEP);
         path.dedup();
         unkink(&mut path);
-        path = clean_short(&path, 0.5 * MIN_GAP, &pinned);
+        path = clean_short(&path, 0.5 * MIN_GAP, pinned);
         if path.len() < 2 {
             continue;
         }
@@ -501,14 +501,13 @@ fn strips(
         let seg_norm: Vec<[f32; 2]> = seg_dir.iter().map(|&d| [-d[1], d[0]]).collect();
         let ref_push: Vec<[f32; 2]> = (0..n)
             .map(|k| {
-                let m = if k == 0 {
+                if k == 0 {
                     seg_norm[0]
                 } else if k + 1 == n {
                     seg_norm[n - 2]
                 } else {
                     miter_capped(seg_norm[k - 1], seg_norm[k])
-                };
-                m
+                }
             })
             .collect();
         let turns: Vec<f32> = (0..n)
