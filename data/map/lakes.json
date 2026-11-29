@@ -181,5 +181,6 @@
   "rename": {
     "ne_id:1159118119": "Lake Bolsena"
   },
+  "smooth": ["Lake Bolsena"],
   "ignore": ["Whitefish Bay"]
 }

@@ -357,18 +357,67 @@ const mapArcs = (text: string, f: (p: Position) => Position): string => {
 };
 /** Simplification resolution (degrees at the equator) for a level: a pixel where the next level takes over. */
 const intervalFor = (level: number) => 1 / ((DETAIL_LEVELS[level + 1]?.from ?? FINEST_SCALE) * (WORLD_WIDTH / 360));
+/**
+ * Hand-kept lakes (data/map/lakes.json's `historic`) and the ones it lists in `smooth` (a coarse Natural Earth outline)
+ * keep their unsimplified outline at the finest level, rounded by Chaikin's corner cutting, so their shores are soft
+ * where simplification would leave a ruled polygon (and cut a small lake to a kite). `before` is the topology before
+ * that level's simplification, `simplified` after it; every ring of these lakes is one arc of its own.
+ */
+function softenLakes(simplified: string, before: string): string {
+  const rules = JSON.parse(readFileSync(LAKE_RULES, "utf8")) as LakeRules & { smooth?: string[] };
+  const names = new Set([...rules.historic.map((l) => l.name), ...(rules.smooth ?? [])]);
+  const from = JSON.parse(before) as Topology;
+  const to = JSON.parse(simplified) as Topology;
+  const lakes = (t: Topology) => (t.objects.lakes as GeometryCollection<{ id: string; name: string }>).geometries as { type: string; arcs: any; properties: { id: string; name: string } }[];
+  const ringOf = (arcs: number[]): Position[] => {
+    const ring: Position[] = [];
+    for (const i of arcs) {
+      const arc = i >= 0 ? from.arcs[i]! : [...from.arcs[~i]!].reverse();
+      ring.push(...(ring.length ? arc.slice(1) : arc));
+    }
+    return ring;
+  };
+  const chaikin = (ring: Position[]): Position[] => {
+    const open = ring.slice(0, -1);
+    const out: Position[] = [];
+    open.forEach((a, k) => {
+      const b = open[(k + 1) % open.length]!;
+      out.push([0.75 * a[0]! + 0.25 * b[0]!, 0.75 * a[1]! + 0.25 * b[1]!], [0.25 * a[0]! + 0.75 * b[0]!, 0.25 * a[1]! + 0.75 * b[1]!]);
+    });
+    return [...out, out[0]!];
+  };
+  const original = new Map(lakes(from).map((g) => [g.properties.id, g]));
+  for (const g of lakes(to)) {
+    const src = original.get(g.properties.id);
+    if (!src || !names.has(g.properties.name) || (src.type !== "Polygon" && src.type !== "MultiPolygon")) continue;
+    const polygons: number[][][] = src.type === "Polygon" ? [src.arcs] : src.arcs;
+    const rebuilt = polygons.map((rings) =>
+      rings.map((arcs) => {
+        let ring = ringOf(arcs);
+        for (let n = 0; n < 3; n++) ring = chaikin(ring);
+        to.arcs.push(ring);
+        return [to.arcs.length - 1];
+      }),
+    );
+    g.type = src.type;
+    g.arcs = src.type === "Polygon" ? rebuilt[0]! : rebuilt;
+  }
+  return JSON.stringify(to);
+}
 const final: Partial<Record<DetailName, Topology>> = {};
 // Pass text, not objects: mapshaper modifies input objects in place, which corrupted the finest level for step 10.
 let source = mapArcs(parts, toEqualArea);
 for (let level = DETAIL_LEVELS.length - 1; level >= 0; level--) {
   const detail = DETAIL_LEVELS[level]!.name;
   const { lakeKm2, riverRank } = INLAND[detail];
+  const before = source;
   const simplified = await mapshaper.applyCommands(
     `-i in.json -filter target=lakes "km2 >= ${lakeKm2} || (${lakeKm2 === MIN_LAKE_KM2} && typeof authored != 'undefined' && authored)" -filter target=rivers "rank <= ${riverRank}" ` +
       `-simplify planar interval=${intervalFor(level)} keep-shapes -o format=topojson no-quantization ${LAYERS} out.json`,
     { "in.json": source },
   );
   source = String(simplified["out.json"]);
+  if (level === DETAIL_LEVELS.length - 1) source = softenLakes(source, before);
   const out = await mapshaper.applyCommands(`-i in.json -o format=topojson quantization=${QUANTIZATION[detail]} ${LAYERS} out.json`, {
     "in.json": mapArcs(source, toLonLat),
   });

@@ -33,6 +33,8 @@ export interface LakeRules {
   reservoirs: { name: string; at: [number, number] }[];
   /** Display names by source name, or by `ne_id:<id>` where only one source feature is mislabeled. */
   rename: Record<string, string>;
+  /** Display names of lakes whose Natural Earth outline is too coarse (a few ruled sides): drawn rounded at the finest detail. */
+  smooth?: string[];
   /** Source names of lakes to leave out: parts of a bigger lake that Natural Earth also has on their own. */
   ignore: string[];
   /** Lakes absent from the modern sources, drawn from the named historical evidence, with their surface where known. */
