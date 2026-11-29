@@ -224,7 +224,11 @@ void fragment() {
 	// Forests: a canopy far out, crowns with their shade up close; shade cast past the forest's south-east edge.
 	float mass = forest_mass(c.r, map_xz);
 	float conifers = c.g;
-	vec3 tree_color = mix(mix(base, broadleaf, 0.55), needleleaf, conifers * 0.8);
+	// The broadleaved woods bare in winter, fresh in April, russet in October; the conifers and, south of the Apennines'
+	// foot, the evergreen oaks, pines and macchia keep their green all year.
+	vec3 leaf = broadleaf * pow(season_leaf(), vec3(2.2));
+	float evergreen = clamp(conifers * 0.8 + 0.5 * (1.0 - smoothstep(41.0, 44.5, lat)), 0.0, 0.9);
+	vec3 tree_color = mix(mix(base, leaf, 0.55), needleleaf, evergreen);
 	float groves_shown = 1.0 - smoothstep(0.12, 0.28, footprint);
 	float clumps_shown = 1.0 - smoothstep(0.045, 0.12, footprint);
 	float crowns_shown = 1.0 - smoothstep(0.012, 0.03, footprint);
@@ -255,7 +259,8 @@ void fragment() {
 	float forest_light = mix(light, 1.0, clumps_shown * 0.2);
 
 	// Snow above the snowline (about 4,800 m at the equator, sea level at 70°), first on faces away from the sun.
-	float snowline = 4800.0 * (1.0 - smoothstep(25.0, 72.0, lat)) + 300.0 * step(lat, 25.0);
+	// It stands lower in winter and spring (land_color.gdshaderinc: the Alps' about 900 m in January, 2,780 m in July).
+	float snowline = 4800.0 * (1.0 - smoothstep(25.0, 72.0, lat)) + 300.0 * step(lat, 25.0) - season_snow_drop(lat);
 	float shaded_face = 300.0 * clamp(-dot(n.xz, normalize(SUN.xz)) * 4.0, -1.0, 1.0);
 	float snowy = smoothstep(snowline - 250.0, snowline + 250.0, metres + shaded_face + 500.0 * (fine.g - 0.5) - 500.0 * gully);
 	snowy *= 1.0 - smoothstep(0.55, 0.8, slope);
