@@ -1,8 +1,8 @@
 // The ground a port city has made (settlements.gd, from crates/mapmesh's city): the fields of its country, each
-// against its neighbors with nothing between them but their colors, its own earth from the water to a little past its walls, its
+// against its neighbors with soft grass margins, its own earth from the water to a little past its walls, its
 // streets' cobbles, its paved squares, its courtyards' grass and its roads. Each face has its color and, in the
 // color's alpha, what it is; each point how far it is from its field's edge (CUSTOM0.x), how much of it shows
-// (CUSTOM0.z: the farmed land's edges fade into the wild) and its mark (CUSTOM0.w: a field sown, meadow or vines (an olive grove's trees stand);
+// (CUSTOM0.z: the farmed land's edges fade into the wild) and its mark (CUSTOM0.w: a field sown, meadow or vines;
 // how green the town's earth is; paving of stone or of brick). Each kind takes its grain from a photograph of the
 // real thing (`surfaces`: the city's, shared with city.gdshader), tinted by the face's color. A field's color is
 // its crop's own (from a photograph of farmland), pulled a little toward the land under it (land_color.gdshaderinc,
@@ -125,7 +125,7 @@ void fragment() {
 	if (flat_map) {
 		// On the flat maps, keep only roads and canals/moats (plus Venice's islands over the lagoon): no terrain
 		// fields, grass, earth or country shadows showing through the political/resource wash.
-		if (material == 2 || material == 3 || material == 7) {
+		if (material == 2 || material == 3) {
 			discard;
 		} else if (material == 0 || material == 1 || material == 5) {
 			if (style != 6) {
@@ -257,30 +257,11 @@ void fragment() {
 		alpha = smoothstep(0.0, 0.45, mark.z) * smoothstep(0.0, 0.005, edge);
 	} else if (material == 3) {
 		color *= mix(vec3(1.0), grain(7.0, 0.5), 0.8);
-		// A country's border (crates/mapmesh's country: mark.y 1 a hedge, 2 a bank's scrub, 3 a margin; mark.w from -1
-		// to 1 across it). A hedge stands, a mass of crowns: lumpy at its edges, lit on its sunny side and dark on the
-		// other, as a row of round crowns is seen from above. A margin of grass and weeds feathers into its fields.
+		// A country's border (crates/mapmesh's country: mark.y 3 a margin; mark.w from -1 to 1 across it):
+		// a soft margin of grass and weeds feathering into its fields.
 		if (mark.y > 0.5) {
-			float w = abs(mark.w);
 			float lumps = texture(noise_map, map_xz / (unit * 0.045)).r;
-			if (mark.y < 2.5) {
-				vec2 out_way = unit_or_zero(map_gradient(mark.w)) * mark.w;
-				vec2 bump = (vec2(texture(noise_map, map_xz / (unit * 0.03)).g, lumps) - 0.5) * 0.9;
-				vec3 n = normalize(vec3(out_way.x + bump.x, sqrt(max(1.0 - w * w, 0.0)) * 1.1 + 0.15, out_way.y + bump.y));
-				color *= 0.5 + 0.8 * max(dot(n, normalize(SUN)), 0.0);
-				alpha = 1.0 - smoothstep(0.72, 1.0, w + 0.5 * (lumps - 0.5));
-			} else {
-				alpha = 1.0 - smoothstep(0.3, 1.0, w + 0.35 * (lumps - 0.5));
-			}
-		}
-	} else if (material == 7) {
-		// A shadow on the ground, of a hedge or a tree: soft to its edges (mark.x 1 in its middle, 0 at its rim; mark.w
-		// from -1 to 1 across a strip), as dark as mark.z. A tree's (mark.y 1) goes as its tree does, past some 12
-		// units off (settlements.gd's TREES_SEEN_TO).
-		float soft = clamp(mark.x - abs(mark.w), 0.0, 1.0);
-		alpha = smoothstep(0.0, 0.5, soft);
-		if (mark.y > 0.5) {
-			alpha *= 1.0 - smoothstep(9.0, 12.0, length(VERTEX));
+			alpha = 1.0 - smoothstep(0.3, 1.0, abs(mark.w) + 0.35 * (lumps - 0.5));
 		}
 	} else if (material == 4) {
 		// A way of trodden earth, part of the ground (the user, 15 November: roads "shiny ... artificial", to be

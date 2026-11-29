@@ -1083,10 +1083,9 @@ fn insula(
     }
 }
 
-/// A garden or orchard behind its wall, its trees, a house at its corner.
+/// A garden or orchard behind its wall, a house at its corner.
 fn garden(out: &mut Geometry, soil: &mut Geometry, piece: &[P2], tiles: Rgb, rng: &mut Rng) {
     let c = middle(piece);
-    let reach = piece.iter().map(|p| length(sub(*p, c))).fold(0.0, f32::max);
     soil.lay(piece, &[[1.0, 0.0]], rgb(0.4, 0.47, 0.25), GRASS);
     for k in 0..piece.len() {
         let (a, b) = (piece[k], piece[(k + 1) % piece.len()]);
@@ -1094,8 +1093,6 @@ fn garden(out: &mut Geometry, soil: &mut Geometry, piece: &[P2], tiles: Rgb, rng
             out.curtain(a, b, 0.025, 0.008, rgb(0.74, 0.46, 0.36));
         }
     }
-    let room: Vec<P2> = inset(piece, 0.03);
-    grove(out, c, reach * 0.8, 6 + (reach * 20.0) as usize, &[1, 3, 3], rng, |p| within(&room, p));
     if rng.chance(0.6) && piece.len() >= 3 {
         let corner = lerp(piece[0], c, 0.3);
         let house = framed(corner, [1.0, 0.0], [0.0, 1.0], (-0.04, 0.04), (-0.03, 0.03));

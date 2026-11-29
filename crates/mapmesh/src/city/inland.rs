@@ -1361,16 +1361,6 @@ fn street_town(
         let street = Street { hand: *hand, from: 0.0, to: lane.length(), setback: 0.03, plot: 0.12, lanes: false };
         frontage(standing, soil, &mut taken, rng, lane, street, &dense, &fits);
     }
-    // Orchards and kitchen gardens in what is left toward the walls.
-    for _ in 0..(60.0 * walls.iter().sum::<f32>() / Rays::COUNT as f32) as usize {
-        let k = (rng.unit() * Rays::COUNT as f32) as usize % Rays::COUNT;
-        let p = add(heart, mul(ray(k), walls[k] * rng.range(0.3, 0.9)));
-        let spot = ngon(p, 0.05, 6, 0.0);
-        if spot.iter().all(|c| fits(*c)) && taken.free(&spot) {
-            taken.claim(&spot);
-            grove(standing, p, 0.03, 4, &[1, 1, 3], rng, |_| true);
-        }
-    }
     lanes
 }
 
@@ -1457,9 +1447,6 @@ impl Fabric<'_, '_> {
                 self.house(out, &lot, heart, rng);
             } else if lot.iter().all(|p| self.dry(*p)) && self.free(&lot) {
                 soil.lay(&lot, &[[1.0, 0.0]], shade(rgb(0.42, 0.47, 0.26), rng.range(0.88, 1.08)), GRASS);
-                if rng.chance(0.5) {
-                    out.tree(middle(&lot), rng.range(0.6, 0.85), rng.pick(&[1, 1, 3]), rng.unit());
-                }
             }
         }
     }
@@ -1467,7 +1454,7 @@ impl Fabric<'_, '_> {
     /// A block filled as a town's were: houses wall to wall along every street round it, a courtyard or a garden
     /// in the middle (more garden toward the walls); a thin block, two rows back to back; now and then at the heart
     /// one noble's palace round its court with its tower.
-    fn block(&self, out: &mut Geometry, soil: &mut Geometry, gardens: &mut Vec<P2>, plot: &Plot, rng: &mut Rng) {
+    fn block(&self, out: &mut Geometry, soil: &mut Geometry, plot: &Plot, rng: &mut Rng) {
         // Its rows first along its long sides: a long narrow block (a wedge between two streets out from the heart)
         // is built along them, not left open between houses at its two short ends.
         let side = |k: usize| length(sub(plot.quad[(k + 1) % 4], plot.quad[k]));
@@ -1562,7 +1549,6 @@ impl Fabric<'_, '_> {
                     yard = inner;
                 }
             }
-            let [a, _, c, _] = yard;
             if area(&yard).abs() > 0.004 && yard.iter().all(|p| self.dry(*p)) && self.free(&yard) {
                 let green = rng.chance(0.45 + 0.5 * (1.0 - heart));
                 let (color, stuff) = if green {
@@ -1571,9 +1557,6 @@ impl Fabric<'_, '_> {
                     (shade(rgb(0.64, 0.55, 0.4), rng.range(0.9, 1.05)), EARTH)
                 };
                 soil.lay(&yard, &[[1.0, 0.1]], color, stuff);
-                if green && rng.chance(0.75) {
-                    gardens.push(lerp(lerp(a, c, rng.range(0.35, 0.65)), middle(&yard), 0.5));
-                }
             }
         }
     }
@@ -2686,7 +2669,6 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
     }
 
     // The blocks: a parish church on its square in some, the houses in the rest.
-    let mut gardens: Vec<P2> = Vec::new();
     let mut churches = 2 + (size / 3.0) as usize;
     for plot in &plots {
         let roomy = area(&plot.quad).abs() > 0.12 && (0.2..0.85).contains(&plot.heart);
@@ -2694,10 +2676,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             churches -= 1;
             continue;
         }
-        fabric.block(&mut standing, &mut soil, &mut gardens, plot, &mut rng);
-    }
-    for at in gardens {
-        grove(&mut standing, at, 0.03, 4, &[0, 1, 1], &mut rng, |_| true);
+        fabric.block(&mut standing, &mut soil, plot, &mut rng);
     }
     let mut lanes_in = Vec::new();
     if small {
@@ -3160,7 +3139,6 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             taken.claim(&foot);
             taken.claim_line(&avenue_line, 0.03);
             villa(&mut standing, &mut soil, at, way, back, big, &mut rng);
-            avenue(&mut standing, avenue_line[0], avenue_line[1], &mut rng);
             ways.lay(ground, &avenue_line, CARRAIA);
             estates.push((at, foot, avenue_line, big));
         }
@@ -3185,7 +3163,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                 .map(|m| (m.line.at(m.line.along(p)).0, away(&m.line.points, p)))
                 .min_by(|a, b| a.1.total_cmp(&b.1))
         };
-        let tries = (110.0 * walled * (0.35 + growth)) as usize;
+        let tries = ((110.0 * walled * (0.35 + growth)) as usize).max(48);
         outskirts(
             (&mut standing, &mut soil, &mut taken, &mut rng),
             (&mut ways, ground),
@@ -3197,7 +3175,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         );
     }
 
-    // Kitchen gardens in strips and orchards round the walls between the borghi, a clump of trees now and then.
+    // Kitchen gardens in strips and grass patches round the walls between the borghi.
     for _ in 0..(60.0 * walled) as usize {
         let q = &quarters[(rng.unit() * quarters.len() as f32) as usize % quarters.len()];
         let k = (rng.unit() * Rays::COUNT as f32) as usize % Rays::COUNT;
@@ -3238,15 +3216,6 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             let mut wob = Rng(mix(rng.0 ^ 0x51e3_9a07));
             let loose = plot.map(|q| add(q, [wob.range(-0.015, 0.015), wob.range(-0.015, 0.015)]));
             soil.lay(&loose, &[[1.0, 0.0]], shade(rgb(0.46, 0.5, 0.28), rng.range(0.9, 1.08)), GRASS);
-            orchard_trees(&mut standing, p, way, across, &mut rng);
-        } else {
-            let disc = ngon(p, 0.1, 8, 0.0);
-            if !taken.free(&disc) {
-                continue;
-            }
-            taken.claim(&disc);
-            let count = rng.pick(&[8, 10, 12]);
-            grove(&mut standing, p, 0.09, count, &[1, 1, 3, 2, 0], &mut rng, |_| true);
         }
     }
 

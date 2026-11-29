@@ -1822,7 +1822,7 @@ impl Towns {
 
     /// What is done since last asked: {kind: "roads", ground, inner} for the network's roads (once: outside the
     /// towns' circles, and within each [{seat, ground}], drawn while the town's own roads are not), {kind: "town", seat,
-    /// walls, standing, trees, ground, roads} for a town (its ways of earth apart from its ground, drawn over every
+    /// walls, standing, ground, roads} for a town (its ways of earth apart from its ground, drawn over every
     /// town's ground), {kind: "none", seat, walls} for a seat that can't be built. Each mesh is {positions, normals,
     /// colors (what a face is made of in the alpha), uvs, feet, indices} (crates/mapmesh's city).
     #[func]
@@ -1849,8 +1849,6 @@ impl Towns {
                     "walls" => walls as i64,
                     "style" => work.styles[k] as i64,
                     "standing" => &geometry_dict(&city.standing).to_variant(),
-                    "trees" => &geometry_dict(&city.trees).to_variant(),
-                    "far_trees" => &geometry_dict(&city.far_trees).to_variant(),
                     "ground" => &geometry_dict(&city.ground).to_variant(),
                     "roads" => &geometry_dict(&city.roads).to_variant(),
                 },

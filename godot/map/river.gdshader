@@ -15,17 +15,16 @@
 // the Arno valley, c. 1503, and Magini's Italia, 1620; Leopold & Wolman 1960 on point bars and outer-bend pools):
 // - its width swells and narrows along it (x), widening slightly at bends, never a ruled canal;
 // - where it comes out of the mountains onto the plain its gravel bed (y: how many times wider than its water) is
-//   wide and irregular, its water running in threads that part and join round cobble and shingle bars, the higher
-//   bars grown over with seasonal willow scrub; it runs straight down its bed, not in meanders;
-// - lower down, where it falls less, it wanders among streamlined islands (z), wooded in the middle with a sand rim;
+//   wide and irregular, its water running in threads that part and join round cobble and shingle bars; it runs straight
+//   down its bed, not in meanders;
+// - lower down, where it falls less, it wanders among streamlined islands (z) of sand and gravel;
 // - on the plain it meanders, and on the inside of bends (w: how sharply its course bends, toward the first side,
 //   with its meanders' own bend) lies a crescent point bar of sand and gravel, the deep thalweg against the outer bank;
 // - its water is the colour of what it carries: the plain's rivers olive-brown-green with silt, the Alpine rivers
 //   clear grey-blue over their gravel, darker where deep, shoaling over submerged earth near banks and bars, with
 //   flowing current ripples up close;
 // - its banks are no uniform stroke: a soft, irregular margin of damp bank earth whose colour and grain come directly
-//   from the ground around it (land_color.gdshaderinc), and outside walled town cores (town_flats) broken galleries of
-//   willow and poplar rendered as lit, seasonal tree crowns with south-east shade matching terrain.gdshader.
+//   from the ground around it (land_color.gdshaderinc).
 // A river and the water it runs into are one water: at its mouth its water turns to the map's own water by a shore,
 // so river and lake are the same colour there; the river opens toward its mouth and runs on past it into the water
 // (where CUSTOM1's distance is negative), wider still, with no banks there, fading out where the water around is the
@@ -55,14 +54,10 @@ uniform vec3 foam_color : source_color = vec3(0.78, 0.83, 0.8);
 uniform vec3 clear_river : source_color = vec3(0.27, 0.43, 0.45);
 uniform vec3 silty_river : source_color = vec3(0.33, 0.41, 0.34);
 uniform float river_depth_shade = 0.26;
-// The pale limestone and dolomite gravel of the Alpine beds; the sand/shingle of a point bar; the summer colour of
-// willow scrub on the bars and of willow, alder and poplar galleries along the banks (tinted by season_leaf()).
+// The pale limestone and dolomite gravel of the Alpine beds; the sand/shingle of a point bar.
 uniform vec3 gravel : source_color = vec3(0.76, 0.73, 0.65);
 uniform vec3 bar_sand : source_color = vec3(0.76, 0.70, 0.56);
-uniform vec3 scrub : source_color = vec3(0.36, 0.40, 0.23);
-uniform vec3 bank_wood : source_color = vec3(0.29, 0.34, 0.17);
-uniform vec3 understory : source_color = vec3(0.09, 0.10, 0.06);
-// How much of the ground's own colour the gravel, the sand and the woods take.
+// How much of the ground's own colour the gravel and the sand take.
 uniform float ground_share = 0.34;
 // The flat maps' water (sea.gdshader) and their coasts' line (line.gdshader).
 uniform vec3 flat_coastal : source_color = vec3(0.5, 0.68, 0.71);
@@ -97,8 +92,6 @@ const float JOINED = 1.0e4;
 const float MOUTH = 2.0e4;
 const float RUN_IN = 1.2;
 const float BED = 2.2;
-// The woods' clumps along the banks, in map pixels (some 350 metres).
-const float WOOD_CLUMP = 0.11;
 const vec3 SUN = vec3(-0.55, 0.68, -0.48);
 
 // Packed into 4 vec4 varyings (staying well within Vulkan's varying location limit):
@@ -160,10 +153,9 @@ void vertex() {
 	swing *= smoothstep(0.0, 1.5, mouth);
 	swing *= smoothstep(2.0, 6.0, swing);
 
-	// Room for the meanders, the wandering, the banks and their woods, and soft edges; never past what the bend
-	// allows on its inside.
-	float wood_pad = max(4.5, (0.85 + 0.45 * braid) * half_w) * step(3.5, half_w);
-	float reach = half_w * (1.0 + wander + unevenness) + 1.25 * swing + wood_pad + 2.0;
+	// Room for the meanders, the wandering, the banks, and soft edges; never past what the bend allows on its inside.
+	float bank_pad = max(2.0, 0.26 * half_w) * step(3.5, half_w);
+	float reach = half_w * (1.0 + wander + unevenness) + 1.25 * swing + bank_pad + 2.0;
 	reach = min(reach, CUSTOM0.w / map_px);
 	VERTEX.xz += CUSTOM0.xy * reach * map_px;
 	VERTEX.y = ground_height(VERTEX.xz, 0.0) + 0.01;
@@ -187,10 +179,6 @@ float hash2d(vec2 cell) {
 	uvec2 q = uvec2(ivec2(floor(cell))) * uvec2(1597334673u, 3812015801u);
 	uint n = (q.x ^ q.y) * 1597334673u;
 	return float(n >> 8u) / 16777216.0;
-}
-
-vec2 hash2v(vec2 cell) {
-	return vec2(hash2d(cell), hash2d(cell + vec2(1031.0, 2617.0)));
 }
 
 // Smooth noise from -1 to 1, a value at each integer.
@@ -229,72 +217,6 @@ float gnoise(vec2 p) {
 	return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
 }
 
-// Tree crowns on a jittered grid (after terrain.gdshader's crowns), `per_px` a map pixel, each kept with chance
-// `mass`: returns (cover, how lit from the north-west, south-east shade cast on what lies below).
-vec3 river_crowns(vec2 xz, float per_px, float mass, float size) {
-	vec2 p = xz * per_px;
-	vec2 base = floor(p - 0.5);
-	float top = -1.0;
-	vec3 found = vec3(0.0, 0.5, 0.0);
-	vec3 sun_dir = normalize(SUN);
-	for (int j = 0; j < 2; j++) {
-		for (int i = 0; i < 2; i++) {
-			vec2 cell = base + vec2(float(i), float(j));
-			if (hash2d(cell + vec2(91.0, 7.0)) >= mass * 1.15) {
-				continue;
-			}
-			float r = size * (0.78 + 0.44 * hash2d(cell + vec2(37.0, 3.0)));
-			vec2 d = (p - cell - 0.2 - 0.6 * hash2v(cell)) / r;
-			float d2 = dot(d, d);
-			vec2 s = d - vec2(0.45, 0.4);
-			found.z = max(found.z, 1.0 - smoothstep(0.55, 1.0, length(s)));
-			if (d2 < 1.0) {
-				float h = sqrt(1.0 - d2) + 0.4 * hash2d(cell + vec2(5.0, 11.0));
-				if (h > top) {
-					top = h;
-					vec3 normal = normalize(vec3(d.x, sqrt(1.0 - d2) * 0.8, d.y));
-					found.x = 1.0 - smoothstep(0.72, 1.0, sqrt(d2));
-					found.y = clamp(dot(normal, sun_dir) * 0.85 + 0.15 * hash2d(cell + vec2(3.0, 17.0)), 0.0, 1.0);
-				}
-			}
-		}
-	}
-	return found;
-}
-
-// Shaded seasonal riparian tree canopy at `xz` for a given `mass` (0 to 1), matching terrain.gdshader's forest look:
-// returns vec4(rgb, cover) and writes south-east cast shadow into `cast_shade`.
-vec4 canopy_at(vec2 xz, float mass, vec3 base_leaf, float light, float footprint, out float cast_shade) {
-	cast_shade = 0.0;
-	if (mass <= 0.005) {
-		return vec4(base_leaf * light, 0.0);
-	}
-	float clumps_shown = 1.0 - smoothstep(0.04, 0.11, footprint);
-	float crowns_shown = 1.0 - smoothstep(0.012, 0.032, footprint);
-	float forest_light = mix(light, 1.0, clumps_shown * 0.2);
-	vec3 canopy = base_leaf * (0.68 + 0.24 * noise2(xz * 12.0));
-	float cov = smoothstep(0.15, 0.55, mass) * 0.85;
-	if (clumps_shown > 0.0) {
-		vec3 clump = river_crowns(xz, 14.0, mass, 0.78);
-		vec3 lit = base_leaf * (0.48 + 0.78 * clump.y);
-		vec3 clumped = mix(understory * (1.0 - 0.3 * clump.z), lit, clump.x);
-		float clump_cov = clamp(clump.x * 0.95 + 0.35 * smoothstep(0.45, 0.9, mass), 0.0, 1.0);
-		cast_shade = clump.z * clumps_shown * (1.0 - clump.x);
-		if (crowns_shown > 0.0) {
-			vec3 crown = river_crowns(xz + 0.37, 38.0, mass, 0.72);
-			vec3 hue = mix(vec3(1.0), vec3(1.10, 1.06, 0.84), step(0.65, hash2d(floor(xz * 38.0))));
-			vec3 fine_lit = base_leaf * hue * (0.50 + 0.78 * crown.y);
-			vec3 fine_canopy = mix(clumped * (1.0 - 0.35 * crown.z), fine_lit, crown.x * clump.x + 0.75 * crown.x * (1.0 - clump.x));
-			clumped = mix(clumped, fine_canopy, crowns_shown);
-			clump_cov = mix(clump_cov, clamp(max(crown.x, clump.x * 0.85), 0.0, 1.0), crowns_shown);
-			cast_shade = mix(cast_shade, max(clump.z * 0.65, crown.z) * (1.0 - max(crown.x, clump.x * 0.7)), crowns_shown);
-		}
-		canopy = mix(canopy, clumped, clumps_shown);
-		cov = mix(cov, clump_cov, clumps_shown);
-	}
-	return vec4(canopy * forest_light, cov);
-}
-
 // Where the meanders put the course at phase `p`, in swings (up to about 1.2 to either side): a bend each half phase,
 // each swinging its own way, coming a little early or late and leaning downstream; trains of them, and between them
 // reaches that run nearly straight.
@@ -315,7 +237,6 @@ void fragment() {
 		discard;
 	}
 	float across = v_geom.x;
-	float strip_reach = v_geom.y;
 	float half_width = v_geom.z;
 	float water_half = v_geom.w;
 	float along_river = v_course.x;
@@ -407,18 +328,14 @@ void fragment() {
 		float foam = (1.0 - smoothstep(0.0, 0.12 + footprint, from_land)) * (1.0 - smoothstep(0.1, 0.4, footprint)) * (0.6 + 0.4 * w2.r);
 		water_color = mix(water_color, foam_color, foam * 0.18 * smoothstep(0.35, 0.65, w2.r + 0.3 * w1.g) * (1.0 - banked));
 
-		// Thin on screen, a river is its water alone: the ground, its bed, its bars and its woods only once it is some
-		// pixels across (far off, they would cost and not show).
+		// Thin on screen, a river is its water alone: the ground, its bed and its bars only once it is some pixels across
+		// (far off, they would cost and not show).
 		vec3 bed_color = water_color;
 		float bed_alpha = 1.0;
 		vec3 bank_c = water_color;
 		float bank_a = 0.0;
-		vec3 woods_c = water_color;
-		float woods_a = 0.0;
-		float tree_shade = 0.0;
 		if (half_width > 3.5) {
-			// Whether this point lies inside a town's built-up flat (quays, streets, walls): keep riverside woodland
-			// galleries off urban cobbles and reduce bar intrusion under bridges.
+			// Whether this point lies inside a town's built-up flat (quays, streets, walls): reduce bar intrusion under bridges.
 			float urban = 0.0;
 			vec2 tf = (here - town_flats_rect.xy) / town_flats_rect.zw;
 			if (tf.x > 0.0 && tf.y > 0.0 && tf.x < 1.0 && tf.y < 1.0) {
@@ -429,12 +346,9 @@ void fragment() {
 			float light = land_light(here, footprint, sun);
 			vec3 ground_here = land_ground(here, footprint);
 			vec3 soil_grain = grain(here, 0.88);
-			vec3 leaf_season = pow(season_leaf(), vec3(2.2));
-			// Gravel, sand and seasonal riparian foliage grounded in the land's own colour.
+			// Gravel and sand grounded in the land's own colour.
 			vec3 grit = mix(gravel, ground_here, ground_share) * mix(vec3(1.0), soil_grain, 0.55) * light;
 			vec3 sand_c = mix(bar_sand, ground_here, 0.32) * mix(vec3(1.0), soil_grain, 0.5) * light;
-			vec3 scrub_leaf = mix(ground_here * 0.90, scrub * leaf_season, 0.62);
-			vec3 wood_leaf = mix(ground_here * 0.88, bank_wood * leaf_season, 0.62);
 			float fine_shown = 1.0 - smoothstep(0.004, 0.015, footprint);
 			float grain2 = noise2(here * 85.0);
 			float mottle = gnoise(here * 9.0) + 0.5 * gnoise(here * 23.0 + 3.0);
@@ -445,8 +359,8 @@ void fragment() {
 			float shoal = 0.0;
 			vec3 shoal_c = sand_c;
 			// A braided bed (greto): threads of water parting and joining round cobble/shingle bars, the main thread
-			// wandering from side to side; higher bars grown over with seasonal willow scrub; gravel darker and wet
-			// beside the threads, weathered toward the local soil toward the outer margins.
+			// wandering from side to side; gravel darker and wet beside the threads, weathered toward the local soil
+			// toward the outer margins.
 			// Eased gently from 0.02 to 0.55 so braided beds taper smoothly into single channels without a V-pinch.
 			float braided = smoothstep(0.02, 0.55, braid);
 			if (braided > 0.0) {
@@ -474,19 +388,12 @@ void fragment() {
 				float thread_dist = min(abs(n) - thread_w, abs(xn - main_at) - main_half);
 				shoal = (1.0 - smoothstep(-0.10, 0.0, thread_dist)) * wet * 0.45 * braided;
 				shoal_c = grit * 0.82;
-				// Higher bars grown over with seasonal willow scrub (real lit crowns, not flat ovals).
-				float m = gnoise(vec2(beds / 1.3, xn * 2.1) + 17.0) + 0.4 * gnoise(vec2(beds / 0.5, xn * 4.2) + 5.0);
-				float scrub_mass = smoothstep(0.20, 0.42, m) * (1.0 - smoothstep(0.72, 0.94, abs(xn))) * (1.0 - wet) * smoothstep(0.25, 0.65, braided);
-				float scrub_shade = 0.0;
-				vec4 scrub_can = canopy_at(here, scrub_mass, scrub_leaf, light, footprint, scrub_shade);
 				// Wet dark shingle along the water threads, dry washed pale shingle on active crowns, soil-weathered
 				// older gravel toward the outer margin of the bed.
 				float damp = 1.0 - smoothstep(0.0, 0.16, max(thread_dist, 0.0));
 				vec3 outer_grit = mix(grit, ground_here * light * 0.95, 0.52 * smoothstep(0.55, 0.95, abs(xn)));
 				vec3 bar = outer_grit * (1.0 - 0.24 * damp) * (1.0 + 0.12 * fine_shown * (grain2 - 0.5));
 				bar = mix(bar, mix(grit, ground_here * light, 0.55) * 0.90, 0.42 * smoothstep(-0.05, 0.48, mottle));
-				bar *= 1.0 - 0.28 * scrub_shade;
-				bar = mix(bar, scrub_can.rgb, scrub_can.a);
 				dry = (1.0 - wet) * smoothstep(0.05, 0.45, braided);
 				dry_c = bar;
 			}
@@ -509,14 +416,6 @@ void fragment() {
 				float bar_shoal = (1.0 - smoothstep(0.0, 0.26, bar_edge - abs(xn))) * (1.0 - point_bar) * step(0.04, bar) * 0.58;
 				float bar_damp = 1.0 - smoothstep(bar_edge, bar_edge + 0.18, abs(xn));
 				vec3 point_c = sand_c * (1.0 - 0.24 * bar_damp) * (1.0 + 0.11 * fine_shown * (grain2 - 0.5));
-				// Pioneer willow scrub on the higher rural back of wide point bars.
-				float back_bar = smoothstep(bar_edge + 0.20, 0.96, abs(xn)) * smoothstep(0.32, 0.65, bar) * (1.0 - smoothstep(0.15, 0.5, urban));
-				if (back_bar > 0.02) {
-					float pb_shade = 0.0;
-					vec4 pb_can = canopy_at(here, back_bar * 0.85, scrub_leaf, light, footprint, pb_shade);
-					point_c *= 1.0 - 0.22 * pb_shade;
-					point_c = mix(point_c, pb_can.rgb, pb_can.a * 0.85);
-				}
 
 				// Streamlined mid-stream islands only on wide, open stretches away from tight urban bridges.
 				float great = smoothstep(0.11, 0.18, edge * map_px);
@@ -533,11 +432,6 @@ void fragment() {
 					bar_shoal = max(bar_shoal, isle_shoal);
 					float isle_damp = 1.0 - smoothstep(at, at + 0.07, n);
 					island_c = sand_c * (1.0 - 0.22 * isle_damp);
-					float isle_wood = smoothstep(at + 0.05, at + 0.16, n);
-					float isle_shade = 0.0;
-					vec4 isle_can = canopy_at(here, isle_wood, wood_leaf, light, footprint, isle_shade);
-					island_c *= 1.0 - 0.25 * isle_shade;
-					island_c = mix(island_c, isle_can.rgb, isle_can.a);
 				}
 
 				float sandy = max(point_bar, island);
@@ -572,40 +466,17 @@ void fragment() {
 				bank_c = bank_soil * mix(0.94, 0.68, damp_soil);
 				bank_a = on_bank * mix(0.62, 0.82, damp_soil) * smoothstep(3.5, 8.0, edge);
 			}
-
-			// Along the banks outside walled town cores, broken galleries of willow and poplar rendered as lit,
-			// seasonal tree crowns with south-east shade; meadows reach the water between the clumps.
-			float beyond = (off - edge) * map_px;
-			float wood_reach = max(3.5, (0.72 + 0.35 * braid) * edge) * map_px;
-			float g = gnoise(here / WOOD_CLUMP) + 0.35 * gnoise(here / (0.45 * WOOD_CLUMP) + 3.0);
-			// Fade cleanly to 0 before the strip's outer boundary so clumps never clip in a straight line.
-			float strip_fade = 1.0 - smoothstep(0.75, 0.96, abs(across) / max(strip_reach, 1.0));
-			float rural = 1.0 - smoothstep(0.12, 0.48, urban);
-			float wood_band = smoothstep(-1.2, 0.8, off - edge) * (1.0 - smoothstep(0.35, 1.08, beyond / max(wood_reach, 1e-4)));
-			float wood_mass = smoothstep(-0.10, 0.22, g + 0.26 - 0.72 * max(beyond, 0.0) / max(wood_reach, 1e-4))
-				* wood_band * banked * rural * strip_fade * smoothstep(3.5, 8.5, edge);
-			vec4 wood_can = canopy_at(here, wood_mass, wood_leaf, light, footprint, tree_shade);
-			woods_c = wood_can.rgb;
-			woods_a = wood_can.a * 0.92;
-			tree_shade *= rural * strip_fade * banked * smoothstep(3.5, 8.5, edge);
 		}
 
-		// Layer order: river bed (water / gravel / bars) -> earthen soil bank -> cast tree shade -> willow/poplar crowns.
+		// Layer order: river bed (water / gravel / bars) -> earthen soil bank.
 		float bed_a = in_bed * bed_alpha;
 		vec3 under_c = bed_color * bed_a + bank_c * bank_a * (1.0 - bed_a);
 		float under_a = bed_a + bank_a * (1.0 - bed_a);
 		if (under_a > 1e-4) {
 			under_c /= under_a;
 		}
-		under_c *= 1.0 - 0.30 * tree_shade;
-		// Tree shadow outside the bed/bank gently darkens the ground too.
-		float shade_only = tree_shade * 0.28 * (1.0 - under_a);
-		vec3 ground_shadow_c = vec3(0.05, 0.06, 0.04);
-		vec3 base_c = under_c * under_a + ground_shadow_c * shade_only;
-		float base_a = under_a + shade_only;
-		alpha = woods_a + base_a * (1.0 - woods_a);
-		color = (woods_c * woods_a + base_c * (1.0 - woods_a)) / max(alpha, 1e-4);
-		color = land_haze(color, VERTEX, CAMERA_POSITION_WORLD.y);
+		alpha = under_a;
+		color = land_haze(under_c, VERTEX, CAMERA_POSITION_WORLD.y);
 	} else {
 		// The flat maps' water by a shore (sea.gdshader): coastal water, the earth going under it at the waterline,
 		// less in a lake and inland (land all around: the coast field's average over some 32 pixels around is on land).
