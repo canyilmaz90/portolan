@@ -1974,7 +1974,7 @@ impl Plan<'_, '_> {
             // (the piantata of the plain, the alberata of the hills: Sereni, Storia del paesaggio agrario italiano,
             // 1961; the rows of trees in Leonardo's drawing of the Arno valley, 1473); a vineyard of its own now and
             // then on the hills.
-            let piantata = crop == Crop::Vines && (self.plain || !rng.chance(0.35));
+            let piantata = crop == Crop::Vines && (self.plain || !rng.chance(0.18));
             let crop = if piantata { rng.pick(&[Crop::Wheat, Crop::Green, Crop::Green, Crop::Stubble]) } else { crop };
             let (look, kind) = crop.look();
             let (least, most) = crop.spread();
@@ -2008,14 +2008,17 @@ impl Plan<'_, '_> {
                         self.clump(p, rng.range(0.045, 0.075), count, &[1, 1, 2, 3], 1.3, &mut rng);
                     }
                 }
-            } else if crop == Crop::Olives || (self.olives && grade > 80.0 && kind == SOWN && rng.chance(0.3)) {
+            } else if crop == Crop::Olives || (self.olives && grade > 80.0 && kind == SOWN && rng.chance(0.45)) {
                 // Olives along the contour, over a whole grove or a row or two through the corn (the coltura
                 // promiscua: specialised groves are mostly of the 19th century, Sereni).
                 let up = self.uphill.get(mid).unwrap_or([0.0, 0.0]);
                 let along = if length(up) > 0.5 { turn(up) } else { long };
-                let gap = if crop == Crop::Olives { 0.075 } else { 0.11 };
-                let rows = if crop == Crop::Olives { 99 } else { rng.pick(&[1, 1, 2]) };
-                self.olive_rows(&outline, mid, along, (gap, 0.068, (0.5, 0.95), 0.2), rows, 3, &mut rng);
+                let (gap, rows, missing) = if crop == Crop::Olives {
+                    (rng.range(0.085, 0.115), 99, 0.3)
+                } else {
+                    (rng.range(0.1, 0.14), rng.pick(&[1, 1, 2, 2, 3]), 0.25)
+                };
+                self.olive_rows(&outline, mid, along, (gap, 0.075, (0.45, 1.0), missing), rows, 3, &mut rng);
             } else if farm.is_some_and(|x| length(sub(self.farms[x].yard, mid)) < 0.7) && rng.chance(0.06) {
                 // An orchard by the farm.
                 self.olive_rows(&outline, mid, long, (0.085, 0.068, (0.5, 0.95), 0.2), 99, 1, &mut rng);
@@ -2034,7 +2037,8 @@ impl Plan<'_, '_> {
 
     /// Rows of trees across a field along `along`, `gap` apart (at most `rows` of them about its middle), a tree
     /// about every `step` along them, of `sizes` and of `kind` (3 olives, 1 fruit trees or a piantata's maples):
-    /// loose, the trees of every size, a third of a spacing off their places and `missing` of them gone.
+    /// loose, every row a little off its spacing, each wandering along the land, each tree some 30% off its place
+    /// and now and then a run of them gone.
     #[allow(clippy::too_many_arguments)]
     fn olive_rows(
         &mut self,
@@ -2052,23 +2056,37 @@ impl Plan<'_, '_> {
             let x = dot(sub(*p, mid), across);
             (lo, hi) = (lo.min(x), hi.max(x));
         }
-        let count = (((hi - lo) / gap) as usize).min(rows.max(1) * 2 - 1).max(1);
+        let count = (((hi - lo) / gap) as usize).min(rows.max(1)).max(1);
         let first = -0.5 * (count - 1) as f32 * gap;
+        let mut gap_left: usize = 0;
         for r in 0..count {
-            let x = first + r as f32 * gap * rng.range(0.85, 1.15);
+            // Each row its own distance from the last, a third either way, and its own slow wander along the field.
+            let x = first + r as f32 * gap * rng.range(0.7, 1.3);
             if x < lo + 0.02 || x > hi - 0.02 {
                 continue;
             }
             let o = add(mid, mul(across, x));
+            let bend = rng.range(-0.55, 0.55) * gap;
+            let (wave, phase) = (rng.range(3.0, 9.0), rng.range(0.0, TAU));
             for (t0, t1) in chords(outline, o, along) {
                 let mut t = t0 + rng.range(0.02, 0.05);
                 while t < t1 - 0.02 {
-                    if !rng.chance(missing) {
-                        let p = add(add(o, mul(along, t)), mul(across, rng.range(-0.01, 0.01)));
-                        let size = rng.range(sizes.0, sizes.1);
-                        self.tree(p, size, kind, rng);
+                    if gap_left > 0 {
+                        gap_left -= 1;
+                        t += step * rng.range(0.65, 1.35);
+                        continue;
                     }
-                    t += step * rng.range(0.7, 1.3);
+                    if rng.chance(missing) {
+                        // A gap in the row: a tree or two gone, where one died or was never set.
+                        gap_left = rng.pick(&[0, 0, 1, 1, 2, 3]);
+                        t += step * rng.range(0.65, 1.35);
+                        continue;
+                    }
+                    let drift = bend * (t * wave + phase).sin();
+                    let p = add(add(o, mul(along, t)), mul(across, drift + rng.range(-0.3, 0.3) * gap));
+                    let size = rng.range(sizes.0, sizes.1);
+                    self.tree(p, size, kind, rng);
+                    t += step * rng.range(0.65, 1.35);
                 }
             }
         }
@@ -2089,7 +2107,7 @@ impl Plan<'_, '_> {
         if !self.plain {
             shares[index(Crop::Vines)] += 0.12 * smoothstep(80.0, 400.0, grade) + 0.06;
             if self.olives {
-                shares[index(Crop::Olives)] += 0.18 * smoothstep(120.0, 500.0, grade) + 0.02;
+                shares[index(Crop::Olives)] += 0.06 * smoothstep(120.0, 500.0, grade) + 0.005;
             }
         } else {
             shares[index(Crop::Olives)] = 0.0;

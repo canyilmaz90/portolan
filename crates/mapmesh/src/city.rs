@@ -2120,7 +2120,16 @@ fn frontage(
         // Its garden behind, as deep as there is room for.
         for k in [1.0, 0.6, 0.3] {
             let long = plot * k * rng.range(0.75, 1.0);
-            let garden = [outline[3], outline[2], add(outline[2], mul(n1, long)), add(outline[3], mul(n0, long))];
+            // The garden's own work (its edge, its beds) draws on its own stream, so what the street builds is
+            // exactly as it was however a garden is dug.
+            let mut garden_rng = Rng(mix(seed ^ a.to_bits()));
+            // Its far edge wanders as a garden wall or a hedge would, a little in or out at each side.
+            let garden = [
+                outline[3],
+                outline[2],
+                add(outline[2], mul(n1, long + garden_rng.range(-0.012, 0.012))),
+                add(outline[3], mul(n0, long + garden_rng.range(-0.012, 0.012))),
+            ];
             if long < 0.04 || !garden.iter().all(|p| fits(*p)) || !taken.free(&garden) {
                 continue;
             }
@@ -2134,7 +2143,13 @@ fn frontage(
             ]);
             let across = sub(garden[1], garden[0]);
             let tone = shade(rgb_of(crop), rng.range(0.9, 1.08));
-            soil.field(middle(&garden), &garden, |_| 1.0, across[1].atan2(across[0]), tone, kind);
+            if garden_rng.chance(0.7) {
+                // Dug in beds of its own, uneven, not one square of green; no hedge, with a house on one side and
+                // its neighbours' gardens on the others.
+                beds_own(soil, &garden, across[1].atan2(across[0]), &[(kind, tone)], None, &mut garden_rng);
+            } else {
+                soil.field(middle(&garden), &garden, |_| 1.0, across[1].atan2(across[0]), tone, kind);
+            }
             if rng.chance(0.4) {
                 let end = lerp(lerp(garden[2], garden[3], 0.5), middle(&garden), 0.3);
                 grove(out, end, 0.028, 4, &[1, 1, 3], rng, |_| true);
@@ -2182,29 +2197,55 @@ fn turned(outline: &[P2; 4], angle: f32) -> [P2; 4] {
     })
 }
 
-/// Corners about `at` in a frame of its own: `u` along `way`, `v` along `back`.
 /// A kitchen garden on `quad` (its corners in order round it), dug by hand: its corners a little off true, its beds
-/// of unequal width side by side along it, each a little lighter or darker than the next, its furrows at `angle`.
+/// of unequal width and length, each starting and ending where it was dug rather than on a line, each a little
+/// lighter or darker than the next, its furrows at `angle`.
+///
+/// It draws on `rng` only what a garden has always drawn, in the same order, and does the rest of its work on a
+/// stream of its own (`beds_own`): a town's layout stays as it was however its gardens are dug.
 fn beds(soil: &mut Geometry, quad: &[P2; 4], angle: f32, tone: Rgb, kind: f32, rng: &mut Rng) {
     let size = length(sub(quad[1], quad[0])).min(length(sub(quad[3], quad[0])));
     let q = quad.map(|p| add(p, mul([rng.range(-1.0, 1.0), rng.range(-1.0, 1.0)], 0.08 * size)));
     let count = rng.pick(&[2, 3, 3, 4]);
     let widths: Vec<f32> = (0..count).map(|_| rng.range(0.6, 1.4)).collect();
+    let styles: Vec<(f32, Rgb)> = widths.iter().map(|_| (kind, shade(tone, rng.range(0.92, 1.08)))).collect();
+    let hedge = rng.chance(0.7).then(|| (rng.range(0.005, 0.008), shade(rgb(0.2, 0.26, 0.12), rng.range(0.9, 1.1))));
+    let mut own = Rng(mix(rng.0 ^ 0x9e37_79b9));
+    beds_own(soil, &q, angle, &styles, hedge, &mut own);
+}
+
+/// The beds of a kitchen garden on `q`, each its own width and length, its own crop from `styles` (in turn), its
+/// furrows at `angle`, and a hedge about it if `hedge` (how wide, its color).
+fn beds_own(
+    soil: &mut Geometry,
+    q: &[P2; 4],
+    angle: f32,
+    styles: &[(f32, Rgb)],
+    hedge: Option<(f32, Rgb)>,
+    rng: &mut Rng,
+) {
+    let size = length(sub(q[1], q[0])).min(length(sub(q[3], q[0])));
+    let count = rng.pick(&[2, 3, 3, 4, 5]);
+    let widths: Vec<f32> = (0..count).map(|_| rng.range(0.45, 1.55)).collect();
     let total: f32 = widths.iter().sum();
-    let mut from = 0.0;
-    for w in widths {
-        let to = from + w / total;
-        let bed = [lerp(q[0], q[1], from), lerp(q[0], q[1], to), lerp(q[3], q[2], to), lerp(q[3], q[2], from)];
-        soil.field(middle(&bed), &bed, |_| 1.0, angle, shade(tone, rng.range(0.92, 1.08)), kind);
+    let mut from = rng.range(0.0, 0.05);
+    for (b, w) in widths.into_iter().enumerate() {
+        let to = (from + (1.0 - from) * w / total).min(0.98);
+        // Its own length: one end short of the garden's edge, the other running on past where the next begins, as
+        // the spade left them; and its corners a little off square.
+        let (v0, v1) = (rng.range(-0.08, 0.07), rng.range(0.84, 0.98));
+        let at = |u: f32, v: f32| add(lerp(q[0], q[1], u), mul(sub(q[3], q[0]), v));
+        let bed = [at(from, v0), at(to, v0), at(to, v1), at(from, v1)]
+            .map(|p| add(p, mul([rng.range(-1.0, 1.0), rng.range(-1.0, 1.0)], 0.015 * size)));
+        let (kind, tone) = styles[b % styles.len()];
+        soil.field(middle(&bed), &bed, |_| 1.0, angle, shade(tone, rng.range(0.9, 1.1)), kind);
         from = to;
     }
     // Most hedged about, against the beasts (city_ground.gdshader draws it standing, as the country's hedges).
-    if rng.chance(0.7) {
-        let c = middle(&q);
+    if let Some((wide, color)) = hedge {
+        let c = middle(q);
         let at = |p: P2, by: f32| add(p, mul(unit(sub(p, c)), by * std::f32::consts::SQRT_2));
-        let wide = rng.range(0.005, 0.008);
         let (outer, inner) = (q.map(|p| at(p, wide)), q.map(|p| at(p, -wide)));
-        let color = shade(rgb(0.2, 0.26, 0.12), rng.range(0.9, 1.1));
         for k in 0..4 {
             let j = (k + 1) % 4;
             let feet = [[1.0, 1.0, 1.0, -1.0], [1.0, 1.0, 1.0, -1.0], [1.0, 1.0, 1.0, 1.0], [1.0, 1.0, 1.0, 1.0]];
@@ -2213,6 +2254,30 @@ fn beds(soil: &mut Geometry, quad: &[P2; 4], angle: f32, tone: Rgb, kind: f32, r
     }
 }
 
+/// An orchard's trees about `p`: loose rows of a different count, their trees staggered along each row by half a
+/// step now and then, each off its place by up to half a step, some gone, of unequal size, as it was planted and as the
+/// years left it.
+fn orchard_trees(standing: &mut Geometry, p: P2, way: P2, across: P2, rng: &mut Rng) {
+    let mut own = Rng(mix(rng.0 ^ 0x2f6b_81d5));
+    let rows = own.pick(&[3, 4, 4, 5]);
+    let bend = own.range(-0.18, 0.18);
+    for i in 0..rows {
+        let stagger = if own.chance(0.5) { 0.5 } else { 0.0 };
+        let per = own.pick(&[2, 3, 3, 4]);
+        for j in 0..per {
+            if own.chance(0.16) {
+                continue;
+            }
+            let size = own.range(0.45, 0.8);
+            let tone = own.unit();
+            let u = -0.07 + 0.04 * (i as f32 + own.range(-0.45, 0.45));
+            let v = -0.05 + 0.04 * (j as f32 + stagger + own.range(-0.45, 0.45)) + bend * u;
+            standing.tree(add(p, add(mul(way, u), mul(across, v))), size, 3, tone);
+        }
+    }
+}
+
+/// Corners about `at` in a frame of its own: `u` along `way`, `v` along `back`.
 fn framed(at: P2, way: P2, back: P2, (u0, u1): (f32, f32), (v0, v1): (f32, f32)) -> [P2; 4] {
     let p = |u: f32, v: f32| add(at, add(mul(way, u), mul(back, v)));
     [p(u0, v0), p(u1, v0), p(u1, v1), p(u0, v1)]
@@ -3828,7 +3893,16 @@ fn village(
         if fits(&plot) {
             let kind = rng.pick(&[SOWN, VINES, SOWN]);
             let crop = rng.pick(&[(0.33, 0.41, 0.24), (0.5, 0.41, 0.32), (0.31, 0.39, 0.2)]);
-            soil.field(middle(&plot), &plot, |_| 1.0, way[1].atan2(way[0]) + PI / 2.0, rgb_of(crop), kind);
+            let tone = rgb_of(crop);
+            let mut own = Rng(mix(rng.0 ^ 0x7a3c_9e15));
+            if own.chance(0.4) {
+                let hedge = own
+                    .chance(0.5)
+                    .then(|| (own.range(0.004, 0.006), shade(rgb(0.2, 0.26, 0.12), own.range(0.9, 1.1))));
+                beds_own(soil, &plot, way[1].atan2(way[0]) + PI / 2.0, &[(kind, tone)], hedge, &mut own);
+            } else {
+                soil.field(middle(&plot), &plot, |_| 1.0, way[1].atan2(way[0]) + PI / 2.0, tone, kind);
+            }
         }
         grove(out, add(yard, mul(side, hand * 0.13)), 0.08, 6, &[1, 1, 3], rng, |p| {
             ground.buildable(land, p, 0.1) && away(&[yard, yard], p) > 0.12
@@ -5867,33 +5941,35 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
                     continue;
                 }
                 taken.claim(&block);
+                // Its beds of unequal width and length, not equal strips; their crops drawn as the strips' were,
+                // in the same order, so the rest of the town is laid as it was.
                 let strips = rng.pick(&[3, 4, 5]);
-                for k in 0..strips {
-                    let u0 = -long / 2.0 + long * k as f32 / strips as f32;
-                    let strip = framed(p, way, across, (u0, u0 + long / strips as f32), (-wide / 2.0, wide / 2.0));
+                let mut styles = Vec::with_capacity(strips);
+                for _ in 0..strips {
                     let (kind, crop) = rng.pick(&[
                         (SOWN, (0.31, 0.39, 0.2)),
                         (SOWN, (0.5, 0.41, 0.32)),
                         (VINES, (0.55, 0.46, 0.35)),
                         (MEADOW, (0.33, 0.4, 0.25)),
                     ]);
-                    let tone = shade(rgb_of(crop), rng.range(0.9, 1.08));
-                    soil.field(middle(&strip), &strip, |_| 1.0, way[1].atan2(way[0]), tone, kind);
+                    styles.push((kind, shade(rgb_of(crop), rng.range(0.9, 1.08))));
                 }
+                let mut own = Rng(mix(rng.0 ^ 0x51ed_270b));
+                let hedge = own
+                    .chance(0.6)
+                    .then(|| (own.range(0.005, 0.008), shade(rgb(0.2, 0.26, 0.12), own.range(0.9, 1.1))));
+                beds_own(&mut soil, &block, way[1].atan2(way[0]), &styles, hedge, &mut own);
             } else if roll < 0.86 {
                 let plot = framed(p, way, across, (-0.1, 0.1), (-0.07, 0.07));
                 if !plot.iter().all(|q| fits(*q)) || !taken.free(&plot) {
                     continue;
                 }
                 taken.claim(&plot);
-                soil.lay(&plot, &[[1.0, 0.0]], shade(rgb(0.46, 0.5, 0.28), rng.range(0.9, 1.08)), GRASS);
-                for i in 0..4 {
-                    for j in 0..3 {
-                        let at =
-                            add(p, add(mul(way, -0.066 + 0.044 * i as f32), mul(across, -0.044 + 0.044 * j as f32)));
-                        standing.tree(at, rng.range(0.55, 0.75), 3, rng.unit());
-                    }
-                }
+                // Its grass patch has no true corners: each gives a little.
+                let mut wob = Rng(mix(rng.0 ^ 0x51e3_9a07));
+                let loose = plot.map(|q| add(q, [wob.range(-0.015, 0.015), wob.range(-0.015, 0.015)]));
+                soil.lay(&loose, &[[1.0, 0.0]], shade(rgb(0.46, 0.5, 0.28), rng.range(0.9, 1.08)), GRASS);
+                orchard_trees(&mut standing, p, way, across, &mut rng);
             } else {
                 let disc = ngon(p, 0.1, 8, 0.0);
                 if !taken.free(&disc) {
