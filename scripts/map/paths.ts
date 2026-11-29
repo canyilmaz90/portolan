@@ -49,7 +49,7 @@ export const SEA_SEEDS = join(ROOT, "data/map/seazone-seeds.json");
 export const ADJACENCY_OVERRIDES = join(ROOT, "data/map/adjacency-overrides.json");
 /** Fixes to Natural Earth's island names (scripts/map/places.ts). */
 export const PLACE_NAMES = join(ROOT, "data/map/place-names.json");
-/** Which reservoirs were lakes before their dam, and lake-name fixes (scripts/map/water.ts). */
+/** Historic lake outlines, which reservoirs were lakes before their dam, and lake-name fixes (scripts/map/water.ts). */
 export const LAKE_RULES = join(ROOT, "data/map/lakes.json");
 /** Seed points cutting a big admin-1 unit (or remote land) into subregions (scripts/map/subregions.ts). */
 export const SUBREGION_SPLITS = join(ROOT, "data/map/subregion-splits.json");

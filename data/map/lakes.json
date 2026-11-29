@@ -164,6 +164,30 @@
       "at": [-85.37, 36.6]
     }
   ],
-  "rename": {},
+  "noRivers": [
+    {
+      "name": "Fucino's outlet",
+      "source": "The Fucine basin had no natural outlet: its waters left only by seepage, and the emissary of Claudius (AD 41-52) had silted up; the lake was drained 1855-1878 by Torlonia (Carlo Afan de Rivera, Progetto della restaurazione dello emissario di Claudio, 1836). Natural Earth's Salto runs through the lake's site on towards the Liri and is cut below it.",
+      "ring": [[13.53, 41.92], [13.61, 41.955], [13.72, 41.84], [13.70, 41.76], [13.60, 41.80]]
+    }
+  ],
+  "historic": [
+    {
+      "name": "Lake Fucino",
+      "source": "Approximate ordinary pre-drain extent, not a measured 1490 shoreline: Carlo Afan de Rivera, Progetto della restaurazione dello emissario di Claudio e dello scolo del Fucino (1836), pp. 350-351, and N. de Luca's 1835 Carta topografica del bacino del Fucino, Tav. 5 (IGM 394603), which distinguish ordinary and high-water perimeters; area guided by Sara Carallo, Società Geografica Italiana, Sulle tracce del lago: storia del Fucino (2020), about 150 km². Ring traced (scale 1:40000, anchored on Avezzano) from the lake's outer shore on the 1875 'Prosciugamento del Lago Fucino: Piano del lago' map (Wikimedia Commons, File:Lago Fucino 1875.jpg), longer NW-SE with the bay by Avezzano and Celano, the shore drawn in at Luco and Trasacco, Ortucchio's promontory and S. Benedetto on the east shore, scaled to about 150 km2. Surface 660 m follows the pre-reclamation shoreline reported from Carlo Giraudi's lake-level studies.",
+      "surfaceMetres": 660,
+      "ring": [[13.43495,42.04394],[13.44913,42.05271],[13.46173,42.05915],[13.47118,42.06324],[13.48377,42.065],[13.49637,42.06289],[13.50897,42.0609],[13.52157,42.05856],[13.53417,42.05739],[13.54204,42.0547],[13.55149,42.0519],[13.56094,42.04804],[13.57196,42.04394],[13.57984,42.03985],[13.58771,42.03575],[13.59558,42.03107],[13.60346,42.02406],[13.60976,42.01762],[13.61763,42.01119],[13.62551,42.00475],[13.63495,41.99832],[13.64283,41.98896],[13.64913,41.9796],[13.65228,41.97142],[13.6507,41.96557],[13.64677,41.96206],[13.63968,41.95855],[13.62708,41.95679],[13.61921,41.95445],[13.60661,41.9527],[13.59401,41.9527],[13.58614,41.95504],[13.58299,41.95972],[13.57669,41.96323],[13.56881,41.96557],[13.55936,41.96732],[13.54834,41.96849],[13.53732,41.97025],[13.52787,41.97142],[13.51684,41.97317],[13.50582,41.97259],[13.49637,41.97142],[13.48692,41.96849],[13.47747,41.96674],[13.46803,41.96674],[13.46015,41.97142],[13.45228,41.9796],[13.44598,41.98662],[13.44125,41.99247],[13.43653,41.99832],[13.43181,42.00183],[13.43023,42.00768],[13.43102,42.01704],[13.43181,42.02639],[13.43338,42.03575]]
+    },
+    {
+      "name": "Lake Bientina",
+      "source": "Irregular, lobed 16 km² Chiaro (shape schematic; Leonardo's RL 12685 only sketches it, no usable outline), the northern permanent open water, not the 27 km² lake-and-marsh basin or the roughly 100 km² flood footprint: Attilio Mori, Bientina, Enciclopedia Italiana (1930, Treccani); cross-checked against Leonardo, Windsor RL 12685 (c. 1503-1504) and Regione Toscana's CASTORE pre-drain cadastres. Basin position and 5 m surface guided by GeoNames 12233324 and the Comune di Bientina's 5-9 m Bosco Tanali basin; the exact 1490 shoreline is unresolved.",
+      "surfaceMetres": 5,
+      "ring": [[10.71903,43.74876],[10.71916,43.75123],[10.71551,43.75379],[10.71011,43.75607],[10.70463,43.75802],[10.69942,43.7597],[10.69415,43.76113],[10.68886,43.76231],[10.68397,43.76344],[10.67952,43.76485],[10.67483,43.76658],[10.66922,43.76811],[10.66303,43.76867],[10.6575,43.76792],[10.65346,43.76639],[10.65019,43.76507],[10.64608,43.76459],[10.64034,43.76469],[10.63418,43.76454],[10.62984,43.76353],[10.62839,43.76174],[10.62867,43.75976],[10.62832,43.75798],[10.62607,43.7563],[10.62286,43.75437],[10.62084,43.75203],[10.62155,43.74948],[10.62497,43.74703],[10.63023,43.74488],[10.63669,43.74315],[10.64412,43.74213],[10.65196,43.74209],[10.65908,43.74299],[10.66457,43.74418],[10.66873,43.74475],[10.67292,43.74424],[10.67819,43.74309],[10.68411,43.74226],[10.68923,43.74243],[10.69284,43.74344],[10.69601,43.74456],[10.70067,43.74531],[10.70743,43.74589],[10.71453,43.74691]]
+    }
+  ],
+  "rename": {
+    "ne_id:1159118119": "Lake Bolsena"
+  },
+  "smooth": ["Lake Bolsena"],
   "ignore": ["Whitefish Bay"]
 }
