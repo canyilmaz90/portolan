@@ -260,8 +260,21 @@ void fragment() {
 		float seen = max(coverage, fades.x) * (1.0 - smoothstep(fades.y, fades.z, map_px));
 		alpha = (0.95 - 0.08 * rank) * mix(tent, verge, near) * seen;
 	} else if (material == 6) {
-		// A canal's water (Milan's moat), still and green-brown, rippling a little.
-		color *= 0.85 + 0.3 * texture(noise_map, map_xz / (unit * 0.2)).g;
+		// A canal's or brook's water: matching the rivers' shallow-to-coastal water with gentle ripples;
+		// a natural brook (mark.w > 0.5) is narrower with ragged, soft mossy/earthy banks.
+		float across_stream = abs(mark.y);
+		float ripple = texture(noise_map, map_xz / (unit * 0.16)).g;
+		color *= 0.88 + 0.24 * ripple;
+		if (mark.w > 0.5) {
+			float bank = texture(noise_map, map_xz / (unit * 0.09)).r;
+			float edge = across_stream + 0.28 * (bank - 0.5);
+			vec3 bank_tint = land_ground(map_xz, footprint) * vec3(0.75, 0.82, 0.68);
+			color = mix(color, bank_tint, smoothstep(0.45, 0.92, edge) * 0.55);
+			alpha *= 1.0 - smoothstep(0.65, 1.0, edge);
+		} else {
+			color = mix(color, color * vec3(1.12, 1.1, 1.0), smoothstep(0.5, 0.95, across_stream) * 0.4);
+			alpha *= 1.0 - smoothstep(0.86, 1.0, across_stream);
+		}
 	} else {
 		// The town's own earth: trodden bare where it is walked, green where it is left.
 		float green = smoothstep(0.35, 0.65, mark.w + 0.5 * (broad.r - 0.5));

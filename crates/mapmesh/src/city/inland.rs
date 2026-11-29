@@ -2064,7 +2064,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                 let band =
                     [q.wall_point(k, 0.11), q.wall_point(next, 0.11), q.wall_point(next, 0.19), q.wall_point(k, 0.19)];
                 if band.iter().all(|c| ground.shore(*c) > 0.05 && !ground.river(*c) && outside(*c) > 0.05) {
-                    soil.lay(&band, &[[1.0, 0.0]], rgb(0.18, 0.29, 0.31), CANAL);
+                    soil.lay(&band, &[[1.0, 0.0]], rgb(0.24, 0.49, 0.51), CANAL);
                 }
             }
         }
@@ -2359,7 +2359,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                 let mut canal: Vec<(P2, f32)> = Vec::new();
                 let mut cur = moat_pt;
                 for s in 0..36 {
-                    let wobble = 0.06 * (smooth2(cur[0] * 0.9, cur[1] * 0.9, site.seed ^ (s as u32)) - 0.5);
+                    let wobble = 0.06 * (smooth2(cur[0] * 0.9, cur[1] * 0.9, site.seed ^ 0x4e61) - 0.5);
                     let next =
                         if s == 0 { cur } else { add(moat_pt, add(mul(dir, s as f32 * 0.16), mul(side, wobble))) };
                     if s > 2
@@ -2368,15 +2368,15 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                     {
                         break;
                     }
-                    canal.push((next, 0.036));
+                    canal.push((next, 0.032));
                     cur = next;
                     if length(sub(cur, heart)) > extent - 0.4 {
                         break;
                     }
                 }
                 if canal.len() >= 8 {
-                    lay_stream(&mut soil, &canal, false);
-                    taken.claim_line(&canal.iter().map(|(p, _)| *p).collect::<Vec<_>>(), 0.08);
+                    lay_stream(&mut soil, &canal, false, false);
+                    taken.claim_line(&canal.iter().map(|(p, _)| *p).collect::<Vec<_>>(), 0.07);
                     streams.push(canal);
                 }
             }
@@ -2526,13 +2526,10 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
     // Each village on its street, its lane found over the land to its road; then lanes between the villages and to
     // the roads about them.
     for (v, way, q) in &villages {
-        village(&mut standing, &mut soil, &mut ways, ground, land, *v, *way, style, &mut streams, &mut rng);
+        village(&mut standing, &mut soil, &mut ways, ground, land, *v, *way, style, &mut rng);
         let from = sub(*v, mul(*way, 0.42));
         let line = lane(from, *q).unwrap_or_else(|| vec![from, *q]);
         ways.lay(ground, &line, VICINALE);
-    }
-    for s in &streams {
-        taken.claim_line(&s.iter().map(|(p, _)| *p).collect::<Vec<_>>(), 0.05);
     }
     cross_lanes(&mut ways, ground, &villages, &mut lane);
     for k in own_ways..ways.list.len() {
@@ -2575,36 +2572,6 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             avenue(&mut standing, avenue_line[0], avenue_line[1], &mut rng);
             ways.lay(ground, &avenue_line, CARRAIA);
             estates.push((at, foot, avenue_line, big));
-        }
-    }
-    // Downhill valley streams where no river or Naviglio runs near the town.
-    if !has_windmills(style) && !great && !has_wet_river(ground, heart, walled + 2.0) {
-        let mut avoid_roads: Vec<Vec<P2>> = mains.iter().map(|m| m.line.points.clone()).collect();
-        avoid_roads.extend(ways.list.iter().map(|w| w.line.clone()));
-        let at_villages: Vec<P2> = villages.iter().map(|(v, _, _)| *v).collect();
-        let want_streams = if size > 7.0 { 2 } else { 1 };
-        let mut heads: Vec<P2> = Vec::new();
-        for k in 0..24 {
-            if heads.len() >= want_streams {
-                break;
-            }
-            let r_idx = (k * Rays::COUNT / 24) % Rays::COUNT;
-            let p = quarters[0].wall_point(r_idx, rng.range(0.5, 1.1));
-            if outside(p) < 0.4
-                || taken.taken(p)
-                || heads.iter().any(|h| length(sub(*h, p)) < 1.8)
-                || streams.iter().any(|st| away(&st.iter().map(|(q, _)| *q).collect::<Vec<_>>(), p) < 1.2)
-            {
-                continue;
-            }
-            if let Some(stream) =
-                trace_stream(ground, land, p, &avoid_roads, &at_villages, heart, extent - 0.3, site.seed ^ (k as u32))
-            {
-                lay_stream(&mut soil, &stream, true);
-                taken.claim_line(&stream.iter().map(|(q, _)| *q).collect::<Vec<_>>(), 0.05);
-                heads.push(p);
-                streams.push(stream);
-            }
         }
     }
 
@@ -2694,6 +2661,44 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         }
     }
 
+    // Downhill valley brooks outside the walls, suburbs and built yards where no river or Naviglio runs nearby.
+    if !has_windmills(style) && !great && !has_wet_river(ground, heart, walled + 2.0) {
+        let mut avoid_roads: Vec<Vec<P2>> = mains.iter().map(|m| m.line.points.clone()).collect();
+        avoid_roads.extend(ways.list.iter().map(|w| w.line.clone()));
+        let at_villages: Vec<P2> = villages.iter().map(|(v, _, _)| *v).collect();
+        let want_streams = if size > 7.0 { 2 } else { 1 };
+        for k in 0..32 {
+            if streams.len() >= want_streams {
+                break;
+            }
+            let r_idx = (k * Rays::COUNT / 32) % Rays::COUNT;
+            let p = quarters[0].wall_point(r_idx, rng.range(0.6, 1.4));
+            if outside(p) < 0.5 || taken.taken(p) || in_walls(p) {
+                continue;
+            }
+            let traced = {
+                let can_flow = |q: P2| !in_walls(q) && outside(q) > 0.35 && !taken.taken(q);
+                trace_stream(
+                    ground,
+                    land,
+                    p,
+                    &avoid_roads,
+                    &at_villages,
+                    &streams,
+                    &can_flow,
+                    heart,
+                    extent - 0.3,
+                    site.seed ^ (k as u32),
+                )
+            };
+            if let Some((stream, fade_end)) = traced {
+                lay_stream(&mut soil, &stream, true, fade_end);
+                taken.claim_line(&stream.iter().map(|(q, _)| *q).collect::<Vec<_>>(), 0.045);
+                streams.push(stream);
+            }
+        }
+    }
+
     // Mills: windmills only where attested; in Italy, watermills on rivers, streams and the Navigli, and floating
     // mills on the Po, Adige and Tiber.
     if has_windmills(style) {
@@ -2745,21 +2750,24 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         if great {
             // Watermills along Milan's circular Naviglio moat and its feeding canals.
             let mut moat_mills: Vec<P2> = Vec::new();
-            for step in (0..Rays::COUNT).step_by(6) {
+            for step in (2..Rays::COUNT).step_by(3) {
                 if moat_mills.len() >= 2 {
                     break;
                 }
                 let q = &quarters[0];
                 let moat_pt = q.wall_point(step, 0.15);
-                let mill_at = q.wall_point(step, 0.215);
+                let mill_at = q.wall_point(step, 0.198);
                 let toward_water = unit(sub(moat_pt, mill_at));
-                let foot = framed(mill_at, turn(toward_water), toward_water, (-0.08, 0.08), (-0.1, -0.004));
+                let along = turn(toward_water);
+                let foot = framed(mill_at, along, toward_water, (-0.08, 0.08), (-0.1, -0.004));
+                let yard = framed(mill_at, along, toward_water, (-0.105, 0.105), (-0.12, 0.02));
                 let dry_ok = foot.iter().all(|p| ground.buildable(land, *p, 0.14) && ground.grade(*p) < 750.0);
                 let clear = avoid_pts.iter().all(|g| length(sub(*g, mill_at)) > 0.4)
-                    && mains.iter().all(|m| away(&m.line.points, mill_at) > 0.22)
+                    && avoid_lines.iter().all(|l| away(l, mill_at) > 0.17)
+                    && mains.iter().all(|m| away(&m.line.points, mill_at) > 0.24)
                     && moat_mills.iter().all(|m| length(sub(*m, mill_at)) > 1.2);
-                if dry_ok && clear && taken.free(&foot) {
-                    taken.claim(&foot);
+                if dry_ok && clear && taken.free(&yard) {
+                    taken.claim(&yard);
                     watermill(&mut standing, &mut soil, mill_at, toward_water, style, &mut rng);
                     moat_mills.push(mill_at);
                 }
