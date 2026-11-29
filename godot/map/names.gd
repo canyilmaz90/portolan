@@ -5,9 +5,11 @@ extends Node3D
 ## (crates/mapmesh/src/labels.rs). A name's glyphs are quads of an MSDF font's atlas; each kind of name is one mesh
 ## per atlas page (three copies side by side for the wrap). Each kind shows over a band of camera heights (`heights`:
 ## fading in from the first to the second, out from the third to the fourth), and the shader hides a name whose
-## letters are too small or too large on screen. Realms' and provinces' names are placed again when their land
-## changes: the curves on a thread of the bridge's, the glyphs a few milliseconds a frame, so a batch of conquests
-## doesn't stall the map. The resources map leaves counties unnamed, for their goods' symbols.
+## letters are too small or too large on screen. The three bands meet rather than overlap, so a realm's name gives
+## way to its provinces' and a province's to its counties' as the camera comes down, and the counties keep their
+## names at the closest zoom. Realms' and provinces' names are placed again when their land changes: the curves on a
+## thread of the bridge's, the glyphs a few milliseconds a frame, so a batch of conquests doesn't stall the map. The
+## resources map leaves counties unnamed, for their goods' symbols.
 
 enum Kind { REALM, PROVINCE, COUNTY }
 
@@ -16,11 +18,13 @@ const STYLE := {
 		min_px = 8.0, max_px = 110.0, ink = Color(0.18, 0.12, 0.08), halo_alpha = 0.35,
 		heights = [260.0, 420.0, INF, INF]},
 	Kind.PROVINCE: {font = "res://fonts/EBGaramond-Italic.ttf", weight = 500, spacing = 0.04, fill = 0.5,
-		max_height = 8.0, min_px = 11.0, max_px = 48.0, ink = Color(0.2, 0.14, 0.1), halo_alpha = 0.4,
-		heights = [45.0, 80.0, 650.0, 1000.0]},
-	Kind.COUNTY: {font = "res://fonts/EBGaramond.ttf", weight = 450, spacing = 0.03, fill = 0.45, max_height = 1.4,
-		min_px = 10.0, max_px = 60.0, ink = Color(0.22, 0.16, 0.12), halo_alpha = 0.4,
-		heights = [0.0, 0.0, 120.0, 210.0]},
+		max_height = 2.2, min_px = 11.0, max_px = 90.0, ink = Color(0.2, 0.14, 0.1), halo_alpha = 0.4,
+		heights = [30.0, 60.0, 320.0, 480.0]},
+	# Counties are the map's many small names: laid small, and shown only at the closest zoom, where a surveyor
+	# lettered them in a hand no larger than a town's roof.
+	Kind.COUNTY: {font = "res://fonts/EBGaramond.ttf", weight = 450, spacing = 0.03, fill = 0.45, max_height = 0.15,
+		min_px = 10.0, max_px = 110.0, ink = Color(0.22, 0.16, 0.12), halo_alpha = 0.4,
+		heights = [0.0, 0.0, 26.0, 44.0]},
 }
 ## Kinds of names each mode shows (WorldMap.Mode's order).
 const SHOWN := [

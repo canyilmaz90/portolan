@@ -5,6 +5,8 @@
 // stay clear.
 shader_type spatial;
 render_mode unshaded, cull_disabled, fog_disabled, depth_test_disabled, blend_mix;
+// A town standing on the flat map marks its pixels (stencil 2), and the water keeps off them, as the land's fills do.
+stencil_mode read, compare_not_equal, 2;
 
 #include "res://map/coast.gdshaderinc"
 

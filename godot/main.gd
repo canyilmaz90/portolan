@@ -734,7 +734,9 @@ func _update_view() -> void:
 	terrain.set_height_scale(scale)
 	names.set_view(cam.height, scale)
 	settlements.set_view(cam.height, scale, flat)
-	settlements.follow(cam.focus, cam.height)
+	# Towns are only built where they will be seen (the flat maps show them just at the closest zoom).
+	if settlements.visible:
+		settlements.follow(cam.focus, cam.height)
 	army_figures.update(cam.height, scale, flat)
 	markers.height_scale = scale
 	resource_icons.height_scale = scale
@@ -1156,7 +1158,10 @@ func _war_views(dir: String) -> void:
 ## Waits (up to 30 seconds) until the towns in view and the roads between them are built.
 func _towns_built() -> void:
 	var start := Time.get_ticks_msec()
-	await get_tree().process_frame
+	# Let the view update ask for what stands there (settlements.follow runs in _process) before waiting on the bridge,
+	# or a shot of a newly approached town is taken before it is asked for at all.
+	for i in 2:
+		await get_tree().process_frame
 	while settlements.building() and Time.get_ticks_msec() - start < 30000:
 		await get_tree().process_frame
 

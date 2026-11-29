@@ -9,6 +9,9 @@
 // and a paper's grain, as on a printed atlas. From afar the map stays flat.
 shader_type spatial;
 render_mode unshaded, cull_disabled, fog_disabled, depth_test_disabled, blend_mix;
+// Up close the flat map may have a town standing on it (settlements.gd); the city marks its pixels (stencil 2), and
+// the wash keeps off them, so the town shows through it as a portolan drew it.
+stencil_mode read, compare_not_equal, 2;
 
 #include "res://map/map.gdshaderinc"
 #include "res://map/coast.gdshaderinc"
@@ -37,6 +40,8 @@ uniform float relief_scale = 0.006;
 uniform vec3 vellum : source_color = vec3(0.92, 0.86, 0.72);
 uniform vec3 aged : source_color = vec3(0.84, 0.74, 0.56);
 uniform float wash = 0.6;
+// The resources map is a pigment wash too, a little fainter than the holders' colors so its symbols read on it.
+uniform float resource_wash = 0.58;
 
 const vec3 SUN = vec3(-0.55, 0.68, -0.48);
 const float NOISE_PX = 48.0;
@@ -68,10 +73,15 @@ void fragment() {
 	vec3 paper = mix(vellum, aged, smoothstep(0.3, 0.8, tone) * 0.5);
 	vec3 color;
 	if (political) {
-		color = county_color(county, paper, wash);
+		// The ink laid by hand: its coat a little uneven, so a county is never one dead flat note.
+		float coat = texture(noise_map, map_xz * 1.7 / NOISE_PX + vec2(0.13, 0.31)).g;
+		color = county_color(county, paper, wash * (0.94 + 0.12 * coat));
 	} else {
+		// The good's period pigment, washed over the same vellum as the political map's colors.
 		int chief = chief_resource_of(county);
-		color = chief == 0 ? no_resource : texelFetch(resource_colors, ivec2(chief, 0), 0).rgb;
+		vec3 pigment = chief == 0 ? no_resource : texelFetch(resource_colors, ivec2(chief, 0), 0).rgb;
+		float coat = texture(noise_map, map_xz * 1.7 / NOISE_PX + vec2(0.13, 0.31)).g;
+		color = mix(paper, pigment, resource_wash * (0.94 + 0.12 * coat));
 		color *= picked_light(county);
 	}
 	int occupier = occupier_of(county);
@@ -102,27 +112,34 @@ void fragment() {
 		vec3 sun = normalize(SUN);
 		float shade = dot(n, sun) - sun.y;
 		color *= 1.0 + relief * near * clamp(shade, -0.6, 0.4);
-		// The paper's grain.
+		// The paper's grain: a broad tooth and, up close, the fine fibre of the sheet.
 		vec4 grain = texture(noise_map, map_xz * 30.0 / NOISE_PX);
 		color *= 1.0 + 0.05 * near * (grain.r + grain.g - 1.0);
+		float fibre = texture(noise_map, map_xz * 95.0 / NOISE_PX + vec2(0.61, 0.27)).r;
+		color *= 1.0 + 0.035 * near * (fibre - 0.5);
 	}
-	// The rim: a few screen pixels from afar, a kilometre or two up close.
+	// The rim: a few screen pixels from afar, a kilometre or two up close. The shore is measured once; the coarser
+	// readings are only taken where the rim and the slope still show, so inland costs a single fetch.
 	float shore = shore_at(map_xz, footprint);
 	float rim = exp(-2.5 * max(shore, 0.0) / max(0.3, 3.0 * footprint));
-	// Softer by lakes: water with land all around it (the coast field's average over some 32 pixels around is on
-	// land; along a sea's coast it is about the shore).
-	vec2 uv = map_uv(map_xz);
-	rim *= 1.0 - 0.6 * smoothstep(1.0, 4.0, coast_wide(uv, map_size));
 	// Gone from a continent's width away, where every pond in the coast field would speck the land.
 	rim *= 1.0 - smoothstep(2.0, 4.0, footprint);
-	color = mix(color, shore_earth, shore_tint * rim);
+	if (rim > 0.002) {
+		// Softer by lakes: water with land all around it (the coast field's average over some 32 pixels around is on
+		// land; along a sea's coast it is about the shore).
+		vec2 uv = map_uv(map_xz);
+		rim *= 1.0 - 0.6 * smoothstep(1.0, 4.0, coast_wide(uv, map_size));
+		color = mix(color, shore_earth, shore_tint * rim);
+	}
 	// The coast's slope: lit where the land falls toward the sun, shaded where it falls away, a little wider than the
-	// rim.
-	float s = max(0.2, 2.0 * footprint);
-	vec2 inland = vec2(shore_at(map_xz + vec2(s, 0.0), footprint) - shore_at(map_xz - vec2(s, 0.0), footprint),
-		shore_at(map_xz + vec2(0.0, s), footprint) - shore_at(map_xz - vec2(0.0, s), footprint));
-	float facing = dot(-inland / max(length(inland), 1e-4), normalize(SUN.xz));
+	// rim. Its four readings are taken only near a shore.
 	float slope = exp(-2.0 * max(shore, 0.0) / max(0.45, 4.0 * footprint)) * (1.0 - smoothstep(2.0, 4.0, footprint));
-	color *= 1.0 + shore_relief * slope * facing;
+	if (slope > 0.002) {
+		float s = max(0.2, 2.0 * footprint);
+		vec2 inland = vec2(shore_at(map_xz + vec2(s, 0.0), footprint) - shore_at(map_xz - vec2(s, 0.0), footprint),
+			shore_at(map_xz + vec2(0.0, s), footprint) - shore_at(map_xz - vec2(0.0, s), footprint));
+		float facing = dot(-inland / max(length(inland), 1e-4), normalize(SUN.xz));
+		color *= 1.0 + shore_relief * slope * facing;
+	}
 	ALBEDO = color;
 }

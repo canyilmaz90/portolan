@@ -1,9 +1,10 @@
 class_name Settlements
 extends Node3D
-## Each county's seat as a settlement on the ground (settlements.gdshader), in the terrain and political modes: a
-## cluster of houses from the MegaKit (tools/build_houses.gd), more of them and bigger the more people the county has,
-## set in a spiral around its seat on its own land; a walled county's ringed by walls and towers, and a keep at its
-## middle. Houses are drawn many times life size, as the reference pictures draw them, and only up close (CLOSE_UP_TO). The map is cut
+## Each county's seat as a settlement on the ground (settlements.gdshader), in the terrain and, as a vignette on the
+## wash, on the flat maps up close: a cluster of houses from the MegaKit (tools/build_houses.gd), more of them and
+## bigger the more people the county has, set in a spiral around its seat on its own land; a walled county's ringed by
+## walls and towers, and a keep at its middle. Houses are drawn many times life size, as the reference pictures draw
+## them, only up close (CLOSE_UP_TO, or FLAT_CLOSE_UP_TO on the flat maps). The map is cut
 ## into square blocks, each drawn as one MultiMesh per model, so the camera's view leaves out the rest and each block
 ## takes the simpler versions of its models from afar.
 ##
@@ -11,9 +12,11 @@ extends Node3D
 ## city, through the bridge's Towns): its fabric of blocks along the shore, its landmarks as it is great, its walls as
 ## the sim has them, its harbor and ships (city.gdshader, with their shadows on the ground: city_shadow.gdshader), on
 ## the ground it has made (city_ground.gdshader): its streets and squares, and around it its suburbs, fields, roads
-## and villages; and the roads between the region's seats (crates/mapmesh's roads). The roads are found once at
-## load, and each town is built on the bridge's threads when the camera comes near it, nearest first, and let go when
-## it is far.
+## and villages; and the roads between the region's seats (crates/mapmesh's roads). On the flat maps that ground
+## (the fields and earth) is left off, so its buildings, walls, streets and roads stand on the wash; the town marks
+## its pixels in the stencil (city.gdshader, settlements.gdshader), and the fills and sea keep off them (fill.gdshader,
+## sea.gdshader). The roads are found once at load, and each town is built on the bridge's threads when the camera
+## comes near it, nearest first, and let go when it is far.
 
 ## The models, by how big a house is, smallest first; the walls' and the keep's.
 const HOUSES := ["cottage", "cottage-long", "house", "townhouse", "merchant", "hall", "manor"]
@@ -27,8 +30,10 @@ const SPACING := 0.7
 const BLOCK := 64.0
 ## How soon blocks take their models' simpler versions (Godot's LOD bias: 1 is its default).
 const DETAIL := 0.05
-## Camera heights over which settlements fade out.
+## Camera heights over which settlements fade out on the terrain, and on the flat maps (there the wash and the names
+## hold from afar, and the towns come in as the map's own vignettes only at the closest zoom).
 const CLOSE_UP_TO := [260.0, 380.0]
+const FLAT_CLOSE_UP_TO := [30.0, 55.0]
 
 ## The lands whose seats are built as towns, in longitude and latitude: Italy with its islands (the user, 15
 ## November: "Northern Italy first", then on).
@@ -502,14 +507,19 @@ static func _roof(lon_lat: Vector2) -> Color:
 	return Color(0.72, 0.34, 0.22)
 
 
-## Shows the settlements up close in the terrain and political modes, standing on ground `height_scale` world units a
-## metre high.
-func set_view(camera_height: float, height_scale: float, chart: bool) -> void:
-	var fade := 1.0 - smoothstep(CLOSE_UP_TO[0], CLOSE_UP_TO[1], camera_height)
-	visible = not chart and fade > 0.0
+## Shows the settlements up close in every mode, standing on ground `height_scale` world units a metre high: on the
+## terrain from a good way out, on the flat maps only at the closest zoom, as a portolan drew a town on the chart.
+func set_view(camera_height: float, height_scale: float, flat: bool) -> void:
+	var band: Array = FLAT_CLOSE_UP_TO if flat else CLOSE_UP_TO
+	var fade := 1.0 - smoothstep(band[0], band[1], camera_height)
+	visible = fade > 0.0
 	if visible:
 		material.set_shader_parameter("height_scale", height_scale)
 		material.set_shader_parameter("fade", fade)
 		for m in city_materials:
 			m.set_shader_parameter("height_scale", height_scale)
 			m.set_shader_parameter("fade", fade)
+		# On the flat maps a town is a vignette on the wash, as a portolan drew it: its buildings, walls, streets and
+		# roads, but not its fields and earth, which would cover the political wash or the good's pigment about it.
+		if flat:
+			city_materials[2].set_shader_parameter("fade", 0.0)
