@@ -27,6 +27,8 @@ float ground_metres(vec2 xz, float lod) {
 // each texel the level in metres the ground under a town is brought to (r) and how far (g).
 global uniform sampler2D town_flats;
 global uniform vec4 town_flats_rect;
+// Seconds for the water's waves: the game's clock, but fixed at 0 when the tools shoot views (main.gd).
+global uniform float clock;
 
 // The ground's height in world units, from the mip level that suits `lod` on the map's pixel grid: the relief, level
 // under the towns (up close: far off, where the mesh is coarse, a town's flat is finer than it).

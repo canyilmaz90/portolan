@@ -52,6 +52,10 @@ season_day={
 "type": "float",
 "value": 0.0
 }
+clock={
+"type": "float",
+"value": 0.0
+}
 town_flats={
 "type": "sampler2D",
 "value": ""

@@ -207,7 +207,7 @@ void fragment() {
 		float depth = max(pow(textureLod(depth_map, uv, depth_lod).r, 2.0) * 6000.0, from_land * 25.0);
 		color = mix(shallow_water, deep_water, pow(smoothstep(0.0, 4000.0, depth), 0.6));
 		color = mix(color, coastal_water, (1.0 - smoothstep(0.0, 1.2, from_land)) * 0.45 * (1.0 - smoothstep(20.0, 200.0, depth)));
-		vec2 drift = TIME * vec2(0.004, 0.0025);
+		vec2 drift = clock * vec2(0.004, 0.0025);
 		vec4 w1 = texture(noise_map, here * 6.0 / NOISE_PX + drift);
 		vec4 w2 = texture(noise_map, here * 15.0 / NOISE_PX - drift * 1.7);
 		vec3 wn = normalize(vec3((w1.r - 0.5) + 0.5 * (w2.g - 0.5), 3.0, (w1.b - 0.5) + 0.5 * (w2.a - 0.5)));
