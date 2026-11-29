@@ -226,6 +226,10 @@ func _ready() -> void:
 		# waves stand still (the shaders' `clock`), so a view is the same every run.
 		_pause(args.has("--views"))
 		_still_clock = args.has("--views")
+		# Shooting views needs one good frame, not 120 a second while the towns arrive: capped, the GPU and the fans stay
+		# quiet (the bench is left uncapped, so its GPU times compare).
+		if args.has("--views"):
+			Engine.max_fps = 20
 	else:
 		hud.visible = false
 		_set_mode(WorldMap.Mode.POLITICAL)

@@ -549,6 +549,8 @@ def cmd_run(a):
             f".claude/worktrees/{rid} on branch {branch}. Its report comes here when it ends.")
 
     cmd, env_extra = harness_command(harness, model, brief, a.timeout, wt)
+    # Builds share the machine (and its fans) with other agents and renders: 12 of its 32 threads each.
+    env_extra.setdefault("CARGO_BUILD_JOBS", os.environ.get("AGENT_BUILD_JOBS", "12"))
     env = {**os.environ, **env_extra,
            "PATH": f"{ROOT / 'scripts/agent-bin'}:{Path.home() / '.cargo/bin'}:{os.environ.get('PATH', '')}"}
     with open(rdir / "out.json", "w") as out, open(rdir / "err.log", "w") as err:
