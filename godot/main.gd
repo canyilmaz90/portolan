@@ -995,6 +995,14 @@ func _bench(dir: String, views_only: bool) -> void:
 		["sahara", map.project(22.0, 21.0), 1600.0],
 		["aral", map.project(60.0, 44.0), 900.0],
 		["italy", map.project(12.0, 43.5), 450.0],
+		# Forests at every zoom (P-18): the Foresta Umbra on the Gargano (beech, oak and pine, its edge on the
+		# farmland), closest and near; the Bohemian Forest's spruce and beech on its hills; the flat wood of Bialowieza;
+		# the Carpathians' wooded ranges.
+		["forest-close", map.project(15.98, 41.82), MapCamera.MIN_HEIGHT, 0.0, 45.0],
+		["forest-near", map.project(15.95, 41.80), 4.0, 0.0, 45.0],
+		["forest-mid", map.project(13.4, 49.0), 15.0, 0.0, 45.0],
+		["forest-far", map.project(23.85, 52.7), 60.0],
+		["forest-wide", map.project(24.5, 47.8), 220.0],
 	]
 	var bursa := 0
 	for c in map.counties.size():
