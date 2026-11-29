@@ -7155,6 +7155,65 @@ mod tests {
     }
 
     #[test]
+    fn every_town_of_their_rank_has_its_palace_and_its_cathedral() {
+        // A town of 20,000 people has its commune's palace, of 30,000 a cathedral (`inland::town`): always, even
+        // where a river runs close past its heart and hems its old town in (Asti's had none, 29 November).
+        let parts = coast(60.0);
+        for (offset, pop, seed) in [
+            (None, 32_000, 3),
+            (None, 61_100, 258),
+            (None, 120_000, 5),
+            (None, 315_800, 2638),
+            (Some(0.45), 31_000, 7),
+            (Some(0.45), 61_100, 258),
+            (Some(0.6), 61_100, 11),
+            (Some(0.6), 93_600, 572),
+            (Some(0.8), 100_500, 4354),
+            (Some(1.0), 160_200, 1281),
+            (Some(0.35), 45_000, 21),
+        ] {
+            let wet;
+            let ground = match offset {
+                Some(dx) => {
+                    let (x, half) = (32.0 + dx, 0.06);
+                    // A river bending past the seat, so the town's heart is hemmed in on one side.
+                    let points: Vec<[f32; 2]> =
+                        (0..=128).map(|k| [x + 0.3 * (k as f32 * 0.05).sin(), k as f32 * 0.5]).collect();
+                    let n = points.len();
+                    let band = crate::rivers::RiverBand {
+                        points,
+                        reach: vec![1.3 * half; n],
+                        push: vec![[1.0, 0.0]; n],
+                        phase: vec![0.0; n],
+                        swing: vec![0.0; n],
+                        half: vec![half; n],
+                    };
+                    wet = Wet::new(vec![band], [0.0, 0.0], [64.0, 64.0]);
+                    Ground { wet: Some(&wet), ..ground(&parts) }
+                }
+                None => ground(&parts),
+            };
+            let site = Site {
+                at: [32.0, 30.0],
+                county: 1,
+                pop,
+                seed,
+                walls: 2,
+                links: vec![],
+                roads: vec![],
+                near: vec![],
+                style: LOMBARD,
+                special: 0,
+                haven: 0,
+            };
+            city(&ground, &site).expect("a town");
+            let built = inland::BUILT.with(|b| b.borrow().clone());
+            assert!(built.contains(&Kind::Palace), "{pop} people (river {offset:?}) and no palace: {built:?}");
+            assert!(built.contains(&Kind::Cathedral), "{pop} people (river {offset:?}) and no cathedral: {built:?}");
+        }
+    }
+
+    #[test]
     fn a_river_through_a_town_is_crossed_on_bridges_from_bank_to_bank() {
         let parts = coast(60.0);
         // A river running south past the seat, straight (no meanders), its water 0.06 map pixels from its course.
