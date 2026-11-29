@@ -496,11 +496,8 @@ fn strips(
 
         let n = path.len();
         let seg_len: Vec<f32> = path.windows(2).map(|w| gap(w[0], w[1]).max(1e-6)).collect();
-        let seg_dir: Vec<[f32; 2]> = path
-            .windows(2)
-            .zip(&seg_len)
-            .map(|(w, &l)| [(w[1][0] - w[0][0]) / l, (w[1][1] - w[0][1]) / l])
-            .collect();
+        let seg_dir: Vec<[f32; 2]> =
+            path.windows(2).zip(&seg_len).map(|(w, &l)| [(w[1][0] - w[0][0]) / l, (w[1][1] - w[0][1]) / l]).collect();
         let seg_norm: Vec<[f32; 2]> = seg_dir.iter().map(|&d| [-d[1], d[0]]).collect();
         let ref_push: Vec<[f32; 2]> = (0..n)
             .map(|k| {
@@ -770,7 +767,8 @@ fn strips(
             // Plus side lies at `out_ang + sign * PI/2`; find which of +PI/2 or -PI/2 matches `plus`!
             let p_push = [mesh.custom[4 * plus as usize], mesh.custom[4 * plus as usize + 1]];
             let plus_ang = p_push[1].atan2(p_push[0]);
-            let d_plus = (out_ang - plus_ang + std::f32::consts::PI).rem_euclid(std::f32::consts::TAU) - std::f32::consts::PI;
+            let d_plus =
+                (out_ang - plus_ang + std::f32::consts::PI).rem_euclid(std::f32::consts::TAU) - std::f32::consts::PI;
             let mid_p_ang = plus_ang + 0.5 * d_plus;
             let mid_p = emit_vertex(mesh, p, PLUS, [mid_p_ang.cos(), mid_p_ang.sin()], UNFOLDED, st);
             let back_p = emit_vertex(mesh, p, PLUS, [out_ang.cos(), out_ang.sin()], UNFOLDED, st);
@@ -778,7 +776,8 @@ fn strips(
 
             let m_push = [mesh.custom[4 * minus as usize], mesh.custom[4 * minus as usize + 1]];
             let minus_ang = m_push[1].atan2(m_push[0]);
-            let d_minus = (out_ang - minus_ang + std::f32::consts::PI).rem_euclid(std::f32::consts::TAU) - std::f32::consts::PI;
+            let d_minus =
+                (out_ang - minus_ang + std::f32::consts::PI).rem_euclid(std::f32::consts::TAU) - std::f32::consts::PI;
             let mid_m_ang = minus_ang + 0.5 * d_minus;
             let mid_m = emit_vertex(mesh, p, MINUS, [mid_m_ang.cos(), mid_m_ang.sin()], UNFOLDED, st);
             let back_m = emit_vertex(mesh, p, MINUS, [out_ang.cos(), out_ang.sin()], UNFOLDED, st);
@@ -794,11 +793,7 @@ fn strips(
                 let minus = emit_vertex(mesh, p, MINUS, [-m[0], -m[1]], miter_limit[k][1], st);
                 let apex_opt = if (k == 0 && cap_start) || (k + 1 == n && cap_end) {
                     let apex = emit_vertex(mesh, p, MIDDLE, [0.0, 0.0], UNFOLDED, st);
-                    let out = if k == 0 {
-                        [-seg_dir[0][0], -seg_dir[0][1]]
-                    } else {
-                        seg_dir[n - 2]
-                    };
+                    let out = if k == 0 { [-seg_dir[0][0], -seg_dir[0][1]] } else { seg_dir[n - 2] };
                     emit_cap(mesh, p, apex, plus, minus, out[1].atan2(out[0]), st);
                     Some(apex)
                 } else {
