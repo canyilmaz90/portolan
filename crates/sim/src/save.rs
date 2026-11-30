@@ -11,8 +11,8 @@ use crate::state::State;
 
 const SAVE_MAGIC: &[u8; 4] = b"PSAV";
 const REPLAY_MAGIC: &[u8; 4] = b"PRPL";
-/// 1: step 3's state (nations, provinces, counties).
-pub const FORMAT: u32 = 2;
+/// 1: step 3's state (nations, provinces, counties). 2: the field, wars, claims. 3: what each nation knows.
+pub const FORMAT: u32 = 3;
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Save {

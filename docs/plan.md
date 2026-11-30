@@ -283,7 +283,7 @@ Result (7 November):
 
 ## Step 14 (next): The fog of war
 
-What a nation doesn't know lies under a faded portolan chart: each nation's knowledge of the world in 1483, and how it grows. Brought forward from M9's terra incognita at the user's word.
+What a nation doesn't know lies under a faded portolan chart: each nation's knowledge of the world in 1490, and how it grows. Brought forward from M9's terra incognita at the user's word. The sim's half is built (P-57): the spheres of 1490 in `data/content/knowledge.json`, the bitset in the state, its growth by armies, conquest, war, alliance and trade, the AI bound by it, and the bridge's `SimHost.knowledge()` for the player's nation. What remains is the chart drawn over the unknown on the map.
 
 ## v1
 

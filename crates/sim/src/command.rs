@@ -301,12 +301,12 @@ pub fn apply(content: &Content, state: &mut State, queued: &Queued, events: &mut
             state.nations[issuer.index()].manpower += men as i64;
             state.armies.retain(|x| x.id != *army);
         }
-        Command::DeclareWar { target, claim } => war::declare(state, issuer, *target, *claim, events),
+        Command::DeclareWar { target, claim } => war::declare(content, state, issuer, *target, *claim, events),
         Command::FabricateClaim { county } => crate::claims::fabricate(state, issuer, *county),
         Command::MakePeace { war, counties, subjugate } => {
             war::make_peace(content, state, issuer, &Terms { war: *war, counties, subjugate: *subjugate }, events)
         }
-        Command::ProposeAlliance { with } => war::ally(state, issuer, *with, events),
+        Command::ProposeAlliance { with } => war::ally(content, state, issuer, *with, events),
         Command::BreakAlliance { with } => {
             war::break_alliance(state, issuer, *with, events);
             war::send_home(content, state);

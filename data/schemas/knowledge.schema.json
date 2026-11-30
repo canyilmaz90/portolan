@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Knowledge",
+  "description": "knowledge.json: what each nation knew of the world on 1 January 1490, by sphere (the sim's fog of war). Each\nnation belongs to a sphere, and each sphere names the regions it knew in 1490; the sim also gives every nation its\nown counties and those within `linkDepth` links of them.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "linkDepth": {
+      "description": "Counties within this many links of its own a nation also knows at the start.",
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "nations": {
+      "description": "Each nation's sphere, by nation id; every nation must be named.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "note": {
+      "type": "string"
+    },
+    "spheres": {
+      "description": "The spheres of 1490, in order.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Sphere"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "note",
+    "linkDepth",
+    "spheres",
+    "nations"
+  ],
+  "$defs": {
+    "Region": {
+      "description": "A region a sphere knows: some nations (their 1490 counties) and some counties by name.",
+      "type": "object",
+      "properties": {
+        "counties": {
+          "description": "Counties the sphere knows beyond what the nations hold (islands, coasts).",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "name": {
+          "type": "string"
+        },
+        "nations": {
+          "description": "The nations of this region, whose 1490 counties the sphere knows.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "source": {
+          "description": "Where this region's reach is attested.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ]
+    },
+    "Sphere": {
+      "description": "A sphere of 1490: a named world of knowledge, such as Christendom or the Indian Ocean.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "note": {
+          "description": "What the sphere knew in 1490.",
+          "type": "string"
+        },
+        "regions": {
+          "description": "The regions the sphere knows; a region is some nations' counties, some provinces' and some named counties.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Region"
+          }
+        },
+        "source": {
+          "description": "The sources attesting the sphere's reach.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "note",
+        "source"
+      ]
+    }
+  }
+}

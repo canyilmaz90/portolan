@@ -4,6 +4,7 @@
 //!
 //!   rules.json, resources.json, buildings.json   one file each
 //!   religions.json, cultures.json               the nations' faiths and peoples
+//!   knowledge.json                              what each nation knew of the world in 1490, by sphere
 //!   nations/<id>.json                            one nation per file
 //!   provinces/<continent>/<id>.json              one province of 1490 (its holder, counties, landmarks) per file
 //!   links.json                                   which counties an army can march between, written by the map
@@ -610,4 +611,51 @@ pub struct Nation {
     /// A major country a player may choose; never a subject.
     #[serde(default)]
     pub playable: bool,
+}
+
+/// knowledge.json: what each nation knew of the world on 1 January 1490, by sphere (the sim's fog of war). Each
+/// nation belongs to a sphere, and each sphere names the regions it knew in 1490; the sim also gives every nation its
+/// own counties and those within `linkDepth` links of them.
+#[derive(Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields, rename_all = "camelCase")]
+pub struct Knowledge {
+    #[serde(rename = "$schema", default)]
+    pub schema: Option<String>,
+    pub note: String,
+    /// Counties within this many links of its own a nation also knows at the start.
+    pub link_depth: u32,
+    /// The spheres of 1490, in order.
+    pub spheres: Vec<Sphere>,
+    /// Each nation's sphere, by nation id; every nation must be named.
+    pub nations: BTreeMap<String, String>,
+}
+
+/// A sphere of 1490: a named world of knowledge, such as Christendom or the Indian Ocean.
+#[derive(Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields, rename_all = "camelCase")]
+pub struct Sphere {
+    pub id: String,
+    pub name: String,
+    /// What the sphere knew in 1490.
+    pub note: String,
+    /// The sources attesting the sphere's reach.
+    pub source: String,
+    /// The regions the sphere knows; a region is some nations' counties, some provinces' and some named counties.
+    #[serde(default)]
+    pub regions: Vec<Region>,
+}
+
+/// A region a sphere knows: some nations (their 1490 counties) and some counties by name.
+#[derive(Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields, rename_all = "camelCase")]
+pub struct Region {
+    pub name: String,
+    /// The nations of this region, whose 1490 counties the sphere knows.
+    #[serde(default)]
+    pub nations: Vec<String>,
+    /// Counties the sphere knows beyond what the nations hold (islands, coasts).
+    #[serde(default)]
+    pub counties: Vec<String>,
+    /// Where this region's reach is attested.
+    pub source: Option<String>,
 }

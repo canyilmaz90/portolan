@@ -30,6 +30,8 @@ pub struct Content {
     /// the age), whatever is built there; a province's building also needs the province's capital (counties.rs).
     #[serde(skip)]
     pub buildable: Vec<Vec<BuildingId>>,
+    /// What each nation knew of the world on 1 January 1490 (knowledge.rs).
+    pub knowledge: Knowledge,
 }
 
 /// The game starts on 1 January 1490, in the renaissance: gunpowder, printing, the ocean-going ship.
@@ -361,6 +363,29 @@ pub struct Landmark {
     pub built: bool,
     pub lon_lat: [i32; 2],
     pub note: Option<String>,
+}
+
+/// What each nation knew on 1 January 1490, by sphere (knowledge.rs). The sim has no sea zones yet (seas are M9), so
+/// knowledge is of counties only; a second bitset over sea zones joins it when they exist.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Knowledge {
+    /// Counties within this many links of a nation's own that it also knows at the start.
+    pub link_depth: u32,
+    /// The spheres of 1490, in the content's order.
+    pub spheres: Vec<Sphere>,
+    /// Each nation's sphere, as an index into `spheres`.
+    pub nation_sphere: Vec<u16>,
+    /// Each sphere's counties known in 1490 (from its regions), sorted and deduplicated.
+    pub sphere_counties: Vec<Vec<CountyId>>,
+}
+
+/// A sphere of 1490: a named world of knowledge, such as Christendom or the Indian Ocean.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Sphere {
+    pub id: String,
+    pub name: String,
+    pub note: String,
+    pub source: String,
 }
 
 /// What a content file holds: a header, then the content in postcard.

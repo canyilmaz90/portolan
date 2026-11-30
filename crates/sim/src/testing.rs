@@ -243,6 +243,17 @@ pub fn tiny() -> World {
         }],
         cultures: vec![Culture { id: "folk".into(), name: "Folk".into(), group: "Folks".into() }],
         buildable: Vec::new(),
+        knowledge: Knowledge {
+            link_depth: 1,
+            spheres: vec![Sphere {
+                id: "local".into(),
+                name: "Local".into(),
+                note: "The tiny world's one sphere.".into(),
+                source: "devised".into(),
+            }],
+            nation_sphere: vec![0; NATIONS.len()],
+            sphere_counties: vec![Vec::new()],
+        },
     };
     Content::load(&content.to_bytes()).expect("the tiny world loads")
 }

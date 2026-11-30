@@ -36,6 +36,18 @@ pub struct State {
     pub truces: Vec<Truce>,
     /// Battles being fought, by county.
     pub battles: Vec<Battle>,
+    /// What each nation knows of the world's counties, in nation order (knowledge.rs). Knowledge only grows.
+    pub knowledge: Vec<Knowledge>,
+}
+
+/// What a nation knows of the world: one bit per county in county-id order, and a version that goes up whenever the
+/// nation learns a new county (so the map can redraw only on change).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Knowledge {
+    /// One bit per county: bit `c` set means the nation knows county `c`.
+    pub bits: Vec<u64>,
+    /// Bumped each time a new county is learned.
+    pub version: u32,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -267,7 +279,9 @@ impl State {
             anger: Vec::new(),
             truces: Vec::new(),
             battles: Vec::new(),
+            knowledge: Vec::new(),
         };
+        state.knowledge = crate::knowledge::start(content, &state);
         crate::counties::start(content, &mut state);
         let ledgers = economy::ledgers(content, &state);
         for (i, nation) in content.nations.iter().enumerate() {
@@ -457,6 +471,7 @@ impl State {
         c.holder = Some(to);
         c.occupier = None;
         c.siege = None;
+        crate::knowledge::on_hold(content, self, to, county);
         match home {
             Some(province) => self.counties[county.index()].province = province,
             None => {
@@ -490,6 +505,7 @@ impl State {
                 c.occupier = None;
                 c.siege = None;
                 events.push(Event::CountyTaken { county, from, to });
+                crate::knowledge::on_hold(content, self, to, county);
             }
             if whole {
                 self.provinces[province.index()].as_mut().expect("a county's province exists").holder = Some(to);

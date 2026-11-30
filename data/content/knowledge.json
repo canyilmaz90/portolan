@@ -1,0 +1,1361 @@
+{
+  "$schema": "../schemas/knowledge.schema.json",
+  "note": "What each nation knew of the world on 1 January 1490, by sphere. The sim adds every nation's own counties and those within linkDepth links of them; the chart over what a nation does not know is drawn later (docs/design.md, Map knowledge per nation).",
+  "linkDepth": 2,
+  "spheres": [
+    {
+      "id": "latin-christendom",
+      "name": "Latin Christendom",
+      "note": "The Catholic world of 1490: Europe, the Mediterranean's southern shore, the Levant, the Black Sea, and the Atlantic and Guinea coasts Portuguese and Castilian pilots had reached.",
+      "source": "Fra Mauro's world map (Venice, 1459) and Martin Behaim's globe (Nuremberg, 1492) for Europe, the Levant, the Black Sea and North Africa; the Catalan Atlas (1375) and Portuguese portolans for the Atlantic islands; Zurara's Cronica da Guine (1453) and the Portuguese voyages to Arguin, Sierra Leone and Elmina (1482), Diogo Cao's to the Congo and Cape Cross (1482-86), and Bartolomeu Dias's rounding of the Cape (1488).",
+      "regions": [
+        {
+          "name": "Europe",
+          "nations": [
+            "aragon",
+            "archipelago",
+            "astrakhan",
+            "austria",
+            "bohemia",
+            "brandenburg",
+            "brittany",
+            "castile",
+            "clanricarde",
+            "connacht",
+            "crimea",
+            "denmark",
+            "desmond",
+            "england",
+            "florence",
+            "france",
+            "genoa",
+            "granada",
+            "great-horde",
+            "hospitallers",
+            "hre",
+            "hungary",
+            "kabarda",
+            "kazan",
+            "kildare",
+            "lithuania",
+            "livonian-order",
+            "mantua",
+            "mccarthy-mor",
+            "milan",
+            "modena",
+            "moldavia",
+            "muscovy",
+            "naples",
+            "navarre",
+            "netherlands",
+            "offaly",
+            "ormond",
+            "papal-states",
+            "poland",
+            "pomerania",
+            "portugal",
+            "pskov",
+            "ragusa",
+            "ryazan",
+            "savoy",
+            "scotland",
+            "siena",
+            "sweden",
+            "swiss",
+            "tarki",
+            "teutonic-order",
+            "thomond",
+            "tir-conaill",
+            "tir-eoghain",
+            "venice",
+            "wallachia"
+          ]
+        },
+        {
+          "name": "North Africa",
+          "nations": [
+            "morocco",
+            "tlemcen",
+            "hafsids",
+            "mamluks"
+          ]
+        },
+        {
+          "name": "Levant",
+          "nations": [
+            "mamluks"
+          ]
+        },
+        {
+          "name": "Black Sea",
+          "nations": [
+            "crimea",
+            "moldavia",
+            "wallachia",
+            "kabarda",
+            "tarki",
+            "imereti",
+            "samtskhe",
+            "astrakhan"
+          ]
+        },
+        {
+          "name": "Atlantic Islands",
+          "counties": [
+            "madeira",
+            "azores",
+            "gran-canaria",
+            "el-hierro",
+            "fuerteventura",
+            "la-gomera",
+            "lanzarote",
+            "barlavento",
+            "santiago-cape-verde",
+            "bioko",
+            "sao-tome-principe"
+          ]
+        },
+        {
+          "name": "Guinea Coast",
+          "counties": [
+            "cacheu",
+            "northern-sierra-leone",
+            "sherbro",
+            "montserrado",
+            "grand-bassa",
+            "accra",
+            "wassa",
+            "benin-city",
+            "delta",
+            "kongo-central",
+            "kakongo"
+          ]
+        },
+        {
+          "name": "Southwest Africa Coast",
+          "counties": [
+            "luanda",
+            "benguela",
+            "amboim",
+            "kunene",
+            "erongo",
+            "khomas",
+            "hardap",
+            "karas",
+            "namaqualand",
+            "western-cape"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orthodox-christendom",
+      "name": "Orthodox Christendom",
+      "note": "The Orthodox world from Muscovy to the Caucasus, with the Black Sea, the Levant it pilgrimaged to, and the steppe and Central Asia its fur trade crossed.",
+      "source": "The Russian chronicles and the merchant Afanasy Nikitin's Voyage beyond the Three Seas (1466-72); al-Idrisi (1154) and Ibn Battuta (1355) for the Caucasus and the Black Sea.",
+      "regions": [
+        {
+          "name": "Orthodox Europe",
+          "nations": [
+            "muscovy",
+            "moldavia",
+            "pskov",
+            "ryazan",
+            "wallachia"
+          ]
+        },
+        {
+          "name": "Mediterranean Europe",
+          "nations": [
+            "portugal",
+            "castile",
+            "aragon",
+            "navarre",
+            "france",
+            "papal-states",
+            "naples",
+            "venice",
+            "genoa",
+            "florence",
+            "milan",
+            "mantua",
+            "modena",
+            "siena",
+            "savoy",
+            "ragusa",
+            "hospitallers",
+            "swiss",
+            "austria",
+            "hungary",
+            "wallachia",
+            "moldavia",
+            "ottomans",
+            "granada"
+          ]
+        },
+        {
+          "name": "Black Sea",
+          "nations": [
+            "crimea",
+            "moldavia",
+            "wallachia",
+            "kabarda",
+            "tarki",
+            "imereti",
+            "samtskhe",
+            "astrakhan"
+          ]
+        },
+        {
+          "name": "Levant",
+          "nations": [
+            "mamluks"
+          ]
+        },
+        {
+          "name": "Central Asia",
+          "nations": [
+            "timurids",
+            "uzbek",
+            "kazakh",
+            "moghulistan",
+            "sibir",
+            "northern-yuan",
+            "oirat"
+          ]
+        },
+        {
+          "name": "Steppe Edge",
+          "nations": [
+            "northern-yuan",
+            "oirat",
+            "moghulistan",
+            "kazakh",
+            "sibir"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "islamic-world",
+      "name": "The Islamic world",
+      "note": "The dar al-Islam from Morocco to Central Asia and the Indus, with the Indian Ocean's coasts and the Malay world its merchants sailed to.",
+      "source": "al-Idrisi's Tabula Rogeriana (1154) and Ibn Battuta's Rihla (1355) for the dar al-Islam; Piri Reis's Kitab-i Bahriye (1521, from earlier charts) for the Mediterranean and the Indian Ocean; the Kangnido (1402) and Ma Huan's Yingya Shenglan (1451) for the eastern seas.",
+      "regions": [
+        {
+          "name": "Mediterranean Europe",
+          "nations": [
+            "portugal",
+            "castile",
+            "aragon",
+            "navarre",
+            "france",
+            "papal-states",
+            "naples",
+            "venice",
+            "genoa",
+            "florence",
+            "milan",
+            "mantua",
+            "modena",
+            "siena",
+            "savoy",
+            "ragusa",
+            "hospitallers",
+            "swiss",
+            "austria",
+            "hungary",
+            "wallachia",
+            "moldavia",
+            "ottomans",
+            "granada"
+          ]
+        },
+        {
+          "name": "Islamic North Africa",
+          "nations": [
+            "morocco",
+            "tlemcen",
+            "hafsids",
+            "mamluks"
+          ]
+        },
+        {
+          "name": "Arabia",
+          "nations": [
+            "mecca",
+            "tahirids",
+            "kathiri",
+            "oman",
+            "zaydi-imamate",
+            "mahra",
+            "jabrids"
+          ]
+        },
+        {
+          "name": "Mesopotamia Iran",
+          "nations": [
+            "aq-qoyunlu",
+            "shirvan",
+            "shaki",
+            "gilan",
+            "mazandaran",
+            "mushasha",
+            "hormuz"
+          ]
+        },
+        {
+          "name": "Central Asia",
+          "nations": [
+            "timurids",
+            "uzbek",
+            "kazakh",
+            "moghulistan",
+            "sibir",
+            "northern-yuan",
+            "oirat"
+          ]
+        },
+        {
+          "name": "Islamic India",
+          "nations": [
+            "delhi",
+            "gujarat",
+            "malwa",
+            "khandesh",
+            "bahmanis",
+            "multan",
+            "sindh",
+            "kashmir",
+            "bengal"
+          ]
+        },
+        {
+          "name": "Islamic East Africa",
+          "nations": [
+            "adal",
+            "ajuran",
+            "kilwa",
+            "malindi",
+            "mombasa",
+            "pate"
+          ]
+        },
+        {
+          "name": "Islamic West Africa",
+          "nations": [
+            "mali",
+            "songhai",
+            "kano",
+            "katsina",
+            "zazzau",
+            "bornu",
+            "bulala",
+            "air"
+          ]
+        },
+        {
+          "name": "Indian Ocean Coast",
+          "nations": [
+            "adal",
+            "ahom",
+            "ajuran",
+            "aru",
+            "bahmanis",
+            "banjar",
+            "bengal",
+            "bone",
+            "brunei",
+            "champa",
+            "delhi",
+            "ethiopia",
+            "gajapatis",
+            "gelgel",
+            "gowa",
+            "gujarat",
+            "hormuz",
+            "jabrids",
+            "jaffna",
+            "kandy",
+            "kashmir",
+            "kathiri",
+            "kedah",
+            "kelantan",
+            "khandesh",
+            "kilwa",
+            "kotte",
+            "luwu",
+            "mahra",
+            "majapahit",
+            "malacca",
+            "malindi",
+            "malwa",
+            "mamluks",
+            "mecca",
+            "medri-bahri",
+            "mewar",
+            "mombasa",
+            "multan",
+            "nepal",
+            "oman",
+            "pagaruyung",
+            "pasai",
+            "pate",
+            "pattani",
+            "sindh",
+            "sulu",
+            "sunda",
+            "tahirids",
+            "ternate",
+            "tidore",
+            "tondo",
+            "vijayanagara",
+            "zaydi-imamate"
+          ]
+        },
+        {
+          "name": "Malay World",
+          "nations": [
+            "malacca",
+            "kedah",
+            "kelantan",
+            "pattani",
+            "pasai",
+            "aru",
+            "brunei",
+            "banjar",
+            "sunda",
+            "majapahit",
+            "gelgel",
+            "gowa",
+            "bone",
+            "luwu",
+            "ternate",
+            "tidore",
+            "sulu",
+            "pagaruyung",
+            "champa",
+            "tondo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "indian-ocean",
+      "name": "The Indian Ocean",
+      "note": "The monsoon world: East Africa's Swahili coast, Arabia's and India's ports, and the Malay world, joined by trade rather than by one faith.",
+      "source": "Fra Mauro (1459), who drew the Indian Ocean from Arab and Indian pilots; Ibn Battuta (1355); Zheng He's voyages (1405-33) in Ma Huan's Yingya Shenglan (1451); the Kangnido (1402) for the eastern rim.",
+      "regions": [
+        {
+          "name": "Indian Ocean Coast",
+          "nations": [
+            "adal",
+            "ahom",
+            "ajuran",
+            "aru",
+            "bahmanis",
+            "banjar",
+            "bengal",
+            "bone",
+            "brunei",
+            "champa",
+            "delhi",
+            "ethiopia",
+            "gajapatis",
+            "gelgel",
+            "gowa",
+            "gujarat",
+            "hormuz",
+            "jabrids",
+            "jaffna",
+            "kandy",
+            "kashmir",
+            "kathiri",
+            "kedah",
+            "kelantan",
+            "khandesh",
+            "kilwa",
+            "kotte",
+            "luwu",
+            "mahra",
+            "majapahit",
+            "malacca",
+            "malindi",
+            "malwa",
+            "mamluks",
+            "mecca",
+            "medri-bahri",
+            "mewar",
+            "mombasa",
+            "multan",
+            "nepal",
+            "oman",
+            "pagaruyung",
+            "pasai",
+            "pate",
+            "pattani",
+            "sindh",
+            "sulu",
+            "sunda",
+            "tahirids",
+            "ternate",
+            "tidore",
+            "tondo",
+            "vijayanagara",
+            "zaydi-imamate"
+          ]
+        },
+        {
+          "name": "India",
+          "nations": [
+            "delhi",
+            "gujarat",
+            "malwa",
+            "mewar",
+            "khandesh",
+            "bahmanis",
+            "gajapatis",
+            "vijayanagara",
+            "multan",
+            "sindh",
+            "kashmir",
+            "nepal",
+            "bengal",
+            "jaffna",
+            "kotte",
+            "kandy",
+            "ahom"
+          ]
+        },
+        {
+          "name": "Malay World",
+          "nations": [
+            "malacca",
+            "kedah",
+            "kelantan",
+            "pattani",
+            "pasai",
+            "aru",
+            "brunei",
+            "banjar",
+            "sunda",
+            "majapahit",
+            "gelgel",
+            "gowa",
+            "bone",
+            "luwu",
+            "ternate",
+            "tidore",
+            "sulu",
+            "pagaruyung",
+            "champa",
+            "tondo"
+          ]
+        },
+        {
+          "name": "East Africa Coast",
+          "nations": [
+            "adal",
+            "ajuran",
+            "kilwa",
+            "malindi",
+            "mombasa",
+            "pate",
+            "medri-bahri",
+            "ethiopia"
+          ]
+        },
+        {
+          "name": "Arabia",
+          "nations": [
+            "mecca",
+            "tahirids",
+            "kathiri",
+            "oman",
+            "zaydi-imamate",
+            "mahra",
+            "jabrids"
+          ]
+        },
+        {
+          "name": "Islamic India",
+          "nations": [
+            "delhi",
+            "gujarat",
+            "malwa",
+            "khandesh",
+            "bahmanis",
+            "multan",
+            "sindh",
+            "kashmir",
+            "bengal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "east-asia",
+      "name": "East Asia",
+      "note": "China, Korea, Japan, the steppe's edge and South-East Asia, from the Ming's maritime and overland reach.",
+      "source": "The Kangnido (1402), the Da Ming Hunyi Tu (1389) and Ma Huan's Yingya Shenglan (1451); Zheng He's routes to Malacca and the Indian Ocean.",
+      "regions": [
+        {
+          "name": "East Asia",
+          "nations": [
+            "ming",
+            "joseon",
+            "japan",
+            "ryukyu",
+            "dai-viet",
+            "champa",
+            "cambodia",
+            "ayutthaya",
+            "lan-xang",
+            "lan-na",
+            "ava",
+            "hanthawaddy",
+            "mrauk-u",
+            "kengtung",
+            "mong-nai",
+            "mohnyin",
+            "hsipaw",
+            "hsenwi",
+            "phagmodrupa",
+            "rinpungpa",
+            "akamatsu",
+            "ando",
+            "asakura",
+            "ashina",
+            "date",
+            "hatakeyama",
+            "hosokawa",
+            "imagawa",
+            "kikuchi",
+            "kitabatake",
+            "koga-kubo",
+            "kyogoku",
+            "nanbu",
+            "ogasawara",
+            "ogigayatsu-uesugi",
+            "otomo",
+            "ouchi",
+            "rokkaku",
+            "shiba",
+            "shimazu",
+            "shoni",
+            "takeda",
+            "togashi",
+            "toki",
+            "uesugi",
+            "yamana"
+          ]
+        },
+        {
+          "name": "Steppe Edge",
+          "nations": [
+            "northern-yuan",
+            "oirat",
+            "moghulistan",
+            "kazakh",
+            "sibir"
+          ]
+        },
+        {
+          "name": "Malay World",
+          "nations": [
+            "malacca",
+            "kedah",
+            "kelantan",
+            "pattani",
+            "pasai",
+            "aru",
+            "brunei",
+            "banjar",
+            "sunda",
+            "majapahit",
+            "gelgel",
+            "gowa",
+            "bone",
+            "luwu",
+            "ternate",
+            "tidore",
+            "sulu",
+            "pagaruyung",
+            "champa",
+            "tondo"
+          ]
+        },
+        {
+          "name": "Central Asia",
+          "nations": [
+            "timurids",
+            "uzbek",
+            "kazakh",
+            "moghulistan",
+            "sibir",
+            "northern-yuan",
+            "oirat"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mesoamerica",
+      "name": "Mesoamerica",
+      "note": "The Valley of Mexico and the Maya and Oaxacan worlds, each knowing its own region and its neighbours.",
+      "source": "The Maya codices (Dresden, Madrid, Paris) and the Aztec tribute lists compiled in the Codex Mendoza (1542) from earlier records.",
+      "regions": [
+        {
+          "name": "Mesoamerica",
+          "nations": [
+            "aztecs",
+            "tlaxcala",
+            "purepecha",
+            "tututepec",
+            "zapotecs",
+            "cuzcatlan",
+            "nicarao",
+            "lenca",
+            "canpech",
+            "ceh-pech",
+            "chetumal",
+            "cupul",
+            "itza",
+            "kaqchikel",
+            "mani",
+            "quiche",
+            "sotuta"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "andes",
+      "name": "The Andes",
+      "note": "Tawantinsuyu and the Muisca, along the cordillera and its roads.",
+      "source": "The Inca quipus and the chronicles of Pedro Cieza de Leon (1553) and Garcilaso de la Vega (1609).",
+      "regions": [
+        {
+          "name": "Andes",
+          "nations": [
+            "inca",
+            "muisca"
+          ]
+        },
+        {
+          "name": "Northern South America",
+          "nations": [
+            "muisca",
+            "tairona"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ethiopia",
+      "name": "Ethiopia and Nubia",
+      "note": "The Christian kingdoms of the Nile and the Horn, with the Red Sea and Arabia they traded across.",
+      "source": "The Kebra Nagast and Francisco Alvarez's account of Ethiopia (1520); Ibn Battuta (1355) for the Red Sea.",
+      "regions": [
+        {
+          "name": "Horn Africa",
+          "nations": [
+            "ethiopia",
+            "medri-bahri",
+            "alwa",
+            "adal",
+            "ajuran"
+          ]
+        },
+        {
+          "name": "East Africa Coast",
+          "nations": [
+            "adal",
+            "ajuran",
+            "kilwa",
+            "malindi",
+            "mombasa",
+            "pate",
+            "medri-bahri",
+            "ethiopia"
+          ]
+        },
+        {
+          "name": "Arabia",
+          "nations": [
+            "mecca",
+            "tahirids",
+            "kathiri",
+            "oman",
+            "zaydi-imamate",
+            "mahra",
+            "jabrids"
+          ]
+        },
+        {
+          "name": "East Sudan",
+          "nations": [
+            "darfur",
+            "alwa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "west-africa",
+      "name": "West Africa",
+      "note": "The Sahel's empires and the Guinea coast's kingdoms, joined by the trans-Saharan and river trade.",
+      "source": "Ibn Battuta (1355) and Leo Africanus's Description of Africa (1526); the Catalan Atlas (1375) for Mali.",
+      "regions": [
+        {
+          "name": "West Africa",
+          "nations": [
+            "allada",
+            "benin",
+            "bono",
+            "dagbon",
+            "gurma",
+            "ife",
+            "igala",
+            "jolof",
+            "kwararafa",
+            "nri",
+            "nupe",
+            "oyo",
+            "wogodogo",
+            "yatenga"
+          ]
+        },
+        {
+          "name": "Islamic West Africa",
+          "nations": [
+            "mali",
+            "songhai",
+            "kano",
+            "katsina",
+            "zazzau",
+            "bornu",
+            "bulala",
+            "air"
+          ]
+        },
+        {
+          "name": "Islamic North Africa",
+          "nations": [
+            "morocco",
+            "tlemcen",
+            "hafsids",
+            "mamluks"
+          ]
+        },
+        {
+          "name": "Guinea Coast",
+          "counties": [
+            "cacheu",
+            "northern-sierra-leone",
+            "sherbro",
+            "montserrado",
+            "grand-bassa",
+            "accra",
+            "wassa",
+            "benin-city",
+            "delta",
+            "kongo-central",
+            "kakongo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "central-africa",
+      "name": "Central Africa",
+      "note": "The Kongo and the Great Lakes kingdoms, with the coasts and the Zimbabwe plateau they traded with.",
+      "source": "The Kongo chronicles and the oral traditions recorded by Giovanni Antonio Cavazzi (1687).",
+      "regions": [
+        {
+          "name": "Central Africa",
+          "nations": [
+            "ankole",
+            "buganda",
+            "bunyoro-kitara",
+            "kaffa",
+            "kongo",
+            "kakongo",
+            "loango",
+            "ngoyo",
+            "ndongo",
+            "rwanda"
+          ]
+        },
+        {
+          "name": "Southern Africa",
+          "nations": [
+            "mutapa",
+            "torwa"
+          ]
+        },
+        {
+          "name": "East Africa Coast",
+          "nations": [
+            "adal",
+            "ajuran",
+            "kilwa",
+            "malindi",
+            "mombasa",
+            "pate",
+            "medri-bahri",
+            "ethiopia"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "southern-africa",
+      "name": "Southern Africa",
+      "note": "Mutapa, Torwa and the Zimbabwe plateau, linked to the Swahili coast by the gold trade of Sofala.",
+      "source": "The Kilwa Chronicle (c. 1500) and the Portuguese accounts of Sofala (1505).",
+      "regions": [
+        {
+          "name": "Southern Africa",
+          "nations": [
+            "mutapa",
+            "torwa"
+          ]
+        },
+        {
+          "name": "East Africa Coast",
+          "nations": [
+            "adal",
+            "ajuran",
+            "kilwa",
+            "malindi",
+            "mombasa",
+            "pate",
+            "medri-bahri",
+            "ethiopia"
+          ]
+        },
+        {
+          "name": "Central Africa",
+          "nations": [
+            "ankole",
+            "buganda",
+            "bunyoro-kitara",
+            "kaffa",
+            "kongo",
+            "kakongo",
+            "loango",
+            "ngoyo",
+            "ndongo",
+            "rwanda"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sudan",
+      "name": "The eastern Sudan",
+      "note": "Darfur and the Nile's kingdoms, between the Sahel and the Red Sea.",
+      "source": "Ibn Battuta (1355) and Leo Africanus (1526) for the Sudan and the Sahel.",
+      "regions": [
+        {
+          "name": "East Sudan",
+          "nations": [
+            "darfur",
+            "alwa"
+          ]
+        },
+        {
+          "name": "Islamic West Africa",
+          "nations": [
+            "mali",
+            "songhai",
+            "kano",
+            "katsina",
+            "zazzau",
+            "bornu",
+            "bulala",
+            "air"
+          ]
+        },
+        {
+          "name": "Horn Africa",
+          "nations": [
+            "ethiopia",
+            "medri-bahri",
+            "alwa",
+            "adal",
+            "ajuran"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "caucasus",
+      "name": "The Caucasus",
+      "note": "The Circassian and Dagestani peoples between the Black and Caspian seas.",
+      "source": "al-Idrisi (1154), Ibn Battuta (1355) and the Georgian chronicles.",
+      "regions": [
+        {
+          "name": "Black Sea",
+          "nations": [
+            "crimea",
+            "moldavia",
+            "wallachia",
+            "kabarda",
+            "tarki",
+            "imereti",
+            "samtskhe",
+            "astrakhan"
+          ]
+        },
+        {
+          "name": "Mesopotamia Iran",
+          "nations": [
+            "aq-qoyunlu",
+            "shirvan",
+            "shaki",
+            "gilan",
+            "mazandaran",
+            "mushasha",
+            "hormuz"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "north-america-east",
+      "name": "The Eastern Woodlands",
+      "note": "The peoples of the eastern forests and the Mississippi, each knowing its own country and its neighbours.",
+      "source": "Their oral traditions and archaeology; no written map of 1490 survives.",
+      "regions": [
+        {
+          "name": "North America East",
+          "nations": [
+            "iroquois",
+            "calusa",
+            "caddo",
+            "plaquemine",
+            "wichita"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "north-america-west",
+      "name": "The Southwest",
+      "note": "The Pueblo and desert peoples of the Southwest, each knowing its own country and its neighbours.",
+      "source": "Their oral traditions and archaeology; no written map of 1490 survives.",
+      "regions": [
+        {
+          "name": "North America West",
+          "nations": [
+            "hohokam",
+            "mogollon"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hawaii",
+      "name": "Hawai'i",
+      "note": "The Hawaiian islands, known to each other by the voyaging chants.",
+      "source": "The Hawaiian oral traditions and chants of the voyages between the islands.",
+      "regions": [
+        {
+          "name": "Hawaii",
+          "nations": [
+            "hawaii"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "southern-cone",
+      "name": "The southern cone",
+      "note": "The Mapuche and the lands south of the Andes.",
+      "source": "Mapuche oral traditions and the early Spanish chronicles.",
+      "regions": [
+        {
+          "name": "Southern Cone",
+          "nations": [
+            "mapuche"
+          ]
+        },
+        {
+          "name": "Andes",
+          "nations": [
+            "inca",
+            "muisca"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "northern-south-america",
+      "name": "Northern South America",
+      "note": "The Tairona and the Caribbean coast, with the Muisca and Mesoamerica they traded with.",
+      "source": "The chronicles of the Muisca and the Tairona; early Spanish accounts.",
+      "regions": [
+        {
+          "name": "Northern South America",
+          "nations": [
+            "muisca",
+            "tairona"
+          ]
+        },
+        {
+          "name": "Andes",
+          "nations": [
+            "inca",
+            "muisca"
+          ]
+        }
+      ]
+    }
+  ],
+  "nations": {
+    "adal": "islamic-world",
+    "ahom": "indian-ocean",
+    "air": "islamic-world",
+    "ajuran": "islamic-world",
+    "akamatsu": "east-asia",
+    "allada": "west-africa",
+    "alwa": "ethiopia",
+    "ando": "east-asia",
+    "ankole": "central-africa",
+    "aq-qoyunlu": "islamic-world",
+    "aragon": "latin-christendom",
+    "archipelago": "latin-christendom",
+    "aru": "islamic-world",
+    "asakura": "east-asia",
+    "ashina": "east-asia",
+    "astrakhan": "islamic-world",
+    "austria": "latin-christendom",
+    "ava": "east-asia",
+    "ayutthaya": "east-asia",
+    "aztecs": "mesoamerica",
+    "bahmanis": "islamic-world",
+    "banjar": "indian-ocean",
+    "bengal": "islamic-world",
+    "benin": "west-africa",
+    "bohemia": "latin-christendom",
+    "bone": "indian-ocean",
+    "bono": "west-africa",
+    "bornu": "islamic-world",
+    "brandenburg": "latin-christendom",
+    "brittany": "latin-christendom",
+    "brunei": "islamic-world",
+    "buganda": "central-africa",
+    "bulala": "islamic-world",
+    "bunyoro-kitara": "central-africa",
+    "caddo": "north-america-east",
+    "calusa": "north-america-east",
+    "cambodia": "east-asia",
+    "canpech": "mesoamerica",
+    "castile": "latin-christendom",
+    "ceh-pech": "mesoamerica",
+    "champa": "indian-ocean",
+    "chetumal": "mesoamerica",
+    "clanricarde": "latin-christendom",
+    "connacht": "latin-christendom",
+    "crimea": "islamic-world",
+    "cupul": "mesoamerica",
+    "cuzcatlan": "mesoamerica",
+    "dagbon": "west-africa",
+    "dai-viet": "east-asia",
+    "darfur": "sudan",
+    "date": "east-asia",
+    "delhi": "islamic-world",
+    "denmark": "latin-christendom",
+    "desmond": "latin-christendom",
+    "england": "latin-christendom",
+    "ethiopia": "ethiopia",
+    "florence": "latin-christendom",
+    "france": "latin-christendom",
+    "gajapatis": "indian-ocean",
+    "gelgel": "indian-ocean",
+    "genoa": "latin-christendom",
+    "gilan": "islamic-world",
+    "gowa": "indian-ocean",
+    "granada": "islamic-world",
+    "great-horde": "islamic-world",
+    "gujarat": "islamic-world",
+    "gurma": "west-africa",
+    "hafsids": "islamic-world",
+    "hanthawaddy": "east-asia",
+    "hatakeyama": "east-asia",
+    "hawaii": "hawaii",
+    "hohokam": "north-america-west",
+    "hormuz": "islamic-world",
+    "hosokawa": "east-asia",
+    "hospitallers": "latin-christendom",
+    "hre": "latin-christendom",
+    "hsenwi": "east-asia",
+    "hsipaw": "east-asia",
+    "hungary": "latin-christendom",
+    "ife": "west-africa",
+    "igala": "west-africa",
+    "imagawa": "east-asia",
+    "imereti": "orthodox-christendom",
+    "inca": "andes",
+    "iroquois": "north-america-east",
+    "itza": "mesoamerica",
+    "jabrids": "islamic-world",
+    "jaffna": "indian-ocean",
+    "japan": "east-asia",
+    "jolof": "west-africa",
+    "joseon": "east-asia",
+    "kabarda": "caucasus",
+    "kaffa": "central-africa",
+    "kakheti": "orthodox-christendom",
+    "kakongo": "central-africa",
+    "kandy": "indian-ocean",
+    "kano": "islamic-world",
+    "kaqchikel": "mesoamerica",
+    "kartli": "orthodox-christendom",
+    "kashmir": "islamic-world",
+    "kathiri": "islamic-world",
+    "katsina": "islamic-world",
+    "kazakh": "islamic-world",
+    "kazan": "islamic-world",
+    "kedah": "islamic-world",
+    "kelantan": "islamic-world",
+    "kengtung": "east-asia",
+    "khandesh": "islamic-world",
+    "kikuchi": "east-asia",
+    "kildare": "latin-christendom",
+    "kilwa": "islamic-world",
+    "kitabatake": "east-asia",
+    "koga-kubo": "east-asia",
+    "kongo": "central-africa",
+    "kotte": "indian-ocean",
+    "kwararafa": "west-africa",
+    "kyogoku": "east-asia",
+    "lan-na": "east-asia",
+    "lan-xang": "east-asia",
+    "lenca": "mesoamerica",
+    "lithuania": "latin-christendom",
+    "livonian-order": "latin-christendom",
+    "loango": "central-africa",
+    "luwu": "indian-ocean",
+    "mahra": "islamic-world",
+    "majapahit": "indian-ocean",
+    "malacca": "islamic-world",
+    "mali": "islamic-world",
+    "malindi": "islamic-world",
+    "malwa": "islamic-world",
+    "mamluks": "islamic-world",
+    "mani": "mesoamerica",
+    "mantua": "latin-christendom",
+    "mapuche": "southern-cone",
+    "mazandaran": "islamic-world",
+    "mccarthy-mor": "latin-christendom",
+    "mecca": "islamic-world",
+    "medri-bahri": "ethiopia",
+    "mewar": "indian-ocean",
+    "milan": "latin-christendom",
+    "ming": "east-asia",
+    "modena": "latin-christendom",
+    "moghulistan": "islamic-world",
+    "mogollon": "north-america-west",
+    "mohnyin": "east-asia",
+    "moldavia": "orthodox-christendom",
+    "mombasa": "islamic-world",
+    "mong-nai": "east-asia",
+    "morocco": "islamic-world",
+    "mrauk-u": "east-asia",
+    "muisca": "andes",
+    "multan": "islamic-world",
+    "muscovy": "orthodox-christendom",
+    "mushasha": "islamic-world",
+    "mutapa": "southern-africa",
+    "nanbu": "east-asia",
+    "naples": "latin-christendom",
+    "navarre": "latin-christendom",
+    "ndongo": "central-africa",
+    "nepal": "indian-ocean",
+    "netherlands": "latin-christendom",
+    "ngoyo": "central-africa",
+    "nicarao": "mesoamerica",
+    "northern-yuan": "east-asia",
+    "nri": "west-africa",
+    "nupe": "west-africa",
+    "offaly": "latin-christendom",
+    "ogasawara": "east-asia",
+    "ogigayatsu-uesugi": "east-asia",
+    "oirat": "east-asia",
+    "oman": "islamic-world",
+    "ormond": "latin-christendom",
+    "otomo": "east-asia",
+    "ottomans": "islamic-world",
+    "ouchi": "east-asia",
+    "oyo": "west-africa",
+    "pagaruyung": "indian-ocean",
+    "papal-states": "latin-christendom",
+    "pasai": "islamic-world",
+    "pate": "islamic-world",
+    "pattani": "islamic-world",
+    "phagmodrupa": "east-asia",
+    "plaquemine": "north-america-east",
+    "poland": "latin-christendom",
+    "pomerania": "latin-christendom",
+    "portugal": "latin-christendom",
+    "pskov": "orthodox-christendom",
+    "purepecha": "mesoamerica",
+    "quiche": "mesoamerica",
+    "ragusa": "latin-christendom",
+    "rinpungpa": "east-asia",
+    "rokkaku": "east-asia",
+    "rwanda": "central-africa",
+    "ryazan": "orthodox-christendom",
+    "ryukyu": "east-asia",
+    "samtskhe": "orthodox-christendom",
+    "savoy": "latin-christendom",
+    "scotland": "latin-christendom",
+    "shaki": "islamic-world",
+    "shiba": "east-asia",
+    "shimazu": "east-asia",
+    "shirvan": "islamic-world",
+    "shoni": "east-asia",
+    "sibir": "islamic-world",
+    "siena": "latin-christendom",
+    "sindh": "islamic-world",
+    "songhai": "islamic-world",
+    "sotuta": "mesoamerica",
+    "sulu": "islamic-world",
+    "sunda": "indian-ocean",
+    "sweden": "latin-christendom",
+    "swiss": "latin-christendom",
+    "tahirids": "islamic-world",
+    "tairona": "northern-south-america",
+    "takeda": "east-asia",
+    "tarki": "islamic-world",
+    "ternate": "islamic-world",
+    "teutonic-order": "latin-christendom",
+    "thomond": "latin-christendom",
+    "tidore": "islamic-world",
+    "timurids": "islamic-world",
+    "tir-conaill": "latin-christendom",
+    "tir-eoghain": "latin-christendom",
+    "tlaxcala": "mesoamerica",
+    "tlemcen": "islamic-world",
+    "togashi": "east-asia",
+    "toki": "east-asia",
+    "tondo": "indian-ocean",
+    "torwa": "southern-africa",
+    "tututepec": "mesoamerica",
+    "uesugi": "east-asia",
+    "uzbek": "islamic-world",
+    "venice": "latin-christendom",
+    "vijayanagara": "indian-ocean",
+    "wallachia": "orthodox-christendom",
+    "wichita": "north-america-east",
+    "wogodogo": "west-africa",
+    "yamana": "east-asia",
+    "yatenga": "west-africa",
+    "zapotecs": "mesoamerica",
+    "zaydi-imamate": "islamic-world",
+    "zazzau": "islamic-world"
+  }
+}

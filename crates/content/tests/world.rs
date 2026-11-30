@@ -9,6 +9,7 @@ use portolan_content::{CONTENT_DIR, CONTENT_FILE, root};
 use portolan_sim::command::Command;
 use portolan_sim::content::{Content, World};
 use portolan_sim::session::Session;
+use portolan_sim::state::State;
 
 fn world() -> Arc<World> {
     let bytes = std::fs::read(root().join(CONTENT_FILE)).expect("godot/data/content.bin: run npm run content:build");
@@ -24,6 +25,43 @@ fn the_content_file_is_up_to_date() {
         content.to_bytes() == committed,
         "{CONTENT_FILE} is out of date with data/content/: run npm run content:build"
     );
+}
+
+#[test]
+fn what_each_nation_knew_of_the_world_in_1490() {
+    let world = world();
+    let state = State::start(&world.content, 1483);
+    let n = |id: &str| world.content.nation(id).unwrap();
+    let c = |id: &str| world.content.county(id).unwrap();
+    let knows = |nation: &str, county: &str| state.knowledge[n(nation).index()].knows(c(county));
+
+    // Latin Christendom knew Europe, North Africa's coast, the Levant and the Atlantic; not the Andes.
+    assert!(knows("castile", "lisbon"), "Castile did not know Lisbon");
+    assert!(knows("castile", "cairo"), "Castile did not know Cairo");
+    assert!(knows("portugal", "azores"), "Portugal did not know the Azores");
+    assert!(knows("portugal", "western-cape"), "Portugal did not know the Cape after Dias (1488)");
+    assert!(knows("castile", "gran-canaria"), "Castile did not know the Canaries");
+    assert!(!knows("castile", "cusco"), "Castile knew Cusco in 1490");
+
+    // The Ming knew Malacca and the Malay world; not Lisbon.
+    assert!(knows("ming", "melaka"), "the Ming did not know Malacca");
+    assert!(!knows("ming", "lisbon"), "the Ming knew Lisbon in 1490");
+
+    // The Aztecs knew their own world only.
+    assert!(knows("aztecs", "tenochtitlan"), "the Aztecs did not know Tenochtitlan");
+    assert!(!knows("aztecs", "lisbon"), "the Aztecs knew Lisbon in 1490");
+    assert!(!knows("aztecs", "cusco"), "the Aztecs knew Cusco in 1490");
+
+    // The Islamic world reached from Morocco to India and the Indian Ocean.
+    assert!(knows("morocco", "fes"));
+    assert!(knows("delhi", "delhi"));
+    assert!(knows("kilwa", "lindi"));
+
+    // Every nation knows its own capital, and the world is not one nation's knowledge.
+    for (i, nation) in world.content.nations.iter().enumerate() {
+        assert!(state.knowledge[i].knows(nation.capital), "{} does not know its own capital", nation.name);
+    }
+    assert!(state.knowledge[n("castile").index()].count() < state.counties.len());
 }
 
 #[test]
