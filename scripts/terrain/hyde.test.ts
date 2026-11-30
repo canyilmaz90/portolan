@@ -12,11 +12,13 @@ import {
   coniferKeep,
   cover1490,
   distanceToSea,
+  forestPatternCheck,
   HYDE_BAND_1500,
   inverseMiller,
   latitudeWeight,
   mediterraneanSea,
   miller,
+  placeByScore,
   projectX,
   projectY,
   rasterizeAnthrome1500,
@@ -28,6 +30,7 @@ import {
   resampleHydeToCover,
   shares,
   slopeField,
+  terrainGrade,
   treeKeep,
   unprojectLat,
   unprojectLon,
@@ -270,6 +273,110 @@ describe("terrain 1490 cover (P-40)", () => {
     expect(out[32 * W + 34]).toBeGreaterThan(0);
   });
 
+  it("placeByScore fills the target share, on a uniform score too", () => {
+    const [W, H] = [96, 96];
+    const avail = new Float32Array(W * H).fill(1);
+    const score = new Float32Array(W * H).fill(0.4); // a plateau: every pixel ties
+    const target = new Float32Array(W * H).fill(0.25);
+    const out = placeByScore(target, score, new Float32Array(W * H), avail, avail, W, H, 8);
+    const mean = out.reduce((a, b) => a + b, 0) / (W * H);
+    expect(mean).toBeCloseTo(0.25, 2);
+  });
+
+  it("placeByScore keeps the higher score and respects the available land", () => {
+    const [W, H] = [128, 128];
+    const avail = new Float32Array(W * H);
+    const score = new Float32Array(W * H);
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        const i = y * W + x;
+        avail[i] = x < 100 ? 1 : 0; // the last columns are not available (sea)
+        score[i] = x / W; // a west-east gradient
+      }
+    }
+    const target = new Float32Array(W * H).fill(0.3);
+    const out = placeByScore(target, score, new Float32Array(W * H), avail, avail, W, H, 10);
+    const colMean = (x0: number, x1: number): number => {
+      let [s, n] = [0, 0];
+      for (let y = 0; y < H; y++) for (let x = x0; x < x1; x++) { s += out[y * W + x]!; n++; }
+      return s / n;
+    };
+    // The east (high score) gains more, the west (low score) less.
+    expect(colMean(70, 100)).toBeGreaterThan(colMean(0, 30));
+    expect(colMean(70, 100)).toBeGreaterThan(0.25);
+    // Over the whole map the placed cover is about the target share.
+    let sum = 0;
+    for (let y = 0; y < H; y++) for (let x = 0; x < 100; x++) sum += out[y * W + x]!;
+    const meanOverAvailable = sum / (H * 100);
+    expect(meanOverAvailable).toBeGreaterThan(0.15);
+    expect(meanOverAvailable).toBeLessThan(0.45);
+    // Available land is never exceeded, and unavailable land stays empty.
+    for (let i = 0; i < W * H; i++) {
+      expect(out[i]!).toBeLessThanOrEqual(avail[i]! + 1e-6);
+      if (avail[i] === 0) expect(out[i]).toBe(0);
+    }
+  });
+
+  it("placeByScore leaves a soft edge, not a step", () => {
+    const [W, H] = [128, 64];
+    const avail = new Float32Array(W * H).fill(1);
+    const score = new Float32Array(W * H);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) score[y * W + x] = x / W;
+    const target = new Float32Array(W * H).fill(0.5);
+    const out = placeByScore(target, score, new Float32Array(W * H), avail, avail, W, H, 10);
+    let partial = 0;
+    for (const v of out) if (v > 0.05 && v < 0.95) partial++;
+    expect(partial).toBeGreaterThan(0); // some pixels are partly wooded, not only 0 or 1
+  });
+
+  it("placeByScore removes cover from the worse ground first", () => {
+    const [W, H] = [128, 64];
+    const avail = new Float32Array(W * H).fill(1);
+    const base = new Float32Array(W * H).fill(0.8);
+    const score = new Float32Array(W * H);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) score[y * W + x] = x / W;
+    const target = new Float32Array(W * H).fill(0.3);
+    const out = placeByScore(target, score, base, avail, avail, W, H, 10);
+    const colMean = (x0: number, x1: number): number => {
+      let [s, n] = [0, 0];
+      for (let y = 0; y < H; y++) for (let x = x0; x < x1; x++) { s += out[y * W + x]!; n++; }
+      return s / n;
+    };
+    // The local mean follows the target, and the low score (west) loses more than the high score (east).
+    expect(colMean(0, W)).toBeCloseTo(0.3, 1);
+    expect(colMean(0, 30)).toBeLessThan(colMean(70, 100));
+  });
+
+  it("terrainGrade uses the real pixel spacing, which narrows with latitude", () => {
+    const [W, H, latTop] = [360, 180, 85];
+    const ramp = new Float32Array(W * H);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) ramp[y * W + x] = 100 * x; // 100 m a pixel east
+    const g = terrainGrade(ramp, W, H, latTop);
+    const at = (lat: number) => g[Math.round(projectY(lat, W, H, latTop)) * W + 180]!;
+    expect(at(0)).toBeCloseTo(100 / 2446, 2);
+    expect(at(60)).toBeGreaterThan(at(0) * 1.8); // the same 100 m over a narrower pixel
+  });
+
+  it("forestPatternCheck measures the correlation and the steep share of the forest", () => {
+    const [W, H, latTop] = [360, 180, 85];
+    const land = new Float32Array(W * H).fill(1);
+    const heights = new Float32Array(W * H).fill(100);
+    const before = new Float32Array(W * H * 4);
+    const after = new Float32Array(W * H * 4);
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        const i = y * W + x;
+        before[4 * i] = x < W / 2 ? 255 : 0; // modern woods in the west half
+        after[4 * i] = x < W / 2 ? 255 : 0; // the same woods: correlation 1
+      }
+    }
+    const win = [{ name: "t", west: -180, east: 180, south: -90, north: 90 }];
+    const [s] = forestPatternCheck(before, after, heights, land, W, H, latTop, win);
+    expect(s!.corr).toBeCloseTo(1, 3);
+    expect(s!.steepBefore).toBe(0); // flat ground
+    expect(s!.steepAfter).toBe(0);
+  });
+
   it("resampleHydeToCover maps the equirectangular HYDE grid onto the Miller cover by latitude", () => {
     const [w, h] = [360, 180];
     const crop = new Float32Array(w * h);
@@ -426,19 +533,23 @@ describe("terrain 1490 cover (P-40)", () => {
     const land = new Float32Array(W * H).fill(1); // all land: the Mediterranean weight is 0 everywhere
     const crop = new Float32Array(W * H).fill(0.1);
     const graze = new Float32Array(W * H).fill(0.2);
-    const wood = new Float32Array(W * H); // 0 = treeless
+    const wood = new Float32Array(W * H).fill(1); // all woodland
     const woody = new Float32Array(W * H).fill(1);
     const mid = 256 * W + 512;
-    wood[mid] = 1; // one woodland cell
     const out = cover1490(cover, heights, land, W, H, latTop, [], { crop, graze, wood, woody });
-    // Treeless neighbour: forest cleared, the crop stays.
-    expect(out[4 * (mid + 1)]! / 255).toBeCloseTo(0, 1);
-    expect(out[4 * (mid + 1) + 2]! / 255).toBeCloseTo(0.1, 1);
-    // Woodland cell: forest = not-bare - crop - grazing = 1 - 0.1 - 0.2 = 0.7.
+    // Woodland: forest = not-bare - crop - grazing = 1 - 0.1 - 0.2 = 0.7.
     expect(out[4 * mid]! / 255).toBeCloseTo(0.7, 1);
+    // The crop stays at HYDE's cropland.
+    expect(out[4 * mid + 2]! / 255).toBeCloseTo(0.1, 1);
+    // Treeless land: forest cleared, the crop stays.
+    wood.fill(0);
+    const outTreeless = cover1490(cover, heights, land, W, H, latTop, [], { crop, graze, wood, woody });
+    expect(outTreeless[4 * mid]! / 255).toBeCloseTo(0, 1);
+    expect(outTreeless[4 * mid + 2]! / 255).toBeCloseTo(0.1, 1);
     // Steppe: woody = 0 on the woodland cell -> forest cleared by the biome cap.
-    woody[mid] = 0;
-    const out2 = cover1490(cover, heights, land, W, H, latTop, [], { crop, graze, wood, woody });
-    expect(out2[4 * mid]! / 255).toBeCloseTo(0, 1);
+    wood.fill(1);
+    woody.fill(0);
+    const outSteppe = cover1490(cover, heights, land, W, H, latTop, [], { crop, graze, wood, woody });
+    expect(outSteppe[4 * mid]! / 255).toBeCloseTo(0, 1);
   }, 30000);
 });

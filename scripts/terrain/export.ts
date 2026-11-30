@@ -560,10 +560,12 @@ if (apply1490) {
         `  open ${pct(before.open)}->${pct(after.open)}  bare ${pct(before.bare)}->${pct(after.bare)}${hydeNote}${lit}`,
     );
   }
-  console.log("fine pattern: 1490 forest correlation with the modern forest, and share of forest on slopes >= 15% (modern -> 1490):");
+  console.log("fine pattern: 1490 forest correlation with the modern forest, and share of the forest on slopes >= 15% and >= 10% (modern -> 1490):");
   for (const w of forestPatternCheck(coverMean, cover1490Mean, etopo, coastField, W, H, latTop)) {
     console.log(
-      `  ${w.name.padEnd(24)} corr ${w.corr.toFixed(3)}  steep ${(100 * w.steepBefore).toFixed(0).padStart(3)}%->${(100 * w.steepAfter).toFixed(0).padStart(3)}%`,
+      `  ${w.name.padEnd(24)} forest ${(100 * w.forestBefore).toFixed(0).padStart(3)}%->${(100 * w.forestAfter).toFixed(0).padStart(3)}%  corr ${w.corr.toFixed(3)}` +
+        `  >15% ${(100 * w.steepBefore).toFixed(1).padStart(4)}%->${(100 * w.steepAfter).toFixed(1).padStart(4)}%` +
+        `  >10% ${(100 * w.gentleBefore).toFixed(1).padStart(4)}%->${(100 * w.gentleAfter).toFixed(1).padStart(4)}%`,
     );
   }
 }
