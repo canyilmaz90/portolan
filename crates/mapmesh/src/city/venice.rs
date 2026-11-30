@@ -8,7 +8,7 @@
 //! are land, cut by the Grand Canal's inverted S and by the rii, every block standing between its canals: houses of
 //! brick under red and ochre plaster wall to wall round their courtyards, palaces along the Grand Canal, funnel
 //! chimneys on the roofs, the quays edged with white Istrian stone (Venice had no stone of its own); each campo its
-//! church, brick campanile and stone wellhead; gardens and orchards at the edges. St Mark's (its piazza paved in brick
+//! church, brick campanile and stone wellhead; gardens at the edges. St Mark's (its piazza paved in brick
 //! laid herringbone since 1264, the basilica under its five domes, the campanile, the Doge's Palace on the water and
 //! its two columns), the Rialto's wooden bridge of 1458 by its market, the friars' great brick churches (the Frari,
 //! Santi Giovanni e Paolo), the Arsenale's walls round its basin and sheds, the cathedral of San Pietro on its island
@@ -1083,7 +1083,7 @@ fn insula(
     }
 }
 
-/// A garden or orchard behind its wall, a house at its corner.
+/// A walled garden, a house at its corner.
 fn garden(out: &mut Geometry, soil: &mut Geometry, piece: &[P2], tiles: Rgb, rng: &mut Rng) {
     let c = middle(piece);
     soil.lay(piece, &[[1.0, 0.0]], rgb(0.4, 0.47, 0.25), GRASS);
@@ -1131,7 +1131,7 @@ fn friars_church(out: &mut Geometry, soil: &mut Geometry, piece: &[P2], walls: R
     well(out, add(c, [-0.06, 0.085]));
 }
 
-/// A monastery on its island: its church and campanile, its cloister round a green garth, its gardens and orchard;
+/// A monastery on its island: its church and campanile, its cloister round a green garth;
 /// San Michele's church of white stone (Codussi, 1469–78), the others of brick.
 #[allow(clippy::too_many_arguments)]
 fn monastery(

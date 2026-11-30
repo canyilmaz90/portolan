@@ -21,8 +21,8 @@
 //!   piers, boats along the quay.
 //! - **Walls.** From the water, around the town's back, to the water again: straight stretches of a thick curtain
 //!   from tower to tower, turning at each, with a walk behind its battlements; great towers whose crowns stand out
-//!   over their shafts; a gatehouse between two towers where each street leaves. Gardens and orchards lie between
-//!   the houses and the walls, their trees in clumps.
+//!   over their shafts; a gatehouse between two towers where each street leaves. Open yards and gardens lie between
+//!   the houses and the walls.
 //! - **Roads.** One around the walls, outside them, by every gate. From it the great roads, which join the great
 //!   cities (each to those no other great city stands between) through the towns on their way; a lesser town hangs
 //!   on them by a road of its own. Each finds its way over the land as roads did (along the coast, up a valley and
@@ -31,11 +31,11 @@
 //! - **Suburbs**, grown along the roads: houses facing the walls along the road around them; a market before the
 //!   busiest gate; streets of houses wall to wall along each main road, thinning out, their gardens in strips behind,
 //!   lanes back between them to a second row; inns, suburb churches, a friary, a ropewalk, nobles' villas in walled
-//!   gardens (out along the roads too, the greatest with their towers, an avenue of cypresses to each gate), a
-//!   green, kitchen gardens, orchards and clumps of trees.
+//!   gardens (out along the roads too, the greatest with their towers, a track to each gate), a
+//!   green common and kitchen gardens.
 //! - **The country** (`country`). Beyond the suburbs the land is cleared and farmed, laid last between every way the
 //!   town has: fields close to rectangles fronting the ways, behind the rivers' water meadows, along the contour on
-//!   the slopes, its farmsteads by the lanes with their tracks, crops, pasture, olives and coppices, rows of trees,
+//!   the slopes, its farmsteads by the lanes with their tracks, crops, pasture and olive-grove meadows,
 //!   thinning raggedly into the wild; the villages a way off, each with its church among its own fields; windmills
 //!   on the rises.
 //!
@@ -72,7 +72,7 @@ pub const GRASS: f32 = 0.3;
 pub const ROAD: f32 = 0.4;
 pub const EARTH: f32 = 0.5;
 pub const CANAL: f32 = 0.6;
-/// A field's kind, in its mark: sown in furrows, meadow (an olive grove's dry grass too), or rows of vines.
+/// A field's kind, in its mark: sown in furrows, meadow (an olive-grove meadow too), or rows of vines.
 pub const SOWN: f32 = 0.0;
 pub const MEADOW: f32 = 1.0;
 pub const VINES: f32 = 2.0;
@@ -699,8 +699,8 @@ impl Geometry {
         }
     }
 
-    /// A field on `corners` around `center`: each point knows how far it is from the field's edge (where its hedge
-    /// grows) and how much of it shows; its furrows run at `angle`.
+    /// A field on `corners` around `center`: each point knows how far it is from the field's edge
+    /// and how much of it shows; its furrows run at `angle`.
     fn field(&mut self, center: P2, corners: &[P2], shows: impl Fn(P2) -> f32, angle: f32, color: Rgb, kind: f32) {
         let (sin, cos) = angle.sin_cos();
         let uv = |p: P2| [(p[0] * cos + p[1] * sin) / FURROW, (p[1] * cos - p[0] * sin) / FURROW];
@@ -1918,7 +1918,7 @@ struct Street {
 }
 
 /// A street's houses along `road`: a terrace fronting it, each house with its garden behind (strips side by side,
-/// sown, in vines or in grass, a few trees at the end of some), as much of it built as `dense` says (0 to 1, by
+/// sown, in vines or in grass), as much of it built as `dense` says (0 to 1, by
 /// how far along), in runs and gaps; and every few houses a lane cut back between them to the lane behind the
 /// gardens. What it builds it takes; it gives back its lanes.
 #[allow(clippy::too_many_arguments)]
@@ -1992,7 +1992,7 @@ fn frontage(
             // The garden's own work (its edge, its beds) draws on its own stream, so what the street builds is
             // exactly as it was however a garden is dug.
             let mut garden_rng = Rng(mix(seed ^ a.to_bits()));
-            // Its far edge wanders as a garden wall or a hedge would, a little in or out at each side.
+            // Its far edge wanders as a garden wall or plot bound would, a little in or out at each side.
             let garden = [
                 outline[3],
                 outline[2],
@@ -3638,9 +3638,31 @@ fn haystack(out: &mut Geometry, at: P2, size: f32) {
     out.spire(at, &ring, 0.014 * size, 0.026 * size, straw, PLAIN);
 }
 
+/// Lays a soft-edged patch of trodden earth or grass over `outline` around `center`, fading smoothly to the land
+/// around it at its rim (`mark.z` 0 at the edge, `mark.w` 1.0 matching the surrounding ground).
+fn soft_patch(soil: &mut Geometry, center: P2, outline: &[P2], center_mark: [f32; 2], edge_mark: [f32; 2], color: Rgb) {
+    for k in 0..outline.len() {
+        let tri = [center, outline[k], outline[(k + 1) % outline.len()]];
+        soil.lay(&tri, &[center_mark, edge_mark, edge_mark], color, EARTH);
+    }
+}
+
+/// An irregular quadrilateral paddock or yard about `center` along `(u, v)` with half-sizes `(hu, hv)`,
+/// each corner nudged deterministically so no plot is a rigid rectangle or circle.
+fn irregular_quad(center: P2, u: P2, v: P2, hu: f32, hv: f32, seed: u32) -> [P2; 4] {
+    let mut rng = Rng(mix(seed));
+    let mut corner = |su: f32, sv: f32| {
+        let du = hu * su * rng.range(0.84, 1.16);
+        let dv = hv * sv * rng.range(0.84, 1.16);
+        add(center, add(mul(u, du), mul(v, dv)))
+    };
+    [corner(-1.0, -1.0), corner(1.0, -1.0), corner(1.0, 1.0), corner(-1.0, 1.0)]
+}
+
 /// A village around `at`, its lane along `way`: farmsteads in clusters around their yards (houses, a barn, hay),
-/// a green with its well and its great tree, the church in its yard at the lane's end, a granary, a stable, a
-/// smithy, a mill where attested or beside water, garden plots and trees, on its own trodden ground.
+/// a green with its well, the church in its yard at the lane's end, a granary, a stable, a smithy, a mill where
+/// attested or beside water, and garden plots along an irregular common that follows the land. Returns the ground
+/// plots claimed for fields to keep off.
 #[allow(clippy::too_many_arguments)]
 fn village(
     out: &mut Geometry,
@@ -3652,14 +3674,24 @@ fn village(
     way: P2,
     style: u8,
     rng: &mut Rng,
-) {
+) -> Vec<Vec<P2>> {
     let side = turn(way);
-    let ring = ngon(at, 0.68, 10, 0.0);
-    for k in 0..ring.len() {
-        let corners = [at, ring[k], ring[(k + 1) % ring.len()]];
-        soil.lay(&corners, &[[0.9, 0.45], [0.0, 0.75], [0.0, 0.75]], rgb(0.6, 0.52, 0.37), EARTH);
-    }
     let place = |along: f32, across: f32| add(at, add(mul(way, along), mul(side, across)));
+    let mut v_rng = Rng(mix(at[0].to_bits() ^ at[1].to_bits().rotate_left(11) ^ 0x71a6));
+    let mut claims: Vec<Vec<P2>> = Vec::new();
+    // An elongated, irregular village green & common following the street and widening around the well.
+    let stations = [-0.45, -0.26, -0.06, 0.14, 0.34, 0.43];
+    let mut common: Vec<P2> = Vec::with_capacity(stations.len() * 2);
+    for (i, &u) in stations.iter().enumerate() {
+        let swell = if i == 2 || i == 3 { 0.145 } else { 0.105 };
+        common.push(place(u + v_rng.range(-0.02, 0.02), swell * v_rng.range(0.8, 1.25)));
+    }
+    for (i, &u) in stations.iter().enumerate().rev() {
+        let swell = if i == 2 || i == 3 { 0.145 } else { 0.105 };
+        common.push(place(u + v_rng.range(-0.02, 0.02), -swell * v_rng.range(0.8, 1.25)));
+    }
+    soft_patch(soil, place(0.0, 0.01), &common, [0.85, 0.2], [0.0, 0.92], rgb(0.6, 0.52, 0.37));
+    claims.push(common);
     // Its street, bending a little through it; each yard's track onto it.
     let bow = rng.range(-0.04, 0.04);
     ways.lay(ground, &natural(&[place(-0.42, 0.0), place(-0.03, bow), place(0.36, 0.0)], 0.0), VICINALE);
@@ -3680,9 +3712,14 @@ fn village(
             place(-0.26 + 0.52 * (k as f32 + rng.range(0.2, 0.8)) / clusters as f32, hand * rng.range(0.15, 0.24));
         ways.lay(ground, &[yard, place(dot(sub(yard, at), way), 0.0)], CARRAIA);
         farmstead(out, soil, yard, rng, &fits);
+        claims.push(
+            irregular_quad(yard, way, side, 0.145, 0.145, yard[0].to_bits() ^ yard[1].to_bits().rotate_left(7))
+                .to_vec(),
+        );
         // A garden plot behind.
         let plot = rect(add(yard, mul(side, hand * 0.19)), way, rng.range(0.07, 0.11), 0.045);
         if fits(&plot) {
+            claims.push(plot.to_vec());
             let kind = rng.pick(&[SOWN, VINES, SOWN]);
             let crop = rng.pick(&[(0.33, 0.41, 0.24), (0.5, 0.41, 0.32), (0.31, 0.39, 0.2)]);
             let tone = rgb_of(crop);
@@ -3700,7 +3737,9 @@ fn village(
     if fits(&nave) {
         let wall = rgb(0.85, 0.78, 0.63);
         let tiles = rgb_of(TILES[0]);
-        soil.lay(&ngon(c, 0.15, 8, 0.2), &[[0.9, 0.9]], rgb(0.5, 0.47, 0.3), EARTH);
+        let churchyard = irregular_quad(sub(c, mul(way, 0.02)), way, side, 0.14, 0.095, c[0].to_bits() ^ 0x4368);
+        soft_patch(soil, c, &churchyard, [0.85, 0.25], [0.0, 0.92], rgb(0.56, 0.5, 0.36));
+        claims.push(churchyard.to_vec());
         out.hall(&nave, 0.11, wall, STONE, STOREY, tiles, false);
         let bell = add(c, add(mul(way, -0.1), mul(side, 0.052)));
         out.tower(&ngon(bell, 0.032, 4, PI / 4.0 + way[1].atan2(way[0])), 0.23, wall, Some((0.08, tiles)));
@@ -3709,6 +3748,7 @@ fn village(
     // chimney.
     let granary = place(-0.38, -0.085);
     if fits(&ngon(granary, 0.05, 4, 0.0)) {
+        claims.push(irregular_quad(granary, way, side, 0.055, 0.055, granary[0].to_bits() ^ 0x6712).to_vec());
         let angle = PI / 4.0 + way[1].atan2(way[0]);
         out.walls(
             granary,
@@ -3724,10 +3764,12 @@ fn village(
     }
     let stable = rect(place(-0.36, 0.1), way, 0.07, 0.022);
     if fits(&stable) {
+        claims.push(irregular_quad(middle(&stable), way, side, 0.082, 0.036, stable[0][0].to_bits() ^ 0x57ab).to_vec());
         out.hall(&stable, 0.026, rgb(0.48, 0.36, 0.25), WOOD, STOREY, shade(thatch, 0.9), false);
     }
     let smithy = rect(place(0.2, -0.085), way, 0.04, 0.03);
     if fits(&smithy) {
+        claims.push(irregular_quad(middle(&smithy), way, side, 0.054, 0.044, smithy[0][0].to_bits() ^ 0x5317).to_vec());
         out.hall(&smithy, STOREY, rgb(0.74, 0.66, 0.54), STONE, STOREY, rgb_of(TILES[5]), false);
         let chimney = add(middle(&smithy), mul(way, 0.03));
         out.prism(middle(&smithy), &ngon(chimney, 0.007, 4, 0.0), STOREY, STOREY + 0.045, rgb(0.5, 0.42, 0.36), STONE);
@@ -3735,15 +3777,17 @@ fn village(
     // The mill, at the village's edge: windmills only where attested.
     let mill = place(-0.1, -0.4);
     if has_windmills(style) && fits(&ngon(mill, 0.08, 4, 0.0)) {
+        claims.push(irregular_quad(mill, way, side, 0.075, 0.075, mill[0].to_bits() ^ 0x3111).to_vec());
         windmill(out, mill, unit([rng.range(-1.0, 1.0), rng.range(-1.0, 1.0)]));
     }
+    claims
 }
 
 /// The outskirts between the roads out of a town, as they filled (the user, 20 November: the suburbs were "too
 /// perfectly aligned with the roads ... Of course they can be denser around the roads, but the rest can't be
 /// empty"): at each of `tries` places `pick`ed, as `chance` has it (by the place and how far its nearest road is,
 /// `road_at`), a few houses in a row along the lane, neighbours built by one another, each with its front to the
-/// lane, its yard and its kitchen garden behind, a tree and now and then a shed: no house without its plot (a house
+/// lane, its yard and its kitchen garden behind, and now and then a shed: no house without its plot (a house
 /// is built whole or not at all, so the field under it is cleared); or, off the road, a farmstead round its yard.
 /// Then each finds its way to the nearest way (the user, 21 November: "very tiny paths are enough to connect a house
 /// to others or to a larger road"), the nearest first, so the farther join the paths of the nearer and they fork: a
@@ -3777,20 +3821,20 @@ fn outskirts(
             continue;
         }
         let facing = unit(sub(p, on_road));
+        let along = turn(facing);
         if by_road > 0.3 && rng.chance(0.22) {
-            let room = ngon(p, 0.17, 8, 0.0);
+            let room = irregular_quad(p, along, facing, 0.175, 0.175, p[0].to_bits() ^ p[1].to_bits().rotate_left(13));
             if all_fit(&room) && taken.free(&room) {
-                taken.claim(&ngon(p, 0.19, 8, 0.0));
+                taken.claim(&room);
                 farmstead(standing, soil, p, rng, &all_fit);
                 farms.push(p);
             }
             continue;
         }
         // A short row along the lane, each house on its own plot: its front to the lane, its yard and its kitchen
-        // garden behind, a tree in the garden and a shed in the yard now and then. A house is built whole or not at
+        // garden behind, and a shed in the yard now and then. A house is built whole or not at
         // all, so none stands without its plot; neighbours come one after another along the lane, each a little set
         // back or turned from the last, as each was put up in its own time.
-        let along = turn(facing);
         let together = rng.pick(&[1, 2, 2, 3, 3, 4]);
         let mut doors: Vec<P2> = Vec::new();
         let mut run = -rng.range(0.0, 0.12);
@@ -3958,8 +4002,16 @@ fn farmstead(out: &mut Geometry, soil: &mut Geometry, yard: P2, rng: &mut Rng, f
         [sub(sub(c, u), v), sub(add(c, u), v), add(add(c, u), v), add(sub(c, u), v)]
     };
     let thatch = rgb(0.62, 0.54, 0.36);
-    let around = ngon(yard, 0.075, 6, rng.unit());
-    soil.lay(&around, &[[0.9, 0.1]], rgb(0.62, 0.53, 0.38), EARTH);
+    let yard_turn = rng.unit() * TAU;
+    let mut yard_rng = Rng(mix(yard[0].to_bits() ^ yard[1].to_bits().rotate_left(13) ^ 0x4f1a));
+    let around: Vec<P2> = (0..8)
+        .map(|k| {
+            let a = yard_turn + TAU * k as f32 / 8.0 + yard_rng.range(-0.18, 0.18);
+            let r = yard_rng.range(0.055, 0.105);
+            add(yard, [r * a.cos(), r * a.sin()])
+        })
+        .collect();
+    soft_patch(soil, yard, &around, [0.85, 0.12], [0.0, 0.85], rgb(0.62, 0.53, 0.38));
     let count = rng.pick(&[3, 4, 4, 5]);
     let turned = rng.range(0.0, TAU);
     for h in 0..count {
@@ -4966,8 +5018,9 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
         }
     }
     let mut streams: Vec<Vec<(P2, f32)>> = Vec::new();
+    let mut village_claims: Vec<Vec<P2>> = Vec::new();
     for (v, way) in villages.iter().zip(&heading) {
-        village(&mut standing, &mut soil, &mut ways, ground, land, *v, *way, style, &mut rng);
+        village_claims.extend(village(&mut standing, &mut soil, &mut ways, ground, land, *v, *way, style, &mut rng));
     }
     {
         let at_villages: Vec<(P2, P2, P2)> =
@@ -4983,8 +5036,8 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
         cross_lanes(&mut ways, ground, &at_villages, &mut lane);
     }
     // The villas out in the country, as the Genoese built theirs along the coast both ways and up the valleys by
-    // the roads out: each in its walled garden off a main road, its gate toward the road with an avenue of
-    // cypresses down to it; the first the greatest. Chosen before the fields, which keep off them.
+    // the roads out: each in its walled garden off a main road, its gate toward the road with a drive
+    // down to it; the first the greatest. Chosen before the fields, which keep off them.
     struct Estate {
         at: P2,
         way: P2,
@@ -5276,7 +5329,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
             Kind::Friary => town.friary(&mut standing, &mut soil, *b, &mut rng),
         }
     }
-    // Trees in clumps where the town has left room: gardens and orchards inside the walls.
+    // Open ground where the town has left room inside the walls.
     let open_ground = |s: f32, t: f32| {
         let taken = blocks
             .iter()
@@ -5381,8 +5434,8 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
         for (road, rank, _) in &roads {
             taken.claim_line(road, HALF_WIDE[*rank as usize] + 0.006);
         }
-        for v in &villages {
-            taken.claim(&ngon(*v, 0.62, 12, 0.0));
+        for poly in &village_claims {
+            taken.claim(poly);
         }
         ways.claim(&mut taken, 0.006);
         // Suburbs climb steeper ground than the town keeps to, as Genoa's did up its hills.
@@ -5603,7 +5656,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
                 villas += 1;
             }
         }
-        // A green outside the walls, where the town takes the air and holds its fairs.
+        // An irregular common outside the walls, where the town takes the air and holds its fairs.
         for _ in 0..200 {
             let a = rng.range(0.5, ring.length() - 0.5);
             if from_leave(a) < 0.8 {
@@ -5612,15 +5665,18 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
             let (p, u) = ring.at(a);
             let n = mul(turn(u), ring_hand);
             let at = add(p, mul(n, rng.range(0.5, 0.8)));
-            let oval: Vec<P2> = (0..14)
+            let mut g_rng = Rng(mix(at[0].to_bits() ^ at[1].to_bits().rotate_left(9) ^ 0x67ee));
+            let common: Vec<P2> = (0..10)
                 .map(|k| {
-                    let angle = TAU * k as f32 / 14.0;
-                    add(at, add(mul(u, 0.27 * angle.cos()), mul(n, 0.17 * angle.sin())))
+                    let angle = TAU * k as f32 / 10.0 + g_rng.range(-0.16, 0.16);
+                    let ru = 0.25 * g_rng.range(0.75, 1.2);
+                    let rn = 0.16 * g_rng.range(0.75, 1.2);
+                    add(at, add(mul(u, ru * angle.cos()), mul(n, rn * angle.sin())))
                 })
                 .collect();
-            if oval.iter().all(|q| fits(*q)) && taken.free(&oval) {
-                taken.claim(&oval);
-                soil.lay(&oval, &[[1.0, 0.0]], rgb(0.4, 0.48, 0.25), GRASS);
+            if common.iter().all(|q| fits(*q)) && taken.free(&common) {
+                taken.claim(&common);
+                soft_patch(&mut soil, at, &common, [0.85, 0.92], [0.0, 1.0], rgb(0.55, 0.5, 0.36));
                 break;
             }
         }
@@ -5701,10 +5757,11 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
                     continue;
                 }
                 taken.claim(&plot);
-                // Its grass patch has no true corners: each gives a little.
+                // Its grass patch has no true corners: each gives a little and feathers softly into the land around.
                 let mut wob = Rng(mix(rng.0 ^ 0x51e3_9a07));
-                let loose = plot.map(|q| add(q, [wob.range(-0.015, 0.015), wob.range(-0.015, 0.015)]));
-                soil.lay(&loose, &[[1.0, 0.0]], shade(rgb(0.46, 0.5, 0.28), rng.range(0.9, 1.08)), GRASS);
+                let loose = plot.map(|q| add(q, [wob.range(-0.025, 0.025), wob.range(-0.025, 0.025)]));
+                let tone = shade(rgb(0.54, 0.5, 0.36), rng.range(0.9, 1.08));
+                soft_patch(&mut soil, middle(&loose), &loose, [0.82, 1.0], [0.0, 1.0], tone);
             }
         }
     }
