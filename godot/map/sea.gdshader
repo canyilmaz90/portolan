@@ -5,7 +5,7 @@
 // stay clear.
 shader_type spatial;
 render_mode unshaded, cull_disabled, fog_disabled, depth_test_disabled, blend_mix;
-stencil_mode read, compare_not_equal, 2;
+stencil_mode read, compare_greater, 2;
 
 #include "res://map/coast.gdshaderinc"
 

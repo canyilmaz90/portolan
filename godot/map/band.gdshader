@@ -21,7 +21,8 @@
 // the border alone, the realm's band always in front of a subject's own. A side with no band is still drawn, unseen,
 // to keep its land from the other side's pieces. So the ground never hides a band, however it rises between the
 // bands' vertices and the terrain's (as it never hides a line or a river); what stands on the ground (houses,
-// soldiers) marks its pixels in the stencil, and the bands keep off them.
+// soldiers) marks its pixels in the stencil (2), and the bands keep off them; the trees mark theirs 3, and the bands
+// lie over them, washed over the woods as over the open land.
 shader_type spatial;
 render_mode unshaded, cull_disabled, fog_disabled, depth_draw_always, blend_mix;
 stencil_mode read, compare_not_equal, 2;

@@ -32,6 +32,7 @@
     "ui:build": "node scripts/ui/build.ts",
     "city:download": "node scripts/map/download.ts data/city/sources.json data/raw/city",
     "city:build": "node scripts/city/build.ts",
+    "forest:build": "node scripts/forest/build_canopy.mjs && node scripts/forest/build_impostors.mjs",
     "places:download": "node scripts/map/download.ts data/places/sources.json data/raw/places",
     "places:build": "node --max-old-space-size=8192 scripts/places/build.ts",
     "roads:download": "node scripts/map/download.ts data/roads/sources.json data/raw/roads",

@@ -23,7 +23,14 @@
 //!   about 2 (median 1.95), within 1 and 3 for all but a few (the Emilian piantata's strips ran some 30-35 by 60-80
 //!   metres, IGM, Atlante dei tipi geografici; the Ager Centuriatus of the Po plain, its 710-metre squares cut into
 //!   strips and plots).
-//! - **Borders.** Borders between two fields carry a soft margin of grass and weeds; some carry a field path.
+//! - **Borders.** Borders between two fields carry a soft margin of grass and weeds; some carry a field path; many
+//!   a loose row of trees (the hills' hedgerow oaks and shrubs, the plain's rows of pollards), a clump where two
+//!   meet; the rivers' banks their willows and poplars, a way now and then its row of poplars or cypresses.
+//! - **Trees** (P-18; drawn as pictures, godot/map/forest.gd). In the fields: the vines' rows of pollard maples and
+//!   elms (the piantata of the plain, the alberata of the hills: Sereni), olives in loose rows along the contour in
+//!   Tuscany and the south, an orchard by a farm, an oak or a walnut left standing in a meadow or by the edge of the
+//!   plough (never out in its furrows), the grazed copses at the margins; beyond the fields clumps of trees and scrub,
+//!   more toward the wild.
 //! - **Farms first.** The farmsteads stand square to the lanes and a little back from them (a cascina every 1.2-2
 //!   units in the plain, a podere every 0.8-1.2 in the hills), some deeper in their fields, each with its track to
 //!   the nearest way, its yard and its kitchen garden. The farmed land reaches out along the ways and around
@@ -447,6 +454,7 @@ struct Plan<'p, 'a> {
     field_of: Vec<u32>,
     fields: Vec<Plot>,
     margins: Vec<Margin>,
+    trees: Vec<Tree>,
     farms: Vec<Farm>,
     added: Vec<Way>,
     /// The borders between fields as traced (to measure how they bow).
@@ -839,6 +847,7 @@ fn plan<'p, 'a>(c: &'p Country<'a>, ways: &[Way]) -> Plan<'p, 'a> {
         field_of: vec![0; cells],
         fields: Vec::new(),
         margins: Vec::new(),
+        trees: Vec::new(),
         farms: Vec::new(),
         added: Vec::new(),
         traced: std::cell::RefCell::new(Vec::new()),
@@ -869,9 +878,10 @@ fn plan<'p, 'a>(c: &'p Country<'a>, ways: &[Way]) -> Plan<'p, 'a> {
     let leaves = plan.cut(blocks);
     let leaves = plan.number(leaves);
     let borders = plan.outlines(&leaves);
-    // What grows on them and their borders' margins.
+    // What grows on them, their trees and their borders' margins and rows of trees; what is left, grass and trees.
     plan.dress();
     plan.borders(borders);
+    plan.leftovers();
     plan
 }
 
@@ -1952,6 +1962,211 @@ impl Plan<'_, '_> {
             let (surface, spacing) = crop.surface();
             plot.spacing = spacing * rng.range(0.8, 1.25);
             plot.look = surface + rng.range(0.0, 0.98);
+            // Its trees, on a stream of their own (so the fields are as they were); none on the fields fading out
+            // at the edge of the farmed land.
+            if shown < 0.4 {
+                continue;
+            }
+            let mut trees = Rng(mix(self.c.seed ^ (f as u32 + 1).wrapping_mul(0x2c1b_3c6d) ^ 0x7ee5));
+            let size = area(&outline).abs();
+            let sown = crop.look().1 == SOWN;
+            let south = matches!(self.c.style, ROMAN | SOUTHERN);
+            if piantata {
+                // Vines hung on rows of pollard maples and elms, the corn sown between.
+                let gap = trees.range(0.12, 0.2);
+                self.rows(&outline, mid, long, (gap, 0.058, (0.45, 0.62), 0.12), 99, &[TREE_POLLARD], &mut trees);
+            } else if copse {
+                // A few great clumps of old standards over the grazing.
+                let kinds: &[u32] = if self.plain {
+                    &[TREE_OAK, TREE_OAK, TREE_POLLARD, TREE_SHRUB]
+                } else if south {
+                    &[TREE_OAK, TREE_HOLM_OAK, TREE_HOLM_OAK, TREE_SHRUB]
+                } else {
+                    &[TREE_OAK, TREE_OAK, TREE_BEECH, TREE_SHRUB]
+                };
+                for _ in 0..(size / 0.12).ceil() as usize {
+                    if let Some(p) = inside(&outline, &mut trees) {
+                        let count = trees.pick(&[3, 4, 5, 6]);
+                        self.clump(p, trees.range(0.045, 0.075), count, kinds, 1.2, &mut trees);
+                    }
+                }
+            } else if crop == Crop::Olives || (self.olives && grade > 80.0 && sown && trees.chance(0.45)) {
+                // Olives along the contour, over a whole grove or a row or two through the corn (the coltura
+                // promiscua: specialised groves are mostly of the 19th century, Sereni).
+                let up = self.uphill.get(mid).unwrap_or([0.0, 0.0]);
+                let along = if length(up) > 0.5 { turn(up) } else { long };
+                let (gap, rows, missing) = if crop == Crop::Olives {
+                    (trees.range(0.085, 0.115), 99, 0.3)
+                } else {
+                    (trees.range(0.1, 0.14), trees.pick(&[1, 1, 2, 2, 3]), 0.25)
+                };
+                self.rows(&outline, mid, along, (gap, 0.075, (0.55, 0.85), missing), rows, &[TREE_OLIVE], &mut trees);
+            } else if farm.is_some_and(|x| length(sub(self.farms[x].yard, mid)) < 0.7) && trees.chance(0.06) {
+                // An orchard by the farm.
+                self.rows(&outline, mid, long, (0.085, 0.068, (0.5, 0.8), 0.2), 99, &[TREE_WALNUT], &mut trees);
+            } else if trees.chance(if sown { 0.22 } else { 0.4 }) {
+                // A lone tree or a few, an oak or a walnut left standing: anywhere in a meadow or the grazing, in the
+                // plough only by its edge, never out in its furrows.
+                for _ in 0..trees.pick(&[1, 1, 2, 3]) {
+                    if let Some(p) = inside(&outline, &mut trees)
+                        && (!sown || ring_distance(&outline, p) < 0.045)
+                    {
+                        let kind = trees.pick(&[TREE_WALNUT, TREE_OAK, TREE_WALNUT]);
+                        self.tree(p, trees.range(0.75, 1.05), kind, &mut trees);
+                    }
+                }
+            }
+        }
+    }
+
+    /// Rows of trees across a field along `along`, `gap` apart (at most `rows` of them about its middle), a tree
+    /// about every `step` along them, of `sizes` and of `kinds`: loose, every row a little off its spacing, each
+    /// wandering along the land, each tree some 30% off its place and now and then a run of them gone.
+    #[allow(clippy::too_many_arguments)]
+    fn rows(
+        &mut self,
+        outline: &[P2],
+        mid: P2,
+        along: P2,
+        (gap, step, sizes, missing): (f32, f32, (f32, f32), f32),
+        rows: usize,
+        kinds: &[u32],
+        rng: &mut Rng,
+    ) {
+        let across = turn(along);
+        let (mut lo, mut hi) = (f32::MAX, f32::MIN);
+        for p in outline {
+            let x = dot(sub(*p, mid), across);
+            (lo, hi) = (lo.min(x), hi.max(x));
+        }
+        let count = (((hi - lo) / gap) as usize).min(rows.max(1)).max(1);
+        let first = -0.5 * (count - 1) as f32 * gap;
+        let mut gap_left: usize = 0;
+        for r in 0..count {
+            // Each row its own distance from the last, a third either way, and its own slow wander along the field.
+            let x = first + r as f32 * gap * rng.range(0.7, 1.3);
+            if x < lo + 0.02 || x > hi - 0.02 {
+                continue;
+            }
+            let o = add(mid, mul(across, x));
+            let bend = rng.range(-0.55, 0.55) * gap;
+            let (wave, phase) = (rng.range(3.0, 9.0), rng.range(0.0, TAU));
+            for (t0, t1) in chords(outline, o, along) {
+                let mut t = t0 + rng.range(0.02, 0.05);
+                while t < t1 - 0.02 {
+                    if gap_left > 0 {
+                        gap_left -= 1;
+                        t += step * rng.range(0.65, 1.35);
+                        continue;
+                    }
+                    if rng.chance(missing) {
+                        // A gap in the row: a tree or two gone, where one died or was never set.
+                        gap_left = rng.pick(&[0, 0, 1, 1, 2, 3]);
+                        t += step * rng.range(0.65, 1.35);
+                        continue;
+                    }
+                    let drift = bend * (t * wave + phase).sin();
+                    let p = add(add(o, mul(along, t)), mul(across, drift + rng.range(-0.3, 0.3) * gap));
+                    let size = rng.range(sizes.0, sizes.1);
+                    let kind = rng.pick(kinds);
+                    self.tree(p, size, kind, rng);
+                    t += step * rng.range(0.65, 1.35);
+                }
+            }
+        }
+    }
+
+    /// A tree at `p`, if its foot stands clear of the ways (its crown may lean over a lane's verge), the water and
+    /// the farmsteads.
+    fn tree(&mut self, p: P2, size: f32, kind: u32, rng: &mut Rng) {
+        let crown = 0.06 * size * if kind == TREE_CYPRESS { 0.45 } else { 1.0 };
+        let dry = |q: P2| matches!(self.land.get(q), Some(OPEN) | Some(STEEP)) && self.owner.get(q) == Some(0);
+        let under = [[0.0, 0.0], [crown, 0.0], [-crown, 0.0], [0.0, crown], [0.0, -crown]];
+        if self.clearance(p) > 0.5 * crown + 0.008 && under.iter().all(|o| dry(add(p, *o))) {
+            self.trees.push(Tree { at: p, size, kind, tone: rng.unit() });
+        }
+    }
+
+    /// A clump of up to `count` trees of `kinds` about `at`, `spread` wide, the tallest in the middle; `big` times
+    /// a lone tree's size.
+    fn clump(&mut self, at: P2, spread: f32, count: usize, kinds: &[u32], big: f32, rng: &mut Rng) {
+        for _ in 0..count {
+            let (angle, far) = (rng.range(0.0, TAU), spread * rng.unit().sqrt());
+            let p = add(at, [far * angle.cos(), far * angle.sin()]);
+            let size = big * (1.0 - 0.35 * far / spread.max(1e-6) + rng.range(-0.1, 0.1));
+            let kind = rng.pick(kinds);
+            self.tree(p, size, kind, rng);
+        }
+    }
+
+    /// A loose row of trees along `line`, `off` to its right, of `kinds`: a tree about every 0.09, a fifth of them
+    /// gone, each a little off the line and its own size.
+    fn row(&mut self, line: &[P2], off: f32, kinds: &[u32], rng: &mut Rng) {
+        let path = Line::new(line.to_vec());
+        let mut t = rng.range(0.01, 0.05);
+        while t < path.length() - 0.01 {
+            let (p, along) = path.at(t);
+            let p = add(p, mul(turn(along), off + rng.range(-0.008, 0.008)));
+            if !rng.chance(0.2) {
+                let size = rng.range(0.55, 0.85);
+                let kind = rng.pick(kinds);
+                self.tree(p, size, kind, rng);
+            }
+            t += 0.09 * rng.range(0.7, 1.3);
+        }
+    }
+
+    /// What is left beyond and between the fields: grass, scrub and clumps of trees, more of them toward the
+    /// margins and near the fields.
+    fn leftovers(&mut self) {
+        let mut rng = Rng(mix(self.c.seed ^ 0x1ef7_0be5));
+        let spacing = 0.12;
+        let n = ((self.high[0] - self.low[0]) / spacing) as usize;
+        let m = ((self.high[1] - self.low[1]) / spacing) as usize;
+        let field_at = |plan: &Self, p: P2| plan.land.index(p).is_some_and(|k| plan.field_of[k] != 0);
+        let south = matches!(self.c.style, ROMAN | SOUTHERN);
+        let kinds: &[u32] = if self.plain {
+            &[TREE_OAK, TREE_POLLARD, TREE_POPLAR, TREE_SHRUB]
+        } else if south {
+            &[TREE_OAK, TREE_HOLM_OAK, TREE_SHRUB, TREE_OLIVE]
+        } else {
+            &[TREE_OAK, TREE_OAK, TREE_SHRUB, TREE_HOLM_OAK]
+        };
+        for j in 0..m {
+            for i in 0..n {
+                let p = [
+                    self.low[0] + (i as f32 + 0.5 + rng.range(-0.4, 0.4)) * spacing,
+                    self.low[1] + (j as f32 + 0.5 + rng.range(-0.4, 0.4)) * spacing,
+                ];
+                let farmed = self.farmed.sample(p);
+                if !(-0.3..1.2).contains(&farmed) || self.land.get(p) != Some(OPEN) || field_at(self, p) {
+                    continue;
+                }
+                let margin = 1.0 - smoothstep(0.2, 0.7, farmed);
+                let near = (0..8).any(|k| {
+                    let a = k as f32 * TAU / 8.0;
+                    field_at(self, add(p, [0.15 * a.cos(), 0.15 * a.sin()]))
+                });
+                if !near || !rng.chance(0.03 + 0.1 * margin) {
+                    continue;
+                }
+                if rng.chance(0.55) {
+                    let count = rng.pick(&[2, 3, 4, 6]);
+                    // High up, the mountains' beech and fir; on the Ligurian hills over the sea, maritime pines.
+                    let metres = self.c.ground.raised(p);
+                    let kinds: &[u32] = if metres > 900.0 {
+                        &[TREE_BEECH, TREE_SPRUCE, TREE_SHRUB]
+                    } else if self.c.style == LIGURIAN && metres < 500.0 {
+                        &[TREE_PINE, TREE_HOLM_OAK, TREE_SHRUB]
+                    } else {
+                        kinds
+                    };
+                    self.clump(p, 0.04, count, kinds, 1.0, &mut rng);
+                } else {
+                    let count = rng.pick(&[1, 2, 3]);
+                    self.clump(p, 0.03, count, &[TREE_SHRUB], 1.0, &mut rng);
+                }
+            }
         }
     }
 
@@ -1990,25 +2205,80 @@ impl Plan<'_, '_> {
         Crop::Fallow
     }
 
-    /// The borders dressed: between two fields a soft margin of grass and weeds.
+    /// The borders dressed: between two fields a soft margin of grass and weeds, and many a loose row of trees
+    /// (the hills' hedgerow oaks and shrubs, the plain's pollards, every 30 metres or so of the town's measure, never
+    /// quite in line), a clump where it meets another; along a river the willows and poplars of its bank; along a way
+    /// now and then a row of poplars, or of cypresses in Tuscany. The trees on a stream of their own.
     fn borders(&mut self, borders: Vec<Border>) {
         let seed = self.c.seed;
+        let tuscan = self.c.style == TUSCAN;
         for (b, border) in borders.iter().enumerate() {
-            if border.other <= FIELD_CODE {
-                continue;
-            }
-            let mut rng = Rng(mix(seed ^ (b as u32 + 1).wrapping_mul(0x68e3_1da4) ^ 0x4ed9e));
+            let mut trees = Rng(mix(seed ^ (b as u32 + 1).wrapping_mul(0x51d7_348d) ^ 0x7ee5));
             let own = self.fields.get(border.field).map_or(0.0, |f| f.shown);
-            let deep = self.fields.get(border.field).map_or(0.0, |f| f.deep);
             let line = resample(&border.line, 0.03);
             if line.len() < 3 {
                 continue;
             }
+            if border.other == BY_RIVER as u32 && own >= 0.5 && trees.chance(0.45) {
+                // The bank lies on the water's side of the line; its trees stand just back from the water.
+                let m = line.len() / 2;
+                let right = turn(unit(sub(line[m + 1], line[m - 1])));
+                let water = self.land.get(add(line[m], mul(right, 0.012))) == Some(RIVER);
+                let off = if water { -0.012 } else { 0.012 };
+                self.row(&line, off, &[TREE_POLLARD, TREE_POLLARD, TREE_POPLAR], &mut trees);
+                continue;
+            }
+            if border.other == BY_WAY as u32 && own >= 0.5 && trees.chance(0.05) {
+                let m = line.len() / 2;
+                let right = turn(unit(sub(line[m + 1], line[m - 1])));
+                let by_way = self.clearance(add(line[m], mul(right, 0.012))) < 0.0;
+                let kinds: &[u32] = if self.plain {
+                    &[TREE_POPLAR, TREE_POLLARD]
+                } else if tuscan {
+                    &[TREE_CYPRESS]
+                } else {
+                    &[TREE_OAK, TREE_WALNUT]
+                };
+                self.row(&line, if by_way { -0.03 } else { 0.03 }, kinds, &mut trees);
+                continue;
+            }
+            if border.other <= FIELD_CODE {
+                continue;
+            }
+            let mut rng = Rng(mix(seed ^ (b as u32 + 1).wrapping_mul(0x68e3_1da4) ^ 0x4ed9e));
+            let deep = self.fields.get(border.field).map_or(0.0, |f| f.deep);
             let other = (border.other - FIELD_CODE - 1) as usize;
             let shown = own.min(self.fields.get(other).map_or(0.0, |f| f.shown));
             let deep = deep.min(self.fields.get(other).map_or(0.0, |f| f.deep));
             if shown >= 0.5 {
                 self.margin(&line, deep, &mut rng);
+                if trees.chance(if self.plain { 0.3 } else { 0.24 }) {
+                    let kinds: &[u32] = if self.plain {
+                        &[TREE_POLLARD, TREE_POLLARD, TREE_POPLAR, TREE_OAK]
+                    } else {
+                        &[TREE_OAK, TREE_OAK, TREE_SHRUB, TREE_POLLARD]
+                    };
+                    // In pieces, with gaps, as hedgerows' trees stand.
+                    let path = Line::new(line.clone());
+                    let mut a = if trees.chance(0.4) { trees.range(0.0, 0.2) } else { 0.0 };
+                    while a < path.length() - 0.06 {
+                        let end = (a + trees.range(0.25, 1.2)).min(path.length());
+                        let steps = ((end - a) / 0.03).ceil().max(1.0) as usize;
+                        let piece: Vec<P2> =
+                            (0..=steps).map(|i| path.at(a + (end - a) * i as f32 / steps as f32).0).collect();
+                        if piece.len() >= 2 {
+                            self.row(&piece, 0.0, kinds, &mut trees);
+                        }
+                        a = end + trees.range(0.05, 0.3);
+                    }
+                }
+                // Where it meets another border, now and then a clump: a hedgerow swells into a copse at its corners.
+                for end in [line[0], line[line.len() - 1]] {
+                    if trees.chance(0.12) {
+                        let count = trees.pick(&[2, 3, 4]);
+                        self.clump(end, 0.035, count, &[TREE_OAK, TREE_SHRUB, TREE_SHRUB], 0.85, &mut trees);
+                    }
+                }
             }
         }
     }
@@ -2187,9 +2457,41 @@ fn draw(c: &Country, plan: &Plan, fields: &mut Geometry, standing: &mut Geometry
         if f.great {
             cascina(standing, fields, f.at, f.way, f.back, &mut rng);
         } else {
-            podere(standing, fields, f.at, f.way, f.back, &mut rng);
+            podere(standing, fields, f.at, f.way, f.back, &mut rng, &|p| plan.clearance(p) > 0.03);
         }
     }
+    for t in &plan.trees {
+        standing.tree(t.at, t.size, t.kind, t.tone);
+    }
+}
+
+/// Where the line through `p` the way `d` runs inside `shape`: from and to, how far along it.
+fn chords(shape: &[P2], p: P2, d: P2) -> Vec<(f32, f32)> {
+    let mut ts = Vec::new();
+    for k in 0..shape.len() {
+        let (a, b) = (shape[k], shape[(k + 1) % shape.len()]);
+        let e = sub(b, a);
+        let den = cross(d, e);
+        if den.abs() < 1e-12 {
+            continue;
+        }
+        let ap = sub(a, p);
+        let u = cross(ap, d) / den;
+        if (0.0..1.0).contains(&u) {
+            ts.push(cross(ap, e) / den);
+        }
+    }
+    ts.sort_by(f32::total_cmp);
+    ts.as_chunks::<2>().0.iter().map(|pair| (pair[0], pair[1])).collect()
+}
+
+/// A point inside `shape`, by chance (none if it keeps missing).
+fn inside(shape: &[P2], rng: &mut Rng) -> Option<P2> {
+    let (mut lo, mut hi) = ([f32::MAX; 2], [f32::MIN; 2]);
+    for p in shape {
+        (lo, hi) = ([lo[0].min(p[0]), lo[1].min(p[1])], [hi[0].max(p[0]), hi[1].max(p[1])]);
+    }
+    (0..12).map(|_| [rng.range(lo[0], hi[0]), rng.range(lo[1], hi[1])]).find(|p| within(shape, *p))
 }
 
 #[cfg(test)]
@@ -2621,6 +2923,36 @@ mod tests {
                 for w in plan.added.iter().filter(|w| w.rank == SENTIERO) {
                     let on = ways.iter().map(|x| away(&x.line, w.line[0])).fold(f32::MAX, f32::min);
                     assert!(on < 0.02, "style {style}: a field path begins {on} from a way");
+                }
+            });
+        }
+    }
+
+    #[test]
+    fn trees_stand_in_and_between_the_fields_never_on_a_way() {
+        for style in [LOMBARD, TUSCAN] {
+            with_country(style, REACH, |c, ways, _| {
+                let plan = plan(c, ways);
+                let n = plan.trees.len();
+                assert!(n >= 150, "style {style}: {n} trees");
+                // The plain's rows of pollards, the hills' olives, and many kinds besides.
+                let of = |k: u32| plan.trees.iter().filter(|t| t.kind == k).count();
+                if style == LOMBARD {
+                    assert!(of(TREE_POLLARD) >= 40, "style {style}: {} pollards", of(TREE_POLLARD));
+                    assert_eq!(of(TREE_OLIVE), 0, "style {style}: olives in the Po plain");
+                } else {
+                    assert!(of(TREE_OLIVE) >= 20, "style {style}: {} olives", of(TREE_OLIVE));
+                }
+                let kinds = (0..12).filter(|k| of(*k) > 0).count();
+                assert!(kinds >= 4, "style {style}: {kinds} kinds of tree");
+                for t in &plan.trees {
+                    // Its foot clear of every way's corridor, never in the water.
+                    assert!(plan.clearance(t.at) > 0.0, "style {style}: a tree on a way at {:?}", t.at);
+                    assert!(
+                        matches!(plan.land.get(t.at), Some(OPEN) | Some(STEEP)),
+                        "style {style}: a tree in the water"
+                    );
+                    assert!((0.2..1.6).contains(&t.size), "style {style}: a tree of size {}", t.size);
                 }
             });
         }

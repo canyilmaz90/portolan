@@ -1083,10 +1083,15 @@ fn insula(
     }
 }
 
-/// A walled garden, a house at its corner.
+/// A walled garden, its trees (on a stream of their own), a house at its corner.
 fn garden(out: &mut Geometry, soil: &mut Geometry, piece: &[P2], tiles: Rgb, rng: &mut Rng) {
     let c = middle(piece);
+    let reach = piece.iter().map(|p| length(sub(*p, c))).fold(0.0, f32::max);
     soil.lay(piece, &[[1.0, 0.0]], rgb(0.4, 0.47, 0.25), GRASS);
+    let room: Vec<P2> = inset(piece, 0.03);
+    let count = 3 + (reach * 12.0) as usize;
+    let kinds = [TREE_WALNUT, TREE_SHRUB, TREE_POLLARD, TREE_CYPRESS];
+    grove(out, c, reach * 0.8, count, &kinds, &mut rng.trees(0x6a2d), |p| within(&room, p));
     for k in 0..piece.len() {
         let (a, b) = (piece[k], piece[(k + 1) % piece.len()]);
         if length(sub(b, a)) > 0.02 {

@@ -104,6 +104,8 @@ func load_terrain(map_size: Vector2, lat_top: float) -> void:
 	material.set_shader_parameter("cover", load(DATA + "cover.webp"))
 	material.set_shader_parameter("meadow", _grain("grass"))
 	material.set_shader_parameter("soil", _grain("earth"))
+	material.set_shader_parameter("canopy_albedo", Forest._texture("canopy_albedo.png"))
+	material.set_shader_parameter("canopy_data", Forest._texture("canopy_data.png"))
 	depth_texture = load(DATA + "depth.webp")
 	material.set_shader_parameter("depth_map", depth_texture)
 	material.set_shader_parameter("map_size", map_size)

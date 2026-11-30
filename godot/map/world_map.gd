@@ -41,6 +41,8 @@ var ids: PackedByteArray
 ## as they are drawn.
 var river_bytes: PackedByteArray
 var finest_bytes: PackedByteArray
+## The rivers' strips as drawn (build_rivers), which the forest keeps its trees off (forest.gd).
+var river_instances: Array[MeshInstance3D] = []
 ## County n's holder at bytes 4n and 4n + 1, its province at 4n + 2 and 4n + 3.
 var _county_bytes: PackedByteArray
 var _county_image: Image
@@ -265,6 +267,12 @@ func build_rivers(heights: Heights, towns: PackedVector2Array) -> void:
 			instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			instance.position.x = copy * width
 			add_child(instance)
+			river_instances.append(instance)
+
+
+## The rivers' material (river.gdshader), whose widths the forest's mask follows.
+func river_material() -> ShaderMaterial:
+	return _materials.rivers
 
 
 ## Gives another material (map.gdshaderinc's) who holds each county, each holder's color and ties.

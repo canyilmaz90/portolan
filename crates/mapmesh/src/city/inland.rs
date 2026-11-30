@@ -1447,6 +1447,12 @@ impl Fabric<'_, '_> {
                 self.house(out, &lot, heart, rng);
             } else if lot.iter().all(|p| self.dry(*p)) && self.free(&lot) {
                 soil.lay(&lot, &[[1.0, 0.0]], shade(rgb(0.42, 0.47, 0.26), rng.range(0.88, 1.08)), GRASS);
+                // Now and then a tree on the empty lot (on a stream of its own).
+                let mut trees = rng.trees(0x107e);
+                if trees.chance(0.5) {
+                    let kind = trees.pick(&[TREE_WALNUT, TREE_OAK, TREE_SHRUB]);
+                    out.tree(middle(&lot), trees.range(0.6, 0.85), kind, trees.unit());
+                }
             }
         }
     }
@@ -1549,6 +1555,7 @@ impl Fabric<'_, '_> {
                     yard = inner;
                 }
             }
+            let [a, _, c, _] = yard;
             if area(&yard).abs() > 0.004 && yard.iter().all(|p| self.dry(*p)) && self.free(&yard) {
                 let green = rng.chance(0.45 + 0.5 * (1.0 - heart));
                 let (color, stuff) = if green {
@@ -1557,6 +1564,12 @@ impl Fabric<'_, '_> {
                     (shade(rgb(0.64, 0.55, 0.4), rng.range(0.9, 1.05)), EARTH)
                 };
                 soil.lay(&yard, &[[1.0, 0.1]], color, stuff);
+                // A green courtyard's garden has its trees: a cypress, a fig or a walnut, a bush.
+                let mut trees = rng.trees(0x9a7d);
+                if green && trees.chance(0.75) {
+                    let at = lerp(lerp(a, c, trees.range(0.35, 0.65)), middle(&yard), 0.5);
+                    grove(out, at, 0.03, 3, &[TREE_CYPRESS, TREE_WALNUT, TREE_OAK], &mut trees, |_| true);
+                }
             }
         }
     }
@@ -3140,6 +3153,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             taken.claim(&foot);
             taken.claim_line(&avenue_line, 0.03);
             villa(&mut standing, &mut soil, at, way, back, big, &mut rng);
+            avenue(&mut standing, avenue_line[0], avenue_line[1], &mut rng.trees(0xa7e3));
             ways.lay(ground, &avenue_line, CARRAIA);
             estates.push((at, foot, avenue_line, big));
         }
@@ -3218,6 +3232,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             let loose = plot.map(|q| add(q, [wob.range(-0.025, 0.025), wob.range(-0.025, 0.025)]));
             let tone = shade(rgb(0.54, 0.5, 0.36), rng.range(0.9, 1.08));
             soft_patch(&mut soil, middle(&loose), &loose, [0.82, 1.0], [0.0, 1.0], tone);
+            orchard_trees(&mut standing, p, way, across, &rng);
         }
     }
 
