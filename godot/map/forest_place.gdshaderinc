@@ -3,7 +3,9 @@
 //
 // - The woods and the trees of the open land, everywhere on the map: a lattice of cells SPACING map pixels apart
 //   around the camera (forest.gd: blocks of BLOCK x BLOCK cells, each its origin cell in `block_cell`), each cell
-//   at most one tree, set by the cell's own hash (so a tree never moves as the lattice follows the camera). A cell's
+//   at most one tree, set by the cell's own hash (so a tree never moves as the lattice follows the camera). What
+//   each cell holds is worked out once, as the lattice moves, into `forest_trees` (forest_bake.gdshader calls
+//   lattice_cell for every cell); the trees' vertices only read it (lattice_tree). A cell's
 //   tree stands where the land cover (`cover`: the land's share under trees, the conifers' share, crops, bare) says
 //   the woods are, closer and bigger the deeper in, thinning to stragglers and scrub at the edges; now and then in
 //   the open land, in clumps and loose lines like the hedgerows' (more in pasture, fewer in the plough, none in the
@@ -37,8 +39,13 @@ uniform float lat_top = 84.0;
 uniform float spacing = 0.08;
 // The trees the towns place (each instance its own), rather than the lattice's.
 uniform bool placed = false;
-// The lattice's block: its first cell.
-instance uniform vec2 block_cell;
+// What each cell of the lattice holds (forest_bake.gdshader, lattice_cell's), from its first cell (forest_lattice.xy)
+// on, its side forest_lattice.z cells; the second layer's below the first's.
+// (Not in the bake itself, which draws it: FOREST_BAKE.)
+#ifndef FOREST_BAKE
+global uniform sampler2D forest_trees : filter_nearest, repeat_disable;
+#endif
+global uniform vec4 forest_lattice;
 
 const int BLOCK = 32;
 
@@ -65,8 +72,8 @@ struct Tree {
 	float tint;
 	// Deep in a closed wood: its trunk hidden by the crowns about it.
 	float interior;
-	// The ground under it: its slope as raised (world units a map pixel, x and z) and its height in metres.
-	vec2 grad;
+	// How the sun falls on the ground under it (0 to 1), and the ground's height in metres.
+	float sun;
 	float metres;
 };
 
@@ -171,94 +178,138 @@ float open_species(float lat, float lon, float metres, float edge, vec4 r, float
 	return r.y < 0.5 ? WALNUT : (r.y < 0.82 ? OAK : (r.y < 0.92 ? POLLARD : BIRCH));
 }
 
-// The lattice's tree in instance `id` of its block (none: size 0), as seen from `eye` (`pixels`: tree_pixels'):
-// gone where a tree would be fewer than `least` pixels across, fading in over as many again.
-Tree lattice_tree(int id, vec3 eye, float pixels, float least) {
-	Tree t;
-	t.size = 0.0;
-	t.interior = 0.0;
-	t.grad = vec2(0.0);
-	t.metres = 0.0;
-	int layer = id / (BLOCK * BLOCK);
-	int k = id - layer * BLOCK * BLOCK;
-	ivec2 cell = ivec2(block_cell) + ivec2(k % BLOCK, k / BLOCK);
+// Where cell `cell` of lattice layer `layer` puts its tree, and its own numbers.
+vec2 cell_place(ivec2 cell, int layer) {
+	vec4 r = cell_hash(cell, uint(layer) + 1u);
+	return (vec2(cell) + 0.5 * float(layer) + 0.1 + 0.8 * r.xy) * spacing;
+}
+
+// How the sun falls (0 to 1) on ground of slope `grad` (world units a map pixel).
+float ground_sun(vec2 grad) {
+	vec3 gn = normalize(vec3(-grad.x, 1.0, -grad.y));
+	return clamp((dot(gn, normalize(vec3(-0.55, 0.68, -0.48))) + 0.2) / 1.2, 0.0, 1.0);
+}
+
+// What cell `cell` of lattice layer `layer` holds, as forest_trees keeps it: its tree's size before the camera has
+// its say (0: none), its species + 12 if deep in a closed wood + 0.98 x the sun on its ground, its ground in metres.
+vec4 lattice_cell(ivec2 cell, int layer) {
+	vec4 none = vec4(0.0, 0.0, 0.0, 1.0);
 	vec4 r = cell_hash(cell, uint(layer) + 1u);
 	vec4 r2 = cell_hash(cell, uint(layer) + 11u);
-	t.xz = (vec2(cell) + 0.5 * float(layer) + 0.1 + 0.8 * r.xy) * spacing;
-	t.yaw = r2.z * TAU;
-	t.tint = r2.w;
-	float shown = trees_shown(t.xz) * smoothstep(least, 2.0 * least, tree_pixels(t.xz, eye, pixels));
-	if (shown < 0.02) {
-		return t;
-	}
+	vec2 xz = cell_place(cell, layer);
 	// The ground's slope as the relief stands it (world units a map pixel): how much more surface a cell holds.
 	float e = 0.35;
-	float h0 = relief_height(t.xz);
-	t.grad = vec2(relief_height(t.xz + vec2(e, 0.0)) - h0, relief_height(t.xz + vec2(0.0, e)) - h0) / e;
-	float area = sqrt(1.0 + dot(t.grad, t.grad));
+	float h0 = relief_height(xz);
+	vec2 grad = vec2(relief_height(xz + vec2(e, 0.0)) - h0, relief_height(xz + vec2(0.0, e)) - h0) / e;
+	float area = sqrt(1.0 + dot(grad, grad));
 	// The second layer, half a cell off, only where the ground's surface is more than the map's grid holds (and a
 	// slope turned to the camera shows more of it than that: some 1.7 times a level cell's at the lowest tilt).
 	if (layer == 1 && r.w > (area - 1.0) * 1.8) {
-		return t;
+		return none;
 	}
-	vec4 clump = textureLod(noise_map, t.xz * 2.2 / NOISE_PX, 0.0);
-	vec4 cov = textureLod(cover, map_uv(t.xz + (clump.rg - 0.5) * 0.18), 0.0);
+	vec4 clump = textureLod(noise_map, xz * 2.2 / NOISE_PX, 0.0);
+	vec4 cov = textureLod(cover, map_uv(xz + (clump.rg - 0.5) * 0.18), 0.0);
 	// Woods, or land where a tree may stand alone (not bare, not the desert's).
 	if (cov.r < 0.04 && cov.a < 0.55) {
-		return t;
+		return none;
 	}
 	// The woods: deeper in, closer and bigger; at the edges a broken line of stragglers.
 	// (As the canopy's texture under them has it, terrain.gdshader: where it draws a closed wood, a tree in every cell.)
 	float field_push = smoothstep(0.22, 0.62, cov.b) * 0.22;
 	float eff = cov.r - field_push + (clump.b - 0.5) * 0.2;
 	float wood = clamp((eff - 0.2) / 0.26, 0.0, 1.0);
-	// The open land: a tree now and then, in clumps and in loose wandering lines like hedgerows; more in pasture.
-	vec4 field_noise = textureLod(noise_map, t.xz * 0.9 / NOISE_PX, 0.0);
+	// The open land: trees stand in clumps of a few with wide gaps between (field trees, a copse at a corner), and
+	// in loose wandering lines like hedgerows; more in pasture. Never evenly sown.
+	vec4 field_noise = textureLod(noise_map, xz * 0.9 / NOISE_PX, 0.0);
+	vec4 group = textureLod(noise_map, xz * 14.0 / NOISE_PX, 0.0);
 	float line = 1.0 - smoothstep(0.0, 0.03, abs(field_noise.g - 0.5));
 	float pasture = smoothstep(0.55, 0.85, cov.a) * (1.0 - 0.6 * clamp(cov.b * 1.6, 0.0, 1.0));
-	float open_land = pasture * (0.012 + 0.12 * pow(clump.a, 3.0) + 0.3 * line * smoothstep(0.3, 0.6, clump.r));
-	// Stragglers out from the edge of the woods.
+	float clumps = smoothstep(0.66, 0.8, group.r) * (0.25 + 0.75 * pow(clump.a, 2.0));
+	float open_land = pasture * (0.003 + 0.5 * clumps + 0.3 * line * smoothstep(0.3, 0.6, clump.r));
+	// Stragglers out from the edge of the woods, themselves in groups.
 	float edge = smoothstep(0.06, 0.22, eff) * (1.0 - wood);
-	open_land += 0.22 * edge;
+	open_land += edge * (0.04 + 0.5 * smoothstep(0.55, 0.75, group.g));
 	float p = max(wood, open_land);
 	if (r.z > p) {
-		return t;
+		return none;
 	}
-	t.metres = ground_metres(t.xz, 0.0);
-	float lat = place_latitude(t.xz.y);
-	if (t.metres > treeline(abs(lat)) + 150.0 * (clump.b - 0.5)) {
-		return t;
+	float metres = ground_metres(xz, 0.0);
+	float lat = place_latitude(xz.y);
+	if (metres > treeline(abs(lat)) + 150.0 * (clump.b - 0.5)) {
+		return none;
 	}
-	if (coast_linear_lod0(t.xz, map_size) < 0.12) {
-		return t;
+	if (coast_linear_lod0(xz, map_size) < 0.12) {
+		return none;
 	}
-	if (masked(t.xz) > 0.5) {
-		return t;
+	if (masked(xz) > 0.5) {
+		return none;
 	}
-	float metres = t.metres;
-	float lon = t.xz.x / map_size.x * 360.0 - 180.0;
+	float lon = xz.x / map_size.x * 360.0 - 180.0;
+	float species;
+	float size;
+	float interior = 0.0;
 	if (wood >= open_land) {
-		vec4 stand = textureLod(noise_map, t.xz * 0.55 / NOISE_PX, 0.0);
+		vec4 stand = textureLod(noise_map, xz * 0.55 / NOISE_PX, 0.0);
 		float conif = clamp(cov.g * 1.45 + (stand.r - 0.5) * 0.34 + clamp((metres - 900.0) / 900.0, 0.0, 0.35), 0.0, 0.95);
-		t.species = wood_species(abs(lat), lon, metres, conif, r2, stand);
-		t.interior = smoothstep(0.7, 0.95, wood) * step(r2.x, 0.85);
+		species = wood_species(abs(lat), lon, metres, conif, r2, stand);
+		interior = step(0.825, wood) * step(r2.x, 0.85);
 		// Deep in, the crowns close over: each a little broader than its cell.
-		t.size = (0.09 + 0.07 * r2.y * r2.y) * mix(0.7, 1.1, wood) * (1.0 + 0.15 * t.interior);
+		size = (0.09 + 0.07 * r2.y * r2.y) * mix(0.7, 1.1, wood) * (1.0 + 0.15 * interior);
 	} else {
 		float wet = smoothstep(150.0, 40.0, metres) * step(abs(lat), 54.0);
-		t.species = open_species(abs(lat), lon, metres, edge, r2, wet);
-		t.size = 0.065 + 0.05 * r2.y;
+		species = open_species(abs(lat), lon, metres, edge, r2, wet);
+		size = 0.065 + 0.05 * r2.y;
 	}
-	if (t.species == SHRUB) {
-		t.size *= 0.7;
-	} else if (t.species == OLIVE) {
-		t.size *= 0.78;
+	if (species == SHRUB) {
+		size *= 0.7;
+	} else if (species == OLIVE) {
+		size *= 0.78;
 	}
 	// Steeper than two cells' worth of surface: the crowns spread wider over the rest, as a slope's trees lean out
 	// over the fall of the ground.
-	t.size *= clamp(sqrt(area / 2.0), 1.0, 1.3) * shown;
+	size *= clamp(sqrt(area / 2.0), 1.0, 1.3);
+	return vec4(size, species + 12.0 * interior + 0.98 * ground_sun(grad), metres, 1.0);
+}
+
+#ifndef FOREST_BAKE
+// The lattice's tree in instance `id` of the block from `block_cell` (none: size 0), as forest_trees holds it, seen
+// from `eye` (`pixels`: tree_pixels'): gone where a tree would be fewer than `least` pixels across, fading in over as
+// many again, and as the camera rises or the tree lies far from its focus.
+Tree lattice_tree(int id, vec2 block_cell, vec3 eye, float pixels, float least) {
+	Tree t;
+	t.size = 0.0;
+	t.interior = 0.0;
+	t.sun = 0.5;
+	t.metres = 0.0;
+	int layer = id / (BLOCK * BLOCK);
+	int k = id - layer * BLOCK * BLOCK;
+	ivec2 cell = ivec2(block_cell) + ivec2(k % BLOCK, k / BLOCK);
+	int side = int(forest_lattice.z);
+	ivec2 at = cell - ivec2(forest_lattice.xy) + ivec2(0, layer * side);
+	if (at.x < 0 || at.y < 0 || at.x >= side || at.y >= 2 * side) {
+		return t;
+	}
+	vec4 d = texelFetch(forest_trees, at, 0);
+	if (d.r <= 0.0) {
+		return t;
+	}
+	t.xz = cell_place(cell, layer);
+	vec4 r2 = cell_hash(cell, uint(layer) + 11u);
+	t.yaw = r2.z * TAU;
+	t.tint = r2.w;
+	float shown = trees_shown(t.xz) * smoothstep(least, 2.0 * least, tree_pixels(t.xz, eye, pixels));
+	if (shown < 0.02) {
+		return t;
+	}
+	float code = floor(d.g);
+	t.interior = step(11.5, code);
+	t.species = code - 12.0 * t.interior;
+	t.sun = fract(d.g) / 0.98;
+	t.metres = d.b;
+	t.size = d.r * shown;
 	return t;
 }
+#endif
 
 // A tree the towns placed: INSTANCE_CUSTOM is (size, species, tone, flags), its place the instance's; seen from `eye`
 // as lattice_tree's (gone where it would be fewer than `least` pixels across).
@@ -271,12 +322,12 @@ Tree placed_tree(vec2 xz, vec4 custom, vec3 eye, float pixels, float least) {
 	t.interior = 0.0;
 	float px = tree_pixels(xz, eye, pixels) * custom.x / 0.12;
 	t.size = custom.x * trees_shown(xz) * smoothstep(least, 2.0 * least, px);
-	t.grad = vec2(0.0);
+	t.sun = 0.5;
 	t.metres = 0.0;
 	if (t.size > 0.004) {
 		float e = 0.35;
 		float h0 = relief_height(xz);
-		t.grad = vec2(relief_height(xz + vec2(e, 0.0)) - h0, relief_height(xz + vec2(0.0, e)) - h0) / e;
+		t.sun = ground_sun(vec2(relief_height(xz + vec2(e, 0.0)) - h0, relief_height(xz + vec2(0.0, e)) - h0) / e);
 		t.metres = ground_metres(xz, 0.0);
 	}
 	return t;

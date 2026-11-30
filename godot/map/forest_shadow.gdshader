@@ -5,10 +5,13 @@
 // that would show.
 shader_type spatial;
 render_mode unshaded, cull_disabled, fog_disabled, depth_test_disabled, blend_mix;
-stencil_mode read, compare_not_equal, 2;
+stencil_mode read, compare_greater, 2;
 
 #include "res://map/forest_place.gdshaderinc"
 #include "res://map/behind.gdshaderinc"
+
+// The lattice's block: its first cell (forest.gd).
+instance uniform vec2 block_cell;
 
 uniform sampler2D trees_albedo : source_color, filter_linear_mipmap, repeat_disable;
 uniform sampler2D trees_winter : source_color, filter_linear_mipmap, repeat_disable;
@@ -31,10 +34,10 @@ void vertex() {
 		t = placed_tree(MODEL_MATRIX[3].xz, INSTANCE_CUSTOM, INV_VIEW_MATRIX[3].xyz, abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y * 0.5, 12.0);
 	} else {
 		float pixels = abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y * 0.5;
-		t = lattice_tree(INSTANCE_ID, INV_VIEW_MATRIX[3].xyz, pixels, 14.0);
+		t = lattice_tree(INSTANCE_ID, block_cell, INV_VIEW_MATRIX[3].xyz, pixels, 14.0);
 	}
 	v_species = t.species;
-	v_leaf = deciduous(floor(t.species + 0.5)) ? season_foliage() : 1.0;
+	v_leaf = (t.size >= 0.004 && deciduous(floor(t.species + 0.5))) ? season_foliage() : 1.0;
 	v_uv = VERTEX.xz + 0.5;
 	v_map_xz = t.xz;
 	if (t.size < 0.004 || t.interior > 0.5 || map_mode != MODE_TERRAIN) {
@@ -88,5 +91,8 @@ void fragment() {
 	}
 	float shore = coast_dist(v_map_xz, map_size, length(fwidth(v_map_xz)));
 	ALBEDO = dark;
-	ALPHA = strength * smoothstep(0.08, 0.65, a) * smoothstep(0.1, 0.9, shore);
+	// Only nearer the camera's focus than most of the trees: further off a tree's shadow is a speck among the canopy's
+	// own shade, and costs as much as a near one.
+	float near = 1.0 - smoothstep(0.5 * forest_near.w, 0.65 * forest_near.w, length(v_map_xz - forest_near.xy));
+	ALPHA = strength * smoothstep(0.08, 0.65, a) * smoothstep(0.1, 0.9, shore) * near;
 }

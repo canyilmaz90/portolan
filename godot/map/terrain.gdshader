@@ -19,8 +19,9 @@ render_mode unshaded, world_vertex_coords, cull_disabled;
 uniform sampler2D depth_map : filter_linear_mipmap, repeat_enable;
 // The woods' canopy seen from above (godot/map/art/forest, scripts/forest/build_canopy.mjs): its albedo with the
 // broadleaves' height in alpha; its normal (rg), the shade in its hollows (b) and the conifers' height (a).
-uniform sampler2D canopy_albedo : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
-uniform sampler2D canopy_data : filter_linear_mipmap_anisotropic, repeat_enable;
+// (Not anisotropic: at a low tilt each of its four reads would cost many; the canopy, a mottle, loses nothing seen.)
+uniform sampler2D canopy_albedo : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D canopy_data : filter_linear_mipmap, repeat_enable;
 // Where the trees stand up close (forest.gd, forest_place.gdshaderinc): the canopy under them is their shade.
 global uniform vec4 forest_near;
 global uniform float forest_fade;
@@ -201,22 +202,47 @@ void fragment() {
 	vec3 land_color = base * light;
 	float snow_cover = snowy * 0.92;
 
+	// The raised ground's slope here (world units a map pixel), from how it changes across the screen: no reads.
+	vec2 slope_xz;
+	{
+		vec2 dx = dFdx(map_xz);
+		vec2 dy = dFdy(map_xz);
+		float det = dx.x * dy.y - dx.y * dy.x;
+		float fx = dFdx(world_y);
+		float fy = dFdy(world_y);
+		slope_xz = abs(det) < 1e-14 ? vec2(0.0) : vec2(fx * dy.y - fy * dx.y, fy * dx.x - fx * dy.x) / det;
+	}
+
 	// The woods (P-18): the canopy seen from above, everywhere the land cover has trees, from the world view in; up
 	// close the trees stand on it (forest.gd), and it is the shade between their crowns.
 	if (c.r > 0.005 && land > 0.001) {
-		// The cover warped a little, so its texels' squares never show and the woods' edges wander.
-		// Four lookups a map pixel apart, turned: their mean has rounded, wandering edges where one lookup's would
-		// show the land cover's squares (its data is coarser than its texels in places), seen from afar.
-		vec4 mid_noise = noise4(map_xz, 6.0);
+		// How much the trees stand here (forest.gd's fade with the camera's height and distance): where they stand
+		// thick, the canopy is only the shade between them, and drawn cheaply.
+		float trees_here = forest_fade * (1.0 - smoothstep(forest_near.z, forest_near.w, length(map_xz - forest_near.xy)))
+			* smoothstep(14.0, 28.0, 0.12 / max(footprint, 1e-5));
+		bool among_trees = trees_here > 0.97;
+		// The cover warped a little, so its texels' squares never show and the woods' edges wander. From afar, four
+		// lookups a map pixel apart, turned: their mean has rounded, wandering edges where one lookup's would show the
+		// land cover's squares (its data is coarser than its texels in places); up close one is enough.
+		bool close = footprint < 0.02 || among_trees;
+		vec4 mid_noise = close ? vec4(0.5) : noise4(map_xz, 6.0);
 		vec2 cover_warp = (broad.rg - 0.5) * 0.4 + (mid_noise.rg - 0.5) * 0.5 + (fine.rg - 0.5) * 0.12;
 		vec2 cw = map_xz + cover_warp;
-		vec4 cov_w = 0.25 * (texture(cover, map_uv(cw + vec2(0.62, 0.21))) + texture(cover, map_uv(cw + vec2(-0.21, 0.62)))
-			+ texture(cover, map_uv(cw + vec2(-0.62, -0.21))) + texture(cover, map_uv(cw + vec2(0.21, -0.62))));
+		vec4 cov_w;
+		if (close) {
+			cov_w = texture(cover, map_uv(cw));
+		} else {
+			cov_w = 0.25 * (texture(cover, map_uv(cw + vec2(0.62, 0.21))) + texture(cover, map_uv(cw + vec2(-0.21, 0.62)))
+				+ texture(cover, map_uv(cw + vec2(-0.62, -0.21))) + texture(cover, map_uv(cw + vec2(0.21, -0.62))));
+		}
 		vec2 sun_xz = normalize(SUN.xz);
-		// The woods' edge casts its shade on the open land beside it, away from the sun.
-		float sun_cov = texture(cover, map_uv(map_xz + cover_warp + sun_xz * 0.13)).r;
-		float edge_cast = clamp((sun_cov - cov_w.r - 0.05) * 2.1, 0.0, 1.0) * smoothstep(0.08, 0.35, sun_cov);
-		land_color *= 1.0 - 0.34 * edge_cast * land;
+		// The woods' edge casts its shade on the open land beside it, away from the sun (among the trees, their own
+		// shadows do).
+		if (!among_trees) {
+			float sun_cov = texture(cover, map_uv(map_xz + cover_warp + sun_xz * 0.13)).r;
+			float edge_cast = clamp((sun_cov - cov_w.r - 0.05) * 2.1, 0.0, 1.0) * smoothstep(0.08, 0.35, sun_cov);
+			land_color *= 1.0 - 0.34 * edge_cast * land;
+		}
 
 		if (cov_w.r > 0.06) {
 			float foliage = season_foliage();
@@ -226,24 +252,14 @@ void fragment() {
 			float conif = clamp(cov_w.g * 1.40 + (stand.r - 0.5) * 0.34, 0.0, 1.0);
 			float far_fade = smoothstep(0.04, 0.22, footprint);
 			float near_fade = 1.0 - smoothstep(0.008, 0.045, footprint);
-			// How much the trees stand here (forest.gd's fade with the camera's height and distance).
-			float trees_here = forest_fade * (1.0 - smoothstep(forest_near.z, forest_near.w, length(map_xz - forest_near.xy)))
-				* smoothstep(10.0, 20.0, 0.12 / max(footprint, 1e-5));
 
 			// On a steep slope the canopy laid straight down from above would be drawn out into streaks down it: there
 			// it is laid from the side as well (along the slope's face, x or z against the height), and the two blend
 			// as the slope steepens.
 			// (The raised relief's own slope, not the shading normal's: the relief is the heights smoothed, its slopes
 			// gentler than they are shaded.)
-			// Only up close, where a streak would show (four reads of the relief fewer from afar).
-			vec3 face = vec3(0.0, 1.0, 0.0);
-			if (footprint < 0.06) {
-				vec2 ge = vec2(0.5, 0.0);
-				vec2 grad = vec2(
-					ground_height(map_xz + ge.xy, lod) - ground_height(map_xz - ge.xy, lod),
-					ground_height(map_xz + ge.yx, lod) - ground_height(map_xz - ge.yx, lod)) / (2.0 * ge.x);
-				face = normalize(vec3(-grad.x, 1.0, -grad.y));
-			}
+			// Only up close, where a streak would show.
+			vec3 face = normalize(vec3(-slope_xz.x, 1.0, -slope_xz.y));
 			float side_w = smoothstep(0.85, 0.5, face.y) * (1.0 - smoothstep(0.03, 0.06, footprint));
 			vec2 side_xz = vec2(abs(face.x) > abs(face.z) ? map_xz.y : map_xz.x, -world_y);
 			vec2 canopy_xz = map_xz;
@@ -333,8 +349,7 @@ void fragment() {
 			// (forest_place.gdshaderinc): an open wood's ground is its grass between them.
 			if (trees_here > 0.0) {
 				vec4 clump = textureLod(noise_map, map_xz * 2.2 / NOISE_PX, 0.0);
-				vec4 cov_l = texture(cover, map_uv(map_xz + (clump.rg - 0.5) * 0.18));
-				float eff_l = cov_l.r - smoothstep(0.22, 0.62, cov_l.b) * 0.22 + (clump.b - 0.5) * 0.2;
+				float eff_l = cov_w.r - smoothstep(0.22, 0.62, cov_w.b) * 0.22 + (clump.b - 0.5) * 0.2;
 				float wood_l = smoothstep(0.2, 0.46, eff_l);
 				forest_mask = mix(forest_mask, wood_l * land, trees_here);
 			}
@@ -357,6 +372,9 @@ void fragment() {
 
 			// Winter snow over woodland: dusts sunlit upper crowns while dark crevices & conifers stay readable.
 			float canopy_snow = smoothstep(0.26, 0.78, canopy_h) * smoothstep(0.28, 0.76, canopy_ao) * mix(0.88, 0.62, conif);
+			// From afar the snow in a bare broadleaf wood shows between its trees and on them, so the wood reads
+			// grey-white over the snowfield, the conifers' darker: not a dark hole in it.
+			canopy_snow = mix(canopy_snow, mix(0.8, 0.5, conif), far_fade);
 			snow_cover = mix(snow_cover, snowy * canopy_snow, forest_mask);
 		}
 	}

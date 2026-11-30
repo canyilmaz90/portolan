@@ -21,7 +21,8 @@
 // the border alone, the realm's band always in front of a subject's own. A side with no band is still drawn, unseen,
 // to keep its land from the other side's pieces. So the ground never hides a band, however it rises between the
 // bands' vertices and the terrain's (as it never hides a line or a river); what stands on the ground (houses,
-// soldiers) marks its pixels in the stencil, and the bands keep off them.
+// soldiers) marks its pixels in the stencil (2), and the bands keep off them; the trees mark theirs 3, and the bands
+// lie over them, washed over the woods as over the open land.
 shader_type spatial;
 render_mode unshaded, cull_disabled, fog_disabled, depth_draw_always, blend_mix;
 stencil_mode read, compare_not_equal, 2;
@@ -29,12 +30,6 @@ stencil_mode read, compare_not_equal, 2;
 #include "res://map/map.gdshaderinc"
 #include "res://map/terrain.gdshaderinc"
 #include "res://map/coast.gdshaderinc"
-
-// The land's share under trees (land_color.gdshaderinc's cover) and where the trees stand up close (forest.gd): a band
-// under a closed wood would show only in specks between the crowns, so there it gives way to the trees (P-18).
-uniform sampler2D cover : filter_linear_mipmap, repeat_enable;
-global uniform vec4 forest_near;
-global uniform float forest_fade;
 
 uniform vec3 border_color : source_color = vec3(0.16, 0.12, 0.09);
 uniform vec3 gold : source_color = vec3(0.95, 0.66, 0.2);
@@ -290,11 +285,6 @@ void fragment() {
 		} else {
 			band.a *= mix(overlay, rim_overlay, on_rim);
 		}
-	}
-	// Under the woods up close, the trees.
-	if (map_mode == MODE_TERRAIN && forest_fade > 0.0) {
-		float trees = forest_fade * (1.0 - smoothstep(forest_near.z, forest_near.w, length(here - forest_near.xy)));
-		band.a *= 1.0 - trees * smoothstep(0.3, 0.55, texture(cover, map_uv(here)).r);
 	}
 	// On the land only, where a border meets the water.
 	float shore = coast_dist(here, map_size, map_px);

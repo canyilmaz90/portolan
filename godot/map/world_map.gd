@@ -200,7 +200,6 @@ func set_ground(terrain: Terrain) -> void:
 		_materials[kind].set_shader_parameter("map_size", Vector2(width, height))
 	for kind in ["bands", "band_colors"]:
 		_materials[kind].set_shader_parameter("noise_map", terrain.noise_texture)
-		_materials[kind].set_shader_parameter("cover", terrain.material.get_shader_parameter("cover"))
 	for kind in ["rivers", "river_colors"]:
 		var mat: ShaderMaterial = _materials[kind]
 		mat.set_shader_parameter("noise_map", terrain.noise_texture)

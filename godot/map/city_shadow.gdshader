@@ -3,7 +3,7 @@
 // stencil, which city.gdshader marks); the ground never hides them, as it never hides a border.
 shader_type spatial;
 render_mode unshaded, cull_disabled, fog_disabled, depth_test_disabled, blend_mix;
-stencil_mode read, write, compare_not_equal, 2;
+stencil_mode read, write, compare_greater, 2;
 
 #include "res://map/terrain.gdshaderinc"
 #include "res://map/behind.gdshaderinc"

@@ -7,9 +7,11 @@ extends Node3D
 ##
 ## The woods and the open land's trees stand on a lattice of cells SPACING map pixels apart, about the camera: a grid
 ## of BLOCKS x BLOCKS blocks of BLOCK x BLOCK cells (each a MultiMesh of quads, the camera's view leaving out those
-## it doesn't see), moved a whole cell at a time as the camera goes; every cell's tree is its own hash's
-## (forest_place.gdshaderinc reads the land cover, the heights and the coast on the GPU), so nothing moves or pops as
-## the lattice follows. Every quad but the trees' is of no area, so they cost the GPU their vertices only.
+## it doesn't see), moved a whole block at a time as the camera goes; every cell's tree is its own hash's, so
+## nothing moves or pops as the lattice follows. What each cell holds is worked out on the GPU once each time the
+## lattice moves or the mask changes, one texel a cell (forest_bake.gdshader into a float SubViewport, `forest_trees`:
+## the land cover, the heights, the coast and the mask read there), and the trees' vertices only read it; every
+## quad but the trees' is of no area, so they cost the GPU little more than their vertices.
 ##
 ## No tree of the lattice stands on what the towns built, their fields and roads, the rivers or the houses: each of
 ## those (`add_mask`) is drawn again, from straight above, white on black, into the mask (a SubViewport of MASK_PX
@@ -22,7 +24,7 @@ extends Node3D
 ## fills in on steep slopes: forest_place.gdshaderinc).
 const SPACING := 0.08
 const BLOCK := 32
-const BLOCKS := 8
+const BLOCKS := 9
 const LAYERS := 2
 ## Camera heights over which the trees fade into the canopy's texture (higher, they are a few pixels across and the
 ## canopy draws the woods alone), and how far from the camera's focus (in camera heights, and at most in map pixels)
@@ -54,12 +56,21 @@ var _mask_view := SubViewport.new()
 var _mask_cam := Camera3D.new()
 var _mask_at := Vector2(-1e9, -1e9)
 var _mask_dirty := true
+## The cells' bake (forest_bake.gdshader), and how many frames more to draw it (twice after the mask changes: the
+## viewports' order in a frame is not ours to set).
+var _bake_view := SubViewport.new()
+var _bake_mat := ShaderMaterial.new()
+var _bake_frames := 0
+## The relief (terrain.gd's), to tell which blocks lie on slopes steep enough for the second layer.
+var _relief: Heights
+var _height_scale := 0.0
 var _shown := false
 ## Trees the towns placed, as drawn now.
 var placed_trees := 0
 
 
 func setup(terrain: Terrain, map_size: Vector2, lat_top: float, cam: Camera3D) -> void:
+	_relief = terrain.relief
 	var albedo := _texture("trees_albedo.png")
 	var normal := _texture("trees_normal.png")
 	var winter := _texture("trees_winter.png")
@@ -79,10 +90,16 @@ func setup(terrain: Terrain, map_size: Vector2, lat_top: float, cam: Camera3D) -
 		m.set_shader_parameter("lat_top", lat_top)
 		m.set_shader_parameter("spacing", SPACING)
 		terrain.share_coast(m)
+	_bake_mat.shader = load("res://map/forest_bake.gdshader")
+	for name in ["cover", "noise_map", "height_map", "relief_map", "relief_cell", "height_cell", "map_size", "lat_top", "spacing", "coast_map", "coast_size", "coast_zero", "coast_steps"]:
+		_bake_mat.set_shader_parameter(name, _tree_mat.get_shader_parameter(name))
 	for m: ShaderMaterial in [_tree_mat, _placed_mat]:
 		m.set_shader_parameter("trees_normal", normal)
 	for m: ShaderMaterial in [_placed_mat, _placed_shadow_mat]:
 		m.set_shader_parameter("placed", true)
+	# The trees before the ground in the opaque pass: the terrain's costly pixels behind them are then never shaded.
+	_tree_mat.render_priority = -1
+	_placed_mat.render_priority = -1
 	# Over the rivers' water and the towns' ground, as the towns' shadows are (settlements.gd).
 	_shadow_mat.render_priority = 7
 	_placed_shadow_mat.render_priority = 7
@@ -131,6 +148,20 @@ func setup(terrain: Terrain, map_size: Vector2, lat_top: float, cam: Camera3D) -
 	_mask_view.add_child(_mask_cam)
 	add_child(_mask_view)
 	RenderingServer.global_shader_parameter_set("forest_mask", _mask_view.get_texture())
+	# The cells' bake: one texel a cell, the second layer below the first, in floats.
+	var cells := BLOCK * BLOCKS
+	_bake_view.size = Vector2i(cells, cells * LAYERS)
+	_bake_view.use_hdr_2d = true
+	_bake_view.transparent_bg = true
+	_bake_view.disable_3d = true
+	_bake_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	_bake_view.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST
+	var sheet := ColorRect.new()
+	sheet.size = Vector2(_bake_view.size)
+	sheet.material = _bake_mat
+	_bake_view.add_child(sheet)
+	add_child(_bake_view)
+	RenderingServer.global_shader_parameter_set("forest_trees", _bake_view.get_texture())
 	cam.cull_mask &= ~(1 << (MASK_LAYER - 1))
 	var mask_shader := load("res://map/forest_mask.gdshader")
 	for kind in Mask.values():
@@ -214,7 +245,11 @@ func add_placed(parent: Node3D, trees: PackedFloat32Array) -> void:
 
 ## The ground's raise (world units a metre), as the terrain's.
 func set_height_scale(scale: float) -> void:
-	for m: ShaderMaterial in [_tree_mat, _shadow_mat, _placed_mat, _placed_shadow_mat]:
+	if _bake_mat.get_shader_parameter("height_scale") != scale:
+		_bake_frames = 2
+		_first_cell = Vector2i(-1000000000, 0)
+	_height_scale = scale
+	for m: ShaderMaterial in [_tree_mat, _shadow_mat, _placed_mat, _placed_shadow_mat, _bake_mat]:
 		m.set_shader_parameter("height_scale", scale)
 
 
@@ -234,11 +269,13 @@ func update(focus: Vector2, height: float, ground: float, forward: Vector2, terr
 	var r1 := minf(NEAR[1] * height + 6.0, NEAREST[1])
 	RenderingServer.global_shader_parameter_set("forest_near", Vector4(focus.x, focus.y, r0, r1))
 	RenderingServer.global_shader_parameter_set("forest_ground", ground)
-	var side := BLOCK * BLOCKS
-	var first := Vector2i(floori(focus.x / SPACING) - side / 2, floori(focus.y / SPACING) - side / 2)
+	# Whole blocks at a time, the focus in the middle block, so the cells are baked again only every BLOCK cells.
+	var first := (Vector2i(floori(focus.x / SPACING / BLOCK), floori(focus.y / SPACING / BLOCK)) - Vector2i.ONE * (BLOCKS / 2)) * BLOCK
 	var span := BLOCK * SPACING
 	if first != _first_cell:
 		_first_cell = first
+		_bake_frames = maxi(_bake_frames, 1)
+		RenderingServer.global_shader_parameter_set("forest_lattice", Vector4(first.x, first.y, BLOCK * BLOCKS, 0.0))
 		for b in _blocks.size():
 			var cell := first + Vector2i(b % BLOCKS, b / BLOCKS) * BLOCK
 			var at := Vector3(cell.x * SPACING, -1.0, cell.y * SPACING)
@@ -246,14 +283,18 @@ func update(focus: Vector2, height: float, ground: float, forward: Vector2, terr
 			for list in [_blocks, _shadow_blocks]:
 				list[b].set_instance_shader_parameter("block_cell", Vector2(cell))
 				list[b].custom_aabb = aabb
+			# The second layer's quads (after the first's) only on a block with steep ground in it: elsewhere they
+			# would all be empty, and cost their vertices for nothing.
+			_blocks[b].multimesh.visible_instance_count = -1 if _steep(Vector2(cell) * SPACING, span) else BLOCK * BLOCK
 	# A block wholly beyond where the trees are gone is not drawn at all (its vertices cost the GPU too).
 	for b in _blocks.size():
 		var cell := first + Vector2i(b % BLOCKS, b / BLOCKS) * BLOCK
 		var low := Vector2(cell) * SPACING
 		var nearest := focus.clamp(low, low + Vector2(span, span))
-		var inside := nearest.distance_to(focus) < r1
-		_blocks[b].visible = inside
-		_shadow_blocks[b].visible = inside
+		var d := nearest.distance_to(focus)
+		_blocks[b].visible = d < r1
+		# The shadows only nearer (forest_shadow.gdshader fades them out by 0.65 r1).
+		_shadow_blocks[b].visible = d < 0.66 * r1
 	if _mask_dirty or focus.distance_to(_mask_at) > MASK_MOVE:
 		_mask_dirty = false
 		# On the mask's texel grid, so what it holds doesn't shimmer as it moves.
@@ -263,6 +304,30 @@ func update(focus: Vector2, height: float, ground: float, forward: Vector2, terr
 		var corner := _mask_at - Vector2.ONE * MASK_SIZE / 2.0
 		RenderingServer.global_shader_parameter_set("forest_mask_rect", Vector4(corner.x, corner.y, MASK_SIZE, 1.0 / MASK_SIZE))
 		_mask_view.render_target_update_mode = SubViewport.UPDATE_ONCE
+		_bake_frames = 2
+	if _bake_frames > 0:
+		_bake_frames -= 1
+		_bake_view.render_target_update_mode = SubViewport.UPDATE_ONCE
+
+
+## Whether the raised ground over the square from `low`, `span` wide, is anywhere steep enough for the lattice's second
+## layer (forest_place.gdshaderinc: where it holds more surface than the map's grid).
+func _steep(low: Vector2, span: float) -> bool:
+	var n := 6
+	var step := span / (n - 1)
+	var prev_row := PackedFloat32Array()
+	prev_row.resize(n)
+	for j in n:
+		var prev := 0.0
+		for i in n:
+			var h := _relief.surface_at(low.x + i * step, low.y + j * step) * _height_scale
+			if i > 0 and absf(h - prev) / step > 0.2:
+				return true
+			if j > 0 and absf(h - prev_row[i]) / step > 0.2:
+				return true
+			prev = h
+			prev_row[i] = h
+	return false
 
 
 ## A tree's card (standing, facing the camera: forest_impostor.gdshader turns it) or its shadow's (lying flat).

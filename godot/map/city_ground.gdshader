@@ -11,7 +11,7 @@
 // ground and lit as it is; the ground never hides it, and what stands keeps it off through the stencil.
 shader_type spatial;
 render_mode unshaded, cull_disabled, fog_disabled, depth_test_disabled, blend_mix;
-stencil_mode read, compare_not_equal, 2;
+stencil_mode read, compare_greater, 2;
 
 #include "res://map/land_color.gdshaderinc"
 #include "res://map/behind.gdshaderinc"
