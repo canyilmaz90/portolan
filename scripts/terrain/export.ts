@@ -39,7 +39,7 @@ import { CoastGrid } from "../map/coast.ts";
 import { slug } from "../map/lib.ts";
 import { LAKE_RULES, OUT_DIR, OUT_TOPO, ROOT } from "../map/paths.ts";
 import { coverGrid, WATER_UNKNOWN } from "./cover.ts";
-import { AREAS, areaMean, cover1490, loadMarshes, readHyde1500, resampleHydeToCover, shares } from "./hyde.ts";
+import { AREAS, areaMean, cover1490, loadMarshes, rasterizeAnthrome1500, readHyde1500, readWoodyMask, resampleFieldToCover, resampleHydeToCover, shares } from "./hyde.ts";
 import { INPAINT_FILL, INPAINT_SKIP, inpaintGrid, landSourceWeight, URBAN_MASK } from "./inpaint.ts";
 
 const RAW = join(ROOT, "data/raw/terrain");
@@ -520,6 +520,29 @@ const hyde = apply1490 && existsSync(join(HYDE_DIR, "cropland.tif")) && existsSy
   : null;
 const hydeFields = hyde ? resampleHydeToCover(await hyde, W, H, latTop) : null;
 if (apply1490 && !hydeFields) console.log("HYDE 3.2 grids not found; applying the Mediterranean correction only");
+
+// The Anthromes 12K AD 1500 anthrome woodland share and the potential-vegetation woody mask, both on HYDE's own
+// 5-arc-minute grid, resampled onto the cover grid and attached to the HYDE fields so the forest follows the woodland
+// the anthrome says (not every cell that is neither crop nor grazing), capped by where trees can grow.
+const HYDE_W = 4320;
+const HYDE_H = 2160;
+const ANTHROME_SHP = join(RAW, "an12_dgg_inputs", "Anthromes-12k-DGG", "an12_dgg_inputs.shp");
+const ANTHROME_CSV = join(RAW, "an12_dgg_baseline.csv");
+const WOODY_TIF = join(RAW, "hyde1500", "supporting_5m_grids", "woody20.tif");
+if (apply1490 && hydeFields) {
+  if (existsSync(ANTHROME_SHP) && existsSync(ANTHROME_CSV)) {
+    console.log("rasterizing Anthromes 12K AD 1500 anthromes");
+    const anthrome = rasterizeAnthrome1500(readFileSync(ANTHROME_SHP), readFileSync(ANTHROME_CSV, "utf8"));
+    hydeFields.wood = resampleFieldToCover(anthrome, HYDE_W, HYDE_H, W, H, latTop);
+  } else {
+    console.log("anthrome grid not found; using part 3's forest (all leftover land)");
+  }
+  if (existsSync(WOODY_TIF)) {
+    hydeFields.woody = resampleFieldToCover(await readWoodyMask(WOODY_TIF), HYDE_W, HYDE_H, W, H, latTop);
+  } else {
+    console.log("woody mask not found; no biome cap");
+  }
+}
 const cover1490Mean = apply1490 ? cover1490(coverMean, etopo, coastField, W, H, latTop, marshes, hydeFields) : coverMean;
 // The named areas' shares over land, before (modern) and after (1490), to check against the sources of c. 1500.
 if (apply1490) {
@@ -531,9 +554,10 @@ if (apply1490) {
     const hydeNote = hydeFields
       ? `  [HYDE 1500 crop ${pct(areaMean(hydeFields.crop, etopo, coastField, W, H, latTop, area))} graze ${pct(areaMean(hydeFields.graze, etopo, coastField, W, H, latTop, area))}]`
       : "";
+    const lit = area.literature ? `  [lit ${area.literature}]` : "";
     console.log(
       `  ${area.name.padEnd(22)} forest ${pct(before.forest)}->${pct(after.forest)}  crops ${pct(before.crops)}->${pct(after.crops)}` +
-        `  open ${pct(before.open)}->${pct(after.open)}  bare ${pct(before.bare)}->${pct(after.bare)}${hydeNote}`,
+        `  open ${pct(before.open)}->${pct(after.open)}  bare ${pct(before.bare)}->${pct(after.bare)}${hydeNote}${lit}`,
     );
   }
 }

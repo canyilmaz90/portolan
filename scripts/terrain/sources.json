@@ -37,9 +37,26 @@
     "sha256": "68fad0f6dead971315253e48f92ef0ac9bee85e9eda7ced99a5f950a0f16bda3",
     "md5": "05a25f50286596d604a149d76ef2ce00",
     "nested": [
-      { "zip": "Anthromes12K_raw-data/raw-data/HYDE.zip", "members": ["HYDE/cropland.tif.zip", "HYDE/grazing.tif.zip"], "into": "hyde1500" }
+      { "zip": "Anthromes12K_raw-data/raw-data/HYDE.zip", "members": ["HYDE/cropland.tif.zip", "HYDE/grazing.tif.zip"], "into": "hyde1500" },
+      { "zip": "Anthromes12K_raw-data/raw-data/supporting_5m_grids.zip", "members": ["supporting_5m_grids/woody20.tif"], "into": "hyde1500" }
     ],
     "license": "CC0 1.0 (Ellis, E.C., Gauthier, N., Klein Goldewijk, K., et al., Anthropogenic Biomes 12K (Anthromes 12K DGG V1) Full Dataset, 2021, doi:10.7910/DVN/E3H3AK; the HYDE 3.2 grids it bundles are Klein Goldewijk, Beusen, Doelman & Stehfest 2017, Earth Syst. Sci. Data 9, 927-953)"
+  },
+  {
+    "name": "an12_dgg_baseline",
+    "url": "https://dataverse.harvard.edu/api/access/datafile/4570057",
+    "file": "an12_dgg_baseline.csv",
+    "sha256": "606b66ec3d601640f0ff398661d99317d9074b1d77dd49d5566489e2c67d8033",
+    "md5": "6dcf2fc0657ef8c48e6aade8bc6f8da9",
+    "license": "CC0 1.0 (Ellis et al. 2021, Anthromes 12K DGG V1 baseline, doi:10.7910/DVN/E3H3AK); the AD 1500 anthrome class per DGG cell, used by scripts/terrain/hyde.ts to tell woodland from treeless land"
+  },
+  {
+    "name": "an12_dgg_inputs",
+    "url": "https://dataverse.harvard.edu/api/access/datafile/4343709",
+    "file": "an12_dgg_inputs.zip",
+    "sha256": "c0e7d78c9a784f02e7f271f1e3f21af21fcaf335e1a81bc6c4f49bf6b915e215",
+    "md5": "280d577f448af13b0ba8453b2a0811f3",
+    "license": "CC0 1.0 (Ellis et al. 2021, Anthromes 12K DGG V1, doi:10.7910/DVN/E3H3AK); the DGG hexagon shapefile that geolocates each an12_dgg_baseline cell"
   },
   {
     "name": "HYDE33_baseline",

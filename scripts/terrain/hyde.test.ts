@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { writeArrayBuffer } from "geotiff";
 import {
+  ANTHROME_FOREST,
   AREAS,
   areaMean,
   atlanticWeight,
@@ -18,8 +19,12 @@ import {
   miller,
   projectX,
   projectY,
+  rasterizeAnthrome1500,
+  rasterizeForestRings,
   rasterizeMarshes,
   readHyde1500,
+  readWoodyMask,
+  resampleFieldToCover,
   resampleHydeToCover,
   shares,
   slopeField,
@@ -33,6 +38,50 @@ async function writeHydeTif(file: string, w: number, h: number, bands: Float32Ar
   const flat = new Float32Array(w * h * bands.length);
   for (let i = 0; i < w * h; i++) for (let b = 0; b < bands.length; b++) flat[i * bands.length + b] = bands[b]![i]!;
   writeFileSync(file, Buffer.from(await writeArrayBuffer(flat, { width: w, height: h })));
+}
+
+/** Writes a minimal polygon .shp Buffer from rings (each a [lon, lat][]). */
+function makeShp(rings: [number, number][][]): Buffer {
+  const records = rings.map((ring) => {
+    const numPoints = ring.length;
+    const content = Buffer.alloc(44 + 4 + numPoints * 16);
+    content.writeInt32LE(5, 0); // polygon
+    const xs = ring.map((p) => p[0]);
+    const ys = ring.map((p) => p[1]);
+    content.writeDoubleLE(Math.min(...xs), 4);
+    content.writeDoubleLE(Math.min(...ys), 12);
+    content.writeDoubleLE(Math.max(...xs), 20);
+    content.writeDoubleLE(Math.max(...ys), 28);
+    content.writeInt32LE(1, 36); // numParts
+    content.writeInt32LE(numPoints, 40);
+    content.writeInt32LE(0, 44); // parts[0]
+    for (let i = 0; i < numPoints; i++) {
+      content.writeDoubleLE(ring[i]![0], 48 + i * 16);
+      content.writeDoubleLE(ring[i]![1], 48 + i * 16 + 8);
+    }
+    const rec = Buffer.alloc(8);
+    rec.writeInt32BE(1, 0); // record number
+    rec.writeInt32BE(content.length / 2, 4); // content length in 16-bit words
+    return Buffer.concat([rec, content]);
+  });
+  const totalWords = records.reduce((a, rec) => a + rec.length / 2, 0);
+  const header = Buffer.alloc(100);
+  header.writeInt32BE(9994, 0);
+  header.writeInt32BE(50 + totalWords, 24); // file length in 16-bit words
+  header.writeInt32LE(1000, 28);
+  header.writeInt32LE(5, 32);
+  return Buffer.concat([header, ...records]);
+}
+
+/** A baseline CSV with id + 75 time steps, the AD 1500 column (index 26, the 26th time step) set per row. */
+function makeCsv(rows: [number, number][]): string {
+  const header = "id," + Array.from({ length: 75 }, (_, i) => (i === 25 ? "1500AD" : `c${i}`)).join(",");
+  const lines = rows.map(([id, cls]) => {
+    const cols = Array.from({ length: 75 }, () => "0");
+    cols[25] = String(cls); // time step 25 (0-based) = AD 1500, column index 26 with the id
+    return `${id},${cols.join(",")}`;
+  });
+  return [header, ...lines].join("\n");
 }
 
 describe("terrain 1490 cover (P-40)", () => {
@@ -307,4 +356,80 @@ describe("terrain 1490 cover (P-40)", () => {
     expect(s.conifer).toBeCloseTo(0.5, 2);
     expect(s.crops).toBeLessThan(0.05);
   });
+
+  it("rasterizeForestRings fills a ring's cells and leaves the rest clear", () => {
+    const [W, H] = [360, 180]; // x = lon + 180, y = 90 - lat
+    const out = rasterizeForestRings([{ xs: [8, 12, 13, 12, 8, 7], ys: [44, 44, 45, 46, 46, 45], forest: 0.7 }], W, H);
+    const cell = (lon: number, lat: number) => Math.floor(((90 - lat) / 180) * H) * W + Math.floor(((lon + 180) / 360) * W);
+    expect(out[cell(10, 45)]).toBeCloseTo(0.7, 5); // a cell clearly inside
+    expect(out[cell(0, 0)]).toBe(0);
+    expect(out[cell(50, 45)]).toBe(0);
+  });
+
+  it("rasterizeAnthrome1500 maps each record's AD 1500 class to its woodland share", () => {
+    const [W, H] = [360, 180];
+    const shp = makeShp([
+      [
+        [8, 44],
+        [12, 44],
+        [13, 45],
+        [12, 46],
+        [8, 46],
+        [7, 45],
+      ], // record 0 -> wild woodlands (61) -> 1.0
+      [
+        [28, 4],
+        [32, 4],
+        [33, 5],
+        [32, 6],
+        [28, 6],
+        [27, 5],
+      ], // record 1 -> residential rainfed croplands (32) -> 0
+    ]);
+    const out = rasterizeAnthrome1500(shp, makeCsv([[1, 61], [2, 32]]), W, H);
+    const cell = (lon: number, lat: number) => Math.floor(((90 - lat) / 180) * H) * W + Math.floor(((lon + 180) / 360) * W);
+    expect(out[cell(10, 45)]).toBeCloseTo(ANTHROME_FOREST[61]!, 5);
+    expect(out[cell(30, 5)]).toBe(0); // cropland: no forest
+  });
+
+  it("readWoodyMask maps woody / non-woody / nodata to 1 / 0 / 0", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "woody-"));
+    const file = join(dir, "woody.tif");
+    writeFileSync(file, Buffer.from(await writeArrayBuffer(Float32Array.from([1, 0, -1, 1, 0]), { width: 5, height: 1 })));
+    const out = await readWoodyMask(file);
+    expect(out[0]).toBe(1);
+    expect(out[1]).toBe(0);
+    expect(out[2]).toBe(0); // nodata -> 0
+    expect(out[3]).toBe(1);
+    expect(out[4]).toBe(0);
+  });
+
+  it("cover1490 clears treeless and steppe cells (anthrome wood x woody cap)", () => {
+    const [W, H, latTop] = [1024, 512, 85];
+    const cover = new Float32Array(W * H * 4);
+    for (let i = 0; i < W * H; i++) {
+      cover[4 * i] = 0.6 * 255;
+      cover[4 * i + 1] = 0;
+      cover[4 * i + 2] = 0.3 * 255;
+      cover[4 * i + 3] = 255;
+    }
+    const heights = new Float32Array(W * H).fill(300);
+    const land = new Float32Array(W * H).fill(1); // all land: the Mediterranean weight is 0 everywhere
+    const crop = new Float32Array(W * H).fill(0.1);
+    const graze = new Float32Array(W * H).fill(0.2);
+    const wood = new Float32Array(W * H); // 0 = treeless
+    const woody = new Float32Array(W * H).fill(1);
+    const mid = 256 * W + 512;
+    wood[mid] = 1; // one woodland cell
+    const out = cover1490(cover, heights, land, W, H, latTop, [], { crop, graze, wood, woody });
+    // Treeless neighbour: forest cleared, the crop stays.
+    expect(out[4 * (mid + 1)]! / 255).toBeCloseTo(0, 1);
+    expect(out[4 * (mid + 1) + 2]! / 255).toBeCloseTo(0.1, 1);
+    // Woodland cell: forest = not-bare - crop - grazing = 1 - 0.1 - 0.2 = 0.7.
+    expect(out[4 * mid]! / 255).toBeCloseTo(0.7, 1);
+    // Steppe: woody = 0 on the woodland cell -> forest cleared by the biome cap.
+    woody[mid] = 0;
+    const out2 = cover1490(cover, heights, land, W, H, latTop, [], { crop, graze, wood, woody });
+    expect(out2[4 * mid]! / 255).toBeCloseTo(0, 1);
+  }, 30000);
 });

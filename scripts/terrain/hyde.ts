@@ -16,9 +16,12 @@
 // That gridded layer is the AD 1500 step of HYDE 3.2, read from the Anthromes 12K bundle (scripts/terrain/sources.json,
 // the only plain-HTTPS copy): `readHyde1500` reads the 5-arc-minute cropland and grazing GeoTIFFs, `resampleHydeToCover`
 // resamples them onto the cover's Miller grid and blurs them (no cell edge), and `cover1490` applies them everywhere —
-// the crop follows HYDE's cropland, the forest follows the remaining land (not-bare less crops and grazing), and, on the
-// Mediterranean belt, part 2's altitude/slope forest stands in place of HYDE's forest so Italy is not cut twice. The
-// marshes are laid in on top. Without the HYDE grids (not yet downloaded), `cover1490` is part 2's correction exactly.
+// the crop follows HYDE's cropland, and the forest is the land left over (not-bare less crops and grazing) scaled by the
+// AD 1500 anthrome's woodland classes (`rasterizeAnthrome1500`, from the same bundle's DGG shapefile + baseline CSV:
+// woodland classes hold forest, treeless/rangeland/steppe/cropland classes stay open) and capped by the
+// potential-vegetation woody mask (`readWoodyMask`, no closed forest on steppe or semi-desert). On the Mediterranean
+// belt, part 2's altitude/slope forest stands in place of HYDE's forest so Italy is not cut twice. The marshes are laid
+// in on top. Without the HYDE grids (not yet downloaded), `cover1490` is part 2's correction exactly.
 //
 // The correction's extent is a smooth field, not a box (the first rule: no perfect geometry — a latitude/longitude
 // rectangle's straight edges would read as ruled lines through the Alps, Provence and Dalmatia once forests are drawn
@@ -375,6 +378,12 @@ export async function readHyde1500(cropFile: string, grazeFile: string, band = H
 export interface HydeResampled {
   crop: Float32Array;
   graze: Float32Array;
+  /** The AD 1500 anthrome's woodland closed-forest share (0..1), resampled to the cover grid. Absent = part 3's
+   * "all land that is neither crop nor grazing is forest" (kept for the non-HYDE and old exports). */
+  wood?: Float32Array;
+  /** The potential-vegetation woody mask (0..1), resampled to the cover grid: the biome cap, so no closed forest
+   * grows on steppe, semi-desert or tundra however the anthrome classes them. Absent = no biome cap. */
+  woody?: Float32Array;
 }
 
 /**
@@ -443,6 +452,116 @@ export function resampleHydeToCover(hyde: Hyde1500, W: number, H: number, latTop
   const crop = resampleEquirect(hyde.crop, hyde.w, hyde.h, W, H, latTop);
   const graze = resampleEquirect(hyde.graze, hyde.w, hyde.h, W, H, latTop);
   return { crop: blur(crop, W, H, sigma), graze: blur(graze, W, H, sigma) };
+}
+
+/**
+ * The Anthromes 12K classes of AD 1500 (Ellis et al. 2021, `an12_dgg_baseline.csv`), and how much of a cell's land each
+ * means is closed forest. Woodland classes hold forest; treeless, rangeland, steppe, cropland, village, settlement and
+ * dryland classes are open. The woodland classes are not all unbroken forest: residential woodlands are settled forest
+ * with fields, fallow and wood-pasture cleared within them (only ~70% closed), populated woodlands a little more, and
+ * wild woodlands nearly whole — which is what keeps the Moscow forest zone from reading as 97% forest while the royal
+ * forests of the Île-de-France still stand.
+ */
+export const ANTHROME_FOREST: Readonly<Record<number, number>> = {
+  51: 0.7, // Residential woodlands
+  52: 0.8, // Populated woodlands
+  53: 0.9, // Remote woodlands
+  61: 1.0, // Wild woodlands
+};
+
+/** A polygon (a DGG hexagon's ring in lon/lat) and the closed-forest share its AD 1500 anthrome class assigns it. */
+export interface ForestRing {
+  xs: number[];
+  ys: number[];
+  forest: number;
+}
+
+const pointInRing = (px: number, py: number, xs: number[], ys: number[]): boolean => {
+  let inside = false;
+  for (let a = 0, b = xs.length - 1; a < xs.length; b = a++) {
+    if (ys[a]! > py !== ys[b]! > py && px < ((xs[b]! - xs[a]!) * (py - ys[a]!)) / (ys[b]! - ys[a]!) + xs[a]!) inside = !inside;
+  }
+  return inside;
+};
+
+/**
+ * Rasterizes the woodland share of each ring onto the W x H equirectangular grid (the HYDE 5-arc-minute 4320 x 2160) by
+ * point-in-polygon over each ring's bounding box. A later cell simply overwrites an earlier one, which is safe: the DGG
+ * hexagons tile, so each cell centre falls in exactly one ring.
+ */
+export function rasterizeForestRings(rings: ForestRing[], W: number, H: number): Float32Array {
+  const lon2x = (lon: number): number => ((lon + 180) / 360) * W;
+  const lat2y = (lat: number): number => ((90 - lat) / 180) * H;
+  const out = new Float32Array(W * H);
+  for (const { xs, ys, forest } of rings) {
+    let [minLon, maxLon, minLat, maxLat] = [Infinity, -Infinity, Infinity, -Infinity];
+    for (let k = 0; k < xs.length; k++) {
+      minLon = Math.min(minLon, xs[k]!);
+      maxLon = Math.max(maxLon, xs[k]!);
+      minLat = Math.min(minLat, ys[k]!);
+      maxLat = Math.max(maxLat, ys[k]!);
+    }
+    const x0 = Math.floor(lon2x(minLon));
+    const x1 = Math.ceil(lon2x(maxLon));
+    const y0 = Math.floor(lat2y(maxLat));
+    const y1 = Math.ceil(lat2y(minLat));
+    // A ring that crosses the antimeridian would wrap the whole grid; those are ocean, so skip them.
+    if (x1 < x0 || x1 - x0 > 100) continue;
+    for (let gy = Math.max(0, y0); gy <= Math.min(H - 1, y1); gy++) {
+      const lat = 90 - ((gy + 0.5) / H) * 180;
+      for (let gx = Math.max(0, x0); gx <= Math.min(W - 1, x1); gx++) {
+        const lon = ((gx + 0.5) / W) * 360 - 180;
+        if (pointInRing(lon, lat, xs, ys)) out[gy * W + gx] = forest;
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * Rasterizes the AD 1500 anthrome woodland share from the Anthromes 12K DGG shapefile and baseline CSV onto the HYDE
+ * 5-arc-minute grid. The CSV's rows and the shapefile's records are in the same order (verified), so record r takes its
+ * class from CSV line r + 1 with no join.
+ */
+export function rasterizeAnthrome1500(shp: Buffer, csv: string, W = 4320, H = 2160): Float32Array {
+  const lines = csv.split("\n");
+  const rings: ForestRing[] = [];
+  let off = 100; // the 100-byte .shp header
+  let r = 0;
+  while (off + 12 <= shp.length) {
+    const contentLen = shp.readInt32BE(off + 4); // in 16-bit words
+    const c = off + 8;
+    const numParts = shp.readInt32LE(c + 36);
+    const numPoints = shp.readInt32LE(c + 40);
+    const ptsStart = c + 44 + numParts * 4;
+    const xs: number[] = [];
+    const ys: number[] = [];
+    for (let p = 0; p < numPoints; p++) {
+      xs.push(shp.readDoubleLE(ptsStart + p * 16));
+      ys.push(shp.readDoubleLE(ptsStart + p * 16 + 8));
+    }
+    const cls = Number((lines[r + 1] ?? "").split(",")[26]);
+    const forest = ANTHROME_FOREST[cls] ?? 0;
+    if (forest > 0) rings.push({ xs, ys, forest });
+    off = c + contentLen * 2;
+    r++;
+  }
+  return rasterizeForestRings(rings, W, H);
+}
+
+/** Reads the Anthromes 12K potential-vegetation woody mask (`woody20.tif`, 5 arc-min, Int8: 1 woody, 0 treeless, -128
+ * nodata/ocean) as a 0..1 Float32Array, the biome cap for forest. */
+export async function readWoodyMask(tifPath: string): Promise<Float32Array> {
+  const img = await (await fromFile(tifPath)).getImage();
+  const [data] = (await img.readRasters()) as unknown as [ArrayLike<number>];
+  const out = new Float32Array(data.length);
+  for (let i = 0; i < data.length; i++) out[i] = data[i]! > 0 ? 1 : 0;
+  return out;
+}
+
+/** Resamples a 5-arc-minute equirectangular field onto the cover's Miller grid and blurs it (no cell edge). */
+export function resampleFieldToCover(field: Float32Array, sw: number, sh: number, W: number, H: number, latTop: number, sigma = 6): Float32Array {
+  return blur(resampleEquirect(field, sw, sh, W, H, latTop), W, H, sigma);
 }
 
 /**
@@ -542,19 +661,25 @@ export function cover1490(
     gM[i] = cover[4 * i + 1]! / 255;
   }
 
-  // The crop follows HYDE's cropland directly, so the totals per area are exactly HYDE's; the forest follows the
-  // remaining land (not-bare less crop and grazing), but on the Mediterranean belt it stays part 2's altitude/slope
-  // forest (rM x keepTree, not HYDE's residual, so Italy is not cut twice), blended by the smooth weight so no edge
-  // appears. The open ground is what is left: HYDE's grazing off the belt, the cleared slopes on it.
+  // The crop follows HYDE's cropland directly, so the totals per area are exactly HYDE's. The forest is the land left
+  // over (not-bare less crop and grazing) scaled by the AD 1500 anthrome's woodland share (`wood`, so treeless,
+  // rangeland, steppe, cropland and dryland cells stay open — not every leftover cell is woods) and capped by the
+  // potential-vegetation woody mask (`woody`, so no closed forest on steppe or semi-desert). On the Mediterranean belt
+  // it stays part 2's altitude/slope forest (rM x keepTree, not HYDE's residual, so Italy is not cut twice), blended by
+  // the smooth weight so no edge appears. Without `wood`/`woody`, this is part 3's composition exactly. The open ground
+  // is what is left: HYDE's grazing and the anthrome's open land off the belt, the cleared slopes on it.
   const cropF = new Float32Array(W * H);
   const forestF = new Float32Array(W * H);
+  const woodF = hyde.wood;
+  const woodyF = hyde.woody;
   for (let i = 0; i < W * H; i++) {
     if (land[i]! <= 0) continue;
     const cropT = Math.min(hyde.crop[i]!, A[i]!);
     const grazeT = Math.min(hyde.graze[i]!, Math.max(0, A[i]! - cropT));
     const forestH = Math.max(0, A[i]! - cropT - grazeT);
     cropF[i] = cropT;
-    const ft = (1 - weight[i]!) * forestH + weight[i]! * (rM[i]! * keepTree[i]!);
+    const forest1490 = forestH * (woodF ? woodF[i]! : 1) * (woodyF ? woodyF[i]! : 1);
+    const ft = (1 - weight[i]!) * forest1490 + weight[i]! * (rM[i]! * keepTree[i]!);
     forestF[i] = Math.max(0, Math.min(A[i]! - cropT, ft));
   }
 
@@ -592,6 +717,8 @@ export interface Area {
   minHeight?: number;
   /** Restrict to heights <= this, if given. */
   maxHeight?: number;
+  /** The forest share the literature gives for c. 1500, printed beside the area so the cover can be held against it. */
+  literature?: string;
 }
 
 /** The shares of a cover over an area: forest, conifer-of-forest, crops, open vegetated ground, bare. */
@@ -655,13 +782,13 @@ export const AREAS: Area[] = [
   { name: "Camargue", west: 4.3, east: 4.8, south: 43.3, north: 43.7 },
   { name: "Dalmatia coast <600 m", west: 15.3, east: 18.3, south: 42.4, north: 44.6, maxHeight: 600 },
   { name: "Valencia huerta", west: -0.8, east: 0.0, south: 39.2, north: 39.7, maxHeight: 200 },
-  { name: "Ile-de-France", west: 1.8, east: 3.2, south: 48.4, north: 49.2 },
-  { name: "Flanders", west: 2.6, east: 4.5, south: 50.6, north: 51.4 },
-  { name: "Bohemian basin", west: 13.8, east: 15.8, south: 49.6, north: 50.8 },
-  { name: "Hungarian plain", west: 19.0, east: 21.0, south: 46.5, north: 48.0 },
-  { name: "Castilian Meseta", west: -4.5, east: -2.0, south: 40.5, north: 42.0 },
-  { name: "Konya plain", west: 32.0, east: 34.0, south: 37.0, north: 38.5 },
-  { name: "Moscow region", west: 37.0, east: 38.0, south: 55.2, north: 56.2 },
+  { name: "Ile-de-France", west: 1.8, east: 3.2, south: 48.4, north: 49.2, literature: "~25% (France 25-30% wooded c. 1500; royal forests)" },
+  { name: "Flanders", west: 2.6, east: 4.5, south: 50.6, north: 51.4, literature: "~5% (densely farmed, nearly deforested)" },
+  { name: "Bohemian basin", west: 13.8, east: 15.8, south: 49.6, north: 50.8, literature: "~25-35% (Bohemia ~40% overall)" },
+  { name: "Hungarian plain", west: 19.0, east: 21.0, south: 46.5, north: 48.0, literature: "~15-25% (puszta, gallery woods)" },
+  { name: "Castilian Meseta", west: -4.5, east: -2.0, south: 40.5, north: 42.0, literature: "~15-25% (Mesta sheep country, dehesa)" },
+  { name: "Konya plain", west: 32.0, east: 34.0, south: 37.0, north: 38.5, literature: "~5-10% (steppe)" },
+  { name: "Moscow region", west: 37.0, east: 38.0, south: 55.2, north: 56.2, literature: "~70-80% (mixed forest zone)" },
 ];
 
 /** The mean of a field over land in an area's box (and its height band, if any) — the HYDE crop/grazing figure for
