@@ -1851,6 +1851,7 @@ impl Towns {
                     "standing" => &geometry_dict(&city.standing).to_variant(),
                     "ground" => &geometry_dict(&city.ground).to_variant(),
                     "roads" => &geometry_dict(&city.roads).to_variant(),
+                    "trees" => &trees_array(&city.trees).to_variant(),
                 },
                 TownBuilt::Town(k, walls, None) => {
                     vdict! { "kind" => "none", "seat" => k as i64, "walls" => walls as i64 }
@@ -1904,6 +1905,15 @@ impl Drop for Towns {
             work.wake.notify_all();
         }
     }
+}
+
+/// A town's trees for map/forest.gd: x, z, size, species, tone for each.
+fn trees_array(trees: &[portolan_mapmesh::CityTree]) -> PackedFloat32Array {
+    let mut out = Vec::with_capacity(trees.len() * 5);
+    for t in trees {
+        out.extend([t.at[0], t.at[1], t.size, t.kind as f32, t.tone]);
+    }
+    PackedFloat32Array::from(out.as_slice())
 }
 
 /// Where names go on the map (crates/mapmesh's labels), for map/names.gd: placed at once, or on a thread of their own

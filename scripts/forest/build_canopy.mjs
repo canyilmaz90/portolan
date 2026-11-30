@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Generates seamless 1024x1024 aerial forest canopy textures for Portolan (P-18, Candidate A):
+// Draws the seamless 1024x1024 canopy of the woods seen from above for Portolan (P-18; terrain.gdshader):
 //   godot/map/art/forest/canopy_albedo.png  (RGB: neutral-calibrated multi-species leafy canopy albedo, A: broadleaf height)
 //   godot/map/art/forest/canopy_data.png    (RG: packed canopy normal XY, B: multi-scale crevice AO, A: conifer height)
 //

@@ -560,13 +560,47 @@ pub struct Geometry {
     pub uvs: Vec<[f32; 2]>,
     pub feet: Vec<[f32; 4]>,
     pub indices: Vec<u32>,
+    /// The trees standing on it (drawn apart, as pictures: godot/map/forest.gd).
+    pub trees: Vec<Tree>,
 }
+
+/// A tree (P-18): where it stands (in the layout, on the map once the town is finished), how big (a common tree's 1;
+/// on the map, its picture's size in map pixels), its species (the pictures' order, scripts/forest/build_impostors.mjs:
+/// the TREE_ constants) and its own tone (0 to 1).
+#[derive(Clone, Copy, Debug)]
+pub struct Tree {
+    pub at: P2,
+    pub size: f32,
+    pub kind: u32,
+    pub tone: f32,
+}
+
+/// The species, as the pictures hold them: oak and chestnut, beech, holm oak, spruce and fir, Italian cypress, black
+/// poplar, olive, a pollard (willow, maple or elm), pine, birch, a walnut or an oak standing alone, a shrub.
+pub const TREE_OAK: u32 = 0;
+pub const TREE_BEECH: u32 = 1;
+pub const TREE_HOLM_OAK: u32 = 2;
+pub const TREE_SPRUCE: u32 = 3;
+pub const TREE_CYPRESS: u32 = 4;
+pub const TREE_POPLAR: u32 = 5;
+pub const TREE_OLIVE: u32 = 6;
+pub const TREE_POLLARD: u32 = 7;
+pub const TREE_PINE: u32 = 8;
+// (9, the birch, is the north's and the woods': forest_place.gdshaderinc's.)
+pub const TREE_WALNUT: u32 = 10;
+pub const TREE_SHRUB: u32 = 11;
+/// A common tree's picture across, in the layout's units (some 70 metres of the town's own measure as drawn: trees
+/// are drawn larger than life, as the houses are).
+const TREE_SIZE: f32 = 0.2;
 
 /// A city: what stands (buildings, walls, ships) and the ground it has made (streets, squares, plots).
 #[derive(Clone, Debug, Default)]
 pub struct City {
     pub standing: Geometry,
     pub ground: Geometry,
+    /// Its trees, on the map: in and between its fields, along its borders, ways and waters, round its villas and
+    /// farms, in its gardens.
+    pub trees: Vec<Tree>,
     /// Its ways of earth outside its paved streets (roads, lanes, tracks and paths: `Ways`), drawn over every
     /// town's ground so that no field lies over one.
     pub roads: Geometry,
@@ -653,6 +687,11 @@ impl Rng {
     }
     fn chance(&mut self, p: f32) -> bool {
         self.unit() < p
+    }
+    /// A stream of its own for the trees, from this one's state without moving it: the trees come and go without
+    /// changing anything else a town lays out.
+    fn trees(&self, salt: u32) -> Rng {
+        Rng(mix(self.0 ^ salt))
     }
 }
 
@@ -854,8 +893,14 @@ impl Geometry {
         }
     }
 
+    /// A tree at `at` (`Tree`).
+    fn tree(&mut self, at: P2, size: f32, kind: u32, tone: f32) {
+        self.trees.push(Tree { at, size, kind, tone });
+    }
+
     /// `other`'s triangles after this one's: drawn over them.
     fn append(&mut self, other: Geometry) {
+        self.trees.extend(other.trees);
         let first = self.positions.len() as u32;
         self.positions.extend(other.positions);
         self.normals.extend(other.normals);
@@ -1166,6 +1211,46 @@ fn inset(ring: &[P2], d: f32) -> Option<Vec<P2>> {
         }
     }
     Some(out)
+}
+
+/// A clump of trees around `at`, `spread` wide: up to `count` of them, of `kinds`, each where it `fits`; crowded,
+/// the tallest in the middle and the younger ones around, so that the clump rises as one crown.
+fn grove(
+    out: &mut Geometry,
+    at: P2,
+    spread: f32,
+    count: usize,
+    kinds: &[u32],
+    rng: &mut Rng,
+    fits: impl Fn(P2) -> bool,
+) {
+    for _ in 0..count {
+        let (angle, far) = (rng.range(0.0, TAU), spread * rng.unit().sqrt());
+        let p = add(at, [far * angle.cos(), far * angle.sin()]);
+        if fits(p) {
+            let size = 1.05 - 0.4 * far / spread.max(1e-6) + rng.range(-0.1, 0.1);
+            out.tree(p, size, rng.pick(kinds), rng.unit());
+        }
+    }
+}
+
+/// An avenue of cypresses on both hands of a lane, from `from` to `to`: planted in pairs, never quite in line, now
+/// and then one gone, each its own height.
+fn avenue(out: &mut Geometry, from: P2, to: P2, rng: &mut Rng) {
+    let long = length(sub(to, from));
+    let (u, n) = (unit(sub(to, from)), turn(unit(sub(to, from))));
+    let mut a = 0.04;
+    while a < long - 0.03 {
+        for hand in [-1.0, 1.0] {
+            if rng.chance(0.08) {
+                continue;
+            }
+            let off = hand * rng.range(0.021, 0.027);
+            let p = add(add(from, mul(u, a + rng.range(-0.006, 0.006))), mul(n, off));
+            out.tree(p, rng.range(0.62, 0.86), TREE_CYPRESS, rng.unit());
+        }
+        a += 0.05 * rng.range(0.88, 1.12);
+    }
 }
 
 /// 0 to 1, changing smoothly across the plane.
@@ -2019,6 +2104,12 @@ fn frontage(
             } else {
                 soil.field(middle(&garden), &garden, |_| 1.0, across[1].atan2(across[0]), tone, kind);
             }
+            // A few trees at the garden's end now and then: fruit trees, a walnut, a bush.
+            let mut trees = garden_rng.trees(0x6a1d);
+            if trees.chance(0.4) {
+                let end = lerp(lerp(garden[2], garden[3], 0.5), middle(&garden), 0.3);
+                grove(out, end, 0.028, 3, &[TREE_WALNUT, TREE_OAK, TREE_SHRUB], &mut trees, |_| true);
+            }
             break;
         }
     }
@@ -2100,6 +2191,29 @@ fn beds_own(soil: &mut Geometry, q: &[P2; 4], angle: f32, styles: &[(f32, Rgb)],
     }
 }
 
+/// An orchard's trees about `p`: loose rows of a different count, their trees staggered along each row by half a
+/// step now and then, each off its place by up to half a step, some gone, of unequal size, as it was planted and as the
+/// years left it (on a stream of its own).
+fn orchard_trees(standing: &mut Geometry, p: P2, way: P2, across: P2, rng: &Rng) {
+    let mut own = rng.trees(0x2f6b_81d5);
+    let rows = own.pick(&[3, 4, 4, 5]);
+    let bend = own.range(-0.18, 0.18);
+    for i in 0..rows {
+        let stagger = if own.chance(0.5) { 0.5 } else { 0.0 };
+        let per = own.pick(&[2, 3, 3, 4]);
+        for j in 0..per {
+            if own.chance(0.16) {
+                continue;
+            }
+            let size = own.range(0.45, 0.75);
+            let tone = own.unit();
+            let u = -0.07 + 0.04 * (i as f32 + own.range(-0.45, 0.45));
+            let v = -0.05 + 0.04 * (j as f32 + stagger + own.range(-0.45, 0.45)) + bend * u;
+            standing.tree(add(p, add(mul(way, u), mul(across, v))), size, TREE_WALNUT, tone);
+        }
+    }
+}
+
 /// Corners about `at` in a frame of its own: `u` along `way`, `v` along `back`.
 fn framed(at: P2, way: P2, back: P2, (u0, u1): (f32, f32), (v0, v1): (f32, f32)) -> [P2; 4] {
     let p = |u: f32, v: f32| add(at, add(mul(way, u), mul(back, v)));
@@ -2138,6 +2252,20 @@ fn chapel(out: &mut Geometry, soil: &mut Geometry, at: P2, way: P2, back: P2, rn
     let angle = PI / 4.0 + way[1].atan2(way[0]);
     out.tower(&ngon(foot, 0.032, 4, angle), 0.26, shade(wall, 0.95), Some((0.08, tiles)));
     soil.lay(&q((-0.12, -0.06), (0.08, 0.27)), &[[1.0, 0.0]], rgb(0.38, 0.45, 0.24), GRASS);
+    // The churchyard's cypresses, in a loose row.
+    let mut trees = rng.trees(0xc4a9);
+    for k in 0..4 {
+        if trees.chance(0.15) {
+            continue;
+        }
+        let v = 0.1 + 0.055 * k as f32 + trees.range(-0.01, 0.01);
+        out.tree(
+            add(at, add(mul(way, -0.11 + trees.range(-0.008, 0.008)), mul(back, v))),
+            trees.range(0.65, 0.85),
+            TREE_CYPRESS,
+            trees.unit(),
+        );
+    }
 }
 
 /// A friary of the preaching friars, outside the walls as they mostly were: its long church on the road, its
@@ -2196,6 +2324,23 @@ fn villa(out: &mut Geometry, soil: &mut Geometry, at: P2, way: P2, back: P2, big
     let well_from = out.positions.len();
     well(out, p(0.0, 0.115));
     out.hide_flat(well_from);
+    // Cypresses along the side walls, as far apart in a great garden as in a small one, now and then one gone; a
+    // clump of holm oaks and laurel at the garden's head.
+    let mut trees = rng.trees(0x711a);
+    let rows = ((0.27 * big - 0.03) / 0.04) as usize + 1;
+    for k in 0..rows {
+        let v = (0.03 + 0.04 * k as f32) / big;
+        for u in [-0.175, 0.175] {
+            if trees.chance(0.1) {
+                continue;
+            }
+            let q = add(p(u, v), [trees.range(-0.004, 0.004), trees.range(-0.004, 0.004)]);
+            out.tree(q, trees.range(0.7, 0.88), TREE_CYPRESS, trees.unit());
+        }
+    }
+    for u in [-0.165, 0.165] {
+        grove(out, p(u, 0.28), 0.03, 3, &[TREE_HOLM_OAK, TREE_SHRUB, TREE_WALNUT], &mut trees, |_| true);
+    }
     // The house, its front with its loggia to the garden; the old tower at its corner.
     let house = q((-0.11, 0.11), (0.23, 0.32));
     let storeys = if big > 1.0 { 4.0 } else { 3.5 };
@@ -2910,6 +3055,12 @@ impl Town<'_> {
         out.hall(&self.deep(ca, ca + walk, cc + walk, cd - walk), low, plaster, ARCADE, low, tiles, false);
         out.hall(&self.deep(cb - walk, cb, cc + walk, cd - walk), low, plaster, ARCADE, low, tiles, false);
         soil.lay(&self.quad(ca + walk, cb - walk, cc + walk, cd - walk), &[[1.0, 0.0]], rgb(0.4, 0.47, 0.25), GRASS);
+        // A cypress in the cloister's garth; trees in the friars' garden by the church.
+        let mut trees = rng.trees(0xc105);
+        out.tree(self.at((ca + cb) / 2.0, (cc + cd) / 2.0), 0.7, TREE_CYPRESS, trees.unit());
+        for t in [cc + 0.07, cd - 0.04] {
+            out.tree(self.at(s0 + 0.045, t + 0.06), trees.range(0.7, 0.95), TREE_WALNUT, trees.unit());
+        }
         out.hall(&self.deep(cb + 0.02, cb + 0.11, cc, cd), STOREY * 3.0, plaster, PLASTER, STOREY, tiles, false);
     }
 }
@@ -3702,8 +3853,17 @@ fn village(
         [sub(sub(c, u), v), sub(add(c, u), v), add(add(c, u), v), add(sub(c, u), v)]
     };
     let thatch = rgb(0.62, 0.54, 0.36);
-    // The green: its well.
+    // The green: its well and its great tree (a walnut, an oak, an elm), on a stream of the trees' own.
     well(out, place(0.0, 0.035));
+    let mut trees = rng.trees(0x7111);
+    let round: &[u32] = if matches!(style, LOMBARD | VENETIAN) {
+        &[TREE_WALNUT, TREE_POLLARD, TREE_OAK, TREE_POPLAR]
+    } else if matches!(style, ROMAN | SOUTHERN) {
+        &[TREE_OAK, TREE_HOLM_OAK, TREE_WALNUT, TREE_OLIVE]
+    } else {
+        &[TREE_OAK, TREE_WALNUT, TREE_OAK, TREE_HOLM_OAK]
+    };
+    out.tree(place(-0.05 + trees.range(-0.02, 0.02), -0.04), trees.range(1.0, 1.25), trees.pick(round), trees.unit());
     // The farmsteads, in clusters around their yards.
     let clusters = rng.pick(&[2, 3, 3]);
     for k in 0..clusters {
@@ -3716,6 +3876,10 @@ fn village(
             irregular_quad(yard, way, side, 0.145, 0.145, yard[0].to_bits() ^ yard[1].to_bits().rotate_left(7))
                 .to_vec(),
         );
+        // A tree or two by the yard.
+        grove(out, add(yard, mul(side, hand * 0.11)), 0.05, 2, round, &mut trees, |p| {
+            ground.buildable(land, p, 0.1) && away(&[yard, yard], p) > 0.09
+        });
         // A garden plot behind.
         let plot = rect(add(yard, mul(side, hand * 0.19)), way, rng.range(0.07, 0.11), 0.045);
         if fits(&plot) {
@@ -3743,6 +3907,13 @@ fn village(
         out.hall(&nave, 0.11, wall, STONE, STOREY, tiles, false);
         let bell = add(c, add(mul(way, -0.1), mul(side, 0.052)));
         out.tower(&ngon(bell, 0.032, 4, PI / 4.0 + way[1].atan2(way[0])), 0.23, wall, Some((0.08, tiles)));
+        // Its churchyard's cypresses.
+        for hand in [-1.0, 1.0] {
+            if trees.chance(0.85) {
+                let q = add(c, add(mul(way, 0.11 + trees.range(-0.01, 0.01)), mul(side, hand * 0.06)));
+                out.tree(q, trees.range(0.68, 0.85), TREE_CYPRESS, trees.unit());
+            }
+        }
     }
     // The granary: square and tall under a pointed roof. The stable: a long low shed. The smithy, with its
     // chimney.
@@ -3779,6 +3950,20 @@ fn village(
     if has_windmills(style) && fits(&ngon(mill, 0.08, 4, 0.0)) {
         claims.push(irregular_quad(mill, way, side, 0.075, 0.075, mill[0].to_bits() ^ 0x3111).to_vec());
         windmill(out, mill, unit([rng.range(-1.0, 1.0), rng.range(-1.0, 1.0)]));
+    }
+    // Clumps of trees a little way out, where the village's beasts graze: claimed, so the fields keep off them.
+    for _ in 0..3 {
+        let p = add(at, [trees.range(-0.55, 0.55), trees.range(-0.55, 0.55)]);
+        if length(sub(p, at)) > 0.36 && ground.buildable(land, p, 0.1) {
+            let count = trees.pick(&[3, 4, 5, 6]);
+            let before = out.trees.len();
+            grove(out, p, 0.07, count, round, &mut trees, |q| ground.buildable(land, q, 0.1));
+            if out.trees.len() > before {
+                let turned = [trees.range(-1.0, 1.0), trees.range(-1.0, 1.0)];
+                let u = if length(turned) > 0.1 { unit(turned) } else { way };
+                claims.push(irregular_quad(p, u, turn(u), 0.1, 0.085, p[0].to_bits() ^ 0x6c0e).to_vec());
+            }
+        }
     }
     claims
 }
@@ -3890,6 +4075,18 @@ fn outskirts(
             ]);
             let tone = shade(rgb_of(crop), rng.range(0.9, 1.08));
             beds(soil, &garden, way[1].atan2(way[0]), tone, kind, rng);
+            // A tree in the garden, at its far end: a fruit tree, a walnut, a bush.
+            let mut trees = rng.trees(0x0e75);
+            if trees.chance(0.7) {
+                let tree_at =
+                    lerp(lerp(garden[3], garden[2], trees.range(0.15, 0.85)), middle(&garden), trees.range(0.1, 0.3));
+                standing.tree(
+                    tree_at,
+                    trees.range(0.6, 0.9),
+                    trees.pick(&[TREE_WALNUT, TREE_OAK, TREE_SHRUB]),
+                    trees.unit(),
+                );
+            }
             if rng.chance(0.35) {
                 let shed = framed(add(middle(&yard), mul(way, wide * 0.25)), way, back, (-0.02, 0.02), (-0.018, 0.018));
                 standing.hall(&shed, 0.025, rgb(0.5, 0.39, 0.27), WOOD, STOREY, rgb_of(rng.pick(&TILES)), false);
@@ -4045,6 +4242,12 @@ fn farmstead(out: &mut Geometry, soil: &mut Geometry, yard: P2, rng: &mut Rng, f
         let (kind, crop) =
             rng.pick(&[(SOWN, (0.31, 0.39, 0.2)), (VINES, (0.55, 0.46, 0.35)), (SOWN, (0.5, 0.41, 0.32))]);
         beds(soil, &garden, toward[1].atan2(toward[0]), shade(rgb_of(crop), rng.range(0.9, 1.08)), kind, rng);
+    }
+    // A tree by the yard, across it from the garden: no farm without one.
+    let mut trees = rng.trees(0xfa12);
+    let tree_at = add(yard, mul([-toward[0], -toward[1]], trees.range(0.06, 0.08)));
+    if fits(&[tree_at]) {
+        out.tree(tree_at, trees.range(0.7, 0.95), trees.pick(&[TREE_WALNUT, TREE_OAK, TREE_CYPRESS]), trees.unit());
     }
 }
 
@@ -5305,6 +5508,12 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
             }
             if inner.iter().all(|p| buildable(*p)) {
                 soil.lay(&inner, &[[1.0, 0.0]], shade(rgb(0.4, 0.46, 0.25), rng.range(0.85, 1.1)), GRASS);
+                // A tree or a few in the courtyard's garden now and then.
+                let mut trees = rng.trees(0x9a7d);
+                if trees.chance(0.6) {
+                    let at = lerp(inner[0], inner[2], trees.range(0.3, 0.7));
+                    grove(&mut standing, at, 0.03, 3, &[TREE_CYPRESS, TREE_WALNUT, TREE_OAK], &mut trees, |_| true);
+                }
             }
         } else {
             // Two rows back to back.
@@ -5421,6 +5630,31 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
         }
     }
 
+    // Trees in clumps where the town has left room: gardens and orchards inside the walls (a stream of their own).
+    {
+        let mut trees = rng.trees(0x1c1a);
+        let open = |s: f32, t: f32| {
+            open_ground(s, t) && monuments.iter().all(|(c, r)| length(sub(frame.at(s, t), *c)) > r + 0.05)
+        };
+        for _ in 0..(40.0 * half) as usize {
+            let (s, t) = if coastal {
+                (trees.range(-reach, reach), trees.range(0.3, deep * 1.6))
+            } else {
+                (trees.range(-reach, reach), trees.range(0.0, 2.0 * across + 0.3))
+            };
+            if open(s, t) && open(s - 0.06, t) && open(s + 0.06, t) && open(s, t - 0.06) && open(s, t + 0.06) {
+                let count = trees.pick(&[4, 6, 8]);
+                let inland = frame.inland(s);
+                let along = unit(sub(frame.at(s + 0.05, t), frame.at(s - 0.05, t)));
+                let kinds = [TREE_CYPRESS, TREE_WALNUT, TREE_OAK, TREE_HOLM_OAK, TREE_SHRUB];
+                grove(&mut standing, frame.at(s, t), 0.08, count, &kinds, &mut trees, |p| {
+                    let d = sub(p, frame.at(s, t));
+                    open(s + dot(d, along), t + dot(d, inland))
+                });
+            }
+        }
+    }
+
     // The suburbs, as suburbs grew: the town outgrew its walls along its roads. Just outside the walls the road
     // around them is lined with houses facing the walls, and before the busiest gate the road out widens into a
     // market; out along each main road the houses stand thick on both hands with their gardens behind them in long
@@ -5450,6 +5684,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
             taken.claim(&e.foot);
             taken.claim_line(&e.avenue, 0.03);
             villa(&mut standing, &mut soil, e.at, e.way, e.back, e.big, &mut rng);
+            avenue(&mut standing, e.avenue[0], e.avenue[1], &mut rng.trees(0xa7e1));
             ways.lay(ground, &e.avenue, CARRAIA);
         }
         let ring_hand = {
@@ -5651,6 +5886,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
                 villa(&mut standing, &mut soil, at, way, back, 1.0, &mut rng);
                 if long >= 0.08 {
                     taken.claim_line(&lane, 0.03);
+                    avenue(&mut standing, lane[0], lane[1], &mut rng.trees(0xa7e2));
                     ways.lay(ground, &lane, CARRAIA);
                 }
                 villas += 1;
@@ -5677,6 +5913,15 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
             if common.iter().all(|q| fits(*q)) && taken.free(&common) {
                 taken.claim(&common);
                 soft_patch(&mut soil, at, &common, [0.85, 0.92], [0.0, 1.0], rgb(0.55, 0.5, 0.36));
+                // Its trees round its edge, and an old one in the middle where the fairs gather.
+                let mut trees = g_rng.trees(0x9e3e);
+                for k in (0..10).step_by(2) {
+                    if trees.chance(0.7) {
+                        let kinds = [TREE_OAK, TREE_WALNUT, TREE_POLLARD, TREE_HOLM_OAK];
+                        grove(&mut standing, lerp(common[k], at, 0.12), 0.04, 3, &kinds, &mut trees, |_| true);
+                    }
+                }
+                standing.tree(at, 1.2, TREE_OAK, trees.unit());
                 break;
             }
         }
@@ -5762,6 +6007,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
                 let loose = plot.map(|q| add(q, [wob.range(-0.025, 0.025), wob.range(-0.025, 0.025)]));
                 let tone = shade(rgb(0.54, 0.5, 0.36), rng.range(0.9, 1.08));
                 soft_patch(&mut soil, middle(&loose), &loose, [0.82, 1.0], [0.0, 1.0], tone);
+                orchard_trees(&mut standing, p, way, across, &rng);
             }
         }
     }
@@ -6397,7 +6643,15 @@ pub(crate) fn squared(ground: &Ground, line: &[P2]) -> Vec<P2> {
 /// its own fields: a house of two storeys under a hipped roof, its dovecote tower rising from its middle; the stable
 /// and the hay barn lower against one end; before it the threshing floor (the aia) of beaten earth with the straw
 /// stacks; the kitchen garden behind. Its ground runs `way` (0.24) by `back` (0.2) from `at`.
-fn podere(out: &mut Geometry, soil: &mut Geometry, at: P2, way: P2, back: P2, rng: &mut Rng) {
+fn podere(
+    out: &mut Geometry,
+    soil: &mut Geometry,
+    at: P2,
+    way: P2,
+    back: P2,
+    rng: &mut Rng,
+    clear: &dyn Fn(P2) -> bool,
+) {
     let p = |u: f32, v: f32| add(at, add(mul(way, u), mul(back, v)));
     let fr = |u: (f32, f32), v: (f32, f32)| framed(at, way, back, u, v);
     let wall = shade(rgb_of(rng.pick(&PLASTERS)), rng.range(0.82, 0.96));
@@ -6428,6 +6682,12 @@ fn podere(out: &mut Geometry, soil: &mut Geometry, at: P2, way: P2, back: P2, rn
         shade(rgb_of(crop), rng.range(0.9, 1.08)),
         kind,
     );
+    // A cypress or an oak by the house, as the Tuscan farms had (and still have).
+    let mut trees = rng.trees(0x90de);
+    let tree_at = p(-0.015, trees.range(0.05, 0.17));
+    if clear(tree_at) {
+        out.tree(tree_at, trees.range(0.8, 1.0), trees.pick(&[TREE_CYPRESS, TREE_CYPRESS, TREE_OAK]), trees.unit());
+    }
 }
 
 /// A Lombard cascina a corte, as the plain's great farms were built round their yards from the end of the fourteenth
@@ -6464,6 +6724,18 @@ fn cascina(out: &mut Geometry, soil: &mut Geometry, at: P2, way: P2, back: P2, r
         shade(rgb_of(crop), rng.range(0.9, 1.08)),
         kind,
     );
+    // A tree or two by the garden: walnuts, a poplar.
+    let mut trees = rng.trees(0xca51);
+    for u in [0.05, 0.21] {
+        if trees.chance(0.8) {
+            out.tree(
+                p(u, 0.3),
+                trees.range(0.8, 1.05),
+                trees.pick(&[TREE_WALNUT, TREE_WALNUT, TREE_POPLAR]),
+                trees.unit(),
+            );
+        }
+    }
 }
 
 /// A town built: onto the map, at the size it is drawn. Each thing that stands stands on the highest ground under it
@@ -6497,7 +6769,16 @@ fn finish(ground: &Ground, mut standing: Geometry, mut soil: Geometry, mut roads
         let at = ground.real([foot[0], foot[1]]);
         (foot[0], foot[1], foot[2]) = (at[0], at[1], foot[2] / ground.scale);
     }
-    City { standing, ground: soil, roads }
+    // Its trees on the map, none in the water.
+    let mut trees: Vec<Tree> = std::mem::take(&mut standing.trees);
+    trees.append(&mut soil.trees);
+    trees.append(&mut roads.trees);
+    let trees = trees
+        .into_iter()
+        .filter(|t| ground.shore(t.at) > 0.02 && !ground.river(t.at))
+        .map(|t| Tree { at: ground.real(t.at), size: t.size * TREE_SIZE * ground.scale, ..t })
+        .collect();
+    City { standing, ground: soil, trees, roads }
 }
 
 fn rgb_of(c: (f32, f32, f32)) -> Rgb {

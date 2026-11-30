@@ -1,14 +1,20 @@
 #!/usr/bin/env node
-// Generates 1024x1024 hemi-octahedral 3D tree impostor atlases for Portolan (P-18, Candidate C):
-//   godot/map/art/forest/trees_albedo.png  (4 species x 4x4 hemi-octahedral views, sRGB RGBA)
-//   godot/map/art/forest/trees_normal.png  (linear RGBA: RGB = object-space normal, A = crown AO * height)
-//   godot/map/art/forest/trees_winter.png  (4 species x 4x4 views: bare branched silhouettes for broadleaf, evergreen for conifers/holm oak)
+// Draws the hemi-octahedral tree impostor atlases for Portolan's trees (P-18): every tree on the map, in the woods
+// and standing alone, is one of these pictures turned to face the camera (forest.gd, forest_impostor.gdshader).
+//   godot/map/art/forest/trees_albedo.png  (12 species x 4x4 hemi-octahedral views, sRGB RGBA)
+//   godot/map/art/forest/trees_normal.png  (linear RGBA: RGB = object-space normal, A = crown AO; bark flagged by A < 0.1)
+//   godot/map/art/forest/trees_winter.png  (the same views bare for the deciduous species, as the summer's for evergreens)
 //
-// Layout: 2x2 species grid (each species 512x512), subdivided into 4x4 hemi-octahedral view cells (128x128 each).
-//   (0, 0) Tuscan Oak / Chestnut (deciduous, wide spreading gnarled boughs + irregular leafy clusters)
-//   (1, 0) Apennine Beech (deciduous, tall undulating feathery multi-lobed crown)
-//   (0, 1) Mediterranean Holm Oak / Evergreen Pine (evergreen, dense dark irregular multi-clump crown — no umbrellas)
-//   (1, 1) Alpine/Apennine Spruce / Silver Fir (evergreen, dark tiered jagged spire whorls)
+// Layout: 4 x 3 species (each 512 x 512), each cut into 4 x 4 views of 128 x 128, looking from the hemisphere's
+// directions (top-down in the middle, low around the rim).
+//   0 Oak / sweet chestnut (deciduous: broad, many-lobed)     1 Beech (deciduous: tall, full)
+//   2 Holm oak (evergreen: dense, dark, rounded)              3 Spruce / silver fir (evergreen: dark tiered spire)
+//   4 Italian cypress (evergreen: a dark narrow flame)        5 Black poplar (deciduous: tall, open, oval)
+//   6 Olive (evergreen: low, gnarled, silver grey-green)      7 Pollard willow / maple (deciduous: a mop on a stump)
+//   8 Scots / maritime pine (evergreen: bare bole, flat top)  9 Birch (deciduous: white stem, light airy crown)
+//   10 Walnut / field oak standing alone (deciduous: a broad dome on a short trunk)
+//   11 Shrub: hawthorn, blackthorn, hazel (deciduous: a low mound, no trunk)
+// Run: node scripts/forest/build_impostors.mjs
 
 import fs from "node:fs";
 import path from "node:path";
@@ -17,7 +23,14 @@ import zlib from "node:zlib";
 const CELL = 128;
 const GRID = 4; // 4x4 hemi-octahedral views per species
 const SP_SIZE = CELL * GRID; // 512
-const ATLAS = SP_SIZE * 2; // 1024
+const COLS = 4;
+const ROWS = 3;
+const SPECIES = COLS * ROWS;
+const ATLAS_W = SP_SIZE * COLS; // 2048
+const ATLAS_H = SP_SIZE * ROWS; // 1536
+const EVERGREEN = new Set([2, 3, 4, 6, 8]);
+// The normal atlas's alpha on bark (trunks and limbs), so the shader can tell them from foliage.
+const BARK = 0.05;
 const OUT_DIR = path.resolve(import.meta.dirname, "../../godot/map/art/forest");
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
@@ -206,7 +219,7 @@ function buildTree(species) {
       const a = (i / 4) * Math.PI * 2 + 0.3;
       growLimb([0, -0.22, 0], norm([Math.cos(a) * 0.9, 0.38, Math.sin(a) * 0.9]), 0.22, 0.024, 1, 2, barkOak, true, pal);
     }
-  } else {
+  } else if (species === 3) {
     // Species 3: Alpine/Apennine Norway Spruce / Silver Fir — dark jagged conical whorls.
     const pal = [
       [0.13, 0.24, 0.16],
@@ -257,6 +270,167 @@ function buildTree(species) {
         seed: rng() * 100.0,
       });
     }
+  } else if (species === 4) {
+    // Species 4: Italian cypress (Cupressus sempervirens) — a dark narrow flame from near the ground to a point, its
+    // foliage in dense upward-swept sprays (the cypresses of Tuscan villas and boundaries in Gozzoli and Leonardo).
+    const pal = [
+      [0.11, 0.19, 0.11],
+      [0.14, 0.22, 0.12],
+      [0.09, 0.16, 0.10],
+      [0.16, 0.24, 0.13],
+    ];
+    addBranch([0, -0.46, 0], [0, 0.38, 0], 0.030, 0.006, barkPine);
+    const n = 150;
+    for (let i = 0; i < n; i++) {
+      const t = rng(); // 0 bottom .. 1 top
+      const y = -0.40 + t * 0.86;
+      // Widest about a third of the way up, tapering to a sharp tip.
+      const prof = Math.pow(Math.sin(Math.PI * Math.min(1, 0.18 + t * 0.86)), 0.8) * (1 - 0.55 * t);
+      const r = 0.085 * prof * (0.6 + 0.5 * rng());
+      const a = rng() * Math.PI * 2;
+      const col = pal[Math.floor(rng() * pal.length)];
+      const v = 0.82 + 0.34 * rng();
+      leaves.push({
+        pos: [Math.cos(a) * r, y, Math.sin(a) * r],
+        rad: (0.030 + 0.022 * prof) * (0.8 + 0.4 * rng()),
+        color: [col[0] * v, col[1] * v, col[2] * v],
+        seed: rng() * 100.0,
+      });
+    }
+  } else if (species === 5) {
+    // Species 5: Black poplar (Populus nigra) — tall and open, an uneven oval crown of upswept limbs over a pale stem
+    // (the rows along the Po plain's ditches and rivers; the Lombardy form came only in the 18th century).
+    const pal = [
+      [0.30, 0.42, 0.18],
+      [0.36, 0.47, 0.21],
+      [0.27, 0.38, 0.17],
+      [0.40, 0.50, 0.25],
+    ];
+    const bark = [0.36, 0.33, 0.28];
+    addBranch([0, -0.46, 0], [0.01, 0.36, 0], 0.034, 0.010, bark);
+    // Limbs all the way up the stem, short and upswept, so the crown is a tall uneven oval reaching low.
+    for (let i = 0; i < 11; i++) {
+      const t = i / 10;
+      const y = -0.30 + t * 0.62;
+      const a = i * 2.3 + (rng() - 0.5) * 0.6;
+      const lean = 0.55 - 0.25 * t;
+      const reach = (0.09 + 0.10 * Math.sin(Math.PI * (0.15 + 0.8 * t))) * (0.75 + 0.5 * rng());
+      growLimb([0.01, y, 0], norm([Math.cos(a) * lean, 1.0, Math.sin(a) * lean]), reach, 0.012, 2, 2, bark, true, pal);
+    }
+  } else if (species === 6) {
+    // Species 6: Olive — low and gnarled, two or three leaning stems from one stool, a loose wide crown of small
+    // silver grey-green leaves (the old trees of the Tuscan and southern hills, never clipped into a dome).
+    const pal = [
+      [0.36, 0.40, 0.30],
+      [0.42, 0.45, 0.34],
+      [0.31, 0.36, 0.26],
+      [0.47, 0.49, 0.38],
+    ];
+    const bark = [0.33, 0.30, 0.26];
+    for (let k = 0; k < 3; k++) {
+      const a = k * 2.2 + rng() * 0.6;
+      const top = [Math.cos(a) * 0.10, -0.18 + rng() * 0.05, Math.sin(a) * 0.10];
+      const mid = [Math.cos(a + 0.8) * 0.05, -0.32, Math.sin(a + 0.8) * 0.05];
+      addBranch([0, -0.46, 0], mid, 0.040, 0.032, bark);
+      addBranch(mid, top, 0.032, 0.024, bark);
+      growLimb(top, norm([Math.cos(a) * 0.9, 0.55, Math.sin(a) * 0.9]), 0.17, 0.02, 1, 2, bark, true, pal);
+      growLimb(top, norm([Math.cos(a + 1.2) * 0.6, 0.8, Math.sin(a + 1.2) * 0.6]), 0.15, 0.018, 1, 2, bark, true, pal);
+    }
+  } else if (species === 7) {
+    // Species 7: A pollard (white willow by the water, field maple or elm in the piantata) — a thick short stump cut
+    // back every few years, crowned by a round mop of straight young shoots.
+    const pal = [
+      [0.34, 0.43, 0.24],
+      [0.39, 0.47, 0.28],
+      [0.30, 0.39, 0.21],
+      [0.43, 0.50, 0.31],
+    ];
+    const bark = [0.28, 0.25, 0.20];
+    addBranch([0, -0.46, 0], [0.01, -0.24, 0.0], 0.064, 0.058, bark);
+    // Its head of shoots spreads wide and low from the cut, a mop wider than it is tall.
+    for (let i = 0; i < 26; i++) {
+      const a = rng() * Math.PI * 2;
+      const lean = 0.55 + 0.9 * rng();
+      const dir = norm([Math.cos(a) * lean, 1.0, Math.sin(a) * lean]);
+      growLimb([0.01, -0.24, 0], dir, 0.2 + 0.1 * rng(), 0.012, 2, 2, bark, true, pal);
+    }
+  } else if (species === 8) {
+    // Species 8: Scots pine (the north and east) / maritime pine (the Mediterranean shores) — a tall bare bole, its
+    // flat-topped irregular crown in a few dark clumps.
+    const pal = [
+      [0.14, 0.24, 0.15],
+      [0.18, 0.28, 0.17],
+      [0.12, 0.21, 0.14],
+      [0.21, 0.30, 0.18],
+    ];
+    const bark = [0.46, 0.30, 0.20];
+    addBranch([0, -0.46, 0], [0.02, 0.30, 0.01], 0.032, 0.012, bark);
+    // Its crown in uneven whorls from a third of the way up, widest below the top, the top rounded off.
+    for (let i = 0; i < 9; i++) {
+      const t = i / 8;
+      const y = -0.12 + t * 0.48;
+      const a = i * 2.4 + rng() * 0.8;
+      const reach = (0.10 + 0.15 * Math.sin(Math.PI * Math.min(1, 0.25 + t * 0.8))) * (0.7 + 0.5 * rng());
+      const end = [Math.cos(a) * reach, y + 0.04 * rng(), Math.sin(a) * reach];
+      addBranch([0.02, y - 0.03, 0.01], end, 0.012, 0.006, bark);
+      for (let k = 0; k < 7; k++) {
+        const col = pal[Math.floor(rng() * pal.length)];
+        const v = 0.82 + 0.34 * rng();
+        leaves.push({
+          pos: [end[0] * (0.5 + 0.6 * rng()) + (rng() - 0.5) * 0.08, end[1] + (rng() - 0.3) * 0.07, end[2] * (0.5 + 0.6 * rng()) + (rng() - 0.5) * 0.08],
+          rad: 0.042 + 0.028 * rng(),
+          color: [col[0] * v, col[1] * v, col[2] * v],
+          seed: rng() * 100.0,
+        });
+      }
+    }
+  } else if (species === 9) {
+    // Species 9: Birch — a slender white stem and a light, airy, narrow crown of small pale leaves.
+    const pal = [
+      [0.40, 0.50, 0.22],
+      [0.46, 0.55, 0.26],
+      [0.36, 0.46, 0.20],
+      [0.50, 0.57, 0.30],
+    ];
+    const bark = [0.80, 0.78, 0.72];
+    addBranch([0, -0.46, 0], [0.01, 0.30, 0.0], 0.026, 0.008, bark);
+    for (let i = 0; i < 7; i++) {
+      const a = rng() * Math.PI * 2;
+      const y = -0.16 + i * 0.065;
+      growLimb([0.01, y, 0], norm([Math.cos(a) * 0.7, 0.75, Math.sin(a) * 0.7]), 0.13 - i * 0.008, 0.010, 1, 2, bark, true, pal);
+    }
+    for (const lf of leaves) lf.rad *= 0.72;
+  } else if (species === 10) {
+    // Species 10: A walnut or an oak left standing in a field — a short trunk under a broad, low, round dome.
+    const pal = [
+      [0.28, 0.39, 0.15],
+      [0.34, 0.44, 0.18],
+      [0.24, 0.34, 0.14],
+      [0.38, 0.46, 0.20],
+    ];
+    addBranch([0, -0.46, 0], [0.0, -0.26, 0.0], 0.052, 0.044, barkOak);
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2 + (rng() - 0.5) * 0.4;
+      growLimb([0.0, -0.27, 0.0], norm([Math.cos(a), 0.42, Math.sin(a)]), 0.22, 0.03, 1, 2, barkOak, true, pal);
+    }
+    growLimb([0.0, -0.27, 0.0], [0, 1, 0], 0.18, 0.03, 1, 2, barkOak, true, pal);
+  } else {
+    // Species 11: A shrub (hawthorn, blackthorn, hazel, bramble) — a low irregular mound of dark leaves, no trunk.
+    const pal = [
+      [0.24, 0.32, 0.14],
+      [0.29, 0.37, 0.16],
+      [0.20, 0.28, 0.12],
+      [0.33, 0.40, 0.19],
+    ];
+    const bark = [0.24, 0.20, 0.16];
+    for (let i = 0; i < 9; i++) {
+      const a = rng() * Math.PI * 2;
+      const r = 0.05 + 0.12 * rng();
+      growLimb([Math.cos(a) * r * 0.3, -0.46, Math.sin(a) * r * 0.3], norm([Math.cos(a) * 0.8, 0.9, Math.sin(a) * 0.8]), 0.14 + 0.05 * rng(), 0.012, 1, 2, bark, true, pal);
+    }
+    for (const lf of leaves) {
+      lf.pos[1] = Math.min(lf.pos[1], -0.02 - 0.08 * rng());
+    }
   }
 
   // Compute crown bounding center & per-cluster interior ambient occlusion!
@@ -286,7 +460,7 @@ function buildTree(species) {
     lf.outDir = norm([rel[0], rel[1] + 0.18, rel[2]]);
   }
 
-  return { branches, leaves, center, evergreen: species >= 2 };
+  return { branches, leaves, center, evergreen: EVERGREEN.has(species) };
 }
 
 // Render one species from one hemi-octahedral view direction into a CELL x CELL buffer.
@@ -356,7 +530,7 @@ function renderCell(tree, viewDir, bareWinter) {
           nrmBuf[p4] = nrm[0];
           nrmBuf[p4 + 1] = nrm[1];
           nrmBuf[p4 + 2] = nrm[2];
-          nrmBuf[p4 + 3] = 0.42;
+          nrmBuf[p4 + 3] = BARK;
         }
       }
     }
@@ -503,14 +677,14 @@ function toByte(v) {
   return Math.round(clamp01(v) * 255);
 }
 
-const albedoOut = Buffer.alloc(ATLAS * ATLAS * 4);
-const normalOut = Buffer.alloc(ATLAS * ATLAS * 4);
-const winterOut = Buffer.alloc(ATLAS * ATLAS * 4);
+const albedoOut = Buffer.alloc(ATLAS_W * ATLAS_H * 4);
+const normalOut = Buffer.alloc(ATLAS_W * ATLAS_H * 4);
+const winterOut = Buffer.alloc(ATLAS_W * ATLAS_H * 4);
 
-for (let sp = 0; sp < 4; sp++) {
+for (let sp = 0; sp < SPECIES; sp++) {
   const tree = buildTree(sp);
-  const spX = (sp % 2) * SP_SIZE;
-  const spY = Math.floor(sp / 2) * SP_SIZE;
+  const spX = (sp % COLS) * SP_SIZE;
+  const spY = Math.floor(sp / COLS) * SP_SIZE;
 
   for (let gy = 0; gy < GRID; gy++) {
     for (let gx = 0; gx < GRID; gx++) {
@@ -527,7 +701,7 @@ for (let sp = 0; sp < 4; sp++) {
       for (let y = 0; y < CELL; y++) {
         for (let x = 0; x < CELL; x++) {
           const si = (y * CELL + x) * 4;
-          const di = ((oy + y) * ATLAS + (ox + x)) * 4;
+          const di = ((oy + y) * ATLAS_W + (ox + x)) * 4;
 
           albedoOut[di] = toByte(Math.pow(clamp01(summer.colBuf[si]), 1 / 2.2));
           albedoOut[di + 1] = toByte(Math.pow(clamp01(summer.colBuf[si + 1]), 1 / 2.2));
@@ -550,7 +724,7 @@ for (let sp = 0; sp < 4; sp++) {
   }
 }
 
-writePng(path.join(OUT_DIR, "trees_albedo.png"), ATLAS, ATLAS, albedoOut);
-writePng(path.join(OUT_DIR, "trees_normal.png"), ATLAS, ATLAS, normalOut);
-writePng(path.join(OUT_DIR, "trees_winter.png"), ATLAS, ATLAS, winterOut);
+writePng(path.join(OUT_DIR, "trees_albedo.png"), ATLAS_W, ATLAS_H, albedoOut);
+writePng(path.join(OUT_DIR, "trees_normal.png"), ATLAS_W, ATLAS_H, normalOut);
+writePng(path.join(OUT_DIR, "trees_winter.png"), ATLAS_W, ATLAS_H, winterOut);
 console.log("Wrote 3 hemi-octahedral tree impostor atlases into", OUT_DIR);

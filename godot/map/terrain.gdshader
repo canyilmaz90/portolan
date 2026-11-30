@@ -17,12 +17,13 @@ render_mode unshaded, world_vertex_coords, cull_disabled;
 
 // 255 x sqrt(metres / 6000).
 uniform sampler2D depth_map : filter_linear_mipmap, repeat_enable;
-// P-18 step 2 canopy textures (godot/map/art/forest, Candidate A & C ground canopy).
+// The woods' canopy seen from above (godot/map/art/forest, scripts/forest/build_canopy.mjs): its albedo with the
+// broadleaves' height in alpha; its normal (rg), the shade in its hollows (b) and the conifers' height (a).
 uniform sampler2D canopy_albedo : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D canopy_data : filter_linear_mipmap_anisotropic, repeat_enable;
-// Study mode gated strictly to FOREST_BOX (Florence/Fiesole/Mugello):
-// 0 = bare, 1 = Candidate A (canopy texture), 2 = Candidate B (cheap procedural), 3 = Candidate C (A + close-up 3D impostors).
-uniform int forest_trial = 0;
+// Where the trees stand up close (forest.gd, forest_place.gdshaderinc): the canopy under them is their shade.
+global uniform vec4 forest_near;
+global uniform float forest_fade;
 uniform float lat_top = 84.0;
 uniform vec3 rock_dark : source_color = vec3(0.33, 0.31, 0.28);
 uniform vec3 rock_light : source_color = vec3(0.58, 0.55, 0.5);
@@ -33,12 +34,11 @@ uniform vec3 coastal_water : source_color = vec3(0.32, 0.6, 0.58);
 uniform vec3 deep_water : source_color = vec3(0.05, 0.16, 0.28);
 
 varying vec2 map_xz;
+// The ground's height as raised (world units), for the canopy's texture laid along the slopes.
+varying float world_y;
 
 const vec3 SUN = vec3(-0.55, 0.68, -0.48);
-// Study region box (x_min, z_min, x_max, z_max in map pixels) around Florence, Fiesole, Mugello, and Vallombrosa.
-const vec4 FOREST_BOX = vec4(4328.0, 1524.0, 4380.0, 1564.0);
 const mat2 ROT37 = mat2(vec2(0.7986, 0.6018), vec2(-0.6018, 0.7986));
-const mat2 ROT61 = mat2(vec2(0.4848, 0.8746), vec2(-0.8746, 0.4848));
 
 void vertex() {
 	// A chunk's grid spacing in map pixels picks the heights' mip level, so far chunks don't alias.
@@ -47,6 +47,7 @@ void vertex() {
 	bool skirt = VERTEX.y < -0.5;
 	VERTEX.y = ground_height(VERTEX.xz, lod) - (skirt ? spacing * 2.0 : 0.0);
 	map_xz = VERTEX.xz;
+	world_y = VERTEX.y;
 }
 
 // 0 to 1 for a cell of a grid (integer coordinates, any size: an integer hash keeps far cells as random as near ones).
@@ -85,25 +86,6 @@ vec3 gullies(vec2 p, vec2 down) {
 		}
 	}
 	return sum / weights;
-}
-
-// Cheap loop-free multi-octave warped foliage heightfield (Candidate B, zero raymarching, zero Voronoi bubbles):
-// Three rotated noise_map octaves (macro crown masses, irregular bough clusters, fine leafy speckles) domain-warped
-// into organic overlapping foliage clumps with deep shadow pits. Returns vec3(height, crevice_ao, stand_variation).
-vec3 proc_canopy_sample(vec2 xz, float far_fade) {
-	vec4 n_warp = noise4(xz, 11.0);
-	vec2 wp = xz + (n_warp.rg - 0.5) * 0.045;
-	vec4 n_crown = noise4(ROT37 * wp, 22.0);
-	vec4 n_bough = noise4(ROT61 * (wp + (n_crown.ba - 0.5) * 0.022), 52.0);
-	vec4 n_leaf = noise4(xz, 118.0);
-	// Band-limit finest leaf speckle at far zoom so distant hills stay crisp and granular without shimmer.
-	float leaf_w = mix(0.24, 0.08, far_fade);
-	float raw_h = n_crown.r * 0.46 + n_bough.g * 0.34 + n_leaf.b * leaf_w + n_warp.b * 0.14;
-	float h = smoothstep(0.18, 0.86, raw_h);
-	// Deep shadowed crevices wherever macro crown and bough layers dip simultaneously.
-	float pit = smoothstep(0.14, 0.72, n_crown.r * 0.62 + n_bough.r * 0.38);
-	float ao = clamp(mix(0.14, 1.0, pit * (0.45 + 0.55 * h)), 0.12, 1.0);
-	return vec3(h, ao, n_crown.g * 0.6 + n_warp.a * 0.4);
 }
 
 void fragment() {
@@ -219,49 +201,83 @@ void fragment() {
 	vec3 land_color = base * light;
 	float snow_cover = snowy * 0.92;
 
-	// P-18 step 2 forest trial: gated strictly to the Florence/Fiesole/Mugello study box so the rest of the map stays bare.
-	if (forest_trial > 0 && map_xz.x > FOREST_BOX.x && map_xz.x < FOREST_BOX.z && map_xz.y > FOREST_BOX.y && map_xz.y < FOREST_BOX.w) {
-		vec2 in_lo = smoothstep(FOREST_BOX.xy, FOREST_BOX.xy + vec2(2.0), map_xz);
-		vec2 in_hi = 1.0 - smoothstep(FOREST_BOX.zw - vec2(2.0), FOREST_BOX.zw, map_xz);
-		float box_w = in_lo.x * in_lo.y * in_hi.x * in_hi.y * land;
-
-		// Smoothly domain-warped cover eliminates square texel steps at far zoom and straight cut edges up close.
-		vec2 cover_warp = (broad.rg - 0.5) * 0.24 + (fine.rg - 0.5) * 0.06;
-		vec4 cov_w = texture(cover, map_uv(map_xz + cover_warp));
+	// The woods (P-18): the canopy seen from above, everywhere the land cover has trees, from the world view in; up
+	// close the trees stand on it (forest.gd), and it is the shade between their crowns.
+	if (c.r > 0.005 && land > 0.001) {
+		// The cover warped a little, so its texels' squares never show and the woods' edges wander.
+		// Four lookups a map pixel apart, turned: their mean has rounded, wandering edges where one lookup's would
+		// show the land cover's squares (its data is coarser than its texels in places), seen from afar.
+		vec4 mid_noise = noise4(map_xz, 6.0);
+		vec2 cover_warp = (broad.rg - 0.5) * 0.4 + (mid_noise.rg - 0.5) * 0.5 + (fine.rg - 0.5) * 0.12;
+		vec2 cw = map_xz + cover_warp;
+		vec4 cov_w = 0.25 * (texture(cover, map_uv(cw + vec2(0.62, 0.21))) + texture(cover, map_uv(cw + vec2(-0.21, 0.62)))
+			+ texture(cover, map_uv(cw + vec2(-0.62, -0.21))) + texture(cover, map_uv(cw + vec2(0.21, -0.62))));
 		vec2 sun_xz = normalize(SUN.xz);
-		// Single directional cover sample toward the sun casts a soft forest-edge shadow onto adjacent meadows.
+		// The woods' edge casts its shade on the open land beside it, away from the sun.
 		float sun_cov = texture(cover, map_uv(map_xz + cover_warp + sun_xz * 0.13)).r;
 		float edge_cast = clamp((sun_cov - cov_w.r - 0.05) * 2.1, 0.0, 1.0) * smoothstep(0.08, 0.35, sun_cov);
-		land_color *= 1.0 - 0.34 * edge_cast * box_w;
+		land_color *= 1.0 - 0.34 * edge_cast * land;
 
-		if (cov_w.r > 0.06 && box_w > 0.001) {
+		if (cov_w.r > 0.06) {
 			float foliage = season_foliage();
 			vec3 leaf_mul = pow(clamp(season_leaf(), vec3(0.42), vec3(1.75)), vec3(1.9));
-			// Stand-level species patches: slow macro drift across hills (oak/chestnut vs beech vs conifer/holm oak).
+			// Stands of one kind or another drifting slowly over the hills (oak and chestnut, beech, conifers).
 			vec4 stand = noise4(map_xz, 0.48);
 			float conif = clamp(cov_w.g * 1.40 + (stand.r - 0.5) * 0.34, 0.0, 1.0);
 			float far_fade = smoothstep(0.04, 0.22, footprint);
 			float near_fade = 1.0 - smoothstep(0.008, 0.045, footprint);
+			// How much the trees stand here (forest.gd's fade with the camera's height and distance).
+			float trees_here = forest_fade * (1.0 - smoothstep(forest_near.z, forest_near.w, length(map_xz - forest_near.xy)))
+				* smoothstep(10.0, 20.0, 0.12 / max(footprint, 1e-5));
+
+			// On a steep slope the canopy laid straight down from above would be drawn out into streaks down it: there
+			// it is laid from the side as well (along the slope's face, x or z against the height), and the two blend
+			// as the slope steepens.
+			// (The raised relief's own slope, not the shading normal's: the relief is the heights smoothed, its slopes
+			// gentler than they are shaded.)
+			// Only up close, where a streak would show (four reads of the relief fewer from afar).
+			vec3 face = vec3(0.0, 1.0, 0.0);
+			if (footprint < 0.06) {
+				vec2 ge = vec2(0.5, 0.0);
+				vec2 grad = vec2(
+					ground_height(map_xz + ge.xy, lod) - ground_height(map_xz - ge.xy, lod),
+					ground_height(map_xz + ge.yx, lod) - ground_height(map_xz - ge.yx, lod)) / (2.0 * ge.x);
+				face = normalize(vec3(-grad.x, 1.0, -grad.y));
+			}
+			float side_w = smoothstep(0.85, 0.5, face.y) * (1.0 - smoothstep(0.03, 0.06, footprint));
+			vec2 side_xz = vec2(abs(face.x) > abs(face.z) ? map_xz.y : map_xz.x, -world_y);
+			vec2 canopy_xz = map_xz;
 
 			vec3 canopy_albedo_c = vec3(0.18, 0.24, 0.10);
 			float canopy_h = 0.5;
 			float canopy_ao = 0.7;
 			float canopy_sun = sun;
 
-			if (forest_trial == 1 || forest_trial == 3) {
-				// CANDIDATE A (and Candidate C's ground/far canopy):
-				// Dual rotated multi-scale canopy texture lookup + 1-step height parallax (zero extra texture fetches).
-				vec2 uv_a = map_xz / 1.12;
-				vec4 alb_a = texture(canopy_albedo, uv_a);
-				vec4 dat_a = texture(canopy_data, uv_a);
-
-				// Cheap 1-step parallax offset along view ray using tap A's height (gives real 3D tilt depth up close).
-				vec3 to_cam = normalize(CAMERA_POSITION_WORLD - vec3(map_xz.x, ground_height(map_xz, 0.0), map_xz.y));
-				vec2 par_off = -to_cam.xz / max(to_cam.y, 0.45) * (alb_a.a - 0.35) * 0.042 * near_fade;
-
-				vec2 uv_b = (ROT37 * (map_xz + par_off)) / 1.89 + vec2(0.37, 0.61);
-				vec4 alb_b = texture(canopy_albedo, uv_b);
-				vec4 dat_b = texture(canopy_data, uv_b);
+			{
+				// Two lookups of the canopy at two scales, one turned, with a step of parallax up close. Where the trees
+				// stand thick, only its shade shows between them: its blur, one lookup each, is enough.
+				bool under = trees_here > 0.97 && side_w < 0.05;
+				vec2 uv_a = canopy_xz / 1.12;
+				vec4 alb_a;
+				vec4 dat_a;
+				vec4 alb_b;
+				vec4 dat_b;
+				if (under) {
+					alb_a = textureLod(canopy_albedo, uv_a, 5.0);
+					dat_a = textureLod(canopy_data, uv_a, 5.0);
+					alb_b = alb_a;
+					dat_b = dat_a;
+					side_w = 0.0;
+				} else {
+					alb_a = texture(canopy_albedo, uv_a);
+					dat_a = texture(canopy_data, uv_a);
+					// Cheap 1-step parallax offset along the view ray from tap A's height (some depth when tilted).
+					vec3 to_cam = normalize(CAMERA_POSITION_WORLD - vec3(map_xz.x, world_y, map_xz.y));
+					vec2 par_off = -to_cam.xz / max(to_cam.y, 0.45) * (alb_a.a - 0.35) * 0.042 * near_fade;
+					vec2 uv_b = (ROT37 * (canopy_xz + par_off)) / 1.89 + vec2(0.37, 0.61);
+					alb_b = texture(canopy_albedo, uv_b);
+					dat_b = texture(canopy_data, uv_b);
+				}
 
 				// Noise-driven anti-tiling blend so zero repeating pattern ever appears at any zoom.
 				float tile_w = smoothstep(0.24, 0.76, broad.r * 0.65 + stand.g * 0.35);
@@ -269,12 +285,22 @@ void fragment() {
 				float bh = mix(alb_a.a, alb_b.a, tile_w);
 				float ch = mix(dat_a.a, dat_b.a, tile_w);
 				float bao = mix(dat_a.b, dat_b.b, tile_w);
+				vec2 side_n = vec2(0.0);
+				if (side_w > 0.0) {
+					vec4 alb_s = texture(canopy_albedo, side_xz / 1.12);
+					vec4 dat_s = texture(canopy_data, side_xz / 1.12);
+					raw_alb = mix(raw_alb, alb_s.rgb, side_w);
+					bh = mix(bh, alb_s.a, side_w);
+					ch = mix(ch, dat_s.a, side_w);
+					bao = mix(bao, dat_s.b, side_w);
+					side_n = dat_s.rg * 2.0 - 1.0;
+				}
 
 				// Rotate tap B's tangent normal back into map space before blending with tap A's normal.
 				vec2 n_a = dat_a.rg * 2.0 - 1.0;
 				vec2 n_b_rot = dat_b.rg * 2.0 - 1.0;
 				vec2 n_b = transpose(ROT37) * n_b_rot;
-				vec2 cn_xy = mix(n_a, n_b, tile_w);
+				vec2 cn_xy = mix(mix(n_a, n_b, tile_w), side_n, side_w);
 
 				// Conifer stands use the sharper starry conifer heightfield & deeper crevice contrast.
 				canopy_h = mix(bh, ch, conif * 0.74);
@@ -292,51 +318,37 @@ void fragment() {
 				// In winter, bare broadleaf canopy shifts toward rich dark russet-grey twig lace over leaf litter.
 				vec3 bare_wood = mix(vec3(0.06, 0.05, 0.04), vec3(0.15, 0.12, 0.09), canopy_h) * (0.85 + 0.3 * fine.r);
 				broad_col = mix(bare_wood, broad_col, smoothstep(0.05, 0.45, foliage));
-				vec3 conif_col = mix(vec3(0.025, 0.055, 0.038), vec3(0.085, 0.145, 0.092), ch) * (0.85 + 0.30 * stand.b);
+				vec3 conif_col = mix(vec3(0.034, 0.072, 0.05), vec3(0.11, 0.18, 0.115), ch) * (0.85 + 0.30 * stand.b);
 				canopy_albedo_c = mix(broad_col, conif_col, conif);
 				// Large-scale stand mosaic (warm chestnut/oak ridges vs deeper cool beech & holm oak pockets).
 				canopy_albedo_c *= mix(vec3(0.82, 0.94, 0.82), vec3(1.16, 1.02, 0.82), stand.g) * (0.84 + 0.30 * broad.b);
-			} else {
-				// CANDIDATE B: Cheap loop-free multi-octave warped leafy fBM canopy (zero new textures, zero Voronoi bubbles).
-				vec3 pc = proc_canopy_sample(map_xz, far_fade);
-				canopy_h = pc.x;
-				canopy_ao = pow(pc.y, 1.35);
-
-				// Single directional offset sample toward NW sun gives crisp one-sided crown lighting & crevice shade.
-				float eps = max(0.014, footprint * 0.75);
-				vec3 pc_sun = proc_canopy_sample(map_xz + sun_xz * eps, far_fade);
-				float slope_lit = clamp(0.50 + (canopy_h - pc_sun.x) * 3.8 + (canopy_h - 0.48) * 0.55, 0.0, 1.0);
-				canopy_sun = clamp(sun * 0.58 + slope_lit * 0.56 - 0.10, 0.0, 1.0);
-
-				// Deep natural European woodland species palette matching Candidate A's tonal range.
-				vec3 oak = vec3(0.10, 0.15, 0.055);
-				vec3 beech = vec3(0.075, 0.135, 0.048);
-				vec3 chestnut = vec3(0.135, 0.165, 0.062);
-				vec3 broad_col = mix(mix(beech, oak, pc.z), chestnut, smoothstep(0.45, 0.85, stand.g)) * leaf_mul;
-				vec3 bare_wood = mix(vec3(0.06, 0.05, 0.04), vec3(0.15, 0.12, 0.09), canopy_h);
-				broad_col = mix(bare_wood, broad_col, smoothstep(0.05, 0.45, foliage));
-				vec3 conif_col = mix(vec3(0.025, 0.055, 0.038), vec3(0.085, 0.145, 0.090), canopy_h);
-				canopy_albedo_c = mix(broad_col, conif_col, conif);
-				canopy_albedo_c *= mix(vec3(0.84, 0.94, 0.84), vec3(1.14, 1.02, 0.84), stand.b) * (0.86 + 0.28 * broad.b);
 			}
 
 			// Organic ragged forest edge: canopy breaks into uneven bough lobes and scrubby ecotone against open fields.
 			float edge_break = 0.15 * (broad.a - 0.5) + 0.14 * (canopy_h - 0.44) + 0.06 * (fine.a - 0.5);
 			float crop_push = smoothstep(0.22, 0.62, cov_w.b) * 0.22;
 			float eff_cov = cov_w.r - crop_push + edge_break;
-			float forest_mask = smoothstep(0.18, 0.48, eff_cov) * box_w;
-			float scrub_mask = smoothstep(0.08, 0.24, eff_cov) * (1.0 - forest_mask) * box_w;
+			float forest_mask = smoothstep(0.18, 0.48, eff_cov) * land;
+			// Where the trees stand, their shade lies where they stand thick, as the trees' own lattice has the wood
+			// (forest_place.gdshaderinc): an open wood's ground is its grass between them.
+			if (trees_here > 0.0) {
+				vec4 clump = textureLod(noise_map, map_xz * 2.2 / NOISE_PX, 0.0);
+				vec4 cov_l = texture(cover, map_uv(map_xz + (clump.rg - 0.5) * 0.18));
+				float eff_l = cov_l.r - smoothstep(0.22, 0.62, cov_l.b) * 0.22 + (clump.b - 0.5) * 0.2;
+				float wood_l = smoothstep(0.2, 0.46, eff_l);
+				forest_mask = mix(forest_mask, wood_l * land, trees_here);
+			}
+			float scrub_mask = smoothstep(0.08, 0.24, eff_cov) * (1.0 - forest_mask) * land;
 
 			// Warm NW sunlight + cool shaded crevices + terrain valley occlusion.
 			vec3 sun_tint = mix(vec3(0.70, 0.80, 0.94), vec3(1.08, 0.99, 0.86), canopy_sun);
 			float c_light = (0.20 + 0.92 * canopy_sun) * mix(0.22, 1.15, canopy_ao) * occlusion;
 			vec3 forest_col = canopy_albedo_c * sun_tint * c_light;
 
-			// In Candidate C up close, deepen the shaded forest floor slightly so standing 3D tree impostors pop naturally.
-			if (forest_trial == 3) {
-				float c_close = 1.0 - smoothstep(0.008, 0.025, footprint);
-				forest_col *= mix(1.0, 0.72, c_close);
-			}
+			// Where the trees stand, the canopy is the shade between their crowns: darker, its finest grain gone.
+			// (Less on a steep slope, which the trees cover less of as the camera sees it: there the canopy's own
+			// crowns fill in between theirs.)
+			forest_col *= mix(1.0, 0.32, trees_here * (1.0 - 0.7 * side_w));
 
 			// Scrub ecotone: mottled dark heather/bramble/bush tufts transitioning gently into open meadows.
 			vec3 scrub_col = mix(base * light * 0.82, forest_col * 0.96, 0.55 * smoothstep(0.22, 0.72, canopy_h));

@@ -31,14 +31,13 @@ const TAP_SLOP := 20.0
 ## Whether the pointer over the map shows the county's name and holder: off for now (the user's call, 15 November),
 ## while the towns are being looked at.
 const MAP_TIPS := false
-const ForestImpostors := preload("res://map/forest_impostors.gd")
 
 @onready var map: WorldMap = $Map
 @onready var terrain: Terrain = $Terrain
 @onready var names: Names = $Names
 var settlements := Settlements.new()
-var forest_impostors := ForestImpostors.new()
-var forest_trial := 3
+## The trees up close (forest.gd): the woods and the open land's, and those the towns place.
+var forest := Forest.new()
 var resource_icons := ResourceIcons.new()
 var army_figures := ArmyFigures.new()
 @onready var cam: MapCamera = $Camera
@@ -119,15 +118,9 @@ func _ready() -> void:
 	var terrain_start := Time.get_ticks_msec()
 	terrain.load_terrain(Vector2(map.width, map.height), map.lat_top)
 	terrain_ms = Time.get_ticks_msec() - terrain_start
-	forest_trial = _parse_forest_trial(args)
-	terrain.set_forest_trial(forest_trial)
 	map.set_ground(terrain)
-	if forest_trial == 3:
-		forest_impostors.setup(terrain, Vector2(map.width, map.height), map.lat_top)
-		forest_impostors.set_enabled(true)
-	else:
-		forest_impostors.set_enabled(false)
-	add_child(forest_impostors)
+	forest.setup(terrain, Vector2(map.width, map.height), map.lat_top, cam)
+	add_child(forest)
 	cam.heights = terrain.relief
 	cam.map_size = Vector2(map.width, map.height)
 	cam.look_at_map(map.project(18.0, 46.0), 1800.0)
@@ -141,8 +134,12 @@ func _ready() -> void:
 	for seat in sim.seats().seat:
 		towns.append(map.project(seat.x, seat.y))
 	map.build_rivers(terrain.heights, towns)
+	forest.share_rivers(map.river_material())
+	for river in map.river_instances:
+		forest.add_mask(river, Forest.Mask.RIVER)
 	Banners.setup(sim.flags())
 	var settlements_start := Time.get_ticks_msec()
+	settlements.forest = forest
 	settlements.build(map, sim, terrain)
 	add_child(settlements)
 	print("settlements: %d models placed in %d ms" % [settlements.houses, Time.get_ticks_msec() - settlements_start])
@@ -758,8 +755,9 @@ func _update_view() -> void:
 	var scale := 0.0 if flat else terrain.relief_scale
 	terrain.visible = not flat
 	terrain.set_height_scale(scale)
-	forest_impostors.set_height_scale(scale)
-	forest_impostors.update_camera(cam.height, not flat)
+	forest.set_height_scale(scale)
+	var ahead := -cam.global_transform.basis.z
+	forest.update(cam.focus, cam.height, cam.position.y - cam.height, Vector2(ahead.x, ahead.z), not flat)
 	names.set_view(cam.height, scale)
 	settlements.set_view(cam.height, scale, flat)
 	settlements.follow(cam.focus, cam.height)
@@ -1018,17 +1016,16 @@ func _bench(dir: String, views_only: bool) -> void:
 		["sahara", map.project(22.0, 21.0), 1600.0],
 		["aral", map.project(60.0, 44.0), 900.0],
 		["italy", map.project(12.0, 43.5), 450.0],
-		# P-18 step 2 forest trial study site (Florence / Fiesole / Mugello hills & valley, one place at every zoom).
+		# The woods (P-18): Florence, Fiesole and the Mugello at every zoom, turned and tilted; an Alpine valley low; the
+		# Black Forest (woods outside Italy).
 		["forest-far", map.project(11.30, 43.86), 46.0, 0.0, 52.0],
 		["forest-mid", map.project(11.30, 43.82), 10.5, 0.0, 46.0],
 		["forest-close", map.project(11.345, 43.840), 2.6, 25.0, 42.0],
 		["forest-tilt", map.project(11.345, 43.835), 1.5, -55.0, MapCamera.MIN_PITCH],
+		["forest-turned", map.project(11.40, 43.95), 4.0, 150.0, MapCamera.MIN_PITCH],
+		["alps-low", map.project(11.12, 46.1), 3.0, 60.0, MapCamera.MIN_PITCH],
+		["black-forest", map.project(8.2, 48.0), 4.0, 0.0, 45.0],
 	]
-	if OS.get_environment("PORTOLAN_GPU_BENCH") == "1":
-		Engine.max_fps = 0
-		await _gpu_forest_bench(dir)
-		get_tree().quit()
-		return
 	var bursa := 0
 	for c in map.counties.size():
 		if map.counties[c].id == "bursa":
@@ -1213,74 +1210,12 @@ func _towns_built() -> void:
 		await get_tree().process_frame
 
 
-## Parses P-18 step 2 forest candidate from --forest <0|bare|a|b|c> or PORTOLAN_FOREST env var.
-func _parse_forest_trial(args: PackedStringArray) -> int:
-	var raw := OS.get_environment("PORTOLAN_FOREST").strip_edges().to_lower()
-	if args.has("--forest"):
-		var idx := args.find("--forest")
-		if idx + 1 < args.size():
-			raw = args[idx + 1].strip_edges().to_lower()
-	match raw:
-		"0", "bare", "none", "off":
-			return 0
-		"1", "a", "tex", "texture":
-			return 1
-		"2", "b", "proc", "procedural":
-			return 2
-		"3", "c", "impostor", "impostors", "hybrid":
-			return 3
-		_:
-			return forest_trial
-
-
-## Measures uncapped GPU and frame median times at the P-18 study views (and global sanity views) in terrain mode.
-func _gpu_forest_bench(dir: String) -> void:
-	var rid := get_viewport().get_viewport_rid()
-	_set_mode(WorldMap.Mode.TERRAIN)
-	var study := [
-		["forest-far", map.project(11.30, 43.86), 46.0, 0.0, 52.0],
-		["forest-mid", map.project(11.30, 43.82), 10.5, 0.0, 46.0],
-		["forest-close", map.project(11.345, 43.840), 2.6, 25.0, 42.0],
-		["forest-tilt", map.project(11.345, 43.835), 1.5, -55.0, MapCamera.MIN_PITCH],
-		["genoa", map.project(8.95, 44.43), 4.0, 0.0, MapCamera.NEAR_PITCH],
-		["europe", map.project(16.0, 47.0), 1500.0, 0.0, MapCamera.NEAR_PITCH],
-	]
-	var lines := PackedStringArray()
-	lines.append("GPU_BENCH trial=%d trees=%d adapter=%s res=%dx%d" % [
-		forest_trial, forest_impostors.total_trees, RenderingServer.get_video_adapter_name(),
-		get_window().size.x, get_window().size.y])
-	for view in study:
-		cam.yaw = deg_to_rad(view[3])
-		cam.near_pitch = view[4]
-		cam.look_at_map(view[1], view[2])
-		await _towns_built()
-		for i in 15:
-			await get_tree().process_frame
-		var gpu_samples := PackedFloat32Array()
-		var frame_samples := PackedFloat32Array()
-		var prev_us := Time.get_ticks_usec()
-		for i in 80:
-			await get_tree().process_frame
-			var now_us := Time.get_ticks_usec()
-			frame_samples.append((now_us - prev_us) / 1000.0)
-			prev_us = now_us
-			gpu_samples.append(RenderingServer.viewport_get_measured_render_time_gpu(rid))
-		gpu_samples.sort()
-		frame_samples.sort()
-		var line := "BENCH %s: GPU median %.2f ms (p90 %.2f) | frame median %.2f ms" % [
-			view[0], gpu_samples[gpu_samples.size() / 2], gpu_samples[int(gpu_samples.size() * 0.9)],
-			frame_samples[frame_samples.size() / 2]]
-		print(line)
-		lines.append(line)
-	var f := FileAccess.open(dir.path_join("gpu.txt"), FileAccess.WRITE)
-	if f:
-		f.store_string("\n".join(lines) + "\n")
-		f.close()
-
-
 ## Prints the GPU's time in each mode, over Europe from afar, over the Alps up close and over the port city on trial.
 func _gpu_by_mode() -> void:
 	var rid := get_viewport().get_viewport_rid()
+	# Uncapped, so the GPU's clocks stay up and its time is its work's, not its idling's.
+	Engine.max_fps = 0
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	for view in [["europe", map.project(16.0, 47.0), 1500.0], ["alps", map.project(9.5, 46.3), 110.0], ["genoa", map.project(8.95, 44.43), 4.0], ["milan", map.project(9.19, 45.46), 5.0]]:
 		cam.look_at_map(view[1], view[2])
 		for m in WorldMap.Mode.values():
@@ -1289,12 +1224,30 @@ func _gpu_by_mode() -> void:
 			for i in 10:
 				await get_tree().process_frame
 			var samples := PackedFloat32Array()
-			for i in 60:
+			for i in 120:
 				await get_tree().process_frame
 				samples.append(RenderingServer.viewport_get_measured_render_time_gpu(rid))
 			samples.sort()
 			print("BENCH %s, %s mode: GPU median %.2f ms" % [view[0], WorldMap.Mode.keys()[m].to_lower(), samples[samples.size() / 2]])
 	_set_mode(WorldMap.Mode.TERRAIN)
+	# The woods up close, in the terrain mode (P-18): mid, close, low and tilted, turned, in the Alps and the Black Forest.
+	for view in [["forest-mid", map.project(11.30, 43.82), 10.5, 0.0, 46.0], ["forest-close", map.project(11.345, 43.840), 2.6, 25.0, 42.0],
+			["forest-tilt", map.project(11.345, 43.835), 1.5, -55.0, MapCamera.MIN_PITCH], ["forest-turned", map.project(11.40, 43.95), 4.0, 150.0, MapCamera.MIN_PITCH],
+			["alps-low", map.project(11.12, 46.1), 3.0, 60.0, MapCamera.MIN_PITCH], ["black-forest", map.project(8.2, 48.0), 4.0, 0.0, 45.0]]:
+		cam.yaw = deg_to_rad(view[3])
+		cam.near_pitch = view[4]
+		cam.look_at_map(view[1], view[2])
+		await _towns_built()
+		for i in 60:
+			await get_tree().process_frame
+		var samples := PackedFloat32Array()
+		for i in 300:
+			await get_tree().process_frame
+			samples.append(RenderingServer.viewport_get_measured_render_time_gpu(rid))
+		samples.sort()
+		print("BENCH %s, terrain mode: GPU median %.2f ms, p25 %.2f" % [view[0], samples[samples.size() / 2], samples[samples.size() / 4]])
+	cam.yaw = 0.0
+	cam.near_pitch = MapCamera.NEAR_PITCH
 
 
 func _shoot(dir: String, name: String) -> void:

@@ -64,3 +64,23 @@ town_flats_rect={
 "type": "vec4",
 "value": Vector4(-100, -100, 1, 1)
 }
+forest_mask={
+"type": "sampler2D",
+"value": ""
+}
+forest_mask_rect={
+"type": "vec4",
+"value": Vector4(-100, -100, 1, 1)
+}
+forest_near={
+"type": "vec4",
+"value": Vector4(-1000, -1000, 0, 1)
+}
+forest_fade={
+"type": "float",
+"value": 0.0
+}
+forest_ground={
+"type": "float",
+"value": 0.0
+}

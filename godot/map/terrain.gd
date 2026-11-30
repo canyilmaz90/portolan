@@ -104,9 +104,8 @@ func load_terrain(map_size: Vector2, lat_top: float) -> void:
 	material.set_shader_parameter("cover", load(DATA + "cover.webp"))
 	material.set_shader_parameter("meadow", _grain("grass"))
 	material.set_shader_parameter("soil", _grain("earth"))
-	material.set_shader_parameter("canopy_albedo", _forest_tex("canopy_albedo.png"))
-	material.set_shader_parameter("canopy_data", _forest_tex("canopy_data.png"))
-	material.set_shader_parameter("forest_trial", 0)
+	material.set_shader_parameter("canopy_albedo", Forest._texture("canopy_albedo.png"))
+	material.set_shader_parameter("canopy_data", Forest._texture("canopy_data.png"))
 	depth_texture = load(DATA + "depth.webp")
 	material.set_shader_parameter("depth_map", depth_texture)
 	material.set_shader_parameter("map_size", map_size)
@@ -141,11 +140,6 @@ func share_coast(m: ShaderMaterial) -> void:
 ## Sets how high the ground stands (world units a metre) for every shader that uses terrain.gdshaderinc.
 func set_height_scale(scale: float) -> void:
 	material.set_shader_parameter("height_scale", scale)
-
-
-## Sets the P-18 step 2 forest study candidate (0 = bare, 1 = A texture, 2 = B procedural, 3 = C hybrid impostors).
-func set_forest_trial(trial: int) -> void:
-	material.set_shader_parameter("forest_trial", trial)
 
 
 ## Picks the chunks that cover `region` (map pixels, x may run past the map's edges) for a camera at `eye`.
@@ -216,23 +210,6 @@ func _grid() -> ArrayMesh:
 ## A city surface's photograph (godot/map/art/city) as a texture with its mipmaps, for the ground's grain up close.
 func _grain(surface: String) -> ImageTexture:
 	var image: Image = load("res://map/art/city/%s.jpg" % surface).get_image()
-	if image.is_compressed():
-		image.decompress()
-	image.convert(Image.FORMAT_RGBA8)
-	image.generate_mipmaps()
-	return ImageTexture.create_from_image(image)
-
-
-## A P-18 forest canopy texture (godot/map/art/forest) with mipmaps, loaded safely with or without .import files.
-func _forest_tex(filename: String) -> ImageTexture:
-	var res_path := "res://map/art/forest/" + filename
-	var image: Image
-	if ResourceLoader.exists(res_path):
-		var res := load(res_path)
-		if res is Texture2D:
-			image = res.get_image()
-	if image == null:
-		image = Image.load_from_file(ProjectSettings.globalize_path(res_path))
 	if image.is_compressed():
 		image.decompress()
 	image.convert(Image.FORMAT_RGBA8)

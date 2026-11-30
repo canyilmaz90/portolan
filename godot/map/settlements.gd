@@ -115,6 +115,8 @@ var _flats_wait := 0.0
 ## The relief the towns stand on (`_on_ground`).
 var _terrain: Terrain
 var _chart := false
+## The trees (forest.gd): kept off what the towns and houses cover; the towns' own trees drawn with them.
+var forest: Forest
 
 
 func build(map: WorldMap, sim: SimHost, terrain: Terrain) -> void:
@@ -183,6 +185,8 @@ func build(map: WorldMap, sim: SimHost, terrain: Terrain) -> void:
 			instance.custom_aabb = AABB(aabb.position - Vector3(0, 10, 0), aabb.size + Vector3(0, 60, 0))
 			add_child(instance)
 			houses += list.size()
+			if forest:
+				forest.add_mask(instance, Forest.Mask.HOUSES)
 
 
 ## A county's houses (and walls) into `block`: `n` houses in a golden-angle spiral, kept on its land.
@@ -358,10 +362,12 @@ func _process(delta: float) -> void:
 				var net := _add_mesh(done.ground, city_materials[3], self, 0.0, 0)
 				if net:
 					_net_meshes.append(net)
+					_keep_trees_off(net, Forest.Mask.WAYS)
 				for inner: Dictionary in done.inner:
 					var mesh := _add_mesh(inner.ground, city_materials[3], self, 0.0, 0)
 					if mesh:
 						_net_meshes.append(mesh)
+						_keep_trees_off(mesh, Forest.Mask.WAYS)
 						_inner_roads[inner.seat] = mesh
 						_inner_shown(inner.seat)
 				_roads_laid = true
@@ -379,9 +385,18 @@ func _process(delta: float) -> void:
 					var standing := _add_mesh(done.standing, city_materials[0], node, TOWN_SEEN_TO, done.style)
 					if standing:
 						_shade(standing.mesh, node)
-					_add_mesh(done.ground, city_materials[2], node, GROUND_SEEN_TO, done.style)
-					_add_mesh(done.roads, city_materials[3], node, GROUND_SEEN_TO, done.style)
+						_keep_trees_off(standing, Forest.Mask.SOLID)
+					_keep_trees_off(_add_mesh(done.ground, city_materials[2], node, GROUND_SEEN_TO, done.style), Forest.Mask.GROUND)
+					_keep_trees_off(_add_mesh(done.roads, city_materials[3], node, GROUND_SEEN_TO, done.style), Forest.Mask.WAYS)
+					if forest:
+						forest.add_placed(node, done.trees)
 				_inner_shown(i)
+
+
+## No tree of the woods on what `mesh` covers (forest.gd's mask), if there is one.
+func _keep_trees_off(mesh: MeshInstance3D, kind: Forest.Mask) -> void:
+	if mesh and forest:
+		forest.add_mask(mesh, kind)
 
 
 ## The shadow on the ground of what a mesh holds, and the darker skirt round its feet where it meets the ground.

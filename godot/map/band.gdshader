@@ -30,6 +30,12 @@ stencil_mode read, compare_not_equal, 2;
 #include "res://map/terrain.gdshaderinc"
 #include "res://map/coast.gdshaderinc"
 
+// The land's share under trees (land_color.gdshaderinc's cover) and where the trees stand up close (forest.gd): a band
+// under a closed wood would show only in specks between the crowns, so there it gives way to the trees (P-18).
+uniform sampler2D cover : filter_linear_mipmap, repeat_enable;
+global uniform vec4 forest_near;
+global uniform float forest_fade;
+
 uniform vec3 border_color : source_color = vec3(0.16, 0.12, 0.09);
 uniform vec3 gold : source_color = vec3(0.95, 0.66, 0.2);
 uniform vec3 light : source_color = vec3(1.0, 0.96, 0.86);
@@ -284,6 +290,11 @@ void fragment() {
 		} else {
 			band.a *= mix(overlay, rim_overlay, on_rim);
 		}
+	}
+	// Under the woods up close, the trees.
+	if (map_mode == MODE_TERRAIN && forest_fade > 0.0) {
+		float trees = forest_fade * (1.0 - smoothstep(forest_near.z, forest_near.w, length(here - forest_near.xy)));
+		band.a *= 1.0 - trees * smoothstep(0.3, 0.55, texture(cover, map_uv(here)).r);
 	}
 	// On the land only, where a border meets the water.
 	float shore = coast_dist(here, map_size, map_px);
