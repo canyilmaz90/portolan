@@ -6,14 +6,18 @@
 //! - **The start of 1490** (`start`): every nation knows its own counties and every county within a few links of
 //!   them, plus the regions of its sphere, as the content says (`data/content/knowledge.json`): Christendom, the
 //!   Islamic world, the Indian Ocean, East Asia, Mesoamerica, the Andes and the rest. The sim has no sea zones yet
-//!   (seas are M9), so knowledge is of counties only; the hook for sea zones is the same bitset widened over sea-zone
-//!   ids when they exist.
+//!   (seas are M9), so knowledge is of counties only; the hook for sea zones is below.
 //! - **Growth** is incremental, on the events that cause it, never by scanning every county each tick:
 //!   - an army of the nation learns the county it enters and its neighbours (`on_army_at`, from `military::march`);
 //!   - a county the nation comes to hold learns that county and its neighbours (`on_hold`, from conquests);
 //!   - nations at war or allied learn each other's capital and the counties next to the war (`on_war`);
 //!   - knowledge also spreads slowly along the land's links, one link each year (`spread`).
-//!   The AI plays by the same rule: it may only pick counties its nation knows (ai.rs).
+//!
+//! The AI plays by the same rule: it may only pick counties its nation knows (ai.rs).
+//!
+//! **Sea zones (M9) do not exist in the sim yet.** When they do, give `Knowledge` a second bitset over sea-zone ids,
+//! learn a sea zone beside the county an exploring fleet enters (`on_fleet_at`, the same shape as `on_army_at`), and
+//! let the bridge's `knowledge` carry both arrays. Nothing else in this module assumes the world is land-only.
 
 use crate::content::Content;
 use crate::ids::{CountyId, NationId};
@@ -149,7 +153,7 @@ fn borders_known(content: &Content, state: &State, learner: NationId, county: Co
 
 /// Knowledge also spreads by contact and trade along the land's links: each nation learns the counties one link past
 /// what it already knows. Run once a year, so it stays slow and cheap.
-pub fn spread(content: &Content, state: &mut State) {
+pub fn spread(content: &Content, state: &mut State, _events: &mut Vec<crate::event::Event>) {
     for i in 0..state.nations.len() {
         let learn = frontier(content, &state.knowledge[i]);
         let k = &mut state.knowledge[i];
@@ -254,6 +258,36 @@ mod tests {
     }
 
     #[test]
+    fn what_a_nation_has_learned_survives_a_save_and_load() {
+        use std::sync::Arc;
+
+        use crate::command::Command;
+        use crate::session::Session;
+
+        let world = Arc::new(tiny());
+        let alba = tiny_id::nation(&world, "alba");
+        let mut session = Session::new_game(Arc::clone(&world), 1);
+        // Take every county, so its holder learns them all.
+        session.submit(alba, Command::DebugConquer { count: 8 }).unwrap();
+        session.advance(&mut Vec::new());
+        let before = session.state().knowledge.clone();
+        assert_eq!(before[alba.index()].count(), 8, "conquest taught it the world");
+        let loaded = Session::load(world, &session.save()).unwrap();
+        assert_eq!(loaded.state().knowledge, before);
+    }
+
+    #[test]
+    fn an_alliance_reveals_the_other_side_as_a_war_does() {
+        let world = tiny();
+        let content = &world.content;
+        let mut state = State::start(content, 1);
+        let (alba, brem) = (tiny_id::nation(&world, "alba"), tiny_id::nation(&world, "brem"));
+        let c = |id| tiny_id::county(&world, id);
+        crate::war::ally(content, &mut state, alba, brem, &mut Vec::new());
+        assert!(knows(&state, alba, c("brem-1")), "the ally's capital is learned");
+    }
+
+    #[test]
     fn knowledge_spreads_one_link_a_year_and_never_shrinks() {
         let world = tiny();
         let content = &world.content;
@@ -261,11 +295,12 @@ mod tests {
         let alba = tiny_id::nation(&world, "alba");
         let c = |id| tiny_id::county(&world, id);
         assert!(!knows(&state, alba, c("wild-1")));
-        spread(content, &mut state);
+        let mut events = Vec::new();
+        spread(content, &mut state, &mut events);
         assert!(knows(&state, alba, c("wild-1")));
         let known = state.knowledge[alba.index()].count();
         let version = state.knowledge[alba.index()].version;
-        spread(content, &mut state);
+        spread(content, &mut state, &mut events);
         assert_eq!(state.knowledge[alba.index()].count(), known, "no county within one more link");
         assert_eq!(state.knowledge[alba.index()].version, version, "learning nothing keeps the version");
     }

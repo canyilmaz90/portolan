@@ -179,9 +179,19 @@ fn parse(files: &Files) -> Result<Parsed, Vec<String>> {
             Some(religions),
             Some(cultures),
             Some(knowledge),
-        ) if problems.is_empty() => {
-            Ok(Parsed { rules, resources, buildings, units, armies, nations, provinces, links, religions, cultures, knowledge })
-        }
+        ) if problems.is_empty() => Ok(Parsed {
+            rules,
+            resources,
+            buildings,
+            units,
+            armies,
+            nations,
+            provinces,
+            links,
+            religions,
+            cultures,
+            knowledge,
+        }),
         _ => Err(problems),
     }
 }
@@ -505,7 +515,7 @@ fn check(c: &Parsed, problems: &mut Vec<String>) {
         if !nations.contains(nation) {
             problems.push(format!("knowledge: unknown nation \"{nation}\""));
         }
-        if !sphere_ids.contains(sphere) {
+        if !sphere_ids.contains(sphere.as_str()) {
             problems.push(format!("knowledge: nation \"{nation}\" names unknown sphere \"{sphere}\""));
         }
     }
@@ -672,11 +682,11 @@ fn build(c: &Parsed) -> sim::Content {
     let nation_counties: Vec<Vec<CountyId>> = {
         let mut out: Vec<Vec<CountyId>> = vec![Vec::new(); nation_ix.len()];
         for province in &c.provinces {
-            if let Some(holder) = &province.holder {
-                if let Some(&h) = nation_ix.get(holder.as_str()) {
-                    for county in &province.counties {
-                        out[h].push(county(&county.id));
-                    }
+            if let Some(holder) = &province.holder
+                && let Some(&h) = nation_ix.get(holder.as_str())
+            {
+                for part in &province.counties {
+                    out[h].push(county(&part.id));
                 }
             }
         }
@@ -987,10 +997,7 @@ mod tests {
                     r##"[{"id": "faith", "name": "Faith", "group": "Faiths", "icon": "church", "color": "#c9a227"}]"##,
                 ),
             ),
-            (
-                "cultures.json".into(),
-                file(r#"[{"id": "folk", "name": "Folk", "group": "Folks"}]"#),
-            ),
+            ("cultures.json".into(), file(r#"[{"id": "folk", "name": "Folk", "group": "Folks"}]"#)),
             (
                 "knowledge.json".into(),
                 file(

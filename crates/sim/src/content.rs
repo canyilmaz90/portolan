@@ -366,7 +366,7 @@ pub struct Landmark {
 }
 
 /// What each nation knew on 1 January 1490, by sphere (knowledge.rs). The sim has no sea zones yet (seas are M9), so
-/// knowledge is of counties only; sea-zone knowledge will join the same sets when they exist.
+/// knowledge is of counties only; a second bitset over sea zones joins it when they exist.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Knowledge {
     /// Counties within this many links of a nation's own that it also knows at the start.

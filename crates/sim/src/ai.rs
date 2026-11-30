@@ -320,9 +320,10 @@ fn diplomacy(content: &Content, state: &State, view: &View, nation: NationId) ->
             .copied()
             .filter(|&r| defense(r) * 3 < strength * 2)
             .filter_map(|r| {
-                // Its claim on the target's most populous county.
+                // Its claim on the target's most populous county it knows of (the fog of war binds the AI too).
                 let claim = claims::claims_on(content, state, nation, r)
                     .into_iter()
+                    .filter(|c| state.knowledge[nation.index()].knows(*c))
                     .max_by_key(|c| (content.counties[c.index()].pop, std::cmp::Reverse(*c)))?;
                 war::declare_problem(content, state, nation, r, Some(claim)).is_ok().then_some((r, claim))
             })
@@ -397,6 +398,7 @@ fn peace(content: &Content, state: &State, w: &crate::state::War, nation: Nation
                 let county = &state.counties[c.index()];
                 county.holder.and_then(|h| w.side_of(h)) == Some(side.other())
                     && county.occupier.is_some_and(|o| w.side_of(o) == Some(side))
+                    && state.knowledge[nation.index()].knows(c)
             })
             .collect();
         taken.sort_by_key(|&c| {
@@ -429,6 +431,7 @@ fn peace(content: &Content, state: &State, w: &crate::state::War, nation: Nation
                 let county = &state.counties[c.index()];
                 county.holder.and_then(|h| w.side_of(h)) == Some(side)
                     && county.occupier.is_some_and(|o| w.side_of(o) == Some(side.other()))
+                    && state.knowledge[nation.index()].knows(c)
             })
             .collect();
         given.sort_by_key(|c| (content.counties[c.index()].pop, *c));
@@ -479,7 +482,11 @@ fn armies(content: &Content, state: &State, nation: NationId) -> Vec<Command> {
         // Broken: back to its realm's nearest county with no enemy, to recover.
         if army.morale < FULL_MORALE / 3 {
             let away = !home(army.county) || army.path.last().is_some_and(|&c| !home(c));
-            if away && let Some(refuge) = nearest(&reach, |c| home(c) && enemy_men[c.index()] == 0) {
+            if away
+                && let Some(refuge) = nearest(&reach, |c| {
+                    home(c) && enemy_men[c.index()] == 0 && state.knowledge[nation.index()].knows(c)
+                })
+            {
                 out.push(Command::MoveArmy { army: army.id, to: refuge });
             }
             continue;
@@ -490,7 +497,9 @@ fn armies(content: &Content, state: &State, nation: NationId) -> Vec<Command> {
         let beatable = |c: CountyId| enemy_men[c.index()] * 5 <= army.men * 4;
         let prey = nearest(&reach, |c| enemy_men[c.index()] > 0 && beatable(c) && knows(c));
         let goal = prey.or_else(|| {
-            nearest(&reach, |c| state.controller(c).is_some_and(|o| state.hostile(nation, o)) && beatable(c) && knows(c))
+            nearest(&reach, |c| {
+                state.controller(c).is_some_and(|o| state.hostile(nation, o)) && beatable(c) && knows(c)
+            })
         });
         match goal {
             Some(goal) if army.path.last() != Some(&goal) && army.county != goal => {
@@ -501,7 +510,8 @@ fn armies(content: &Content, state: &State, nation: NationId) -> Vec<Command> {
             None if !asked && state.nations[nation.index()].overlord.is_none() => {
                 let open = Reach::open(content, army.county, LOOK_DAYS);
                 let enemy = nearest(&open, |c| {
-                    state.controller(c).is_some_and(|o| state.hostile(nation, o)) && state.knowledge[nation.index()].knows(c)
+                    state.controller(c).is_some_and(|o| state.hostile(nation, o))
+                        && state.knowledge[nation.index()].knows(c)
                 });
                 if let Some(Blocker::Realm(host)) =
                     enemy.and_then(|to| military::blocker(content, state, nation, army.county, to))
@@ -543,5 +553,40 @@ mod tests {
         let to = tiny_id::county(&world, "brem-2");
         // Brem-2 is nearer by the wilds than Brem-1 across the strait.
         assert!(orders.contains(&Command::MoveArmy { army: state.armies[0].id, to }), "{orders:?}");
+    }
+
+    #[test]
+    fn the_ai_only_targets_counties_its_nation_knows() {
+        let world = tiny();
+        let content = &world.content;
+        let mut state = State::start(content, 1);
+        let n = |id| tiny_id::nation(&world, id);
+        let (alba, brem) = (n("alba"), n("brem"));
+        let brem_2 = tiny_id::county(&world, "brem-2");
+        war::declare(content, &mut state, alba, brem, None, &mut Vec::new());
+        state.armies.retain(|a| a.owner == alba);
+        // Forget everything the war taught it but one enemy county: the AI may still march only there.
+        state.knowledge[alba.index()] = crate::state::Knowledge::empty(state.counties.len());
+        state.knowledge[alba.index()].learn(brem_2);
+        let view = View::new(content, &state);
+        let orders = orders(content, &state, &view, alba);
+        let known = |county: CountyId| state.knowledge[alba.index()].knows(county);
+        for command in &orders {
+            let counties: Vec<CountyId> = match command {
+                Command::MoveArmy { to, .. } => vec![*to],
+                Command::FabricateClaim { county } => vec![*county],
+                Command::DeclareWar { claim, .. } => claim.iter().copied().collect(),
+                Command::MakePeace { counties, .. } => counties.clone(),
+                _ => Vec::new(),
+            };
+            for county in counties {
+                assert!(
+                    known(county),
+                    "the AI picked the unknown {}: {command:?}",
+                    content.counties[county.index()].name
+                );
+            }
+        }
+        assert!(orders.contains(&Command::MoveArmy { army: state.armies[0].id, to: brem_2 }), "{orders:?}");
     }
 }

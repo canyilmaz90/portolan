@@ -212,8 +212,12 @@ mod tests {
 
     #[test]
     fn the_same_seed_and_orders_give_the_same_game() {
-        assert_eq!(play(1483, 0).0.hash(), play(1483, 0).0.hash());
-        assert_ne!(play(1483, 0).0.hash(), play(1484, 0).0.hash());
+        let (first, _) = play(1483, 0);
+        let (second, _) = play(1483, 0);
+        assert_eq!(first.hash(), second.hash());
+        // What each nation knows is part of the state, so it is determined too.
+        assert_eq!(first.state().knowledge, second.state().knowledge);
+        assert_ne!(first.hash(), play(1484, 0).0.hash());
     }
 
     #[test]
@@ -222,7 +226,7 @@ mod tests {
         assert_eq!(crate::hash::hex(play(1483, 0).0.hash()), GOLDEN);
     }
 
-    const GOLDEN: &str = "cd6cdd14e9514ec6";
+    const GOLDEN: &str = "0a5a687695c881e7";
 
     #[test]
     fn a_save_reloads_to_the_same_game_and_carries_its_days_orders() {

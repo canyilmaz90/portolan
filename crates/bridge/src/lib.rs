@@ -604,6 +604,30 @@ impl SimHost {
         }
     }
 
+    /// What the player's nation knows of the world: {known, one byte per county (1 known, 0 unknown), county 1
+    /// first; version, which goes up whenever it learns a new county, so the map redraws only then}. Empty if no
+    /// game is running or no nation is played. The chart over the unknown is drawn later.
+    #[func]
+    fn knowledge(&self) -> VarDictionary {
+        let Some(player) = self.player else { return VarDictionary::new() };
+        let answer = self.inspect(move |session| {
+            let state = session.state();
+            let k = &state.knowledge[player.index()];
+            let mut known = vec![0u8; state.counties.len()];
+            for (i, byte) in known.iter_mut().enumerate() {
+                *byte = (k.bits[i / 64] >> (i % 64)) as u8 & 1;
+            }
+            (known, k.version as i64)
+        });
+        match answer {
+            Some((known, version)) => vdict! {
+                "known" => &PackedByteArray::from(known.as_slice()).to_variant(),
+                "version" => &version.to_variant(),
+            },
+            None => VarDictionary::new(),
+        }
+    }
+
     /// Where each county stands, in the content's order: {names, seat (lon, lat in degrees), port (its harbor; NAN
     /// for none), pop (in 1490)}.
     #[func]
