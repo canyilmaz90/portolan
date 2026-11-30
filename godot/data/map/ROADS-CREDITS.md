@@ -8,3 +8,9 @@ Itiner-e's courses are grouped by their own name, rank and certainty; only the r
 kept, and each line is simplified to a quarter of a map pixel in the map's own projection (Miller cylindrical,
 8192 x 4096). The great roads of 1490, their names, courses by towns and the evidence they were still in use in
 1490 are chosen by hand in `data/map/roads-1490.json`.
+
+The courses Itiner-e lacks (the medieval pilgrimage and trade roads, and the last stretches of the named roads)
+are drawn by hand in `data/map/roads-1490.json` and walked over the terrain the game already uses
+(`godot/data/terrain/height.i16.zst`) by a least-cost path that keeps to the valleys and away from the steep
+slopes; those stretches are marked `hand` in the file. The terrain's own sources are credited in
+`scripts/terrain/sources.json`.

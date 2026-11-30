@@ -1,5 +1,5 @@
 {
- "note": "The great roads of 1490: the consular roads of Italy and the routes of Gaul and Iberia medieval traffic kept, plus the Via Francigena, a medieval road that reuses Roman ones. Each entry gives its course by the towns it passed (modern name, ancient name where it had one, and a point), the Itiner-e segments that carry it (Itiner-e names a stretch by its two ends), and the evidence that it was still a road in 1490. The geometry is Itiner-e's (CC BY 4.0); this file only chooses and names the roads.",
+ "note": "The great roads of 1490: the consular roads of Italy and the routes of Gaul, Iberia and the Balkans medieval traffic kept, the Alpine passes that carried the trade of 1490, and the medieval roads that did not keep a Roman line (the Via Francigena, the Camino Frances, the Via Regia, the Amber Road and the Flanders-Champagne-Italy road). Each entry gives its course by the towns it passed (modern name, ancient name where it had one, and a point), the Itiner-e segments that carry it (Itiner-e names a stretch by its two ends), the stretches the source lacks (drawn by hand over the terrain between the course's towns, marked hand), and the evidence that it was still a road in 1490. The Roman lines rest on the Barrington Atlas of the Greek and Roman World (2000) and the Tabula Peutingeriana, the medieval roads on Thomas Szabo, Renato Stopani, Norbert Ohler and Diana Webb (see each entry). The geometry is Itiner-e's (CC BY 4.0) or drawn by hand over godot/data/terrain; this file chooses, names and completes the roads. Coordinates are GeoNames (data/raw/places) for Italy, France, Switzerland, Slovenia and Croatia, and the towns' Wikipedia articles elsewhere; the projection is the map's own (Miller 8192 x 4096).",
  "roads": [
   {
    "name": "Via Aemilia",
@@ -7,7 +7,7 @@
    "kind": "consular",
    "inUse1490": true,
    "course": [
-    {"town": "Rimini", "latin": "Ariminum", "at": [12.57, 43.87]},
+    {"town": "Rimini", "latin": "Ariminum", "at": [12.57, 44.06]},
     {"town": "Forlì", "latin": "Forum Livii", "at": [12.04, 44.22]},
     {"town": "Faenza", "latin": "Faventia", "at": [11.88, 44.29]},
     {"town": "Imola", "latin": "Forum Cornelii", "at": [11.71, 44.35]},
@@ -19,8 +19,8 @@
     {"town": "Piacenza", "latin": "Placentia", "at": [9.69, 45.05]}
    ],
    "segments": ["Ariminum-Placentia"],
-   "source": "Itiner-e (de Soto, Pažout, Brughmans et al. 2025); UNESCO World Heritage Centre, Modena, whose Piazza Grande lies on the historic Via Emilia in the medieval centre: https://whc.unesco.org/en/list/827; the road is still the SS9 Via Emilia from Piacenza to Rimini: https://emiliaromagnaturismo.it/en/riviera/via-emilia",
-   "note": "The whole course is in Itiner-e as one name, Ariminum-Placentia (10 parts, 259 km)."
+   "source": "Itiner-e (de Soto, Pažout, Brughmans et al. 2025; Barrington Atlas 39-40); UNESCO World Heritage Centre, Modena, whose Piazza Grande lies on the historic Via Emilia in the medieval centre: https://whc.unesco.org/en/list/827; the road is still the SS9 Via Emilia from Piacenza to Rimini: https://emiliaromagnaturismo.it/en/riviera/via-emilia",
+   "note": "The whole course is in Itiner-e as one name, Ariminum-Placentia."
   },
   {
    "name": "Via Postumia",
@@ -57,8 +57,11 @@
     {"town": "Lucca", "latin": "Luca", "at": [10.50, 43.84]}
    ],
    "segments": ["Rome-Aretium"],
+   "hand": [
+    {"label": "Arretium-Luca", "via": ["Arezzo", "Florence", "Pistoia", "Lucca"], "note": "The Arno valley and the Pistoia hills: the Tuscan leg of the Cassia, which Itiner-e has only under other names (Arretium-Pisae, Florentia-Pistoriae), is drawn by hand to keep the course by Florence and Lucca."}
+   ],
    "source": "Itiner-e; the Roman course from Rome through Sutri, Volsinii, Clusium and Arretium to Florentia, Pistoria and Luca, joining the Aurelia at Luna: https://en.wikipedia.org/wiki/Via_Cassia; UNESCO, Via Francigena in Italy, whose Radicofani-Viterbo stretch mostly follows the Cassia Antica through Acquapendente, Bolsena, Montefiascone and Viterbo: https://whc.unesco.org/en/tentativelists/6382",
-   "note": "Itiner-e has Rome-Aretium (6 parts, 210 km) but no Arretium-Florentia stretch: the Cassia's Tuscan leg to Florence and Lucca is not in the source, though the 1490 road ran it."
+   "note": "Itiner-e has Rome-Aretium; the Tuscan leg to Florence, Pistoia and Lucca is hand-drawn, as the brief asks."
   },
   {
    "name": "Via Flaminia",
@@ -72,11 +75,11 @@
     {"town": "Fossombrone", "latin": "Forum Sempronii", "at": [12.81, 43.69]},
     {"town": "Fano", "latin": "Fanum Fortunae", "at": [13.02, 43.84]},
     {"town": "Pesaro", "latin": "Pisaurum", "at": [12.91, 43.91]},
-    {"town": "Rimini", "latin": "Ariminum", "at": [12.57, 43.87]}
+    {"town": "Rimini", "latin": "Ariminum", "at": [12.57, 44.06]}
    ],
    "segments": ["Fanum Fortunae-Rome", "Fanum Fortunae-Ariminum"],
    "source": "Itiner-e; in the Middle Ages it was the Ravenna road, partly rebuilt in the Renaissance, and is still the SS3 from Rome to the Adriatic: https://en.wikipedia.org/wiki/Via_Flaminia; Britannica, Via Flaminia: https://www.britannica.com/place/Via-Flaminia",
-   "note": "The whole course is in Itiner-e: Fanum Fortunae-Rome (5 parts, 261 km) and Fano-Rimini (46 km)."
+   "note": "The whole course is in Itiner-e: Fanum Fortunae-Rome and Fano-Rimini."
   },
   {
    "name": "Via Aurelia",
@@ -90,14 +93,18 @@
     {"town": "Luni", "latin": "Luna", "at": [10.02, 44.08]},
     {"town": "Genoa", "latin": "Genua", "at": [8.93, 44.41]},
     {"town": "Albenga", "latin": "Albingaunum", "at": [8.21, 44.05]},
+    {"town": "Ventimiglia", "latin": "Album Intimilium", "at": [7.61, 43.79]},
     {"town": "Nice", "latin": "Nicea", "at": [7.27, 43.70]},
     {"town": "Fréjus", "latin": "Forum Iulii", "at": [6.74, 43.43]},
     {"town": "Aix-en-Provence", "latin": "Aquae Sextiae", "at": [5.45, 43.53]},
     {"town": "Arles", "latin": "Arelate", "at": [4.63, 43.68]}
    ],
-   "segments": ["Populonium-Rome", "Pisae-Cosa", "Populonium-Pisae", "Genua-Pisae", "Nicea-Genua", "Alabonte-Arelate"],
+   "segments": ["Populonium-Rome", "Pisae-Cosa", "Populonium-Pisae", "Genua-Pisae", "Nicea-Genua", "Aquae Sextiae-Forum Voconii", "Ugernum-Aquae Sextiae", "Ugernum-Arelate"],
+   "hand": [
+    {"label": "Nicea-Forum Iulii", "via": ["Nice", "Fréjus"], "note": "The stretch from Nice to Fréjus is the gap part 1 saw: Itiner-e's Nicea-Forum Germanici turns inland to the Alps, not west to Fréjus, so it is hand-drawn over the Esterel; Fréjus to Aix and Arles is Itiner-e's."}
+   ],
    "source": "Itiner-e; Britannica, Via Aurelia: https://www.britannica.com/place/Via-Aurelia; the coastal road carried medieval pilgrims (the Via Francigena's Ligurian and Tuscan stretches): https://whc.unesco.org/en/tentativelists/6382",
-   "note": "Found from Rome through Populonia, Pisa, Genoa and Nice, and again from Arles to the Provençal hills (Alabonte-Arelate); the stretch from Nice to Alabonte is not in Itiner-e."
+   "note": "The west of Nice is in Itiner-e under the Julia Augusta's stretches (Aquae Sextiae-Forum Voconii, Ugernum-Aquae Sextiae, Ugernum-Arelate), not under an Aurelia name; the Nice-Fréjus coast, which part 1 thought missing, is handled by hand because Nicea-Forum Germanici is an Alpine branch. Part 1's Alabonte-Arelate is the Durance road, so it is not used here."
   },
   {
    "name": "Via Francigena",
@@ -106,6 +113,7 @@
    "inUse1490": true,
    "course": [
     {"town": "Canterbury", "at": [1.08, 51.28]},
+    {"town": "Calais", "at": [1.86, 50.95]},
     {"town": "Reims", "at": [4.03, 49.26]},
     {"town": "Besançon", "at": [6.02, 47.24]},
     {"town": "Lausanne", "at": [6.63, 46.52]},
@@ -125,9 +133,15 @@
     {"town": "Bari", "latin": "Barium", "at": [16.87, 41.12]}
    ],
    "segments": [],
+   "hand": [
+    {"label": "Canterbury-Calais (ferry)", "via": ["Canterbury", "Calais"], "water": true},
+    {"label": "Calais-Piacenza", "via": ["Calais", "Reims", "Besançon", "Lausanne", "Great St Bernard Pass", "Aosta", "Ivrea", "Vercelli", "Pavia", "Piacenza"]},
+    {"label": "Piacenza-Rome", "via": ["Piacenza", "Fidenza", "Cisa Pass", "Lucca", "Siena", "Viterbo", "Rome"]},
+    {"label": "Rome-Bari", "via": ["Rome", "Benevento", "Bari"]}
+   ],
    "reuses": ["Via Aurelia", "Via Cassia", "Via Appia"],
-   "source": "Council of Europe, Via Francigena: https://www.coe.int/en/web/cultural-routes/the-via-francigena (the oldest and most important medieval pilgrimage route from north-western Europe to Rome, recorded by Sigeric of Canterbury in 990); UNESCO, Via Francigena in Italy: https://whc.unesco.org/en/tentativelists/6382 (the Piacenza-Fidenza stretch along the Via Emilia, the Cisa pass, Lucca, the Cassia Antica from Radicofani to Viterbo, and the Appia from Rome to Bari)",
-   "note": "Not a Roman road and not in Itiner-e under this name: a medieval route that reused Roman roads (the Aurelia up the coast, the Cassia through Tuscany, the Appia south of Rome). It is kept as a named road so the net can follow it, but it adds no geometry of its own."
+   "source": "Council of Europe, Via Francigena: https://www.coe.int/en/web/cultural-routes/the-via-francigena (the oldest and most important medieval pilgrimage route from north-western Europe to Rome, recorded by Sigeric of Canterbury in 990); UNESCO, Via Francigena in Italy: https://whc.unesco.org/en/tentativelists/6382 (the Piacenza-Fidenza stretch along the Via Emilia, the Cisa pass, Lucca, the Cassia Antica from Radicofani to Viterbo, and the Appia from Rome to Bari); Renato Stopani, La Via Francigena: una strada europea nell'Italia del Medioevo (1988); Thomas Szabo, 'Via Francigena', in Lexikon des Mittelalters",
+   "note": "Not a Roman road and not in Itiner-e: its whole course is hand-drawn, including the Canterbury-Calais ferry. In Italy it follows the Roman roads it reused (the Aemilia from Piacenza to Fidenza, the Cassia, the Appia), which are in the file under their own names; the hand line is the pilgrim road itself, drawn over the terrain."
   },
   {
    "name": "Via Appia",
@@ -164,9 +178,12 @@
     {"town": "Narbonne", "latin": "Narbo Martius", "at": [3.00, 43.18]},
     {"town": "Perpignan", "latin": "Ruscino", "at": [2.90, 42.70]}
    ],
-   "segments": ["Ruscinone-Narbone", "Narbone-Cessarone", "Foro Domiti-Cessarone", "Foro Domiti-Nemausus"],
+   "segments": ["Ruscinone-Narbone", "Narbone-Cessarone", "Foro Domiti-Cessarone", "Foro Domiti-Nemausus", "Ad Martis-Segusio", "Brigantio-Ad Martis", "Brigantione-Vappinco"],
+   "hand": [
+    {"label": "Vappincum-Nemausus", "via": ["Gap", "Apt", "Nîmes"], "note": "The Durance and the Rhône: Itiner-e has Gap-Sisteron-Arles for a branch, but no continuous road by Apt to Nîmes, so the last leg is hand-drawn."}
+   ],
    "source": "Itiner-e; the Via Domitia, Rome's first road in Gaul, from Italy over the Alps to Spain through Narbonne: https://en.wikipedia.org/wiki/Via_Domitia; the Narbonne stretch in the city's museum: https://www.amisdesmusees-narbonne.org/la-via-domitia",
-   "note": "Found in Languedoc and Provence (Perpignan-Narbonne-Nîmes); the Alpine crossing from Susa over Montgenèvre is not in Itiner-e under a Domitia name."
+   "note": "Found in Languedoc and Provence (Perpignan-Narbonne-Nîmes) and over the Montgenèvre in three stretches; the Gap-Apt-Nîmes leg is hand-drawn."
   },
   {
    "name": "Via Aquitania",
@@ -189,6 +206,9 @@
    "inUse1490": true,
    "course": [
     {"town": "Coll de Pertús", "latin": "Summum Pyrenaeum", "at": [2.86, 42.44]},
+    {"town": "Figueres", "latin": "Iuncaria", "at": [2.96, 42.27]},
+    {"town": "Girona", "latin": "Gerunda", "at": [2.83, 41.98]},
+    {"town": "Barcelona", "latin": "Barcino", "at": [2.17, 41.39]},
     {"town": "Tarragona", "latin": "Tarraco", "at": [1.25, 41.12]},
     {"town": "Tortosa", "latin": "Dertosa", "at": [0.52, 40.81]},
     {"town": "Sagunt", "latin": "Saguntum", "at": [0.27, 39.68]},
@@ -198,9 +218,9 @@
     {"town": "San Roque", "latin": "Carteia", "at": [-5.30, 36.18]},
     {"town": "Cádiz", "latin": "Gades", "at": [-6.29, 36.53]}
    ],
-   "segments": ["Tarraco-Dertosa", "Valentia-Dertosa", "Ilici-Valentia", "Ilici-Carthago Nova", "Urgia-Carteia", "Carteia-Gades"],
+   "segments": ["Tarraco-Dertosa", "Valentia-Dertosa", "Ilici-Valentia", "Ilici-Carthago Nova", "Urgia-Carteia", "Carteia-Gades", "Iuncaria-Summum Pyrenaeum", "Gerunda-Iuncaria", "Auso-Gerunda", "Barcino-Semproniana", "Tarraco-Semproniana"],
    "source": "Itiner-e; the Via Augusta, Hispania's longest road, still used by the Moors in the 10th century and followed by the N-340 and A-7 today: https://en.wikipedia.org/wiki/Via_Augusta",
-   "note": "Found from Tarragona to Cádiz in six stretches; the Pyrenees-Tarragona leg is not in Itiner-e under this name."
+   "note": "The Pyrenees-Tarragona leg that part 1 thought missing is in Itiner-e under its own stretches (Iuncaria-Summum Pyrenaeum, Gerunda-Iuncaria, Auso-Gerunda, Barcino-Semproniana, Tarraco-Semproniana); they are used here, so no hand course is needed."
   },
   {
    "name": "Via de la Plata",
@@ -213,9 +233,435 @@
     {"town": "Zamora", "latin": "Ocelum", "at": [-5.74, 41.50]},
     {"town": "Astorga", "latin": "Asturica Augusta", "at": [-6.05, 42.46]}
    ],
-   "segments": ["Augustobriga-Augusta Emerita", "Mirobriga-Salmantica", "Salmantica-Brigeco", "Asturica-Brigeco"],
+   "segments": ["Augustobriga-Augusta Emerita", "Mirobriga-Salmantica", "Salmantica-Brigeco", "Asturica-Brigeco", "Emerita Augusta-Illipa Magna"],
    "source": "Itiner-e; the Roman road from Seville through Mérida and Salamanca to Astorga, a medieval pilgrimage road to Santiago: https://en.wikipedia.org/wiki/Via_de_la_Plata; https://www.caminoninja.com/en/caminos/via-de-la-plata",
-   "note": "Found from Mérida to Astorga in four stretches; the Seville-Mérida leg is not in Itiner-e under this name."
+   "note": "The Seville-Mérida leg that part 1 thought missing is Itiner-e's Emerita Augusta-Illipa Magna; with it the road runs unbroken from Seville to Astorga."
+  },
+  {
+   "name": "Via Salaria",
+   "kind": "consular",
+   "inUse1490": true,
+   "course": [
+    {"town": "Rome", "latin": "Roma", "at": [12.50, 41.90]},
+    {"town": "Rieti", "latin": "Reate", "at": [12.86, 42.41]},
+    {"town": "Ascoli Piceno", "latin": "Asculum", "at": [13.57, 42.86]},
+    {"town": "Martinsicuro", "latin": "Castrum Truentinum", "at": [13.91, 42.88]}
+   ],
+   "segments": ["Rome-Reate", "Reate-Interocrium", "Asculum-Interocrium", "Asculum-Castrum Truentinum"],
+   "source": "Itiner-e; the salt road from Rome up the Tiber and over the Apennines to the Adriatic at Castrum Truentinum, still a road in the Middle Ages and followed by the SS4 Salaria: https://en.wikipedia.org/wiki/Via_Salaria; Barrington Atlas of the Greek and Roman World (2000), maps 42-43",
+   "note": "The whole course is in Itiner-e in four stretches; the salt trade kept it alive through the Middle Ages."
+  },
+  {
+   "name": "Via Tiburtina Valeria",
+   "also": ["Via Valeria"],
+   "kind": "consular",
+   "inUse1490": true,
+   "course": [
+    {"town": "Rome", "latin": "Roma", "at": [12.50, 41.90]},
+    {"town": "Tivoli", "latin": "Tibur", "at": [12.80, 41.96]},
+    {"town": "Avezzano", "latin": "Alba Fucens", "at": [13.44, 42.04]},
+    {"town": "Corfinio", "latin": "Corfinium", "at": [13.84, 42.12]},
+    {"town": "Chieti", "latin": "Teate", "at": [14.17, 42.35]},
+    {"town": "Pescara", "latin": "Aternum", "at": [14.20, 42.46]}
+   ],
+   "segments": ["Rome-Tibur", "Carsioli-Tibur", "Carsioli-Corfinium", "Corfinium-Interpromium", "Interpromium-Teate", "Teate-Aternum"],
+   "source": "Itiner-e; the road from Rome through Tibur and the Aniene and Peligna valleys to Corfinium and the Adriatic at Aternum (Pescara), the medieval road into Abruzzo: https://it.wikipedia.org/wiki/Via_Tiburtina_Valeria; Barrington Atlas (2000), maps 42-43",
+   "note": "The whole course is in Itiner-e in six stretches."
+  },
+  {
+   "name": "Via Latina",
+   "kind": "consular",
+   "inUse1490": true,
+   "course": [
+    {"town": "Rome", "latin": "Roma", "at": [12.50, 41.90]},
+    {"town": "Anagni", "latin": "Anagnia", "at": [13.15, 41.74]},
+    {"town": "Frosinone", "latin": "Frusino", "at": [13.34, 41.64]},
+    {"town": "Cassino", "latin": "Casinum", "at": [13.83, 41.49]},
+    {"town": "Venafro", "latin": "Venafrum", "at": [14.05, 41.48]},
+    {"town": "Capua", "latin": "Capua", "at": [14.22, 41.10]}
+   ],
+   "segments": [],
+   "hand": [
+    {"label": "Roma-Capua", "via": ["Rome", "Anagni", "Frosinone", "Cassino", "Venafro", "Capua"], "note": "The Sacco and Liri valleys: Itiner-e has the road only in pieces under other names (Frusino-Aletrium, Atina-Casinum, Venafrum-Ad Flexum), so the whole course is drawn by hand."}
+   ],
+   "source": "Itiner-e; the old road from Rome through the Sacco and Liri valleys to Capua, the medieval route of the Valle Latina: https://en.wikipedia.org/wiki/Via_Latina; Barrington Atlas (2000), map 44",
+   "note": "Hand-drawn whole; Itiner-e names no continuous Via Latina."
+  },
+  {
+   "name": "Via Popilia",
+   "also": ["Via Capua-Regium", "Via Annia (Calabria)"],
+   "kind": "consular",
+   "inUse1490": true,
+   "course": [
+    {"town": "Capua", "latin": "Capua", "at": [14.22, 41.10]},
+    {"town": "Nocera Inferiore", "latin": "Nuceria", "at": [14.65, 40.75]},
+    {"town": "Salerno", "latin": "Salernum", "at": [14.76, 40.68]},
+    {"town": "Paestum", "latin": "Paestum", "at": [15.01, 40.42]},
+    {"town": "Policastro Bussentino", "latin": "Buxentum", "at": [15.52, 40.08]},
+    {"town": "Vibo Valentia", "latin": "Vibo Valentia", "at": [16.10, 38.67]},
+    {"town": "Reggio Calabria", "latin": "Rhegium", "at": [15.66, 38.11]}
+   ],
+   "segments": [],
+   "hand": [
+    {"label": "Capua-Rhegium", "via": ["Capua", "Nocera Inferiore", "Salerno", "Paestum", "Policastro Bussentino", "Vibo Valentia", "Reggio Calabria"]}
+   ],
+   "source": "Itiner-e; the Via Popilia (also Via Capua-Regium) from Capua down the Tyrrhenian coast to Rhegium, the medieval road of Calabria: https://it.wikipedia.org/wiki/Via_Capua-Regium; https://en.wikipedia.org/wiki/Via_Popilia; Barrington Atlas (2000), map 45",
+   "note": "Itiner-e has the coast only in pieces under other names (Nuceria-Battiplagia, Buxentum-Monte Pruno, Metaurum-Hipponion, Hipponion-Terina); the whole course is hand-drawn."
+  },
+  {
+   "name": "Via Annia",
+   "kind": "consular",
+   "inUse1490": true,
+   "course": [
+    {"town": "Aquileia", "latin": "Aquileia", "at": [13.37, 45.77]},
+    {"town": "Concordia Sagittaria", "latin": "Iulia Concordia", "at": [12.84, 45.75]},
+    {"town": "Altino", "latin": "Altinum", "at": [12.43, 45.55]},
+    {"town": "Padua", "latin": "Patavium", "at": [11.89, 45.41]},
+    {"town": "Adria", "latin": "Hatria", "at": [12.05, 45.06]},
+    {"town": "Bologna", "latin": "Bononia", "at": [11.34, 44.49]}
+   ],
+   "segments": ["Iulia Concordia-Aquileia", "Altinum-Iulia Concordia", "Patavium-Altinum", "Patavium-Hatria", "Hatria-Ad XII", "Bononia-Hatria"],
+   "source": "Itiner-e; the road along the upper Adriatic from Aquileia through Concordia, Altinum and Patavium to Hatria and Bononia, the medieval route between the Venetian lagoon and the Po: https://en.wikipedia.org/wiki/Via_Annia; Barrington Atlas (2000), map 40",
+   "note": "The whole course is in Itiner-e in six stretches. The southern end is debated (Bononia or Atria); the course takes the Bononia extension, as the road was still the route between the Venetian lagoon and the Po in 1490."
+  },
+  {
+   "name": "Via Claudia Augusta",
+   "kind": "consular",
+   "inUse1490": true,
+   "course": [
+    {"town": "Altino", "latin": "Altinum", "at": [12.43, 45.55]},
+    {"town": "Oderzo", "latin": "Opitergium", "at": [12.49, 45.78]},
+    {"town": "Feltre", "latin": "Feltria", "at": [12.04, 46.02]},
+    {"town": "Trento", "latin": "Tridentium", "at": [11.12, 46.07]},
+    {"town": "Bolzano", "latin": "Pons Drusi", "at": [11.35, 46.50]},
+    {"town": "Reschen Pass", "latin": "Resia", "at": [10.50, 46.85]},
+    {"town": "Landeck", "latin": "Landeck", "at": [10.57, 47.14]},
+    {"town": "Augsburg", "latin": "Augusta Vindelicum", "at": [10.90, 48.37]}
+   ],
+   "segments": ["Opitergium-Feltria", "Feltria-Tridentium", "Pons Drusi-Foetes", "Foetes-Cambodunum", "Cambodunum-Abodiacum", "Augusta Vindelicum-Abodiacum"],
+   "hand": [
+    {"label": "Altinum-Opitergium", "via": ["Altino", "Oderzo"], "note": "Itiner-e starts the road at Opitergium; the lagoon approach from Altinum is hand-drawn."}
+   ],
+   "source": "Itiner-e; Augustus's road from the Po to the Danube, over the Reschen, still the route from Augsburg to Italy in 1490 (the Via Claudia Augusta): https://en.wikipedia.org/wiki/Via_Claudia_Augusta; Barrington Atlas (2000), maps 39-40",
+   "note": "Found in Itiner-e in six stretches; the Altinum-Opitergium approach is hand-drawn."
+  },
+  {
+   "name": "Via Julia Augusta",
+   "kind": "consular",
+   "inUse1490": true,
+   "course": [
+    {"town": "Piacenza", "latin": "Placentia", "at": [9.69, 45.05]},
+    {"town": "Tortona", "latin": "Dertona", "at": [8.86, 44.90]},
+    {"town": "Acqui Terme", "latin": "Aquae Statiellae", "at": [8.47, 44.68]},
+    {"town": "Savona", "latin": "Savo", "at": [8.48, 44.31]},
+    {"town": "Albenga", "latin": "Albingaunum", "at": [8.21, 44.05]},
+    {"town": "Ventimiglia", "latin": "Album Intimilium", "at": [7.61, 43.79]},
+    {"town": "Nice", "latin": "Nicea", "at": [7.27, 43.70]},
+    {"town": "Fréjus", "latin": "Forum Iulii", "at": [6.74, 43.43]},
+    {"town": "Aix-en-Provence", "latin": "Aquae Sextiae", "at": [5.45, 43.53]},
+    {"town": "Arles", "latin": "Arelate", "at": [4.63, 43.68]}
+   ],
+   "segments": ["Dertona-Placentia", "Aquae Statiellae-Dertona", "Canalicum-Aquae Statiellae", "Savona-Canalicum", "Albingaunum-Coeba", "Nicea-Forum Germanici", "Aquae Sextiae-Forum Voconii", "Ugernum-Aquae Sextiae", "Ugernum-Arelate"],
+   "source": "Itiner-e; Augustus's coastal road from Piacenza to Arles, the medieval Via Aurelia and the pilgrims' road to Santiago and Rome: https://en.wikipedia.org/wiki/Via_Julia_Augusta; https://www.britannica.com/place/Via-Aurelia; Barrington Atlas (2000), map 39",
+   "note": "The whole course is in Itiner-e in nine stretches under its own names."
+  },
+  {
+   "name": "Via Egnatia",
+   "kind": "consular",
+   "inUse1490": true,
+   "course": [
+    {"town": "Durrës", "latin": "Dyrrhachium", "at": [19.44, 41.32]},
+    {"town": "Elbasan", "latin": "Scampis", "at": [20.08, 41.11]},
+    {"town": "Ohrid", "latin": "Lychnidos", "at": [20.80, 41.12]},
+    {"town": "Bitola", "latin": "Herakleia Lynkestis", "at": [21.33, 41.03]},
+    {"town": "Edessa", "latin": "Edessa", "at": [22.05, 40.80]},
+    {"town": "Thessaloniki", "latin": "Thessalonike", "at": [22.94, 40.64]},
+    {"town": "Amphipolis", "latin": "Amphipolis", "at": [23.84, 40.82]},
+    {"town": "Philippi", "latin": "Philippi", "at": [24.29, 41.01]},
+    {"town": "Kavala", "latin": "Neapolis", "at": [24.40, 40.93]},
+    {"town": "Silivri", "latin": "Selymbria", "at": [28.13, 41.07]},
+    {"town": "Istanbul", "latin": "Constantinopolis", "at": [28.98, 41.01]}
+   ],
+   "segments": ["Dyrrhachium-Scampis", "Lychnidos-Herakleia Lynkestis", "Herakleia Lynkestis-Edessa", "Edessa-Pella", "Pella-Thessalonike", "Amphipolis-Philippi", "Philippi-Neapolis", "Selymbria-Constantinopolis"],
+   "hand": [
+    {"label": "Scampis-Lychnidos", "via": ["Elbasan", "Ohrid"]},
+    {"label": "Thessalonike-Amphipolis", "via": ["Thessaloniki", "Amphipolis"]},
+    {"label": "Neapolis-Selymbria", "via": ["Kavala", "Silivri"]}
+   ],
+   "source": "Itiner-e; the Via Egnatia from the Adriatic to Constantinople, the Ottoman Sol Kol and the road of the Balkan trade in 1490: https://en.wikipedia.org/wiki/Via_Egnatia; Barrington Atlas (2000), maps 49-51",
+   "note": "Found in Itiner-e in eight stretches; Scampis-Lychnidos, Thessalonike-Amphipolis and Neapolis-Selymbria are hand-drawn, the last along the Thracian coast."
+  },
+  {
+   "name": "Via Militaris",
+   "also": ["Via Diagonalis", "Constantinople road"],
+   "kind": "consular",
+   "inUse1490": true,
+   "course": [
+    {"town": "Belgrade", "latin": "Singidunum", "at": [20.46, 44.82]},
+    {"town": "Kostolac", "latin": "Viminacium", "at": [21.17, 44.71]},
+    {"town": "Niš", "latin": "Naissus", "at": [21.90, 43.32]},
+    {"town": "Sofia", "latin": "Serdica", "at": [23.33, 42.70]},
+    {"town": "Plovdiv", "latin": "Philippopolis", "at": [24.75, 42.15]},
+    {"town": "Edirne", "latin": "Hadrianoupolis", "at": [26.56, 41.68]},
+    {"town": "Istanbul", "latin": "Constantinopolis", "at": [28.98, 41.01]}
+   ],
+   "segments": ["Singidunum-Viminacium", "Viminacium-Naissus", "Naissus-Serdica", "Serdica-Philippopolis", "Philippopolis-Hadrianoupolis", "Hadrianoupolis-Bergoule", "Bergoule-Tzouroulon", "Tzouroulon-Selymbria", "Selymbria-Constantinopolis"],
+   "source": "Itiner-e; the military road from Singidunum to Constantinople, the Byzantine and Ottoman Constantinople road (Orta Kol) still in use in 1490: https://en.wikipedia.org/wiki/Via_Militaris; Barrington Atlas (2000), maps 21-22",
+   "note": "The whole course is in Itiner-e in nine stretches; in 1490 it was the Ottoman Orta Kol, the road of the conquest of the Balkans."
+  },
+  {
+   "name": "Via Agrippa (Rhone)",
+   "kind": "consular",
+   "inUse1490": true,
+   "course": [
+    {"town": "Lyon", "latin": "Lugdunum", "at": [4.84, 45.76]},
+    {"town": "Vienne", "latin": "Vienna", "at": [4.87, 45.53]},
+    {"town": "Valence", "latin": "Valentia", "at": [4.91, 44.93]},
+    {"town": "Orange", "latin": "Arausio", "at": [4.81, 44.14]},
+    {"town": "Avignon", "latin": "Avennio", "at": [4.81, 43.95]},
+    {"town": "Arles", "latin": "Arelate", "at": [4.63, 43.68]}
+   ],
+   "segments": ["Vienna-Lugdunum", "Valentia-Vienna", "Valentia-Arelate"],
+   "source": "Itiner-e; Agrippa's road down the Rhône from Lugdunum to Arelate, the great north-south trade road of medieval France (the fairs of Lyon and the route to Avignon): https://en.wikipedia.org/wiki/Via_Agrippa; Barrington Atlas (2000), map 17",
+   "note": "The whole course is in Itiner-e in three stretches."
+  },
+  {
+   "name": "Via Agrippa (Rhine)",
+   "kind": "consular",
+   "inUse1490": true,
+   "course": [
+    {"town": "Lyon", "latin": "Lugdunum", "at": [4.84, 45.76]},
+    {"town": "Chalon-sur-Saône", "latin": "Cabilonnum", "at": [4.85, 46.78]},
+    {"town": "Langres", "latin": "Andematunnum", "at": [5.33, 47.86]},
+    {"town": "Toul", "latin": "Tullum", "at": [5.89, 48.68]},
+    {"town": "Metz", "latin": "Divodurum", "at": [6.18, 49.12]},
+    {"town": "Trier", "latin": "Augusta Treverorum", "at": [6.64, 49.75]},
+    {"town": "Bingen", "latin": "Bingium", "at": [7.90, 49.97]},
+    {"town": "Koblenz", "latin": "Confluentes", "at": [7.59, 50.36]},
+    {"town": "Bonn", "latin": "Bonna", "at": [7.10, 50.74]},
+    {"town": "Cologne", "latin": "Colonia Claudia Ara Agrippinensium", "at": [6.95, 50.94]},
+    {"town": "Xanten", "latin": "Castra Vetera", "at": [6.45, 51.66]}
+   ],
+   "segments": ["Cabilonnum-Lugdunum", "Cabilonnum-Andematunnum", "Solimariaca-Andematunnum", "Tullum-Solimariaca", "Divodurum Mettis-Tullum", "Colonia Augusta Treverorum-Divodurum Mettis", "Colonia Augusta Treverorum-Bingium", "Confluentes-Bingium", "Colonia Claudia Ara Agrippinensium-Confluentes", "Novaesium-Colonia Claudia Ara Agrippinensium", "Castra Vetera-Novaesium"],
+   "source": "Itiner-e; Agrippa's road from Lugdunum over the Langres plateau to Trier and down the Rhine to Cologne, the route Strabo describes (Geography IV, 6, 11) and the medieval trade artery of the Rhineland: https://en.wikipedia.org/wiki/Via_Agrippa; Barrington Atlas (2000), maps 11-12",
+   "note": "The whole course is in Itiner-e in eleven stretches; the road runs Lyon-Chalon-Langres-Toul-Metz-Trier and then down the Rhine, not through Alsace."
+  },
+  {
+   "name": "Via Belgica",
+   "kind": "consular",
+   "inUse1490": true,
+   "course": [
+    {"town": "Boulogne-sur-Mer", "latin": "Bononia", "at": [1.61, 50.72]},
+    {"town": "Arras", "latin": "Nemetacum", "at": [2.78, 50.29]},
+    {"town": "Bavay", "latin": "Bagacum", "at": [3.79, 50.30]},
+    {"town": "Tongeren", "latin": "Atuatuca Tungrorum", "at": [5.47, 50.78]},
+    {"town": "Maastricht", "latin": "Traiectus", "at": [5.68, 50.85]},
+    {"town": "Heerlen", "latin": "Coriovallum", "at": [5.98, 50.88]},
+    {"town": "Jülich", "latin": "Iuliacum", "at": [6.36, 50.92]},
+    {"town": "Cologne", "latin": "Colonia Claudia Ara Agrippinensium", "at": [6.95, 50.94]}
+   ],
+   "segments": ["Bononia-Castellum Menapiorum", "Nemetacum-Castellum Menapiorum", "Nemetacum-Turnacum", "Turnacum-Bagacum", "Bagacum-Atuatuca", "Atuatuca-Traiectus", "Heerlen-Melick", "Colonia Claudia Ara Agrippinensium-Iuliacum"],
+   "source": "Itiner-e; the Via Belgica from the Channel at Bononia through Bagacum and Atuatuca to Cologne, still the road of the Low Countries' trade in 1490: https://www.viabelgica.nl/en/over/about-via-belgica/; https://en.wikipedia.org/wiki/Via_Belgica; Barrington Atlas (2000), map 11",
+   "note": "The whole course is in Itiner-e in eight stretches."
+  },
+  {
+   "name": "Brenner road",
+   "kind": "medieval",
+   "inUse1490": true,
+   "course": [
+    {"town": "Verona", "latin": "Verona", "at": [10.99, 45.44]},
+    {"town": "Trento", "latin": "Tridentium", "at": [11.12, 46.07]},
+    {"town": "Bolzano", "latin": "Pons Drusi", "at": [11.35, 46.50]},
+    {"town": "Bressanone", "latin": "Brixina", "at": [11.66, 46.72]},
+    {"town": "Brenner Pass", "latin": "Vipitenum", "at": [11.51, 47.00]},
+    {"town": "Innsbruck", "latin": "Veldidena", "at": [11.40, 47.27]},
+    {"town": "Munich", "latin": "Monachium", "at": [11.58, 48.14]}
+   ],
+   "segments": ["Hostilia-Vipitenum", "Vetonina-Vipitenum", "Vipitenum-Sebatume", "Bratananium-München Grünwald", "Unterhaching-München Dennig"],
+   "hand": [
+    {"label": "Innsbruck-Munich", "via": ["Innsbruck", "Munich"], "note": "Itiner-e's road stops at Sebatum; the approach from Innsbruck to Munich is hand-drawn."}
+   ],
+   "source": "Itiner-e; the Brenner, the lowest Alpine pass, the main road between Germany and Venice in 1490, carrying the Tyrol's silver and copper south: https://en.wikipedia.org/wiki/Brenner_Pass; Barrington Atlas (2000), map 19",
+   "note": "The Roman road over the pass is Itiner-e's; the Innsbruck-Munich approach is hand-drawn. In 1490 it was the busiest of the eastern passes."
+  },
+  {
+   "name": "Reschen road",
+   "also": ["Via Claudia Augusta (Reschen)"],
+   "kind": "medieval",
+   "inUse1490": true,
+   "course": [
+    {"town": "Bolzano", "latin": "Pons Drusi", "at": [11.35, 46.50]},
+    {"town": "Merano", "latin": "Mairania", "at": [11.16, 46.67]},
+    {"town": "Reschen Pass", "latin": "Resia", "at": [10.50, 46.85]},
+    {"town": "Landeck", "latin": "Landeck", "at": [10.57, 47.14]},
+    {"town": "Imst", "latin": "Imst", "at": [10.74, 47.25]},
+    {"town": "Augsburg", "latin": "Augusta Vindelicum", "at": [10.90, 48.37]}
+   ],
+   "segments": ["Pons Drusi-Foetes", "Foetes-Cambodunum", "Cambodunum-Abodiacum", "Augusta Vindelicum-Abodiacum"],
+   "source": "Itiner-e; the Reschen road from Bolzano up the Adige and over the Reschen to Augsburg, the medieval Via Claudia Augusta and the route of the Vinschgau trade: https://en.wikipedia.org/wiki/Reschen_Pass; Barrington Atlas (2000), map 19",
+   "note": "The whole course is in Itiner-e in four stretches; it shared the Roman Via Claudia Augusta with the Brenner's western neighbour."
+  },
+  {
+   "name": "Mont Cenis road",
+   "kind": "medieval",
+   "inUse1490": true,
+   "course": [
+    {"town": "Chambéry", "latin": "Lemincum", "at": [5.92, 45.57]},
+    {"town": "Saint-Jean-de-Maurienne", "latin": "Maurienna", "at": [6.35, 45.28]},
+    {"town": "Mont Cenis Pass", "latin": "Mons Cenisius", "at": [6.90, 45.26]},
+    {"town": "Susa", "latin": "Segusio", "at": [7.05, 45.14]},
+    {"town": "Turin", "latin": "Augusta Taurinorum", "at": [7.69, 45.07]}
+   ],
+   "segments": ["Lemincum-Ad Publicanos", "Augusta Taurinorum-Segusio"],
+   "hand": [
+    {"label": "Maurienne-Mont Cenis-Susa", "via": ["Saint-Jean-de-Maurienne", "Mont Cenis Pass", "Susa"]}
+   ],
+   "source": "Itiner-e; the Mont Cenis, the main road from France to Italy in the Middle Ages, used by merchants, kings and pilgrims (Diana Webb, Medieval European Pilgrimage c.700-c.1500, 2002, pp. 116, 128): https://en.wikipedia.org/wiki/Mont_Cenis; Barrington Atlas (2000), map 17",
+   "note": "The Maurienne and the pass are hand-drawn; the approaches are Itiner-e's."
+  },
+  {
+   "name": "Great St Bernard road",
+   "kind": "medieval",
+   "inUse1490": true,
+   "course": [
+    {"town": "Lausanne", "latin": "Lousonna", "at": [6.63, 46.52]},
+    {"town": "Martigny", "latin": "Vallensium", "at": [7.08, 46.11]},
+    {"town": "Great St Bernard Pass", "latin": "Mons Iovis", "at": [7.17, 45.87]},
+    {"town": "Aosta", "latin": "Augusta Praetoria", "at": [7.32, 45.74]},
+    {"town": "Ivrea", "latin": "Eporedia", "at": [7.88, 45.47]},
+    {"town": "Vercelli", "latin": "Vercellae", "at": [8.42, 45.32]}
+   ],
+   "segments": ["Vivisco-Lousonna", "Lousonna-Urba", "Bourg Saint Pierre-Vallensium", "Vallensium-Minnodunum", "Augusta Praetoria-Eporedia"],
+   "hand": [
+    {"label": "Martigny-Great St Bernard-Aosta", "via": ["Martigny", "Great St Bernard Pass", "Aosta"]},
+    {"label": "Eporedia-Vercellae", "via": ["Ivrea", "Vercelli"], "note": "Itiner-e stops at Ivrea; the last 45 km to Vercelli is hand-drawn."}
+   ],
+   "source": "Itiner-e; the Great St Bernard, the pilgrim road from Lausanne to Aosta and the hospice founded in 1049, the commonest crossing for pilgrims to Rome in 1490: https://en.wikipedia.org/wiki/Great_St_Bernard_Pass; https://pilgrimstorome.org.uk/planning-your-jouney/guide-to-crossing-the-great-st-bernard-pass/; Barrington Atlas (2000), map 18",
+   "note": "The approaches are Itiner-e's; the pass itself is hand-drawn. The Francigena crosses here too."
+  },
+  {
+   "name": "Gotthard road",
+   "kind": "medieval",
+   "inUse1490": true,
+   "course": [
+    {"town": "Basel", "latin": "Colonia Augusta Raurica", "at": [7.57, 47.56]},
+    {"town": "Lucerne", "latin": "Lucerne", "at": [8.31, 47.05]},
+    {"town": "Flüelen", "latin": "Fluelon", "at": [8.62, 46.90]},
+    {"town": "Gotthard Pass", "latin": "Mons Sancti Gothardi", "at": [8.57, 46.56]},
+    {"town": "Bellinzona", "latin": "Bilitio", "at": [9.02, 46.20]},
+    {"town": "Lugano", "latin": "Luganum", "at": [8.96, 46.01]},
+    {"town": "Como", "latin": "Comum", "at": [9.08, 45.81]},
+    {"town": "Milan", "latin": "Mediolanum", "at": [9.19, 45.46]}
+   ],
+   "segments": ["Comum-Mediolanum"],
+   "hand": [
+    {"label": "Basel-Como", "via": ["Basel", "Lucerne", "Flüelen", "Gotthard Pass", "Bellinzona", "Lugano", "Como"]}
+   ],
+   "source": "Itiner-e; the Gotthard road, opened by the bridge in the Schöllenen around 1230 and by 1490 the main route from Basel and Zurich over the Alps to Milan: https://en.wikipedia.org/wiki/Gotthard_Pass; Barrington Atlas (2000), maps 18-19",
+   "note": "No Roman road crosses the Gotthard; the Alpine course is hand-drawn, the Como-Milan approach is Itiner-e's."
+  },
+  {
+   "name": "Camino Frances",
+   "also": ["Camino de Santiago"],
+   "kind": "medieval",
+   "inUse1490": true,
+   "course": [
+    {"town": "Saint-Jean-Pied-de-Port", "at": [-1.24, 43.16]},
+    {"town": "Roncesvalles", "at": [-1.32, 43.01]},
+    {"town": "Pamplona", "latin": "Pompaelo", "at": [-1.65, 42.81]},
+    {"town": "Logroño", "at": [-2.45, 42.46]},
+    {"town": "Burgos", "at": [-3.70, 42.34]},
+    {"town": "León", "latin": "Legio", "at": [-5.57, 42.60]},
+    {"town": "Astorga", "latin": "Asturica Augusta", "at": [-6.06, 42.46]},
+    {"town": "Ponferrada", "at": [-6.60, 42.55]},
+    {"town": "Sarria", "at": [-7.41, 42.78]},
+    {"town": "Santiago de Compostela", "latin": "Compostella", "at": [-8.54, 42.88]}
+   ],
+   "segments": [],
+   "hand": [
+    {"label": "Roncesvalles-Santiago", "via": ["Saint-Jean-Pied-de-Port", "Roncesvalles", "Pamplona", "Logroño", "Burgos", "León", "Astorga", "Ponferrada", "Sarria", "Santiago de Compostela"]}
+   ],
+   "source": "the Camino Frances, the main pilgrim road to Santiago, with its hospitals, bridges and towns (Norbert Ohler, The Medieval Traveller, 1989; Diana Webb, Medieval European Pilgrimage, 2002): https://americanpilgrims.org/camino-frances-route-overview/; https://en.wikipedia.org/wiki/Camino_de_Santiago; it follows Roman roads in places (Itiner-e's roads of the Ebro and Asturica), but it is a medieval route",
+   "note": "Hand-drawn; it follows Roman roads in places but has no Itiner-e name."
+  },
+  {
+   "name": "Via Regia",
+   "kind": "medieval",
+   "inUse1490": true,
+   "course": [
+    {"town": "Frankfurt", "latin": "Francofurtum", "at": [8.68, 50.11]},
+    {"town": "Fulda", "latin": "Fulda", "at": [9.68, 50.55]},
+    {"town": "Eisenach", "latin": "Isenacum", "at": [10.32, 50.98]},
+    {"town": "Erfurt", "latin": "Erfordia", "at": [11.03, 50.98]},
+    {"town": "Naumburg", "latin": "Naumburgum", "at": [11.81, 51.15]},
+    {"town": "Leipzig", "latin": "Lipsia", "at": [12.38, 51.34]},
+    {"town": "Bautzen", "latin": "Budissa", "at": [14.42, 51.18]},
+    {"town": "Görlitz", "latin": "Gorlicium", "at": [14.99, 51.15]},
+    {"town": "Wrocław", "latin": "Vratislavia", "at": [17.03, 51.11]},
+    {"town": "Kraków", "latin": "Cracovia", "at": [19.94, 50.06]},
+    {"town": "Lviv", "latin": "Leopolis", "at": [24.03, 49.84]}
+   ],
+   "segments": [],
+   "hand": [
+    {"label": "Frankfurt-Lviv", "via": ["Frankfurt", "Fulda", "Eisenach", "Erfurt", "Naumburg", "Leipzig", "Bautzen", "Görlitz", "Wrocław", "Kraków", "Lviv"]}
+   ],
+   "source": "the Via Regia, the Royal Highway of the Holy Roman Empire from Frankfurt through Fulda, Eisenach, Erfurt and Leipzig to Görlitz, Breslau, Kraków and Lviv, the great east-west trade road and the road of the Frankfurt and Leipzig fairs in 1490: https://en.wikipedia.org/wiki/Via_Regia; https://www.via-regia.org/ (the Council of Europe's cultural route)",
+   "note": "Hand-drawn; a medieval road, not a Roman one. It lost its royal name after 1307, but its Frankfurt-Leipzig High Road was still the great east-west trade route in 1490."
+  },
+  {
+   "name": "Amber Road",
+   "kind": "medieval",
+   "inUse1490": true,
+   "course": [
+    {"town": "Gdańsk", "latin": "Gedanum", "at": [18.65, 54.35]},
+    {"town": "Poznań", "latin": "Posnania", "at": [16.93, 52.41]},
+    {"town": "Wrocław", "latin": "Vratislavia", "at": [17.03, 51.11]},
+    {"town": "Brno", "latin": "Bruna", "at": [16.61, 49.20]},
+    {"town": "Vienna", "latin": "Vindobona", "at": [16.37, 48.21]},
+    {"town": "Graz", "latin": "Graecia", "at": [15.44, 47.07]},
+    {"town": "Maribor", "latin": "Poetovio", "at": [15.65, 46.55]},
+    {"town": "Ljubljana", "latin": "Emona", "at": [14.51, 46.06]},
+    {"town": "Aquileia", "latin": "Aquileia", "at": [13.36, 45.77]}
+   ],
+   "segments": [],
+   "hand": [
+    {"label": "Gdansk-Aquileia", "via": ["Gdańsk", "Poznań", "Wrocław", "Brno", "Vienna", "Graz", "Maribor", "Ljubljana", "Aquileia"]}
+   ],
+   "source": "the Amber Road, the old Baltic-to-Adriatic route over the Moravian Gate and the Drava and Sava valleys to Aquileia, still the trade road from the Hanseatic ports through Vienna and the Alpine passes to Venice in 1490: https://en.wikipedia.org/wiki/Amber_Road; Barrington Atlas (2000), map 13 and 20",
+   "note": "Hand-drawn; a medieval trade route, parts of it on Roman roads. By 1490 amber was a small share of its cargo; the road carried the north-south trade of the Habsburg lands."
+  },
+  {
+   "name": "Flanders-Champagne-Italy road",
+   "also": ["Via di Fiandra"],
+   "kind": "medieval",
+   "inUse1490": true,
+   "course": [
+    {"town": "Bruges", "latin": "Brugae", "at": [3.22, 51.21]},
+    {"town": "Ghent", "latin": "Gandavum", "at": [3.73, 51.05]},
+    {"town": "Arras", "latin": "Nemetacum", "at": [2.78, 50.29]},
+    {"town": "Reims", "latin": "Durocortorum", "at": [4.03, 49.26]},
+    {"town": "Troyes", "latin": "Augustobona", "at": [4.09, 48.30]},
+    {"town": "Dijon", "latin": "Divio", "at": [5.01, 47.31]},
+    {"town": "Mâcon", "latin": "Matisco", "at": [4.83, 46.31]},
+    {"town": "Lyon", "latin": "Lugdunum", "at": [4.84, 45.76]},
+    {"town": "Chambéry", "latin": "Lemincum", "at": [5.92, 45.57]},
+    {"town": "Mont Cenis Pass", "latin": "Mons Cenisius", "at": [6.90, 45.26]},
+    {"town": "Susa", "latin": "Segusio", "at": [7.05, 45.14]},
+    {"town": "Turin", "latin": "Augusta Taurinorum", "at": [7.69, 45.07]},
+    {"town": "Vercelli", "latin": "Vercellae", "at": [8.42, 45.32]},
+    {"town": "Milan", "latin": "Mediolanum", "at": [9.19, 45.46]},
+    {"town": "Piacenza", "latin": "Placentia", "at": [9.69, 45.05]},
+    {"town": "Fidenza", "latin": "Fidentia", "at": [10.06, 44.87]},
+    {"town": "Cisa Pass", "latin": "Mons Cisa", "at": [9.93, 44.47]},
+    {"town": "Lucca", "latin": "Luca", "at": [10.50, 43.84]},
+    {"town": "Florence", "latin": "Florentia", "at": [11.25, 43.77]}
+   ],
+   "segments": [],
+   "hand": [
+    {"label": "Bruges-Florence", "via": ["Bruges", "Ghent", "Arras", "Reims", "Troyes", "Dijon", "Mâcon", "Lyon", "Chambéry", "Mont Cenis Pass", "Susa", "Turin", "Vercelli", "Milan", "Piacenza", "Fidenza", "Cisa Pass", "Lucca", "Florence"]}
+   ],
+   "source": "the Flanders-Champagne-Italy road, the cloth and banking route from Bruges and Ghent through the Champagne fairs at Troyes and over the Mont Cenis to Milan and Florence, still the great north-south trade road in 1490 though the fairs had declined (Fernand Braudel, The Mediterranean; https://en.wikipedia.org/wiki/Champagne_fairs); https://en.wikipedia.org/wiki/Via_Francigena",
+   "note": "Hand-drawn; a medieval trade route that follows Roman roads in places."
   }
  ]
 }
