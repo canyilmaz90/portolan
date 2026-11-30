@@ -456,17 +456,40 @@ export function resampleHydeToCover(hyde: Hyde1500, W: number, H: number, latTop
 
 /**
  * The Anthromes 12K classes of AD 1500 (Ellis et al. 2021, `an12_dgg_baseline.csv`), and how much of a cell's land each
- * means is closed forest. Woodland classes hold forest; treeless, rangeland, steppe, cropland, village, settlement and
- * dryland classes are open. The woodland classes are not all unbroken forest: residential woodlands are settled forest
- * with fields, fallow and wood-pasture cleared within them (only ~70% closed), populated woodlands a little more, and
- * wild woodlands nearly whole — which is what keeps the Moscow forest zone from reading as 97% forest while the royal
- * forests of the Île-de-France still stand.
+ * means is closed forest (the class codes and names are the bundle's own legend, `anthromes_12K_DGG_v1_map_legend`).
+ * The woodland classes hold forest: residential woodlands are settled forest with fields, fallow and wood-pasture
+ * cleared within them (only ~70% closed), populated woodlands a little more, remote woodlands more still, and wild
+ * woodlands nearly whole — which is what keeps the Moscow forest zone from reading as 97% forest while the royal
+ * forests of the Île-de-France still stand. The settled classes below (residential and populated croplands and
+ * rangelands, the villages and settlements) are not open either: they held the coppice, wood-pasture and hedgerow
+ * timber the national forest histories count as wood — residential rangelands were in large part wood-pasture (0.40),
+ * residential rainfed croplands carried coppice and hedgerow (0.25), populated rangelands rather less (0.35), and so
+ * on. Without those shares Bohemia's basin read 4% forest and the Île-de-France 12%, against the sources' 25-35% and
+ * ~25% (the figures are the closed-forest share; the open field and fallow is drawn separately). The treeless,
+ * steppe, dryland and ice classes stay open (0), and the potential-vegetation woody mask still caps the forest so no
+ * closed forest grows on steppe or semi-desert however a settled class is scored.
  */
 export const ANTHROME_FOREST: Readonly<Record<number, number>> = {
+  11: 0.03, // Urban
+  12: 0.15, // Mixed settlements
+  21: 0.03, // Rice villages
+  22: 0.05, // Irrigated villages
+  23: 0.2, // Rainfed villages
+  24: 0.1, // Pastoral villages
+  31: 0.05, // Residential irrigated croplands
+  32: 0.25, // Residential rainfed croplands
+  33: 0.12, // Populated croplands
+  34: 0.05, // Remote croplands
+  41: 0.4, // Residential rangelands
+  42: 0.35, // Populated rangelands
+  43: 0.18, // Remote rangelands
   51: 0.7, // Residential woodlands
   52: 0.8, // Populated woodlands
   53: 0.9, // Remote woodlands
+  54: 0.0, // Inhabited treeless & barren lands
   61: 1.0, // Wild woodlands
+  62: 0.0, // Wild treeless & barren lands
+  63: 0.0, // Ice, uninhabited
 };
 
 /** A polygon (a DGG hexagon's ring in lon/lat) and the closed-forest share its AD 1500 anthrome class assigns it. */
@@ -564,6 +587,92 @@ export function resampleFieldToCover(field: Float32Array, sw: number, sh: number
   return blur(resampleEquirect(field, sw, sh, W, H, latTop), W, H, sigma);
 }
 
+/** A separable box blur (the mean over a (2r+1) x (2r+1) window) of `src`, wrapping east-west and clamped north-south,
+ * by running sums so its cost is independent of `radius`. */
+export function boxBlur(src: Uint8Array | Float32Array, W: number, H: number, radius: number, out?: Float32Array): Float32Array {
+  const r = Math.max(1, radius);
+  const N = W * H;
+  const tmp = new Float32Array(N);
+  const dst = out ?? new Float32Array(N);
+  for (let y = 0; y < H; y++) {
+    const row = y * W;
+    let sum = 0;
+    for (let k = -r; k <= r; k++) sum += src[row + ((((k % W) + W) % W) as number)]!;
+    for (let x = 0; x < W; x++) {
+      tmp[row + x] = sum;
+      sum -= src[row + (((x - r) % W + W) % W)]!;
+      sum += src[row + (((x + r + 1) % W + W) % W)]!;
+    }
+  }
+  for (let x = 0; x < W; x++) {
+    let sum = 0;
+    for (let k = -r; k <= r; k++) sum += tmp[Math.max(0, Math.min(H - 1, k)) * W + x]!;
+    for (let y = 0; y < H; y++) {
+      dst[y * W + x] = sum;
+      sum -= tmp[Math.max(0, Math.min(H - 1, y - r)) * W + x]!;
+      sum += tmp[Math.max(0, Math.min(H - 1, y + r + 1)) * W + x]!;
+    }
+  }
+  return dst;
+}
+
+/**
+ * Places a fraction field `target` onto the available land, choosing the pixels by their `score` rank within a
+ * smooth window, so the 1500 data sets only the totals per neighbourhood and the fine pattern (the score) decides
+ * where the woods or fields lie. For each pixel, `rank` is the local share of available pixels whose score is no
+ * higher than its own (the local cumulative distribution of the score, estimated over `bins` from box-blurred
+ * per-bin indicators, so it costs `bins` box blurs and does not grow with `radius`), and the result is
+ * `avail * smoothstep(1 - p - soft, 1 - p + soft, rank)` where `p = target / avail` is the local share to fill. The
+ * smoothstep (not a step) keeps the boundary between wooded and open soft, so the result keeps the modern woods'
+ * shapes where the share falls and grows woods on steep, high open ground where it rises, with no hard edge. Pixels
+ * with no available land are untouched (0).
+ */
+export function placeByRank(
+  target: Float32Array,
+  score: Float32Array,
+  avail: Float32Array,
+  W: number,
+  H: number,
+  radius = 12,
+  bins = 32,
+  soft = 0.06,
+): Float32Array {
+  const N = W * H;
+  const mask = new Uint8Array(N);
+  const binOf = new Uint8Array(N);
+  for (let i = 0; i < N; i++) {
+    if (avail[i]! > 0.005) {
+      mask[i] = 1;
+      const s = score[i]! < 0 ? 0 : score[i]! > 1 ? 1 : score[i]!;
+      binOf[i] = Math.min(bins - 1, (s * bins) | 0);
+    }
+  }
+  const localCount = boxBlur(mask, W, H, radius);
+  const cum = new Float32Array(N);
+  const ind = new Uint8Array(N);
+  const cnt = new Float32Array(N);
+  const out = new Float32Array(N); // doubles as the rank, then the placed fraction
+  for (let b = 0; b < bins; b++) {
+    for (let i = 0; i < N; i++) ind[i] = mask[i]! !== 0 && binOf[i]! === b ? 1 : 0;
+    boxBlur(ind, W, H, radius, cnt);
+    for (let i = 0; i < N; i++) {
+      if (mask[i]! !== 0 && binOf[i]! === b) {
+        const denom = localCount[i]!;
+        out[i] = denom > 0 ? (cum[i]! + 0.5 * cnt[i]!) / denom : 0;
+      }
+      cum[i] += cnt[i]!;
+    }
+  }
+  for (let i = 0; i < N; i++) {
+    if (mask[i] === 0) continue;
+    const a = avail[i]!;
+    const p = Math.max(0, Math.min(1, target[i]! / Math.max(a, 1e-6)));
+    const t = Math.max(0, Math.min(1, (out[i]! - (1 - p - soft)) / (2 * soft)));
+    out[i] = a * (t * t * (3 - 2 * t));
+  }
+  return out;
+}
+
 /**
  * The cover of 1490: the modern cover (r trees, g conifers' share of trees, b crops, a not-bare, each 0..255) with
  * (a) the AD 1500 cropland and grazing of HYDE 3.2 (`hyde`, resampled to the cover grid) applied everywhere, so the
@@ -651,25 +760,26 @@ export function cover1490(
     }
   }
 
-  // The modern cover as fractions.
+  // The modern cover as fractions: not-bare A, trees rM, conifer share gM, crops bM.
   const A = new Float32Array(W * H);
   const rM = new Float32Array(W * H);
   const gM = new Float32Array(W * H);
+  const bM = new Float32Array(W * H);
   for (let i = 0; i < W * H; i++) {
     A[i] = cover[4 * i + 3]! / 255;
     rM[i] = cover[4 * i]! / 255;
     gM[i] = cover[4 * i + 1]! / 255;
+    bM[i] = cover[4 * i + 2]! / 255;
   }
 
-  // The crop follows HYDE's cropland directly, so the totals per area are exactly HYDE's. The forest is the land left
-  // over (not-bare less crop and grazing) scaled by the AD 1500 anthrome's woodland share (`wood`, so treeless,
-  // rangeland, steppe, cropland and dryland cells stay open — not every leftover cell is woods) and capped by the
-  // potential-vegetation woody mask (`woody`, so no closed forest on steppe or semi-desert). On the Mediterranean belt
-  // it stays part 2's altitude/slope forest (rM x keepTree, not HYDE's residual, so Italy is not cut twice), blended by
-  // the smooth weight so no edge appears. Without `wood`/`woody`, this is part 3's composition exactly. The open ground
-  // is what is left: HYDE's grazing and the anthrome's open land off the belt, the cleared slopes on it.
-  const cropF = new Float32Array(W * H);
-  const forestF = new Float32Array(W * H);
+  // The smooth per-pixel targets of 1490 (the totals per area, before the fine pattern is laid over them). The crop
+  // follows HYDE's cropland; the forest is the land left over (not-bare less crop and grazing) scaled by the AD 1500
+  // anthrome's woodland share (`wood`, so treeless, rangeland, steppe, cropland and dryland cells stay open) and
+  // capped by the potential-vegetation woody mask (`woody`, so no closed forest on steppe or semi-desert), with part
+  // 2's altitude/slope forest standing in its place over the Mediterranean belt (blended by `weight`, so Italy is not
+  // cut twice). Without `wood`/`woody` this is part 3's composition exactly.
+  const cropTarget = new Float32Array(W * H);
+  const forestTarget = new Float32Array(W * H);
   const woodF = hyde.wood;
   const woodyF = hyde.woody;
   for (let i = 0; i < W * H; i++) {
@@ -677,11 +787,38 @@ export function cover1490(
     const cropT = Math.min(hyde.crop[i]!, A[i]!);
     const grazeT = Math.min(hyde.graze[i]!, Math.max(0, A[i]! - cropT));
     const forestH = Math.max(0, A[i]! - cropT - grazeT);
-    cropF[i] = cropT;
+    cropTarget[i] = cropT;
     const forest1490 = forestH * (woodF ? woodF[i]! : 1) * (woodyF ? woodyF[i]! : 1);
     const ft = (1 - weight[i]!) * forest1490 + weight[i]! * (rM[i]! * keepTree[i]!);
-    forestF[i] = Math.max(0, Math.min(A[i]! - cropT, ft));
+    forestTarget[i] = Math.max(0, Math.min(A[i]! - cropT, ft));
   }
+
+  // The fine pattern decides where those totals sit (P-40 part 5): the crop is placed on the flattest, lowest, best
+  // (already-farmed) ground first, and the forest on the most wooded ground — the modern cover's trees first, then
+  // steep and high ground (farmers cleared the flat, low, valley and near-town land first, so that ground gives up its
+  // woods first and the steep and high ground keeps or regains them). Each is chosen by its rank within a smooth
+  // window, so the 1500 data only sets how much wood and field an area has and the fine pattern says where, with a soft
+  // threshold so the woods keep their shapes and nothing reads as a hard edge. The score is the modern share (weight 1)
+  // plus slope and altitude (weight 0.4 each, then the whole divided by 1.8), so a modern forest pixel always outranks
+  // an open one (the gap 0.11), while slope and altitude still order the pixels within the woods and within the open —
+  // that is what keeps the woods' shapes as the share falls and grows them on steep, high open ground as it rises.
+  const slopeNorm = new Float32Array(W * H);
+  const altNorm = new Float32Array(W * H);
+  const cropScore = new Float32Array(W * H);
+  const forestScore = new Float32Array(W * H);
+  for (let i = 0; i < W * H; i++) {
+    if (land[i]! <= 0) continue;
+    const sn = Math.min(1, slope[i]! / 0.25);
+    const an = Math.min(1, Math.max(0, heights[i]!) / 2000);
+    slopeNorm[i] = sn;
+    altNorm[i] = an;
+    cropScore[i] = Math.min(1, (bM[i]! + 0.4 * (1 - sn) + 0.4 * (1 - an)) / 1.8);
+    forestScore[i] = Math.min(1, (rM[i]! + 0.4 * sn + 0.4 * an) / 1.8);
+  }
+  const cropF = placeByRank(cropTarget, cropScore, A, W, H);
+  const availForest = new Float32Array(W * H);
+  for (let i = 0; i < W * H; i++) availForest[i] = Math.max(0, A[i]! - cropF[i]!);
+  const forestF = placeByRank(forestTarget, forestScore, availForest, W, H);
 
   // Assemble: r trees, g conifer share of trees, b crops, a not-bare; the marshes laid in as open wet ground on top.
   const out = cover.slice();
@@ -819,4 +956,97 @@ export function areaMean(
     }
   }
   return n ? sum / n : 0;
+}
+
+/** A window for the fine-pattern check (P-40 part 5): the 1490 forest should stay correlated with the modern forest
+ * where the share is similar, and the share of the forest on steep slopes should rise where the 1500 data clears the
+ * low, flat ground. */
+export interface PatternWindow {
+  name: string;
+  west: number;
+  east: number;
+  south: number;
+  north: number;
+}
+
+/** The five windows the brief names for the fine-pattern check. */
+export const PATTERN_WINDOWS: PatternWindow[] = [
+  { name: "Mugello", west: 11.0, east: 11.6, south: 43.8, north: 44.15 },
+  { name: "Vosges", west: 6.5, east: 7.5, south: 47.8, north: 48.6 },
+  { name: "Bohemian forest edge", west: 13.0, east: 14.0, south: 48.6, north: 49.6 },
+  { name: "Apennines above Bologna", west: 10.8, east: 11.6, south: 44.0, north: 44.5 },
+  { name: "Ardennes", west: 4.5, east: 6.0, south: 49.5, north: 50.5 },
+];
+
+/** Per-window fine-pattern figures: the Pearson correlation of the 1490 forest with the modern forest, and the share
+ * of the forest standing on slopes of at least `steep` (m/m) before and after. */
+export interface PatternStats {
+  corr: number;
+  steepBefore: number;
+  steepAfter: number;
+}
+
+/** The fine-pattern check over the named windows: correlation (should stay high where the share is similar, so the
+ * 1490 woods keep the modern woods' shapes) and the steep-slope share of the forest before and after (should rise
+ * where the 1500 data clears the flat ground and keeps the steep). */
+export function forestPatternCheck(
+  coverBefore: Float32Array,
+  coverAfter: Float32Array,
+  heights: Float32Array,
+  land: Float32Array,
+  W: number,
+  H: number,
+  latTop: number,
+  windows: PatternWindow[] = PATTERN_WINDOWS,
+  steep = 0.15,
+): PatternStats[] {
+  const landHeights = new Float32Array(W * H);
+  for (let i = 0; i < W * H; i++) landHeights[i] = land[i]! > 0 ? Math.max(0, heights[i]!) : 0;
+  const slope = slopeField(landHeights, W, H);
+  return windows.map((win) => {
+    const x0 = Math.max(0, Math.floor(projectX(win.west, W)));
+    const x1 = Math.min(W - 1, Math.ceil(projectX(win.east, W)));
+    const y0 = Math.max(0, Math.floor(projectY(win.north, W, H, latTop)));
+    const y1 = Math.min(H - 1, Math.ceil(projectY(win.south, W, H, latTop)));
+    let n = 0;
+    let sx = 0;
+    let sy = 0;
+    let sxx = 0;
+    let syy = 0;
+    let sxy = 0;
+    let steepBeforeN = 0;
+    let steepBeforeD = 0;
+    let steepAfterN = 0;
+    let steepAfterD = 0;
+    for (let y = y0; y <= y1; y++) {
+      for (let x = x0; x <= x1; x++) {
+        const i = y * W + x;
+        if (land[i]! <= 0) continue;
+        const b = coverBefore[4 * i]! / 255;
+        const a = coverAfter[4 * i]! / 255;
+        n++;
+        sx += b;
+        sy += a;
+        sxx += b * b;
+        syy += a * a;
+        sxy += b * a;
+        if (slope[i]! >= steep) {
+          steepBeforeN += b;
+          steepAfterN += a;
+        }
+        steepBeforeD += b;
+        steepAfterD += a;
+      }
+    }
+    if (!n) return { corr: 0, steepBefore: 0, steepAfter: 0 };
+    const cov = sxy - (sx * sy) / n;
+    const vx = sxx - (sx * sx) / n;
+    const vy = syy - (sy * sy) / n;
+    const corr = vx > 1e-9 && vy > 1e-9 ? cov / Math.sqrt(vx * vy) : 0;
+    return {
+      corr,
+      steepBefore: steepBeforeD > 0 ? steepBeforeN / steepBeforeD : 0,
+      steepAfter: steepAfterD > 0 ? steepAfterN / steepAfterD : 0,
+    };
+  });
 }

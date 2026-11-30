@@ -384,12 +384,21 @@ describe("terrain 1490 cover (P-40)", () => {
         [32, 6],
         [28, 6],
         [27, 5],
-      ], // record 1 -> residential rainfed croplands (32) -> 0
+      ], // record 1 -> inhabited treeless & barren (54) -> 0
+      [
+        [10, 20],
+        [14, 20],
+        [15, 21],
+        [14, 22],
+        [10, 22],
+        [9, 21],
+      ], // record 2 -> residential rainfed croplands (32) -> 0.25
     ]);
-    const out = rasterizeAnthrome1500(shp, makeCsv([[1, 61], [2, 32]]), W, H);
+    const out = rasterizeAnthrome1500(shp, makeCsv([[1, 61], [2, 54], [3, 32]]), W, H);
     const cell = (lon: number, lat: number) => Math.floor(((90 - lat) / 180) * H) * W + Math.floor(((lon + 180) / 360) * W);
     expect(out[cell(10, 45)]).toBeCloseTo(ANTHROME_FOREST[61]!, 5);
-    expect(out[cell(30, 5)]).toBe(0); // cropland: no forest
+    expect(out[cell(30, 5)]).toBe(0); // treeless: no forest
+    expect(out[cell(12, 21)]).toBeCloseTo(ANTHROME_FOREST[32]!, 5); // cropland: coppice/hedgerow share
   });
 
   it("readWoodyMask maps woody / non-woody / nodata to 1 / 0 / 0", async () => {

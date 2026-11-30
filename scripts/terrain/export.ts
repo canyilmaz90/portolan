@@ -39,7 +39,7 @@ import { CoastGrid } from "../map/coast.ts";
 import { slug } from "../map/lib.ts";
 import { LAKE_RULES, OUT_DIR, OUT_TOPO, ROOT } from "../map/paths.ts";
 import { coverGrid, WATER_UNKNOWN } from "./cover.ts";
-import { AREAS, areaMean, cover1490, loadMarshes, rasterizeAnthrome1500, readHyde1500, readWoodyMask, resampleFieldToCover, resampleHydeToCover, shares } from "./hyde.ts";
+import { AREAS, areaMean, cover1490, forestPatternCheck, loadMarshes, rasterizeAnthrome1500, readHyde1500, readWoodyMask, resampleFieldToCover, resampleHydeToCover, shares } from "./hyde.ts";
 import { INPAINT_FILL, INPAINT_SKIP, inpaintGrid, landSourceWeight, URBAN_MASK } from "./inpaint.ts";
 
 const RAW = join(ROOT, "data/raw/terrain");
@@ -558,6 +558,12 @@ if (apply1490) {
     console.log(
       `  ${area.name.padEnd(22)} forest ${pct(before.forest)}->${pct(after.forest)}  crops ${pct(before.crops)}->${pct(after.crops)}` +
         `  open ${pct(before.open)}->${pct(after.open)}  bare ${pct(before.bare)}->${pct(after.bare)}${hydeNote}${lit}`,
+    );
+  }
+  console.log("fine pattern: 1490 forest correlation with the modern forest, and share of forest on slopes >= 15% (modern -> 1490):");
+  for (const w of forestPatternCheck(coverMean, cover1490Mean, etopo, coastField, W, H, latTop)) {
+    console.log(
+      `  ${w.name.padEnd(24)} corr ${w.corr.toFixed(3)}  steep ${(100 * w.steepBefore).toFixed(0).padStart(3)}%->${(100 * w.steepAfter).toFixed(0).padStart(3)}%`,
     );
   }
 }
