@@ -34,6 +34,8 @@
     "city:build": "node scripts/city/build.ts",
     "places:download": "node scripts/map/download.ts data/places/sources.json data/raw/places",
     "places:build": "node --max-old-space-size=8192 scripts/places/build.ts",
+    "roads:download": "node scripts/map/download.ts data/roads/sources.json data/raw/roads",
+    "roads:build": "node --max-old-space-size=8192 scripts/roads/build.ts",
     "places:review": "node scripts/places/review.ts",
     "places:sheet": "node --max-old-space-size=8192 scripts/places/sheet.ts"
   },

@@ -3,6 +3,7 @@
 //        npm run terrain:download            (rasters: scripts/terrain/sources.json)
 //        npm run flags:download              (the banners' heraldic figures: data/flags/charges.json)
 //        npm run places:download             (the gazetteers and town sizes: data/places/sources.json)
+//        npm run roads:download              (Itiner-e's Roman roads: data/roads/sources.json)
 
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
@@ -19,6 +20,9 @@ interface Source {
   /** A source its publisher rebuilds in place (GeoNames' daily dumps): `sha256` is the copy the committed output was
    * built from, and a newer copy is kept with a warning instead of failing. */
   moving?: boolean;
+  /** What the source says it is, for the credits: its version and authors, beside `title`, `page` and `license`. */
+  version?: string;
+  authors?: string;
 }
 
 const sha256 = (buf: Uint8Array): string => createHash("sha256").update(buf).digest("hex");
