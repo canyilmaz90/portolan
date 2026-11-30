@@ -5,20 +5,28 @@
 // and the Apennines read as one forest, and the Roman Campagna and the Pontine Marshes as farmland, with no wetland
 // in the Po views. The world of 1490 was not that: the Mediterranean hillsides below about 1,000 m were cleared for
 // terraces, olives, vines, chestnut and pasture (the woodland pushed onto the ridges, beech and fir above), and the
-// Pontine, the Maremma, the Po delta's valli and the Valli Veronesi were marshes, drained only in the modern age.
+// Pontine, the Maremma, the Po delta's valli, the Valli Veronesi, the Camargue, the Neretva delta, the Albufera of
+// Valencia and the Guadalquivir marismas were marshes, drained only in the modern age.
 //
 // The direction of the task is a 1490 cover layer from a gridded land-use reconstruction, KK10 or HYDE, applied at
 // its coarse resolution over the fine modern cover (so the fine pattern — relief, valleys, altitude — stays, but the
 // totals per area match 1490), modulated by altitude and slope from the heights the export already reads, plus the
-// marshes of 1490 kept in `data/places/marshes-1490.json`. That coarse-rescaling hook is `applyLandUse1490` below: it
-// takes a 5-arc-minute crop and pasture grid for ~1500 and rescales the fine cover to match it per cell, ready for
-// the real HYDE/KK10 grid.
+// marshes of 1490 kept in `data/places/marshes-1490.json` (Italy) and `data/places/marshes-1490-world.json` (the rest
+// of the Mediterranean). That coarse-rescaling hook is `applyLandUse1490` below: it takes a 5-arc-minute crop and
+// pasture grid for ~1500 and rescales the fine cover to match it per cell, ready for the real HYDE/KK10 grid.
 //
-// The gridded sources are not yet fetched in this worktree (see the report): KK10 is a single 18.5 GB NetCDF-4 on
-// PANGAEA and HYDE 3.3's gridded files sit behind an Anubis challenge on landuse.sites.uu.nl, so neither is in
-// `data/raw/terrain` yet. Until the grid is dropped in, `cover1490` applies the parts that are certain and hold on
-// their own — the marshes, and the cleared-slope/altitude correction that removes the reforestation and the conifer
-// plantations of the last century within Italy — and leaves the crop/pasture totals for the HYDE grid.
+// The gridded sources are not yet fetched (see scripts/terrain/sources.json): HYDE 3.3 and 3.2 sit behind a bot
+// check on landuse.sites.uu.nl and Yoda, and ISIMIP's HYDE-derived files cover 1861 onward, so neither is in
+// `data/raw/terrain`. Until the grid is dropped in, `cover1490` applies the parts that are certain and hold on their
+// own — the marshes, and the cleared-slope/altitude correction that removes the reforestation and the conifer
+// plantations of the last century over the Mediterranean climate belt — and leaves the crop/pasture totals for HYDE.
+//
+// The correction's extent is a smooth field, not a box (the first rule: no perfect geometry — a latitude/longitude
+// rectangle's straight edges would read as ruled lines through the Alps, Provence and Dalmatia once forests are drawn
+// again). It is the product of three soft factors: latitude (full across 36–46 N, gone below 33 N and above 49 N),
+// distance from the Mediterranean sea (full within ~1.6° of the coast, gone ~4° inland), and a longitude ramp that
+// keeps the open Atlantic (west of -7° E) untouched. The Mediterranean sea itself is flooded from the map's own coast
+// field with the Strait of Gibraltar gated off, so the field follows the land and fades with no edge anywhere.
 //
 // Sources named in this module:
 // - Kaplan, J.O., Krumhardt, K.M. & Zimmermann, N. (2009). The prehistoric and preindustrial deforestation of Europe.
@@ -66,17 +74,152 @@ export interface MarshesFile {
 export const loadMarshes = (path: string): Marsh[] =>
   (JSON.parse(readFileSync(path, "utf8")) as MarshesFile).marshes;
 
-/**
- * Italy (and its seas' margin) where the cleared-slope/altitude correction applies. The reforestation the correction
- * removes is a Mediterranean phenomenon (the rest of the world waits for the HYDE grid), and every area the task
- * names — Liguria, the Mugello, the Casentino, the Campagna, the Pontine, the Po delta, the Lomellina — lies in it.
- */
-export const REGION = { west: 6, east: 19, south: 36.5, north: 47.5 } as const;
+/** The Mediterranean belt's outer box in lon/lat: the correction's weight is 0 outside it, so it is only ever built
+ * and applied there. */
+export const MED_BOX = { west: -12, east: 32, south: 30, north: 48 } as const;
+
+/** Deep-sea seed points in the Mediterranean and its connected seas (western basin, Tyrrhenian, Ionian, Adriatic,
+ * Aegean). Several, so the flood is whole even where a narrow strait is drawn as land at this grid. */
+const MED_SEEDS: [number, number][] = [
+  [5, 40],
+  [12, 40],
+  [18, 38],
+  [15, 42.5],
+  [25, 37],
+];
+
+/** Sea cells at the Strait of Gibraltar, cut from the flood so the Mediterranean stays apart from the open Atlantic
+ * (which is not Mediterranean climate and must stay untouched). */
+const gibraltarGate = (lon: number, lat: number): boolean => lon >= -6.2 && lon <= -5.0 && lat >= 35.5 && lat <= 36.5;
+
+/** How far (in cover pixels) the correction reaches inland from the Mediterranean coast: full within ~1.6° (~75 px),
+ * gone by ~4° (~180 px). Italy, Provence, Dalmatia and Greece are all within ~1.5° of the sea, so they stay full. */
+const COAST_FULL_PX = 75;
+const COAST_GONE_PX = 180;
 
 export const smoothstep = (a: number, b: number, v: number): number => {
   const t = Math.max(0, Math.min(1, (v - a) / (b - a)));
   return t * t * (3 - 2 * t);
 };
+
+/** The correction's weight by latitude: full across 36–46 N, gone below 33 N and above 49 N (wide, soft bands). */
+export const latitudeWeight = (lat: number): number =>
+  smoothstep(33, 36, lat) * (1 - smoothstep(45.5, 49, lat));
+
+/** The correction's weight by longitude: off the open Atlantic — gone west of -7° E, full by -4° E (the Atlantic
+ * facade of Iberia and France is not Mediterranean). */
+export const atlanticWeight = (lon: number): number => smoothstep(-7, -4, lon);
+
+/** The correction's weight by distance from the Mediterranean coast: full by the shore, fading smoothly inland. */
+const coastWeight = (px: number): number => 1 - smoothstep(COAST_FULL_PX, COAST_GONE_PX, px);
+
+/** A flood-filled sea mask and its box (local, not the whole grid). */
+export interface SeaMask {
+  mask: Uint8Array;
+  x0: number;
+  y0: number;
+  w: number;
+  h: number;
+}
+
+/**
+ * The Mediterranean sea (and its connected seas) as a mask on the cover grid, flooded from the seeds over the sea
+ * field (`land <= 0`, the signed coast field). The Strait of Gibraltar is gated off so the Atlantic stays apart; the
+ * Dardanelles and the Bosphorus are narrower than a pixel here, so the Black Sea stays apart too. Only the box of
+ * `MED_BOX` is visited.
+ */
+export function mediterraneanSea(land: Float32Array, W: number, H: number, latTop: number): SeaMask {
+  const x0 = Math.max(0, Math.floor(projectX(MED_BOX.west, W)));
+  const x1 = Math.min(W - 1, Math.ceil(projectX(MED_BOX.east, W)));
+  const y0 = Math.max(0, Math.floor(projectY(MED_BOX.north, W, H, latTop)));
+  const y1 = Math.min(H - 1, Math.ceil(projectY(MED_BOX.south, W, H, latTop)));
+  const bw = x1 - x0 + 1;
+  const bh = y1 - y0 + 1;
+  const mask = new Uint8Array(bw * bh);
+  const gate = new Uint8Array(bw * bh);
+  for (let ly = 0; ly < bh; ly++) {
+    for (let lx = 0; lx < bw; lx++) {
+      if (gibraltarGate(unprojectLon(x0 + lx, W), unprojectLat(y0 + ly, W, H, latTop))) gate[ly * bw + lx] = 1;
+    }
+  }
+  let frontier: number[] = [];
+  for (const [lon, lat] of MED_SEEDS) {
+    const sx = Math.round(projectX(lon, W)) - x0;
+    const sy = Math.round(projectY(lat, W, H, latTop)) - y0;
+    if (sx < 0 || sx >= bw || sy < 0 || sy >= bh) continue;
+    const i = sy * bw + sx;
+    if (land[(y0 + sy) * W + x0 + sx]! <= 0 && !gate[i] && !mask[i]) {
+      mask[i] = 1;
+      frontier.push(i);
+    }
+  }
+  while (frontier.length > 0) {
+    const next: number[] = [];
+    for (const i of frontier) {
+      const lx = i % bw;
+      const ly = (i / bw) | 0;
+      for (const [dx, dy] of [
+        [1, 0],
+        [-1, 0],
+        [0, 1],
+        [0, -1],
+      ] as const) {
+        const nx = lx + dx;
+        const ny = ly + dy;
+        if (nx < 0 || nx >= bw || ny < 0 || ny >= bh) continue;
+        const ni = ny * bw + nx;
+        if (mask[ni] || gate[ni]) continue;
+        if (land[(y0 + ny) * W + x0 + nx]! > 0) continue;
+        mask[ni] = 1;
+        next.push(ni);
+      }
+    }
+    frontier = next;
+  }
+  return { mask, x0, y0, w: bw, h: bh };
+}
+
+/**
+ * Approximate distance (in cover-grid pixels) to the nearest sea cell of `sea`'s mask, by the 3-4 chamfer over the
+ * sea's own box. Sea cells are 0; everything else the distance to the nearest sea, so the fade is smooth and has no
+ * hard edge (a 4-neighbour flood would leave diamond-shaped steps).
+ */
+export function distanceToSea(sea: SeaMask): Float32Array {
+  const { mask, w, h } = sea;
+  const d = new Float32Array(w * h);
+  d.fill(1e9);
+  for (let i = 0; i < w * h; i++) if (mask[i]) d[i] = 0;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const i = y * w + x;
+      if (mask[i]) continue;
+      let best = d[i]!;
+      if (x > 0) best = Math.min(best, d[i - 1]! + 3);
+      if (y > 0) {
+        best = Math.min(best, d[i - w]! + 3);
+        if (x > 0) best = Math.min(best, d[i - 1 - w]! + 4);
+        if (x < w - 1) best = Math.min(best, d[i + 1 - w]! + 4);
+      }
+      d[i] = best;
+    }
+  }
+  for (let y = h - 1; y >= 0; y--) {
+    for (let x = w - 1; x >= 0; x--) {
+      const i = y * w + x;
+      if (mask[i]) continue;
+      let best = d[i]!;
+      if (x < w - 1) best = Math.min(best, d[i + 1]! + 3);
+      if (y < h - 1) {
+        best = Math.min(best, d[i + w]! + 3);
+        if (x < w - 1) best = Math.min(best, d[i + 1 + w]! + 4);
+        if (x > 0) best = Math.min(best, d[i - 1 + w]! + 4);
+      }
+      d[i] = best;
+    }
+  }
+  for (let i = 0; i < w * h; i++) d[i] = mask[i] ? 0 : d[i]! / 3;
+  return d;
+}
 
 /**
  * How much of today's broadleaf/closed forest stands in 1490 on the Mediterranean slopes, by altitude (m) and slope
@@ -250,8 +393,10 @@ export function applyLandUse1490(
 
 /**
  * The cover of 1490: the modern cover (r trees, g conifers' share of trees, b crops, a not-bare, each 0..255) with
- * the marshes laid in as open wet ground, and, within Italy, the last century's reforestation and conifer plantations
- * cut back by altitude and slope. The HYDE grid's crop/pasture rescaling is not applied until it is fetched.
+ * the marshes laid in as open wet ground, and, over the Mediterranean climate belt, the last century's reforestation
+ * and conifer plantations cut back by altitude and slope, weighted by a smooth field (latitude, distance from the
+ * Mediterranean coast, and off the Atlantic) so the correction follows the land and has no edge anywhere. The HYDE
+ * grid's crop/pasture rescaling is not applied until it is fetched.
  */
 export function cover1490(
   cover: Float32Array,
@@ -267,13 +412,18 @@ export function cover1490(
   for (let i = 0; i < W * H; i++) landHeights[i] = land[i]! > 0 ? Math.max(0, heights[i]!) : 0;
   const slope = slopeField(landHeights, W, H);
   const marsh = rasterizeMarshes(marshes, W, H, latTop);
-  const x0 = projectX(REGION.west, W);
-  const x1 = projectX(REGION.east, W);
-  const y0 = projectY(REGION.north, W, H, latTop);
-  const y1 = projectY(REGION.south, W, H, latTop);
+  // The correction's smooth weight: latitude and the Atlantic per row/column, the coast by distance from the sea.
+  const sea = mediterraneanSea(land, W, H, latTop);
+  const dSea = distanceToSea(sea);
+  const latW = new Float32Array(H);
+  for (let y = 0; y < H; y++) latW[y] = latitudeWeight(unprojectLat(y, W, H, latTop));
+  const atlW = new Float32Array(W);
+  for (let x = 0; x < W; x++) atlW[x] = atlanticWeight(unprojectLon(x, W));
   const out = cover.slice();
   for (let y = 0; y < H; y++) {
-    const inRegion = y >= y0 && y <= y1;
+    const ly = y - sea.y0;
+    const inBox = ly >= 0 && ly < sea.h;
+    const latF = latW[y]!;
     for (let x = 0; x < W; x++) {
       const i = y * W + x;
       if (land[i]! <= 0) continue;
@@ -285,11 +435,13 @@ export function cover1490(
         out[4 * i + 3] = cover[4 * i + 3]! * (1 - m) + 255 * m;
         continue;
       }
-      if (inRegion && x >= x0 && x <= x1) {
-        const h = Math.max(0, heights[i]!);
-        out[4 * i] = cover[4 * i]! * treeKeep(h, slope[i]!);
-        out[4 * i + 1] = cover[4 * i + 1]! * coniferKeep(h);
-      }
+      const lx = x - sea.x0;
+      if (!inBox || lx < 0 || lx >= sea.w) continue;
+      const w = latF * atlW[x]! * coastWeight(dSea[ly * sea.w + lx]!);
+      if (w <= 0) continue;
+      const h = Math.max(0, heights[i]!);
+      out[4 * i] = cover[4 * i]! * (1 - w * (1 - treeKeep(h, slope[i]!)));
+      out[4 * i + 1] = cover[4 * i + 1]! * (1 - w * (1 - coniferKeep(h)));
     }
   }
   return out;
@@ -365,4 +517,8 @@ export const AREAS: Area[] = [
   { name: "Pontine plain", west: 12.7, east: 13.3, south: 41.25, north: 41.6 },
   { name: "Po delta", west: 12.1, east: 12.6, south: 44.75, north: 45.1 },
   { name: "Lomellina", west: 8.4, east: 9.1, south: 44.9, north: 45.35 },
+  { name: "Provence <600 m", west: 4.5, east: 6.5, south: 43.1, north: 44.2, maxHeight: 600 },
+  { name: "Camargue", west: 4.3, east: 4.8, south: 43.3, north: 43.7 },
+  { name: "Dalmatia coast <600 m", west: 15.3, east: 18.3, south: 42.4, north: 44.6, maxHeight: 600 },
+  { name: "Valencia huerta", west: -0.8, east: 0.0, south: 39.2, north: 39.7, maxHeight: 200 },
 ];

@@ -2,9 +2,13 @@ import { describe, expect, it } from "vitest";
 import {
   AREAS,
   applyLandUse1490,
+  atlanticWeight,
   coniferKeep,
   cover1490,
+  distanceToSea,
   inverseMiller,
+  latitudeWeight,
+  mediterraneanSea,
   miller,
   projectX,
   projectY,
@@ -104,7 +108,7 @@ describe("terrain 1490 cover (P-40)", () => {
     expect(out[4 * outside + 2]).toBe(180);
   });
 
-  it("cover1490 cuts the reforestation inside Italy but not outside it", () => {
+  it("cover1490 cuts the reforestation on the Mediterranean coast and leaves the far world alone", () => {
     const [W, H, latTop] = [16384, 8192, 85];
     const cover = new Float32Array(W * H * 4);
     for (let i = 0; i < W * H; i++) {
@@ -114,13 +118,61 @@ describe("terrain 1490 cover (P-40)", () => {
       cover[4 * i + 3] = 255;
     }
     const heights = new Float32Array(W * H).fill(400); // below the beech belt
+    // Land everywhere, sea over the Mediterranean basin (lon -6..28, lat 35.5..44): the seeds sit in it, and the
+    // Ligurian coast at 44.3 N is land just north of its shore.
     const land = new Float32Array(W * H).fill(1);
+    const sx0 = Math.floor(projectX(-6, W));
+    const sx1 = Math.ceil(projectX(28, W));
+    const sy0 = Math.floor(projectY(44, W, H, latTop));
+    const sy1 = Math.ceil(projectY(35.5, W, H, latTop));
+    for (let y = sy0; y <= sy1; y++) for (let x = sx0; x <= sx1; x++) land[y * W + x] = -1;
     const out = cover1490(cover, heights, land, W, H, latTop, []);
     const idx = (lon: number, lat: number) => Math.round(projectY(lat, W, H, latTop)) * W + Math.round(projectX(lon, W));
-    const liguria = idx(9, 44.3);
-    const sahara = idx(10, 25); // outside the region
-    expect(out[4 * liguria]).toBeLessThan(255); // reforestation cut
-    expect(out[4 * sahara]).toBe(255); // world left alone
+    expect(out[4 * idx(9, 44.3)]).toBeLessThan(255); // Ligurian coast: reforestation cut
+    expect(out[4 * idx(10, 25)]).toBe(255); // Sahara: outside the belt, untouched
+    expect(out[4 * idx(-9, 40)]).toBe(255); // Atlantic Iberia: off the Mediterranean, untouched
+  });
+
+  it("mediterraneanSea floods the connected sea and distanceToSea grows smoothly", () => {
+    const [W, H, latTop] = [512, 256, 85];
+    const land = new Float32Array(W * H).fill(1);
+    // A sea rectangle lon -6..20, lat 37..43, holding the seeds; land elsewhere.
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        const lon = unprojectLon(x, W);
+        const lat = unprojectLat(y, W, H, latTop);
+        if (lon >= -6 && lon <= 20 && lat >= 37 && lat <= 43) land[y * W + x] = -1;
+      }
+    }
+    const sea = mediterraneanSea(land, W, H, latTop);
+    const at = (lon: number, lat: number) => sea.mask[(Math.round(projectY(lat, W, H, latTop)) - sea.y0) * sea.w + Math.round(projectX(lon, W)) - sea.x0]!;
+    expect(at(10, 40)).toBe(1); // deep in the flood
+    expect(at(10, 35)).toBe(0); // south, land outside the box's sea
+    expect(at(10, 45)).toBe(0); // north, land
+    const d = distanceToSea(sea);
+    const dl = (lon: number, lat: number) => d[(Math.round(projectY(lat, W, H, latTop)) - sea.y0) * sea.w + Math.round(projectX(lon, W)) - sea.x0]!;
+    expect(dl(10, 40)).toBe(0); // in the sea
+    expect(dl(10, 44)).toBeGreaterThan(dl(10, 43.5)!); // farther inland, farther from the sea
+  });
+
+  it("latitudeWeight and atlanticWeight fade with wide soft bands", () => {
+    expect(latitudeWeight(40)).toBeCloseTo(1, 5);
+    expect(latitudeWeight(60)).toBe(0);
+    expect(latitudeWeight(20)).toBe(0);
+    expect(latitudeWeight(34)).toBeGreaterThan(0);
+    expect(latitudeWeight(34)).toBeLessThan(1);
+    expect(atlanticWeight(-9)).toBe(0);
+    expect(atlanticWeight(0)).toBe(1);
+  });
+
+  it("distanceToSea returns 0 at the sea and grows away", () => {
+    // A 4 x 4 grid with a single sea cell at (0, 0).
+    const sea = { mask: Uint8Array.from([1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), x0: 0, y0: 0, w: 4, h: 4 };
+    const d = distanceToSea(sea);
+    expect(d[0]).toBe(0);
+    expect(d[1]).toBeCloseTo(1, 1); // one step right
+    expect(d[4]).toBeCloseTo(1, 1); // one step down
+    expect(d[15]).toBeCloseTo(4, 0); // the far corner, three diagonal steps
   });
 
   it("applyLandUse1490 rescales the crop share per coarse cell to the target", () => {

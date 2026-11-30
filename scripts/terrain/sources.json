@@ -32,7 +32,7 @@
   },
   {
     "name": "HYDE33_baseline",
-    "note": "The gridded 1490 crop/pasture layer for the cover's per-area totals (scripts/terrain/hyde.ts). Not yet auto-fetched: the 5-arc-minute grids sit behind a bot check on landuse.sites.uu.nl and are large NetCDF; a stable mirror and its sha256 are wanted before this downloads. Until then `terrain:export` applies the marshes and the altitude/slope correction only.",
+    "note": "The gridded 1490 crop/pasture layer for the cover's per-area totals (scripts/terrain/hyde.ts). Not yet auto-fetched. Tried 30 Nov 2026: the official HYDE 3.3 (doi:10.24416/UU01-94FNH0) and HYDE 3.2 (Yoda MO2FF3) records sit behind an Anubis bot check on public.yoda.uu.nl, and the HYDE project page landuse.sites.uu.nl behind the same; ISIMIP's HYDE-derived histsoc files cover 1861-2005 (no AD 1500) and its LUH2 v2h is a 0.25-degree harmonization, not the raw 5-arc-minute HYDE. The best plain-HTTPS lead is the Anthromes 12K DGG raw inputs on Harvard Dataverse (doi:10.7910/DVN/E3H3AK, file raw-data.zip, 848 MB, md5 05a25f50286596d604a149d76ef2ce00, CC0), which bundles HYDE 3.2's 5-arc-minute ASCII grids for all 75 time steps - one zip, MD5 only (no sha256), so it can't be fetched for AD 1500 alone with a fixed sha256 yet. Until a sha256'd per-timestep mirror appears, terrain:export applies the marshes and the altitude/slope correction only.",
     "license": "CC BY 4.0 (Klein Goldewijk, Beusen, Doelman & Stehfest, Anthropogenic land use estimates for the Holocene - HYDE 3.3, 2017/updated 2024, doi:10.24416/UU01-94FNH0; the cited paper is HYDE 3.2, Earth Syst. Sci. Data 9, 927-953, 2017)"
   }
 ]

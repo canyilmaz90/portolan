@@ -1,0 +1,9 @@
+{
+  "about": "The great marshes of 1490 outside Italy, kept apart from data/places/marshes-1490.json (which is Italy's own, read by scripts/places/). Each a coarse polygon in lon/lat with its source, drawn from the drained areas as the reclamation histories give them; to be refined against the period maps when they are at hand.",
+  "marshes": [
+    {"name": "The Camargue", "kind": "marsh", "source": "the Rhône delta's étangs and salt marshes (the Vaccarès and its ring), dyked and drained from the 18th-19th centuries", "ring": [[4.40, 43.66], [4.75, 43.62], [4.80, 43.48], [4.66, 43.38], [4.48, 43.40], [4.33, 43.50]]},
+    {"name": "Neretva delta", "kind": "marsh", "source": "the Neretva's marshy delta, diked and drained from the 19th century (the Austro-Hungarian reclamations)", "ring": [[17.43, 43.05], [17.63, 43.03], [17.60, 42.95], [17.42, 42.96], [17.39, 43.01]]},
+    {"name": "Albufera de Valencia", "kind": "marsh", "source": "the Albufera de Valencia with its surrounding marjal (rice marsh), much reduced by drainage from the 18th century", "ring": [[-0.44, 39.36], [-0.26, 39.35], [-0.25, 39.28], [-0.33, 39.24], [-0.46, 39.28]]},
+    {"name": "Guadalquivir marismas", "kind": "marsh", "source": "the marismas of the lower Guadalquivir (Las Marismas) below Seville, drained from the 18th century and dyked by the Plan Almonte of the 1920s", "ring": [[-6.52, 37.18], [-6.12, 37.16], [-6.05, 37.00], [-6.22, 36.84], [-6.52, 36.94]]}
+  ]
+}

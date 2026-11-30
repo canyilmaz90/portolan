@@ -503,14 +503,18 @@ const coverMean = resample(coverSource, 4, SW, SH, W, H);
 // --- The cover of 1490 ------------------------------------------------------------------------------------------
 
 // The modern cover is today's (LC100 2019): the 1950s reforestation and modern farmland. The world of 1490 is not
-// that (P-40): the cover is corrected toward it — the marshes of 1490 laid in as open wet ground, and, within Italy,
-// the last century's reforestation and conifer plantations cut back by altitude and slope — before it is written.
-// The HYDE/KK10 crop-and-pasture rescaling waits for that gridded source to be fetched (see scripts/terrain/hyde.ts).
+// that (P-40): the cover is corrected toward it — the marshes of 1490 (Italy and the rest of the Mediterranean) laid
+// in as open wet ground, and the last century's reforestation and conifer plantations cut back by altitude and slope
+// over the Mediterranean climate belt — before it is written. The HYDE/KK10 crop-and-pasture rescaling waits for that
+// gridded source to be fetched (see scripts/terrain/hyde.ts).
 t0 = performance.now();
 // COVER_1490=0 writes the modern (2004/2019) cover unchanged, for a before/after render against the 1490 cover.
 const apply1490 = process.env.COVER_1490 !== "0";
 const cover1490Mean = apply1490
-  ? cover1490(coverMean, etopo, coastField, W, H, latTop, loadMarshes(join(ROOT, "data/places/marshes-1490.json")))
+  ? cover1490(coverMean, etopo, coastField, W, H, latTop, [
+      ...loadMarshes(join(ROOT, "data/places/marshes-1490.json")),
+      ...loadMarshes(join(ROOT, "data/places/marshes-1490-world.json")),
+    ])
   : coverMean;
 // The named areas' shares over land, before (modern) and after (1490), to check against the sources of c. 1500.
 if (apply1490) {
