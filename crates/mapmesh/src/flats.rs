@@ -34,7 +34,7 @@ pub struct Flat {
 /// The level ground of what `city` built on `ground` (its geometry on the map, as `city` gives it), if anything.
 pub fn flat(ground: &Ground, city: &City) -> Option<Flat> {
     let cell = 1.0 / FLAT_PER_PX;
-    // What was built: all that stands (its trees apart), and the town's own ground but its fields and roads.
+    // What was built: all that stands, and the town's own ground but its fields and roads.
     let mut triangles: Vec<[[f32; 2]; 3]> = Vec::new();
     let mut take = |g: &Geometry, keep: &dyn Fn(usize) -> bool| {
         for t in g.indices.as_chunks::<3>().0 {

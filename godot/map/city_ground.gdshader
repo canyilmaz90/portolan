@@ -124,7 +124,7 @@ void fragment() {
 	float alpha = 1.0;
 	if (flat_map) {
 		// On the flat maps, keep only roads and canals/moats (plus Venice's islands over the lagoon): no terrain
-		// fields, grass, earth or country shadows showing through the political/resource wash.
+		// fields, grass or earth showing through the political/resource wash.
 		if (material == 2 || material == 3) {
 			discard;
 		} else if (material == 0 || material == 1 || material == 5) {
@@ -170,8 +170,8 @@ void fragment() {
 		color *= mark.w > 0.5 ? mix(vec3(1.0), grain(8.0, 0.34), 0.9) : mix(vec3(1.0), grain(setts, 0.5), 0.7);
 		color *= 0.94 + 0.12 * broad.r;
 	} else if (material == 2) {
-		// A field: sown in furrows, a meadow (an olive grove's too, its trees standing on it) or rows of vines. It ends where its
-		// neighbor's color begins; the hedges along some borders are strips of grass (material 3) laid over them.
+		// A field: sown in furrows, a meadow (an olive-grove meadow too) or rows of vines. It ends where its
+		// neighbor's color begins; the margins along borders are soft strips of grass (material 3) laid over them.
 		// Its color is its crop's (as it looks over PLAIN_LOOK lit flat: straw-gold, tan, earth light to dark, pale
 		// to deep green), pulled a little toward the plain under it, then lit, hazed and dressed as the terrain is.
 		// Where the farmland thins it eases into the plain's own color, so the last fields melt into the land.
@@ -311,12 +311,13 @@ void fragment() {
 			alpha *= 1.0 - smoothstep(0.86, 1.0, across_stream);
 		}
 	} else {
-		// The town's own earth: trodden bare where it is walked, green where it is left.
+		// The town's own earth: trodden bare where it is walked, matching the land around where it is left.
 		float green = smoothstep(0.35, 0.65, mark.w + 0.5 * (broad.r - 0.5));
-		vec3 bare = color * mix(vec3(1.0), grain(6.0, 0.5), 0.85);
-		vec3 grown = vec3(0.13, 0.17, 0.055) * mix(vec3(1.0), grain(7.0, 0.6), 0.8);
-		color = mix(bare, grown, green) * (0.9 + 0.2 * broad.b);
-		}
+		vec3 bare = color * mix(vec3(1.0), grain(6.0, 0.5), 0.85) * (0.9 + 0.2 * broad.b);
+		vec3 grown = land_ground(map_xz, footprint);
+		color = mix(bare, grown, green);
+		lit = land_light(map_xz, footprint, sun_at);
+	}
 		// Lit as the terrain is.
 		float e = max(height_cell, length(fwidth(map_xz)));
 		float lod = log2(e / height_cell);

@@ -325,8 +325,8 @@ void fragment() {
 		float max_off = edge + 0.8;
 		if (half_width > 3.5 && banked > 0.01) {
 			float max_bank = max(1.6, edge * 0.28);
-			float max_wood = max(3.5, (0.72 + 0.35 * braid) * edge) * 1.15;
-			max_off = edge + max(max_bank, max_wood);
+			float max_pad = max(3.5, (0.72 + 0.35 * braid) * edge) * 1.15;
+			max_off = edge + max(max_bank, max_pad);
 		}
 		if (off > max_off) {
 			discard;

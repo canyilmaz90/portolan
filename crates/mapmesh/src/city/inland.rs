@@ -16,7 +16,7 @@
 //! lines of the walls it outgrew and blocks long toward the middle between them; across its river a quarter square
 //! to it; everything bending a little. Its square at the heart, its palace and cathedral on it, friaries toward the
 //! walls; the castle on the walls' highest ground. Beyond the gates the borghi run out along the roads, thick at the gate and thinning (as Bologna's grew,
-//! Assisi's and Montefalco's before their new walls took them in), kitchen gardens and orchards between them up to
+//! Assisi's and Montefalco's before their new walls took them in), kitchen gardens and grass commons between them up to
 //! the walls; then the fields, the villages on the roads, the villas.
 
 use super::*;
@@ -1280,7 +1280,7 @@ struct Plot {
 /// A small town's houses along its streets, as such towns grew (along their road, from their piazza on it): its
 /// parish church facing its piazza; houses round the piazza and wall to wall along each main street from it out to
 /// the gates, thinning toward the walls, each with its garden behind; the lane behind the gardens with a row of its
-/// own, sparser; lanes cut back between the houses; an orchard here and there. It gives back its lanes.
+/// own, sparser; lanes cut back between the houses. It gives back its lanes.
 #[allow(clippy::type_complexity)]
 fn street_town(
     fabric: &Fabric,
@@ -2887,7 +2887,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
 
     // Outside the walls. The cost of reaching each point from the old town, much cheaper along the roads: the
     // borghi run out along them from the gates, thick at first and thinning; between them up to the walls, kitchen
-    // gardens, orchards and fields.
+    // gardens and fields.
     let inside_cells: Vec<usize> =
         (0..lie.kind.len()).filter(|k| lie.kind[*k] == LAND && outside(lie.point(*k)) < 0.0).collect();
     let grown_field = lie.spread(&inside_cells.iter().map(|&k| (k, 0.0)).collect::<Vec<_>>(), 0.33);
@@ -3088,7 +3088,6 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                 && mains.iter().all(|o| away(&o.line.points, v) > 0.45)
                 && outside(v) > 0.75;
             if level && apart && taken.free(&ngon(v, 0.45, 10, 0.0)) {
-                taken.claim(&ngon(v, 0.62, 12, 0.0));
                 villages.push((v, n, q));
             }
         }
@@ -3096,7 +3095,9 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
     // Each village on its street, its lane found over the land to its road; then lanes between the villages and to
     // the roads about them.
     for (v, way, q) in &villages {
-        village(&mut standing, &mut soil, &mut ways, ground, land, *v, *way, style, &mut rng);
+        for poly in village(&mut standing, &mut soil, &mut ways, ground, land, *v, *way, style, &mut rng) {
+            taken.claim(&poly);
+        }
         let from = sub(*v, mul(*way, 0.42));
         let line = lane(from, *q).unwrap_or_else(|| vec![from, *q]);
         ways.lay(ground, &line, VICINALE);
@@ -3106,8 +3107,8 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         taken.claim_line(&ways.list[k].line, ways.list[k].half + 0.01);
     }
 
-    // The villas out in the country by the main roads, each in its walled garden, its gate toward the road with an
-    // avenue of cypresses down to it; the first the greatest.
+    // The villas out in the country by the main roads, each in its walled garden, its gate toward the road with a
+    // drive down to it; the first the greatest.
     let mut estates: Vec<(P2, [P2; 4], [P2; 2], f32)> = Vec::new();
     for _ in 0..600 {
         if estates.len() > (2.0 * growth + size / 3.0) as usize || mains.is_empty() {
@@ -3212,10 +3213,11 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                 continue;
             }
             taken.claim(&plot);
-            // Its grass patch has no true corners: each gives a little.
+            // Its grass patch has no true corners: each gives a little and feathers softly into the land around.
             let mut wob = Rng(mix(rng.0 ^ 0x51e3_9a07));
-            let loose = plot.map(|q| add(q, [wob.range(-0.015, 0.015), wob.range(-0.015, 0.015)]));
-            soil.lay(&loose, &[[1.0, 0.0]], shade(rgb(0.46, 0.5, 0.28), rng.range(0.9, 1.08)), GRASS);
+            let loose = plot.map(|q| add(q, [wob.range(-0.025, 0.025), wob.range(-0.025, 0.025)]));
+            let tone = shade(rgb(0.54, 0.5, 0.36), rng.range(0.9, 1.08));
+            soft_patch(&mut soil, middle(&loose), &loose, [0.82, 1.0], [0.0, 1.0], tone);
         }
     }
 
