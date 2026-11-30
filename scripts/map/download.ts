@@ -13,15 +13,28 @@ import { RAW_DIR, SOURCES } from "./paths.ts";
 interface Source {
   name: string;
   url: string;
-  sha256: string;
+  /** The SHA-256 the committed output was built from, checked in preference to `md5`. */
+  sha256?: string;
+  /** The publisher's MD5 (Harvard Dataverse gives only MD5), checked when there is no `sha256`. */
+  md5?: string;
   /** What to save it as, when the URL doesn't end in the file's name. */
   file?: string;
-  /** A source its publisher rebuilds in place (GeoNames' daily dumps): `sha256` is the copy the committed output was
-   * built from, and a newer copy is kept with a warning instead of failing. */
+  /** A source its publisher rebuilds in place (GeoNames' daily dumps): the checksum is the copy the committed output
+   * was built from, and a newer copy is kept with a warning instead of failing. */
   moving?: boolean;
 }
 
 const sha256 = (buf: Uint8Array): string => createHash("sha256").update(buf).digest("hex");
+const md5 = (buf: Uint8Array): string => createHash("md5").update(buf).digest("hex");
+
+/** The checksum this source is held to: its sha256, else its publisher's md5. */
+const held = (source: Source): { kind: "sha256" | "md5"; sum: string } | undefined =>
+  source.sha256 ? { kind: "sha256", sum: source.sha256 } : source.md5 ? { kind: "md5", sum: source.md5 } : undefined;
+const matches = (source: Source, buf: Uint8Array): boolean => {
+  const h = held(source);
+  return !!h && (h.kind === "sha256" ? sha256(buf) : md5(buf)) === h.sum;
+};
+const digest = (kind: "sha256" | "md5", buf: Uint8Array): string => (kind === "sha256" ? sha256(buf) : md5(buf));
 
 /** Fetches with a User-Agent that says who asks (Wikimedia wants one), waiting and trying again when told to slow
  * down (HTTP 429) or when a server stumbles. */
@@ -44,15 +57,18 @@ for (const source of JSON.parse(readFileSync(sources, "utf8")) as Source[]) {
   if (!source.url) continue;
   const archive = source.url.endsWith(".zip");
   const file = join(dir, source.file ?? (archive ? `${source.name}.zip` : basename(source.url)));
-  if (!existsSync(file) || (!source.moving && sha256(readFileSync(file)) !== source.sha256)) {
+  const h = held(source);
+  if (!existsSync(file) || (!source.moving && h && !matches(source, readFileSync(file)))) {
     console.log(`downloading ${source.url}`);
     const res = await fetchPolitely(source.url);
     const data = new Uint8Array(await res.arrayBuffer());
-    const actual = sha256(data);
-    if (actual !== source.sha256 && source.moving) {
-      console.warn(`warning: ${source.name} has changed since ${source.sha256.slice(0, 12)} (now ${actual.slice(0, 12)}); a build from it may differ`);
-    } else if (actual !== source.sha256) {
-      throw new Error(`${source.name}: checksum mismatch (expected ${source.sha256}, got ${actual})`);
+    if (h) {
+      const actual = digest(h.kind, data);
+      if (actual !== h.sum && source.moving) {
+        console.warn(`warning: ${source.name} has changed since ${h.sum.slice(0, 12)} (now ${actual.slice(0, 12)}); a build from it may differ`);
+      } else if (actual !== h.sum) {
+        throw new Error(`${source.name}: checksum mismatch (expected ${h.sum}, got ${actual})`);
+      }
     }
     writeFileSync(file, data);
   }
