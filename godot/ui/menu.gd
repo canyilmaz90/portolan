@@ -15,7 +15,7 @@ signal main_menu_pressed
 signal picked(nation: int)
 
 const PAINTING := preload("res://ui/art/painting.jpg")
-const CREDITS := ["res://ui/art/CREDITS.md", "res://ui/flags/CREDITS.md", "res://ui/icons/LICENSE.md"]
+const CREDITS := ["res://ui/art/CREDITS.md", "res://ui/flags/CREDITS.md", "res://ui/icons/LICENSE.md", "res://data/map/ROADS-CREDITS.md"]
 
 ## Set by main.gd: the playable nations ([number, name, title]), a nation's whole picture (Hud.realm_of), and a
 ## nation's number from its id.
