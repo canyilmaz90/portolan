@@ -66,10 +66,11 @@ POOLS = {
         "harness": "opencode",
         "label": "opencode Go",
         "visual": False,  # not yet tried on screenshots
-        # Value for money, as the user asked (28 Nov): Go's allowance (opencode.ai/docs/go) buys about 43,300 requests
-        # in 5 hours of DeepSeek V4.1 Flash, 1,040 of DeepSeek V4 Pro and 147 of Kimi K3.1 Pro. Kimi only by --model,
-        # and only when Claude and Gemini are both out (cmd_run checks).
-        "models": {"hard": "opencode-go/deepseek-v4-pro", "medium": "opencode-go/deepseek-v4.1-flash", "easy": "opencode-go/deepseek-v4.1-flash"},
+        # Value for money: Go's allowance (opencode.ai/docs/go) buys about 43,300 requests in 5 hours of DeepSeek V4.1
+        # Flash, 1,040 of DeepSeek V4 Pro and 147 of Kimi K3.1 Pro. The user (30 Nov): "stop using deepseek pro, it
+        # consumes the credits like a monster. Use only 4.1 flash." So every tier is Flash, and cmd_run refuses others.
+        "models": {"hard": "opencode-go/deepseek-v4.1-flash", "medium": "opencode-go/deepseek-v4.1-flash", "easy": "opencode-go/deepseek-v4.1-flash"},
+        "only": "opencode-go/deepseek-v4.1-flash",
     },
     "free": {
         "harness": "opencode",
@@ -506,11 +507,8 @@ def cmd_run(a):
     if not a.read_only and not POOLS[pool].get("edits", True):
         die(f"{pool} can't edit files yet: give it research or a review with --read-only")
     model = a.model or POOLS[pool]["models"].get(tier) or POOLS[pool]["models"]["hard"]
-    if not a.model and pool == "go" and tier in ("easy", "medium"):
-        # Go's allowance is lost at its reset: when it is well below an even spend, a task gets the next tier's model
-        # (DeepSeek V4 Pro rather than Flash), so the money buys more ability instead of going unused (29 Nov).
-        if score(pool, q["pools"].get(pool, []), time.time())[1] > 1.3:
-            model = POOLS[pool]["models"]["hard"]
+    if POOLS[pool].get("only") and model != POOLS[pool]["only"]:
+        die(f"{pool} runs only {POOLS[pool]['only']} (the user, 30 Nov: the other models eat its allowance)")
     if "kimi" in model:
         now = time.time()
         open_ = [p for p in ("claude", "agy-gemini") if score(p, q["pools"].get(p, []), now)[0]]
