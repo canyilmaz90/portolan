@@ -22,6 +22,7 @@ pub mod event;
 pub mod fx;
 pub mod hash;
 pub mod ids;
+pub mod knowledge;
 pub mod military;
 pub mod rng;
 pub mod save;

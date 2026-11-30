@@ -42,6 +42,7 @@ struct Parsed {
     links: au::Links,
     religions: Vec<au::Religion>,
     cultures: Vec<au::Culture>,
+    knowledge: au::Knowledge,
 }
 
 /// The sim's content from the content files, or every problem found.
@@ -98,6 +99,29 @@ pub fn only_provinces(files: &Files, keep: &[String]) -> Result<Files, Vec<Strin
         }
         *bytes = serde_json::to_vec(&value).expect("JSON values serialize");
     }
+    // Knowledge: only the nations and counties kept.
+    if let Some(bytes) = out.get_mut("knowledge.json") {
+        let mut value: serde_json::Value =
+            serde_json::from_slice(bytes).map_err(|e| vec![format!("knowledge.json: {e}")])?;
+        if let Some(map) = value["nations"].as_object_mut() {
+            map.retain(|n, _| nations.contains(n));
+        }
+        if let Some(spheres) = value["spheres"].as_array_mut() {
+            for sphere in spheres {
+                if let Some(regions) = sphere["regions"].as_array_mut() {
+                    for region in regions {
+                        if let Some(list) = region["nations"].as_array_mut() {
+                            list.retain(|n| nations.contains(n.as_str().unwrap_or_default()));
+                        }
+                        if let Some(list) = region["counties"].as_array_mut() {
+                            list.retain(|c| counties.contains(c.as_str().unwrap_or_default()));
+                        }
+                    }
+                }
+            }
+        }
+        *bytes = serde_json::to_vec(&value).expect("JSON values serialize");
+    }
     for (path, bytes) in out.iter_mut() {
         let key = if path.starts_with("provinces/") {
             "holder"
@@ -143,7 +167,8 @@ fn parse(files: &Files) -> Result<Parsed, Vec<String>> {
     let links = one(files, "links.json", &mut problems);
     let religions = one(files, "religions.json", &mut problems);
     let cultures = one(files, "cultures.json", &mut problems);
-    match (rules, resources, buildings, units, armies, links, religions, cultures) {
+    let knowledge = one(files, "knowledge.json", &mut problems);
+    match (rules, resources, buildings, units, armies, links, religions, cultures, knowledge) {
         (
             Some(rules),
             Some(resources),
@@ -153,8 +178,9 @@ fn parse(files: &Files) -> Result<Parsed, Vec<String>> {
             Some(links),
             Some(religions),
             Some(cultures),
+            Some(knowledge),
         ) if problems.is_empty() => {
-            Ok(Parsed { rules, resources, buildings, units, armies, nations, provinces, links, religions, cultures })
+            Ok(Parsed { rules, resources, buildings, units, armies, nations, provinces, links, religions, cultures, knowledge })
         }
         _ => Err(problems),
     }
@@ -450,6 +476,47 @@ fn check(c: &Parsed, problems: &mut Vec<String>) {
             }
         }
     }
+
+    // knowledge.json: the spheres, and every nation's sphere.
+    let mut sphere_ids = BTreeSet::new();
+    for sphere in &c.knowledge.spheres {
+        if !is_id(&sphere.id) {
+            problems.push(format!("knowledge: sphere id \"{}\" isn't kebab-case", sphere.id));
+        }
+        if !sphere_ids.insert(sphere.id.as_str()) {
+            problems.push(format!("knowledge: duplicate sphere \"{}\"", sphere.id));
+        }
+        for region in &sphere.regions {
+            for n in region.nations.iter().filter(|n| !nations.contains(*n)) {
+                problems.push(format!(
+                    "knowledge: sphere \"{}\" region \"{}\" has unknown nation \"{n}\"",
+                    sphere.id, region.name
+                ));
+            }
+            for c in region.counties.iter().filter(|c| !county_ids.contains(c.as_str())) {
+                problems.push(format!(
+                    "knowledge: sphere \"{}\" region \"{}\" has unknown county \"{c}\"",
+                    sphere.id, region.name
+                ));
+            }
+        }
+    }
+    for (nation, sphere) in &c.knowledge.nations {
+        if !nations.contains(nation) {
+            problems.push(format!("knowledge: unknown nation \"{nation}\""));
+        }
+        if !sphere_ids.contains(sphere) {
+            problems.push(format!("knowledge: nation \"{nation}\" names unknown sphere \"{sphere}\""));
+        }
+    }
+    for nation in &nations {
+        if !c.knowledge.nations.contains_key(nation) {
+            problems.push(format!("knowledge: nation \"{nation}\" has no sphere"));
+        }
+    }
+    if c.knowledge.link_depth == 0 {
+        problems.push("knowledge: linkDepth must be at least 1".into());
+    }
 }
 
 /// Heraldry's tinctures; a flag may also name #rrggbb.
@@ -600,6 +667,47 @@ fn build(c: &Parsed) -> sim::Content {
     for list in &mut links {
         list.sort_by_key(|l| l.to);
     }
+
+    // knowledge.json: each nation's sphere, and each sphere's counties (its regions' nations, provinces and counties).
+    let nation_counties: Vec<Vec<CountyId>> = {
+        let mut out: Vec<Vec<CountyId>> = vec![Vec::new(); nation_ix.len()];
+        for province in &c.provinces {
+            if let Some(holder) = &province.holder {
+                if let Some(&h) = nation_ix.get(holder.as_str()) {
+                    for county in &province.counties {
+                        out[h].push(county(&county.id));
+                    }
+                }
+            }
+        }
+        for list in &mut out {
+            list.sort_unstable();
+            list.dedup();
+        }
+        out
+    };
+    let mut sphere_counties: Vec<Vec<CountyId>> = Vec::with_capacity(c.knowledge.spheres.len());
+    for sphere in &c.knowledge.spheres {
+        let mut set = BTreeSet::new();
+        for region in &sphere.regions {
+            for n in &region.nations {
+                if let Some(&h) = nation_ix.get(n.as_str()) {
+                    set.extend(nation_counties[h].iter().copied());
+                }
+            }
+            for c in &region.counties {
+                set.insert(county(c));
+            }
+        }
+        sphere_counties.push(set.into_iter().collect());
+    }
+    let nation_sphere: Vec<u16> = nations
+        .iter()
+        .map(|n| {
+            let sphere = c.knowledge.nations.get(n.id.as_str()).expect("checked");
+            c.knowledge.spheres.iter().position(|s| &s.id == sphere).expect("checked") as u16
+        })
+        .collect();
 
     sim::Content {
         rules: sim::Rules {
@@ -814,6 +922,22 @@ fn build(c: &Parsed) -> sim::Content {
             .map(|x| sim::Culture { id: x.id.clone(), name: x.name.clone(), group: x.group.clone() })
             .collect(),
         buildable: Vec::new(),
+        knowledge: sim::Knowledge {
+            link_depth: c.knowledge.link_depth,
+            spheres: c
+                .knowledge
+                .spheres
+                .iter()
+                .map(|s| sim::Sphere {
+                    id: s.id.clone(),
+                    name: s.name.clone(),
+                    note: s.note.clone(),
+                    source: s.source.clone(),
+                })
+                .collect(),
+            nation_sphere,
+            sphere_counties,
+        },
     }
 }
 
@@ -863,7 +987,18 @@ mod tests {
                     r##"[{"id": "faith", "name": "Faith", "group": "Faiths", "icon": "church", "color": "#c9a227"}]"##,
                 ),
             ),
-            ("cultures.json".into(), file(r#"[{"id": "folk", "name": "Folk", "group": "Folks"}]"#)),
+            (
+                "cultures.json".into(),
+                file(r#"[{"id": "folk", "name": "Folk", "group": "Folks"}]"#),
+            ),
+            (
+                "knowledge.json".into(),
+                file(
+                    r#"{"note": "", "linkDepth": 1,
+                        "spheres": [{"id": "local", "name": "Local", "note": "", "source": "devised", "regions": []}],
+                        "nations": {"alba": "local", "brem": "local"}}"#,
+                ),
+            ),
             (
                 "armies.json".into(),
                 file(

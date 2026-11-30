@@ -347,7 +347,9 @@ fn diplomacy(content: &Content, state: &State, view: &View, nation: NationId) ->
                 })
             })
             .filter(|&c| {
-                claims::borders_realm(content, state, nation, c) && !claims::has_claim(content, state, nation, c)
+                claims::borders_realm(content, state, nation, c)
+                    && !claims::has_claim(content, state, nation, c)
+                    && state.knowledge[nation.index()].knows(c)
             })
             .max_by_key(|c| (content.counties[c.index()].pop, std::cmp::Reverse(*c)));
         if let Some(county) = county {
@@ -483,11 +485,12 @@ fn armies(content: &Content, state: &State, nation: NationId) -> Vec<Command> {
             continue;
         }
         // An enemy army it can beat, the nearest; else the nearest enemy county to besiege, with no enemy army much
-        // stronger than this one in it.
+        // stronger than this one in it. It only picks counties it knows (its knowledge, the fog of war).
+        let knows = |c: CountyId| state.knowledge[nation.index()].knows(c);
         let beatable = |c: CountyId| enemy_men[c.index()] * 5 <= army.men * 4;
-        let prey = nearest(&reach, |c| enemy_men[c.index()] > 0 && beatable(c));
+        let prey = nearest(&reach, |c| enemy_men[c.index()] > 0 && beatable(c) && knows(c));
         let goal = prey.or_else(|| {
-            nearest(&reach, |c| state.controller(c).is_some_and(|o| state.hostile(nation, o)) && beatable(c))
+            nearest(&reach, |c| state.controller(c).is_some_and(|o| state.hostile(nation, o)) && beatable(c) && knows(c))
         });
         match goal {
             Some(goal) if army.path.last() != Some(&goal) && army.county != goal => {
@@ -497,7 +500,9 @@ fn armies(content: &Content, state: &State, nation: NationId) -> Vec<Command> {
             // Nothing in reach: ask the realm in the way to the nearest enemy land for access, once a turn.
             None if !asked && state.nations[nation.index()].overlord.is_none() => {
                 let open = Reach::open(content, army.county, LOOK_DAYS);
-                let enemy = nearest(&open, |c| state.controller(c).is_some_and(|o| state.hostile(nation, o)));
+                let enemy = nearest(&open, |c| {
+                    state.controller(c).is_some_and(|o| state.hostile(nation, o)) && state.knowledge[nation.index()].knows(c)
+                });
                 if let Some(Blocker::Realm(host)) =
                     enemy.and_then(|to| military::blocker(content, state, nation, army.county, to))
                 {
@@ -531,7 +536,7 @@ mod tests {
         let mut state = State::start(content, 1);
         let n = |id| tiny_id::nation(&world, id);
         let (alba, brem) = (n("alba"), n("brem"));
-        war::declare(&mut state, alba, brem, None, &mut Vec::new());
+        war::declare(content, &mut state, alba, brem, None, &mut Vec::new());
         state.armies.retain(|a| a.owner == alba);
         let view = View::new(content, &state);
         let orders = orders(content, &state, &view, alba);

@@ -292,6 +292,7 @@ pub fn march(content: &Content, state: &mut State, _events: &mut Vec<Event>) {
             army.county = next;
             army.path.remove(0);
             army.marched = 0;
+            crate::knowledge::on_army_at(content, state, owner, next);
         }
     }
 }
@@ -478,6 +479,7 @@ fn retreat(content: &Content, state: &mut State, i: usize) -> bool {
     army.path.clear();
     army.marched = 0;
     army.morale = 0;
+    crate::knowledge::on_army_at(content, state, owner, to);
     true
 }
 
