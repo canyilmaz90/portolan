@@ -1,11 +1,17 @@
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { writeArrayBuffer } from "geotiff";
 import {
   AREAS,
-  applyLandUse1490,
+  areaMean,
   atlanticWeight,
+  blur,
   coniferKeep,
   cover1490,
   distanceToSea,
+  HYDE_BAND_1500,
   inverseMiller,
   latitudeWeight,
   mediterraneanSea,
@@ -13,12 +19,21 @@ import {
   projectX,
   projectY,
   rasterizeMarshes,
+  readHyde1500,
+  resampleHydeToCover,
   shares,
   slopeField,
   treeKeep,
   unprojectLat,
   unprojectLon,
 } from "./hyde.ts";
+
+/** Writes a tiny float32 multi-band GeoTIFF for `readHyde1500`. */
+async function writeHydeTif(file: string, w: number, h: number, bands: Float32Array[]): Promise<void> {
+  const flat = new Float32Array(w * h * bands.length);
+  for (let i = 0; i < w * h; i++) for (let b = 0; b < bands.length; b++) flat[i * bands.length + b] = bands[b]![i]!;
+  writeFileSync(file, Buffer.from(await writeArrayBuffer(flat, { width: w, height: h })));
+}
 
 describe("terrain 1490 cover (P-40)", () => {
   it("projects and unprojects lon/lat through the Miller grid", () => {
@@ -175,21 +190,95 @@ describe("terrain 1490 cover (P-40)", () => {
     expect(d[15]).toBeCloseTo(4, 0); // the far corner, three diagonal steps
   });
 
-  it("applyLandUse1490 rescales the crop share per coarse cell to the target", () => {
-    const [W, H] = [8, 4];
+  it("readHyde1500 reads a band as fractions 0..1 with the ocean NaN as 0", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "hyde-"));
+    const cropFile = join(dir, "cropland.tif");
+    const grazeFile = join(dir, "grazing.tif");
+    const [w, h] = [4, 3];
+    const zero = new Float32Array(w * h);
+    const cropBand = Float32Array.from([50, 0, NaN, 100, 0, 25, NaN, 50, 75, 0, 0, 0]);
+    const grazeBand = Float32Array.from([10, 20, NaN, 30, 0, 5, NaN, 0, 0, 0, 0, 0]);
+    await writeHydeTif(cropFile, w, h, [zero, cropBand]);
+    await writeHydeTif(grazeFile, w, h, [zero, grazeBand]);
+    const hyde = await readHyde1500(cropFile, grazeFile, 1);
+    expect(hyde.w).toBe(w);
+    expect(hyde.h).toBe(h);
+    expect(hyde.crop[0]).toBeCloseTo(0.5);
+    expect(hyde.crop[2]).toBe(0); // ocean NaN -> 0
+    expect(hyde.crop[3]).toBeCloseTo(1);
+    expect(hyde.graze[2]).toBe(0);
+    expect(hyde.graze[0]).toBeCloseTo(0.1);
+    expect(HYDE_BAND_1500).toBe(25); // AD 1500's band in HYDE 3.2's time steps
+  });
+
+  it("blur smooths an impulse and preserves the total", () => {
+    const [W, H] = [64, 64];
+    const src = new Float32Array(W * H);
+    src[32 * W + 32] = 1;
+    const out = blur(src, W, H, 2);
+    expect(out.reduce((a, b) => a + b, 0)).toBeCloseTo(1, 3);
+    expect(out[32 * W + 32]).toBeLessThan(1);
+    expect(out[32 * W + 34]).toBeGreaterThan(0);
+  });
+
+  it("resampleHydeToCover maps the equirectangular HYDE grid onto the Miller cover by latitude", () => {
+    const [w, h] = [360, 180];
+    const crop = new Float32Array(w * h);
+    for (let y = 0; y < h; y++) {
+      const lat = 90 - (y + 0.5);
+      for (let x = 0; x < w; x++) crop[y * w + x] = lat >= 0 ? 1 : 0;
+    }
+    const hyde = { crop, graze: new Float32Array(w * h), w, h };
+    const [W, H, latTop] = [2048, 1024, 85];
+    const out = resampleHydeToCover(hyde, W, H, latTop, 1);
+    const at = (lat: number) => out.crop[Math.round(projectY(lat, W, H, latTop)) * W + Math.round(projectX(10, W))]!;
+    expect(at(40)).toBeGreaterThan(0.9);
+    expect(at(-40)).toBeLessThan(0.1);
+  });
+
+  it("cover1490 with HYDE applies HYDE crop/forest everywhere and keeps part 2's forest on the Mediterranean", () => {
+    const [W, H, latTop] = [4096, 2048, 85];
     const cover = new Float32Array(W * H * 4);
     for (let i = 0; i < W * H; i++) {
-      cover[4 * i] = 0;
+      cover[4 * i] = 0.6 * 255;
       cover[4 * i + 1] = 0;
-      cover[4 * i + 2] = 128; // half cropped
+      cover[4 * i + 2] = 0.3 * 255;
       cover[4 * i + 3] = 255;
     }
+    const heights = new Float32Array(W * H).fill(300);
     const land = new Float32Array(W * H).fill(1);
-    const use = { w: 2, h: 1, crop: new Float32Array([0.25, 1.0]), pasture: new Float32Array(2) };
-    const out = applyLandUse1490(cover, W, H, land, use);
-    // Left half: target crop 0.25 of the cell over its own 0.5, so halved to 64; right half: doubled to 255.
-    expect(out[4 * (0 * W + 1) + 2]).toBeCloseTo(64, 0);
-    expect(out[4 * (0 * W + 6) + 2]).toBe(255);
+    const sx0 = Math.floor(projectX(-6, W));
+    const sx1 = Math.ceil(projectX(28, W));
+    const sy0 = Math.floor(projectY(44, W, H, latTop));
+    const sy1 = Math.ceil(projectY(35.5, W, H, latTop));
+    for (let y = sy0; y <= sy1; y++) for (let x = sx0; x <= sx1; x++) land[y * W + x] = -1;
+    const hyde = { crop: new Float32Array(W * H).fill(0.1), graze: new Float32Array(W * H).fill(0.2) };
+    const out = cover1490(cover, heights, land, W, H, latTop, [], hyde);
+    const idx = (lon: number, lat: number) => Math.round(projectY(lat, W, H, latTop)) * W + Math.round(projectX(lon, W));
+    // Ligurian coast (just north of the sea): part 2's altitude forest (~0.23), not HYDE's residual (0.7) — no double
+    // cut — and the crop follows HYDE (0.1).
+    expect(out[4 * idx(9, 45)]! / 255).toBeCloseTo(0.23, 1);
+    expect(out[4 * idx(9, 45) + 2]! / 255).toBeCloseTo(0.1, 1);
+    // Atlantic Iberia (off the Mediterranean belt): HYDE's forest = not-bare - crop - graze = 0.7.
+    expect(out[4 * idx(-9, 40)]! / 255).toBeCloseTo(0.7, 1);
+    expect(out[4 * idx(-9, 40) + 2]! / 255).toBeCloseTo(0.1, 1);
+  }, 30000);
+
+  it("areaMean averages a field over land in an area box", () => {
+    const [W, H, latTop] = [4096, 2048, 85];
+    const field = new Float32Array(W * H);
+    const heights = new Float32Array(W * H);
+    const land = new Float32Array(W * H);
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        const lon = unprojectLon(x, W);
+        const lat = unprojectLat(y, W, H, latTop);
+        land[y * W + x] = 1;
+        field[y * W + x] = lon >= 8 && lon < 11 && lat >= 43 && lat < 46 ? 0.4 : 0;
+      }
+    }
+    const area: (typeof AREAS)[number] = { name: "t", west: 9, east: 10, south: 44, north: 45 };
+    expect(areaMean(field, heights, land, W, H, latTop, area)).toBeCloseTo(0.4, 2);
   });
 
   it("shares reports forest, crops, open and bare over an area", () => {

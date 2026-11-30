@@ -8,18 +8,17 @@
 // Pontine, the Maremma, the Po delta's valli, the Valli Veronesi, the Camargue, the Neretva delta, the Albufera of
 // Valencia and the Guadalquivir marismas were marshes, drained only in the modern age.
 //
-// The direction of the task is a 1490 cover layer from a gridded land-use reconstruction, KK10 or HYDE, applied at
-// its coarse resolution over the fine modern cover (so the fine pattern — relief, valleys, altitude — stays, but the
-// totals per area match 1490), modulated by altitude and slope from the heights the export already reads, plus the
-// marshes of 1490 kept in `data/places/marshes-1490.json` (Italy) and `data/places/marshes-1490-world.json` (the rest
-// of the Mediterranean). That coarse-rescaling hook is `applyLandUse1490` below: it takes a 5-arc-minute crop and
-// pasture grid for ~1500 and rescales the fine cover to match it per cell, ready for the real HYDE/KK10 grid.
+// The direction of the task is a 1490 cover layer from a gridded land-use reconstruction, KK10 or HYDE, applied over
+// the fine modern cover (so the fine pattern — relief, valleys, altitude — stays, but the totals per area match 1490),
+// modulated by altitude and slope from the heights the export already reads, plus the marshes of 1490 kept in
+// `data/places/marshes-1490.json` (Italy) and `data/places/marshes-1490-world.json` (the rest of the Mediterranean).
 //
-// The gridded sources are not yet fetched (see scripts/terrain/sources.json): HYDE 3.3 and 3.2 sit behind a bot
-// check on landuse.sites.uu.nl and Yoda, and ISIMIP's HYDE-derived files cover 1861 onward, so neither is in
-// `data/raw/terrain`. Until the grid is dropped in, `cover1490` applies the parts that are certain and hold on their
-// own — the marshes, and the cleared-slope/altitude correction that removes the reforestation and the conifer
-// plantations of the last century over the Mediterranean climate belt — and leaves the crop/pasture totals for HYDE.
+// That gridded layer is the AD 1500 step of HYDE 3.2, read from the Anthromes 12K bundle (scripts/terrain/sources.json,
+// the only plain-HTTPS copy): `readHyde1500` reads the 5-arc-minute cropland and grazing GeoTIFFs, `resampleHydeToCover`
+// resamples them onto the cover's Miller grid and blurs them (no cell edge), and `cover1490` applies them everywhere —
+// the crop follows HYDE's cropland, the forest follows the remaining land (not-bare less crops and grazing), and, on the
+// Mediterranean belt, part 2's altitude/slope forest stands in place of HYDE's forest so Italy is not cut twice. The
+// marshes are laid in on top. Without the HYDE grids (not yet downloaded), `cover1490` is part 2's correction exactly.
 //
 // The correction's extent is a smooth field, not a box (the first rule: no perfect geometry — a latitude/longitude
 // rectangle's straight edges would read as ruled lines through the Alps, Provence and Dalmatia once forests are drawn
@@ -43,6 +42,7 @@
 // `land_use` fraction and is Europe-conceived; its NetCDF-4 is also far harder to read without an HDF5 library.
 
 import { readFileSync } from "node:fs";
+import { fromFile } from "geotiff";
 
 /** Degrees to radians. */
 export const RAD = Math.PI / 180;
@@ -331,72 +331,130 @@ export function rasterizeMarshes(marshes: Marsh[], W: number, H: number, latTop:
   return mask;
 }
 
-/** A coarse 5-arc-minute crop/pasture grid (0..1 each), NW origin, as HYDE/KK10 give it. */
-export interface LandUse1490 {
+/**
+ * The AD 1500 land use of HYDE 3.2 (Klein Goldewijk et al. 2017), read from the Anthromes 12K bundle
+ * (scripts/terrain/sources.json): the cropland and grazing fractions as 5-arc-minute grids (4320 x 2160), one band a
+ * time step, stored as percentages with the ocean NaN. `readHyde1500` reads the AD 1500 band and turns it into
+ * fractions 0..1 with the ocean 0; `resampleHydeToCover` then resamples the equirectangular grid onto the cover's
+ * Miller grid and blurs it, so no 5-arc-minute cell edge survives.
+ */
+
+/** The 0-based band of AD 1500 in HYDE 3.2 (10k BCE-1 CE every 1000 y, 1-1700 CE every 100 y, then decadal/yearly). */
+export const HYDE_BAND_1500 = 25;
+
+/** The HYDE 3.2 grids at their native 5-arc-minute resolution: cropland and grazing as fractions 0..1, ocean 0. */
+export interface Hyde1500 {
+  crop: Float32Array;
+  graze: Float32Array;
   w: number;
   h: number;
-  /** Cropland share of each cell, 0..1. */
+}
+
+/** Reads the `band` (AD 1500 by default) of the HYDE cropland and grazing GeoTIFFs into fractions 0..1 (ocean NaN -> 0). */
+export async function readHyde1500(cropFile: string, grazeFile: string, band = HYDE_BAND_1500): Promise<Hyde1500> {
+  const cropImage = await (await fromFile(cropFile)).getImage();
+  const grazeImage = await (await fromFile(grazeFile)).getImage();
+  if (cropImage.getWidth() !== grazeImage.getWidth() || cropImage.getHeight() !== grazeImage.getHeight()) {
+    throw new Error("HYDE cropland and grazing grids differ in size");
+  }
+  const [w, h] = [cropImage.getWidth(), cropImage.getHeight()];
+  const frac = (data: Float32Array): Float32Array => {
+    const out = new Float32Array(w * h);
+    for (let i = 0; i < w * h; i++) {
+      const v = data[i]!;
+      out[i] = Number.isNaN(v) ? 0 : v / 100;
+    }
+    return out;
+  };
+  const [cropData] = (await cropImage.readRasters({ samples: [band] })) as unknown as [Float32Array];
+  const [grazeData] = (await grazeImage.readRasters({ samples: [band] })) as unknown as [Float32Array];
+  return { crop: frac(cropData), graze: frac(grazeData), w, h };
+}
+
+/** HYDE crop/pasture resampled onto the cover's Miller grid (fractions 0..1, sea 0). */
+export interface HydeResampled {
   crop: Float32Array;
-  /** Pasture (and converted grazing) share of each cell, 0..1. */
-  pasture: Float32Array;
+  graze: Float32Array;
 }
 
 /**
- * The coarse rescaling hook the task's direction asks for: given the share of each coarse cell under crops and
- * pasture around 1500, move the fine cover's crop share (blue) toward the target, and turn the freed or newly used
- * land into or out of the open ground, so the fine pattern stays but the totals per area match 1490. Pure and tested
- * on synthetic grids; wired to the real HYDE grid once it is fetched. Not applied by `cover1490` until then.
+ * A separable Gaussian blur over the W x H grid (wrapping east-west, clamped north-south). With `weight`, sums
+ * `src * weight` instead of `src` (un-normalized), so `blur(src, .., weight) / blur(weight, ..)` is the weighted
+ * mean — used to average over land only, so the sea's zeros never dilute the mean at the coast.
  */
-export function applyLandUse1490(
-  cover: Float32Array,
-  W: number,
-  H: number,
-  land: Float32Array,
-  use: LandUse1490,
-): Float32Array {
-  const out = cover.slice();
-  const scale = W / use.w; // coarse cell in fine pixels (a coarse cell is square)
-  for (let cy = 0; cy < use.h; cy++) {
-    for (let cx = 0; cx < use.w; cx++) {
-      const cell = cy * use.w + cx;
-      const targetCrop = use.crop[cell]!;
-      const y0 = Math.floor(cy * scale);
-      const y1 = Math.min(H, Math.floor((cy + 1) * scale));
-      const x0 = Math.floor(cx * scale);
-      const x1 = Math.min(W, Math.floor((cx + 1) * scale));
-      // The fine cells' own crop share over their land.
-      let [cropSum, n] = [0, 0];
-      for (let y = y0; y < y1; y++) {
-        for (let x = x0; x < x1; x++) {
-          const i = y * W + x;
-          if (land[i]! <= 0) continue;
-          cropSum += cover[4 * i + 2]! / 255;
-          n++;
-        }
+export function blur(src: Float32Array, W: number, H: number, sigma: number, weight?: Float32Array): Float32Array {
+  const radius = Math.max(1, Math.ceil(3 * sigma));
+  const kernel = Float64Array.from({ length: 2 * radius + 1 }, (_, k) => Math.exp(-((k - radius) ** 2) / (2 * sigma * sigma)));
+  const total = kernel.reduce((a, b) => a + b, 0);
+  for (let k = 0; k < kernel.length; k++) kernel[k] = kernel[k]! / total;
+  const rows = new Float32Array(W * H);
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      let sum = 0;
+      for (let k = -radius; k <= radius; k++) {
+        const j = y * W + ((x + k + W) % W);
+        sum += kernel[k + radius]! * (weight ? weight[j]! * src[j]! : src[j]!);
       }
-      if (!n) continue;
-      const crop = cropSum / n;
-      // Scale the fine crop share so the coarse cell's mean becomes the 1490 target; the fine pattern stays, and the
-      // land the change frees (or takes up) is open ground, not trees (forest is corrected by altitude elsewhere).
-      const ratio = crop > 1e-3 ? targetCrop / crop : 0;
-      for (let y = y0; y < y1; y++) {
-        for (let x = x0; x < x1; x++) {
-          const i = y * W + x;
-          if (land[i]! <= 0) continue;
-          out[4 * i + 2] = Math.max(0, Math.min(255, cover[4 * i + 2]! * ratio));
-        }
+      rows[y * W + x] = sum;
+    }
+  }
+  const out = new Float32Array(W * H);
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      let sum = 0;
+      for (let k = -radius; k <= radius; k++) {
+        const yy = Math.max(0, Math.min(H - 1, y + k));
+        sum += kernel[k + radius]! * rows[yy * W + x]!;
       }
+      out[y * W + x] = sum;
     }
   }
   return out;
 }
 
+/** Bilinear-resamples an equirectangular sw x sh grid onto the cover's Miller W x H grid. */
+function resampleEquirect(src: Float32Array, sw: number, sh: number, W: number, H: number, latTop: number): Float32Array {
+  const xs = Float64Array.from({ length: W }, (_, x) => ((((x + 0.5) / W) * sw - 0.5) % sw + sw) % sw);
+  const ys = Float64Array.from({ length: H }, (_, y) => {
+    const lat = unprojectLat(y + 0.5, W, H, latTop);
+    return Math.max(0, Math.min(sh - 1.001, ((90 - lat) / 180) * sh - 0.5));
+  });
+  const out = new Float32Array(W * H);
+  for (let y = 0; y < H; y++) {
+    const fy = ys[y]!;
+    const y0 = Math.floor(fy);
+    const ty = fy - y0;
+    const y1 = Math.min(sh - 1, y0 + 1);
+    for (let x = 0; x < W; x++) {
+      const fx = xs[x]!;
+      const x0 = Math.floor(fx);
+      const tx = fx - x0;
+      const x1 = (x0 + 1) % sw;
+      const top = src[y0 * sw + x0]! * (1 - tx) + src[y0 * sw + x1]! * tx;
+      const bottom = src[y1 * sw + x0]! * (1 - tx) + src[y1 * sw + x1]! * tx;
+      out[y * W + x] = top * (1 - ty) + bottom * ty;
+    }
+  }
+  return out;
+}
+
+/** Resamples the HYDE grids onto the cover's Miller grid and blurs them, so no 5-arc-minute cell edge survives. */
+export function resampleHydeToCover(hyde: Hyde1500, W: number, H: number, latTop: number, sigma = 6): HydeResampled {
+  const crop = resampleEquirect(hyde.crop, hyde.w, hyde.h, W, H, latTop);
+  const graze = resampleEquirect(hyde.graze, hyde.w, hyde.h, W, H, latTop);
+  return { crop: blur(crop, W, H, sigma), graze: blur(graze, W, H, sigma) };
+}
+
 /**
  * The cover of 1490: the modern cover (r trees, g conifers' share of trees, b crops, a not-bare, each 0..255) with
- * the marshes laid in as open wet ground, and, over the Mediterranean climate belt, the last century's reforestation
- * and conifer plantations cut back by altitude and slope, weighted by a smooth field (latitude, distance from the
- * Mediterranean coast, and off the Atlantic) so the correction follows the land and has no edge anywhere. The HYDE
- * grid's crop/pasture rescaling is not applied until it is fetched.
+ * (a) the AD 1500 cropland and grazing of HYDE 3.2 (`hyde`, resampled to the cover grid) applied everywhere, so the
+ * crop and pasture totals per area match 1500 and the forest share follows from them; (b) over the Mediterranean
+ * climate belt, the last century's reforestation and conifer plantations cut back by altitude and slope (terraces,
+ * olives, vines and chestnut below about 1,000 m, beech and pasture above), weighted by a smooth field (latitude,
+ * distance from the Mediterranean coast, and off the Atlantic) so it follows the land with no edge anywhere; and (c)
+ * the marshes of 1490 laid in as open wet ground on top. The Mediterranean forest correction replaces HYDE's forest
+ * there (not on top of it), so Italy's forest is not cut twice; elsewhere HYDE's forest (not-bare less crops and
+ * grazing) is used. Without `hyde`, this is part 2's correction exactly.
  */
 export function cover1490(
   cover: Float32Array,
@@ -406,6 +464,7 @@ export function cover1490(
   H: number,
   latTop: number,
   marshes: Marsh[],
+  hyde?: HydeResampled | null,
 ): Float32Array {
   // Sea clamped to 0 so a coastal land cell doesn't read the seabed as a cliff for the slope.
   const landHeights = new Float32Array(W * H);
@@ -419,7 +478,44 @@ export function cover1490(
   for (let y = 0; y < H; y++) latW[y] = latitudeWeight(unprojectLat(y, W, H, latTop));
   const atlW = new Float32Array(W);
   for (let x = 0; x < W; x++) atlW[x] = atlanticWeight(unprojectLon(x, W));
-  const out = cover.slice();
+
+  // Without HYDE, part 2's single pass exactly (and fast): the Mediterranean altitude/slope forest correction and the
+  // marshes, nothing else — the non-HYDE export keeps its memory and time profile.
+  if (!hyde) {
+    const out = cover.slice();
+    for (let y = 0; y < H; y++) {
+      const ly = y - sea.y0;
+      const inBox = ly >= 0 && ly < sea.h;
+      const latF = latW[y]!;
+      for (let x = 0; x < W; x++) {
+        const i = y * W + x;
+        if (land[i]! <= 0) continue;
+        const m = marsh[i]!;
+        if (m > 0) {
+          out[4 * i] = cover[4 * i]! * (1 - m);
+          out[4 * i + 1] = cover[4 * i + 1]! * (1 - m);
+          out[4 * i + 2] = cover[4 * i + 2]! * (1 - m);
+          out[4 * i + 3] = cover[4 * i + 3]! * (1 - m) + 255 * m;
+          continue;
+        }
+        const lx = x - sea.x0;
+        if (!inBox || lx < 0 || lx >= sea.w) continue;
+        const w = latF * atlW[x]! * coastWeight(dSea[ly * sea.w + lx]!);
+        if (w <= 0) continue;
+        const h = Math.max(0, heights[i]!);
+        out[4 * i] = cover[4 * i]! * (1 - w * (1 - treeKeep(h, slope[i]!)));
+        out[4 * i + 1] = cover[4 * i + 1]! * (1 - w * (1 - coniferKeep(h)));
+      }
+    }
+    return out;
+  }
+
+  // --- With HYDE: the full 1490 cover. ---
+
+  // The Mediterranean weight and the altitude/slope keep factors, per land pixel.
+  const weight = new Float32Array(W * H);
+  const keepTree = new Float32Array(W * H);
+  const keepConifer = new Float32Array(W * H);
   for (let y = 0; y < H; y++) {
     const ly = y - sea.y0;
     const inBox = ly >= 0 && ly < sea.h;
@@ -427,22 +523,60 @@ export function cover1490(
     for (let x = 0; x < W; x++) {
       const i = y * W + x;
       if (land[i]! <= 0) continue;
-      const m = marsh[i]!;
-      if (m > 0) {
-        out[4 * i] = cover[4 * i]! * (1 - m);
-        out[4 * i + 1] = cover[4 * i + 1]! * (1 - m);
-        out[4 * i + 2] = cover[4 * i + 2]! * (1 - m);
-        out[4 * i + 3] = cover[4 * i + 3]! * (1 - m) + 255 * m;
-        continue;
-      }
       const lx = x - sea.x0;
-      if (!inBox || lx < 0 || lx >= sea.w) continue;
-      const w = latF * atlW[x]! * coastWeight(dSea[ly * sea.w + lx]!);
-      if (w <= 0) continue;
+      const w = inBox && lx >= 0 && lx < sea.w ? latF * atlW[x]! * coastWeight(dSea[ly * sea.w + lx]!) : 0;
+      weight[i] = w;
       const h = Math.max(0, heights[i]!);
-      out[4 * i] = cover[4 * i]! * (1 - w * (1 - treeKeep(h, slope[i]!)));
-      out[4 * i + 1] = cover[4 * i + 1]! * (1 - w * (1 - coniferKeep(h)));
+      keepTree[i] = 1 - w * (1 - treeKeep(h, slope[i]!));
+      keepConifer[i] = 1 - w * (1 - coniferKeep(h));
     }
+  }
+
+  // The modern cover as fractions.
+  const A = new Float32Array(W * H);
+  const rM = new Float32Array(W * H);
+  const gM = new Float32Array(W * H);
+  for (let i = 0; i < W * H; i++) {
+    A[i] = cover[4 * i + 3]! / 255;
+    rM[i] = cover[4 * i]! / 255;
+    gM[i] = cover[4 * i + 1]! / 255;
+  }
+
+  // The crop follows HYDE's cropland directly, so the totals per area are exactly HYDE's; the forest follows the
+  // remaining land (not-bare less crop and grazing), but on the Mediterranean belt it stays part 2's altitude/slope
+  // forest (rM x keepTree, not HYDE's residual, so Italy is not cut twice), blended by the smooth weight so no edge
+  // appears. The open ground is what is left: HYDE's grazing off the belt, the cleared slopes on it.
+  const cropF = new Float32Array(W * H);
+  const forestF = new Float32Array(W * H);
+  for (let i = 0; i < W * H; i++) {
+    if (land[i]! <= 0) continue;
+    const cropT = Math.min(hyde.crop[i]!, A[i]!);
+    const grazeT = Math.min(hyde.graze[i]!, Math.max(0, A[i]! - cropT));
+    const forestH = Math.max(0, A[i]! - cropT - grazeT);
+    cropF[i] = cropT;
+    const ft = (1 - weight[i]!) * forestH + weight[i]! * (rM[i]! * keepTree[i]!);
+    forestF[i] = Math.max(0, Math.min(A[i]! - cropT, ft));
+  }
+
+  // Assemble: r trees, g conifer share of trees, b crops, a not-bare; the marshes laid in as open wet ground on top.
+  const out = cover.slice();
+  for (let i = 0; i < W * H; i++) {
+    if (land[i]! <= 0) continue;
+    const m = marsh[i]!;
+    let r = forestF[i]!;
+    let b = cropF[i]!;
+    let g = gM[i]! * keepConifer[i]!;
+    let a = A[i]!;
+    if (m > 0) {
+      r *= 1 - m;
+      b *= 1 - m;
+      g *= 1 - m;
+      a = a * (1 - m) + m;
+    }
+    out[4 * i] = r * 255;
+    out[4 * i + 1] = g * 255;
+    out[4 * i + 2] = b * 255;
+    out[4 * i + 3] = a * 255;
   }
   return out;
 }
@@ -521,4 +655,41 @@ export const AREAS: Area[] = [
   { name: "Camargue", west: 4.3, east: 4.8, south: 43.3, north: 43.7 },
   { name: "Dalmatia coast <600 m", west: 15.3, east: 18.3, south: 42.4, north: 44.6, maxHeight: 600 },
   { name: "Valencia huerta", west: -0.8, east: 0.0, south: 39.2, north: 39.7, maxHeight: 200 },
+  { name: "Ile-de-France", west: 1.8, east: 3.2, south: 48.4, north: 49.2 },
+  { name: "Flanders", west: 2.6, east: 4.5, south: 50.6, north: 51.4 },
+  { name: "Bohemian basin", west: 13.8, east: 15.8, south: 49.6, north: 50.8 },
+  { name: "Hungarian plain", west: 19.0, east: 21.0, south: 46.5, north: 48.0 },
+  { name: "Castilian Meseta", west: -4.5, east: -2.0, south: 40.5, north: 42.0 },
+  { name: "Konya plain", west: 32.0, east: 34.0, south: 37.0, north: 38.5 },
+  { name: "Moscow region", west: 37.0, east: 38.0, south: 55.2, north: 56.2 },
 ];
+
+/** The mean of a field over land in an area's box (and its height band, if any) — the HYDE crop/grazing figure for
+ * the report, so the cover's crop can be held against the source. */
+export function areaMean(
+  field: Float32Array,
+  heights: Float32Array,
+  land: Float32Array,
+  W: number,
+  H: number,
+  latTop: number,
+  area: Area,
+): number {
+  const x0 = Math.max(0, Math.floor(projectX(area.west, W)));
+  const x1 = Math.min(W - 1, Math.ceil(projectX(area.east, W)));
+  const y0 = Math.max(0, Math.floor(projectY(area.north, W, H, latTop)));
+  const y1 = Math.min(H - 1, Math.ceil(projectY(area.south, W, H, latTop)));
+  let [sum, n] = [0, 0];
+  for (let y = y0; y <= y1; y++) {
+    for (let x = x0; x <= x1; x++) {
+      const i = y * W + x;
+      if (land[i]! <= 0) continue;
+      const h = heights[i]!;
+      if (area.minHeight !== undefined && h < area.minHeight) continue;
+      if (area.maxHeight !== undefined && h > area.maxHeight) continue;
+      sum += field[i]!;
+      n++;
+    }
+  }
+  return n ? sum / n : 0;
+}

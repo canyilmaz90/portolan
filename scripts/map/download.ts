@@ -7,7 +7,7 @@
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { basename, join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { RAW_DIR, SOURCES } from "./paths.ts";
 
 interface Source {
@@ -22,6 +22,10 @@ interface Source {
   /** A source its publisher rebuilds in place (GeoNames' daily dumps): the checksum is the copy the committed output
    * was built from, and a newer copy is kept with a warning instead of failing. */
   moving?: boolean;
+  /** Archives nested inside the main archive, unpacked further after it: each member is extracted into `into`, and any
+   * member that is itself a .zip is then unpacked in place (the Anthromes 12K HYDE.zip -> cropland/grazing.tif.zip
+   * -> .tif). */
+  nested?: { zip: string; members: string[]; into: string }[];
 }
 
 const sha256 = (buf: Uint8Array): string => createHash("sha256").update(buf).digest("hex");
@@ -55,7 +59,7 @@ mkdirSync(dir, { recursive: true });
 for (const source of JSON.parse(readFileSync(sources, "utf8")) as Source[]) {
   // Entries with no address are made here (data/flags/charges.json's drawn figures).
   if (!source.url) continue;
-  const archive = source.url.endsWith(".zip");
+  const archive = (source.file ?? source.url).endsWith(".zip");
   const file = join(dir, source.file ?? (archive ? `${source.name}.zip` : basename(source.url)));
   const h = held(source);
   if (!existsSync(file) || (!source.moving && h && !matches(source, readFileSync(file)))) {
@@ -73,5 +77,14 @@ for (const source of JSON.parse(readFileSync(sources, "utf8")) as Source[]) {
     writeFileSync(file, data);
   }
   if (archive) execFileSync("unzip", ["-q", "-o", file, "-d", join(dir, source.name)]);
+  for (const n of source.nested ?? []) {
+    const into = join(dir, n.into);
+    mkdirSync(into, { recursive: true });
+    execFileSync("unzip", ["-q", "-o", join(dir, n.zip), ...n.members, "-d", into]);
+    for (const m of n.members) {
+      if (!m.endsWith(".zip")) continue;
+      execFileSync("unzip", ["-q", "-o", join(into, m), "-d", join(into, dirname(m))]);
+    }
+  }
   console.log(`ok  ${source.name}`);
 }

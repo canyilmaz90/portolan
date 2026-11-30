@@ -30,7 +30,7 @@
 // the equator at a DETAIL of 2). ground.webp and cover.webp are a pixel or two narrower than the terrain at 16384
 // (WebP's limit); Godot reads them by place.
 
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { constants, zstdCompressSync, zstdDecompressSync } from "node:zlib";
 import { fromFile } from "geotiff";
@@ -39,7 +39,7 @@ import { CoastGrid } from "../map/coast.ts";
 import { slug } from "../map/lib.ts";
 import { LAKE_RULES, OUT_DIR, OUT_TOPO, ROOT } from "../map/paths.ts";
 import { coverGrid, WATER_UNKNOWN } from "./cover.ts";
-import { AREAS, cover1490, loadMarshes, shares } from "./hyde.ts";
+import { AREAS, areaMean, cover1490, loadMarshes, readHyde1500, resampleHydeToCover, shares } from "./hyde.ts";
 import { INPAINT_FILL, INPAINT_SKIP, inpaintGrid, landSourceWeight, URBAN_MASK } from "./inpaint.ts";
 
 const RAW = join(ROOT, "data/raw/terrain");
@@ -503,19 +503,24 @@ const coverMean = resample(coverSource, 4, SW, SH, W, H);
 // --- The cover of 1490 ------------------------------------------------------------------------------------------
 
 // The modern cover is today's (LC100 2019): the 1950s reforestation and modern farmland. The world of 1490 is not
-// that (P-40): the cover is corrected toward it — the marshes of 1490 (Italy and the rest of the Mediterranean) laid
-// in as open wet ground, and the last century's reforestation and conifer plantations cut back by altitude and slope
-// over the Mediterranean climate belt — before it is written. The HYDE/KK10 crop-and-pasture rescaling waits for that
-// gridded source to be fetched (see scripts/terrain/hyde.ts).
+// that (P-40): the cover is corrected toward it — the marshes of 1490 laid in as open wet ground, and the HYDE 3.2
+// cropland/grazing of AD 1500 applied everywhere with the Mediterranean altitude/slope forest correction on top
+// (scripts/terrain/hyde.ts). Without the HYDE grids, only the Mediterranean correction and the marshes apply.
 t0 = performance.now();
 // COVER_1490=0 writes the modern (2004/2019) cover unchanged, for a before/after render against the 1490 cover.
 const apply1490 = process.env.COVER_1490 !== "0";
-const cover1490Mean = apply1490
-  ? cover1490(coverMean, etopo, coastField, W, H, latTop, [
-      ...loadMarshes(join(ROOT, "data/places/marshes-1490.json")),
-      ...loadMarshes(join(ROOT, "data/places/marshes-1490-world.json")),
-    ])
-  : coverMean;
+const marshes = [...loadMarshes(join(ROOT, "data/places/marshes-1490.json")), ...loadMarshes(join(ROOT, "data/places/marshes-1490-world.json"))];
+// The HYDE 3.2 AD 1500 crop/pasture grids, if the Anthromes 12K bundle has been unpacked (npm run terrain:download).
+const HYDE_DIR = join(RAW, "hyde1500", "HYDE");
+const hyde = apply1490 && existsSync(join(HYDE_DIR, "cropland.tif")) && existsSync(join(HYDE_DIR, "grazing.tif"))
+  ? (() => {
+      console.log("reading HYDE 3.2 AD 1500 cropland and grazing");
+      return readHyde1500(join(HYDE_DIR, "cropland.tif"), join(HYDE_DIR, "grazing.tif"));
+    })()
+  : null;
+const hydeFields = hyde ? resampleHydeToCover(await hyde, W, H, latTop) : null;
+if (apply1490 && !hydeFields) console.log("HYDE 3.2 grids not found; applying the Mediterranean correction only");
+const cover1490Mean = apply1490 ? cover1490(coverMean, etopo, coastField, W, H, latTop, marshes, hydeFields) : coverMean;
 // The named areas' shares over land, before (modern) and after (1490), to check against the sources of c. 1500.
 if (apply1490) {
   console.log("1490 cover: forest / crops / open / bare (modern -> 1490), over land:");
@@ -523,9 +528,12 @@ if (apply1490) {
     const before = shares(coverMean, etopo, coastField, W, H, latTop, area);
     const after = shares(cover1490Mean, etopo, coastField, W, H, latTop, area);
     const pct = (n: number) => `${(100 * n).toFixed(0).padStart(3)}%`;
+    const hydeNote = hydeFields
+      ? `  [HYDE 1500 crop ${pct(areaMean(hydeFields.crop, etopo, coastField, W, H, latTop, area))} graze ${pct(areaMean(hydeFields.graze, etopo, coastField, W, H, latTop, area))}]`
+      : "";
     console.log(
       `  ${area.name.padEnd(22)} forest ${pct(before.forest)}->${pct(after.forest)}  crops ${pct(before.crops)}->${pct(after.crops)}` +
-        `  open ${pct(before.open)}->${pct(after.open)}  bare ${pct(before.bare)}->${pct(after.bare)}`,
+        `  open ${pct(before.open)}->${pct(after.open)}  bare ${pct(before.bare)}->${pct(after.bare)}${hydeNote}`,
     );
   }
 }
