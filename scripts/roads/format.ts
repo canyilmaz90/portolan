@@ -3,38 +3,40 @@
 // Itiner-e's lines, grouped by their own name, rank and certainty, in the map's pixels (Miller cylindrical,
 // 8192 x 4096, as scripts/map/export.ts), simplified to a quarter of a map pixel and stored at an eighth of a pixel.
 // Each road is one group of parts (a MultiLineString): the source splits a road into stretches where it crosses a
-// map's edge or a source changes, and they are kept together under the road's name.
+// map's edge or a source changes, and they are kept together under the road's name. The courses the source lacks
+// (the gaps on named roads, and the medieval routes that are not Roman) are drawn by hand over the terrain and
+// carry the certainty `hand` (scripts/roads/hand.ts).
 //
 // Layout (little-endian):
 //   "RD49"                           magic
-//   u8                               version (1)
-//   u8                               named road count (at most 32)
+//   u8                               version (2)
+//   u8                               named road count (at most 64)
 //   u32                              string count, then each: u16 length, UTF-8 bytes
 //   u32                              road count
 //   u16 * named road count           string index of each named road (the order of data/map/roads-1490.json)
 //   roads:
-//     u16                            string index of Itiner-e's name
+//     u16                            string index of the road's name
 //     u8                             kind: 0 main, 1 secondary
-//     u8                             certainty: 0 certain, 1 conjectured, 2 hypothetical
-//     u32                            named road mask: bit i set when the road is part of named road i
+//     u8                             certainty: 0 certain, 1 conjectured, 2 hypothetical, 3 hand
+//     u64                            named road mask: bit i set when the road is part of named road i
 //     u16                            part count
 //     parts: u16 point count, then each point: u16 x, u16 y (eighths of a map pixel)
 
 export const MAGIC = "RD49";
-export const VERSION = 1;
+export const VERSION = 2;
 export const STEPS = 8;
-export const NAMED_LIMIT = 32;
+export const NAMED_LIMIT = 64;
 
 export type Kind = "main" | "secondary";
-export type Certainty = "certain" | "conjectured" | "hypothetical";
+export type Certainty = "certain" | "conjectured" | "hypothetical" | "hand";
 
 export interface Road {
-  /** Itiner-e's name, the two ends of the stretch ("Ariminum-Placentia"). */
+  /** Itiner-e's name, the two ends of the stretch ("Ariminum-Placentia"), or the hand course's label. */
   name: string;
   kind: Kind;
   certainty: Certainty;
   /** Bit i: part of named road i in `Roads.named`. */
-  named: number;
+  named: bigint;
   /** Its parts in map pixels. */
   parts: [number, number][][];
 }
@@ -46,7 +48,12 @@ export interface Roads {
 }
 
 const KINDS: Kind[] = ["main", "secondary"];
-const CERTAINTIES: Certainty[] = ["certain", "conjectured", "hypothetical"];
+const CERTAINTIES: Certainty[] = ["certain", "conjectured", "hypothetical", "hand"];
+
+/** Whether `mask` has bit `i` (the `i`th named road). */
+export const namedHas = (mask: bigint, i: number): boolean => ((mask >> BigInt(i)) & 1n) === 1n;
+/** `mask` with bit `i` set. */
+export const namedSet = (mask: bigint, i: number): bigint => mask | (1n << BigInt(i));
 
 class Writer {
   private buf = Buffer.alloc(1 << 16);
@@ -72,6 +79,11 @@ class Writer {
     this.need(4);
     this.buf.writeUInt32LE(v >>> 0, this.at);
     this.at += 4;
+  }
+  u64(v: bigint): void {
+    this.need(8);
+    this.buf.writeBigUInt64LE(BigInt.asUintN(64, v), this.at);
+    this.at += 8;
   }
   bytes(b: Buffer): void {
     this.need(b.length);
@@ -102,6 +114,11 @@ class Reader {
   u32(): number {
     const v = this.buf.readUInt32LE(this.at);
     this.at += 4;
+    return v;
+  }
+  u64(): bigint {
+    const v = this.buf.readBigUInt64LE(this.at);
+    this.at += 8;
     return v;
   }
   bytes(n: number): Buffer {
@@ -149,7 +166,7 @@ export function encode(roads: Roads): Buffer {
     w.u16(names[r]!);
     w.u8(KINDS.indexOf(road.kind));
     w.u8(CERTAINTIES.indexOf(road.certainty));
-    w.u32(road.named);
+    w.u64(road.named);
     if (road.parts.length > 65535) throw new Error(`${road.name}: too many parts`);
     w.u16(road.parts.length);
     for (const part of road.parts) {
@@ -171,6 +188,7 @@ export function decode(buf: Buffer): Roads {
   const version = r.u8();
   if (version !== VERSION) throw new Error(`roads format ${version}, this reader knows ${VERSION}`);
   const namedCount = r.u8();
+  if (namedCount > NAMED_LIMIT) throw new Error(`${namedCount} named roads: at most ${NAMED_LIMIT}`);
   const stringCount = r.u32();
   const strings: string[] = [];
   for (let i = 0; i < stringCount; i++) strings.push(r.bytes(r.u16()).toString("utf8"));
@@ -182,7 +200,7 @@ export function decode(buf: Buffer): Roads {
     const kind = KINDS[r.u8()];
     const certainty = CERTAINTIES[r.u8()];
     if (!kind || !certainty) throw new Error(`${name}: unknown kind or certainty`);
-    const mask = r.u32();
+    const mask = r.u64();
     const partCount = r.u16();
     const parts: [number, number][][] = [];
     for (let p = 0; p < partCount; p++) {

@@ -21,7 +21,8 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { zstdCompressSync, zstdDecompressSync } from "node:zlib";
 import { ROOT } from "../map/paths.ts";
-import { encode, type Certainty, type Kind, type Road, type Roads } from "./format.ts";
+import { encode, namedHas, namedSet, type Certainty, type Kind, type Road, type Roads } from "./format.ts";
+import { handPath } from "./hand.ts";
 import {
   inEurope, inItaly, kmBetween, mercatorToLonLat, project, simplify, unproject,
 } from "./geo.ts";
@@ -52,6 +53,14 @@ interface CoursePoint {
   latin?: string;
   at: [number, number];
 }
+/** A stretch the source lacks, drawn by hand between named towns of the road's course (scripts/roads/hand.ts). */
+interface HandCourse {
+  label: string;
+  via: string[];
+  /** A ferry: a straight line over water (Canterbury-Calais). */
+  water?: boolean;
+  note?: string;
+}
 interface NamedRoad {
   name: string;
   also?: string[];
@@ -59,6 +68,7 @@ interface NamedRoad {
   inUse1490: boolean;
   course: CoursePoint[];
   segments: string[];
+  hand?: HandCourse[];
   reuses?: string[];
   source: string;
   note?: string;
@@ -78,6 +88,7 @@ interface Counts {
   certain: number;
   conjectured: number;
   hypothetical: number;
+  hand: number;
 }
 interface NamedReport {
   name: string;
@@ -87,6 +98,9 @@ interface NamedReport {
   segments: string[];
   foundSegments: string[];
   missingSegments: string[];
+  hand: string[];
+  handKm: number;
+  foundKm: number;
   found: boolean;
   roads: number;
   km: number;
@@ -98,11 +112,12 @@ interface Report {
   europe: Counts;
   italy: Counts;
   named: NamedReport[];
+  totals: { named: number; foundKm: number; handKm: number; handStretches: number };
   sample: { name: string; named: string[]; kind: Kind; certainty: Certainty; km: number; from: [number, number]; to: [number, number] }[];
 }
 
 const empty = (): Counts => ({
-  roads: 0, features: 0, points: 0, km: 0, main: 0, secondary: 0, certain: 0, conjectured: 0, hypothetical: 0,
+  roads: 0, features: 0, points: 0, km: 0, main: 0, secondary: 0, certain: 0, conjectured: 0, hypothetical: 0, hand: 0,
 });
 
 const kindOf = (type: string | undefined): Kind | undefined => {
@@ -125,12 +140,11 @@ function count(c: Counts, road: Road, km: number, features: number): void {
   c.roads += 1;
   c.features += features;
   c.km += km;
-  c[certaintyKey(road.certainty)] += 1;
+  c[road.certainty] += 1;
   if (road.kind === "main") c.main += 1;
   else c.secondary += 1;
   for (const part of road.parts) c.points += part.length;
 }
-const certaintyKey = (c: Certainty): "certain" | "conjectured" | "hypothetical" => c;
 
 async function main(): Promise<void> {
   const hand = JSON.parse(readFileSync(HAND, "utf8")) as Hand;
@@ -188,15 +202,16 @@ async function main(): Promise<void> {
   // The hand file's names, matched to Itiner-e's stretches by their names. A stretch may belong to more than one
   // named road (the Appia and the Francigena share the road south of Rome), so each road carries a bit mask.
   const named = hand.roads.map((r) => r.name);
-  if (named.length > 32) throw new Error(`${named.length} named roads: the format holds 32`);
+  if (named.length > 64) throw new Error(`${named.length} named roads: the format holds 64`);
   const byName = new Map<string, Group[]>();
   for (const group of groups.values()) {
     const list = byName.get(group.name) ?? [];
     list.push(group);
     byName.set(group.name, list);
   }
-  const mask = new Map<Group, number>();
+  const mask = new Map<Group, bigint>();
   const namedReports: NamedReport[] = [];
+  const handRoads: Road[] = [];
   for (let i = 0; i < hand.roads.length; i++) {
     const road = hand.roads[i]!;
     const found: string[] = [];
@@ -211,11 +226,37 @@ async function main(): Promise<void> {
       found.push(segment);
       for (const group of list) {
         chosen.add(group);
-        mask.set(group, (mask.get(group) ?? 0) | (1 << i));
+        mask.set(group, namedSet(mask.get(group) ?? 0n, i));
       }
     }
     let km = 0;
     for (const group of chosen) km += group.km;
+
+    // The courses no source has: the towns of the road's own course, joined over the land (hand.ts). A ferry is a
+    // straight line over the water. Each becomes one more stretch in the file, marked `hand`.
+    const at = new Map(road.course.map((p) => [p.town, p.at]));
+    const handLabels: string[] = [];
+    let handKm = 0;
+    for (const leg of road.hand ?? []) {
+      const via = leg.via.map((town) => {
+        const point = at.get(town);
+        if (!point) throw new Error(`${road.name}: the hand course names ${town}, which is not in its course`);
+        return point;
+      });
+      const path = handPath(via, leg.water);
+      let legKm = 0;
+      for (let k = 1; k < path.length; k++) legKm += kmBetween(unproject(...path[k - 1]!), unproject(...path[k]!));
+      handLabels.push(leg.label);
+      handKm += legKm;
+      handRoads.push({
+        name: `${road.name} (${leg.label})`,
+        kind: "main",
+        certainty: "hand",
+        named: namedSet(0n, i),
+        parts: [path],
+      });
+    }
+
     namedReports.push({
       name: road.name,
       kind: road.kind,
@@ -224,19 +265,25 @@ async function main(): Promise<void> {
       segments: road.segments,
       foundSegments: found,
       missingSegments: missing,
-      // A medieval road (the Francigena) has no Roman stretches of its own: it is kept, and reuses the others.
-      found: road.segments.length > 0 && missing.length === 0,
+      hand: handLabels,
+      handKm: Math.round(handKm),
+      foundKm: Math.round(km),
+      // A medieval road (the Francigena) has no Roman stretches of its own: its hand course is its geometry.
+      found: road.segments.length === 0 ? handLabels.length > 0 : missing.length === 0,
       roads: chosen.size,
-      km: Math.round(km),
+      km: Math.round(km + handKm),
       source: road.source,
       ...(road.note ? { note: road.note } : {}),
     });
   }
 
-  // The file: groups in a stable order, the named roads' order as the hand file has it.
+  // The file: Itiner-e's groups and the hand courses in a stable order, the named roads' order as the hand file has it.
   const sorted = [...groups.values()].sort((a, b) =>
     a.name.localeCompare(b.name, "en") || a.kind.localeCompare(b.kind) || a.certainty.localeCompare(b.certainty));
-  const roads: Road[] = sorted.map((g) => ({ name: g.name, kind: g.kind, certainty: g.certainty, named: mask.get(g) ?? 0, parts: g.parts }));
+  const roads: Road[] = [
+    ...sorted.map((g) => ({ name: g.name, kind: g.kind, certainty: g.certainty, named: mask.get(g) ?? 0n, parts: g.parts })),
+    ...handRoads,
+  ].sort((a, b) => a.name.localeCompare(b.name, "en") || a.certainty.localeCompare(b.certainty));
   const file: Roads = { named, roads };
   const bin = encode(file);
 
@@ -250,14 +297,20 @@ async function main(): Promise<void> {
   const europe = empty();
   const italy = empty();
   for (const g of sorted) {
-    const road: Road = { name: g.name, kind: g.kind, certainty: g.certainty, named: 0, parts: g.parts };
+    const road: Road = { name: g.name, kind: g.kind, certainty: g.certainty, named: 0n, parts: g.parts };
     count(europe, road, g.km, g.features);
     const touchesItaly = g.parts.some((part) => part.some(([x, y]) => inItaly(unproject(x, y))));
     if (touchesItaly) count(italy, road, g.km, g.features);
   }
+  for (const road of handRoads) {
+    let km = 0;
+    for (const part of road.parts) for (let i = 1; i < part.length; i++) km += kmBetween(unproject(...part[i - 1]!), unproject(...part[i]!));
+    count(europe, road, km, 0);
+    if (road.parts.some((part) => part.some(([x, y]) => inItaly(unproject(x, y))))) count(italy, road, km, 0);
+  }
   const sample = (() => {
     const touchItaly = (g: Group) => g.parts.some((part) => part.some(([x, y]) => inItaly(unproject(x, y))));
-    const namedOf = (g: Group) => named.filter((_, i) => ((mask.get(g) ?? 0) & (1 << i)) !== 0);
+    const namedOf = (g: Group) => named.filter((_, i) => namedHas(mask.get(g) ?? 0n, i));
     const ends = (g: Group) => {
       // The two ends of the group's whole extent: the map's x if it runs east-west, else its y.
       const points = g.parts.flat();
@@ -275,13 +328,13 @@ async function main(): Promise<void> {
     for (const g of sorted) {
       if (!touchItaly(g)) continue;
       for (let i = 0; i < named.length; i++) {
-        if (((mask.get(g) ?? 0) & (1 << i)) === 0) continue;
+        if (!namedHas(mask.get(g) ?? 0n, i)) continue;
         const have = best.get(i);
         if (!have || g.km > have.km) best.set(i, g);
       }
     }
     const great = [...best.entries()].sort((a, b) => b[1].km - a[1].km).slice(0, 6).map(([, g]) => g);
-    const other = sorted.filter((g) => touchItaly(g) && (mask.get(g) ?? 0) === 0).sort((a, b) => b.km - a.km).slice(0, 2);
+    const other = sorted.filter((g) => touchItaly(g) && (mask.get(g) ?? 0n) === 0n).sort((a, b) => b.km - a.km).slice(0, 2);
     return [...great, ...other].map((g) => ({
       name: g.name,
       named: namedOf(g),
@@ -296,6 +349,12 @@ async function main(): Promise<void> {
     europe,
     italy,
     named: namedReports,
+    totals: {
+      named: namedReports.length,
+      foundKm: namedReports.reduce((sum, r) => sum + r.foundKm, 0),
+      handKm: namedReports.reduce((sum, r) => sum + r.handKm, 0),
+      handStretches: namedReports.reduce((sum, r) => sum + r.hand.length, 0),
+    },
     sample,
   };
 
@@ -308,14 +367,25 @@ async function main(): Promise<void> {
   console.log(
     `roads: ${europe.roads} roads in Europe, ${europe.points} points, ${europe.km.toFixed(0)} km ` +
       `(${europe.main} main, ${europe.secondary} secondary; ${europe.certain} certain, ${europe.conjectured} conjectured, ` +
-      `${europe.hypothetical} hypothetical); ${(bin.length / 1e3).toFixed(0)} kB, ` +
+      `${europe.hypothetical} hypothetical, ${europe.hand} hand-drawn); ${(bin.length / 1e3).toFixed(0)} kB, ` +
       `${(zstdCompressSync(bin).length / 1e3).toFixed(0)} kB zstd`,
   );
   console.log(`Italy: ${italy.roads} roads touching it, ${italy.km.toFixed(0)} km`);
+  console.log(
+    `named roads: ${report.totals.named}, ${report.totals.foundKm} km in Itiner-e stretches, ` +
+      `${report.totals.handKm} km hand-drawn in ${report.totals.handStretches} stretches`,
+  );
   for (const r of namedReports) {
-    const state = r.found ? "found" : r.segments.length === 0 ? "kept (medieval, no Roman stretches)" : `partly found (${r.missingSegments.length} missing)`;
-    console.log(`  ${r.name}: ${state}, ${r.foundSegments.length}/${r.segments.length} stretches, ${r.km} km`);
+    const state = !r.found
+      ? `partly found (${r.missingSegments.length} missing)`
+      : r.segments.length === 0
+        ? "hand-drawn"
+        : r.hand.length > 0
+          ? "found, with hand-drawn gaps"
+          : "found";
+    console.log(`  ${r.name}: ${state}, ${r.foundSegments.length}/${r.segments.length} stretches, ${r.km} km (${r.foundKm} found + ${r.handKm} hand)`);
     if (r.missingSegments.length > 0) console.log(`    missing: ${r.missingSegments.join(", ")}`);
+    if (r.hand.length > 0) console.log(`    hand: ${r.hand.join(", ")}`);
   }
   for (const s of sample) console.log(`  sample: ${s.name}${s.named.length ? ` [${s.named.join(", ")}]` : ""} (${s.kind}, ${s.certainty}) ${s.km} km ${s.from.join(",")} -> ${s.to.join(",")}`);
 }
@@ -330,7 +400,7 @@ function namedGeoJson(roads: Roads, report: NamedReport[]): string {
   const features = [];
   for (let i = 0; i < roads.named.length; i++) {
     for (const road of roads.roads) {
-      if ((road.named & (1 << i)) === 0) continue;
+      if (!namedHas(road.named, i)) continue;
       for (const part of road.parts) {
         if (part.length < 2) continue;
         features.push({
@@ -364,6 +434,12 @@ function writeCredits(source: { title: string; page: string; authors?: string; v
     "kept, and each line is simplified to a quarter of a map pixel in the map's own projection (Miller cylindrical,",
     "8192 x 4096). The great roads of 1490, their names, courses by towns and the evidence they were still in use in",
     "1490 are chosen by hand in `data/map/roads-1490.json`.",
+    "",
+    "The courses Itiner-e lacks (the medieval pilgrimage and trade roads, and the last stretches of the named roads)",
+    "are drawn by hand in `data/map/roads-1490.json` and walked over the terrain the game already uses",
+    "(`godot/data/terrain/height.i16.zst`) by a least-cost path that keeps to the valleys and away from the steep",
+    "slopes; those stretches are marked `hand` in the file. The terrain's own sources are credited in",
+    "`scripts/terrain/sources.json`.",
     "",
   ];
   writeFileSync(CREDITS, lines.join("\n"));

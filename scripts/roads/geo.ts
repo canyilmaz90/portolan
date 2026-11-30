@@ -10,6 +10,8 @@ export const LAT_TOP = 84;
 const RAD = Math.PI / 180;
 /** The Earth's radius as EPSG:3395 and scripts/map/sphere.ts have it. */
 const EARTH = 6378137;
+/** WGS84's eccentricity: EPSG:3395 is the ellipsoid's Mercator, not the sphere's. */
+const ECC = Math.sqrt((1 / 298.257223563) * (2 - 1 / 298.257223563));
 const KM = 6371;
 
 const miller = (lat: number): number => 1.25 * Math.log(Math.tan(Math.PI / 4 + 0.4 * lat * RAD));
@@ -27,9 +29,20 @@ export function unproject(x: number, y: number): [number, number] {
   return [(x / WIDTH) * 360 - 180, lat];
 }
 
-/** Lon/lat of a point in EPSG:3395 (World Mercator) metres, the projection Itiner-e's GeoJSON is in. */
+/**
+ * Lon/lat of a point in EPSG:3395 (World Mercator) metres, the projection Itiner-e's GeoJSON is in. The ellipsoid's
+ * Mercator differs from the sphere's by up to 0.2° of latitude in Europe, so the inverse is WGS84's (iterative),
+ * not the spherical formula: else every road sits some 20 km south of its towns.
+ */
 export function mercatorToLonLat(x: number, y: number): [number, number] {
-  return [(x / EARTH) / RAD, (2 * Math.atan(Math.exp(y / EARTH)) - Math.PI / 2) / RAD];
+  const lon = (x / EARTH) / RAD;
+  const t = Math.exp(-y / EARTH);
+  let lat = Math.PI / 2 - 2 * Math.atan(t);
+  for (let i = 0; i < 8; i++) {
+    const s = Math.sin(lat);
+    lat = Math.PI / 2 - 2 * Math.atan(t * ((1 - ECC * s) / (1 + ECC * s)) ** (ECC / 2));
+  }
+  return [lon, lat / RAD];
 }
 
 /** Great-circle distance in km (haversine, a sphere of 6,371 km, as scripts/map/sphere.ts). */
@@ -92,10 +105,11 @@ export function inPolygon([x, y]: [number, number], poly: [number, number][]): b
  */
 export const EUROPE: [number, number][][] = [
   [
-    [-25, 72], [45, 72], [45, 46], [40, 46], [35, 45], [30, 45], [29, 41.5], [27, 41], [26, 40], [24, 40], [23, 38.5],
-    [20, 39.5], [18.5, 40], [16.5, 39], [16, 38], [15.5, 36.5], [12.5, 36.5], [12.5, 38.2], [10, 44], [9, 44.4],
-    [8, 43.8], [7, 43.3], [5, 43.1], [3, 43], [3, 42], [2, 41.3], [0, 39.3], [-0.6, 38.4], [-1, 37.3], [-2, 36.8],
-    [-4, 36.5], [-5.5, 36], [-6.5, 36], [-9.5, 36.5], [-25, 36],
+    [-25, 72], [45, 72], [45, 46], [40, 46], [35, 45], [30, 45], [29.3, 41.6], [29.1, 40.85], [28.2, 40.85],
+    [26.8, 40.55], [26.0, 40.2], [24, 40], [23, 38.5], [20, 39.5], [18.5, 40], [16.5, 39], [16, 38], [15.5, 36.5],
+    [12.5, 36.5], [12.5, 38.2], [10, 44], [9, 44.4], [8, 43.8], [7, 43.3], [5, 43.1], [3.5, 42.2], [2.2, 41.25],
+    [0.9, 40.4], [0.2, 39.2], [-0.6, 38.2], [-1.0, 37.4], [-2.2, 36.7], [-4, 36.5], [-5.5, 36], [-6.5, 36],
+    [-9.5, 36.5], [-25, 36],
   ],
   [[6, 36], [16, 36], [16, 38.8], [6, 38.8]], // Sicily and the Maltese sea
   [[7, 38.5], [10, 38.5], [10, 41.5], [7, 41.5]], // Sardinia
