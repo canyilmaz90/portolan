@@ -23,17 +23,15 @@
 //!   about 2 (median 1.95), within 1 and 3 for all but a few (the Emilian piantata's strips ran some 30-35 by 60-80
 //!   metres, IGM, Atlante dei tipi geografici; the Ager Centuriatus of the Po plain, its 710-metre squares cut into
 //!   strips and plots).
-//! - **Borders.** Many borders carry a hedge or a line of trees (the hedgerows of the hills, the plain's rows of
-//!   pollards), standing with their shadows on the fields; the rest a margin of grass and weeds; some a field path;
-//!   the rivers' banks their willows and poplars. Every tree casts its shadow on the ground.
+//! - **Borders.** Borders between two fields carry a soft margin of grass and weeds; some carry a field path.
 //! - **Farms first.** The farmsteads stand square to the lanes and a little back from them (a cascina every 1.2-2
 //!   units in the plain, a podere every 0.8-1.2 in the hills), some deeper in their fields, each with its track to
-//!   the nearest way, its yard, its kitchen garden and its trees. The farmed land reaches out along the ways and around
-//!   the farms and villages and thins out between them, its last fields grazed, broken by scrub and copses and fading
+//!   the nearest way, its yard and its kitchen garden. The farmed land reaches out along the ways and around
+//!   the farms and villages and thins out between them, its last fields grazed, broken by pasture and fading
 //!   into the wild.
 //! - **Crops by farm and place:** wheat ripe and green, barley, stubble, fallow, ploughland, meadows and vines; the
-//!   plain's water meadows by its rivers; olives on the slopes of Tuscany and the south, none in the Po plain; more
-//!   pasture and coppice toward the margins and on the steep ground. Each field's color is its crop's own, as it
+//!   plain's water meadows by its rivers; olive-grove meadows on the slopes of Tuscany and the south, none in the Po
+//!   plain; more pasture toward the margins and on the steep ground. Each field's color is its crop's own, as it
 //!   looks over the Po plain (measured from a satellite photograph of farmland: city_ground.gdshader pulls it a
 //!   little toward the plain under it, against PLAIN_LOOK, and eases it into the plain where the farmland thins).
 //!
@@ -66,8 +64,8 @@ pub(super) struct Country<'a> {
     pub streams: &'a [Vec<(P2, f32)>],
 }
 
-/// The country about a town laid out (`plan`) and drawn: its fields, their hedges and the rivers' banks onto
-/// `fields` (the ground), its farmsteads and trees onto `standing`. Returns the tracks to its farmsteads and its
+/// The country about a town laid out (`plan`) and drawn: its fields, their margins and the rivers' banks onto
+/// `fields` (the ground), its farmsteads onto `standing`. Returns the tracks to its farmsteads and its
 /// field paths, for the town to lay as roads.
 pub(super) fn lay(country: &Country, ways: &[Way], fields: &mut Geometry, standing: &mut Geometry) -> Vec<Way> {
     let plan = plan(country, ways);
@@ -198,10 +196,10 @@ impl Crop {
         Crop::Olives,
     ];
 
-    /// Its color and its kind (city_ground.gdshader's mark: furrows, grass, rows of vines, olive crowns).
+    /// Its color and its kind (city_ground.gdshader's mark: furrows, grass, rows of vines).
     ///
     /// The colors are a satellite photograph of Mediterranean farmland in early summer (the user's, 22 November),
-    /// measured: k-means over 170 fields' interiors (roads, buildings, crowns and hedges masked) gives about half the
+    /// measured: k-means over 170 fields' interiors (roads, buildings, crowns and borders masked) gives about half the
     /// land green and half straw and earth, in nine clusters (sRGB): pale straw c8aa90 (21% of the fields), light tan
     /// bc9f88 (9%), grey tan a3937e (8%), mid earth 987e6e (7%), dark earth 897265 (4%); pale green 64806b (6%), mid
     /// 50695e (7%), rich 3e574f (23%), darkest 2e4845 (16%). Each field is even inside (its light's spread 0.025),
@@ -222,7 +220,7 @@ impl Crop {
             Crop::Meadow => ((0.297, 0.405, 0.243), MEADOW),
             Crop::WaterMeadow => ((0.213, 0.337, 0.194), MEADOW),
             Crop::Pasture => ((0.372, 0.421, 0.275), MEADOW),
-            // Vines in rows over their earth; an olive grove's dry grass (its trees stand on it).
+            // Vines in rows over their earth; an olive-grove meadow's dry grass.
             Crop::Vines => ((0.593, 0.486, 0.364), VINES),
             Crop::Olives => ((0.544, 0.499, 0.378), MEADOW),
         }
@@ -669,7 +667,7 @@ fn cells_in(rings: &[&[P2]], low: P2, cell: f32, (n, m): (usize, usize), mut f: 
     }
 }
 
-/// The country laid out: where its fields, farms and trees go.
+/// The country laid out: where its fields and farms go.
 fn plan<'p, 'a>(c: &'p Country<'a>, ways: &[Way]) -> Plan<'p, 'a> {
     let ground = c.ground;
     let low = sub(c.heart, [c.reach, c.reach]);
@@ -1739,7 +1737,7 @@ impl Plan<'_, '_> {
     }
 
     /// Each field's outline traced from its cells, border by border; each border traced once and shared by both its
-    /// sides. The borders, for the hedges.
+    /// sides. The borders, for their grassy margins.
     fn outlines(&mut self, leaves: &[Vec<u32>]) -> Vec<Border> {
         let n = self.land.n;
         let w = n + 1;
@@ -1933,9 +1931,8 @@ impl Plan<'_, '_> {
             let grazed = (0.12 + 0.55 * margin + 0.4 * steep).min(0.9);
             let copse = rng.chance(0.01 + 0.25 * steep + 0.15 * margin * margin);
             let crop = if copse { Crop::Pasture } else { self.crop(mid, farm, grazed, &mut rng) };
-            // Vines as most grew in 1490: hung on rows of maples, elms and poplars with the corn sown between them
-            // (the piantata of the plain, the alberata of the hills: Sereni, Storia del paesaggio agrario italiano,
-            // 1961; the rows of trees in Leonardo's drawing of the Arno valley, 1473); a vineyard of its own now and
+            // Vines as most grew in 1490: piantata / alberata strips with the corn sown between them
+            // (Sereni, Storia del paesaggio agrario italiano, 1961); a vineyard of its own now and
             // then on the hills.
             let piantata = crop == Crop::Vines && (self.plain || !rng.chance(0.18));
             let crop = if piantata { rng.pick(&[Crop::Wheat, Crop::Green, Crop::Green, Crop::Stubble]) } else { crop };
@@ -2078,7 +2075,7 @@ fn farm_crops(rng: &mut Rng) -> [f32; 11] {
 }
 
 /// A field's outline with its corners eased where the plough turned (`corners`: where its borders meet), as a field's
-/// corners are seen from above, a little round, the scrub or the grass of the border filling them: each corner
+/// corners are seen from above, a little round, the grass of the border filling them: each corner
 /// sharper than about 150 degrees and bulging out (never one turned in, which would reach into a neighbor), by some
 /// 0.02-0.04, less where its sides are short. Only as drawn: the borders the fields share stay as they are.
 fn eased_corners(ring: &[P2], corners: &[P2], seed: u32) -> Vec<P2> {
