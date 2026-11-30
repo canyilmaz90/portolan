@@ -21,6 +21,7 @@
 
 #include "res://map/land_color.gdshaderinc"
 #include "res://map/coast.gdshaderinc"
+#include "res://map/biome.gdshaderinc"
 
 // What no tree of the lattice stands on, drawn from above about the camera (forest.gd's mask: red), over
 // forest_mask_rect (x, z of its corner, its side in map pixels, 1 / side).
@@ -62,6 +63,16 @@ const float PINE = 8.0;
 const float BIRCH = 9.0;
 const float WALNUT = 10.0;
 const float SHRUB = 11.0;
+const float LARCH = 12.0;
+const float TROPICAL = 13.0;
+const float EMERGENT = 14.0;
+const float ACACIA = 15.0;
+const float BAOBAB = 16.0;
+const float PALM = 17.0;
+const float BAMBOO = 18.0;
+const float ALEPPO = 19.0;
+// forest_trees' code: the species, and this added when deep in a closed wood.
+const float INTERIOR = 32.0;
 
 struct Tree {
 	vec2 xz;
@@ -79,7 +90,7 @@ struct Tree {
 
 bool deciduous(float species) {
 	return species == OAK || species == BEECH || species == POPLAR || species == POLLARD || species == BIRCH
-		|| species == WALNUT || species == SHRUB;
+		|| species == WALNUT || species == SHRUB || species == LARCH;
 }
 
 float place_latitude(float z) {
@@ -130,34 +141,116 @@ float treeline(float lat) {
 	return lat < 46.0 ? 2100.0 + (46.0 - lat) * 55.0 : 2100.0 - (lat - 46.0) * 80.0;
 }
 
-// The species of a wood's tree at a point.
-float wood_species(float lat, float lon, float metres, float conif, vec4 r, vec4 stand) {
-	bool med = (lat < 44.3 && metres < 700.0) || (lat < 41.5 && metres < 1000.0) || (lat < 45.5 && lon > 12.5 && lon < 24.0 && metres < 400.0 && lat < 44.0);
-	bool north = lat > 52.5;
-	if (r.x < conif) {
-		if (med) {
-			return PINE;
+// A stand's species in a biome, `u` its own number (0 to 1), at a site: its latitude and longitude, its height, the
+// conifers' share there (from the cover and the site), whether it lies on a slope facing south (1) or north (-1), and
+// near the sea.
+float stand_species(int biome, float lat, float lon, float metres, float conif, float facing, bool coastal, float u) {
+	float alat = abs(lat);
+	if (biome == RAINFOREST) {
+		bool asia = lon > 70.0 && lon < 150.0;
+		if (coastal && u < 0.25) {
+			return PALM;
 		}
-		if (north && metres < 700.0) {
-			return r.y < 0.62 ? PINE : SPRUCE;
+		return (asia && u > 0.9) ? BAMBOO : TROPICAL;
+	}
+	if (biome == SAVANNA) {
+		bool baobab_land = (lon > -18.0 && lon < 52.0 && lat < 18.0) || (lon > 72.0 && lon < 82.0) || (lon > 120.0 && lon < 130.0 && lat < -14.0);
+		if (coastal && u < 0.2) {
+			return PALM;
 		}
-		return (metres < 600.0 && r.y < 0.25) ? PINE : SPRUCE;
+		return u < 0.55 ? ACACIA : (u < 0.8 ? TROPICAL : (baobab_land ? BAOBAB : ACACIA));
 	}
-	float montane = 750.0 + 300.0 * clamp((46.0 - lat) / 6.0, 0.0, 1.0);
-	if (med) {
-		return r.y < 0.45 ? HOLM_OAK : (r.y < 0.96 ? OAK : PINE);
+	if (biome == BOREAL) {
+		bool siberia = lon > 60.0 && lon < 150.0;
+		if (u < conif + 0.25) {
+			float v = fract(u * 7.13);
+			return siberia ? (v < 0.55 ? LARCH : (v < 0.8 ? PINE : SPRUCE)) : (v < 0.5 ? SPRUCE : (v < 0.9 ? PINE : LARCH));
+		}
+		return BIRCH;
 	}
-	if (metres > montane || stand.g > 0.62) {
-		return r.y < 0.78 ? BEECH : (lat > 50.0 && r.y < 0.9 ? BIRCH : OAK);
+	if (biome == EAST_ASIA) {
+		if (lat > 35.0 && metres > 700.0) {
+			return u < conif + 0.3 ? SPRUCE : BEECH;
+		}
+		return u < 0.22 ? BAMBOO : (u < 0.45 + 0.3 * conif ? ALEPPO : (u < 0.8 ? TROPICAL : OAK));
 	}
-	if (north) {
-		return r.y < 0.35 ? BIRCH : (r.y < 0.8 ? OAK : BEECH);
+	if (biome == MEDITERRANEAN) {
+		// Pines on the dry south slopes and by the sea (maritime and stone pines), Aleppo and black pines inland and
+		// up the hills; holm oak on the dry slopes; deciduous oak and chestnut on the cooler north slopes and in the
+		// valleys; beech and black pine high up.
+		float pines = clamp(conif * 1.6 + 0.12 * facing + (coastal ? 0.15 : 0.0), 0.05, 0.9);
+		if (u < pines) {
+			return coastal ? PINE : (metres > 800.0 ? ALEPPO : (fract(u * 5.7) < 0.6 ? ALEPPO : PINE));
+		}
+		if (metres > 900.0) {
+			return BEECH;
+		}
+		float holm = clamp(0.45 + 0.35 * facing - smoothstep(500.0, 900.0, metres) * 0.3, 0.1, 0.85);
+		return fract(u * 3.31) < holm ? HOLM_OAK : OAK;
 	}
-	return r.y < 0.62 ? OAK : (r.y < 0.86 ? BEECH : (lat > 47.0 ? BIRCH : HOLM_OAK));
+	// The temperate woods: conifers on the cooler, higher and north-facing ground, larch at the treeline, pines on
+	// the dry and sandy lowland; beech up the hills, oak below, birch to the north and on poor ground.
+	float montane = 750.0 + 300.0 * clamp((46.0 - alat) / 6.0, 0.0, 1.0);
+	float pc = clamp(conif + 0.15 * (-facing) + clamp((metres - montane) / 900.0, 0.0, 0.5), 0.0, 0.95);
+	if (u < pc) {
+		float v = fract(u * 7.13);
+		if (metres > montane + 700.0) {
+			return v < 0.35 ? LARCH : SPRUCE;
+		}
+		bool americas = lon < -50.0;
+		return (metres < montane && v < (americas ? 0.6 : 0.4)) ? PINE : SPRUCE;
+	}
+	float v = fract(u * 3.31);
+	if (metres > montane) {
+		return v < 0.8 ? BEECH : (alat > 48.0 ? BIRCH : OAK);
+	}
+	if (alat > 52.0) {
+		return v < 0.4 ? BIRCH : (v < 0.85 ? OAK : BEECH);
+	}
+	return v < 0.6 ? OAK : (v < 0.88 ? BEECH : BIRCH);
+}
+
+// The wood's stands at a point: stands of a map pixel or so (some hundred trees), their outlines wandering; the
+// stand's own number (x), its neighbour's across the nearest edge (y), how near that edge is (z: 1 on it, 0 a
+// third of a pixel in) and the stand's own tone (w).
+vec4 stands_at(vec2 xz) {
+	vec4 warp = textureLod(noise_map, xz * 1.3 / NOISE_PX, 0.0);
+	vec2 p = (xz + (warp.rg - 0.5) * 1.1) / 1.15;
+	ivec2 c = ivec2(floor(p));
+	float d1 = 1e9;
+	float d2 = 1e9;
+	vec4 h1 = vec4(0.0);
+	vec4 h2 = vec4(0.0);
+	for (int j = -1; j <= 1; j++) {
+		for (int i = -1; i <= 1; i++) {
+			ivec2 k = c + ivec2(i, j);
+			vec4 h = cell_hash(k, 77u);
+			float d = length(vec2(k) + 0.15 + 0.7 * h.xy - p);
+			if (d < d1) {
+				d2 = d1;
+				h2 = h1;
+				d1 = d;
+				h1 = h;
+			} else if (d < d2) {
+				d2 = d;
+				h2 = h;
+			}
+		}
+	}
+	return vec4(h1.z, h2.z, 1.0 - smoothstep(0.0, 0.3, d2 - d1), h1.w);
 }
 
 // The species of a tree standing in the open land at a point.
-float open_species(float lat, float lon, float metres, float edge, vec4 r, float wet) {
+float open_species(int biome, float lat, float lon, float metres, float edge, vec4 r, float wet, bool coastal) {
+	if (biome == RAINFOREST || biome == SAVANNA) {
+		return (coastal && r.y < 0.5) ? PALM : stand_species(biome, lat, lon, metres, 0.0, 0.0, false, r.y);
+	}
+	if (biome == EAST_ASIA) {
+		return r.y < 0.3 ? BAMBOO : (r.y < 0.6 ? ALEPPO : OAK);
+	}
+	if (biome == BOREAL) {
+		return r.y < 0.6 ? BIRCH : PINE;
+	}
 	if (r.x < 0.18 + 0.3 * edge) {
 		return SHRUB;
 	}
@@ -191,7 +284,8 @@ float ground_sun(vec2 grad) {
 }
 
 // What cell `cell` of lattice layer `layer` holds, as forest_trees keeps it: its tree's size before the camera has
-// its say (0: none), its species + 12 if deep in a closed wood + 0.98 x the sun on its ground, its ground in metres.
+// its say (0: none), its species + INTERIOR if deep in a closed wood + 0.98 x the sun on its ground, its ground in
+// metres, and its tone (its stand's, a little its own).
 vec4 lattice_cell(ivec2 cell, int layer) {
 	vec4 none = vec4(0.0, 0.0, 0.0, 1.0);
 	vec4 r = cell_hash(cell, uint(layer) + 1u);
@@ -245,30 +339,49 @@ vec4 lattice_cell(ivec2 cell, int layer) {
 		return none;
 	}
 	float lon = xz.x / map_size.x * 360.0 - 180.0;
+	int biome = biome_at(lat, lon, metres, textureLod(ground, map_uv(xz), 4.0).rgb, cov);
+	bool coastal = coast_linear_lod0(xz, map_size) < 1.5;
+	// The slope's facing: 1 toward the south (the sun's side, dry), -1 toward the north (cool), by the relief.
+	float facing = clamp(grad.y * 3.0, -1.0, 1.0) * (lat < 0.0 ? -1.0 : 1.0);
+	vec4 st = stands_at(xz);
 	float species;
 	float size;
 	float interior = 0.0;
+	float tint = mix(st.w, r2.w, 0.35);
 	if (wood >= open_land) {
 		vec4 stand = textureLod(noise_map, xz * 0.55 / NOISE_PX, 0.0);
-		float conif = clamp(cov.g * 1.45 + (stand.r - 0.5) * 0.34 + clamp((metres - 900.0) / 900.0, 0.0, 0.35), 0.0, 0.95);
-		species = wood_species(abs(lat), lon, metres, conif, r2, stand);
+		float conif = clamp(cov.g * 1.45 + (stand.r - 0.5) * 0.2, 0.0, 0.95);
+		// Most trees are their stand's; toward its edge more of the neighbour's mix in; a few of any kind.
+		float own = mix(0.85, 0.5, st.z);
+		float u = r2.x < own ? st.x : (r2.x < own + 0.6 * (1.0 - own) ? st.y : r2.y);
+		species = stand_species(biome, lat, lon, metres, conif, facing, coastal, u);
+		// The rainforest's emergents rise here and there over its canopy.
+		if (biome == RAINFOREST && r2.z < 0.1) {
+			species = EMERGENT;
+		}
 		interior = step(0.825, wood) * step(r2.x, 0.85);
 		// Deep in, the crowns close over: each a little broader than its cell.
-		size = (0.09 + 0.07 * r2.y * r2.y) * mix(0.7, 1.1, wood) * (1.0 + 0.15 * interior);
+		size = (0.09 + 0.07 * r2.y * r2.y) * mix(0.7, 1.15, wood) * (1.0 + 0.3 * interior);
 	} else {
 		float wet = smoothstep(150.0, 40.0, metres) * step(abs(lat), 54.0);
-		species = open_species(abs(lat), lon, metres, edge, r2, wet);
+		species = open_species(biome, lat, lon, metres, edge, r2, wet, coastal);
 		size = 0.065 + 0.05 * r2.y;
 	}
 	if (species == SHRUB) {
 		size *= 0.7;
 	} else if (species == OLIVE) {
 		size *= 0.78;
+	} else if (species == TROPICAL || species == BAOBAB) {
+		size *= 1.2;
+	} else if (species == EMERGENT || species == ACACIA || species == PINE || species == ALEPPO) {
+		// (Their pictures' crowns are open and small in their frames: drawn larger, so a pine wood closes as a
+		// pine wood does.)
+		size *= 1.35;
 	}
 	// Steeper than two cells' worth of surface: the crowns spread wider over the rest, as a slope's trees lean out
 	// over the fall of the ground.
 	size *= clamp(sqrt(area / 2.0), 1.0, 1.3);
-	return vec4(size, species + 12.0 * interior + 0.98 * ground_sun(grad), metres, 1.0);
+	return vec4(size, species + INTERIOR * interior + 0.98 * ground_sun(grad), metres, tint);
 }
 
 #ifndef FOREST_BAKE
@@ -296,14 +409,14 @@ Tree lattice_tree(int id, vec2 block_cell, vec3 eye, float pixels, float least) 
 	t.xz = cell_place(cell, layer);
 	vec4 r2 = cell_hash(cell, uint(layer) + 11u);
 	t.yaw = r2.z * TAU;
-	t.tint = r2.w;
+	t.tint = d.a;
 	float shown = trees_shown(t.xz) * smoothstep(least, 2.0 * least, tree_pixels(t.xz, eye, pixels));
 	if (shown < 0.02) {
 		return t;
 	}
 	float code = floor(d.g);
-	t.interior = step(11.5, code);
-	t.species = code - 12.0 * t.interior;
+	t.interior = step(INTERIOR - 0.5, code);
+	t.species = code - INTERIOR * t.interior;
 	t.sun = fract(d.g) / 0.98;
 	t.metres = d.b;
 	t.size = d.r * shown;

@@ -7,11 +7,11 @@ images; CC0 / the project's own):
   of crowns seen from above (albedo with the broadleaves' height; normal, the shade in its hollows and the
   conifers' height), after aerial photographs of European broadleaf (oak, sweet chestnut, beech) and coniferous
   (spruce, silver fir) woods.
-- `trees_albedo.png`, `trees_normal.png`, `trees_winter.png`: drawn by `scripts/forest/build_impostors.mjs`: 2048 x 1536
-  hemi-octahedral impostor atlases (12 species, each 4 x 4 views round the hemisphere, after Ryan Brucks's
+- `trees_albedo.png`, `trees_normal.png`, `trees_winter.png`: drawn by `scripts/forest/build_impostors.mjs`: 2048 x 2560
+  hemi-octahedral impostor atlases (20 species, each 4 x 4 views round the hemisphere, after Ryan Brucks's
   octahedral impostors): oak and sweet chestnut, beech, holm oak, spruce and silver fir, Italian cypress, black
   poplar, olive, a pollard (white willow, field maple, elm), Scots and maritime pine, birch, a walnut or an oak
-  standing alone, a shrub (hawthorn, blackthorn, hazel); the deciduous ones also bare, for the winter.
+  standing alone, a shrub (hawthorn, blackthorn, hazel), larch, tropical broadleaf, a tropical emergent, acacia, baobab, palm, bamboo, Aleppo / black pine; the deciduous ones also bare, for the winter.
 
 What the trees' shapes and their places rest on: Ambrogio Lorenzetti's Effects of Good Government in the Countryside
 (Siena, Palazzo Pubblico, 1338-39: trees along the field edges and lanes, olives and vines on the hills); Benozzo

@@ -14,6 +14,7 @@ render_mode unshaded, world_vertex_coords, cull_disabled;
 #include "res://map/map.gdshaderinc"
 #include "res://map/land_color.gdshaderinc"
 #include "res://map/coast.gdshaderinc"
+#include "res://map/biome.gdshaderinc"
 
 // 255 x sqrt(metres / 6000).
 uniform sampler2D depth_map : filter_linear_mipmap, repeat_enable;
@@ -245,8 +246,12 @@ void fragment() {
 		}
 
 		if (cov_w.r > 0.06) {
-			float foliage = season_foliage();
-			vec3 leaf_mul = pow(clamp(season_leaf(), vec3(0.42), vec3(1.75)), vec3(1.9));
+			// The wood's biome (biome.gdshaderinc), and its leaf by its own latitude's season.
+			float wlat = latitude(map_xz.y);
+			vec3 ground_rgb = textureLod(ground, uv, 4.0).rgb;
+			int biome = biome_at(wlat, map_xz.x / map_size.x * 360.0 - 180.0, metres, ground_rgb, cov_w);
+			float foliage = foliage_at(wlat);
+			vec3 leaf_mul = pow(clamp(leaf_at(wlat), vec3(0.42), vec3(1.75)), vec3(1.9));
 			// Stands of one kind or another drifting slowly over the hills (oak and chestnut, beech, conifers).
 			vec4 stand = noise4(map_xz, 0.48);
 			float conif = clamp(cov_w.g * 1.40 + (stand.r - 0.5) * 0.34, 0.0, 1.0);
@@ -338,6 +343,12 @@ void fragment() {
 				canopy_albedo_c = mix(broad_col, conif_col, conif);
 				// Large-scale stand mosaic (warm chestnut/oak ridges vs deeper cool beech & holm oak pockets).
 				canopy_albedo_c *= mix(vec3(0.82, 0.94, 0.82), vec3(1.16, 1.02, 0.82), stand.g) * (0.84 + 0.30 * broad.b);
+				// The biome's own cast: the rainforest's fresher, deeper greens; the dry lands' dull olive.
+				if (biome == RAINFOREST) {
+					canopy_albedo_c *= vec3(0.95, 1.18, 0.9);
+				} else if (biome == MEDITERRANEAN || biome == SAVANNA) {
+					canopy_albedo_c *= vec3(1.08, 1.0, 0.84);
+				}
 			}
 
 			// Organic ragged forest edge: canopy breaks into uneven bough lobes and scrubby ecotone against open fields.
@@ -347,10 +358,11 @@ void fragment() {
 			float forest_mask = smoothstep(0.18, 0.48, eff_cov) * land;
 			// Where the trees stand, their shade lies where they stand thick, as the trees' own lattice has the wood
 			// (forest_place.gdshaderinc): an open wood's ground is its grass between them.
+			float wood_l = 0.0;
 			if (trees_here > 0.0) {
 				vec4 clump = textureLod(noise_map, map_xz * 2.2 / NOISE_PX, 0.0);
 				float eff_l = cov_w.r - smoothstep(0.22, 0.62, cov_w.b) * 0.22 + (clump.b - 0.5) * 0.2;
-				float wood_l = smoothstep(0.2, 0.46, eff_l);
+				wood_l = smoothstep(0.2, 0.46, eff_l);
 				forest_mask = mix(forest_mask, wood_l * land, trees_here);
 			}
 			float scrub_mask = smoothstep(0.08, 0.24, eff_cov) * (1.0 - forest_mask) * land;
@@ -360,10 +372,14 @@ void fragment() {
 			float c_light = (0.20 + 0.92 * canopy_sun) * mix(0.22, 1.15, canopy_ao) * occlusion;
 			vec3 forest_col = canopy_albedo_c * sun_tint * c_light;
 
-			// Where the trees stand, the canopy is the shade between their crowns: darker, its finest grain gone.
-			// (Less on a steep slope, which the trees cover less of as the camera sees it: there the canopy's own
-			// crowns fill in between theirs.)
-			forest_col *= mix(1.0, 0.32, trees_here * (1.0 - 0.7 * side_w));
+			// Where the trees stand, the canopy gives way to the wood's floor between their crowns: the ground's own
+			// colour, by biome (biome.gdshaderinc's forest_floor: tan soil and grass, leaf litter, needles, red earth),
+			// lit as the ground is and in the crowns' shade the closer the wood. (Less on a steep slope, which the
+			// trees cover less of as the camera sees it: there the canopy's own crowns fill in between theirs.)
+			if (trees_here > 0.0) {
+				vec3 floor_col = forest_floor(biome, conif, foliage, base, fine.b) * light * mix(1.0, 0.3, wood_l);
+				forest_col = mix(forest_col, floor_col, trees_here * (1.0 - 0.7 * side_w));
+			}
 
 			// Scrub ecotone: mottled dark heather/bramble/bush tufts transitioning gently into open meadows.
 			vec3 scrub_col = mix(base * light * 0.82, forest_col * 0.96, 0.55 * smoothstep(0.22, 0.72, canopy_h));

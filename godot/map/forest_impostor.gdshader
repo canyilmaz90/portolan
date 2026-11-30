@@ -44,7 +44,7 @@ const vec3 SUNLIGHT = vec3(1.0, 0.92, 0.78);
 const vec3 SKYLIGHT = vec3(0.42, 0.50, 0.64);
 const vec3 BOUNCE = vec3(0.28, 0.25, 0.19);
 // The atlas: 4 x 3 species, each 4 x 4 views.
-const vec2 SPECIES_SIZE = vec2(0.25, 1.0 / 3.0);
+const vec2 SPECIES_SIZE = vec2(0.25, 0.2);
 
 vec2 dir_to_hemi_oct(vec3 d) {
 	d.y = max(d.y, 0.08);
@@ -78,7 +78,8 @@ void vertex() {
 		v_snowy = 0.0;
 	} else {
 		v_bare_kind = deciduous(floor(t.species + 0.5)) ? 1.0 : 0.0;
-		v_season = vec4(season_foliage(), pow(clamp(season_leaf(), vec3(0.45), vec3(1.65)), vec3(1.8)));
+		float tree_lat = place_latitude(t.xz.y);
+		v_season = vec4(foliage_at(tree_lat), pow(clamp(leaf_at(tree_lat), vec3(0.45), vec3(1.65)), vec3(1.8)));
 		float size = t.size;
 		float gy = ground_height(t.xz, 0.0);
 		// Deep in the wood a tree stands a little lower, its bare trunk below its neighbours' crowns.
