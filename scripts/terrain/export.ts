@@ -39,6 +39,7 @@ import { CoastGrid } from "../map/coast.ts";
 import { slug } from "../map/lib.ts";
 import { LAKE_RULES, OUT_DIR, OUT_TOPO, ROOT } from "../map/paths.ts";
 import { coverGrid, WATER_UNKNOWN } from "./cover.ts";
+import { AREAS, cover1490, loadMarshes, shares } from "./hyde.ts";
 import { INPAINT_FILL, INPAINT_SKIP, inpaintGrid, landSourceWeight, URBAN_MASK } from "./inpaint.ts";
 
 const RAW = join(ROOT, "data/raw/terrain");
@@ -498,8 +499,36 @@ for (let i = 0; i < SW * SH; i++) {
 }
 // A loop, not Uint8Array.from: that gathers its 2^27 values in an array first, past what V8 allows.
 const coverMean = resample(coverSource, 4, SW, SH, W, H);
-const coverOut = new Uint8Array(coverMean.length);
-for (let i = 0; i < coverMean.length; i++) coverOut[i] = Math.round(coverMean[i]!);
+
+// --- The cover of 1490 ------------------------------------------------------------------------------------------
+
+// The modern cover is today's (LC100 2019): the 1950s reforestation and modern farmland. The world of 1490 is not
+// that (P-40): the cover is corrected toward it — the marshes of 1490 laid in as open wet ground, and, within Italy,
+// the last century's reforestation and conifer plantations cut back by altitude and slope — before it is written.
+// The HYDE/KK10 crop-and-pasture rescaling waits for that gridded source to be fetched (see scripts/terrain/hyde.ts).
+t0 = performance.now();
+// COVER_1490=0 writes the modern (2004/2019) cover unchanged, for a before/after render against the 1490 cover.
+const apply1490 = process.env.COVER_1490 !== "0";
+const cover1490Mean = apply1490
+  ? cover1490(coverMean, etopo, coastField, W, H, latTop, loadMarshes(join(ROOT, "data/places/marshes-1490.json")))
+  : coverMean;
+// The named areas' shares over land, before (modern) and after (1490), to check against the sources of c. 1500.
+if (apply1490) {
+  console.log("1490 cover: forest / crops / open / bare (modern -> 1490), over land:");
+  for (const area of AREAS) {
+    const before = shares(coverMean, etopo, coastField, W, H, latTop, area);
+    const after = shares(cover1490Mean, etopo, coastField, W, H, latTop, area);
+    const pct = (n: number) => `${(100 * n).toFixed(0).padStart(3)}%`;
+    console.log(
+      `  ${area.name.padEnd(22)} forest ${pct(before.forest)}->${pct(after.forest)}  crops ${pct(before.crops)}->${pct(after.crops)}` +
+        `  open ${pct(before.open)}->${pct(after.open)}  bare ${pct(before.bare)}->${pct(after.bare)}`,
+    );
+  }
+}
+time("1490 cover", t0);
+
+const coverOut = new Uint8Array(cover1490Mean.length);
+for (let i = 0; i < cover1490Mean.length; i++) coverOut[i] = Math.round(cover1490Mean[i]!);
 
 // --- Output ------------------------------------------------------------------------------------------------------
 

@@ -29,5 +29,10 @@
     "url": "https://eoimages.gsfc.nasa.gov/images/imagerecords/74000/74092/world.200407.3x21600x10800.png",
     "sha256": "8df8e94ede40dd7af32d1751461b013d846b504a3e7788d0ec46c273ba3ff3e7",
     "license": "Public domain (NASA Earth Observatory, Blue Marble Next Generation, Reto Stöckli)"
+  },
+  {
+    "name": "HYDE33_baseline",
+    "note": "The gridded 1490 crop/pasture layer for the cover's per-area totals (scripts/terrain/hyde.ts). Not yet auto-fetched: the 5-arc-minute grids sit behind a bot check on landuse.sites.uu.nl and are large NetCDF; a stable mirror and its sha256 are wanted before this downloads. Until then `terrain:export` applies the marshes and the altitude/slope correction only.",
+    "license": "CC BY 4.0 (Klein Goldewijk, Beusen, Doelman & Stehfest, Anthropogenic land use estimates for the Holocene - HYDE 3.3, 2017/updated 2024, doi:10.24416/UU01-94FNH0; the cited paper is HYDE 3.2, Earth Syst. Sci. Data 9, 927-953, 2017)"
   }
 ]
