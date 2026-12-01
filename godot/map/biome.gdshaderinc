@@ -50,6 +50,14 @@ int biome_at(float lat, float lon, float metres, vec3 ground_rgb, vec4 cov) {
 	return TEMPERATE;
 }
 
+// A glade in a wood (0 none, 1 open), a few trees across, its edge wandering (`fine_g`: land_color's noise at 24 a
+// map pixel, the terrain's `fine.g`): the trees' lattice leaves it open (forest_place.gdshaderinc) and the terrain
+// lights its floor (terrain.gdshader), so the two agree.
+float wood_glade(vec2 xz, float fine_g) {
+	float n = textureLod(noise_map, xz * 6.0 / NOISE_PX, 0.0).r;
+	return smoothstep(0.64, 0.8, n + 0.16 * (fine_g - 0.5));
+}
+
 // How much of a year's leaf a deciduous tree carries today at a latitude (land_color.gdshaderinc's FOLIAGE, half a
 // year on south of the equator; none shed in the tropics).
 float foliage_at(float lat) {
@@ -91,5 +99,5 @@ vec3 forest_floor(int biome, float conif, float foliage, vec3 ground_rgb, float 
 	// Needles under the conifers: dark brown under spruce and fir, lighter under the pines of the dry lands.
 	vec3 needles = (biome == MEDITERRANEAN || biome == SAVANNA) ? vec3(0.44, 0.35, 0.23) : vec3(0.23, 0.18, 0.12);
 	floor_col = mix(floor_col, needles, 0.7 * conif);
-	return mix(floor_col, ground_rgb, 0.1);
+	return mix(floor_col, ground_rgb, 0.3);
 }

@@ -312,6 +312,8 @@ vec4 lattice_cell(ivec2 cell, int layer) {
 	float field_push = smoothstep(0.22, 0.62, cov.b) * 0.22;
 	float eff = cov.r - field_push + (clump.b - 0.5) * 0.2;
 	float wood = clamp((eff - 0.2) / 0.26, 0.0, 1.0);
+	// Glades, where the wood opens (a few stragglers in them).
+	wood *= 1.0 - 0.9 * wood_glade(xz, textureLod(noise_map, xz * 24.0 / NOISE_PX, 0.0).g);
 	// The open land: trees stand in clumps of a few with wide gaps between (field trees, a copse at a corner), and
 	// in loose wandering lines like hedgerows; more in pasture. Never evenly sown.
 	vec4 field_noise = textureLod(noise_map, xz * 0.9 / NOISE_PX, 0.0);
@@ -361,7 +363,7 @@ vec4 lattice_cell(ivec2 cell, int layer) {
 		}
 		interior = step(0.825, wood) * step(r2.x, 0.85);
 		// Deep in, the crowns close over: each a little broader than its cell.
-		size = (0.09 + 0.07 * r2.y * r2.y) * mix(0.7, 1.15, wood) * (1.0 + 0.3 * interior);
+		size = (0.09 + 0.07 * r2.y * r2.y) * mix(0.7, 1.1, wood) * (1.0 + 0.15 * interior);
 	} else {
 		float wet = smoothstep(150.0, 40.0, metres) * step(abs(lat), 54.0);
 		species = open_species(biome, lat, lon, metres, edge, r2, wet, coastal);
@@ -371,12 +373,10 @@ vec4 lattice_cell(ivec2 cell, int layer) {
 		size *= 0.7;
 	} else if (species == OLIVE) {
 		size *= 0.78;
-	} else if (species == TROPICAL || species == BAOBAB) {
+	} else if (species == PINE || species == ALEPPO) {
+		// (Their pictures' crowns are open and small in their frames: drawn a little larger, so a pine wood closes
+		// as a pine wood does.)
 		size *= 1.2;
-	} else if (species == EMERGENT || species == ACACIA || species == PINE || species == ALEPPO) {
-		// (Their pictures' crowns are open and small in their frames: drawn larger, so a pine wood closes as a
-		// pine wood does.)
-		size *= 1.35;
 	}
 	// Steeper than two cells' worth of surface: the crowns spread wider over the rest, as a slope's trees lean out
 	// over the fall of the ground.

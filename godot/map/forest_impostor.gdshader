@@ -194,6 +194,16 @@ void fragment() {
 		albedo = mix(albedo, albedo * leaf_shift, is_leaf * smoothstep(0.05, 0.4, foliage));
 	}
 	albedo *= vec3(0.88 + 0.24 * v_tint, 0.90 + 0.20 * fract(v_tint * 3.71), 0.86 + 0.22 * fract(v_tint * 7.13));
+	// The rainforest's crowns are deep, cool greens from above (aerial photographs of Sri Lanka's and the Amazon's
+	// woods), darker than a temperate wood's, and each crown its own: many species side by side, some dark, some
+	// yellow-green, now and then one in a reddish flush of new leaves.
+	float sp_code = floor(v_species + 0.5);
+	if (sp_code == TROPICAL || sp_code == EMERGENT) {
+		float own = fract(v_tint * 5.3);
+		vec3 tone = mix(vec3(0.5, 0.62, 0.62), vec3(0.8, 0.86, 0.62), smoothstep(0.2, 0.9, own));
+		tone = mix(tone, vec3(0.86, 0.62, 0.5), step(0.93, fract(v_tint * 11.7)));
+		albedo *= tone;
+	}
 	// The woods' depth of colour, as the canopy's texture under them (terrain.gdshader), so near and far agree.
 	albedo = pow(albedo, vec3(1.12)) * 0.54;
 
