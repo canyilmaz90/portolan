@@ -65,7 +65,10 @@ POOLS = {
     "go": {
         "harness": "opencode",
         "label": "opencode Go",
-        "visual": False,  # not yet tried on screenshots
+        # Tried 1 Dec on a before/after pair: Flash sees the big picture (solid woods before, the wide clearing after, the town,
+        # the sea, the border bands) but misreads small text and invents details (a "1 MAJ 2025" seal, Google credits).
+        # So it may judge its own renders, and the orchestrator still looks at every pair itself.
+        "visual": True,
         # Value for money: Go's allowance (opencode.ai/docs/go) buys about 43,300 requests in 5 hours of DeepSeek V4.1
         # Flash, 1,040 of DeepSeek V4 Pro and 147 of Kimi K3.1 Pro. The user (30 Nov): "stop using deepseek pro, it
         # consumes the credits like a monster. Use only 4.1 flash." So every tier is Flash, and cmd_run refuses others.
