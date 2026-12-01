@@ -33,6 +33,18 @@ uniform vec3 snow : source_color = vec3(0.88, 0.9, 0.94);
 uniform vec3 shallow_water : source_color = vec3(0.18, 0.41, 0.47);
 uniform vec3 coastal_water : source_color = vec3(0.32, 0.6, 0.58);
 uniform vec3 deep_water : source_color = vec3(0.05, 0.16, 0.28);
+// A lake's water (P-37): a mountain lake's clear deep blue-green, its pale turquoise shelf, and the silty green-brown
+// of a shallow lake in the plain, lighter and wider-shelved. The sea's treatment (depth, waves, foam) on all of them.
+// Which of the two a lake is, is one value for the whole lake (lake_class_map, from scripts/terrain/export.ts): the
+// pipeline carries it a little onto the land around the lake, so a lake only a pixel or two wide (Maggiore) still
+// reads its own class through the filter.
+uniform sampler2D lake_class_map : filter_linear, repeat_enable;
+uniform vec3 alpine_deep : source_color = vec3(0.06, 0.20, 0.24);
+uniform vec3 alpine_shallow : source_color = vec3(0.13, 0.33, 0.35);
+uniform vec3 alpine_rim : source_color = vec3(0.30, 0.48, 0.44);
+uniform vec3 silt_deep : source_color = vec3(0.21, 0.29, 0.23);
+uniform vec3 silt_shallow : source_color = vec3(0.30, 0.37, 0.28);
+uniform vec3 silt_rim : source_color = vec3(0.42, 0.45, 0.34);
 
 varying vec2 map_xz;
 // The ground's height as raised (world units), for the canopy's texture laid along the slopes.
@@ -390,6 +402,34 @@ void fragment() {
 	float depth = max(pow(textureLod(depth_map, uv, depth_lod).r, 2.0) * 6000.0, -d * 25.0);
 	vec3 water = mix(shallow_water, deep_water, pow(smoothstep(0.0, 4000.0, depth), 0.6));
 	water = mix(water, coastal_water, (1.0 - smoothstep(0.0, 1.2, -d)) * 0.45 * (1.0 - smoothstep(20.0, 200.0, depth)));
+	// Lakes (P-37): told from the sea by the map's own lake mask (coast_wide: the coast field's average some 32 pixels
+	// around, on land only for water with land all around it, as sea.gdshader and river.gdshader use it; along a sea
+	// coast it is about the shore, so this never catches a coast), and from a lagoon at sea level by their surface
+	// standing above the sea in the heights (the sea and Venice's lagoon are 0), so a low lake like Bientina (5 m) is
+	// caught. Whether a lake is a mountain lake or a shallow one in the plain is baked once for the whole lake
+	// (lake_class_map: the high ground that stands around it, scripts/terrain/export.ts), so one end of a lake in the
+	// plain keeps the other's deep blue-green; depth still shades it from its shelf to its deep.
+	float lake = 0.0;
+	if (metres > 1.5 && land < 0.999) {
+		lake = smoothstep(1.0, 4.0, coast_wide(uv, map_size)) * smoothstep(2.5, 4.5, metres);
+	}
+	if (lake > 0.01) {
+		// 1 for a lake of the plain up to 255 for a mountain lake (0 where there is no lake at all).
+		float alpine = clamp((textureLod(lake_class_map, uv, 0.0).r * 255.0 - 1.0) / 254.0, 0.0, 1.0);
+		float from_shore = max(-d, 0.0);
+		vec3 deep_col = mix(silt_deep, alpine_deep, alpine);
+		vec3 shallow_col = mix(silt_shallow, alpine_shallow, alpine);
+		vec3 rim_col = mix(silt_rim, alpine_rim, alpine);
+		// A soft shelf: pale at the waterline, then the shallow water, then the deep, over a hundred metres in the
+		// mountains and a kilometre or more in the plain (the distances, in map pixels, of the lake's own bed). The
+		// pale rim fades once it is finer than a couple of screen pixels, so a lake from afar is its water, not its edge.
+		float rim = (1.0 - smoothstep(0.012, 0.05, footprint))
+			* (1.0 - smoothstep(0.0, max(mix(0.15, 0.012, alpine), footprint), from_shore));
+		vec3 lake_water = mix(shallow_col, rim_col, rim);
+		lake_water = mix(lake_water, deep_col, smoothstep(
+			max(mix(0.25, 0.035, alpine), 2.0 * footprint), max(mix(1.1, 0.35, alpine), 8.0 * footprint), from_shore));
+		water = mix(water, lake_water, lake);
+	}
 	vec2 drift = clock * vec2(0.004, 0.0025);
 	vec4 w1 = texture(noise_map, map_xz * 6.0 / NOISE_PX + drift);
 	vec4 w2 = texture(noise_map, map_xz * 15.0 / NOISE_PX - drift * 1.7);
@@ -397,7 +437,8 @@ void fragment() {
 	vec3 wn = normalize(vec3((w1.r - 0.5) + 0.5 * (w2.g - 0.5), 3.0, (w1.b - 0.5) + 0.5 * (w2.a - 0.5)));
 	water *= 0.95 + 0.12 * dot(wn.xz, vec2(0.7, 0.7)) * waves_shown;
 	float foam = (1.0 - smoothstep(0.0, 0.12 + footprint, -d)) * (1.0 - smoothstep(0.1, 0.4, footprint)) * (0.6 + 0.4 * w2.r);
-	water = mix(water, vec3(0.78, 0.83, 0.8), foam * 0.18 * smoothstep(0.35, 0.65, w2.r + 0.3 * w1.g));
+	// Lake shores take the sea's foam more gently: no surf, only a little at the waterline.
+	water = mix(water, vec3(0.78, 0.83, 0.8), foam * 0.18 * smoothstep(0.35, 0.65, w2.r + 0.3 * w1.g) * mix(1.0, 0.45, lake));
 
 	vec3 color = mix(water, land_color, land);
 	// Haze with distance, once the camera tilts enough to see far.

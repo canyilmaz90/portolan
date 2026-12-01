@@ -24,6 +24,9 @@
 //                  scripts/terrain/cover.ts). Alpha is that way round so that only deserts are transparent: an
 //                  encoder may change the colors under transparent pixels.
 //   lakes.json     each lake's surface in metres, in the shapes file's order of lakes.
+//   lake_class.r8.zst  one class for each whole lake (P-37): 255 x how much a mountain lake it is, from the high
+//                  ground that stands around the lake, 0 for the plain's silty lakes and everywhere not a lake. The
+//                  terrain shader colours a lake's water by it, so a lake is never two kinds of water.
 //   terrain.json   how many times finer than the map the terrain is ({detail}), the relief's cell in map pixels
 //                  ({reliefCell}) and how high it stands ({reliefScale}: world units a metre), for Godot to read it by.
 // Each terrain pixel is the mean of 3 x 3 samples of the sources (a minute of arc each, about 1.3 per terrain pixel at
@@ -254,6 +257,113 @@ for (let i = 0; i < W * H; i++) {
     // The sea's depth, at least a little deeper away from the shore wherever the source has land.
     seaDepth[i] = Math.max(-e, SHORE_RISE_M * Math.max(0.1, -d));
   }
+}
+
+// --- The lakes' class --------------------------------------------------------------------------------------------
+// A lake is one water (P-37): whether it is a mountain lake or a plain one is decided for the whole lake at once
+// from the land that stands around it, never per pixel — Garda's south end reaches the Po plain, and there the relief
+// under the pixel would make it silty while its north stays a deep blue-green. For each lake the land's height five
+// map pixels around its outline (a high quantile, so its own low end does not outvote its mountains) reads how far
+// the ground rises above the lake's surface; a lake high in the mountains is one whatever stands around it.
+const LAKE_CLASS_REACH = 5 * DETAIL;
+const LAKE_RISE_LOW_M = 250;
+const LAKE_RISE_HIGH_M = 600;
+const LAKE_ALPINE_LOW_M = 1200;
+const LAKE_ALPINE_HIGH_M = 2000;
+/** How much of a mountain lake each lake is: 0 the plain's silty green, 1 a clear deep blue-green. */
+const lakeClass = new Float32Array(lakeCount + 1);
+{
+  type Box = { x0: number; x1: number; y0: number; y1: number };
+  const boxes: (Box | null)[] = new Array<Box | null>(lakeCount + 1).fill(null);
+  for (let y = 0; y < H; y++) {
+    const row = y * W;
+    for (let x = 0; x < W; x++) {
+      const id = lakeOf[row + x]!;
+      if (id === 0) continue;
+      const b = boxes[id];
+      if (!b) boxes[id] = { x0: x, x1: x, y0: y, y1: y };
+      else {
+        if (x < b.x0) b.x0 = x;
+        if (x > b.x1) b.x1 = x;
+        if (y < b.y0) b.y0 = y;
+        if (y > b.y1) b.y1 = y;
+      }
+    }
+  }
+  for (let id = 1; id <= lakeCount; id++) {
+    const b = boxes[id];
+    if (!b) continue;
+    const land: number[] = [];
+    const y0 = Math.max(0, b.y0 - LAKE_CLASS_REACH);
+    const y1 = Math.min(H - 1, b.y1 + LAKE_CLASS_REACH);
+    for (let y = y0; y <= y1; y++) {
+      const row = y * W;
+      for (let x = b.x0 - LAKE_CLASS_REACH; x <= b.x1 + LAKE_CLASS_REACH; x++) {
+        const i = row + (((x % W) + W) % W);
+        if (coast(i) > 0 && height[i]! > 1) land.push(height[i]!);
+      }
+    }
+    if (land.length === 0) continue;
+    land.sort((a, b) => a - b);
+    const rise = land[Math.floor(land.length * 0.9)]! - lakeLevels[id]!;
+    lakeClass[id] = Math.max(
+      smoothstep(LAKE_RISE_LOW_M, LAKE_RISE_HIGH_M, rise),
+      smoothstep(LAKE_ALPINE_LOW_M, LAKE_ALPINE_HIGH_M, lakeLevels[id]!),
+    );
+  }
+}
+
+// The lakes' class on the map's own grid, a byte a pixel: a map pixel takes its lake's class if any of the terrain's
+// finer pixels in it is that lake's water (so a lake whose arm is a pixel wide keeps its class), 0 everywhere else.
+const lakeClassMap = (): Uint8Array => {
+  const cls = new Uint8Array(MW * MH);
+  const wet = new Uint8Array(MW * MH);
+  for (let y = 0; y < MH; y++) {
+    for (let x = 0; x < MW; x++) {
+      let most = 0;
+      for (let j = 0; j < DETAIL; j++) {
+        for (let i = 0; i < DETAIL; i++) {
+          const id = lakeOf[(DETAIL * y + j) * W + DETAIL * x + i]!;
+          if (id !== 0) {
+            wet[y * MW + x] = 1;
+            // 1 for a lake of the plain (the silty water), up to 255 for a mountain lake; 0 is no lake at all, so a
+            // river's mouth can tell a lake from the sea without a second guess at the water's height.
+            most = Math.max(most, 1 + Math.round(lakeClass[id]! * 254));
+          }
+        }
+      }
+      cls[y * MW + x] = most;
+    }
+  }
+  // Each lake's class is carried a couple of map pixels onto the land around it (never over another lake's water), so
+  // that a lake only a pixel or two wide reads its own class through the texture's filtering instead of blending it
+  // away with the land's 0, and its shore stays soft.
+  for (let pass = 0; pass < 2; pass++) {
+    const prev = cls.slice();
+    for (let y = 0; y < MH; y++) {
+      for (let x = 0; x < MW; x++) {
+        const i = y * MW + x;
+        if (wet[i]) continue;
+        let most = prev[i]!;
+        for (let j = -1; j <= 1; j++) {
+          const yy = y + j;
+          if (yy < 0 || yy >= MH) continue;
+          for (let k = -1; k <= 1; k++) most = Math.max(most, prev[yy * MW + (((x + k) % MW) + MW) % MW]!);
+        }
+        cls[i] = most;
+      }
+    }
+  }
+  return cls;
+};
+mkdirSync(OUT, { recursive: true });
+const classPacked = zstdCompressSync(Buffer.from(lakeClassMap().buffer), { params: { [constants.ZSTD_c_compressionLevel]: 19 } });
+writeFileSync(join(OUT, "lake_class.r8.zst"), classPacked);
+// --lake-class-only: only the class raster (after the heights it needs), for trying its rules without the minutes the
+// rest takes.
+if (process.env.LAKE_CLASS_ONLY || process.argv.includes("--lake-class-only")) {
+  console.log(`lake class ${(classPacked.length / 1024).toFixed(0)} KB`);
+  process.exit(0);
 }
 
 // --- Relief ------------------------------------------------------------------------------------------------------
@@ -521,6 +631,6 @@ writeMade();
 
 const mb = (n: number) => (n / 1e6).toFixed(1);
 console.log(
-  `godot/data/terrain: height ${mb(heightPacked.length)} MB, depth ${mb(depthFile.length)} MB, ground ${mb(groundFile.length)} MB, cover ${mb(coverFile.length)} MB; ` +
+  `godot/data/terrain: height ${mb(heightPacked.length)} MB, depth ${mb(depthFile.length)} MB, ground ${mb(groundFile.length)} MB, cover ${mb(coverFile.length)} MB, lake class ${(classPacked.length / 1024).toFixed(0)} KB; ` +
     `${lakeCount} lakes (Victoria ${lakeLevels[3]} m, Titicaca ${lakeLevels[20]} m)`,
 );
