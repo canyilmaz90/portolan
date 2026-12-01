@@ -1047,6 +1047,7 @@ func _bench(dir: String, views_only: bool) -> void:
 		["fucino", map.project(13.55, 42.0), 18.0],
 		["riviera", map.project(9.1, 44.45), 14.0, 0.0, MapCamera.MIN_PITCH],
 		["roads", map.project(9.1, 44.85), 60.0],
+		["paris", map.project(2.35, 48.86), 12.0],
 		["alps-turned", map.project(9.5, 46.3), 110.0, 135.0, MapCamera.MIN_PITCH],
 		["brescia-turned", map.project(10.35, 45.85), 30.0, -90.0, MapCamera.MIN_PITCH],
 		# The news: the realm's own slips at the foot of the screen, the rest tallied on the ledger's slip over Venice,

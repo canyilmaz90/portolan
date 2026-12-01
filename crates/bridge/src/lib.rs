@@ -1951,6 +1951,8 @@ impl Towns {
                     "key" => &Vector2i::new(b.key[0], b.key[1]).to_variant(),
                     "buildings" => &geometry_dict(&b.buildings).to_variant(),
                     "aprons" => &geometry_dict(&b.aprons).to_variant(),
+                    "built_buildings" => &geometry_dict(&b.built_buildings).to_variant(),
+                    "built_aprons" => &geometry_dict(&b.built_aprons).to_variant(),
                 }
             })
             .collect()

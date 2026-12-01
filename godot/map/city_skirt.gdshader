@@ -12,8 +12,6 @@ stencil_mode read, compare_greater, 2;
 #include "res://map/coast.gdshaderinc"
 
 uniform float fade = 1.0;
-uniform float camera_height = 10.0;
-instance uniform float handover_ready = 1.0;
 uniform vec3 dark : source_color = vec3(0.06, 0.07, 0.11);
 uniform float strength = 0.12;
 uniform float skirt = 0.3;
@@ -21,16 +19,12 @@ uniform float skirt = 0.3;
 varying float made_of;
 varying vec2 map_xz;
 varying float hide_flat;
-varying float built_vis;
 
 void vertex() {
 	// No sun: the footprint alone, widened by `skirt` where a wall stands. Several of these, each wider and fainter,
 	// lie over one another (no stencil write) and make the darkening soft, deepest at the foot.
 	VERTEX.xz += normalize(NORMAL.xz + vec2(0.0001)) * skirt * step(0.5, length(NORMAL.xz));
 	VERTEX.y = ground_height(VERTEX.xz, 0.0);
-	float dist = length(CAMERA_POSITION_WORLD - VERTEX);
-	float handover = max(smoothstep(46.0, 58.0, camera_height), smoothstep(64.0, 80.0, dist));
-	built_vis = handover_ready * (1.0 - smoothstep(0.45, 1.0, handover));
 	map_xz = VERTEX.xz;
 	made_of = COLOR.a;
 	hide_flat = (CUSTOM0.w > 1.5 || CUSTOM0.w < -0.5) ? 1.0 : 0.0;
@@ -38,7 +32,7 @@ void vertex() {
 
 void fragment() {
 	bool flat_map = map_mode != MODE_TERRAIN;
-	if ((flat_map && hide_flat > 0.5) || built_vis <= 0.005 || behind_ground(SCREEN_UV, VERTEX, INV_PROJECTION_MATRIX)) {
+	if ((flat_map && hide_flat > 0.5) || behind_ground(SCREEN_UV, VERTEX, INV_PROJECTION_MATRIX)) {
 		discard;
 	}
 	// A battlement's gaps let the light through.
@@ -47,5 +41,5 @@ void fragment() {
 	}
 	ALBEDO = flat_map ? vec3(0.16, 0.11, 0.08) : dark;
 	float shore = coast_dist(map_xz, map_size, length(fwidth(map_xz)));
-	ALPHA = strength * (flat_map ? 0.75 : 1.0) * fade * built_vis * smoothstep(0.1, 0.9, shore);
+	ALPHA = strength * (flat_map ? 0.75 : 1.0) * fade * smoothstep(0.1, 0.9, shore);
 }

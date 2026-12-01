@@ -1,50 +1,56 @@
-// Soft irregular ground-hug apron under compact town clusters (settlements.gd): darkens the terrain's own earth
-// into alley/courtyard shade beneath packed roofs so clusters feel grounded rather than pasted on. Keeps off
-// standing buildings (stencil 2) and water (coast_dist).
+// Trodden ground under compact town clusters (settlements.gd): uses the land's own colour and soil grain cleared
+// into subtle warm beaten earth (paler cobble/earth in the central square), fading softly into the surrounding
+// grass, fields, or forest canopy. Keeps off standing buildings (stencil 2) and water (coast_dist).
 shader_type spatial;
 render_mode unshaded, cull_disabled, fog_disabled, depth_test_disabled, blend_mix;
 stencil_mode read, compare_greater, 2;
 
-#include "res://map/terrain.gdshaderinc"
+#include "res://map/land_color.gdshaderinc"
 #include "res://map/behind.gdshaderinc"
 #include "res://map/coast.gdshaderinc"
 
-uniform sampler2D built_fade : filter_nearest;
-uniform vec3 haze : source_color = vec3(0.7, 0.76, 0.82);
 uniform float fade = 1.0;
 uniform float camera_height = 100.0;
 
 varying vec2 map_xz;
 varying float edge_alpha;
+varying float v_square;
 varying float v_vis;
 
 void vertex() {
 	VERTEX.y = ground_height(VERTEX.xz, 0.0);
 	map_xz = VERTEX.xz;
 	edge_alpha = COLOR.a;
+	v_square = COLOR.r;
 	float cluster_vis = fade;
-	if (CUSTOM0.z >= -0.5) {
-		int slot = int(CUSTOM0.z + 0.5);
-		float ready = texelFetch(built_fade, ivec2(slot % 128, slot / 128), 0).r;
-		float dist = length(CAMERA_POSITION_WORLD - vec3(CUSTOM0.x, VERTEX.y, CUSTOM0.y));
-		float handover = max(smoothstep(46.0, 58.0, camera_height), smoothstep(64.0, 80.0, dist));
-		cluster_vis *= mix(1.0, smoothstep(0.0, 0.55, handover), ready);
+	if (CUSTOM0.z > 0.5) {
+		cluster_vis *= smoothstep(70.0, 84.0, camera_height);
 	}
 	v_vis = cluster_vis;
 }
 
 void fragment() {
-	if (v_vis <= 0.005 || behind_ground(SCREEN_UV, VERTEX, INV_PROJECTION_MATRIX)) {
+	if (v_vis <= 0.005 || map_mode != MODE_TERRAIN || behind_ground(SCREEN_UV, VERTEX, INV_PROJECTION_MATRIX)) {
 		discard;
 	}
-	bool flat_map = map_mode != MODE_TERRAIN;
-	float shore = coast_dist(map_xz, map_size, length(fwidth(map_xz)));
-	float on_land = smoothstep(0.04, 0.25, shore);
-	vec3 col = flat_map ? vec3(0.18, 0.12, 0.08) : vec3(0.08, 0.06, 0.04);
-	if (!flat_map) {
-		float far = length(VERTEX) / max(camera_height, 1.0);
-		col = mix(col, haze, smoothstep(1.4, 4.0, far) * 0.45);
+	float footprint = length(fwidth(map_xz));
+	float shore = coast_dist(map_xz, map_size, footprint);
+	float on_land = smoothstep(0.05, 0.28, shore);
+	vec3 plain = land_color(map_xz, footprint);
+	vec4 n_edge = noise4(map_xz, 64.0);
+	vec4 n_fine = noise4(map_xz, 192.0);
+	// Subtle trodden earth from the surrounding land's colour, with soil texture up close.
+	vec3 earth = mix(plain * vec3(1.10, 0.98, 0.80), vec3(0.24, 0.19, 0.13), 0.36);
+	if (footprint < 0.045) {
+		float earth_tex = texture(soil, map_xz / 0.42).r;
+		earth *= 0.86 + 0.28 * earth_tex;
 	}
+	vec3 square_col = mix(earth, vec3(0.38, 0.33, 0.26), 0.55);
+	vec3 col = mix(earth, square_col, v_square) * (0.93 + 0.14 * n_fine.r) * 0.78;
+	col = land_haze(col, VERTEX, CAMERA_POSITION_WORLD.y);
+	// High-frequency irregular edge breakup so the trodden ground melts naturally into grass and trees.
+	float breakup = 0.44 * (n_edge.g - 0.5) + 0.24 * (n_fine.b - 0.5);
+	float soft = smoothstep(0.08, 0.74, edge_alpha + breakup * (1.0 - 0.40 * edge_alpha));
 	ALBEDO = col;
-	ALPHA = edge_alpha * (flat_map ? 0.28 : 0.42) * v_vis * on_land;
+	ALPHA = soft * 0.64 * v_vis * on_land;
 }

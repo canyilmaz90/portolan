@@ -1,16 +1,19 @@
 class_name Settlements
 extends Node3D
 ## Each county's seat as a compact, irregular regional town cluster on the ground (settlements.gdshader,
-## settlements_ground.gdshader, built by crates/mapmesh's clusters.rs): tightly packed houses sized by county
-## population, aligned to coasts, rivers and slopes, with regional roof forms and colours (Mediterranean terracotta,
-## northern grey slate and thatch-brown, Near Eastern and North African flat earth roofs, Japanese dark wood).
+## settlements_ground.gdshader, built by crates/mapmesh's clusters.rs): tightly packed small roofs around narrow
+## lanes and a central market square, thinning outward along the roads leaving the seat, sized by county population,
+## with regional roof forms and ground-contrasting palettes.
 ##
-## In Italy (ITALY), each seat is also built in detail up close (crates/mapmesh's city, through the bridge's Towns):
-## its fabric of blocks, landmarks, walls, harbor and ships (city.gdshader, city_shadow.gdshader, city_ground.gdshader),
-## handing over smoothly to its compact cluster without a pop as the camera rises.
+## In Italy (ITALY), each seat built as a town of its own in its region's style (crates/mapmesh's
+## city, through the bridge's Towns): its fabric of blocks along the shore, its landmarks as it is great, its walls as
+## the sim has them, its harbor and ships (city.gdshader, with their shadows on the ground: city_shadow.gdshader), on
+## the ground it has made (city_ground.gdshader): its streets and squares, and around it its suburbs, fields, roads
+## and villages; and the roads between the region's seats (crates/mapmesh's roads). Built towns draw identically to
+## main; clusters stand in for Italian seats only above the height where main stops drawing them (`TOWN_SEEN_TO`).
 
-## Side of a cluster block, in map pixels.
-const BLOCK := 64.0
+## The side of a cluster block, in map pixels.
+const BLOCK := 32.0
 ## Camera heights over which settlements fade out (terrain mode, and the flat political/resources maps).
 const CLOSE_UP_TO := [260.0, 380.0]
 const FLAT_CLOSE_UP_TO := [70.0, 100.0]
@@ -46,7 +49,14 @@ const VENETIAN := 6
 ## Towns with landmarks of their own (crates/mapmesh's city): Florence's dome, Pisa's leaning tower, Rome's ancient
 ## walls about its fields and ruins, Naples' castle on its harbor.
 const SPECIAL := {"Florence": 1, "Pisa": 2, "Rome": 3, "Naples": 4, "Venice": 5}
-## The great ports' havens as they were in 1490 (crates/mapmesh's `Haven`).
+## The great ports' havens as they were in 1490 (crates/mapmesh's `Haven`; the user, 20 November: "you build all the
+## breakwaters same. In real world they differ based on the coast they are built near"); the rest are read from
+## their coasts. 1: a deep inlet closed by its chain (Palermo's Cala, Messina's sickle of San Raineri, the natural
+## harbors of Syracuse, Trapani, Brindisi and Taranto's Mar Piccolo, Marseille's Lacydon); 2: a bay behind one mole
+## from its open hand (Genoa's Molo Vecchio with the Lanterna on the far point, Naples' Molo Grande of 1302,
+## Ancona's on Trajan's, Savona's with its tower, Bari's by San Nicola, Cagliari's, Barcelona's begun in 1477);
+## 3: two moles round a basin (Ragusa's Kaše of 1484 and Porporela, Rhodes'); 4: a river's mouth between two piers
+## (the porti canali of Rimini, Pesaro, Fano, Senigallia); 5: an open beach (Nice, which had no port before 1749).
 const HAVEN := {"Palermo": 1, "Messina": 1, "Syracuse": 1, "Trapani": 1, "Brindisi": 1, "Taranto": 1,
 	"Marseille": 1, "Genoa": 2, "Naples": 2, "Ancona": 2, "Savona": 2, "Bari": 2, "Cagliari": 2, "Barcelona": 2,
 	"Ragusa": 3, "Rhodes": 3, "Rimini": 4, "Pesaro": 4, "Fano": 4, "Senigallia": 4, "Nice": 5}
@@ -54,15 +64,14 @@ const HAVEN := {"Palermo": 1, "Messina": 1, "Syracuse": 1, "Trapani": 1, "Brindi
 ## at most TOWNS_KEPT are kept.
 const BUILD_WITHIN := 90.0
 const TOWNS_KEPT := 40
-## Beyond the handover band (dist 64..80), built towns and their grounds cull cleanly without a pop.
-const TOWN_SEEN_TO := 86.0
-const GROUND_SEEN_TO := 86.0
+## How far from the camera (world units, as map pixels) a town is drawn, its ground and its shadows:
+## further off they are specks, and drawing every town in view at once costs the GPU too dear. (The user, 19
+## November: "we load the cities too close to the ground ... show the cities from a little more zoom out".)
+const TOWN_SEEN_TO := 70.0
+const GROUND_SEEN_TO := 60.0
 const SHADOWS_SEEN_TO := 8.0
 ## How often (seconds) the sim's walls are asked again, so a town whose walls changed is built anew.
 const WALLS_EVERY := 3.0
-## Lookup texture width x height for built-town handover state (128 * 64 = 8192 slots >= 4650 seats).
-const SLOT_W := 128
-const SLOT_H := 64
 ## The surfaces a city is drawn with, as the shaders count them.
 const SURFACES := [
 	"plaster", "stone", "tiles", "wood", "brick", "cobble", "earth", "grass", "paving",
@@ -84,7 +93,7 @@ var _sim: SimHost
 var _at := PackedVector2Array()
 var _built := PackedByteArray()
 var _buildable := PackedInt32Array()
-## The towns standing: seat -> {walls, node, ready, instances}; and those asked for, nearest first, with their walls.
+## The towns standing: seat -> {walls, node}; and those asked for, nearest first, with their walls.
 var _towns := {}
 var _wanted := PackedInt32Array()
 var _wanted_walls := PackedInt32Array()
@@ -100,10 +109,8 @@ var _walls_asked := -1e9
 var _flat_image: Image
 var _flat_texture: ImageTexture
 var _flats_wait := 0.0
-## Built-town handover mask (128x64 R8: 0 = cluster shown, 1 = built town active & ready).
-var _built_fade_image: Image
-var _built_fade_tex: ImageTexture
-var _built_fade_dirty := false
+## Cluster proxies for built Italian seats, shown only above `TOWN_SEEN_TO` where built towns cull.
+var _italian_clusters: Node3D
 ## The relief the towns stand on (`_on_ground`).
 var _terrain: Terrain
 var _chart := false
@@ -113,10 +120,6 @@ var forest: Forest
 
 func build(map: WorldMap, sim: SimHost, terrain: Terrain) -> void:
 	_terrain = terrain
-	_built_fade_image = Image.create_empty(SLOT_W, SLOT_H, false, Image.FORMAT_R8)
-	_built_fade_image.fill(Color(0.0, 0.0, 0.0, 1.0))
-	_built_fade_tex = ImageTexture.create_from_image(_built_fade_image)
-
 	var haze: Variant = terrain.material.get_shader_parameter("haze")
 	if haze == null:
 		haze = RenderingServer.shader_get_parameter_default(terrain.material.shader.get_rid(), "haze")
@@ -126,17 +129,18 @@ func build(map: WorldMap, sim: SimHost, terrain: Terrain) -> void:
 	material.set_shader_parameter("relief_map", terrain.relief_texture)
 	material.set_shader_parameter("map_size", Vector2(map.width, map.height))
 	material.set_shader_parameter("noise_map", terrain.noise_texture)
-	material.set_shader_parameter("built_fade", _built_fade_tex)
 	material.set_shader_parameter("haze", haze)
 
 	apron_material = ShaderMaterial.new()
 	apron_material.shader = load("res://map/settlements_ground.gdshader")
 	apron_material.set_shader_parameter("relief_map", terrain.relief_texture)
+	apron_material.set_shader_parameter("height_map", terrain.height_texture)
+	apron_material.set_shader_parameter("height_cell", terrain.height_cell)
 	apron_material.set_shader_parameter("map_size", Vector2(map.width, map.height))
-	apron_material.set_shader_parameter("built_fade", _built_fade_tex)
-	apron_material.set_shader_parameter("haze", haze)
 	apron_material.render_priority = 0
 	terrain.share_coast(apron_material)
+	_share_land(apron_material, terrain)
+	map.share_ground(apron_material)
 
 	var seats: PackedVector2Array = sim.seats().seat
 	var sizes := sim.county_sizes()
@@ -168,6 +172,10 @@ func build(map: WorldMap, sim: SimHost, terrain: Terrain) -> void:
 		if _built[i] == 1:
 			_buildable.append(i)
 
+	_italian_clusters = Node3D.new()
+	_italian_clusters.visible = false
+	add_child(_italian_clusters)
+
 	var cluster_seen := CLOSE_UP_TO[1] + 40.0
 	for block: Dictionary in towns.clusters(seats, walls, cluster_regions, _built, map.river_bytes, BLOCK):
 		var buildings := _add_mesh(block.buildings, material, self, cluster_seen, 0)
@@ -175,6 +183,10 @@ func build(map: WorldMap, sim: SimHost, terrain: Terrain) -> void:
 			houses += block.buildings.indices.size() / 3
 			_keep_trees_off(buildings, Forest.Mask.SOLID)
 		_add_mesh(block.aprons, apron_material, self, cluster_seen, 0)
+		var built_buildings := _add_mesh(block.built_buildings, material, _italian_clusters, cluster_seen, 0)
+		if built_buildings:
+			houses += block.built_buildings.indices.size() / 3
+		_add_mesh(block.built_aprons, apron_material, _italian_clusters, cluster_seen, 0)
 
 
 ## A seat's town style (0: not built), by where it lies.
@@ -197,8 +209,8 @@ static func _style(lon_lat: Vector2) -> int:
 	return SOUTHERN
 
 
-## Regional cluster style (RegionStyle in crates/mapmesh/src/clusters.rs): Mediterranean red tile, northern grey slate
-## and thatch-brown, Near Eastern and North African flat earth roofs, Japanese dark wooden roofs, etc.
+## Regional cluster style (RegionStyle in crates/mapmesh/src/clusters.rs): Mediterranean red tile, northern grey slate,
+## thatch and clay tile, Near Eastern and North African flat earth roofs, Japanese weathered wood/shingle, etc.
 static func _region(lon_lat: Vector2) -> int:
 	for shape: Array in ITALY:
 		if Geometry2D.is_point_in_polygon(lon_lat, PackedVector2Array(shape)):
@@ -213,19 +225,16 @@ static func _region(lon_lat: Vector2) -> int:
 		return REGION_EAST_ASIA
 	if lon >= -20.0 and lon <= 55.0 and lat < 14.5:
 		return REGION_AFRICA
-	# Iberian peninsula and Mediterranean islands/coasts before North Africa / Near East.
 	if lon >= -10.5 and lon <= 3.5 and lat >= 35.9 and lat <= 43.8:
 		return REGION_MEDITERRANEAN
 	if lon >= 32.0 and lon <= 34.8 and lat >= 34.4 and lat <= 35.8:
 		return REGION_MEDITERRANEAN
-	# North Africa (Maghreb, Tunisia, Egypt) and Near East / Levant / Arabia / Persia / interior Anatolia.
 	if lon >= -18.0 and lon <= 35.0 and lat >= 14.5 and (lat < 35.9 or (lon >= 6.5 and lon <= 11.6 and lat < 37.4)):
 		return REGION_NEAR_EAST
 	if lon >= 30.5 and lon <= 74.0 and lat >= 12.0 and lat < 42.5 and not (lat >= 40.5 and lon < 46.0):
 		return REGION_NEAR_EAST
 	if lon >= 62.0 and lon <= 130.0 and lat >= -12.0 and lat < 30.0:
 		return REGION_SOUTH_ASIA
-	# Southern France, Dalmatia, Greece, Aegean, Western Anatolia.
 	if lon > -2.0 and lon < 7.5 and lat >= 42.0 and lat < 44.5:
 		return REGION_MEDITERRANEAN
 	if lon >= 13.7 and lon <= 30.5 and lat >= 34.5 and lat <= 43.6:
@@ -250,14 +259,20 @@ func _city_materials(map: WorldMap, terrain: Terrain) -> void:
 		city_materials[k].set_shader_parameter("surfaces", surfaces)
 		city_materials[k].set_shader_parameter("unit", Towns.scale())
 	city_materials[0].set_shader_parameter("reliefs", _surfaces("_n"))
+	# The ground and the roads over it alike.
 	for k in [2, 3]:
 		terrain.share_coast(city_materials[k])
 		city_materials[k].set_shader_parameter("height_cell", terrain.height_cell)
 		_share_land(city_materials[k], terrain)
 		map.share_ground(city_materials[k])
+	# The roads after every town's ground (its fields, its earth), so that nothing lies over a road; the borders,
+	# rivers and shadows after them (world_map.gd's order: the sea, the fills, the ground, the roads, the bands, the
+	# lines, the rivers, the shadows, the names). Each town's its own instance, so only the near ones cast shadows.
 	city_materials[3].render_priority = 1
+	# The shadows over the rivers' water (drawn at 5 and 6) and under the names (8+), so shadow stencils never cut rivers.
 	city_materials[1].render_priority = 7
 	terrain.share_coast(city_materials[1])
+	# The skirt: three coats, each wider and fainter, so the shade is soft, deepest at the foot.
 	var next: ShaderMaterial = null
 	for widths in [[0.7, 0.10], [0.4, 0.12], [0.18, 0.14]]:
 		var coat := ShaderMaterial.new()
@@ -274,7 +289,8 @@ func _city_materials(map: WorldMap, terrain: Terrain) -> void:
 	_skirt = next
 
 
-## Gives a ground material (anything drawn with land_color.gdshaderinc) the land's colour as the terrain has it.
+## Gives a ground material (anything drawn with land_color.gdshaderinc) the land's colour as the terrain has it: the
+## ground and cover textures and the grade, read from the terrain's material, a shader default where it left one.
 func _share_land(m: ShaderMaterial, terrain: Terrain) -> void:
 	for name in ["ground", "cover", "meadow", "soil", "haze", "shade_relief", "lift", "gain", "saturation", "warm_saturation", "warmth"]:
 		var value: Variant = terrain.material.get_shader_parameter(name)
@@ -311,6 +327,7 @@ func follow(focus: Vector2, camera_height: float) -> void:
 		_wanted = wanted
 		_wanted_walls = walls
 		towns.want(wanted, walls)
+	# The farthest go once there are too many.
 	if _towns.size() > TOWNS_KEPT:
 		var standing := _towns.keys()
 		standing.sort_custom(func(a: int, b: int) -> bool: return _at[a].distance_squared_to(focus) > _at[b].distance_squared_to(focus))
@@ -324,6 +341,7 @@ func building() -> bool:
 
 
 func _process(delta: float) -> void:
+	# The level ground, as towns add to it: at most four times a second while they stream in.
 	_flats_wait -= delta
 	if _flats_wait <= 0.0:
 		var flats := towns.new_flats()
@@ -355,37 +373,17 @@ func _process(delta: float) -> void:
 				_let_go(i)
 				var node := Node3D.new()
 				add_child(node)
-				var instances: Array[MeshInstance3D] = []
+				_towns[i] = {"walls": done.walls, "node": node}
 				if done.kind == "town":
 					var standing := _add_mesh(done.standing, city_materials[0], node, TOWN_SEEN_TO, done.style)
 					if standing:
-						instances.append(standing)
-						instances.append_array(_shade(standing.mesh, node))
+						_shade(standing.mesh, node)
 						_keep_trees_off(standing, Forest.Mask.SOLID)
-					var ground := _add_mesh(done.ground, city_materials[2], node, GROUND_SEEN_TO, done.style)
-					if ground:
-						instances.append(ground)
-						_keep_trees_off(ground, Forest.Mask.GROUND)
+					_keep_trees_off(_add_mesh(done.ground, city_materials[2], node, GROUND_SEEN_TO, done.style), Forest.Mask.GROUND)
 					_keep_trees_off(_add_mesh(done.roads, city_materials[3], node, GROUND_SEEN_TO, done.style), Forest.Mask.WAYS)
 					if forest:
 						forest.add_placed(node, done.trees)
-				for inst in instances:
-					inst.set_instance_shader_parameter("handover_ready", 0.0)
-				_towns[i] = {"walls": done.walls, "node": node, "ready": 0.0, "instances": instances}
 				_inner_shown(i)
-	for i in _towns:
-		var entry: Dictionary = _towns[i]
-		if entry.instances.is_empty():
-			continue
-		if entry.ready < 1.0:
-			entry.ready = minf(1.0, entry.ready + maxf(delta, 0.025) * 4.0)
-			for inst: MeshInstance3D in entry.instances:
-				inst.set_instance_shader_parameter("handover_ready", entry.ready)
-			_built_fade_image.set_pixel(i % SLOT_W, i / SLOT_W, Color(entry.ready, 0.0, 0.0, 1.0))
-			_built_fade_dirty = true
-	if _built_fade_dirty:
-		_built_fade_tex.update(_built_fade_image)
-		_built_fade_dirty = false
 
 
 ## No tree of the woods on what `mesh` covers (forest.gd's mask), if there is one.
@@ -395,8 +393,9 @@ func _keep_trees_off(mesh: MeshInstance3D, kind: Forest.Mask) -> void:
 
 
 ## The shadow on the ground of what a mesh holds, and the darker skirt round its feet where it meets the ground.
-func _shade(mesh: Mesh, parent: Node3D) -> Array[MeshInstance3D]:
-	var out: Array[MeshInstance3D] = []
+## Their boxes are set about the ground, or Godot would measure the seen range to a box raised over the town and
+## draw nothing.
+func _shade(mesh: Mesh, parent: Node3D) -> void:
 	for drawn_with in [city_materials[1], _skirt]:
 		var shade := MeshInstance3D.new()
 		shade.mesh = mesh
@@ -405,10 +404,10 @@ func _shade(mesh: Mesh, parent: Node3D) -> Array[MeshInstance3D]:
 		shade.visibility_range_end = SHADOWS_SEEN_TO
 		parent.add_child(shade)
 		_on_ground(shade)
-		out.append(shade)
-	return out
 
 
+## Seen out to a distance from the ground it stands on: Godot measures it to the middle of a mesh's box, so the box
+## is set about that ground (from the relief under the town's middle).
 func _on_ground(instance: MeshInstance3D) -> void:
 	var aabb := instance.mesh.get_aabb()
 	var mid := aabb.get_center()
@@ -421,8 +420,6 @@ func _let_go(i: int) -> void:
 	if _towns.has(i):
 		_towns[i].node.queue_free()
 		_towns.erase(i)
-		_built_fade_image.set_pixel(i % SLOT_W, i / SLOT_W, Color(0.0, 0.0, 0.0, 1.0))
-		_built_fade_dirty = true
 		_inner_shown(i)
 
 
@@ -463,7 +460,8 @@ func _add_mesh(part: Dictionary, drawn_with: ShaderMaterial, parent: Node3D, see
 	return instance
 
 
-## The city's surfaces (SURFACES, in the order the shaders count them: `npm run city:build`).
+## The city's surfaces (SURFACES, in the order the shaders count them: `npm run city:build`), their colors ("") or
+## which way each point of them faces ("_n"), one above the other for the shaders to pick from.
 func _surfaces(suffix: String) -> Texture2DArray:
 	var images: Array[Image] = []
 	for surface in SURFACES:
@@ -486,6 +484,8 @@ func set_view(camera_height: float, height_scale: float, chart: bool) -> void:
 	_chart = chart
 	visible = fade > 0.0
 	if visible:
+		if _italian_clusters:
+			_italian_clusters.visible = camera_height > TOWN_SEEN_TO
 		for m in [material, apron_material]:
 			m.set_shader_parameter("height_scale", height_scale)
 			m.set_shader_parameter("fade", fade)
@@ -493,10 +493,8 @@ func set_view(camera_height: float, height_scale: float, chart: bool) -> void:
 		for m in city_materials:
 			m.set_shader_parameter("height_scale", height_scale)
 			m.set_shader_parameter("fade", fade)
-			m.set_shader_parameter("camera_height", camera_height)
 		var s: Material = _skirt
 		while s is ShaderMaterial:
 			s.set_shader_parameter("height_scale", height_scale)
 			s.set_shader_parameter("fade", fade)
-			s.set_shader_parameter("camera_height", camera_height)
 			s = s.next_pass

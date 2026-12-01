@@ -19,8 +19,6 @@ stencil_mode read, compare_greater, 2;
 
 uniform sampler2DArray surfaces : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float fade = 1.0;
-uniform float camera_height = 10.0;
-instance uniform float handover_ready = 1.0;
 // Map pixels to one of the city's own measure (the size it is drawn at).
 uniform float unit = 1.7;
 // The flat maps' water, shore ink, vellum and period road tones (matching sea.gdshader and river.gdshader).
@@ -43,7 +41,6 @@ varying float coverage;
 varying float way_px;
 // Map pixels a screen pixel spans at a way, to fade the lesser ways out as the camera rises.
 varying float map_px;
-varying float ground_vis;
 
 const vec3 SUN = vec3(-0.55, 0.68, -0.48);
 // The plain the crops' colors are set against (crates/mapmesh's country REFERENCE): the Po plain's open ground as it
@@ -109,9 +106,6 @@ void vertex() {
 		map_px = per_px;
 	}
 	VERTEX.y = ground_height(VERTEX.xz, 0.0);
-	float dist = length(CAMERA_POSITION_WORLD - VERTEX);
-	float handover = max(smoothstep(46.0, 58.0, camera_height), smoothstep(64.0, 80.0, dist));
-	ground_vis = handover_ready * (1.0 - smoothstep(0.25, 0.95, handover));
 }
 
 void fragment() {
@@ -344,6 +338,5 @@ void fragment() {
 		alpha *= smoothstep(-0.5, 0.5, shore / max(fwidth(shore), 1e-4));
 	}
 	ALBEDO = flat_map ? color : land_haze(color, VERTEX, CAMERA_POSITION_WORLD.y);
-	float vis = material == 4 ? 1.0 : ground_vis;
-	ALPHA = alpha * (material == 2 && !flat_map ? 1.0 : mark.z) * fade * vis;
+	ALPHA = alpha * (material == 2 && !flat_map ? 1.0 : mark.z) * fade;
 }
