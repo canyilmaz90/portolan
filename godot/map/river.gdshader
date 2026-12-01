@@ -44,24 +44,17 @@ stencil_mode read, compare_greater, 2;
 
 // 255 x sqrt(metres / 6000): the water's depth.
 uniform sampler2D depth_map : filter_linear_mipmap, repeat_enable;
-// The terrain's water (terrain.gdshader): its shallows, its water along the coast, its deep, its foam.
-uniform vec3 shallow_water : source_color = vec3(0.18, 0.41, 0.47);
-uniform vec3 coastal_water : source_color = vec3(0.32, 0.6, 0.58);
-uniform vec3 deep_water : source_color = vec3(0.05, 0.16, 0.28);
+uniform float lat_top = 84.0;
+// The terrain's water (water.gdshaderinc): the sea's own colour, a lake's whole-lake palette, and its foam.
 uniform vec3 foam_color : source_color = vec3(0.78, 0.83, 0.8);
 // A river's own water: clear over gravel (the Alpine rivers, glacial blue-grey), and olive-grey-green with the silt
 // the plain's rivers carry (the Po, the Arno, the Tiber); darker where deep.
 uniform vec3 clear_river : source_color = vec3(0.27, 0.43, 0.45);
 uniform vec3 silty_river : source_color = vec3(0.33, 0.41, 0.34);
-// The lakes' water (P-37), as the terrain draws it: one class for each whole lake (lake_class_map) and its two
-// palettes, so a river entering or leaving a lake is the lake's own water at its mouth.
+// The lakes' one class a lake (P-37), and the sea's and lakes' water: the same water the terrain draws under a river,
+// shared (water.gdshaderinc) so a river entering or leaving a lake or the sea is that water at its mouth.
 uniform sampler2D lake_class_map : filter_linear, repeat_enable;
-uniform vec3 alpine_deep : source_color = vec3(0.06, 0.20, 0.24);
-uniform vec3 alpine_shallow : source_color = vec3(0.13, 0.33, 0.35);
-uniform vec3 alpine_rim : source_color = vec3(0.30, 0.48, 0.44);
-uniform vec3 silt_deep : source_color = vec3(0.21, 0.29, 0.23);
-uniform vec3 silt_shallow : source_color = vec3(0.30, 0.37, 0.28);
-uniform vec3 silt_rim : source_color = vec3(0.42, 0.45, 0.34);
+#include "res://map/water.gdshaderinc"
 uniform float river_depth_shade = 0.26;
 // The pale limestone and dolomite gravel of the Alpine beds; the sand/shingle of a point bar.
 uniform vec3 gravel : source_color = vec3(0.76, 0.73, 0.65);
@@ -69,9 +62,9 @@ uniform vec3 bar_sand : source_color = vec3(0.76, 0.70, 0.56);
 // How much of the ground's own colour the gravel and the sand take.
 uniform float ground_share = 0.34;
 // The flat maps' water (sea.gdshader) and their coasts' line (line.gdshader).
-uniform vec3 flat_coastal : source_color = vec3(0.5, 0.68, 0.71);
-uniform vec3 flat_shelf : source_color = vec3(0.43, 0.6, 0.66);
-uniform vec3 flat_deep : source_color = vec3(0.27, 0.42, 0.53);
+uniform vec3 flat_coastal : source_color = vec3(0.44, 0.57, 0.58);
+uniform vec3 flat_shelf : source_color = vec3(0.34, 0.48, 0.53);
+uniform vec3 flat_deep : source_color = vec3(0.20, 0.33, 0.42);
 uniform vec3 flat_shallows : source_color = vec3(0.68, 0.66, 0.53);
 uniform float flat_shallow_tint = 0.6;
 uniform vec3 coast_color : source_color = vec3(0.3, 0.22, 0.14);
@@ -311,9 +304,13 @@ void fragment() {
 	float waterline = max(fwidth(d), 1e-4);
 	float land = smoothstep(-waterline, waterline, d);
 	// On land only, as sharp as the map's waterline; but over its mouth whatever is drawn there (the shore across it),
-	// and past it over the water only, fading out toward the end of its run.
+	// and past it over the water only, fading out toward the end of its run. At the mouth itself the river is water on
+	// both sides of the waterline, so it stays opaque across the map's beach, shelf, rim and foam: the shore is
+	// interrupted by the river, not drawn across it.
+	float near_mouth = 1.0 - smoothstep(0.2, 1.5, abs(mouth));
 	float over = mix(land, 1.0, 1.0 - smoothstep(0.3, 0.6, mouth));
 	over *= mix(1.0, 1.0 - land, smoothstep(0.3, 0.5, -mouth));
+	over = max(over, near_mouth);
 	over *= 1.0 - smoothstep(0.3 * RUN_IN, RUN_IN, -mouth);
 	if (over <= 0.001) {
 		discard;
@@ -344,45 +341,29 @@ void fragment() {
 		DEPTH = 0.91 + 0.08 * (1.0 - 0.25 * norm_dist) + (depth_only ? 0.0 : 2e-6);
 		if (!depth_only) {
 			// The water: the river's own toward its middle, darker where deep (the deep thalweg runs along the outside of
-			// a bend); the terrain's water by a shore at and past its mouth, with waves and close-up current ripples.
-		float depth_lod = log2(max(footprint / 4.0, 1.0)) + 1.0;
-		float sea_depth = max(pow(textureLod(depth_map, uv, depth_lod).r, 2.0) * 6000.0, from_land * 25.0);
-		vec3 sea = mix(shallow_water, deep_water, pow(smoothstep(0.0, 4000.0, sea_depth), 0.6));
-		sea = mix(sea, coastal_water, (1.0 - smoothstep(0.0, 1.2, from_land)) * 0.45 * (1.0 - smoothstep(20.0, 200.0, sea_depth)));
-		// A river entering or leaving a lake takes the lake's own water at its mouth (P-37), so no bright sea-coloured
-		// stub shows against the lake; the mouth's fade from this water to the river's own is below. Only near a mouth.
-		float mouth_share = 1.0 - smoothstep(0.3, 2.5, mouth) * banked;
-		if (mouth_share > 0.001) {
-			// The class raster marks lake water (1 for the plain, 255 for a mountain lake) and is carried onto the shore,
-			// so the sea and a lagoon (0) keep the sea's water.
-			float lake_byte = textureLod(lake_class_map, uv, 0.0).r * 255.0;
-			float lake_here = smoothstep(1.0, 4.0, coast_wide(uv, map_size)) * step(0.5, lake_byte);
-			if (lake_here > 0.001) {
-				float lake_alpine = clamp((lake_byte - 1.0) / 254.0, 0.0, 1.0);
-				float into = max(-d, 0.0);
-				vec3 lake_deep = mix(silt_deep, alpine_deep, lake_alpine);
-				vec3 lake_shallow = mix(silt_shallow, alpine_shallow, lake_alpine);
-				vec3 lake_rim = mix(silt_rim, alpine_rim, lake_alpine);
-				vec3 lake = mix(lake_shallow, lake_rim,
-					1.0 - smoothstep(0.0, max(mix(0.15, 0.012, lake_alpine), footprint), into));
-				lake = mix(lake, lake_deep, smoothstep(
-					max(mix(0.25, 0.035, lake_alpine), 2.0 * footprint),
-					max(mix(1.1, 0.35, lake_alpine), 8.0 * footprint), into));
-				sea = mix(sea, lake, lake_here);
-			}
-		}
+			// a bend); the map's own water by a shore at and past its mouth, with waves and close-up current ripples.
+			// That water is water.gdshaderinc's, exactly what the terrain draws under the river, so at a mouth the two are
+			// one water: no colour step, only a fade over a few river widths from the river's own colour to the map's.
+			float water_fp = max(length(fwidth(here_rel)), 1e-5);
+			// A river's channel is deep at its middle and shallow at its banks: it cuts the lake's pale shelf with a soft
+			// edge, the shelf showing again toward its sides, so the channel never draws a line across the water.
+			float rim_share = smoothstep(0.2, 1.0, clamp(off / max(edge, 1e-3), 0.0, 1.0));
+			Water sea = map_water(uv, here, d, water_fp, ground_metres(here, 0.0), abs(water_latitude(here.y)), rim_share);
 		float k = bend - swing * map_px * pow(6.2831853 * per_map_px, 2.0) * swung;
 		float tight = abs(k) * edge * map_px;
 		float deep_at = -0.45 * sign(k) * smoothstep(0.012, 0.09, tight);
 		float deep = clamp(1.0 - pow(xn - deep_at, 2.0), 0.0, 1.0) * (1.0 - braid);
 		vec3 own = mix(silty_river, clear_river, max(stony, 0.45 * isles));
 		own *= 1.0 - river_depth_shade * deep;
-		vec3 water_color = mix(sea, own, smoothstep(0.3, 2.5, mouth) * banked);
+		// The fade from the river's own water to the map's is a few widths of the opening mouth, and never kilometres of
+		// river painted with the lake's or the sea's water at a mid zoom.
+		float mouth_fade = clamp(12.0 * water_half * map_px, 0.15, 0.5);
+		vec3 water_color = mix(sea.color, own, smoothstep(0.25 * mouth_fade, mouth_fade, mouth) * banked);
 		vec2 drift = clock * vec2(0.004, 0.0025);
 		vec4 w1 = texture(noise_map, here * 6.0 / NOISE_PX + drift);
 		vec4 w2 = texture(noise_map, here * 15.0 / NOISE_PX - drift * 1.7);
 		vec3 wn = normalize(vec3((w1.r - 0.5) + 0.5 * (w2.g - 0.5), 3.0, (w1.b - 0.5) + 0.5 * (w2.a - 0.5)));
-		water_color *= 0.95 + 0.12 * dot(wn.xz, vec2(0.7, 0.7)) * (1.0 - smoothstep(0.04, 0.2, footprint));
+		water_color *= 0.95 + 0.12 * dot(wn.xz, vec2(0.7, 0.7)) * (1.0 - smoothstep(0.04, 0.2, water_fp));
 		// Fine flow-aligned current ripples up close so rivers read as living flowing water rather than flat teal.
 		float ripple_shown = (1.0 - smoothstep(0.015, 0.045, footprint)) * banked;
 		if (ripple_shown > 0.01) {
@@ -391,8 +372,11 @@ void fragment() {
 			float current = 0.65 * r1 + 0.35 * r2;
 			water_color *= 1.0 + 0.095 * current * ripple_shown;
 		}
-		float foam = (1.0 - smoothstep(0.0, 0.12 + footprint, from_land)) * (1.0 - smoothstep(0.1, 0.4, footprint)) * (0.6 + 0.4 * w2.r);
-		water_color = mix(water_color, foam_color, foam * 0.18 * smoothstep(0.35, 0.65, w2.r + 0.3 * w1.g) * (1.0 - banked));
+		float foam = (1.0 - smoothstep(0.0, 0.12 + water_fp, from_land)) * (1.0 - smoothstep(0.1, 0.4, water_fp)) * (0.6 + 0.4 * w2.r);
+		// The map's foam is the terrain's, under the river; at a mouth the river covers it and adds none of its own, so no
+		// foam line runs across the channel.
+		water_color = mix(water_color, foam_color, foam * 0.18 * smoothstep(0.35, 0.65, w2.r + 0.3 * w1.g)
+			* (1.0 - banked) * mix(1.0, 0.45, sea.lake) * (1.0 - near_mouth));
 
 		// Thin on screen, a river is its water alone: the ground, its bed and its bars only once it is some pixels across
 		// (far off, they would cost and not show).
@@ -518,6 +502,10 @@ void fragment() {
 			water_color = mix(water_color, shoal_c * 0.85, shoal * 0.58);
 			float wet_edge = (1.0 - smoothstep(0.0, max(1.4, 0.08 * edge), edge - off)) * banked;
 			water_color *= 1.0 - 0.16 * wet_edge;
+			// A river has no gravel bed, bars or shoals in the water it runs into: past its mouth they are gone, so no
+			// sandy streak is drawn across the lake or the sea.
+			dry *= banked;
+			shoal *= banked;
 			bed_color = mix(water_color, dry_c, dry);
 			// A gravel bed feathers organically into the ground at its sides (shingle lobes, never a ruled strip).
 			float edge_feather = smoothstep(0.68, 1.0, abs(xn));
