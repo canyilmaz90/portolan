@@ -398,12 +398,17 @@ void fragment() {
 	float depth = max(pow(textureLod(depth_map, uv, depth_lod).r, 2.0) * 6000.0, -d * 25.0);
 	vec3 water = mix(shallow_water, deep_water, pow(smoothstep(0.0, 4000.0, depth), 0.6));
 	water = mix(water, coastal_water, (1.0 - smoothstep(0.0, 1.2, -d)) * 0.45 * (1.0 - smoothstep(20.0, 200.0, depth)));
-	// Lakes (P-37): inland water stands at its own level in the heights, the sea at zero (the land eased up from every
-	// shore keeps the sea's edge low, so this never catches a coast). The land around a lake, its heights in a wide mip
-	// (some 16 map pixels, so that a whole lake reads as one), tells a mountain lake (deep, clear blue-green, a narrow
-	// pale shelf) from one in the plain (shallow, silty, green-brown, its shelf wide, its bed gently falling away as a
-	// shallow lake's does).
-	float lake = smoothstep(10.0, 25.0, metres);
+	// Lakes (P-37): told from the sea by the map's own lake mask (coast_wide: the coast field's average some 32 pixels
+	// around, on land only for water with land all around it, as sea.gdshader and river.gdshader use it; along a sea
+	// coast it is about the shore, so this never catches a coast), and from a lagoon at sea level by their surface
+	// standing above the sea in the heights (the sea and Venice's lagoon are 0), so a low lake like Bientina (5 m) is
+	// caught. The land around a lake, its heights in a wide mip (some 16 map pixels, so that a whole lake reads as one),
+	// tells a mountain lake (deep, clear blue-green, a narrow pale shelf) from one in the plain (shallow, silty,
+	// green-brown, its shelf wide, its bed gently falling away as a shallow lake's does).
+	float lake = 0.0;
+	if (metres > 1.5 && land < 0.999) {
+		lake = smoothstep(1.0, 4.0, coast_wide(uv, map_size)) * smoothstep(2.5, 4.5, metres);
+	}
 	if (lake > 0.01) {
 		float rise = max(textureLod(height_map, uv, 5.0).r, 0.0) - metres;
 		float alpine = clamp(max(smoothstep(160.0, 480.0, rise), smoothstep(1200.0, 2000.0, metres)), 0.0, 1.0);
@@ -420,7 +425,6 @@ void fragment() {
 		lake_water = mix(lake_water, deep_col, smoothstep(
 			max(mix(0.25, 0.035, alpine), 2.0 * footprint), max(mix(1.1, 0.35, alpine), 8.0 * footprint), from_shore));
 		water = mix(water, lake_water, lake);
-		water = vec3(lake, 0.0, 0.0);
 	}
 	vec2 drift = clock * vec2(0.004, 0.0025);
 	vec4 w1 = texture(noise_map, map_xz * 6.0 / NOISE_PX + drift);
