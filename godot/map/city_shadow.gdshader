@@ -10,18 +10,25 @@ stencil_mode read, write, compare_greater, 2;
 #include "res://map/coast.gdshaderinc"
 
 uniform float fade = 1.0;
+uniform float camera_height = 10.0;
+instance uniform float handover_ready = 1.0;
 uniform vec3 dark : source_color = vec3(0.06, 0.07, 0.11);
 uniform float strength = 0.4;
 
 varying float made_of;
 varying vec2 map_xz;
 varying float hide_flat;
+varying float built_vis;
 
 const vec3 SUN = vec3(-0.55, 0.68, -0.48);
 
 void vertex() {
 	vec3 sun = normalize(SUN);
-	float height = max(VERTEX.y, 0.0) * fade;
+	float y0 = ground_height(VERTEX.xz, 0.0);
+	float dist = length(CAMERA_POSITION_WORLD - vec3(VERTEX.x, y0, VERTEX.z));
+	float handover = max(smoothstep(46.0, 58.0, camera_height), smoothstep(64.0, 80.0, dist));
+	built_vis = handover_ready * (1.0 - smoothstep(0.45, 1.0, handover));
+	float height = max(VERTEX.y, 0.0) * fade * built_vis;
 	VERTEX.xz -= sun.xz * (height / sun.y);
 	VERTEX.y = ground_height(VERTEX.xz, 0.0);
 	map_xz = VERTEX.xz;
@@ -31,7 +38,7 @@ void vertex() {
 
 void fragment() {
 	bool flat_map = map_mode != MODE_TERRAIN;
-	if ((flat_map && hide_flat > 0.5) || behind_ground(SCREEN_UV, VERTEX, INV_PROJECTION_MATRIX)) {
+	if ((flat_map && hide_flat > 0.5) || built_vis <= 0.005 || behind_ground(SCREEN_UV, VERTEX, INV_PROJECTION_MATRIX)) {
 		discard;
 	}
 	// A battlement's gaps let the light through.
@@ -40,5 +47,5 @@ void fragment() {
 	}
 	ALBEDO = flat_map ? vec3(0.16, 0.11, 0.08) : dark;
 	float shore = coast_dist(map_xz, map_size, length(fwidth(map_xz)));
-	ALPHA = strength * (flat_map ? 0.65 : 1.0) * fade * smoothstep(0.1, 0.9, shore);
+	ALPHA = strength * (flat_map ? 0.65 : 1.0) * fade * built_vis * smoothstep(0.1, 0.9, shore);
 }

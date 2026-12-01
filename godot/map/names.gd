@@ -71,6 +71,8 @@ var _last_cam := Transform3D()
 var _last_scale := -1.0
 var _last_mode := -1
 var _visibility_dirty := true
+## Per kind: {group: rank_weight} so great towns, capitals and populous realms win collision decluttering.
+var _ranks := {}
 
 
 func setup(map: WorldMap, relief_texture: Texture2D) -> void:
@@ -82,6 +84,7 @@ func setup(map: WorldMap, relief_texture: Texture2D) -> void:
 		_metrics[kind] = {}
 		_slot_data[kind] = []
 		_buckets[kind] = {}
+		_ranks[kind] = {}
 	_map_width = map.width
 	_map_height = map.height
 	var error := placer.load(map.ids, map.width, map.height, map.counties.size())
@@ -147,6 +150,12 @@ func set_view(camera_height: float, scale: float) -> void:
 ## 0 below `from`, 1 above `to`, smooth between (a step where they meet).
 static func rise(from: float, to: float, x: float) -> float:
 	return smoothstep(from, to, x) if to > from else (1.0 if x >= from else 0.0)
+
+
+## Sets rank weights ({group: float}) for `kind` so great towns, capitals and major territories win over small ones.
+func set_ranks(kind: Kind, group_ranks: Dictionary) -> void:
+	_ranks[kind] = group_ranks
+	_visibility_dirty = true
 
 
 ## Names the groups `names` lists ({group: name}) where `group_of[n - 1]` is county n's group, placing each now, and
@@ -301,7 +310,7 @@ func _lay_out(kind: Kind, text: String, label: Dictionary) -> Array:
 				arrays[2].append_array([letter_h, red, 0.0, 0.0])
 				arrays[3].append(origin)
 		pen += glyph_advance
-	var n_samples := clampi(ceili(text_w / maxf(letter_h * 1.25, 0.01)), 2, 11)
+	var n_samples := clampi(ceili(text_w / maxf(letter_h * 0.85, 0.01)) + 1, 2, 48)
 	var samples := PackedVector2Array()
 	for s in n_samples:
 		var frac := 0.0 if n_samples == 1 else (float(s) / float(n_samples - 1) - 0.5)
@@ -311,7 +320,7 @@ func _lay_out(kind: Kind, text: String, label: Dictionary) -> Array:
 	var meta := {
 		origin = origin,
 		letter_h = letter_h,
-		importance = length * thickness * (1.15 if red > 0.5 else 1.0),
+		area = length * thickness * (1.15 if red > 0.5 else 1.0),
 		samples = samples,
 	}
 	return [out, meta]
@@ -330,11 +339,16 @@ func _rebuild(kind: Kind) -> void:
 		var quads: Dictionary = _quads[kind][group]
 		var meta: Dictionary = _meta[kind][group]
 		var idx := entries.size()
+		var rank_map: Dictionary = _ranks.get(kind, {})
+		var rank_val: float = rank_map.get(group, 0.0)
+		var importance: float = rank_val * (1.0 + 0.02 * log(maxf(meta.area, 1.0))) if rank_val > 0.0 else meta.area
 		entries.append({
 			slot = slot,
+			group = group,
 			origin = meta.origin,
 			letter_h = meta.letter_h,
-			importance = meta.importance,
+			area = meta.area,
+			importance = importance,
 			samples = meta.samples,
 		})
 		var min_bx := 1000000
@@ -423,6 +437,10 @@ func _update_visibility(scale: float) -> void:
 					if not seen.has(idx):
 						seen[idx] = true
 						candidates.append(entries[idx])
+		var rank_map: Dictionary = _ranks.get(kind, {})
+		for entry: Dictionary in candidates:
+			var r: float = rank_map.get(entry.group, 0.0)
+			entry.importance = r * (1.0 + 0.02 * log(maxf(entry.area, 1.0))) if r > 0.0 else entry.area
 		candidates.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.importance > b.importance)
 		var style: Dictionary = STYLE[kind]
 		var clamp_px: float = style.clamp_px
@@ -445,7 +463,7 @@ func _update_visibility(scale: float) -> void:
 				screen_h = clamp_px
 			if screen_h < style.min_px * 0.9 or screen_h > style.max_px * 0.96:
 				continue
-			var rad := screen_h * 0.62 + 5.0
+			var rad := screen_h * 0.72 + 6.5
 			var circles: Array = []
 			var bbox := Rect2()
 			var behind := false

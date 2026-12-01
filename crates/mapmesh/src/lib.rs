@@ -8,6 +8,7 @@
 mod bands;
 mod build;
 mod city;
+mod clusters;
 mod coast;
 mod flats;
 mod heights;
@@ -25,6 +26,7 @@ pub use city::{
     City, Geometry as CityGeometry, Ground as CityGround, Link as CityLink, Neighbor as CityNeighbor, Site as CitySite,
     Stretch as RoadStretch, Tree as CityTree, VENETIAN, VENICE, Wet, by_water, city, venice_mainland,
 };
+pub use clusters::{ClusterBlock, ClusterSeat, RegionStyle, build_clusters};
 pub use coast::coast_detail;
 pub use flats::{FLAT_PER_PX, Flat, Flats, flat as town_flat};
 pub use heights::{HeightField, f16_bits};

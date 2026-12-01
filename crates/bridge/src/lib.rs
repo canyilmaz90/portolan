@@ -629,7 +629,7 @@ impl SimHost {
     }
 
     /// Where each county stands, in the content's order: {names, seat (lon, lat in degrees), port (its harbor; NAN
-    /// for none), pop (in 1490)}.
+    /// for none), pop (in 1490), capital_rank (3: playable capital, 2: nation capital, 1: province capital, 0: other)}.
     #[func]
     fn seats(&self) -> VarDictionary {
         let Some(world) = &self.world else { return VarDictionary::new() };
@@ -640,11 +640,26 @@ impl SimHost {
         let port: PackedVector2Array =
             counties.iter().map(|c| c.port.map_or(Vector2::new(f32::NAN, f32::NAN), degrees)).collect();
         let pop: PackedInt32Array = counties.iter().map(|c| c.pop as i32).collect();
+        let mut ranks = vec![0i32; counties.len()];
+        for p in &world.content.provinces {
+            let idx = p.capital.index();
+            if idx < ranks.len() {
+                ranks[idx] = ranks[idx].max(1);
+            }
+        }
+        for n in &world.content.nations {
+            let idx = n.capital.index();
+            if idx < ranks.len() {
+                ranks[idx] = ranks[idx].max(if n.playable { 3 } else { 2 });
+            }
+        }
+        let capital_rank = PackedInt32Array::from(ranks.as_slice());
         vdict! {
             "names" => &names.to_variant(),
             "seat" => &seat.to_variant(),
             "port" => &port.to_variant(),
             "pop" => &pop.to_variant(),
+            "capital_rank" => &capital_rank.to_variant(),
         }
     }
 
@@ -1883,6 +1898,62 @@ impl Towns {
             });
         }
         out
+    }
+
+    /// Compact, regional far/mid-zoom town clusters for every seat, grouped by `block_size` x `block_size` map tiles.
+    #[func]
+    fn clusters(
+        &self,
+        lon_lats: PackedVector2Array,
+        walls: PackedInt32Array,
+        regions: PackedByteArray,
+        built: PackedByteArray,
+        rivers: PackedByteArray,
+        block_size: f32,
+    ) -> Array<VarDictionary> {
+        let Some(work) = &self.work else { return Array::new() };
+        let rivers = portolan_mapmesh::parse_rivers(rivers.as_slice()).unwrap_or_default();
+        let seats: Vec<portolan_mapmesh::ClusterSeat> = work
+            .seats
+            .iter()
+            .enumerate()
+            .map(|(k, s)| {
+                let ll = lon_lats.get(k).unwrap_or(Vector2::ZERO);
+                portolan_mapmesh::ClusterSeat {
+                    index: k,
+                    at: s.at,
+                    lon_lat: [ll.x, ll.y],
+                    county: s.county,
+                    pop: s.pop,
+                    walls: walls.get(k).unwrap_or(0).clamp(0, 255) as u8,
+                    built: built.get(k).unwrap_or(0) != 0,
+                    region: portolan_mapmesh::RegionStyle::from_u8(regions.get(k).unwrap_or(0)),
+                }
+            })
+            .collect();
+        let blocks = portolan_mapmesh::build_clusters(
+            &work.ids,
+            &work.coast,
+            work.width,
+            work.height,
+            work.zero,
+            work.steps,
+            &work.heights,
+            &work.relief,
+            &rivers,
+            &seats,
+            block_size,
+        );
+        blocks
+            .iter()
+            .map(|b| {
+                vdict! {
+                    "key" => &Vector2i::new(b.key[0], b.key[1]).to_variant(),
+                    "buildings" => &geometry_dict(&b.buildings).to_variant(),
+                    "aprons" => &geometry_dict(&b.aprons).to_variant(),
+                }
+            })
+            .collect()
     }
 
     /// The size towns are drawn at, as against the map.

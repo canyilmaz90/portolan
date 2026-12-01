@@ -18,6 +18,9 @@ uniform sampler2DArray reliefs : filter_linear_mipmap_anisotropic, repeat_enable
 uniform sampler2D noise_map : filter_linear_mipmap, repeat_enable;
 // 1 up close, 0 where the settlements have faded out: the city rises from the ground as the camera comes down.
 uniform float fade = 1.0;
+// Smooth hand-over to far/mid-zoom compact clusters (`settlements.gd`).
+uniform float camera_height = 10.0;
+instance uniform float handover_ready = 1.0;
 // Map pixels to one of the city's own measure (the size it is drawn at).
 uniform float unit = 1.7;
 // The town's region (crates/mapmesh's Site::style), which photographs its walls, brick and plaster take: 1 Liguria's
@@ -37,6 +40,7 @@ varying float made_of;
 varying vec3 at;
 varying float above;
 varying float hide_flat;
+varying float built_vis;
 
 const vec3 SUN = vec3(-0.55, 0.68, -0.48);
 const vec3 SUNLIGHT = vec3(1.0, 0.92, 0.78);
@@ -59,15 +63,19 @@ void vertex() {
 	// ground under their lower corners: a house on a hillside stands on a footing, not buried in the slope. Its
 	// pattern runs on down with them (CUSTOM0.z: its rows a unit of height), and `above` is below 0 on the footing.
 	// A garden wall follows the lie of the land instead (CUSTOM0.w).
-	float level = ground_height(CUSTOM0.w > 0.5 ? VERTEX.xz : CUSTOM0.xy, 0.0);
+	vec2 anchor_xz = CUSTOM0.w > 0.5 ? VERTEX.xz : CUSTOM0.xy;
+	float level = ground_height(anchor_xz, 0.0);
 	float standing_on = level;
 	if (VERTEX.y <= 0.0) {
 		standing_on = min(level, ground_height(VERTEX.xz, 0.0) - 0.002);
 	}
+	float dist = length(CAMERA_POSITION_WORLD - vec3(anchor_xz.x, level, anchor_xz.y));
+	float handover = max(smoothstep(46.0, 58.0, camera_height), smoothstep(64.0, 80.0, dist));
+	built_vis = handover_ready * (1.0 - smoothstep(0.45, 1.0, handover));
 	float drop = level - standing_on;
 	above = VERTEX.y - drop;
 	UV.y -= drop * CUSTOM0.z;
-	VERTEX.y = standing_on + VERTEX.y * fade;
+	VERTEX.y = standing_on + VERTEX.y * fade * built_vis;
 	at = VERTEX;
 	normal_w = NORMAL;
 	base = COLOR.rgb;
@@ -95,7 +103,7 @@ vec3 grained(vec3 n, vec2 uv, vec3 grain) {
 
 void fragment() {
 	bool flat_map = map_mode != MODE_TERRAIN;
-	if (flat_map && hide_flat > 0.5) {
+	if ((flat_map && hide_flat > 0.5) || built_vis <= 0.005) {
 		discard;
 	}
 	int material = int(made_of * 10.0 + 0.5);

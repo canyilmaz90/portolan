@@ -158,6 +158,8 @@ func _ready() -> void:
 	names.cam = cam
 	names.relief = terrain.relief
 	names.setup(map, terrain.relief_texture)
+	_update_name_ranks(true)
+	_update_name_ranks(false)
 	var realms := {}
 	for h in range(1, map.holders.size() + 1):
 		realms[h] = map.holders[h - 1].name
@@ -609,6 +611,7 @@ func _begin(nation: int) -> void:
 	map.set_overlords(sim.overlords())
 	occupiers = sim.occupiers()
 	map.set_occupiers(occupiers)
+	_update_name_ranks(false)
 	var realms := {}
 	for h in range(1, map.holders.size() + 1):
 		realms[h] = map.holders[h - 1].name
@@ -681,6 +684,7 @@ func _county_name(county: int) -> String:
 ## Places again (over the next frames) the names of realms and provinces whose land changed.
 func _place_names() -> void:
 	var start := Time.get_ticks_msec()
+	_update_name_ranks(false)
 	var realms := {}
 	for h in _moved_realms:
 		if h > 0:
@@ -696,6 +700,45 @@ func _place_names() -> void:
 	_moved_provinces.clear()
 	_names_at = Time.get_ticks_msec()
 	names_ms = _names_at - start
+
+
+## Ranks realm, province and county labels by capital status and population so great towns win collision culling.
+func _update_name_ranks(include_counties: bool) -> void:
+	var seats := sim.seats()
+	var pops: PackedInt32Array = seats.pop
+	var cap_ranks: PackedInt32Array = seats.capital_rank
+	var prov_of := sim.province_numbers()
+	var holder_of := sim.holders()
+	var prov_pop := {}
+	var prov_cap := {}
+	var realm_pop := {}
+	var county_ranks := {}
+	for i in pops.size():
+		var c := i + 1
+		var p := prov_of[i]
+		var h := holder_of[i]
+		var pop := float(pops[i])
+		var cap := cap_ranks[i]
+		if include_counties:
+			var mult := 4.5 if cap >= 3 else (3.0 if cap == 2 else (1.7 if cap == 1 else 1.0))
+			county_ranks[c] = mult * sqrt(maxf(pop, 100.0))
+		if p > 0:
+			prov_pop[p] = prov_pop.get(p, 0.0) + pop
+			prov_cap[p] = maxi(prov_cap.get(p, 0), cap)
+		if h > 0:
+			realm_pop[h] = realm_pop.get(h, 0.0) + pop
+	if include_counties:
+		names.set_ranks(Names.Kind.COUNTY, county_ranks)
+	var prov_ranks := {}
+	for p in prov_pop:
+		var cap: int = prov_cap.get(p, 0)
+		var mult := 2.8 if cap >= 3 else (1.9 if cap == 2 else 1.0)
+		prov_ranks[p] = mult * sqrt(maxf(prov_pop[p], 500.0))
+	names.set_ranks(Names.Kind.PROVINCE, prov_ranks)
+	var realm_ranks := {}
+	for h in realm_pop:
+		realm_ranks[h] = sqrt(maxf(realm_pop[h], 500.0))
+	names.set_ranks(Names.Kind.REALM, realm_ranks)
 
 
 ## Shows the map in one of its modes.
