@@ -53,6 +53,15 @@ uniform vec3 foam_color : source_color = vec3(0.78, 0.83, 0.8);
 // the plain's rivers carry (the Po, the Arno, the Tiber); darker where deep.
 uniform vec3 clear_river : source_color = vec3(0.27, 0.43, 0.45);
 uniform vec3 silty_river : source_color = vec3(0.33, 0.41, 0.34);
+// The lakes' water (P-37), as the terrain draws it: one class for each whole lake (lake_class_map) and its two
+// palettes, so a river entering or leaving a lake is the lake's own water at its mouth.
+uniform sampler2D lake_class_map : filter_linear, repeat_enable;
+uniform vec3 alpine_deep : source_color = vec3(0.06, 0.20, 0.24);
+uniform vec3 alpine_shallow : source_color = vec3(0.13, 0.33, 0.35);
+uniform vec3 alpine_rim : source_color = vec3(0.30, 0.48, 0.44);
+uniform vec3 silt_deep : source_color = vec3(0.21, 0.29, 0.23);
+uniform vec3 silt_shallow : source_color = vec3(0.30, 0.37, 0.28);
+uniform vec3 silt_rim : source_color = vec3(0.42, 0.45, 0.34);
 uniform float river_depth_shade = 0.26;
 // The pale limestone and dolomite gravel of the Alpine beds; the sand/shingle of a point bar.
 uniform vec3 gravel : source_color = vec3(0.76, 0.73, 0.65);
@@ -340,6 +349,28 @@ void fragment() {
 		float sea_depth = max(pow(textureLod(depth_map, uv, depth_lod).r, 2.0) * 6000.0, from_land * 25.0);
 		vec3 sea = mix(shallow_water, deep_water, pow(smoothstep(0.0, 4000.0, sea_depth), 0.6));
 		sea = mix(sea, coastal_water, (1.0 - smoothstep(0.0, 1.2, from_land)) * 0.45 * (1.0 - smoothstep(20.0, 200.0, sea_depth)));
+		// A river entering or leaving a lake takes the lake's own water at its mouth (P-37), so no bright sea-coloured
+		// stub shows against the lake; the mouth's fade from this water to the river's own is below. Only near a mouth.
+		float mouth_share = 1.0 - smoothstep(0.3, 2.5, mouth) * banked;
+		if (mouth_share > 0.001) {
+			// The class raster marks lake water (1 for the plain, 255 for a mountain lake) and is carried onto the shore,
+			// so the sea and a lagoon (0) keep the sea's water.
+			float lake_byte = textureLod(lake_class_map, uv, 0.0).r * 255.0;
+			float lake_here = smoothstep(1.0, 4.0, coast_wide(uv, map_size)) * step(0.5, lake_byte);
+			if (lake_here > 0.001) {
+				float lake_alpine = clamp((lake_byte - 1.0) / 254.0, 0.0, 1.0);
+				float into = max(-d, 0.0);
+				vec3 lake_deep = mix(silt_deep, alpine_deep, lake_alpine);
+				vec3 lake_shallow = mix(silt_shallow, alpine_shallow, lake_alpine);
+				vec3 lake_rim = mix(silt_rim, alpine_rim, lake_alpine);
+				vec3 lake = mix(lake_shallow, lake_rim,
+					1.0 - smoothstep(0.0, max(mix(0.15, 0.012, lake_alpine), footprint), into));
+				lake = mix(lake, lake_deep, smoothstep(
+					max(mix(0.25, 0.035, lake_alpine), 2.0 * footprint),
+					max(mix(1.1, 0.35, lake_alpine), 8.0 * footprint), into));
+				sea = mix(sea, lake, lake_here);
+			}
+		}
 		float k = bend - swing * map_px * pow(6.2831853 * per_map_px, 2.0) * swung;
 		float tight = abs(k) * edge * map_px;
 		float deep_at = -0.45 * sign(k) * smoothstep(0.012, 0.09, tight);

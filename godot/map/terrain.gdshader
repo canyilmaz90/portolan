@@ -35,6 +35,10 @@ uniform vec3 coastal_water : source_color = vec3(0.32, 0.6, 0.58);
 uniform vec3 deep_water : source_color = vec3(0.05, 0.16, 0.28);
 // A lake's water (P-37): a mountain lake's clear deep blue-green, its pale turquoise shelf, and the silty green-brown
 // of a shallow lake in the plain, lighter and wider-shelved. The sea's treatment (depth, waves, foam) on all of them.
+// Which of the two a lake is, is one value for the whole lake (lake_class_map, from scripts/terrain/export.ts): the
+// pipeline carries it a little onto the land around the lake, so a lake only a pixel or two wide (Maggiore) still
+// reads its own class through the filter.
+uniform sampler2D lake_class_map : filter_linear, repeat_enable;
 uniform vec3 alpine_deep : source_color = vec3(0.06, 0.20, 0.24);
 uniform vec3 alpine_shallow : source_color = vec3(0.13, 0.33, 0.35);
 uniform vec3 alpine_rim : source_color = vec3(0.30, 0.48, 0.44);
@@ -402,16 +406,16 @@ void fragment() {
 	// around, on land only for water with land all around it, as sea.gdshader and river.gdshader use it; along a sea
 	// coast it is about the shore, so this never catches a coast), and from a lagoon at sea level by their surface
 	// standing above the sea in the heights (the sea and Venice's lagoon are 0), so a low lake like Bientina (5 m) is
-	// caught. The land around a lake, its heights in a wide mip (some 16 map pixels, so that a whole lake reads as one),
-	// tells a mountain lake (deep, clear blue-green, a narrow pale shelf) from one in the plain (shallow, silty,
-	// green-brown, its shelf wide, its bed gently falling away as a shallow lake's does).
+	// caught. Whether a lake is a mountain lake or a shallow one in the plain is baked once for the whole lake
+	// (lake_class_map: the high ground that stands around it, scripts/terrain/export.ts), so one end of a lake in the
+	// plain keeps the other's deep blue-green; depth still shades it from its shelf to its deep.
 	float lake = 0.0;
 	if (metres > 1.5 && land < 0.999) {
 		lake = smoothstep(1.0, 4.0, coast_wide(uv, map_size)) * smoothstep(2.5, 4.5, metres);
 	}
 	if (lake > 0.01) {
-		float rise = max(textureLod(height_map, uv, 5.0).r, 0.0) - metres;
-		float alpine = clamp(max(smoothstep(160.0, 480.0, rise), smoothstep(1200.0, 2000.0, metres)), 0.0, 1.0);
+		// 1 for a lake of the plain up to 255 for a mountain lake (0 where there is no lake at all).
+		float alpine = clamp((textureLod(lake_class_map, uv, 0.0).r * 255.0 - 1.0) / 254.0, 0.0, 1.0);
 		float from_shore = max(-d, 0.0);
 		vec3 deep_col = mix(silt_deep, alpine_deep, alpine);
 		vec3 shallow_col = mix(silt_shallow, alpine_shallow, alpine);

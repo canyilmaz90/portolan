@@ -998,6 +998,8 @@ func _bench(dir: String, views_only: bool) -> void:
 		["pavia-watergate", Vector2(4303.85, 1505.2), MapCamera.MIN_HEIGHT, 270.0, MapCamera.MIN_PITCH],
 		["venice-mestre", map.project(12.285, 45.49), 4.0, 120.0, MapCamera.MIN_PITCH],
 		["como", map.project(9.085, 45.81), 12.0],
+		# Lago Maggiore (Natural Earth files it under Lake Como's name: the lake at 8.64 E, 45.98 N).
+		["maggiore", map.project(8.64, 45.97), 16.0],
 		["garda", map.project(10.69, 45.67), 22.0],
 		["geneva", map.project(6.55, 46.45), 22.0],
 		["lucerne", map.project(8.35, 47.0), 18.0],

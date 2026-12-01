@@ -32,6 +32,8 @@ var height_texture: ImageTexture
 var relief_texture: ImageTexture
 var coast_texture: ImageTexture
 var depth_texture: Texture2D
+## Each lake's class, one value for the whole lake (scripts/terrain/export.ts): a mountain lake's water or the plain's.
+var lake_class_texture: ImageTexture
 ## The tiling noise the ground's patterns read (the flat maps' grain too).
 var noise_texture: ImageTexture
 ## The coast field's bytes and encoding, for towns and port names.
@@ -93,8 +95,13 @@ func load_terrain(map_size: Vector2, lat_top: float) -> void:
 	var coast := Image.create_from_data(cw, ch, false, Image.FORMAT_R8, coast_bytes)
 	coast.generate_mipmaps()
 	coast_texture = ImageTexture.create_from_image(coast)
+	# Each lake's class, on the map's own grid (scripts/terrain/export.ts's lake_class.r8.zst).
+	var class_bytes := FileAccess.get_file_as_bytes(DATA + "lake_class.r8.zst").decompress(w * h, FileAccess.COMPRESSION_ZSTD)
+	var class_image := Image.create_from_data(w, h, false, Image.FORMAT_R8, class_bytes)
+	lake_class_texture = ImageTexture.create_from_image(class_image)
 
 	material.shader = load("res://map/terrain.gdshader")
+	material.set_shader_parameter("lake_class_map", lake_class_texture)
 	material.set_shader_parameter("height_map", height_texture)
 	material.set_shader_parameter("relief_map", relief_texture)
 	material.set_shader_parameter("relief_cell", float(relief_cell))
