@@ -343,6 +343,14 @@ void fragment() {
 				canopy_albedo_c = mix(broad_col, conif_col, conif);
 				// Large-scale stand mosaic (warm chestnut/oak ridges vs deeper cool beech & holm oak pockets).
 				canopy_albedo_c *= mix(vec3(0.82, 0.94, 0.82), vec3(1.16, 1.02, 0.82), stand.g) * (0.84 + 0.30 * broad.b);
+				// The wood's stands as they read from mid height: patches of a map pixel or so, each its own tone and
+				// cast (one species' crowns are all of a green: a beech stand fresh, an oak one olive, a pine one dark,
+				// a chestnut one bronze in its season), with soft edges where they meet.
+				vec4 st_n = noise4(map_xz + (broad.ba - 0.5) * 0.6, 38.0);
+				float patch = smoothstep(0.42, 0.58, st_n.r);
+				vec3 cast_a = mix(vec3(0.74, 0.86, 0.82), vec3(1.22, 1.12, 0.78), smoothstep(0.3, 0.7, st_n.g));
+				vec3 cast_b = mix(vec3(0.96, 1.22, 0.9), vec3(0.62, 0.72, 0.72), smoothstep(0.3, 0.7, st_n.b));
+				canopy_albedo_c *= mix(cast_a, cast_b, patch);
 				// The biome's own cast: the rainforest's fresher, deeper greens; the dry lands' dull olive.
 				if (biome == RAINFOREST) {
 					canopy_albedo_c *= vec3(0.95, 1.18, 0.9);
@@ -377,7 +385,12 @@ void fragment() {
 			// lit as the ground is and in the crowns' shade the closer the wood. (Less on a steep slope, which the
 			// trees cover less of as the camera sees it: there the canopy's own crowns fill in between theirs.)
 			if (trees_here > 0.0) {
-				vec3 floor_col = forest_floor(biome, conif, foliage, base, fine.b) * light * mix(1.0, 0.3, wood_l);
+				// Under a closed canopy the floor is in the crowns' shade: darker, and greened by the light that comes
+				// through the leaves and by the undergrowth (as photographs from above show it: dark green-brown
+				// between the crowns, never grey); in an open wood its own ground in the sun.
+				vec3 floor_col = forest_floor(biome, conif, foliage, base, fine.b) * light;
+				vec3 shade_col = mix(floor_col, canopy_albedo_c * 1.4, 0.55) * 0.5;
+				floor_col = mix(floor_col, shade_col, wood_l);
 				forest_col = mix(forest_col, floor_col, trees_here * (1.0 - 0.7 * side_w));
 			}
 
@@ -391,6 +404,9 @@ void fragment() {
 			// From afar the snow in a bare broadleaf wood shows between its trees and on them, so the wood reads
 			// grey-white over the snowfield, the conifers' darker: not a dark hole in it.
 			canopy_snow = mix(canopy_snow, mix(0.8, 0.5, conif), far_fade);
+			// Among the trees up close, what shows between them is the floor: under its snow as the open ground is,
+			// a little less under a closed conifer canopy, which holds some of it in its crowns.
+			canopy_snow = mix(canopy_snow, mix(0.9, 0.55, wood_l * conif), trees_here);
 			snow_cover = mix(snow_cover, snowy * canopy_snow, forest_mask);
 		}
 	}
