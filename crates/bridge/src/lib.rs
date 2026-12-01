@@ -1676,12 +1676,17 @@ impl TownWork {
             let started = std::time::Instant::now();
             let city = portolan_mapmesh::city(&ground, &site);
             if std::env::var_os("PORTOLAN_TOWN_STATS").is_some() {
-                let (standing, soil) = city.as_ref().map_or((0, 0), |c| (c.standing.indices.len() / 3, c.ground.indices.len() / 3));
+                let tris = |g: &portolan_mapmesh::CityGeometry| g.indices.len() / 3;
+                let (standing, near, far, soil) = city
+                    .as_ref()
+                    .map_or((0, 0, 0, 0), |c| (tris(&c.standing), tris(&c.near), tris(&c.far), tris(&c.ground)));
                 println!(
-                    "TOWN {k} pop {} built in {} ms: {} houses in its walls, {standing} triangles standing, {soil} on the ground",
+                    "TOWN {k} pop {} built in {} ms: {} houses in its walls, {standing} triangles standing, {near} near, {far} far, {soil} on the ground, {} trees; {}",
                     site.pop,
                     started.elapsed().as_millis(),
-                    portolan_mapmesh::houses_built()
+                    portolan_mapmesh::houses_built(),
+                    city.as_ref().map_or(0, |c| c.trees.len()),
+                    portolan_mapmesh::town_laps()
                 );
             }
             if let Some(flat) = city.as_ref().and_then(|city| portolan_mapmesh::town_flat(&ground, city)) {

@@ -44,6 +44,14 @@ const SQUARE: f32 = FINE;
 
 /// How much higher than WALLED_HIGH its towers and gates stand over the curtain: twice the houses' height.
 const TOWERS_HIGH: f32 = 1.2 * WALLED_HIGH;
+/// How much narrower and lower than the town's own measure its bridges are drawn, across and up: as the walls
+/// (WALLED), their decks a little higher (Florence's bridges some 10 to 30 metres wide with the Ponte Vecchio's shops,
+/// drawn some 40).
+const BRIDGES: (f32, f32) = (WALLED, 0.35);
+/// How far out from the walls a great town's moat runs, from and to (Milan's Naviglio at the foot of its walls,
+/// some 20 metres wide; drawn some 40), and where its canals and mills meet it.
+const MOAT: (f32, f32) = (0.07, 0.12);
+const MOAT_MIDDLE: f32 = 0.5 * (MOAT.0 + MOAT.1);
 
 /// How far behind (in the cost of growing, in walled radii) the quarter across a town's river starts.
 const FAR_BANK: f32 = 0.8;
@@ -843,6 +851,13 @@ impl Grid {
 }
 
 thread_local! {
+    pub(crate) static LAPS: std::cell::RefCell<(Option<std::time::Instant>, Vec<(&'static str, u128)>)> = Default::default(); // P58-LAP
+}
+pub(crate) fn lap(name: &'static str) { // P58-LAP
+    LAPS.with(|l| { let mut l = l.borrow_mut(); let now = std::time::Instant::now(); if let Some(t) = l.0 { l.1.push((name, (now - t).as_millis())); } l.0 = Some(now); }); // P58-LAP
+} // P58-LAP
+
+thread_local! {
     /// How many houses the last inland town built on this thread stood within its walls (P-58's measure).
     pub(crate) static HOUSES: std::cell::Cell<u32> = const { std::cell::Cell::new(0) };
 }
@@ -1338,8 +1353,15 @@ fn street_town(
     }
     // Round the piazza.
     let hand = if dot(turn(edge.at(0.0).1), outward(0.0)) > 0.0 { 1.0 } else { -1.0 };
-    let round =
-        Street { hand, from: 0.0, to: edge.length(), setback: 0.014 * FINE, plot: 0.1 * FINE, lanes: false, fine: FINE };
+    let round = Street {
+        hand,
+        from: 0.0,
+        to: edge.length(),
+        setback: 0.014 * FINE,
+        plot: 0.1 * FINE,
+        lanes: false,
+        fine: FINE,
+    };
     frontage(standing, soil, &mut taken, rng, &edge, round, &|_| 0.99, &fits);
     // Along the main streets from the piazza to the gates, both hands, and behind.
     let mut lanes: Vec<Vec<P2>> = Vec::new();
@@ -1717,6 +1739,7 @@ fn stall_by(out: &mut Geometry, at: P2, way: P2, rng: &mut Rng) {
 /// Builds the inland town at `site`, of its region's `style`.
 pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
     HOUSES.with(|h| h.set(0));
+    LAPS.with(|l| *l.borrow_mut() = (Some(std::time::Instant::now()), Vec::new())); // P58-LAP
     let mut rng = Rng(mix(site.seed ^ 0x51ed_270b));
     let pop = site.pop as f32;
     let size = (pop / 1000.0).sqrt();
@@ -2269,9 +2292,9 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
     {
         let clear_of_mains = |outline: &[P2; 4]| {
             let probes = [outline[0], outline[1], outline[2], outline[3], middle(outline)];
-            streets_in
-                .iter()
-                .all(|m| m.iter().all(|q| !within(outline, *q)) && probes.iter().all(|p| away(m, *p) > MAIN + 0.03 * FINE))
+            streets_in.iter().all(|m| {
+                m.iter().all(|q| !within(outline, *q)) && probes.iter().all(|p| away(m, *p) > MAIN + 0.03 * FINE)
+            })
         };
         let fits = |outline: &[P2; 4], precincts: &[Precinct]| {
             let probes = [
@@ -2302,7 +2325,11 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         // (a smaller town holds its market on its square).
         let mut wants: Vec<(Kind, Where, (f32, f32))> = Vec::new();
         if great || (site.walls >= 2 && size > 9.0) {
-            wants.push((Kind::Citadel, Where::Walls, if great { (GRAND * 1.08, GRAND * 0.76) } else { (GRAND * 0.8, GRAND * 0.56) }));
+            wants.push((
+                Kind::Citadel,
+                Where::Walls,
+                if great { (GRAND * 1.08, GRAND * 0.76) } else { (GRAND * 0.8, GRAND * 0.56) },
+            ));
         }
         if size > 4.5 {
             wants.push((Kind::Palace, Where::Square, (GRAND * 0.56, GRAND * 0.44)));
@@ -2544,6 +2571,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             }
         }
     }
+    lap("start..blocks"); // P58-LAP
     // Its blocks (on the core's grid, `Grid::blocks`, and beyond it, `Wheel::cells`) in all its walls hold, clear of
     // its squares, its main streets, its great buildings' grounds and the river.
     let mut plots: Vec<Plot> = Vec::new();
@@ -2747,10 +2775,14 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         for q in &quarters {
             for k in 0..Rays::COUNT {
                 let next = (k + 1) % Rays::COUNT;
-                let band =
-                    [q.wall_point(k, 0.11), q.wall_point(next, 0.11), q.wall_point(next, 0.19), q.wall_point(k, 0.19)];
+                let band = [
+                    q.wall_point(k, MOAT.0),
+                    q.wall_point(next, MOAT.0),
+                    q.wall_point(next, MOAT.1),
+                    q.wall_point(k, MOAT.1),
+                ];
                 if band.iter().all(|c| ground.shore(*c) > 0.05 && !ground.river(*c) && outside(*c) > 0.05) {
-                    soil.lay(&band, &[[1.0, 0.0]], rgb(0.24, 0.49, 0.51), CANAL);
+                    soil.lay(&band, &[[1.0, 0.0]], rgb_of(STILL_WATER), CANAL);
                 }
             }
         }
@@ -2794,6 +2826,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         }
     }
 
+    lap("..ground"); // P58-LAP
     // The blocks: a parish church on its square in some, the houses in the rest.
     // As many parishes as its people need (Florence had some fifty in 1490), each block a chance of one.
     let mut churches = 2 + (size / 1.5) as usize;
@@ -2886,6 +2919,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         }
     }
 
+    lap("..houses"); // P58-LAP
     // The walls: a great tower at every turn, the curtain between, a gatehouse where a main road leaves; over a
     // river a tower on each bank and the curtain on arches between them. As the sim has them: none for an open
     // town; a town's lower and thinner, with smaller towers; stone walls as great as Genoa's.
@@ -3027,6 +3061,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         }
     }
 
+    lap("..walls"); // P58-LAP
     // Outside the walls. The cost of reaching each point from the old town, much cheaper along the roads: the
     // borghi run out along them from the gates, thick at first and thinning; between them up to the walls, kitchen
     // gardens and fields.
@@ -3067,7 +3102,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                 let k = ((theta.rem_euclid(TAU) / TAU * Rays::COUNT as f32).round() as usize) % Rays::COUNT;
                 let dir = [theta.cos(), theta.sin()];
                 let side = turn(dir);
-                let moat_pt = quarters[0].wall_point(k, 0.15);
+                let moat_pt = quarters[0].wall_point(k, MOAT_MIDDLE);
                 let mut canal: Vec<(P2, f32)> = Vec::new();
                 let mut cur = moat_pt;
                 for s in 0..36 {
@@ -3200,12 +3235,20 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         let to = m.line.length().min(gate + 7.0);
         let dense = |a: f32| 0.97 * suburb(m.line.at(a).0);
         for hand in [-1.0, 1.0] {
-            let street =
-                Street { hand, from: gate + 0.1 * WALLED, to, setback: 0.048, plot: 0.28 * BORGO, lanes: false, fine: FINE };
+            let street = Street {
+                hand,
+                from: gate + 0.1 * WALLED,
+                to,
+                setback: 0.048,
+                plot: 0.28 * BORGO,
+                lanes: false,
+                fine: FINE,
+            };
             frontage(&mut standing, &mut soil, &mut taken, &mut rng, &m.line, street, &dense, &fits);
         }
     }
 
+    lap("..borghi"); // P58-LAP
     // The villages, out on the main roads where the borghi have thinned, each a little off its road on a lane of its
     // own, among its fields.
     let mut villages: Vec<(P2, P2, P2)> = Vec::new();
@@ -3284,13 +3327,16 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         if open {
             taken.claim(&foot);
             taken.claim_line(&avenue_line, 0.03);
-            scaled(&mut standing, &mut soil, at, FINE, |standing, soil| villa(standing, soil, at, way, back, big, &mut rng));
+            scaled(&mut standing, &mut soil, at, FINE, |standing, soil| {
+                villa(standing, soil, at, way, back, big, &mut rng)
+            });
             avenue(&mut standing, avenue_line[0], avenue_line[1], &mut rng.trees(0xa7e3));
             ways.lay(ground, &avenue_line, CARRAIA);
             estates.push((at, foot, avenue_line, big));
         }
     }
 
+    lap("..villages"); // P58-LAP
     // Between the borghi, the outskirts out from the walls (`outskirts`), thickest by the walls and toward the
     // roads.
     {
@@ -3463,8 +3509,8 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                     break;
                 }
                 let q = &quarters[0];
-                let moat_pt = q.wall_point(step, 0.15);
-                let mill_at = q.wall_point(step, 0.198);
+                let moat_pt = q.wall_point(step, MOAT_MIDDLE);
+                let mill_at = q.wall_point(step, MOAT.1 + 0.008);
                 let toward_water = unit(sub(moat_pt, mill_at));
                 let along = turn(toward_water);
                 let foot = framed(mill_at, along, toward_water, (-0.08, 0.08), (-0.1, -0.004));
@@ -3544,6 +3590,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         }
     }
 
+    lap("..outskirts+country"); // P58-LAP
     // Bridges where its roads and streets cross a river: the main roads (a great town's first roofed over, as
     // Pavia's over the Ticino), its streets where they cross square, the lanes; over the moat at every gate.
     {
@@ -3571,11 +3618,11 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         let mut built: Vec<[P2; 2]> = Vec::new();
         if great {
             for (at, out) in &gates {
-                let (a, b) = (add(*at, mul(*out, 0.09)), add(*at, mul(*out, 0.21)));
-                bridge(&mut standing, a, b, false, stuff.stone, tiles);
+                let (a, b) = (add(*at, mul(*out, MOAT.0 - 0.02)), add(*at, mul(*out, MOAT.1 + 0.02)));
+                stretched(&mut standing, a, b, BRIDGES, |out, a, b| bridge(out, a, b, false, stuff.stone, tiles));
             }
         }
-        bridges(&mut standing, ground, &crossings, (heart, extent), (stuff.bridges(), tiles), &mut built);
+        bridges(&mut standing, ground, &crossings, (heart, extent), (stuff.bridges(), tiles), &mut built, BRIDGES);
         stream_bridges(&mut standing, ground, &ways.list, &streams, (stuff.bridges(), tiles));
     }
 
@@ -3619,9 +3666,12 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         }
     }
 
+    lap("..bridges"); // P58-LAP
     fields.append(soil);
     let far = fabric.far.take();
-    Some(finish_all(ground, (standing, near, far), fields, ways.drawn))
+    let done = finish_all(ground, (standing, near, far), fields, ways.drawn);
+    lap("..finish"); // P58-LAP
+    Some(done)
 }
 
 /// A timber jetty on piles from the beach at `from` out over the water to `to`.

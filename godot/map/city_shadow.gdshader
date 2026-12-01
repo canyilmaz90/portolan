@@ -12,6 +12,9 @@ stencil_mode read, write, compare_greater, 2;
 uniform float fade = 1.0;
 uniform vec3 dark : source_color = vec3(0.06, 0.07, 0.11);
 uniform float strength = 0.4;
+// Only its faces toward the sun cast (for closed solids, as a town's houses: their shadow is the same, at half the
+// faces to draw).
+uniform bool sunward_only = false;
 
 varying float made_of;
 varying vec2 map_xz;
@@ -27,6 +30,10 @@ void vertex() {
 	map_xz = VERTEX.xz;
 	made_of = COLOR.a;
 	hide_flat = (CUSTOM0.w > 1.5 || CUSTOM0.w < -0.5) ? 1.0 : 0.0;
+	if (sunward_only && dot(NORMAL, sun) < 0.0) {
+		// Outside the view: a face of these is not drawn at all.
+		POSITION = vec4(2.0, 2.0, 2.0, 1.0);
+	}
 }
 
 void fragment() {

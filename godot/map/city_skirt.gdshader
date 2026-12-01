@@ -21,13 +21,22 @@ varying vec2 map_xz;
 varying float hide_flat;
 
 void vertex() {
-	// No sun: the footprint alone, widened by `skirt` where a wall stands. Several of these, each wider and fainter,
-	// lie over one another (no stencil write) and make the darkening soft, deepest at the foot.
-	VERTEX.xz += normalize(NORMAL.xz + vec2(0.0001)) * skirt * step(0.5, length(NORMAL.xz));
+	// No sun: a strip along the foot of each wall, `skirt` (map pixels) wide, out from it: its foot's corners carried
+	// out, its top's laid down on its foot. Several of these, each wider and fainter, lie over one another (no stencil
+	// write) and make the darkening soft, deepest at the foot. What is not a wall standing on the ground (a roof, a
+	// top, a wall higher up) lies under what stands and is left out, so it costs nothing.
+	bool wall = abs(NORMAL.y) < 0.1;
+	if (VERTEX.y < 1e-6) {
+		VERTEX.xz += normalize(NORMAL.xz + vec2(0.0001)) * skirt;
+	}
 	VERTEX.y = ground_height(VERTEX.xz, 0.0);
 	map_xz = VERTEX.xz;
 	made_of = COLOR.a;
 	hide_flat = (CUSTOM0.w > 1.5 || CUSTOM0.w < -0.5) ? 1.0 : 0.0;
+	if (!wall) {
+		// Outside the view: a face of these is not drawn at all.
+		POSITION = vec4(2.0, 2.0, 2.0, 1.0);
+	}
 }
 
 void fragment() {

@@ -282,9 +282,13 @@ func _city_materials(map: WorldMap, terrain: Terrain) -> void:
 	# The shadows over the rivers' water (drawn at 5 and 6) and under the names (8+), so shadow stencils never cut rivers.
 	city_materials[1].render_priority = 7
 	terrain.share_coast(city_materials[1])
+	# The houses' shadows (closed solids): only their faces toward the sun cast.
+	var houses_shadow: ShaderMaterial = city_materials[1].duplicate()
+	houses_shadow.set_shader_parameter("sunward_only", true)
+	city_materials.append(houses_shadow)
 	# The skirt: three coats, each wider and fainter, so the shade is soft, deepest at the foot.
 	var next: ShaderMaterial = null
-	for widths in [[0.7, 0.10], [0.4, 0.12], [0.18, 0.14]]:
+	for widths in [[0.006, 0.10], [0.0035, 0.12], [0.0015, 0.14]]:
 		var coat := ShaderMaterial.new()
 		coat.shader = load("res://map/city_skirt.gdshader")
 		for k in ["relief_map", "height_map"]:
@@ -391,11 +395,20 @@ func _process(delta: float) -> void:
 							_shade(standing.mesh, node)
 						if not OS.has_environment("P58_NO_MASK"):
 							_keep_trees_off(standing, Forest.Mask.SOLID)
-					var near := _add_mesh(done.near, city_materials[0], node, HOUSES_SEEN_TO, done.style)
+					var near: MeshInstance3D = null if OS.has_environment("P58_NO_NEAR") else _add_mesh(done.near, city_materials[0], node, HOUSES_SEEN_TO, done.style)
 					if near:
-						if not OS.has_environment("P58_NO_SHADE"):
-							_shade(near.mesh, node)
-					var far := _add_mesh(done.far, city_materials[0], node, TOWN_SEEN_TO, done.style)
+						var how := OS.get_environment("P58_NEAR_SHADE")
+						if how == "":
+							_shade(near.mesh, node, true)
+						elif how == "far":
+							_shade(done_far_mesh(done), node)
+						elif how == "farskirt":
+							var sh := _shade(done_far_mesh(done), node)
+							sh[0].queue_free()
+						elif how != "none":
+							var sh := _shade(near.mesh, node)
+							sh[0 if how == "skirt" else 1].queue_free()
+					var far: MeshInstance3D = null if OS.has_environment("P58_NO_FAR") else _add_mesh(done.far, city_materials[0], node, TOWN_SEEN_TO, done.style)
 					if far:
 						far.visibility_range_begin = HOUSES_SEEN_TO
 						far.visibility_range_begin_margin = 0.5
@@ -405,7 +418,7 @@ func _process(delta: float) -> void:
 						_keep_trees_off(far, Forest.Mask.SOLID)
 					_keep_trees_off(_add_mesh(done.ground, city_materials[2], node, GROUND_SEEN_TO, done.style), Forest.Mask.GROUND)
 					_keep_trees_off(_add_mesh(done.roads, city_materials[3], node, GROUND_SEEN_TO, done.style), Forest.Mask.WAYS)
-					if forest:
+					if forest and not OS.has_environment("P58_NO_TREES"):
 						forest.add_placed(node, done.trees)
 				_inner_shown(i)
 
@@ -416,12 +429,27 @@ func _keep_trees_off(mesh: MeshInstance3D, kind: Forest.Mask) -> void:
 		forest.add_mask(mesh, kind)
 
 
+func done_far_mesh(done: Dictionary) -> Mesh:
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	var part: Dictionary = done.far
+	arrays[Mesh.ARRAY_VERTEX] = part.positions
+	arrays[Mesh.ARRAY_NORMAL] = part.normals
+	arrays[Mesh.ARRAY_COLOR] = part.colors
+	arrays[Mesh.ARRAY_TEX_UV] = part.uvs
+	arrays[Mesh.ARRAY_CUSTOM0] = part.feet
+	arrays[Mesh.ARRAY_INDEX] = part.indices
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
+	return mesh
+
+
 ## The shadow on the ground of what a mesh holds, and the darker skirt round its feet where it meets the ground.
 ## Their boxes are set about the ground, or Godot would measure the seen range to a box raised over the town and
 ## draw nothing.
-func _shade(mesh: Mesh, parent: Node3D) -> Array[MeshInstance3D]:
+func _shade(mesh: Mesh, parent: Node3D, closed := false) -> Array[MeshInstance3D]:
 	var out: Array[MeshInstance3D] = []
-	for drawn_with in [city_materials[1], _skirt]:
+	for drawn_with in [city_materials[4] if closed else city_materials[1], _skirt]:
 		var shade := MeshInstance3D.new()
 		shade.mesh = mesh
 		shade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
