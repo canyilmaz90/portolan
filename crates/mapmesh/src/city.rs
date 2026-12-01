@@ -77,6 +77,8 @@ pub const SOWN: f32 = 0.0;
 pub const MEADOW: f32 = 1.0;
 pub const VINES: f32 = 2.0;
 
+/// A vertex's mark (its foot's fourth number) on a run of houses drawn as one (`City::far`).
+const ROW: f32 = 0.25;
 /// Map pixels a window bay and a storey: what the plaster's u and v count.
 const BAY: f32 = 0.034;
 const STOREY: f32 = 0.036;
@@ -95,6 +97,24 @@ const FURROW: f32 = 0.028;
 /// How far in from a field's edge the distance to it is known exactly (`Geometry::plot`).
 const BAND: f32 = 0.03;
 const MERLON: f32 = 0.042;
+
+/// How much finer than the town's own measure an inland town's houses, lots, lanes and streets are drawn (P-58; the
+/// user, 1 December: "the buildings must be smaller and denser inside the town"): a house's front some 25 to 50
+/// metres as drawn (5 to 8 in life), its lanes some 25 metres across (3 to 6), so that the town within its walls,
+/// drawn about one and a half times its true size, holds ten times the houses it did, wall to wall, as Braun and
+/// Hogenberg and the Catena view of Florence show them.
+pub(crate) const FINE: f32 = 0.3;
+/// The same for its great buildings and their squares, which shrink less, so that the cathedral, the palace and the
+/// friaries rise over a sea of small roofs as in the period views (the Duomo some 1.5 times its 153 metres).
+pub(crate) const GRAND: f32 = 0.55;
+/// The same for its walls, towers and gates, across and up: still the strong line round the town they were, their
+/// curtain some 40 metres thick and 60 high as drawn (6 and 12 in life), as high as the houses inside, their towers
+/// above them twice that.
+pub(crate) const WALLED: f32 = 0.45;
+pub(crate) const WALLED_HIGH: f32 = 0.26;
+/// How big a tree stands by the finer houses (in a court, a garden, a churchyard), as its common size: a tree is
+/// not drawn as much larger than life as the houses were, but no smaller than the woods' own trees allow.
+const TREE_FINE: f32 = 0.5;
 
 /// A town to build: its seat (map pixels), its county's number, its people, its seed and its walls as the sim has
 /// them (0 none, 1 a town's, 2 and up stone); the network's roads that leave it (`crate::roads`), and the stretches
@@ -597,6 +617,11 @@ const TREE_SIZE: f32 = 0.2;
 #[derive(Clone, Debug, Default)]
 pub struct City {
     pub standing: Geometry,
+    /// What stands drawn only up close (an inland town's houses within its walls, each its own: FINE), and in their
+    /// stead from further off (each run of them wall to wall along a street as one long house: far fewer, larger
+    /// faces to draw).
+    pub near: Geometry,
+    pub far: Geometry,
     pub ground: Geometry,
     /// Its trees, on the map: in and between its fields, along its borders, ways and waters, round its villas and
     /// farms, in its gardens.
@@ -886,6 +911,14 @@ impl Geometry {
         }
     }
 
+    /// Its vertices from `from` on are a run of houses drawn as one (city.gdshader tints each house's stretch of it
+    /// on its own: ROW).
+    fn one_by_one(&mut self, from: usize) {
+        for foot in &mut self.feet[from..] {
+            foot[3] = ROW;
+        }
+    }
+
     /// Its vertices from `from` on belong only to a garden setting (hidden on flat maps where gardens are omitted).
     fn hide_flat(&mut self, from: usize) {
         for foot in &mut self.feet[from..] {
@@ -896,6 +929,72 @@ impl Geometry {
     /// A tree at `at` (`Tree`).
     fn tree(&mut self, at: P2, size: f32, kind: u32, tone: f32) {
         self.trees.push(Tree { at, size, kind, tone });
+    }
+
+    /// How much it holds so far, to shrink what comes after (`shrink`).
+    fn mark(&self) -> (usize, usize) {
+        (self.positions.len(), self.trees.len())
+    }
+
+    /// What was added since `from` (`mark`), drawn `k` times its size about `at`: what stands by its feet and its
+    /// pattern's rows a unit of height, a piece of ground by how far its points are from a field's edge; its trees
+    /// stand closer and smaller (TREE_FINE).
+    fn shrink(&mut self, from: (usize, usize), at: P2, k: f32, standing: bool) {
+        self.shrink_by(from, at, (k, k), standing);
+    }
+
+    /// The same, `k` times as wide and `ky` times as high.
+    fn shrink_by(&mut self, from: (usize, usize), at: P2, (k, ky): (f32, f32), standing: bool) {
+        if k == 1.0 && ky == 1.0 {
+            return;
+        }
+        let near = |v: f32, a: f32| a + (v - a) * k;
+        for p in &mut self.positions[from.0..] {
+            *p = [near(p[0], at[0]), p[1] * ky, near(p[2], at[1])];
+        }
+        if k != ky {
+            for n in &mut self.normals[from.0..] {
+                let m = [n[0] / k, n[1] / ky, n[2] / k];
+                let l = (m[0] * m[0] + m[1] * m[1] + m[2] * m[2]).sqrt().max(1e-12);
+                *n = [m[0] / l, m[1] / l, m[2] / l];
+            }
+        }
+        for (foot, color) in self.feet[from.0..].iter_mut().zip(&self.colors[from.0..]) {
+            if standing {
+                (foot[0], foot[1]) = (near(foot[0], at[0]), near(foot[1], at[1]));
+                foot[2] /= ky;
+            } else if color[3] == PLOT && foot[0] != 1.0 {
+                foot[0] *= k;
+            }
+        }
+        for tree in &mut self.trees[from.1..] {
+            tree.at = [near(tree.at[0], at[0]), near(tree.at[1], at[1])];
+            tree.size *= TREE_FINE;
+        }
+    }
+
+    /// A hall (`hall`) on `outline`, drawn `k` times the town's measure: its storeys, windows and roof as a hall's
+    /// of `height` and `storey` are, on a lot `k` times as small.
+    #[allow(clippy::too_many_arguments)]
+    fn hall_by(
+        &mut self,
+        k: f32,
+        outline: &[P2; 4],
+        height: f32,
+        color: Rgb,
+        material: f32,
+        storey: f32,
+        tiles: Rgb,
+        hipped: bool,
+    ) {
+        if k == 1.0 {
+            self.hall(outline, height, color, material, storey, tiles, hipped);
+            return;
+        }
+        let c = middle(outline);
+        let from = self.mark();
+        self.hall(&outline.map(|p| add(c, mul(sub(p, c), 1.0 / k))), height, color, material, storey, tiles, hipped);
+        self.shrink(from, c, k, true);
     }
 
     /// `other`'s triangles after this one's: drawn over them.
@@ -1137,6 +1236,31 @@ impl Geometry {
             self.top(foot, &body, tall, shade(stone, 0.72), STONE);
         }
     }
+}
+
+/// What `build` stands on `out` and lays on `soil`, drawn `k` times its size about `at` (`Geometry::shrink`): a
+/// building of the town's own measure among the finer houses (FINE, GRAND, WALLED).
+pub(crate) fn scaled<R>(
+    out: &mut Geometry,
+    soil: &mut Geometry,
+    at: P2,
+    k: f32,
+    build: impl FnOnce(&mut Geometry, &mut Geometry) -> R,
+) -> R {
+    let (from_out, from_soil) = (out.mark(), soil.mark());
+    let r = build(out, soil);
+    out.shrink(from_out, at, k, true);
+    soil.shrink(from_soil, at, k, false);
+    r
+}
+
+/// What `build` stands between `p` and `q` (a stretch of wall), built at the town's own measure and drawn `k` times as
+/// thick and `ky` times as high, its ends still at `p` and `q`: `build` is handed its ends drawn apart by 1 / `k`.
+pub(crate) fn stretched(out: &mut Geometry, p: P2, q: P2, (k, ky): (f32, f32), build: impl FnOnce(&mut Geometry, P2, P2)) {
+    let mid = lerp(p, q, 0.5);
+    let from = out.mark();
+    build(out, add(mid, mul(sub(p, mid), 1.0 / k)), add(mid, mul(sub(q, mid), 1.0 / k)));
+    out.shrink_by(from, mid, (k, ky), true);
 }
 
 /// How far `p` is from the nearest side of `ring`.
@@ -1535,18 +1659,25 @@ struct Taken {
     low: P2,
     size: usize,
     cells: Vec<bool>,
+    /// Its grid's step.
+    cell: f32,
 }
 
 impl Taken {
     const CELL: f32 = 0.02;
 
     fn new(center: P2, reach: f32) -> Self {
-        let size = (2.0 * reach / Self::CELL) as usize;
-        Self { low: sub(center, [reach, reach]), size, cells: vec![false; size * size] }
+        Self::fine(center, reach, Self::CELL)
+    }
+
+    /// On a grid of `cell`: fine enough for an inland town's finer houses (FINE).
+    fn fine(center: P2, reach: f32, cell: f32) -> Self {
+        let size = (2.0 * reach / cell) as usize;
+        Self { low: sub(center, [reach, reach]), size, cells: vec![false; size * size], cell }
     }
 
     fn index(&self, p: P2) -> Option<usize> {
-        let (i, j) = ((p[0] - self.low[0]) / Self::CELL, (p[1] - self.low[1]) / Self::CELL);
+        let (i, j) = ((p[0] - self.low[0]) / self.cell, (p[1] - self.low[1]) / self.cell);
         (i >= 0.0 && j >= 0.0 && (i as usize) < self.size && (j as usize) < self.size)
             .then(|| j as usize * self.size + i as usize)
     }
@@ -1558,7 +1689,7 @@ impl Taken {
             low = [low[0].min(p[0]), low[1].min(p[1])];
             high = [high[0].max(p[0]), high[1].max(p[1])];
         }
-        let cell = Self::CELL;
+        let cell = self.cell;
         let first = |v: f32, o: f32| ((v - o) / cell).floor() as i64;
         let (mut cells, mut on) = (Vec::new(), true);
         for j in first(low[1], self.low[1])..=first(high[1], self.low[1]) {
@@ -1977,21 +2108,23 @@ pub(crate) fn wandering(line: &[P2], (wave, settle): (f32, f32), seed: u32, swin
 
 /// A house of the suburbs on `outline` (its first side fronting the street): lower than the town's, of plaster or
 /// now and then of brick, with its shop open under arches where the street is busy.
-fn cottage(out: &mut Geometry, outline: &[P2; 4], storeys: f32, shop: bool, rng: &mut Rng) {
+/// Drawn `k` times the town's measure (1, or an inland town's FINE).
+fn cottage_by(out: &mut Geometry, k: f32, outline: &[P2; 4], storeys: f32, shop: bool, rng: &mut Rng) {
     let (wall, material) = if !shop && rng.chance(0.12) {
         (shade(rgb(0.74, 0.52, 0.4), rng.range(0.9, 1.05)), BRICK)
     } else {
         (shade(rgb_of(rng.pick(&PLASTERS)), rng.range(0.85, 1.03)), if shop { ARCADE } else { PLASTER })
     };
     let tiles = shade(rgb_of(rng.pick(&TILES)), rng.range(0.8, 1.06));
-    out.hall(outline, STOREY * storeys + rng.range(0.0, 0.01), wall, material, STOREY, tiles, rng.chance(0.08));
+    out.hall_by(k, outline, STOREY * storeys + rng.range(0.0, 0.01), wall, material, STOREY, tiles, rng.chance(0.08));
 }
 
 /// How much of a street is built (0 to 1), by how far along it.
 type Density<'a> = Box<dyn Fn(f32) -> f32 + 'a>;
 
 /// How a street's houses are laid along a road: which hand of it, from and to how far along, how far their fronts
-/// stand from its middle, how deep their gardens run at most, and whether lanes are cut back between them.
+/// stand from its middle, how deep their gardens run at most, whether lanes are cut back between them, and how fine
+/// its houses are drawn (1, or an inland town's FINE).
 #[derive(Clone, Copy)]
 struct Street {
     hand: f32,
@@ -2000,6 +2133,7 @@ struct Street {
     setback: f32,
     plot: f32,
     lanes: bool,
+    fine: f32,
 }
 
 /// A street's houses along `road`: a terrace fronting it, each house with its garden behind (strips side by side,
@@ -2017,7 +2151,7 @@ fn frontage(
     dense: &dyn Fn(f32) -> f32,
     fits: &dyn Fn(P2) -> bool,
 ) -> Vec<[P2; 2]> {
-    let Street { hand, from, to, setback, plot, lanes } = street;
+    let Street { hand, from, to, setback, plot, lanes, fine } = street;
     let seed = rng.0;
     let side = |a: f32| {
         let (p, u) = road.at(a);
@@ -2025,20 +2159,20 @@ fn frontage(
     };
     let mut cut = Vec::new();
     let (mut a, mut run, mut every) = (from, 0, rng.pick(&[4, 5, 6, 7]));
-    while a < to - 0.04 {
+    while a < to - 0.04 * fine {
         let d = dense(a);
         if lanes && run >= every && d > 0.35 {
-            let (p, n) = side(a + 0.017);
-            let lane = [add(p, mul(n, setback - 0.012)), add(p, mul(n, setback + 0.13 + plot))];
+            let (p, n) = side(a + 0.017 * fine);
+            let lane = [add(p, mul(n, setback - 0.012 * fine)), add(p, mul(n, setback + 0.13 * fine + plot))];
             if fits(lane[1]) {
-                taken.claim_line(&lane, 0.013);
+                taken.claim_line(&lane, 0.013 * fine);
                 cut.push(lane);
             }
             (run, every) = (0, rng.pick(&[4, 5, 6, 7]));
-            a += 0.034;
+            a += 0.034 * fine;
             continue;
         }
-        let wide = rng.range(0.06, 0.11);
+        let wide = rng.range(0.06, 0.11) * fine;
         let ((p0, n0), (p1, n1)) = (side(a), side(a + wide));
         // Not where the road turns hard under it (a hairpin at its end): its lot would cross itself.
         if dot(n0, n1) < 0.9 || length(sub(p1, p0)) < 0.7 * wide {
@@ -2046,11 +2180,11 @@ fn frontage(
             run = 0;
             continue;
         }
-        let deep = rng.range(0.08, 0.11);
+        let deep = rng.range(0.08, 0.11) * fine;
         // Where the street is thinly built, each house stands its own way: further back or nearer, turned a little,
         // as each was built in its own time (the user, 20 November: suburbs "too perfectly aligned with the roads").
         let loose = (1.0 - d / 0.9).clamp(0.0, 1.0);
-        let back = setback + loose * rng.range(0.0, 0.07);
+        let back = setback + loose * rng.range(0.0, 0.07) * fine;
         let outline = [
             add(p0, mul(n0, back)),
             add(p1, mul(n1, back)),
@@ -2069,7 +2203,7 @@ fn frontage(
         }
         taken.claim(&outline);
         let storeys = (0.8 + 2.4 * d * rng.range(0.45, 1.0)).round().max(1.0);
-        cottage(out, &outline, storeys, d > 0.88 && rng.chance(0.45), rng);
+        cottage_by(out, fine, &outline, storeys, d > 0.88 && rng.chance(0.45), rng);
         run += 1;
         // Its garden behind, as deep as there is room for.
         for k in [1.0, 0.6, 0.3] {
@@ -2081,10 +2215,10 @@ fn frontage(
             let garden = [
                 outline[3],
                 outline[2],
-                add(outline[2], mul(n1, long + garden_rng.range(-0.012, 0.012))),
-                add(outline[3], mul(n0, long + garden_rng.range(-0.012, 0.012))),
+                add(outline[2], mul(n1, long + garden_rng.range(-0.012, 0.012) * fine)),
+                add(outline[3], mul(n0, long + garden_rng.range(-0.012, 0.012) * fine)),
             ];
-            if long < 0.04 || !garden.iter().all(|p| fits(*p)) || !taken.free(&garden) {
+            if long < 0.04 * fine || !garden.iter().all(|p| fits(*p)) || !taken.free(&garden) {
                 continue;
             }
             taken.claim(&garden);
@@ -2108,7 +2242,9 @@ fn frontage(
             let mut trees = garden_rng.trees(0x6a1d);
             if trees.chance(0.4) {
                 let end = lerp(lerp(garden[2], garden[3], 0.5), middle(&garden), 0.3);
+                let from = out.mark();
                 grove(out, end, 0.028, 3, &[TREE_WALNUT, TREE_OAK, TREE_SHRUB], &mut trees, |_| true);
+                out.shrink(from, end, fine, true);
             }
             break;
         }
@@ -3823,10 +3959,16 @@ fn village(
     land: &Land,
     at: P2,
     way: P2,
-    style: u8,
+    (style, fine): (u8, f32),
     rng: &mut Rng,
 ) -> Vec<Vec<P2>> {
     let side = turn(way);
+    // Each building drawn `fine` times the town's measure about its own middle (its place in the village kept).
+    let by = |out: &mut Geometry, at: P2, build: &mut dyn FnMut(&mut Geometry)| {
+        let from = out.mark();
+        build(out);
+        out.shrink(from, at, fine, true);
+    };
     let place = |along: f32, across: f32| add(at, add(mul(way, along), mul(side, across)));
     let mut v_rng = Rng(mix(at[0].to_bits() ^ at[1].to_bits().rotate_left(11) ^ 0x71a6));
     let mut claims: Vec<Vec<P2>> = Vec::new();
@@ -3854,7 +3996,7 @@ fn village(
     };
     let thatch = rgb(0.62, 0.54, 0.36);
     // The green: its well and its great tree (a walnut, an oak, an elm), on a stream of the trees' own.
-    well(out, place(0.0, 0.035));
+    by(out, place(0.0, 0.035), &mut |out| well(out, place(0.0, 0.035)));
     let mut trees = rng.trees(0x7111);
     let round: &[u32] = if matches!(style, LOMBARD | VENETIAN) {
         &[TREE_WALNUT, TREE_POLLARD, TREE_OAK, TREE_POPLAR]
@@ -3871,7 +4013,7 @@ fn village(
         let yard =
             place(-0.26 + 0.52 * (k as f32 + rng.range(0.2, 0.8)) / clusters as f32, hand * rng.range(0.15, 0.24));
         ways.lay(ground, &[yard, place(dot(sub(yard, at), way), 0.0)], CARRAIA);
-        farmstead(out, soil, yard, rng, &fits);
+        farmstead(out, soil, yard, fine, rng, &fits);
         claims.push(
             irregular_quad(yard, way, side, 0.145, 0.145, yard[0].to_bits() ^ yard[1].to_bits().rotate_left(7))
                 .to_vec(),
@@ -3904,9 +4046,11 @@ fn village(
         let churchyard = irregular_quad(sub(c, mul(way, 0.02)), way, side, 0.14, 0.095, c[0].to_bits() ^ 0x4368);
         soft_patch(soil, c, &churchyard, [0.85, 0.25], [0.0, 0.92], rgb(0.56, 0.5, 0.36));
         claims.push(churchyard.to_vec());
-        out.hall(&nave, 0.11, wall, STONE, STOREY, tiles, false);
-        let bell = add(c, add(mul(way, -0.1), mul(side, 0.052)));
-        out.tower(&ngon(bell, 0.032, 4, PI / 4.0 + way[1].atan2(way[0])), 0.23, wall, Some((0.08, tiles)));
+        by(out, c, &mut |out| {
+            out.hall(&nave, 0.11, wall, STONE, STOREY, tiles, false);
+            let bell = add(c, add(mul(way, -0.1), mul(side, 0.052)));
+            out.tower(&ngon(bell, 0.032, 4, PI / 4.0 + way[1].atan2(way[0])), 0.23, wall, Some((0.08, tiles)));
+        });
         // Its churchyard's cypresses.
         for hand in [-1.0, 1.0] {
             if trees.chance(0.85) {
@@ -3921,29 +4065,36 @@ fn village(
     if fits(&ngon(granary, 0.05, 4, 0.0)) {
         claims.push(irregular_quad(granary, way, side, 0.055, 0.055, granary[0].to_bits() ^ 0x6712).to_vec());
         let angle = PI / 4.0 + way[1].atan2(way[0]);
-        out.walls(
-            granary,
-            &ngon(granary, 0.036, 4, angle),
-            0.0,
-            0.075,
-            rgb(0.8, 0.72, 0.58),
-            STONE,
-            (BAY, STOREY, 0.0),
-            0.7,
-        );
-        out.spire(granary, &ngon(granary, 0.042, 4, angle), 0.075, 0.04, rgb_of(TILES[2]), ROOF);
+        by(out, granary, &mut |out| {
+            out.walls(
+                granary,
+                &ngon(granary, 0.036, 4, angle),
+                0.0,
+                0.075,
+                rgb(0.8, 0.72, 0.58),
+                STONE,
+                (BAY, STOREY, 0.0),
+                0.7,
+            );
+            out.spire(granary, &ngon(granary, 0.042, 4, angle), 0.075, 0.04, rgb_of(TILES[2]), ROOF);
+        });
     }
     let stable = rect(place(-0.36, 0.1), way, 0.07, 0.022);
     if fits(&stable) {
         claims.push(irregular_quad(middle(&stable), way, side, 0.082, 0.036, stable[0][0].to_bits() ^ 0x57ab).to_vec());
-        out.hall(&stable, 0.026, rgb(0.48, 0.36, 0.25), WOOD, STOREY, shade(thatch, 0.9), false);
+        by(out, middle(&stable), &mut |out| {
+            out.hall(&stable, 0.026, rgb(0.48, 0.36, 0.25), WOOD, STOREY, shade(thatch, 0.9), false)
+        });
     }
     let smithy = rect(place(0.2, -0.085), way, 0.04, 0.03);
     if fits(&smithy) {
         claims.push(irregular_quad(middle(&smithy), way, side, 0.054, 0.044, smithy[0][0].to_bits() ^ 0x5317).to_vec());
-        out.hall(&smithy, STOREY, rgb(0.74, 0.66, 0.54), STONE, STOREY, rgb_of(TILES[5]), false);
-        let chimney = add(middle(&smithy), mul(way, 0.03));
-        out.prism(middle(&smithy), &ngon(chimney, 0.007, 4, 0.0), STOREY, STOREY + 0.045, rgb(0.5, 0.42, 0.36), STONE);
+        by(out, middle(&smithy), &mut |out| {
+            out.hall(&smithy, STOREY, rgb(0.74, 0.66, 0.54), STONE, STOREY, rgb_of(TILES[5]), false);
+            let chimney = add(middle(&smithy), mul(way, 0.03));
+            let flue = ngon(chimney, 0.007, 4, 0.0);
+            out.prism(middle(&smithy), &flue, STOREY, STOREY + 0.045, rgb(0.5, 0.42, 0.36), STONE);
+        });
     }
     // The mill, at the village's edge: windmills only where attested.
     let mill = place(-0.1, -0.4);
@@ -3982,7 +4133,7 @@ fn village(
 fn outskirts(
     (standing, soil, taken, rng): (&mut Geometry, &mut Geometry, &mut Taken, &mut Rng),
     (ways, ground): (&mut Ways, &Ground),
-    tries: usize,
+    (tries, fine): (usize, f32),
     pick: &dyn Fn(&mut Rng) -> P2,
     chance: &dyn Fn(P2, f32) -> f32,
     road_at: &dyn Fn(P2) -> Option<(P2, f32)>,
@@ -4008,10 +4159,17 @@ fn outskirts(
         let facing = unit(sub(p, on_road));
         let along = turn(facing);
         if by_road > 0.3 && rng.chance(0.22) {
-            let room = irregular_quad(p, along, facing, 0.175, 0.175, p[0].to_bits() ^ p[1].to_bits().rotate_left(13));
+            let room = irregular_quad(
+                p,
+                along,
+                facing,
+                0.175 * fine,
+                0.175 * fine,
+                p[0].to_bits() ^ p[1].to_bits().rotate_left(13),
+            );
             if all_fit(&room) && taken.free(&room) {
                 taken.claim(&room);
-                farmstead(standing, soil, p, rng, &all_fit);
+                farmstead(standing, soil, p, fine, rng, &all_fit);
                 farms.push(p);
             }
             continue;
@@ -4022,45 +4180,46 @@ fn outskirts(
         // back or turned from the last, as each was put up in its own time.
         let together = rng.pick(&[1, 2, 2, 3, 3, 4]);
         let mut doors: Vec<P2> = Vec::new();
-        let mut run = -rng.range(0.0, 0.12);
+        let mut run = -rng.range(0.0, 0.12) * fine;
         for _ in 0..together {
-            let (wide, deep) = (rng.range(0.06, 0.1), rng.range(0.055, 0.085));
-            let (yard_deep, garden_deep) = (rng.range(0.05, 0.09), rng.range(0.05, 0.09));
-            let gap = rng.range(0.06, 0.1);
+            let (wide, deep) = (rng.range(0.06, 0.1) * fine, rng.range(0.055, 0.085) * fine);
+            let (yard_deep, garden_deep) = (rng.range(0.05, 0.09) * fine, rng.range(0.05, 0.09) * fine);
+            let gap = rng.range(0.06, 0.1) * fine;
             let at_u = run + wide / 2.0;
             run += wide + gap;
             // Its front a little nearer or farther from the lane than its neighbour's, and turned a little.
-            let set = by_road + rng.range(-0.012, 0.018);
+            let set = by_road + rng.range(-0.012, 0.018) * fine;
             let tilt = rng.range(-0.05, 0.05);
             let (s, c) = tilt.sin_cos();
             let turned_by = |v: P2| [v[0] * c - v[1] * s, v[0] * s + v[1] * c];
             let (way, back) = (turned_by(along), turned_by(facing));
             let at = add(on_road, add(mul(along, at_u), mul(facing, set)));
             let house = framed(at, way, back, (-wide / 2.0, wide / 2.0), (0.0, deep));
-            let yard = framed(at, way, back, (-wide / 2.0 - 0.01, wide / 2.0 + 0.02), (deep, deep + yard_deep));
+            let yard =
+                framed(at, way, back, (-wide / 2.0 - 0.01 * fine, wide / 2.0 + 0.02 * fine), (deep, deep + yard_deep));
             let garden = framed(
                 at,
                 way,
                 back,
-                (-wide / 2.0 - 0.005, wide / 2.0 + rng.range(0.005, 0.02)),
+                (-wide / 2.0 - 0.005 * fine, wide / 2.0 + rng.range(0.005, 0.02) * fine),
                 (deep + yard_deep, deep + yard_deep + garden_deep),
             );
             let lot = framed(
                 at,
                 way,
                 back,
-                (-wide / 2.0 - 0.015, wide / 2.0 + 0.03),
-                (0.0, deep + yard_deep + garden_deep + 0.01),
+                (-wide / 2.0 - 0.015 * fine, wide / 2.0 + 0.03 * fine),
+                (0.0, deep + yard_deep + garden_deep + 0.01 * fine),
             );
             let centre = middle(&lot);
             let inside = [centre, lerp(centre, middle(&house), 0.5), lerp(centre, middle(&garden), 0.5)];
-            if !all_fit(&lot) || !inside.iter().all(|q| fits(*q)) || !taken.free(&grown(&lot, 0.008)) {
+            if !all_fit(&lot) || !inside.iter().all(|q| fits(*q)) || !taken.free(&grown(&lot, 0.008 * fine)) {
                 continue;
             }
-            taken.claim(&grown(&lot, 0.008));
+            taken.claim(&grown(&lot, 0.008 * fine));
             let storeys = if by_road < 0.25 { rng.pick(&[1.0, 2.0, 2.0]) } else { rng.pick(&[1.0, 1.0, 2.0]) };
-            cottage(standing, &house, storeys, false, rng);
-            doors.push(sub(at, mul(back, 0.018)));
+            cottage_by(standing, fine, &house, storeys, false, rng);
+            doors.push(sub(at, mul(back, 0.018 * fine)));
             let (color, stuff) = if rng.chance(0.5) {
                 (shade(rgb(0.44, 0.49, 0.27), rng.range(0.88, 1.08)), GRASS)
             } else {
@@ -4082,14 +4241,21 @@ fn outskirts(
                     lerp(lerp(garden[3], garden[2], trees.range(0.15, 0.85)), middle(&garden), trees.range(0.1, 0.3));
                 standing.tree(
                     tree_at,
-                    trees.range(0.6, 0.9),
+                    trees.range(0.6, 0.9) * if fine < 1.0 { TREE_FINE } else { 1.0 },
                     trees.pick(&[TREE_WALNUT, TREE_OAK, TREE_SHRUB]),
                     trees.unit(),
                 );
             }
             if rng.chance(0.35) {
-                let shed = framed(add(middle(&yard), mul(way, wide * 0.25)), way, back, (-0.02, 0.02), (-0.018, 0.018));
-                standing.hall(&shed, 0.025, rgb(0.5, 0.39, 0.27), WOOD, STOREY, rgb_of(rng.pick(&TILES)), false);
+                let shed = framed(
+                    add(middle(&yard), mul(way, wide * 0.25)),
+                    way,
+                    back,
+                    (-0.02 * fine, 0.02 * fine),
+                    (-0.018 * fine, 0.018 * fine),
+                );
+                let tiles = rgb_of(rng.pick(&TILES));
+                standing.hall_by(fine, &shed, 0.025, rgb(0.5, 0.39, 0.27), WOOD, STOREY, tiles, false);
             }
         }
         if doors.is_empty() {
@@ -4193,7 +4359,16 @@ fn cross_lanes(
 
 /// A farmstead round its yard at `yard`: its barn, long and low under a great roof of thatch with its hay beside
 /// it, and its house, stable and sheds about the yard, each its own way; what does not `fit` is left out.
-fn farmstead(out: &mut Geometry, soil: &mut Geometry, yard: P2, rng: &mut Rng, fits: &dyn Fn(&[P2]) -> bool) {
+/// Drawn `fine` times the town's measure.
+fn farmstead(
+    out: &mut Geometry,
+    soil: &mut Geometry,
+    yard: P2,
+    fine: f32,
+    rng: &mut Rng,
+    fits: &dyn Fn(&[P2]) -> bool,
+) {
+    let s = fine;
     let rect = |c: P2, lie: P2, long: f32, across: f32| -> [P2; 4] {
         let (u, v) = (mul(lie, long), mul(turn(lie), across));
         [sub(sub(c, u), v), sub(add(c, u), v), add(add(c, u), v), add(sub(c, u), v)]
@@ -4204,7 +4379,7 @@ fn farmstead(out: &mut Geometry, soil: &mut Geometry, yard: P2, rng: &mut Rng, f
     let around: Vec<P2> = (0..8)
         .map(|k| {
             let a = yard_turn + TAU * k as f32 / 8.0 + yard_rng.range(-0.18, 0.18);
-            let r = yard_rng.range(0.055, 0.105);
+            let r = yard_rng.range(0.055, 0.105) * s;
             add(yard, [r * a.cos(), r * a.sin()])
         })
         .collect();
@@ -4214,17 +4389,18 @@ fn farmstead(out: &mut Geometry, soil: &mut Geometry, yard: P2, rng: &mut Rng, f
     for h in 0..count {
         let angle = turned + TAU * h as f32 / count as f32 + rng.range(-0.25, 0.25);
         let out_way = [angle.cos(), angle.sin()];
-        let c = add(yard, mul(out_way, rng.range(0.085, 0.105)));
+        let c = add(yard, mul(out_way, rng.range(0.085, 0.105) * s));
         if h == 0 {
-            let barn = rect(c, turn(out_way), 0.062, 0.034);
+            let barn = rect(c, turn(out_way), 0.062 * s, 0.034 * s);
             if fits(&barn) {
-                out.hall(&barn, 0.03, rgb(0.5, 0.38, 0.26), WOOD, STOREY, shade(thatch, rng.range(0.85, 1.0)), true);
-                haystack(out, add(c, mul(out_way, 0.07)), rng.range(0.9, 1.3));
-                haystack(out, add(c, add(mul(out_way, 0.06), mul(turn(out_way), 0.05))), rng.range(0.7, 1.0));
+                let roof = shade(thatch, rng.range(0.85, 1.0));
+                out.hall_by(s, &barn, 0.03, rgb(0.5, 0.38, 0.26), WOOD, STOREY, roof, true);
+                haystack(out, add(c, mul(out_way, 0.07 * s)), rng.range(0.9, 1.3) * s);
+                haystack(out, add(c, add(mul(out_way, 0.06 * s), mul(turn(out_way), 0.05 * s))), rng.range(0.7, 1.0) * s);
             }
             continue;
         }
-        let outline = rect(c, turn(out_way), rng.range(0.036, 0.05), rng.range(0.026, 0.033));
+        let outline = rect(c, turn(out_way), rng.range(0.036, 0.05) * s, rng.range(0.026, 0.033) * s);
         if !fits(&outline) {
             continue;
         }
@@ -4232,12 +4408,14 @@ fn farmstead(out: &mut Geometry, soil: &mut Geometry, yard: P2, rng: &mut Rng, f
         let roof = if straw { thatch } else { rgb_of(rng.pick(&TILES)) };
         let plaster = shade(rgb_of(rng.pick(&PLASTERS)), rng.range(0.8, 1.0));
         let storeys = rng.pick(&[1.0, 1.0, 2.0]);
-        out.hall(&outline, STOREY * storeys, plaster, PLASTER, STOREY, shade(roof, rng.range(0.85, 1.05)), straw);
+        let roof = shade(roof, rng.range(0.85, 1.05));
+        out.hall_by(s, &outline, STOREY * storeys, plaster, PLASTER, STOREY, roof, straw);
     }
     // Its kitchen garden between two of the buildings.
     let gap = turned + TAU * (rng.range(0.0, 1.0) + 0.5) / count as f32;
     let toward = [gap.cos(), gap.sin()];
-    let garden = rect(add(yard, mul(toward, 0.115)), turn(toward), rng.range(0.022, 0.032), rng.range(0.014, 0.02));
+    let garden =
+        rect(add(yard, mul(toward, 0.115 * s)), turn(toward), rng.range(0.022, 0.032) * s, rng.range(0.014, 0.02) * s);
     if fits(&garden) {
         let (kind, crop) =
             rng.pick(&[(SOWN, (0.31, 0.39, 0.2)), (VINES, (0.55, 0.46, 0.35)), (SOWN, (0.5, 0.41, 0.32))]);
@@ -4245,9 +4423,10 @@ fn farmstead(out: &mut Geometry, soil: &mut Geometry, yard: P2, rng: &mut Rng, f
     }
     // A tree by the yard, across it from the garden: no farm without one.
     let mut trees = rng.trees(0xfa12);
-    let tree_at = add(yard, mul([-toward[0], -toward[1]], trees.range(0.06, 0.08)));
+    let tree_at = add(yard, mul([-toward[0], -toward[1]], trees.range(0.06, 0.08) * s));
     if fits(&[tree_at]) {
-        out.tree(tree_at, trees.range(0.7, 0.95), trees.pick(&[TREE_WALNUT, TREE_OAK, TREE_CYPRESS]), trees.unit());
+        let size = trees.range(0.7, 0.95) * if s < 1.0 { TREE_FINE } else { 1.0 };
+        out.tree(tree_at, size, trees.pick(&[TREE_WALNUT, TREE_OAK, TREE_CYPRESS]), trees.unit());
     }
 }
 
@@ -4413,6 +4592,11 @@ fn haven_of(ground: &Ground, frame: &Frame, site: &Site, half: f32) -> (Haven, f
 }
 
 /// Builds the port city at `site`; `None` if its seat is not by the water.
+/// How many houses the last inland town built on this thread stood within its walls.
+pub fn houses_built() -> u32 {
+    inland::HOUSES.with(|h| h.get())
+}
+
 pub fn city(ground: &Ground, site: &Site) -> Option<City> {
     if site.special == VENICE {
         return Some(venice::venice(ground, site));
@@ -5223,7 +5407,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
     let mut streams: Vec<Vec<(P2, f32)>> = Vec::new();
     let mut village_claims: Vec<Vec<P2>> = Vec::new();
     for (v, way) in villages.iter().zip(&heading) {
-        village_claims.extend(village(&mut standing, &mut soil, &mut ways, ground, land, *v, *way, style, &mut rng));
+        village_claims.extend(village(&mut standing, &mut soil, &mut ways, ground, land, *v, *way, (style, 1.0), &mut rng));
     }
     {
         let at_villages: Vec<(P2, P2, P2)> =
@@ -5734,7 +5918,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
                     let line = Line::new(vec![a, b]);
                     let hand = if dot(turn(unit(sub(b, a))), sub(middle(&place), a)) > 0.0 { -1.0 } else { 1.0 };
                     let street =
-                        Street { hand, from: 0.0, to: line.length(), setback: 0.012, plot: 0.12, lanes: false };
+                        Street { hand, from: 0.0, to: line.length(), setback: 0.012, plot: 0.12, lanes: false, fine: 1.0 };
                     frontage(&mut standing, &mut soil, &mut taken, &mut rng, &line, street, &|_| 0.98, &fits);
                 }
                 break;
@@ -5812,7 +5996,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
         let main_streets: Vec<(usize, Street)> = (0..mains.len())
             .flat_map(|k| {
                 let to = mains[k].0.length().min(0.9 + 2.8 * growth);
-                [-1.0, 1.0].map(|hand| (k, Street { hand, from: 0.07, to, setback: 0.048, plot: 0.3, lanes: true }))
+                [-1.0, 1.0].map(|hand| (k, Street { hand, from: 0.07, to, setback: 0.048, plot: 0.3, lanes: true, fine: 1.0 }))
             })
             .collect();
         for (k, street) in &main_streets {
@@ -5836,7 +6020,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
             ways.lay(ground, &natural(&lane.points, 0.01), CARRAIA);
         }
         for (lane, hand, dense) in &behind {
-            let street = Street { hand: *hand, from: 0.0, to: lane.length(), setback: 0.03, plot: 0.22, lanes: true };
+            let street = Street { hand: *hand, from: 0.0, to: lane.length(), setback: 0.03, plot: 0.22, lanes: true, fine: 1.0 };
             for cut in frontage(&mut standing, &mut soil, &mut taken, &mut rng, lane, street, dense.as_ref(), &fits) {
                 ways.lay(ground, &cut, SENTIERO);
             }
@@ -5845,7 +6029,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
         for road in &lesser {
             for hand in [-1.0, 1.0] {
                 let street =
-                    Street { hand, from: 0.07, to: road.length().min(1.3), setback: 0.04, plot: 0.22, lanes: false };
+                    Street { hand, from: 0.07, to: road.length().min(1.3), setback: 0.04, plot: 0.22, lanes: false, fine: 1.0 };
                 let dense =
                     |a: f32| (0.75 + 0.1 * growth) * (1.0 - smoothstep(0.15 + 0.15 * growth, 0.5 + 0.6 * growth, a));
                 frontage(&mut standing, &mut soil, &mut taken, &mut rng, road, street, &dense, &fits);
@@ -5955,7 +6139,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
             outskirts(
                 (&mut standing, &mut soil, &mut taken, &mut rng),
                 (&mut ways, ground),
-                tries,
+                (tries, 1.0),
                 &pick,
                 &chance,
                 &road_at,
@@ -6513,6 +6697,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
             taken: Some(&taken),
             villages: &villages,
             streams: &streams,
+            fine: 1.0,
         };
         for track in country::lay(&country, &ways.list, &mut fields, &mut standing) {
             ways.lay_as_is(track.line, track.rank);
@@ -6741,23 +6926,47 @@ fn cascina(out: &mut Geometry, soil: &mut Geometry, at: P2, way: P2, back: P2, r
 /// A town built: onto the map, at the size it is drawn. Each thing that stands stands on the highest ground under it
 /// (its foot moved there; city.gdshader carries its walls down to the ground under its lower corners, so nothing is
 /// buried in a hillside).
-fn finish(ground: &Ground, mut standing: Geometry, mut soil: Geometry, mut roads: Geometry) -> City {
-    let mut highest: HashMap<(u32, u32), (f32, P2)> = HashMap::new();
-    for (p, foot) in standing.positions.iter().zip(&standing.feet) {
-        if p[1] == 0.0 {
-            let metres = ground.raised([p[0], p[2]]);
-            let top = highest.entry((foot[0].to_bits(), foot[1].to_bits())).or_insert((f32::MIN, [foot[0], foot[1]]));
-            if metres > top.0 {
-                *top = (metres, [p[0], p[2]]);
+fn finish(ground: &Ground, standing: Geometry, soil: Geometry, roads: Geometry) -> City {
+    finish_all(ground, (standing, Geometry::default(), Geometry::default()), soil, roads)
+}
+
+/// The same, with what stands near and far (`City::near`, `City::far`).
+fn finish_all(
+    ground: &Ground,
+    (mut standing, mut near, mut far): (Geometry, Geometry, Geometry),
+    mut soil: Geometry,
+    mut roads: Geometry,
+) -> City {
+    for stands in [&mut standing, &mut near, &mut far] {
+        let mut highest: HashMap<(u32, u32), (f32, P2)> = HashMap::new();
+        for (p, foot) in stands.positions.iter().zip(&stands.feet) {
+            if p[1] == 0.0 {
+                let metres = ground.raised([p[0], p[2]]);
+                let top =
+                    highest.entry((foot[0].to_bits(), foot[1].to_bits())).or_insert((f32::MIN, [foot[0], foot[1]]));
+                if metres > top.0 {
+                    *top = (metres, [p[0], p[2]]);
+                }
             }
         }
-    }
-    for foot in &mut standing.feet {
-        if let Some((_, at)) = highest.get(&(foot[0].to_bits(), foot[1].to_bits())) {
-            (foot[0], foot[1]) = (at[0], at[1]);
+        for foot in &mut stands.feet {
+            if let Some((_, at)) = highest.get(&(foot[0].to_bits(), foot[1].to_bits())) {
+                (foot[0], foot[1]) = (at[0], at[1]);
+            }
+        }
+        for foot in &mut stands.feet {
+            let at = ground.real([foot[0], foot[1]]);
+            (foot[0], foot[1], foot[2]) = (at[0], at[1], foot[2] / ground.scale);
         }
     }
-    for p in standing.positions.iter_mut().chain(soil.positions.iter_mut()).chain(roads.positions.iter_mut()) {
+    for p in standing
+        .positions
+        .iter_mut()
+        .chain(near.positions.iter_mut())
+        .chain(far.positions.iter_mut())
+        .chain(soil.positions.iter_mut())
+        .chain(roads.positions.iter_mut())
+    {
         let at = ground.real([p[0], p[2]]);
         *p = [at[0], p[1] * ground.scale, at[1]];
     }
@@ -6765,12 +6974,10 @@ fn finish(ground: &Ground, mut standing: Geometry, mut soil: Geometry, mut roads
     for uv in &mut roads.uvs {
         uv[0] *= ground.scale;
     }
-    for foot in &mut standing.feet {
-        let at = ground.real([foot[0], foot[1]]);
-        (foot[0], foot[1], foot[2]) = (at[0], at[1], foot[2] / ground.scale);
-    }
     // Its trees on the map, none in the water.
     let mut trees: Vec<Tree> = std::mem::take(&mut standing.trees);
+    trees.append(&mut near.trees);
+    far.trees.clear();
     trees.append(&mut soil.trees);
     trees.append(&mut roads.trees);
     let trees = trees
@@ -6778,7 +6985,7 @@ fn finish(ground: &Ground, mut standing: Geometry, mut soil: Geometry, mut roads
         .filter(|t| ground.shore(t.at) > 0.02 && !ground.river(t.at))
         .map(|t| Tree { at: ground.real(t.at), size: t.size * TREE_SIZE * ground.scale, ..t })
         .collect();
-    City { standing, ground: soil, trees, roads }
+    City { standing, near, far, ground: soil, trees, roads }
 }
 
 fn rgb_of(c: (f32, f32, f32)) -> Rgb {
@@ -7399,6 +7606,13 @@ mod tests {
         for &k in &plaster {
             assert!((g.feet[k][0] - x).abs() > half, "a house at {:?} is in the river", g.feet[k]);
         }
+        // Its houses within its walls (drawn up close, and as their runs from afar) too.
+        for h in [&built.near, &built.far] {
+            assert!(!h.positions.is_empty(), "no houses within the walls");
+            for k in (0..h.feet.len()).filter(|&k| h.colors[k][3] == PLASTER) {
+                assert!((h.feet[k][0] - x).abs() > half, "a house at {:?} is in the river", h.feet[k]);
+            }
+        }
         let across = plaster.iter().filter(|&&k| g.feet[k][0] > x + half && g.feet[k][0] < x + 1.5).count();
         assert!(across > 200, "{across} plaster vertices across the river");
         // Both banks built up alike, one town (the user, 20 November: "Since both sides are the same city, they
@@ -7406,10 +7620,10 @@ mod tests {
         let near = plaster.iter().filter(|&&k| g.feet[k][0] < x - half && g.feet[k][0] > x - 1.5).count();
         assert!(across * 2 > near, "{across} plaster vertices across the river, {near} on the near bank");
         // One circuit of walls round both banks: it goes over the river on its arches (their piers' tops a little
-        // over their spring), at both ends, with its water gate's portcullis over the channel.
-        let spring = inland::SPRING;
+        // over their spring), at both ends, with its water gate's portcullis over the channel (drawn WALLED_HIGH as high).
+        let spring = inland::SPRING * WALLED_HIGH;
         let arches: Vec<usize> = (0..g.positions.len())
-            .filter(|&k| stone(k, spring + 0.015) && (g.positions[k][0] - x).abs() < half)
+            .filter(|&k| stone(k, spring + 0.015 * WALLED_HIGH) && (g.positions[k][0] - x).abs() < half)
             .collect();
         assert!(!arches.is_empty(), "the walls stop at the river instead of going over it");
         let ends = arches.iter().map(|&k| g.positions[k][2]);
@@ -7417,7 +7631,7 @@ mod tests {
         assert!(last - first > 1.0, "the walls go over the river at one end only ({first} to {last})");
         let portcullis = (0..g.positions.len()).any(|k| {
             let y = g.positions[k][1];
-            g.colors[k][3] == PLAIN && (g.positions[k][0] - x).abs() < half && y > spring && y < spring + 0.09
+            g.colors[k][3] == PLAIN && (g.positions[k][0] - x).abs() < half && y > spring && y < spring + 0.09 * WALLED_HIGH
         });
         assert!(portcullis, "no water gate where the walls go over the river");
     }

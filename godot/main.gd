@@ -1036,6 +1036,11 @@ func _bench(dir: String, views_only: bool) -> void:
 	if args.has("--only"):
 		only = args[args.find("--only") + 1].split(",")
 		views = views.filter(func(v: Array) -> bool: return v[0] in only)
+	# --measure: in the terrain mode, how long the towns in each view take to stand, then the GPU's time there.
+	if args.has("--measure"):
+		await _measure(views)
+		get_tree().quit()
+		return
 	for m in WorldMap.Mode.values():
 		_set_mode(m)
 		var prefix: String = WorldMap.Mode.keys()[m].to_lower() + "-"
@@ -1248,6 +1253,30 @@ func _gpu_by_mode() -> void:
 		print("BENCH %s, terrain mode: GPU median %.2f ms, p25 %.2f" % [view[0], samples[samples.size() / 2], samples[samples.size() / 4]])
 	cam.yaw = 0.0
 	cam.near_pitch = MapCamera.NEAR_PITCH
+
+
+## The terrain mode's cost at each of `views`: the time its towns take to stand (from the camera's arrival), and the
+## GPU's median and quartile over 300 frames, uncapped.
+func _measure(views: Array) -> void:
+	var rid := get_viewport().get_viewport_rid()
+	Engine.max_fps = 0
+	_set_mode(WorldMap.Mode.TERRAIN)
+	for view in views:
+		cam.yaw = deg_to_rad(view[3]) if view.size() > 3 else 0.0
+		cam.near_pitch = view[4] if view.size() > 4 else MapCamera.NEAR_PITCH
+		var start := Time.get_ticks_msec()
+		cam.look_at_map(view[1], view[2])
+		await _towns_built()
+		var built := Time.get_ticks_msec() - start
+		for i in 60:
+			await get_tree().process_frame
+		var samples := PackedFloat32Array()
+		for i in 300:
+			await get_tree().process_frame
+			samples.append(RenderingServer.viewport_get_measured_render_time_gpu(rid))
+		samples.sort()
+		print("MEASURE %s · map loaded in %d ms · towns built in %d ms · GPU median %.2f ms, p25 %.2f, p90 %.2f" % [
+			view[0], load_ms, built, samples[samples.size() / 2], samples[samples.size() / 4], samples[samples.size() * 9 / 10]])
 
 
 func _shoot(dir: String, name: String) -> void:

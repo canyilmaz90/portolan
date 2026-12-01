@@ -69,6 +69,8 @@ pub(super) struct Country<'a> {
     pub villages: &'a [P2],
     /// Local brooks and canals drawn by the town, which fields keep off and border.
     pub streams: &'a [Vec<(P2, f32)>],
+    /// How fine its farmsteads are drawn (1, or an inland town's FINE): as its town's houses.
+    pub fine: f32,
 }
 
 /// The country about a town laid out (`plan`) and drawn: its fields, their margins and the rivers' banks onto
@@ -722,7 +724,7 @@ fn plan<'p, 'a>(c: &'p Country<'a>, ways: &[Way]) -> Plan<'p, 'a> {
     let built: Vec<bool> = match c.taken {
         Some(t) => {
             let index = |v: f32, from: f32| {
-                let x = ((v - from) / Taken::CELL).floor();
+                let x = ((v - from) / t.cell).floor();
                 (x >= 0.0 && (x as usize) < t.size).then_some(x as usize)
             };
             let columns: Vec<Option<usize>> = (0..land.n).map(|i| index(land.point(i)[0], t.low[0])).collect();
@@ -1114,13 +1116,14 @@ impl Plan<'_, '_> {
                 let grade = self.grade.sample(on);
                 let great = self.plain && grade < TERRACED && rng.chance(0.7);
                 let (wide, depth) = if great { (0.34, 0.26) } else { (0.24, 0.2) };
+                let (wide, depth, s) = (wide * self.c.fine, depth * self.c.fine, self.c.fine);
                 // Square to the lane, turned a little.
                 let turned = rng.range(-0.06, 0.06);
                 let (way, back) = (rotate(along, turned), rotate(back, turned));
                 let front = add(on, mul(back, half + VERGE + set));
                 let at = sub(front, mul(way, wide / 2.0));
-                let corner = sub(at, add(mul(way, 0.05), mul(back, 0.03)));
-                let foot = framed(corner, way, back, (0.0, wide + 0.1), (0.0, depth + 0.07));
+                let corner = sub(at, add(mul(way, 0.05 * s), mul(back, 0.03 * s)));
+                let foot = framed(corner, way, back, (0.0, wide + 0.1 * s), (0.0, depth + 0.07 * s));
                 let yard = add(at, add(mul(way, wide / 2.0), mul(back, depth / 2.0)));
                 let level = self.grade.sample(yard) < 650.0;
                 let farmed = self.farmed.sample(yard);
@@ -2454,11 +2457,14 @@ fn draw(c: &Country, plan: &Plan, fields: &mut Geometry, standing: &mut Geometry
     }
     for f in &plan.farms {
         let mut rng = Rng(mix(f.seed ^ c.seed));
-        if f.great {
-            cascina(standing, fields, f.at, f.way, f.back, &mut rng);
-        } else {
-            podere(standing, fields, f.at, f.way, f.back, &mut rng, &|p| plan.clearance(p) > 0.03);
-        }
+        // Built at the town's own measure, drawn as fine as its houses.
+        scaled(standing, fields, f.at, c.fine, |standing, fields| {
+            if f.great {
+                cascina(standing, fields, f.at, f.way, f.back, &mut rng);
+            } else {
+                podere(standing, fields, f.at, f.way, f.back, &mut rng, &|p| plan.clearance(p) > 0.03);
+            }
+        });
     }
     for t in &plan.trees {
         standing.tree(t.at, t.size, t.kind, t.tone);
@@ -2694,6 +2700,7 @@ mod tests {
             taken: Some(&taken),
             villages: &villages,
             streams: &[],
+            fine: 1.0,
         };
         f(&country, &ways(), &scene)
     }
@@ -3115,6 +3122,7 @@ mod tests {
                 taken: Some(&taken),
                 villages: &[],
                 streams: &[],
+                fine: 1.0,
             };
             let started = std::time::Instant::now();
             let (mut fields, mut standing) = (Geometry::default(), Geometry::default());

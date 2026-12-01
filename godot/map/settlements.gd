@@ -71,6 +71,9 @@ const TOWNS_KEPT := 40
 ## further off they are specks, and drawing every town in view at once costs the GPU too dear. (The user, 19
 ## November: "we load the cities too close to the ground ... show the cities from a little more zoom out".)
 const TOWN_SEEN_TO := 70.0
+## How far from the camera an inland town's houses are drawn each its own (crates/mapmesh's City::near); beyond, each
+## run of them wall to wall as one long house (City::far), far fewer faces to draw where a house is a few pixels.
+const HOUSES_SEEN_TO := 7.0
 const GROUND_SEEN_TO := 60.0
 const SHADOWS_SEEN_TO := 8.0
 ## How often (seconds) the sim's walls are asked again, so a town whose walls changed is built anew.
@@ -382,10 +385,24 @@ func _process(delta: float) -> void:
 				add_child(node)
 				_towns[i] = {"walls": done.walls, "node": node}
 				if done.kind == "town":
-					var standing := _add_mesh(done.standing, city_materials[0], node, TOWN_SEEN_TO, done.style)
+					var standing := _add_mesh(done.standing, city_materials[0], node, float(OS.get_environment("P58_TOWN_TO")) if OS.has_environment("P58_TOWN_TO") else TOWN_SEEN_TO, done.style)
 					if standing:
-						_shade(standing.mesh, node)
-						_keep_trees_off(standing, Forest.Mask.SOLID)
+						if not OS.has_environment("P58_NO_SHADE"):
+							_shade(standing.mesh, node)
+						if not OS.has_environment("P58_NO_MASK"):
+							_keep_trees_off(standing, Forest.Mask.SOLID)
+					var near := _add_mesh(done.near, city_materials[0], node, HOUSES_SEEN_TO, done.style)
+					if near:
+						if not OS.has_environment("P58_NO_SHADE"):
+							_shade(near.mesh, node)
+					var far := _add_mesh(done.far, city_materials[0], node, TOWN_SEEN_TO, done.style)
+					if far:
+						far.visibility_range_begin = HOUSES_SEEN_TO
+						far.visibility_range_begin_margin = 0.5
+						if near:
+							near.visibility_range_end_margin = 0.5
+						# The trees keep off the houses as their runs cover them.
+						_keep_trees_off(far, Forest.Mask.SOLID)
 					_keep_trees_off(_add_mesh(done.ground, city_materials[2], node, GROUND_SEEN_TO, done.style), Forest.Mask.GROUND)
 					_keep_trees_off(_add_mesh(done.roads, city_materials[3], node, GROUND_SEEN_TO, done.style), Forest.Mask.WAYS)
 					if forest:
