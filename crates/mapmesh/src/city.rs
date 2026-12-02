@@ -1024,8 +1024,25 @@ impl Geometry {
         high: f32,
         color: Rgb,
         material: f32,
+        pattern: (f32, f32, f32),
+        dusk: f32,
+    ) {
+        self.walls_but(foot, outline, (low, high), color, material, pattern, dusk, &[]);
+    }
+
+    /// The same, but for the sides `hidden` says (by their first corner): each hidden behind a neighbour as tall
+    /// that stands wall to wall with it.
+    #[allow(clippy::too_many_arguments)]
+    fn walls_but(
+        &mut self,
+        foot: P2,
+        outline: &[P2],
+        (low, high): (f32, f32),
+        color: Rgb,
+        material: f32,
         (bay, storey, v0): (f32, f32, f32),
         dusk: f32,
+        hidden: &[bool],
     ) {
         let center = middle(outline);
         let mut along = 0.0;
@@ -1035,6 +1052,10 @@ impl Geometry {
             let out = sub(lerp(a, b, 0.5), center);
             let run = length(sub(b, a)) / bay;
             let (v_low, v_high) = (v0, v0 + (high - low) / storey);
+            if hidden.get(k).copied().unwrap_or(false) {
+                along += run.ceil();
+                continue;
+            }
             self.face(
                 &[up(a, low), up(b, low), up(b, high), up(a, high)],
                 &[[along, v_low], [along + run, v_low], [along + run, v_high], [along, v_high]],
@@ -1177,8 +1198,24 @@ impl Geometry {
         tiles: Rgb,
         hipped: bool,
     ) {
+        self.hall_but(outline, height, color, material, storey, tiles, hipped, [false; 4]);
+    }
+
+    /// The same, its sides `hidden` says (by their first corner) left out: behind a neighbour as tall.
+    #[allow(clippy::too_many_arguments)]
+    pub(crate) fn hall_but(
+        &mut self,
+        outline: &[P2; 4],
+        height: f32,
+        color: Rgb,
+        material: f32,
+        storey: f32,
+        tiles: Rgb,
+        hipped: bool,
+        hidden: [bool; 4],
+    ) {
         let foot = middle(outline);
-        self.walls(foot, outline, 0.0, height, color, material, (BAY, storey, 0.0), 0.62);
+        self.walls_but(foot, outline, (0.0, height), color, material, (BAY, storey, 0.0), 0.62, &hidden);
         let rise = (0.3 * length(sub(outline[3], outline[0]))).min(0.085);
         self.roof(foot, outline, height, rise, tiles, shade(color, 0.95), hipped);
     }
@@ -1702,10 +1739,25 @@ impl Taken {
         let cell = self.cell;
         let first = |v: f32, o: f32| ((v - o) / cell).floor() as i64;
         let (mut cells, mut on) = (Vec::new(), true);
+        let mut crossings: Vec<f32> = Vec::new();
         for j in first(low[1], self.low[1])..=first(high[1], self.low[1]) {
+            // Row by row, where its sides cross the row's middle (as `within` reckons them): a cell is in it where an
+            // odd number of crossings lie past its middle.
+            let y = self.low[1] + (j as f32 + 0.5) * cell;
+            crossings.clear();
+            for k in 0..shape.len() {
+                let (a, b) = (shape[k], shape[(k + 1) % shape.len()]);
+                if (a[1] > y) != (b[1] > y) {
+                    crossings.push(a[0] + (y - a[1]) / (b[1] - a[1]) * (b[0] - a[0]));
+                }
+            }
+            if crossings.is_empty() {
+                continue;
+            }
+            crossings.sort_by(f32::total_cmp);
             for i in first(low[0], self.low[0])..=first(high[0], self.low[0]) {
-                let c = [self.low[0] + (i as f32 + 0.5) * cell, self.low[1] + (j as f32 + 0.5) * cell];
-                if within(shape, c) {
+                let c = [self.low[0] + (i as f32 + 0.5) * cell, y];
+                if (crossings.len() - crossings.partition_point(|x| *x <= c[0])) % 2 == 1 {
                     match self.index(c) {
                         Some(k) => cells.push(k),
                         None => on = false,
@@ -1728,12 +1780,21 @@ impl Taken {
     }
 
     /// A road's or a lane's way, `wide` each side of its middle.
+    /// In short pieces, so that a long slanting stretch does not look over every cell of its box on a fine grid.
     fn claim_line(&mut self, line: &[P2], wide: f32) {
+        let step = (4.0 * wide).max(8.0 * self.cell);
         for pair in line.windows(2) {
             let way = unit(sub(pair[1], pair[0]));
             let (side, ahead) = (mul(turn(way), wide), mul(way, wide));
-            let (a, b) = (sub(pair[0], ahead), add(pair[1], ahead));
-            self.claim(&[sub(a, side), sub(b, side), add(b, side), add(a, side)]);
+            let pieces = (length(sub(pair[1], pair[0])) / step).ceil().max(1.0) as usize;
+            for k in 0..pieces {
+                let (p, q) = (
+                    lerp(pair[0], pair[1], k as f32 / pieces as f32),
+                    lerp(pair[0], pair[1], (k + 1) as f32 / pieces as f32),
+                );
+                let (a, b) = (sub(p, ahead), add(q, ahead));
+                self.claim(&[sub(a, side), sub(b, side), add(b, side), add(a, side)]);
+            }
         }
     }
 
@@ -4605,15 +4666,12 @@ fn haven_of(ground: &Ground, frame: &Frame, site: &Site, half: f32) -> (Haven, f
     (haven, hand)
 }
 
-/// Builds the port city at `site`; `None` if its seat is not by the water.
 /// How many houses the last inland town built on this thread stood within its walls.
-pub fn town_laps() -> String { // P58-LAP
-    inland::LAPS.with(|l| l.borrow().1.iter().map(|(n, t)| format!("{n} {t}")).collect::<Vec<_>>().join(", ")) // P58-LAP
-} // P58-LAP
 pub fn houses_built() -> u32 {
     inland::HOUSES.with(|h| h.get())
 }
 
+/// Builds the port city at `site`; `None` if its seat is not by the water.
 pub fn city(ground: &Ground, site: &Site) -> Option<City> {
     if site.special == VENICE {
         return Some(venice::venice(ground, site));
@@ -7431,11 +7489,16 @@ mod tests {
         assert!(g.indices.len() > 10_000, "{} indices", g.indices.len());
         assert_eq!(g.positions.len(), g.feet.len());
         // Plaster stands on the land, behind the waterfront; sails are on the water.
-        let plaster = (0..g.feet.len()).filter(|&k| g.colors[k][3] == PLASTER);
-        assert!(plaster.clone().count() > 2000);
-        for k in plaster {
-            assert!(g.feet[k][1] < 40.0 - WATERFRONT + 0.05, "a house at {:?} is in the water", g.feet[k]);
+        // (A smaller port's houses within its walls are drawn as an inland town's: `near`.)
+        let mut houses = 0;
+        for h in [g, &built.near] {
+            let plaster = (0..h.feet.len()).filter(|&k| h.colors[k][3] == PLASTER);
+            houses += plaster.clone().count();
+            for k in plaster {
+                assert!(h.feet[k][1] < 40.0 - WATERFRONT + 0.05, "a house at {:?} is in the water", h.feet[k]);
+            }
         }
+        assert!(houses > 2000, "{houses} plaster vertices");
         assert!((0..g.feet.len()).any(|k| g.feet[k][1] > 40.5), "no ship rides in the roadstead");
         assert!(!built.ground.indices.is_empty());
         // The same city again.
@@ -7633,13 +7696,15 @@ mod tests {
         let g = &built.standing;
         // Its bridges: piers in the stream (stone, from below the water to 0.03), decks (stone, their top at 0.04)
         // out past both its banks and no further than a short way onto the land.
+        // (An inland town's bridges drawn BRIDGES high.)
+        let high = inland::BRIDGES.1;
         let stone = |k: usize, y: f32| g.colors[k][3] == STONE && (g.positions[k][1] - y).abs() < 1e-4;
-        let piers = (0..g.positions.len()).filter(|&k| stone(k, 0.03) && (g.positions[k][0] - x).abs() < half);
+        let piers = (0..g.positions.len()).filter(|&k| stone(k, 0.03 * high) && (g.positions[k][0] - x).abs() < half);
         assert!(piers.count() > 0, "no bridge stands in the river");
         let ashore = |side: f32| {
             (0..g.positions.len()).any(|k| {
                 let off = (g.positions[k][0] - x) * side;
-                stone(k, 0.04) && off > 1.5 * half && off < 0.4
+                stone(k, 0.04 * high) && off > 1.5 * half && off < 0.4
             })
         };
         assert!(ashore(1.0) && ashore(-1.0), "a bridge stops short of a bank");

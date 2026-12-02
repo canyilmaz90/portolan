@@ -1681,12 +1681,11 @@ impl TownWork {
                     .as_ref()
                     .map_or((0, 0, 0, 0), |c| (tris(&c.standing), tris(&c.near), tris(&c.far), tris(&c.ground)));
                 println!(
-                    "TOWN {k} pop {} built in {} ms: {} houses in its walls, {standing} triangles standing, {near} near, {far} far, {soil} on the ground, {} trees; {}",
+                    "TOWN {k} pop {} built in {} ms: {} houses in its walls, {standing} triangles standing, {near} near, {far} far, {soil} on the ground, {} trees",
                     site.pop,
                     started.elapsed().as_millis(),
                     portolan_mapmesh::houses_built(),
-                    city.as_ref().map_or(0, |c| c.trees.len()),
-                    portolan_mapmesh::town_laps()
+                    city.as_ref().map_or(0, |c| c.trees.len())
                 );
             }
             if let Some(flat) = city.as_ref().and_then(|city| portolan_mapmesh::town_flat(&ground, city)) {

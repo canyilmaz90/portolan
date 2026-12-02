@@ -25,6 +25,10 @@ uniform float unit = 1.7;
 // Aurelian walls are brick-faced), 5 the south's rough yellow tuff, its houses whitewashed, 6 Venice's Istrian stone,
 // its houses' plaster over brick.
 instance uniform int style = 1;
+// Closed solids only, their faces turned outward (an inland town's houses, crates/mapmesh's City::near and ::far): a
+// face turned from the camera is left out before it is drawn (the mesh is drawn from both sides for what is not
+// closed, a sail, an awning).
+instance uniform float closed = 0.0;
 
 // The layer (as settlements.gd's SURFACES count them) of the town's walls' stone.
 float stone_layer() {
@@ -76,6 +80,15 @@ void vertex() {
 	made_of = COLOR.a;
 	hide_flat = (CUSTOM0.w > 1.5 || CUSTOM0.w < -0.5) ? 1.0 : 0.0;
 	one_by_one = abs(CUSTOM0.w - 0.25) < 0.1 ? 1.0 : 0.0;
+	// Godot takes POSITION as written once a shader writes it anywhere: written for every vertex.
+	POSITION = PROJECTION_MATRIX * (MODELVIEW_MATRIX * vec4(VERTEX, 1.0));
+	// A flat face's normal is its every corner's, and how far the camera stands before its plane is the same at every
+	// corner: all its corners agree whether it is turned from the camera. A face seen nearly edge on (within a
+	// hundredth of a map pixel of its plane: past the float's error, and the heights' `fade`) is kept, so no corner
+	// of it is left behind alone.
+	if (closed > 0.5 && dot(NORMAL, INV_VIEW_MATRIX[3].xyz) - dot(NORMAL, VERTEX) < -0.01) {
+		POSITION = vec4(2.0, 2.0, 2.0, 1.0);
+	}
 }
 
 // The normal `n` turned by a surface's own (`grain`, in the surface's frame, which runs with `uv`).

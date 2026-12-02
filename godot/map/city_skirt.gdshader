@@ -33,6 +33,8 @@ void vertex() {
 	map_xz = VERTEX.xz;
 	made_of = COLOR.a;
 	hide_flat = (CUSTOM0.w > 1.5 || CUSTOM0.w < -0.5) ? 1.0 : 0.0;
+	// Godot takes POSITION as written once a shader writes it anywhere: written for every vertex.
+	POSITION = PROJECTION_MATRIX * (MODELVIEW_MATRIX * vec4(VERTEX, 1.0));
 	if (!wall) {
 		// Outside the view: a face of these is not drawn at all.
 		POSITION = vec4(2.0, 2.0, 2.0, 1.0);

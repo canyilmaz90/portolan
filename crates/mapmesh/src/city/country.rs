@@ -720,20 +720,24 @@ fn plan<'p, 'a>(c: &'p Country<'a>, ways: &[Way]) -> Plan<'p, 'a> {
         g
     };
     let mut land = Grid::new(low, high, CELL, OPEN);
-    // What the town built, read off its own grid row by row.
+    // What the town built, read off its own grid row by row: a cell of the land's is built where any of the town's
+    // finer cells under it is (its grid may be finer than the land's: an inland town's, for its finer houses).
     let built: Vec<bool> = match c.taken {
         Some(t) => {
-            let index = |v: f32, from: f32| {
-                let x = ((v - from) / t.cell).floor();
-                (x >= 0.0 && (x as usize) < t.size).then_some(x as usize)
+            let span = |v: f32, from: f32| -> Option<(usize, usize)> {
+                let a = ((v - 0.5 * CELL - from) / t.cell).round().max(0.0) as usize;
+                let b = (((v + 0.5 * CELL - from) / t.cell).round() as usize).min(t.size);
+                let mid = ((v - from) / t.cell).floor();
+                (mid >= 0.0 && (mid as usize) < t.size).then_some((a.min(mid as usize), b.max(mid as usize + 1)))
             };
-            let columns: Vec<Option<usize>> = (0..land.n).map(|i| index(land.point(i)[0], t.low[0])).collect();
+            let columns: Vec<Option<(usize, usize)>> = (0..land.n).map(|i| span(land.point(i)[0], t.low[0])).collect();
             let mut out = vec![true; land.data.len()];
             for j in 0..land.m {
-                let Some(row) = index(land.point(j * land.n)[1], t.low[1]) else { continue };
+                let Some((y0, y1)) = span(land.point(j * land.n)[1], t.low[1]) else { continue };
                 for (i, column) in columns.iter().enumerate() {
-                    if let Some(x) = column {
-                        out[j * land.n + i] = t.cells[row * t.size + x];
+                    if let Some((x0, x1)) = column {
+                        out[j * land.n + i] =
+                            (y0..y1).any(|y| t.cells[y * t.size + x0..y * t.size + x1].iter().any(|c| *c));
                     }
                 }
             }
