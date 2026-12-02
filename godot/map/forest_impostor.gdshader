@@ -44,7 +44,7 @@ const vec3 SUNLIGHT = vec3(1.0, 0.92, 0.78);
 const vec3 SKYLIGHT = vec3(0.42, 0.50, 0.64);
 const vec3 BOUNCE = vec3(0.28, 0.25, 0.19);
 // The atlas: 4 x 3 species, each 4 x 4 views.
-const vec2 SPECIES_SIZE = vec2(0.25, 1.0 / 3.0);
+const vec2 SPECIES_SIZE = vec2(0.25, 0.2);
 
 vec2 dir_to_hemi_oct(vec3 d) {
 	d.y = max(d.y, 0.08);
@@ -78,7 +78,8 @@ void vertex() {
 		v_snowy = 0.0;
 	} else {
 		v_bare_kind = deciduous(floor(t.species + 0.5)) ? 1.0 : 0.0;
-		v_season = vec4(season_foliage(), pow(clamp(season_leaf(), vec3(0.45), vec3(1.65)), vec3(1.8)));
+		float tree_lat = place_latitude(t.xz.y);
+		v_season = vec4(foliage_at(tree_lat), pow(clamp(leaf_at(tree_lat), vec3(0.45), vec3(1.65)), vec3(1.8)));
 		float size = t.size;
 		float gy = ground_height(t.xz, 0.0);
 		// Deep in the wood a tree stands a little lower, its bare trunk below its neighbours' crowns.
@@ -161,10 +162,13 @@ void fragment() {
 			col_w = mix(col_w, texture(trees_winter, uv_b), v_blend);
 		}
 		float bare_t = 1.0 - smoothstep(0.08, 0.72, foliage);
+		// Bare twigs seen from above are a warm brown-grey lace (beech's grey bark warmed by its buds and its last
+		// leaves, oak's brown), darker than their drawing, and the floor shows through them.
+		col_w.rgb *= vec3(0.84, 0.76, 0.66);
 		col_s = mix(col_s, col_w, bare_t);
 	}
 
-	float cutoff = (bare_kind && foliage < 0.25) ? 0.30 : 0.44;
+	float cutoff = (bare_kind && foliage < 0.25) ? 0.5 : 0.44;
 	if (col_s.a < cutoff) {
 		discard;
 	}
@@ -193,6 +197,16 @@ void fragment() {
 		albedo = mix(albedo, albedo * leaf_shift, is_leaf * smoothstep(0.05, 0.4, foliage));
 	}
 	albedo *= vec3(0.88 + 0.24 * v_tint, 0.90 + 0.20 * fract(v_tint * 3.71), 0.86 + 0.22 * fract(v_tint * 7.13));
+	// The rainforest's crowns are deep, cool greens from above (aerial photographs of Sri Lanka's and the Amazon's
+	// woods), darker than a temperate wood's, and each crown its own: many species side by side, some dark, some
+	// yellow-green, now and then one in a reddish flush of new leaves.
+	float sp_code = floor(v_species + 0.5);
+	if (sp_code == TROPICAL || sp_code == EMERGENT) {
+		float own = fract(v_tint * 5.3);
+		vec3 tone = mix(vec3(0.5, 0.62, 0.62), vec3(0.8, 0.86, 0.62), smoothstep(0.2, 0.9, own));
+		tone = mix(tone, vec3(0.86, 0.62, 0.5), step(0.93, fract(v_tint * 11.7)));
+		albedo *= tone;
+	}
 	// The woods' depth of colour, as the canopy's texture under them (terrain.gdshader), so near and far agree.
 	albedo = pow(albedo, vec3(1.12)) * 0.54;
 
@@ -210,7 +224,7 @@ void fragment() {
 		// Snow lies in clots on the tops of the boughs, white on the dark green, not as a grey veil over the whole
 		// crown; a bare tree's twigs hold little of it.
 		float snow_top = smoothstep(0.62, 0.86, n_world.y) * smoothstep(0.5, 0.8, crown_ao);
-		float s_mask = v_snowy * snow_top * (bare_kind ? 0.35 : 0.9);
+		float s_mask = v_snowy * snow_top * (bare_kind ? 0.12 : 0.9);
 		vec3 snow_lit = snow_color * (0.55 + 0.4 * ndl) * v_ground_light;
 		color = mix(color, snow_lit, s_mask);
 	}

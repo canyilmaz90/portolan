@@ -1038,6 +1038,18 @@ func _bench(dir: String, views_only: bool) -> void:
 		["forest-turned", map.project(11.40, 43.95), 4.0, 150.0, MapCamera.MIN_PITCH],
 		["alps-low", map.project(11.12, 46.1), 3.0, 60.0, MapCamera.MIN_PITCH],
 		["black-forest", map.project(8.2, 48.0), 4.0, 0.0, 45.0],
+		# The woods of other biomes (P-18 step 4): Anatolia's pine hills, the Russian taiga, Ceylon's hills, Malabar's
+		# Ghats, the Amazon's edge, the Yucatán, East Africa's savanna, Japan's mountains.
+		["anatolia-pines", map.project(28.4, 37.15), 4.0, 0.0, 45.0],
+		["taiga", map.project(46.0, 61.5), 4.0, 0.0, 45.0],
+		["ceylon", map.project(80.75, 7.25), 4.0, 0.0, 45.0],
+		["malabar", map.project(76.1, 11.6), 4.0, 0.0, 45.0],
+		["amazon", map.project(-60.2, -2.9), 4.0, 0.0, 45.0],
+		["yucatan", map.project(-89.6, 18.4), 4.0, 0.0, 45.0],
+		["savanna", map.project(34.8, -2.4), 4.0, 0.0, 45.0],
+		["japan", map.project(138.3, 35.9), 4.0, 0.0, 45.0],
+		["taiga-mid", map.project(46.0, 61.5), 20.0, 0.0, 50.0],
+		["ceylon-mid", map.project(80.75, 7.3), 20.0, 0.0, 50.0],
 	]
 	var bursa := 0
 	for c in map.counties.size():
@@ -1246,7 +1258,8 @@ func _gpu_by_mode() -> void:
 	# The woods up close, in the terrain mode (P-18): mid, close, low and tilted, turned, in the Alps and the Black Forest.
 	for view in [["forest-mid", map.project(11.30, 43.82), 10.5, 0.0, 46.0], ["forest-close", map.project(11.345, 43.840), 2.6, 25.0, 42.0],
 			["forest-tilt", map.project(11.345, 43.835), 1.5, -55.0, MapCamera.MIN_PITCH], ["forest-turned", map.project(11.40, 43.95), 4.0, 150.0, MapCamera.MIN_PITCH],
-			["alps-low", map.project(11.12, 46.1), 3.0, 60.0, MapCamera.MIN_PITCH], ["black-forest", map.project(8.2, 48.0), 4.0, 0.0, 45.0]]:
+			["alps-low", map.project(11.12, 46.1), 3.0, 60.0, MapCamera.MIN_PITCH], ["black-forest", map.project(8.2, 48.0), 4.0, 0.0, 45.0],
+			["taiga", map.project(46.0, 61.5), 4.0, 0.0, 45.0], ["ceylon", map.project(80.75, 7.25), 4.0, 0.0, 45.0]]:
 		cam.yaw = deg_to_rad(view[3])
 		cam.near_pitch = view[4]
 		cam.look_at_map(view[1], view[2])

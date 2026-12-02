@@ -14,6 +14,14 @@
 //   8 Scots / maritime pine (evergreen: bare bole, flat top)  9 Birch (deciduous: white stem, light airy crown)
 //   10 Walnut / field oak standing alone (deciduous: a broad dome on a short trunk)
 //   11 Shrub: hawthorn, blackthorn, hazel (deciduous: a low mound, no trunk)
+//   12 Larch (deciduous conifer: a light open cone, gold in autumn, bare in winter)
+//   13 Tropical broadleaf (evergreen: a broad irregular cauliflower crown of many greens)
+//   14 Tropical emergent (evergreen: a tall bare bole, a wide flat crown in a few masses, over the canopy)
+//   15 Acacia (evergreen here: a flat, wide, thin crown on a forked trunk: the savanna's)
+//   16 Baobab (a thick swollen trunk and a short sparse crown of stubby limbs)
+//   17 Palm (coconut or date: a clean stem and a star of long drooping fronds)
+//   18 Bamboo (a dense clump of tall arching culms, light green)
+//   19 Aleppo / black pine (evergreen: an irregular open crown in tiers, flattening with age)
 // Run: node scripts/forest/build_impostors.mjs
 
 import fs from "node:fs";
@@ -24,11 +32,11 @@ const CELL = 128;
 const GRID = 4; // 4x4 hemi-octahedral views per species
 const SP_SIZE = CELL * GRID; // 512
 const COLS = 4;
-const ROWS = 3;
+const ROWS = 5;
 const SPECIES = COLS * ROWS;
 const ATLAS_W = SP_SIZE * COLS; // 2048
-const ATLAS_H = SP_SIZE * ROWS; // 1536
-const EVERGREEN = new Set([2, 3, 4, 6, 8]);
+const ATLAS_H = SP_SIZE * ROWS; // 2560
+const EVERGREEN = new Set([2, 3, 4, 6, 8, 13, 14, 15, 16, 17, 18, 19]);
 // The normal atlas's alpha on bark (trunks and limbs), so the shader can tell them from foliage.
 const BARK = 0.05;
 const OUT_DIR = path.resolve(import.meta.dirname, "../../godot/map/art/forest");
@@ -414,6 +422,152 @@ function buildTree(species) {
       growLimb([0.0, -0.27, 0.0], norm([Math.cos(a), 0.42, Math.sin(a)]), 0.22, 0.03, 1, 2, barkOak, true, pal);
     }
     growLimb([0.0, -0.27, 0.0], [0, 1, 0], 0.18, 0.03, 1, 2, barkOak, true, pal);
+  } else if (species === 12) {
+    // Species 12: Larch — a narrow open cone of short horizontal branches, light green tufts.
+    const pal = [
+      [0.36, 0.48, 0.20],
+      [0.42, 0.53, 0.24],
+      [0.32, 0.44, 0.18],
+      [0.46, 0.56, 0.27],
+    ];
+    addBranch([0, -0.46, 0], [0, 0.40, 0], 0.036, 0.006, barkPine);
+    for (let t = 0; t < 12; t++) {
+      const frac = t / 11;
+      const y = -0.30 + frac * 0.68;
+      const reach = 0.24 * (1 - frac * 0.85) + 0.02;
+      for (let k = 0; k < 4; k++) {
+        const a = t * 1.7 + (k / 4) * Math.PI * 2 + (rng() - 0.5) * 0.5;
+        const end = [Math.cos(a) * reach, y - 0.02, Math.sin(a) * reach];
+        addBranch([0, y, 0], end, 0.010, 0.004, barkPine);
+        for (let u = 1; u <= 3; u++) {
+          const col = pal[Math.floor(rng() * pal.length)];
+          const v = 0.85 + 0.3 * rng();
+          leaves.push({ pos: [end[0] * u / 3, y - 0.02 * u / 3 + (rng() - 0.5) * 0.02, end[2] * u / 3], rad: 0.026 + 0.018 * rng(), color: [col[0] * v, col[1] * v, col[2] * v], seed: rng() * 100.0 });
+        }
+      }
+    }
+  } else if (species === 13) {
+    // Species 13: Tropical broadleaf — a broad irregular crown of rounded masses, each its own green.
+    const pals = [
+      [[0.20, 0.38, 0.14], [0.25, 0.43, 0.16]],
+      [[0.30, 0.46, 0.17], [0.35, 0.50, 0.20]],
+      [[0.16, 0.32, 0.13], [0.21, 0.36, 0.15]],
+    ];
+    addBranch([0, -0.46, 0], [0.01, -0.18, 0], 0.045, 0.036, barkOak);
+    for (let i = 0; i < 7; i++) {
+      const a = (i / 7) * Math.PI * 2 + rng() * 0.6;
+      const pal = pals[Math.floor(rng() * pals.length)];
+      growLimb([0.01, -0.18, 0], norm([Math.cos(a) * 0.9, 0.5 + 0.3 * rng(), Math.sin(a) * 0.9]), 0.2 + 0.06 * rng(), 0.024, 1, 2, barkOak, true, pal);
+    }
+  } else if (species === 14) {
+    // Species 14: A tropical emergent — a tall pale bole and a wide flat crown in a few masses.
+    const pal = [
+      [0.26, 0.42, 0.16],
+      [0.32, 0.47, 0.19],
+      [0.22, 0.38, 0.14],
+    ];
+    const bark = [0.55, 0.50, 0.42];
+    addBranch([0, -0.46, 0], [0.01, 0.08, 0], 0.034, 0.026, bark);
+    for (let i = 0; i < 5; i++) {
+      const a = (i / 5) * Math.PI * 2 + rng() * 0.5;
+      growLimb([0.01, 0.08, 0], norm([Math.cos(a), 0.3, Math.sin(a)]), 0.22, 0.018, 1, 2, bark, true, pal);
+    }
+    for (const lf of leaves) lf.pos[1] = Math.min(lf.pos[1], 0.3 + 0.06 * rng());
+  } else if (species === 15) {
+    // Species 15: Acacia (umbrella thorn) — a forked trunk under a wide, flat, thin crown.
+    const pal = [
+      [0.34, 0.42, 0.18],
+      [0.40, 0.46, 0.21],
+      [0.30, 0.38, 0.16],
+    ];
+    const bark = [0.34, 0.29, 0.24];
+    for (let k = 0; k < 3; k++) {
+      const a = k * 2.1 + rng() * 0.5;
+      const top = [Math.cos(a) * 0.14, 0.02 + 0.04 * rng(), Math.sin(a) * 0.14];
+      addBranch([0, -0.46, 0], [0, -0.2, 0], 0.026, 0.022, bark);
+      addBranch([0, -0.2, 0], top, 0.02, 0.012, bark);
+    }
+    for (let i = 0; i < 150; i++) {
+      const a = rng() * Math.PI * 2;
+      const r = 0.36 * Math.sqrt(rng());
+      const col = pal[Math.floor(rng() * pal.length)];
+      const v = 0.85 + 0.3 * rng();
+      leaves.push({ pos: [Math.cos(a) * r, 0.05 + 0.05 * rng() - 0.08 * r, Math.sin(a) * r], rad: 0.04 + 0.02 * rng(), color: [col[0] * v, col[1] * v, col[2] * v], seed: rng() * 100.0 });
+    }
+  } else if (species === 16) {
+    // Species 16: Baobab — a thick swollen trunk and a short sparse crown of stubby limbs.
+    const pal = [
+      [0.32, 0.42, 0.18],
+      [0.38, 0.46, 0.21],
+    ];
+    const bark = [0.52, 0.45, 0.38];
+    addBranch([0, -0.46, 0], [0, -0.05, 0], 0.11, 0.08, bark);
+    for (let i = 0; i < 7; i++) {
+      const a = (i / 7) * Math.PI * 2 + rng() * 0.6;
+      growLimb([0, -0.05, 0], norm([Math.cos(a), 0.6, Math.sin(a)]), 0.14, 0.03, 1, 2, bark, true, pal);
+    }
+    for (const lf of leaves) lf.rad *= 0.8;
+  } else if (species === 17) {
+    // Species 17: A palm — a clean slightly leaning stem and a star of long drooping fronds.
+    const pal = [
+      [0.30, 0.44, 0.17],
+      [0.36, 0.48, 0.20],
+      [0.26, 0.40, 0.15],
+    ];
+    const bark = [0.45, 0.40, 0.33];
+    const top = [0.05, 0.22, 0.02];
+    addBranch([0, -0.46, 0], top, 0.022, 0.018, bark);
+    for (let k = 0; k < 14; k++) {
+      const a = (k / 14) * Math.PI * 2 + rng() * 0.3;
+      const reach = 0.26 + 0.06 * rng();
+      for (let u = 1; u <= 9; u++) {
+        const t = u / 9;
+        const col = pal[Math.floor(rng() * pal.length)];
+        leaves.push({ pos: [top[0] + Math.cos(a) * reach * t, top[1] + 0.06 * t - 0.2 * t * t, top[2] + Math.sin(a) * reach * t], rad: 0.04 * (1.1 - 0.5 * t), color: col, seed: rng() * 100.0 });
+      }
+    }
+  } else if (species === 18) {
+    // Species 18: Bamboo — a dense clump of tall arching culms in light feathery green.
+    const pal = [
+      [0.42, 0.54, 0.22],
+      [0.48, 0.58, 0.26],
+      [0.38, 0.50, 0.20],
+    ];
+    const bark = [0.50, 0.55, 0.30];
+    for (let k = 0; k < 16; k++) {
+      const a = rng() * Math.PI * 2;
+      const r = 0.06 * rng();
+      const lean = 0.15 + 0.35 * rng();
+      const base = [Math.cos(a) * r, -0.46, Math.sin(a) * r];
+      const end = [base[0] + Math.cos(a) * lean * 0.5, 0.28 + 0.1 * rng(), base[2] + Math.sin(a) * lean * 0.5];
+      addBranch(base, end, 0.008, 0.005, bark);
+      for (let u = 4; u <= 10; u++) {
+        const t = u / 10;
+        const col = pal[Math.floor(rng() * pal.length)];
+        leaves.push({ pos: [base[0] + (end[0] - base[0]) * t + (rng() - 0.5) * 0.05, base[1] + (end[1] - base[1]) * t, base[2] + (end[2] - base[2]) * t + (rng() - 0.5) * 0.05], rad: 0.03 + 0.012 * rng(), color: col, seed: rng() * 100.0 });
+      }
+    }
+  } else if (species === 19) {
+    // Species 19: Aleppo / black pine — an open irregular crown in a few tiers of clumps, flattening at the top.
+    const pal = [
+      [0.20, 0.32, 0.16],
+      [0.25, 0.36, 0.18],
+      [0.17, 0.28, 0.14],
+    ];
+    const bark = [0.42, 0.30, 0.22];
+    addBranch([0, -0.46, 0], [0.04, 0.16, 0.0], 0.03, 0.016, bark);
+    for (let i = 0; i < 8; i++) {
+      const a = i * 2.3 + rng() * 0.7;
+      const y = -0.16 + 0.05 * i + 0.04 * rng();
+      const reach = 0.12 + 0.13 * rng() * (1 - i / 10);
+      const end = [Math.cos(a) * reach, y + 0.08, Math.sin(a) * reach];
+      addBranch([0.02, y, 0], end, 0.012, 0.006, bark);
+      for (let k = 0; k < 6; k++) {
+        const col = pal[Math.floor(rng() * pal.length)];
+        const v = 0.85 + 0.3 * rng();
+        leaves.push({ pos: [end[0] + (rng() - 0.5) * 0.1, end[1] + (rng() - 0.4) * 0.05, end[2] + (rng() - 0.5) * 0.1], rad: 0.04 + 0.025 * rng(), color: [col[0] * v, col[1] * v, col[2] * v], seed: rng() * 100.0 });
+      }
+    }
   } else {
     // Species 11: A shrub (hawthorn, blackthorn, hazel, bramble) — a low irregular mound of dark leaves, no trunk.
     const pal = [

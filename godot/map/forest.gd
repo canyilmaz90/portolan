@@ -91,6 +91,7 @@ func setup(terrain: Terrain, map_size: Vector2, lat_top: float, cam: Camera3D) -
 		m.set_shader_parameter("spacing", SPACING)
 		terrain.share_coast(m)
 	_bake_mat.shader = load("res://map/forest_bake.gdshader")
+	_bake_mat.set_shader_parameter("ground", terrain.material.get_shader_parameter("ground"))
 	for name in ["cover", "noise_map", "height_map", "relief_map", "relief_cell", "height_cell", "map_size", "lat_top", "spacing", "coast_map", "coast_size", "coast_zero", "coast_steps"]:
 		_bake_mat.set_shader_parameter(name, _tree_mat.get_shader_parameter(name))
 	for m: ShaderMaterial in [_tree_mat, _placed_mat]:
