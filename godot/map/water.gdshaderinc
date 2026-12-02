@@ -135,9 +135,10 @@ Water map_water(vec2 uv, vec2 xz, float d, float footprint, float metres, float 
 	if (w.lake > 0.01) {
 		float alpine = clamp((lake_byte - 1.0) / 254.0, 0.0, 1.0);
 		float from_shore = max(-d, 0.0);
-		// A river's channel is scoured deep at its middle, so it takes the lake's deep water there and the shelf only
-		// toward its banks; the terrain's lake keeps its own shelf.
-		float lake_depth = from_shore + (1.0 - rim_share) * 10.0;
+		// A river's water at its mouth is the lake's water as it stands there (its shelf and rim), never the lake's deep
+		// carried onto the shore: that drew a dark tongue in the channel (the user, 1 Dec: "they are both water so they
+		// must fade into each other").
+		float lake_depth = from_shore;
 		vec3 deep_col = mix(silt_deep, alpine_deep, alpine);
 		vec3 shallow_col = mix(silt_shallow, alpine_shallow, alpine);
 		vec3 rim_col = mix(silt_rim, alpine_rim, alpine);
