@@ -1011,9 +1011,13 @@ func _bench(dir: String, views_only: bool) -> void:
 		# The sea's own colours (P-37 part 4): the grey-green North Sea and its shelf, the deep blue Aegean.
 		["north-sea", map.project(3.0, 55.5), 700.0],
 		["aegean", map.project(25.0, 38.5), 500.0],
+		["biscay", map.project(-4.5, 46.5), 550.0],
 		# River mouths at the closest zoom, where the seam between a river and the water it runs into shows: the Mincio
-		# out of Garda, and the Arno at Pisa.
+		# out of Garda, Garda's north shore, the Ticino into Maggiore, the Zala into Balaton, the Arno and the Tiber.
 		["mincio-mouth", map.project(10.705, 45.437), MapCamera.MIN_HEIGHT, 0.0, 45.0],
+		["sarca-mouth", map.project(10.87, 45.88), MapCamera.MIN_HEIGHT, 0.0, 45.0],
+		["maggiore-mouth", map.project(8.842, 46.165), MapCamera.MIN_HEIGHT, 0.0, 45.0],
+		["balaton-mouth", map.project(17.259, 46.718), MapCamera.MIN_HEIGHT, 0.0, 45.0],
 		["arno-mouth", map.project(10.273, 43.674), 6.0, 0.0, 45.0],
 		["tiber-mouth", map.project(12.28, 41.75), 6.0, 0.0, 45.0],
 		["roads", map.project(9.1, 44.85), 60.0],
