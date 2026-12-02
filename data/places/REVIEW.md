@@ -1,38 +1,48 @@
-# The hand review of the towns of 1490 (28 November 2026)
+# The hand review of the towns of 1490 (updated 2 December 2026)
 
 What `places-1490.json` rests on, and what is still unchecked. `npm run places:review` prints every county's towns
 against their evidence and the best candidates passed over.
 
 ## Checked
 
-- **Every county's towns, all 159 counties** (about 700 towns), against Buringh's 1500 figures, Eubel's sees and what
-  is known of each place in 1490. Some 240 fixes: towns promoted where history beats today's size (Colle di Val
-  d'Elsa, Mortara, Pietrasanta, Este, Binasco, Lugo, Fiorenzuola, Cividale, Pontremoli...), and
-  modern suburbs, frazioni and hamlets that ranked by today's people sent back to villages (Monteroni d'Arbia,
-  Pioltello, Limbiate, Viareggio, Riccione, Abano...).
-- **Later foundations** (120 entries): the 1930s reclamation towns, Sicily's feudal new towns of 1570-1760, the
-  Bourbon and Savoy colonies, Sabbioneta, Palmanova, Terra del Sole, Porto Azzurro, Portoferraio, Porto-Vecchio, and
-  the delta's land laid down after 1604. Cortemaggiore is kept: its planned town was begun in 1479.
-- **Names of 1490** for the towns that differ (Corneto, Borgo San Donnino, Ceneda, Terranova, Spaccaforno,
-  Casalnuovo, Castellaragonese, Anticoli di Campagna...), and GeoNames' compound names cut to the place.
-- **Counties whose rule is wrong for their land**: Sardinia's and Corsica's villas were villages (their counts of
-  towns set by hand); Genoa's and the Etna's.
-- **The look**: sheets of northern Italy, Tuscany and Pavia-Lomellina with the rivers, marshes and relief: towns
-  where real towns are, villages 3-4 km apart, the Po's and the Arno's banks clear, marshes and high Alps empty.
+- **Widened region (167 counties, 459 towns, 7,717 villages):** widened `ITALY` in `settlements.gd` and `region.ts`
+  to take in the Marche coast (`urbino`, `ancona`, `fermo`), Trieste (`trieste`) and Istria (`koper`, `pazin`,
+  `porec`, `pula`), while leaving Dalmatia out. Added Trieste, Pola and Pedena (Pićan) to Eubel's sees, 1490 names
+  for Istria (`Pirano`, `Rovigno`, `Cittanova`, `Umago`, `Pedena`, `Montona`, `Pinguente`, `Albona`, `Dignano`) and
+  `Casteldurante` (Urbania), Loreto as a pilgrimage town, Fabriano, Tolentino, Cingoli, Sant'Elpidio a Mare,
+  Amandola, Montegiorgio, Ripatransone, Atessa, Guardiagrele, Giulianova, Celano and Tagliacozzo.
+- **Evidence-only town rule (no county crowded):** removed the area-based `openKm2 / TOWN_AREA` quota and stopped
+  promoting bare modern comuni (`PPLA3`) to towns. Every town now rests on historical evidence (Buringh 1500, Eubel's
+  sees of 1490, or an attested walled town / *terra murata* / *borgo* in `places-1490.json`). Sparse counties
+  (Maremma, Sila, high Apennines, Sardinia, Corsica) stay sparse; dense counties in the south and Sicily were
+  cleaned of Buringh-imputed modern suburbs, tiny village sees, later feudal foundations and misplaced Buringh points
+  (`Carrara` in Imperia, `Castelvetrano` in Madonie, `Iglesias` in Oristano, `Avellino` in Salerno, `Sezze` in Sora,
+  `Cerreto Sannita` in Avellino, `Francavilla` in Taranto, `Caltabellotta` in Catania, `Oristano` in Alessandria,
+  `Mazzara` in Taormina, `Putignano` in Taranto).
+- **Non-touching town spacing:** relaxed town-to-town gaps from `reach + reach` (~8.5 km) to `built + built + 0.6`
+  layout units (~4.4 km for small towns), so real neighbours stand without touching (`Poggibonsi` beside `Colle di
+  Val d'Elsa`, `San Miniato` beside `Val d'Elsa`'s seat at Empoli, `Loreto` beside `Recanati`, `Modica` beside
+  `Ragusa`, `San Giovanni Valdarno` beside `Montevarchi`, `Caravaggio` beside `Treviglio`). `Mestre` beside Venice
+  and `Fiesole` beside Florence still stay out because their drawn towns would touch the great city's walls/outskirts.
+- **Later foundations** (129 entries): the 1930s reclamation towns, Sicily's feudal new towns of 1507–1762 (including
+  Menfi, Belpasso, Bronte, Raffadali, Ravanusa), modern Marche coastal towns (`Porto Sant'Elpidio`, `Falconara
+  Marittima`, `Porto Recanati`), Bourbon and Savoy colonies, Sabbioneta, Palmanova, Terra del Sole, Porto Azzurro,
+  Portoferraio, Porto-Vecchio, and the post-1604 Po delta.
+- **The look:** before/after sheets of the Marche, Abruzzo, Istria and Tuscany with relief, rivers, marshes and
+  counties; before/after Godot renders of Ancona, Urbino and Fermo.
 
 ## Not checked, or uncertain
 
-- **The fixes' sources**: the ranks and later dates come from what is known of each place (its Treccani entry and
-  local histories), set from memory in the review, not looked up page by page; Ginatempo and Sandri (1990) were not
-  at hand. A historian's pass over the list would catch more.
+- **The fixes' sources:** ranks and dates come from Treccani, Repetti, Chittolini and Ginatempo–Sandri as known, not
+  from a page-by-page audit of every county. A historian's pass would still refine small towns in Piedmont, Lombardy
+  and Sicily.
 - **Villages are not reviewed**, only filtered: a modern place may slip in where GeoNames calls it a commune.
-- **The spacing loses real towns**: two towns closer than some 7.5-8.5 km cannot both be drawn, so one of each such
-  pair is a village (Poggibonsi by Colle, Empoli by San Miniato, Modica by Ragusa's seat, Mestre by Venice,
-  Caravaggio by Treviglio, Montevarchi by San Giovanni). The Po plain's and Apulia's towns stood closer than that.
 - **The marshes** are coarse polygons drawn from the reclamation histories, not traced from Leonardo's, Danti's or
-  Magini's maps, which were not at hand.
-- **Content's seats** that are not the county's namesake: Alessandria's county seat stands at Tortona, Sartène's at
-  Bonifacio, Cilento's at Sala Consilina, Sulcis' at Iglesias; their namesakes are towns or none. Alghero's county
-  holds 2,000 people, so its seat is drawn at 360. Buringh's figures, many imputed, are taken as they are.
-- **Beyond the region**: the Marche's coast, Istria and the Alpine counties north of 46.2° (Carnia, the Valtellina,
-  South Tyrol) are outside settlements.gd's ITALY and have no places yet.
+  Magini's maps.
+- **Content's seats** that do not stand at their namesake: `urbino`'s county seat sits at Pesaro `[12.91, 43.91]`
+  (so `urbino` county renders as a coastal town at Pesaro and inland Urbino appears as a town inside it),
+  `valdelsa`'s at Empoli, `massa-carrara`'s at Carrara, `mugello`'s at Borgo San Lorenzo, `amiata`'s at Pitigliano,
+  `gorizia`'s on the lagoon at Grado (`shore = -0.07`), `alessandria`'s at Tortona, `sartene`'s at Bonifacio,
+  `cilento`'s at Sala Consilina, `sulcis`' at Iglesias, and `nova-gorica` (founded 1947).
+- **Beyond the region:** Alpine counties north of 46.2° (Carnia, Valtellina, South Tyrol) and Dalmatia remain outside
+  `settlements.gd`'s `ITALY`.
