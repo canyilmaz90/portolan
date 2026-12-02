@@ -203,6 +203,8 @@ version = "0.1.0"
 dependencies = [
  "earcut",
  "ruzstd",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

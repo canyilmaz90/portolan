@@ -6682,7 +6682,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
             (center, half + 6.0),
             (bridge_stone, town.tiles),
             &mut bridge_spans,
-            (1.0, 1.0),
+            ((1.0, 1.0), 0.3),
         );
     }
     // Downhill valley brooks outside the walls, suburbs and built yards where no river runs nearby.
@@ -6831,7 +6831,7 @@ fn bridges(
     (center, within): (P2, f32),
     (stone, tiles): (Rgb, Rgb),
     built: &mut Vec<[P2; 2]>,
-    fine: (f32, f32),
+    (fine, apart): ((f32, f32), f32),
 ) {
     // Each where a road crosses the river's water as it is drawn, across it from bank to bank: along the road
     // where it crosses near square, otherwise square across the stream. A street of the town's own that meets
@@ -6877,11 +6877,14 @@ fn bridges(
                 add(end, mul(out, t))
             };
             let (a, b) = (ashore(a, unit(sub(a, b))), ashore(b, unit(sub(b, a))));
-            // Ashore at both ends; one bridge where roads cross the river close together.
+            // Ashore at both ends, no longer than the water and its banks are wide (a crossing whose stream runs
+            // another way than the water there would lay one along the river); one bridge where roads cross the river
+            // close together.
             if ground.shore(a) > 0.0
+                && length(sub(b, a)) < 4.0 * water / ground.scale + 0.4
                 && ground.shore(b) > 0.0
                 && length(sub(mid, center)) < within
-                && built.iter().all(|deck| away(deck, mid) > 0.3)
+                && built.iter().all(|deck| away(deck, mid) > apart)
             {
                 built.push([a, b]);
                 // Bank to bank, as wide and high as the town's measure (`fine`) has it.

@@ -82,11 +82,13 @@ void vertex() {
 	one_by_one = abs(CUSTOM0.w - 0.25) < 0.1 ? 1.0 : 0.0;
 	// Godot takes POSITION as written once a shader writes it anywhere: written for every vertex.
 	POSITION = PROJECTION_MATRIX * (MODELVIEW_MATRIX * vec4(VERTEX, 1.0));
-	// A flat face's normal is its every corner's, and how far the camera stands before its plane is the same at every
-	// corner: all its corners agree whether it is turned from the camera. A face seen nearly edge on (within a
-	// hundredth of a map pixel of its plane: past the float's error, and the heights' `fade`) is kept, so no corner
-	// of it is left behind alone.
-	if (closed > 0.5 && dot(NORMAL, INV_VIEW_MATRIX[3].xyz) - dot(NORMAL, VERTEX) < -0.01) {
+	// Whether the camera stands behind the plane of the face through its thing's foot (every corner of a face shares
+	// its normal and its foot, so all of them agree, to the last bit: measured from each corner's own position, a face
+	// seen nearly edge on had some corners left and some sent off, and drew a long streak across the screen to where
+	// they went). The foot is a corner of the thing's base and the thing is convex (a house, a run of them, a tower),
+	// so it lies on or behind every face's own plane: a face the camera is behind that plane of is turned from it.
+	vec3 foot = vec3(CUSTOM0.x, level, CUSTOM0.y);
+	if (closed > 0.5 && dot(NORMAL, INV_VIEW_MATRIX[3].xyz - foot) < 0.0) {
 		POSITION = vec4(2.0, 2.0, 2.0, 1.0);
 	}
 }
