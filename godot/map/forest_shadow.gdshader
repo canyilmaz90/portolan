@@ -26,7 +26,7 @@ varying vec2 v_map_xz;
 varying float v_leaf;
 
 const vec3 SUN = vec3(-0.55, 0.68, -0.48);
-const vec2 SPECIES_SIZE = vec2(0.25, 1.0 / 3.0);
+const vec2 SPECIES_SIZE = vec2(0.25, 0.2);
 
 void vertex() {
 	Tree t;
@@ -37,7 +37,7 @@ void vertex() {
 		t = lattice_tree(INSTANCE_ID, block_cell, INV_VIEW_MATRIX[3].xyz, pixels, 14.0);
 	}
 	v_species = t.species;
-	v_leaf = (t.size >= 0.004 && deciduous(floor(t.species + 0.5))) ? season_foliage() : 1.0;
+	v_leaf = (t.size >= 0.004 && deciduous(floor(t.species + 0.5))) ? foliage_at(place_latitude(t.xz.y)) : 1.0;
 	v_uv = VERTEX.xz + 0.5;
 	v_map_xz = t.xz;
 	if (t.size < 0.004 || t.interior > 0.5 || map_mode != MODE_TERRAIN) {

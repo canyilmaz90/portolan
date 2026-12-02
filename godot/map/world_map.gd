@@ -208,7 +208,14 @@ func set_ground(terrain: Terrain) -> void:
 		# from the ground around them.
 		mat.set_shader_parameter("height_map", terrain.height_texture)
 		mat.set_shader_parameter("height_cell", terrain.height_cell)
-		for name in ["ground", "cover", "meadow", "soil", "haze", "shade_relief", "lift", "gain", "saturation", "warm_saturation", "warmth"]:
+		# The lakes' one class a lake (P-37), for a river's water where it enters or leaves a lake.
+		mat.set_shader_parameter("lake_class_map", terrain.lake_class_texture)
+		mat.set_shader_parameter("lat_top", lat_top)
+		for name in ["ground", "cover", "meadow", "soil", "haze", "shade_relief", "lift", "gain", "saturation", "warm_saturation", "warmth",
+				"alpine_deep", "alpine_shallow", "alpine_rim", "silt_deep", "silt_shallow", "silt_rim",
+				"sea_deep_med", "sea_deep_ocean", "sea_deep_north", "sea_deep_abyss", "sea_mid_warm", "sea_mid_cold",
+				"sea_shelf_warm", "sea_shelf_cold", "sea_shoal_warm", "sea_shoal_cold",
+				"sea_mud_warm", "sea_mud_cold", "sea_lagoon", "sea_sand"]:
 			var value: Variant = terrain.material.get_shader_parameter(name)
 			if value == null:
 				value = RenderingServer.shader_get_parameter_default(terrain.material.shader.get_rid(), name)

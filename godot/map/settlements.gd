@@ -34,9 +34,10 @@ const FLAT_CLOSE_UP_TO := [70.0, 100.0]
 ## The lands whose seats are built as towns, in longitude and latitude: Italy with its islands (the user, 15
 ## November: "Northern Italy first", then on).
 const ITALY := [
-	[Vector2(6.6, 43.5), Vector2(6.6, 46.05), Vector2(13.7, 46.2), Vector2(13.7, 45.4), Vector2(12.6, 44.2),
-		Vector2(14.5, 42.3), Vector2(16.2, 42.0), Vector2(18.6, 40.3), Vector2(18.6, 39.6), Vector2(15.8, 37.7),
-		Vector2(15.8, 36.5), Vector2(12.2, 36.5), Vector2(12.2, 38.3), Vector2(10.6, 42.6), Vector2(9.9, 43.6)],
+	[Vector2(6.6, 43.5), Vector2(6.6, 46.05), Vector2(13.7, 46.2), Vector2(13.7, 45.8), Vector2(13.88, 45.68),
+		Vector2(14.22, 45.35), Vector2(14.22, 44.7), Vector2(14.1, 43.5), Vector2(15.1, 42.4), Vector2(16.2, 42.0),
+		Vector2(18.6, 40.3), Vector2(18.6, 39.6), Vector2(15.8, 37.7), Vector2(15.8, 36.5), Vector2(12.2, 36.5),
+		Vector2(12.2, 38.3), Vector2(10.6, 42.6), Vector2(9.9, 43.6)],
 	[Vector2(8.0, 38.7), Vector2(10.0, 38.7), Vector2(10.0, 43.2), Vector2(8.0, 43.2)],
 ]
 const LEFT_OUT := []
@@ -244,14 +245,19 @@ static func _style(lon_lat: Vector2) -> int:
 		return 0
 	var lon := lon_lat.x
 	var lat := lon_lat.y
+	# Istria and Trieste: Venetian plaster and Istrian stone.
+	if lon > 13.55 and lon < 14.3 and lat > 44.6 and lat < 45.8:
+		return VENETIAN
 	if lat > 43.75 and lat < 44.55 and lon > 7.4 and lon < 10.05 or (lon < 9.7 and lat > 41.3 and lat < 43.1):
 		return LIGURIAN
-	if lat > 44.05 or (lat > 43.5 and lon > 12.2):
+	# The Po plain, Romagna and the Marche's brick coast and hills (Pesaro, Ancona, Macerata, Fermo).
+	if lat > 44.05 or (lat > 43.5 and lon > 12.2) or (lat > 43.1 and lon > 13.25):
 		return LOMBARD
-	if lat > 42.35 and lon < 13.4:
+	if lat > 42.35 and lon < 13.35:
 		return TUSCAN
-	if lat > 41.25 and lon < 13.9:
+	if lat > 41.25 and lon < 13.38:
 		return ROMAN
+	# Abruzzo's pale limestone hills, Ascoli's travertine, Molise and the south.
 	return SOUTHERN
 
 

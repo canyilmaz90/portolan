@@ -18,10 +18,12 @@ uniform vec3 shallows : source_color = vec3(0.68, 0.66, 0.53);
 // How strongly the earth shows under the shallows, and how dark the land's shadow falls on the water.
 uniform float shallow_tint = 0.6;
 uniform float land_shadow = 0.18;
-uniform vec3 coastal : source_color = vec3(0.5, 0.68, 0.71);
-uniform vec3 shelf : source_color = vec3(0.43, 0.6, 0.66);
-uniform vec3 deep : source_color = vec3(0.27, 0.42, 0.53);
-uniform vec3 water_line : source_color = vec3(0.22, 0.36, 0.45);
+// The flat sea's water (P-37 part 4): a muted blue-grey shelf, not the bright cyan it was, darker offshore; the terrain's
+// sea (water.gdshaderinc) carries the regions' own colours.
+uniform vec3 coastal : source_color = vec3(0.44, 0.57, 0.58);
+uniform vec3 shelf : source_color = vec3(0.34, 0.48, 0.53);
+uniform vec3 deep : source_color = vec3(0.20, 0.33, 0.42);
+uniform vec3 water_line : source_color = vec3(0.19, 0.31, 0.38);
 
 const float NOISE_PX = 48.0;
 const vec3 SUN = vec3(-0.55, 0.68, -0.48);

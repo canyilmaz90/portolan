@@ -25,8 +25,8 @@ import { EVIDENCE, encode, type FileCounty, TOWN, VILLAGE } from "./format.ts";
 import { type Ground, kmPerPixel, loadGround, MAP_DIR, project, unproject } from "./ground.ts";
 import { alpine, ITALY, inPolygon, inRegion } from "./region.ts";
 import {
-  type Candidate, choose, counts, type Evidence, junk, normal, rank, Spacing, type Settled, seatPeople, type Terrain,
-  townPeople, townRank, UNIT, villagePeople, WIDEST_GAP,
+  type Candidate, choose, counts, type Evidence, hasTownEvidence, junk, normal, rank, Spacing, type Settled,
+  seatPeople, type Terrain, townPeople, townRank, UNIT, villagePeople, WIDEST_GAP,
 } from "./rules.ts";
 import { type Gazetted, isCommuneSeat, readBuringh, readGeoNames, type Urban } from "./sources.ts";
 
@@ -119,7 +119,8 @@ function settle(ground: Ground, marshes: Marsh[], county: number, x: number, y: 
   // A marsh, height or forest a step away is the same marsh, height or forest: only water, rivers, slopes and the
   // county's edge are worth a step.
   if (first === "marsh" || first === "high" || first === "forest") return { x, y, moved: false, why: first };
-  for (let r = 0.1; r <= LIMITS.nudge + 1e-9; r += 0.1) {
+  const reachNudge = bound && (first === "county" || first === "water") ? 1.2 : LIMITS.nudge;
+  for (let r = 0.1; r <= reachNudge + 1e-9; r += 0.1) {
     const steps = Math.max(8, Math.round(r * 40));
     for (let k = 0; k < steps; k++) {
       const a = (2 * Math.PI * k) / steps;
@@ -372,17 +373,12 @@ async function main(): Promise<void> {
         if (unsettled(ground, marshes, number, x + ox, y + oy, "village") === null) open += a;
       }
     }
-    const n = counts(c.pop, seatPop, open, terrain);
-    const towns = hand.counties.find((h) => h.county === id);
-    if (towns) n.towns = towns.towns;
-    const review: CountyReview = {
-      id, name: c.name, number, terrain, pop: c.pop, seatPop, seatSource, areaKm2: Math.round(area), openKm2: Math.round(open),
-      want: { towns: n.towns, villages: n.villages }, towns: [], villages: [], passed: [], dropped: {},
-    };
-    reviews.push(review);
+    const n = counts(c.pop, seatPop, terrain);
+    const countyCap = hand.counties.find((h) => h.county === id);
     const cands: (Candidate & { s: Source; moved: boolean })[] = [];
+    const dropped: Record<string, number> = {};
     for (const s of sources.get(id) ?? []) {
-      const drop = (why: string) => (review.dropped[why] = (review.dropped[why] ?? 0) + 1);
+      const drop = (why: string) => (dropped[why] = (dropped[why] ?? 0) + 1);
       if (s.later) {
         drop("later");
         continue;
@@ -393,9 +389,9 @@ async function main(): Promise<void> {
       }
       const [x, y] = project(...s.lonLat);
       // The seat itself: at its point, or under its county's name nearby ("Bassano del Grappa" for Bassano).
-      const n = normal(s.name);
+      const nName = normal(s.name);
       const named = normal(c.name);
-      const isSeat = n === named || n.startsWith(`${named} `) || s.other.some((o) => normal(o) === named);
+      const isSeat = nName === named || nName.startsWith(`${named} `) || s.other.some((o) => normal(o) === named);
       if ((Math.hypot(x - sx, y - sy) < 0.3 || (isSeat && kmBetween(s.lonLat, c.seat) < 8)) && !s.hand) {
         drop("seat");
         continue;
@@ -410,6 +406,13 @@ async function main(): Promise<void> {
       };
       cands.push({ key: String(s.id).padStart(10, "0"), x, y, evidence, s, moved: false });
     }
+    const evidenced = cands.filter((cand) => hasTownEvidence(cand.evidence)).length;
+    const wantTowns = countyCap ? Math.min(countyCap.towns, evidenced) : evidenced;
+    const review: CountyReview = {
+      id, name: c.name, number, terrain, pop: c.pop, seatPop, seatSource, areaKm2: Math.round(area), openKm2: Math.round(open),
+      want: { towns: wantTowns, villages: n.villages }, towns: [], villages: [], passed: [], dropped,
+    };
+    reviews.push(review);
     work.push({ county: id, review, cands });
   }
 
@@ -436,16 +439,15 @@ async function main(): Promise<void> {
     }
     return ok;
   };
-  // Towns over the whole region at once, then villages: towns keep their gaps from every seat and town.
-  const must = (c: Candidate & { s: Source }) => c.s.hand?.rank === "town";
+  // Towns over the whole region at once, then villages: only evidenced towns, kept off each other so none touch.
   const wanted = new Map(work.map((w) => [w.county, w]));
   const townCands = work.flatMap((w) => standing(w, "town").map((c) => ({ ...c, county: w.county })));
-  const allTowns = choose(townCands, (c) => townRank(c.evidence), (g) => wanted.get(g)!.review.want.towns, (c) => c.county, "town", townPopOf, settled, must);
+  const allTowns = choose(townCands, (c) => townRank(c.evidence), (g) => wanted.get(g)!.review.want.towns, (c) => c.county, "town", townPopOf, settled);
   const chosenTowns = new Map<string, Set<string>>(work.map((w) => [w.county, new Set<string>()]));
   for (const t of allTowns) chosenTowns.get(t.county)!.add(t.key);
   for (const w of work) {
     const towns = allTowns.filter((t) => t.county === w.county);
-    const pops = townPeople(towns.map((t) => t.s.hand?.pop ?? t.s.buringh?.pop1500 ?? 0), counts(w.review.pop, w.review.seatPop, w.review.openKm2, w.review.terrain).townPeople);
+    const pops = townPeople(towns.map((t) => t.s.hand?.pop ?? t.s.buringh?.pop1500 ?? 0), counts(w.review.pop, w.review.seatPop, w.review.terrain).townPeople);
     w.review.towns = towns.map((t, i) => ({
       name: t.s.as ?? t.s.name,
       lonLat: unproject(t.x, t.y),
@@ -474,7 +476,7 @@ async function main(): Promise<void> {
   for (const w of work) {
     const villages = allVillages.filter((v) => v.county === w.county);
     const weights = villages.map((v) => Math.log10(Math.max(30, v.s.modern)) + (v.s.commune ? 0.5 : 0));
-    const pops = villagePeople(weights, counts(w.review.pop, w.review.seatPop, w.review.openKm2, w.review.terrain).villagePeople, w.review.terrain);
+    const pops = villagePeople(weights, counts(w.review.pop, w.review.seatPop, w.review.terrain).villagePeople, w.review.terrain);
     w.review.villages = villages.map((v, i) => ({
       name: v.s.name,
       lonLat: unproject(v.x, v.y),

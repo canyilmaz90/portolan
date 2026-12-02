@@ -6,36 +6,33 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { loadContent } from "../content/load.ts";
 import { ROOT } from "../map/paths.ts";
 import { HAND, LIMITS, OUT } from "./build.ts";
-import { decode, encode, type FileCounty, TOWN, VILLAGE } from "./format.ts";
+import { decode, EVIDENCE, encode, type FileCounty, TOWN, VILLAGE } from "./format.ts";
 import { type Ground, loadGround, MAP_DIR, project } from "./ground.ts";
 import { ITALY, inRegion } from "./region.ts";
 import {
-  type Candidate, choose, COUNTRY_LEAST, counts, gap, junk, normal, reach, Spacing, type Settled, seatPeople, townPeople,
-  townRank, UNIT, VILLAGE_GAP, villagePeople,
+  built, type Candidate, choose, COUNTRY_LEAST, counts, gap, hasTownEvidence, junk, normal, rank, Spacing,
+  type Settled, seatPeople, TOWN_GAP, townPeople, townRank, UNIT, VILLAGE_GAP, villagePeople, WIDEST_GAP,
 } from "./rules.ts";
 import { RAW } from "./sources.ts";
 
-describe("the density rule", () => {
-  it("gives a plain county of Pavia's size its towns and villages", () => {
-    // Pavia: 93,600 people on 1,958 km² of plain, the seat 16,000 (Buringh).
-    const n = counts(93600, seatPeople(93600, 16000), 1958, "plains");
-    expect(n.towns).toBe(11); // min(round(1958 / 180), floor(0.25 x 77,600 / 1,500) = 12)
+describe("the evidence and density rules", () => {
+  it("gives a plain county of Pavia's size its villages and countryside people", () => {
+    // Pavia: 93,600 people on plain, the seat 16,000 (Buringh). Towns come from historical evidence, never area.
+    const n = counts(93600, seatPeople(93600, 16000), "plains");
     expect(n.villages).toBe(120); // floor(0.7 x 77,600 / 450)
     expect(n.townPeople).toBeCloseTo(19400);
   });
 
-  it("holds the towns to the people where the land would take more", () => {
-    // A thin mountain county: land for 5 towns, people for 1.
-    const n = counts(10000, seatPeople(10000, undefined), 2000, "mountains");
+  it("scales villages to the people outside the seat on mountainous land", () => {
+    const n = counts(10000, seatPeople(10000, undefined), "mountains");
     expect(seatPeople(10000, undefined)).toBe(1800);
-    expect(n.towns).toBe(1);
     expect(n.villages).toBe(Math.floor((0.7 * 8200) / 220));
   });
 
   it("caps the seat's share without Buringh, and keeps a countryside about a city bigger than its county", () => {
     expect(seatPeople(200000, undefined)).toBe(8000);
     expect(seatPeople(200000, 55000)).toBe(55000);
-    const genoa = counts(55700, 58000, 900, "mountains");
+    const genoa = counts(55700, 58000, "mountains");
     expect(genoa.villages).toBe(Math.floor((0.7 * COUNTRY_LEAST * 55700) / 220));
   });
 
@@ -50,12 +47,16 @@ describe("the density rule", () => {
     expect(villages.reduce((a, b) => a + b, 0)).toBeCloseTo(1500, -1);
   });
 
-  it("ranks by history before today's size, and never makes a bare locality a town", () => {
-    const town = (e: Partial<Parameters<typeof townRank>[0]>) => townRank({ buringh: 0, see: false, commune: false, modern: 0, ...e });
-    expect(town({ buringh: 2000, modern: 3000 })).toBeGreaterThan(town({ commune: true, modern: 120000 }));
-    expect(town({ see: true, commune: true, modern: 1200 })).toBeGreaterThan(town({ commune: true, modern: 120000 }));
-    expect(town({ modern: 50000 })).toBe(-Infinity);
-    expect(town({ hand: "village", buringh: 5000 })).toBe(-Infinity);
+  it("requires historical evidence for towns and never promotes a bare modern comune", () => {
+    const ev = (e: Partial<Parameters<typeof townRank>[0]>) => ({ buringh: 0, see: false, commune: false, modern: 0, ...e });
+    expect(hasTownEvidence(ev({ buringh: 2000 }))).toBe(true);
+    expect(hasTownEvidence(ev({ see: true }))).toBe(true);
+    expect(hasTownEvidence(ev({ hand: "town" }))).toBe(true);
+    expect(hasTownEvidence(ev({ commune: true, modern: 120000 }))).toBe(false);
+    expect(townRank(ev({ commune: true, modern: 120000 }))).toBe(-Infinity);
+    expect(townRank(ev({ modern: 50000 }))).toBe(-Infinity);
+    expect(townRank(ev({ hand: "village", buringh: 5000 }))).toBe(-Infinity);
+    expect(townRank(ev({ buringh: 2000, modern: 3000 }))).toBeGreaterThan(townRank(ev({ see: true, commune: true, modern: 1200 })));
   });
 });
 
@@ -77,19 +78,19 @@ describe("names", () => {
 });
 
 describe("the spacing, chosen", () => {
-  const cand = (key: string, x: number, y: number, buringh = 0): Candidate => ({ key, x, y, evidence: { buringh, see: false, commune: true, modern: 1000 } });
+  const cand = (key: string, x: number, y: number, buringh = 2000): Candidate => ({ key, x, y, evidence: { buringh, see: false, commune: true, modern: 1000 } });
 
-  it("keeps two towns' circles apart and lets the better one stand", () => {
+  it("keeps two towns' drawn edges from touching and lets the better one stand", () => {
     const settled = new Spacing<Settled>(5);
-    const near = 2 * reach(2000) * UNIT * 0.9;
-    const out = choose([cand("a", 0, 0), cand("b", near, 0, 3000), cand("c", 10, 0)], (c) => townRank(c.evidence), () => 5, () => "", "town", () => 2000, settled);
+    const near = (2 * built(2000) + TOWN_GAP) * UNIT * 0.9;
+    const out = choose([cand("a", 0, 0, 2000), cand("b", near, 0, 3000), cand("c", 10, 0, 2000)], (c) => townRank(c.evidence), () => 5, () => "", "town", () => 2000, settled);
     expect(out.map((c) => c.key)).toEqual(["b", "c"]);
   });
 
   it("gives the same choice whatever order the candidates come in", () => {
-    const cands = Array.from({ length: 60 }, (_, i) => cand(String(i).padStart(3, "0"), (i * 7.3) % 13, (i * 3.1) % 11));
+    const cands = Array.from({ length: 60 }, (_, i) => cand(String(i).padStart(3, "0"), (i * 7.3) % 13, (i * 3.1) % 11, 0));
     const run = (list: Candidate[]) =>
-      choose(list, (c) => townRank(c.evidence), () => 20, () => "", "village", () => 0, new Spacing<Settled>(5)).map((c) => c.key);
+      choose(list, (c) => rank(c.evidence), () => 20, () => "", "village", () => 0, new Spacing<Settled>(5)).map((c) => c.key);
     const shuffled = [...cands].sort((a, b) => ((a.x * 31 + a.y) % 7) - ((b.x * 31 + b.y) % 7));
     expect(run(shuffled)).toEqual(run(cands));
   });
@@ -122,8 +123,12 @@ describe("the places of 1490 as built", () => {
   it("covers every county whose seat is built as a town, and only those", () => {
     const ids = counties.map((c) => table.counties[c.number - 1]!.id).sort();
     expect(ids).toEqual(content.countyIds.filter((id) => inRegion(content.counties[id]!.seat)).sort());
-    expect(places.filter((p) => p.kind === TOWN).length).toBeGreaterThan(500);
+    const towns = places.filter((p) => p.kind === TOWN);
+    expect(towns.length).toBeGreaterThan(350);
     expect(places.filter((p) => p.kind === VILLAGE).length).toBeGreaterThan(5000);
+    // Every town must rest on historical evidence of 1490 (Buringh, a see, or a hand-attested town), never a bare comune.
+    const historical = EVIDENCE.buringh | EVIDENCE.see | EVIDENCE.hand;
+    for (const t of towns) expect(t.evidence & historical, t.name).not.toBe(0);
   });
 
   it("puts every place inside its county and on land", () => {
@@ -133,7 +138,7 @@ describe("the places of 1490 as built", () => {
     }
   });
 
-  it("keeps the gaps: towns' circles never touch, villages stand apart", () => {
+  it("keeps the gaps: drawn towns never touch, villages stand apart", () => {
     const settled: (Settled & { name: string })[] = [
       ...counties.map((c) => {
         const id = table.counties[c.number - 1]!.id;
@@ -146,7 +151,7 @@ describe("the places of 1490 as built", () => {
     const clashes: string[] = [];
     for (const s of settled) {
       if (s.kind !== "seat") {
-        grid.clash(s.x, s.y, 2 * reach(200000) * UNIT, (o, d) => {
+        grid.clash(s.x, s.y, WIDEST_GAP, (o, d) => {
           // A seat's own spot is the content's; places keep their gaps from it as from each other.
           const ok = d >= gap(s, o) - 1e-4;
           if (!ok) clashes.push(`${s.name || "village"} - ${o.name || "village"} ${d.toFixed(2)}`);

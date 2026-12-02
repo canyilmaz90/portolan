@@ -1,14 +1,15 @@
 // The rules that choose a county's places of 1490, as pure functions over plain data (tested in places.test.ts):
 // how many towns and villages a county holds, how big each is, how far apart they stand, and how a place ranks
-// from its historical evidence. The plan behind them (P-47, 28 November 2026):
+// from its historical evidence:
 //
 // - The seat holds its real people of 1490: Buringh's figure for 1500, or else min(0.18 P, 8,000). The rest of the
 //   county's people, R, live in its towns (a quarter), its villages (some 70%) and its farmsteads (the rest).
-// - Towns: min(round(A_open / A_t), floor(0.25 R / 1,500)), A_t by the lie of the land (180 km² in the plains, 220
-//   in the hills and on plateaus, 400 in the mountains): a small town every 7-12 km, as in Tuscany and the Po plain.
+// - Towns come only from historical evidence of a real town in 1490 (Buringh's 1500 figure, a bishop's see in Eubel,
+//   or a hand-attested walled town, terra murata or market borgo in places-1490.json), never from filling an area
+//   quota or promoting a bare modern comune. A county with few real towns keeps few.
 // - Villages: floor(0.7 R / v), v the people of a village by the land (450, 300, 350, 220), as many as fit.
-// - Gaps, in the towns' layout units (crates/mapmesh's city: 0.37 map pixels a unit): two towns' circles never
-//   overlap (roads::reach); villages stand 2.4 apart; a village stands its town's built radius and 1.2 off it.
+// - Gaps, in the towns' layout units (crates/mapmesh's city: 0.37 map pixels a unit): two towns' drawn edges never
+//   touch (built(a) + built(b) + TOWN_GAP); villages stand 2.4 apart; a village stands its town's built radius and 1.2 off it.
 
 export type Terrain = "plains" | "hills" | "plateau" | "mountains";
 
@@ -22,8 +23,9 @@ export const reach = (pop: number): number => 1.5 * townHalf(pop) + 0.9;
 /** How far a town is built out from its middle, borghi and outskirts with it: about 1.2 units for a small town. */
 export const built = (pop: number): number => 0.92 * townHalf(pop);
 
-export const TOWN_AREA: Record<Terrain, number> = { plains: 180, hills: 220, plateau: 220, mountains: 400 };
 export const VILLAGE_PEOPLE: Record<Terrain, number> = { plains: 450, hills: 300, plateau: 350, mountains: 220 };
+/** Clear ground (layout units) between two towns' drawn edges (walls and borghi), so drawn towns never touch. */
+export const TOWN_GAP = 0.6;
 /** Two villages' middles, in layout units. */
 export const VILLAGE_GAP = 2.4;
 /** A village from a town's built edge, in layout units. */
@@ -41,24 +43,23 @@ export const seatPeople = (countyPop: number, buringh: number | undefined): numb
   buringh && buringh > 0 ? buringh : Math.round(Math.min(0.18 * countyPop, 8000));
 
 export interface Counts {
-  towns: number;
   villages: number;
   /** People left to the towns and to the villages. */
   townPeople: number;
   villagePeople: number;
 }
 
-/** How many towns and villages a county of `pop` people, `openKm2` of settled land, on `terrain` holds. */
 /** The least share of a county's people left to its country, when the content's county is smaller than its city
  * of 1500 (Genoa 55,700 against Buringh's 58,000; Naples 123,000 against 125,000): the land about a great city was
  * never empty. */
 export const COUNTRY_LEAST = 0.35;
 
-export function counts(pop: number, seat: number, openKm2: number, terrain: Terrain): Counts {
+/** How many villages and how many people a county of `pop` people on `terrain` leaves outside its seat. Town counts
+ * come from historical evidence, never from area. */
+export function counts(pop: number, seat: number, terrain: Terrain): Counts {
   const rest = Math.max(pop - seat, COUNTRY_LEAST * pop, 0);
-  const towns = Math.max(0, Math.min(Math.round(openKm2 / TOWN_AREA[terrain]), Math.floor((0.25 * rest) / 1500)));
   const villages = Math.max(0, Math.floor((0.7 * rest) / VILLAGE_PEOPLE[terrain]));
-  return { towns, villages, townPeople: 0.25 * rest, villagePeople: 0.7 * rest };
+  return { villages, townPeople: 0.25 * rest, villagePeople: 0.7 * rest };
 }
 
 /** The towns' people: those with a source keep it; the others share what is left of `total` by rank (Zipf), held
@@ -132,8 +133,9 @@ export interface Evidence {
 
 /** A place's historical rank, highest first: Buringh's people, a see, a hand mark, a commune's seat, and today's
  * people last and damped. A hand "town" ranks as a town of Buringh's of its people (2,000 if none is given); a
- * hand "village" never ranks as a town. Only a place with some evidence of standing ranks as a town at all: a
- * locality with nothing but its name (a farm, a modern hamlet) can be a village, never a town. */
+ * hand "village" never ranks as a town. Only a place with historical evidence of being a town in 1490 (Buringh,
+ * a bishop's see, or a hand-attested town) ranks as a town; a modern comune without such evidence can be a village,
+ * never a town. */
 export function rank(e: Evidence): number {
   let r = 0;
   if (e.buringh > 0) r += 10 + Math.log10(e.buringh);
@@ -143,8 +145,10 @@ export function rank(e: Evidence): number {
   r += 0.4 * Math.log10(Math.max(10, e.modern));
   return r;
 }
-export const townRank = (e: Evidence): number =>
-  e.hand === "village" || !(e.buringh > 0 || e.see || e.hand === "town" || e.commune) ? -Infinity : rank(e);
+/** Whether a place has historical evidence of being a town in 1490 (never a bare modern comune). */
+export const hasTownEvidence = (e: Evidence): boolean =>
+  e.hand !== "village" && (e.buringh > 0 || e.see || e.hand === "town");
+export const townRank = (e: Evidence): number => (hasTownEvidence(e) ? rank(e) : -Infinity);
 
 export interface Placed {
   x: number;
@@ -189,15 +193,16 @@ export interface Settled extends Placed {
   pop: number;
 }
 
-/** The least distance (map pixels) between two settled places, by the plan's gaps. */
+/** The least distance (map pixels) between two settled places: drawn towns never touch (built + built + TOWN_GAP);
+ * villages keep their own gaps off towns and each other. */
 export function gap(a: Pick<Settled, "kind" | "pop">, b: Pick<Settled, "kind" | "pop">): number {
   if (a.kind === "village" && b.kind === "village") return VILLAGE_GAP * UNIT;
   if (a.kind === "village") return (built(b.pop) + VILLAGE_OFF_TOWN) * UNIT;
   if (b.kind === "village") return (built(a.pop) + VILLAGE_OFF_TOWN) * UNIT;
-  return (reach(a.pop) + reach(b.pop)) * UNIT;
+  return (built(a.pop) + built(b.pop) + TOWN_GAP) * UNIT;
 }
 /** The widest gap there is, for the spacing grid's search. */
-export const WIDEST_GAP = 2 * reach(200000) * UNIT;
+export const WIDEST_GAP = (2 * built(200000) + Math.max(TOWN_GAP, VILLAGE_OFF_TOWN)) * UNIT;
 
 export interface Candidate extends Placed {
   key: string;

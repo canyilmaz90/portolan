@@ -957,6 +957,10 @@ func _bench(dir: String, views_only: bool) -> void:
 		["naples", map.project(14.25, 40.84), 5.0],
 		["palermo", map.project(13.36, 38.12), 5.0],
 		["bari", map.project(16.87, 41.12), 4.0],
+		["ancona", map.project(13.51, 43.62), 4.0],
+		["urbino", map.project(12.64, 43.73), 4.0],
+		["pesaro", map.project(12.91, 43.91), 4.0],
+		["fermo", map.project(13.72, 43.16), 4.0],
 		# Small towns, laid along their streets: Gubbio on its hillside, Varese.
 		["gubbio", map.project(12.58, 43.35), 3.5, 0.0, 50.0],
 		["varese", map.project(8.82, 45.82), 3.5, 0.0, 50.0],
@@ -999,11 +1003,28 @@ func _bench(dir: String, views_only: bool) -> void:
 		["pavia-watergate", Vector2(4303.85, 1505.2), MapCamera.MIN_HEIGHT, 270.0, MapCamera.MIN_PITCH],
 		["venice-mestre", map.project(12.285, 45.49), 4.0, 120.0, MapCamera.MIN_PITCH],
 		["como", map.project(9.085, 45.81), 12.0],
+		# Lago Maggiore (Natural Earth files it under Lake Como's name: the lake at 8.64 E, 45.98 N).
+		["maggiore", map.project(8.64, 45.97), 16.0],
 		["garda", map.project(10.69, 45.67), 22.0],
+		["geneva", map.project(6.55, 46.45), 22.0],
+		["lucerne", map.project(8.35, 47.0), 18.0],
+		["balaton", map.project(17.75, 46.82), 35.0],
 		["trasimeno", map.project(12.10, 43.15), 15.0],
 		["bolsena", map.project(11.93, 42.60), 15.0],
 		["fucino", map.project(13.55, 42.0), 18.0],
 		["riviera", map.project(9.1, 44.45), 14.0, 0.0, MapCamera.MIN_PITCH],
+		# The sea's own colours (P-37 part 4): the grey-green North Sea and its shelf, the deep blue Aegean.
+		["north-sea", map.project(3.0, 55.5), 700.0],
+		["aegean", map.project(25.0, 38.5), 500.0],
+		["biscay", map.project(-4.5, 46.5), 550.0],
+		# River mouths at the closest zoom, where the seam between a river and the water it runs into shows: the Mincio
+		# out of Garda, Garda's north shore, the Ticino into Maggiore, the Zala into Balaton, the Arno and the Tiber.
+		["mincio-mouth", map.project(10.705, 45.437), MapCamera.MIN_HEIGHT, 0.0, 45.0],
+		["sarca-mouth", map.project(10.87, 45.88), MapCamera.MIN_HEIGHT, 0.0, 45.0],
+		["maggiore-mouth", map.project(8.842, 46.165), MapCamera.MIN_HEIGHT, 0.0, 45.0],
+		["balaton-mouth", map.project(17.259, 46.718), MapCamera.MIN_HEIGHT, 0.0, 45.0],
+		["arno-mouth", map.project(10.273, 43.674), 6.0, 0.0, 45.0],
+		["tiber-mouth", map.project(12.28, 41.75), 6.0, 0.0, 45.0],
 		["roads", map.project(9.1, 44.85), 60.0],
 		["alps-turned", map.project(9.5, 46.3), 110.0, 135.0, MapCamera.MIN_PITCH],
 		["brescia-turned", map.project(10.35, 45.85), 30.0, -90.0, MapCamera.MIN_PITCH],
@@ -1026,6 +1047,18 @@ func _bench(dir: String, views_only: bool) -> void:
 		["forest-turned", map.project(11.40, 43.95), 4.0, 150.0, MapCamera.MIN_PITCH],
 		["alps-low", map.project(11.12, 46.1), 3.0, 60.0, MapCamera.MIN_PITCH],
 		["black-forest", map.project(8.2, 48.0), 4.0, 0.0, 45.0],
+		# The woods of other biomes (P-18 step 4): Anatolia's pine hills, the Russian taiga, Ceylon's hills, Malabar's
+		# Ghats, the Amazon's edge, the Yucatán, East Africa's savanna, Japan's mountains.
+		["anatolia-pines", map.project(28.4, 37.15), 4.0, 0.0, 45.0],
+		["taiga", map.project(46.0, 61.5), 4.0, 0.0, 45.0],
+		["ceylon", map.project(80.75, 7.25), 4.0, 0.0, 45.0],
+		["malabar", map.project(76.1, 11.6), 4.0, 0.0, 45.0],
+		["amazon", map.project(-60.2, -2.9), 4.0, 0.0, 45.0],
+		["yucatan", map.project(-89.6, 18.4), 4.0, 0.0, 45.0],
+		["savanna", map.project(34.8, -2.4), 4.0, 0.0, 45.0],
+		["japan", map.project(138.3, 35.9), 4.0, 0.0, 45.0],
+		["taiga-mid", map.project(46.0, 61.5), 20.0, 0.0, 50.0],
+		["ceylon-mid", map.project(80.75, 7.3), 20.0, 0.0, 50.0],
 	]
 	var bursa := 0
 	for c in map.counties.size():
@@ -1239,7 +1272,8 @@ func _gpu_by_mode() -> void:
 	# The woods up close, in the terrain mode (P-18): mid, close, low and tilted, turned, in the Alps and the Black Forest.
 	for view in [["forest-mid", map.project(11.30, 43.82), 10.5, 0.0, 46.0], ["forest-close", map.project(11.345, 43.840), 2.6, 25.0, 42.0],
 			["forest-tilt", map.project(11.345, 43.835), 1.5, -55.0, MapCamera.MIN_PITCH], ["forest-turned", map.project(11.40, 43.95), 4.0, 150.0, MapCamera.MIN_PITCH],
-			["alps-low", map.project(11.12, 46.1), 3.0, 60.0, MapCamera.MIN_PITCH], ["black-forest", map.project(8.2, 48.0), 4.0, 0.0, 45.0]]:
+			["alps-low", map.project(11.12, 46.1), 3.0, 60.0, MapCamera.MIN_PITCH], ["black-forest", map.project(8.2, 48.0), 4.0, 0.0, 45.0],
+			["taiga", map.project(46.0, 61.5), 4.0, 0.0, 45.0], ["ceylon", map.project(80.75, 7.25), 4.0, 0.0, 45.0]]:
 		cam.yaw = deg_to_rad(view[3])
 		cam.near_pitch = view[4]
 		cam.look_at_map(view[1], view[2])
