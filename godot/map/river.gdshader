@@ -311,7 +311,9 @@ void fragment() {
 	float over = mix(land, 1.0, 1.0 - smoothstep(0.3, 0.6, mouth));
 	over *= mix(1.0, 1.0 - land, smoothstep(0.3, 0.5, -mouth));
 	over = max(over, near_mouth);
-	over *= 1.0 - smoothstep(0.3 * RUN_IN, RUN_IN, -mouth);
+	// Past the waterline it ends at once, softly: a short run into the water that hides the shore's line across
+	// the channel, then a soft fade, so no dark tongue reaches out over the lake or the sea.
+	over *= 1.0 - smoothstep(0.12, 0.55, -mouth);
 	if (over <= 0.001) {
 		discard;
 	}
@@ -346,8 +348,11 @@ void fragment() {
 			// one water: no colour step, only a fade over a few river widths from the river's own colour to the map's.
 			float water_fp = max(length(fwidth(here_rel)), 1e-5);
 			// A river's channel is deep at its middle and shallow at its banks: it cuts the lake's pale shelf with a soft
-			// edge, the shelf showing again toward its sides, so the channel never draws a line across the water.
+			// edge, the shelf showing again toward its sides, so the channel never draws a line across the water. At the
+			// mouth itself it takes whatever the map draws there, the pale rim included, blending into it over the few
+			// map pixels before the mouth: the river and the lake are then one water, with no darker tongue between them.
 			float rim_share = smoothstep(0.2, 1.0, clamp(off / max(edge, 1e-3), 0.0, 1.0));
+			rim_share = mix(rim_share, 1.0, 1.0 - smoothstep(0.0, 2.5, abs(mouth)));
 			Water sea = map_water(uv, here, d, water_fp, ground_metres(here, 0.0), abs(water_latitude(here.y)), rim_share);
 		float k = bend - swing * map_px * pow(6.2831853 * per_map_px, 2.0) * swung;
 		float tight = abs(k) * edge * map_px;
@@ -357,7 +362,7 @@ void fragment() {
 		own *= 1.0 - river_depth_shade * deep;
 		// The fade from the river's own water to the map's is a few widths of the opening mouth, and never kilometres of
 		// river painted with the lake's or the sea's water at a mid zoom.
-		float mouth_fade = clamp(12.0 * water_half * map_px, 0.15, 0.5);
+		float mouth_fade = clamp(12.0 * water_half * map_px, 0.2, 0.9);
 		vec3 water_color = mix(sea.color, own, smoothstep(0.25 * mouth_fade, mouth_fade, mouth) * banked);
 		vec2 drift = clock * vec2(0.004, 0.0025);
 		vec4 w1 = texture(noise_map, here * 6.0 / NOISE_PX + drift);
