@@ -37,7 +37,11 @@ global uniform float forest_ground;
 
 uniform float lat_top = 84.0;
 // Map pixels between the lattice's cells.
-uniform float spacing = 0.08;
+uniform float spacing = 0.044;
+// Scale of the lattice's trees relative to P-18's original sizes (P-59: believable beside P-58's smaller houses).
+const float LATTICE_SCALE = 0.45;
+// Reference size (world units) of a lattice tree for screen-pixel fade & LOD (shared with forest.gd & terrain.gdshader).
+const float LATTICE_REF = 0.055;
 // The trees the towns place (each instance its own), rather than the lattice's.
 uniform bool placed = false;
 // What each cell of the lattice holds (forest_bake.gdshader, lattice_cell's), from its first cell (forest_lattice.xy)
@@ -49,6 +53,8 @@ global uniform sampler2D forest_trees : filter_nearest, repeat_disable;
 global uniform vec4 forest_lattice;
 
 const int BLOCK = 32;
+const int HALF_BLOCK = BLOCK / 2;
+const int QUARTER_BLOCK = HALF_BLOCK * HALF_BLOCK;
 
 // The species (the atlas's order: scripts/forest/build_impostors.mjs).
 const float OAK = 0.0;
@@ -114,10 +120,10 @@ float trees_shown(vec2 xz) {
 	return forest_fade * (1.0 - smoothstep(forest_near.z, forest_near.w, length(xz - forest_near.xy)));
 }
 
-// How many screen pixels a tree some 0.12 across would span at a point, seen from `eye` (`pixels`: the projection's
-// pixels for a unit at a unit's distance). Smaller than a few, the canopy's texture draws the woods there alone.
-float tree_pixels(vec2 xz, vec3 eye, float pixels) {
-	return 0.12 * pixels / max(length(vec3(xz.x - eye.x, forest_ground - eye.y, xz.y - eye.z)), 0.01);
+// How many screen pixels a tree `ref_size` world units across would span at a point, seen from `eye` (`pixels`: the
+// projection's pixels for a unit at a unit's distance). Smaller than a few, the canopy's texture draws the woods alone.
+float tree_pixels(vec2 xz, vec3 eye, float pixels, float ref_size) {
+	return ref_size * pixels / max(length(vec3(xz.x - eye.x, forest_ground - eye.y, xz.y - eye.z)), 0.01);
 }
 
 // Whether what the towns, rivers and houses cover lies under a point (1), from the mask (a tree's crown may lean
@@ -134,6 +140,26 @@ float masked(vec2 xz) {
 float relief_height(vec2 xz) {
 	return max(textureLod(relief_map, map_uv(xz), 0.0).r, 0.0) * height_scale;
 }
+
+#ifndef FOREST_BAKE
+// Exact height on the terrain's LEAF (0.5 map-pixel) triangle mesh (terrain.gd: diagonal from (1,0) to (0,1)),
+// so smaller trees stand on the drawn triangle surface and never sink beneath concave chords on steep slopes or
+// town_flats edges.
+float terrain_mesh_height(vec2 xz) {
+	vec2 p = xz * 2.0;
+	vec2 cell = floor(p);
+	vec2 f = p - cell;
+	vec2 base = cell * 0.5;
+	float h10 = ground_height(base + vec2(0.5, 0.0), 0.0);
+	float h01 = ground_height(base + vec2(0.0, 0.5), 0.0);
+	if (f.x + f.y <= 1.0) {
+		float h00 = ground_height(base, 0.0);
+		return h00 * (1.0 - f.x - f.y) + h10 * f.x + h01 * f.y;
+	}
+	float h11 = ground_height(base + vec2(0.5, 0.5), 0.0);
+	return h10 * (1.0 - f.y) + h01 * (1.0 - f.x) + h11 * (f.x + f.y - 1.0);
+}
+#endif
 
 // The trees' line: the highest a tree grows (metres) at a latitude (the Alps' about 2,100 m at 46 N, Scandinavia's
 // about 900 m at 61 N, higher toward the tropics).
@@ -323,10 +349,10 @@ vec4 lattice_cell(ivec2 cell, int layer) {
 	float line = 1.0 - smoothstep(0.0, 0.03, abs(field_noise.g - 0.5));
 	float pasture = smoothstep(0.55, 0.85, cov.a) * (1.0 - 0.6 * clamp(cov.b * 1.6, 0.0, 1.0));
 	float clumps = smoothstep(0.66, 0.8, group.r) * (0.25 + 0.75 * pow(clump.a, 2.0));
-	float open_land = pasture * (0.003 + 0.5 * clumps + 0.3 * line * smoothstep(0.3, 0.6, clump.r));
+	float open_land = pasture * (0.001 + 0.5 * clumps + 0.3 * line * smoothstep(0.3, 0.6, clump.r));
 	// Stragglers out from the edge of the woods, themselves in groups.
 	float edge = smoothstep(0.06, 0.22, eff) * (1.0 - wood);
-	open_land += edge * (0.04 + 0.5 * smoothstep(0.55, 0.75, group.g));
+	open_land += edge * (0.025 + 0.5 * smoothstep(0.55, 0.75, group.g));
 	float p = max(wood, open_land);
 	if (r.z > p) {
 		return none;
@@ -377,11 +403,11 @@ vec4 lattice_cell(ivec2 cell, int layer) {
 		}
 		interior = step(0.825, wood) * step(r2.x, 0.85);
 		// Deep in, the crowns close over: each a little broader than its cell.
-		size = (0.09 + 0.07 * r2.y * r2.y) * mix(0.7, 1.1, wood) * (1.0 + 0.15 * interior);
+		size = (0.09 + 0.07 * r2.y * r2.y) * mix(0.7, 1.1, wood) * (1.0 + 0.22 * interior) * LATTICE_SCALE;
 	} else {
 		float wet = smoothstep(150.0, 40.0, metres) * step(abs(lat), 54.0);
 		species = open_species(biome, lat, lon, metres, edge, r2, wet, coastal);
-		size = 0.065 + 0.05 * r2.y;
+		size = (0.065 + 0.05 * r2.y) * LATTICE_SCALE;
 	}
 	if (species == SHRUB) {
 		size *= 0.7;
@@ -411,7 +437,12 @@ Tree lattice_tree(int id, vec2 block_cell, vec3 eye, float pixels, float least) 
 	t.metres = 0.0;
 	int layer = id / (BLOCK * BLOCK);
 	int k = id - layer * BLOCK * BLOCK;
-	ivec2 cell = ivec2(block_cell) + ivec2(k % BLOCK, k / BLOCK);
+	// Four interleaved 2x2 sub-grids (checkerboard first: (0,0), (1,1), then (1,0), (0,1)) so far blocks can halve
+	// their visible_instance_count uniformly with no gaps or popping.
+	int sub = k / QUARTER_BLOCK;
+	int idx = k - sub * QUARTER_BLOCK;
+	ivec2 off = ivec2((sub == 1 || sub == 2) ? 1 : 0, (sub == 1 || sub == 3) ? 1 : 0);
+	ivec2 cell = ivec2(block_cell) + ivec2((idx % HALF_BLOCK) * 2, (idx / HALF_BLOCK) * 2) + off;
 	int side = int(forest_lattice.z);
 	ivec2 at = cell - ivec2(forest_lattice.xy) + ivec2(0, layer * side);
 	if (at.x < 0 || at.y < 0 || at.x >= side || at.y >= 2 * side) {
@@ -425,7 +456,21 @@ Tree lattice_tree(int id, vec2 block_cell, vec3 eye, float pixels, float least) 
 	vec4 r2 = cell_hash(cell, uint(layer) + 11u);
 	t.yaw = r2.z * TAU;
 	t.tint = d.a;
-	float shown = trees_shown(t.xz) * smoothstep(least, 2.0 * least, tree_pixels(t.xz, eye, pixels));
+	float px = tree_pixels(t.xz, eye, pixels, LATTICE_REF);
+	float f3 = smoothstep(18.5, 23.0, px);
+	float f2 = smoothstep(15.0, 19.0, px);
+	float f1 = smoothstep(9.5, 12.5, px);
+	float lod = 1.0;
+	if (layer == 1) {
+		lod = smoothstep(18.5, 23.0, px);
+	} else if (sub == 3) {
+		lod = f3;
+	} else if (sub == 2) {
+		lod = f2;
+	} else if (sub == 1) {
+		lod = f1;
+	}
+	float shown = trees_shown(t.xz) * smoothstep(least, 2.0 * least, px) * lod;
 	if (shown < 0.02) {
 		return t;
 	}
@@ -434,7 +479,11 @@ Tree lattice_tree(int id, vec2 block_cell, vec3 eye, float pixels, float least) 
 	t.species = code - INTERIOR * t.interior;
 	t.sun = fract(d.g) / 0.98;
 	t.metres = d.b;
-	t.size = d.r * shown;
+	// As the upper sub-grids fade out at mid-far distance (100% -> 75% -> 50% -> 25% density), surviving trees
+	// swell by 1/sqrt(density) so total canopy coverage stays constant with no gaps until the canopy texture takes over.
+	float dens = 0.25 + 0.25 * f1 + 0.25 * f2 + 0.25 * f3;
+	float swell = (layer == 0) ? min(inversesqrt(dens), 1.65) : 1.0;
+	t.size = d.r * shown * swell;
 	return t;
 }
 #endif
@@ -448,7 +497,7 @@ Tree placed_tree(vec2 xz, vec4 custom, vec3 eye, float pixels, float least) {
 	t.tint = custom.z;
 	t.yaw = fract(custom.z * 7.31 + xz.x * 3.17 + xz.y * 1.93) * TAU;
 	t.interior = 0.0;
-	float px = tree_pixels(xz, eye, pixels) * custom.x / 0.12;
+	float px = tree_pixels(xz, eye, pixels, custom.x);
 	t.size = custom.x * trees_shown(xz) * smoothstep(least, 2.0 * least, px);
 	t.sun = 0.5;
 	t.metres = 0.0;

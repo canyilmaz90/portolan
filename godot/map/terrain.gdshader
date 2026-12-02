@@ -234,10 +234,10 @@ void fragment() {
 		// thick, the canopy is only the shade between them, and drawn cheaply.
 		// (How many pixels a tree spans here from the camera's distance, as the lattice reckons it: not from the
 		// screen's derivatives, which jump at the mesh's triangles' edges on a slope and drew their straight lines.)
-		float tree_px = 0.12 * abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y * 0.5
+		float tree_px = 0.055 * abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y * 0.5
 			/ max(length(CAMERA_POSITION_WORLD - vec3(map_xz.x, world_y, map_xz.y)), 0.01);
 		float trees_here = forest_fade * (1.0 - smoothstep(forest_near.z, forest_near.w, length(map_xz - forest_near.xy)))
-			* smoothstep(14.0, 28.0, tree_px);
+			* smoothstep(6.0, 12.0, tree_px);
 		bool among_trees = trees_here > 0.97;
 		// The cover warped a little, so its texels' squares never show and the woods' edges wander. From afar, four
 		// lookups a map pixel apart, turned: their mean has rounded, wandering edges where one lookup's would show the
@@ -300,7 +300,7 @@ void fragment() {
 				// Two lookups of the canopy at two scales, one turned, with a step of parallax up close. Where the trees
 				// stand thick, only its shade shows between them: one lookup each (the lower crowns between theirs) is enough.
 				bool under = trees_here > 0.97 && side_w < 0.05;
-				vec2 uv_a = canopy_xz / 1.12;
+				vec2 uv_a = canopy_xz / 0.62;
 				vec4 alb_a;
 				vec4 dat_a;
 				vec4 alb_b;
@@ -316,8 +316,8 @@ void fragment() {
 					dat_a = texture(canopy_data, uv_a);
 					// Cheap 1-step parallax offset along the view ray from tap A's height (some depth when tilted).
 					vec3 to_cam = normalize(CAMERA_POSITION_WORLD - vec3(map_xz.x, world_y, map_xz.y));
-					vec2 par_off = -to_cam.xz / max(to_cam.y, 0.45) * (alb_a.a - 0.35) * 0.042 * near_fade;
-					vec2 uv_b = (ROT37 * (canopy_xz + par_off)) / 1.89 + vec2(0.37, 0.61);
+					vec2 par_off = -to_cam.xz / max(to_cam.y, 0.45) * (alb_a.a - 0.35) * 0.023 * near_fade;
+					vec2 uv_b = (ROT37 * (canopy_xz + par_off)) / 1.04 + vec2(0.37, 0.61);
 					alb_b = texture(canopy_albedo, uv_b);
 					dat_b = texture(canopy_data, uv_b);
 				}
@@ -330,11 +330,11 @@ void fragment() {
 				float bao = mix(dat_a.b, dat_b.b, tile_w);
 				vec2 side_n = vec2(0.0);
 				if (side_w > 0.0) {
-					vec4 alb_s = texture(canopy_albedo, side_xz / 1.12);
-					vec4 dat_s = texture(canopy_data, side_xz / 1.12);
+					vec4 alb_s = texture(canopy_albedo, side_xz / 0.62);
+					vec4 dat_s = texture(canopy_data, side_xz / 0.62);
 					if (side_mix > 0.001) {
-						alb_s = mix(alb_s, texture(canopy_albedo, side_xz2 / 1.12), side_mix);
-						dat_s = mix(dat_s, texture(canopy_data, side_xz2 / 1.12), side_mix);
+						alb_s = mix(alb_s, texture(canopy_albedo, side_xz2 / 0.62), side_mix);
+						dat_s = mix(dat_s, texture(canopy_data, side_xz2 / 0.62), side_mix);
 					}
 					raw_alb = mix(raw_alb, alb_s.rgb, side_w);
 					bh = mix(bh, alb_s.a, side_w);
