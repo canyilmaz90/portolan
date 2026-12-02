@@ -26,6 +26,10 @@ uniform sampler2D canopy_data : filter_linear_mipmap, repeat_enable;
 // Where the trees stand up close (forest.gd, forest_place.gdshaderinc): the canopy under them is their shade.
 global uniform vec4 forest_near;
 global uniform float forest_fade;
+// What no tree of the lattice stands on (forest.gd's mask, as forest_place.gdshaderinc reads it): a town's ground,
+// its fields and claimed copses, its roads.
+global uniform sampler2D forest_mask : filter_linear, repeat_disable;
+global uniform vec4 forest_mask_rect;
 uniform float lat_top = 84.0;
 uniform vec3 rock_dark : source_color = vec3(0.33, 0.31, 0.28);
 uniform vec3 rock_light : source_color = vec3(0.58, 0.55, 0.5);
@@ -218,11 +222,19 @@ void fragment() {
 
 	// The woods (P-18): the canopy seen from above, everywhere the land cover has trees, from the world view in; up
 	// close the trees stand on it (forest.gd), and it is the shade between their crowns.
+	// Among the trees, how much of what shows is their floor, and the crowns' shade on it (laid after the snow).
+	float floor_w = 0.0;
+	float floor_shade = 1.0;
+	float open_w = 0.0;
 	if (c.r > 0.005 && land > 0.001) {
 		// How much the trees stand here (forest.gd's fade with the camera's height and distance): where they stand
 		// thick, the canopy is only the shade between them, and drawn cheaply.
+		// (How many pixels a tree spans here from the camera's distance, as the lattice reckons it: not from the
+		// screen's derivatives, which jump at the mesh's triangles' edges on a slope and drew their straight lines.)
+		float tree_px = 0.12 * abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y * 0.5
+			/ max(length(CAMERA_POSITION_WORLD - vec3(map_xz.x, world_y, map_xz.y)), 0.01);
 		float trees_here = forest_fade * (1.0 - smoothstep(forest_near.z, forest_near.w, length(map_xz - forest_near.xy)))
-			* smoothstep(14.0, 28.0, 0.12 / max(footprint, 1e-5));
+			* smoothstep(14.0, 28.0, tree_px);
 		bool among_trees = trees_here > 0.97;
 		// The cover warped a little, so its texels' squares never show and the woods' edges wander. From afar, four
 		// lookups a map pixel apart, turned: their mean has rounded, wandering edges where one lookup's would show the
@@ -251,7 +263,7 @@ void fragment() {
 			// The wood's biome (biome.gdshaderinc), and its leaf by its own latitude's season.
 			float wlat = latitude(map_xz.y);
 			vec3 ground_rgb = textureLod(ground, uv, 4.0).rgb;
-			int biome = biome_at(wlat, map_xz.x / map_size.x * 360.0 - 180.0, metres, ground_rgb, cov_w);
+			int biome = biome_at(wlat, map_xz.x / map_size.x * 360.0 - 180.0, metres, ground_rgb, cov_w, (fine.a - 0.5) * 2.0);
 			float foliage = foliage_at(wlat);
 			vec3 leaf_mul = pow(clamp(leaf_at(wlat), vec3(0.42), vec3(1.75)), vec3(1.9));
 			// Stands of one kind or another drifting slowly over the hills (oak and chestnut, beech, conifers).
@@ -278,7 +290,7 @@ void fragment() {
 
 			{
 				// Two lookups of the canopy at two scales, one turned, with a step of parallax up close. Where the trees
-				// stand thick, only its shade shows between them: its blur, one lookup each, is enough.
+				// stand thick, only its shade shows between them: one lookup each (the lower crowns between theirs) is enough.
 				bool under = trees_here > 0.97 && side_w < 0.05;
 				vec2 uv_a = canopy_xz / 1.12;
 				vec4 alb_a;
@@ -286,8 +298,8 @@ void fragment() {
 				vec4 alb_b;
 				vec4 dat_b;
 				if (under) {
-					alb_a = textureLod(canopy_albedo, uv_a, 5.0);
-					dat_a = textureLod(canopy_data, uv_a, 5.0);
+					alb_a = texture(canopy_albedo, uv_a);
+					dat_a = texture(canopy_data, uv_a);
 					alb_b = alb_a;
 					dat_b = dat_a;
 					side_w = 0.0;
@@ -352,12 +364,13 @@ void fragment() {
 				float patch = smoothstep(0.42, 0.58, st_n.r);
 				vec3 cast_a = mix(vec3(0.74, 0.86, 0.82), vec3(1.22, 1.12, 0.78), smoothstep(0.3, 0.7, st_n.g));
 				vec3 cast_b = mix(vec3(0.96, 1.22, 0.9), vec3(0.62, 0.72, 0.72), smoothstep(0.3, 0.7, st_n.b));
-				canopy_albedo_c *= mix(cast_a, cast_b, patch);
+				// (Only a hint over the canopy's own colour: the crowns carry their stand's tone themselves.)
+				canopy_albedo_c *= mix(vec3(1.0), mix(cast_a, cast_b, patch), 0.3);
 				// The biome's own cast: the rainforest's fresher, deeper greens; the dry lands' dull olive.
 				if (biome == RAINFOREST) {
 					canopy_albedo_c *= vec3(0.8, 0.98, 0.9);
 				} else if (biome == MEDITERRANEAN || biome == SAVANNA) {
-					canopy_albedo_c *= vec3(1.08, 1.0, 0.84);
+					canopy_albedo_c *= vec3(1.04, 1.0, 0.92);
 				}
 			}
 
@@ -365,7 +378,7 @@ void fragment() {
 			float edge_break = 0.15 * (broad.a - 0.5) + 0.14 * (canopy_h - 0.44) + 0.06 * (fine.a - 0.5);
 			float crop_push = smoothstep(0.22, 0.62, cov_w.b) * 0.22;
 			float eff_cov = cov_w.r - crop_push + edge_break;
-			float forest_mask = smoothstep(0.18, 0.48, eff_cov) * land;
+			float wood_mask = smoothstep(0.18, 0.48, eff_cov) * land;
 			// Where the trees stand, their shade lies where they stand thick, as the trees' own lattice has the wood
 			// (forest_place.gdshaderinc): an open wood's ground is its grass between them.
 			float wood_l = 0.0;
@@ -373,9 +386,9 @@ void fragment() {
 				vec4 clump = textureLod(noise_map, map_xz * 2.2 / NOISE_PX, 0.0);
 				float eff_l = cov_w.r - smoothstep(0.22, 0.62, cov_w.b) * 0.22 + (clump.b - 0.5) * 0.2;
 				wood_l = smoothstep(0.2, 0.46, eff_l);
-				forest_mask = mix(forest_mask, wood_l * land, trees_here);
+				wood_mask = mix(wood_mask, wood_l * land, trees_here);
 			}
-			float scrub_mask = smoothstep(0.08, 0.24, eff_cov) * (1.0 - forest_mask) * land;
+			float scrub_mask = smoothstep(0.08, 0.24, eff_cov) * (1.0 - wood_mask) * land;
 
 			// Warm NW sunlight + cool shaded crevices + terrain valley occlusion.
 			vec3 sun_tint = mix(vec3(0.70, 0.80, 0.94), vec3(1.08, 0.99, 0.86), canopy_sun);
@@ -398,39 +411,65 @@ void fragment() {
 				// their shade, nearly black but for its glades and the sun's flecks; an open wood's floor, or a wood in
 				// winter's bare boughs, in the sun). The shade keeps the ground's own colour, greened a little by the
 				// light through the leaves: never one grey.
-				float glade_raw = wood_glade(map_xz, fine.g);
-				float glade = smoothstep(0.15, 0.6, glade_raw);
-				// A glade's floor is the open ground's own: its grass in the sun (from its edge in, before the sun
-				// reaches it, so no rim of the wood's lit litter rings it).
-				floor_col = mix(floor_col, base, smoothstep(0.02, 0.3, glade_raw));
+				// Where the lattice's trees keep off a town's land (its grazed copses and wood pastures, where its own
+				// trees stand), the floor is the open ground's grass in the sun, as in a glade.
+				vec2 mask_uv = (map_xz - forest_mask_rect.xy) * forest_mask_rect.w;
+				float town_land = (mask_uv.x > 0.0 && mask_uv.y > 0.0 && mask_uv.x < 1.0 && mask_uv.y < 1.0)
+					? textureLod(forest_mask, mask_uv, 0.0).r : 0.0;
+				float glade = max(wood_glade(map_xz, fine.g), smoothstep(0.2, 0.8, town_land));
+				// A glade's floor is the open ground's own: its grass in the sun.
+				floor_col = mix(floor_col, base, glade);
 				float fleck = smoothstep(0.5, 0.9, fine.b * 0.6 + fine.a * 0.4);
-				float leafy = mix(foliage, 1.0, conif);
-				float closed = wood_l * mix(0.45, 1.0, leafy) * (1.0 - glade);
-				float lit = mix(1.0, 0.1 + 0.3 * fleck, closed);
-				vec3 through = mix(vec3(1.0), vec3(0.82, 1.0, 0.78), closed * leafy);
-				floor_col *= light * lit * through;
-				forest_col = mix(forest_col, floor_col, trees_here * (1.0 - 0.45 * side_w));
+				// (In leaf all year: the conifers, and most of a Mediterranean wood, its holm oaks and pines.)
+				float evergreen = max(conif, biome == MEDITERRANEAN ? 0.75 : (biome == EAST_ASIA ? 0.5 : 0.0));
+				float leafy = mix(foliage, 1.0, evergreen);
+				// Bare boughs still shade the floor, in a lace of twigs: the winter wood's floor is grey-brown and
+				// broken, never a pale flat field.
+				float twigs = mix(0.55 + 0.45 * fine.r, 1.0, leafy);
+				// (A dry land's pine wood is open: its floor lies in the sun but for the crowns' own shadows.)
+				float open_pines = (biome == MEDITERRANEAN || biome == SAVANNA) ? 0.45 * conif : 0.0;
+				// How much of what shows between the trees is the floor: where the wood is thin, in its glades, in a dry
+				// pine wood, and under bare boughs in winter. Elsewhere, in a closed wood in leaf, what shows between
+				// the lattice's crowns is more crowns of the same stand, a little lower, lit as theirs (the canopy's
+				// own texture): a closed wood reads as one roof of green, as photographs from above show it.
+				open_w = max(max(glade, 1.0 - wood_l), max(0.8 * open_pines, 0.85 * (1.0 - leafy)));
+				vec3 through = mix(vec3(1.0), vec3(0.85, 1.0, 0.8), wood_l * leafy * (1.0 - glade));
+				floor_col *= light * through;
+				float side_k = trees_here * (1.0 - 0.45 * side_w);
+				vec3 lower = mix(vec3(dot(forest_col, vec3(0.2126, 0.7152, 0.0722))), forest_col, 0.85) * 0.74;
+				forest_col = mix(forest_col, mix(lower, floor_col, open_w), side_k);
+				floor_w = side_k * open_w;
+				// The crowns' shade over the floor, laid after its snow (below), so snow between the trees lies in it:
+				// in leaf a soft shade with the sun's flecks, bare a lace of twigs.
+				float shade_amt = wood_l * (1.0 - glade) * (1.0 - open_pines);
+				floor_shade = mix(1.0, mix(0.6 + 0.4 * fleck, twigs, 1.0 - leafy), shade_amt);
 			}
 
 			// Scrub ecotone: mottled dark heather/bramble/bush tufts transitioning gently into open meadows.
 			vec3 scrub_col = mix(base * light * 0.82, forest_col * 0.96, 0.55 * smoothstep(0.22, 0.72, canopy_h));
 			land_color = mix(land_color, scrub_col, scrub_mask * 0.78);
-			land_color = mix(land_color, forest_col, forest_mask);
+			land_color = mix(land_color, forest_col, wood_mask);
 
 			// Winter snow over woodland: dusts sunlit upper crowns while dark crevices & conifers stay readable.
 			float canopy_snow = smoothstep(0.26, 0.78, canopy_h) * smoothstep(0.28, 0.76, canopy_ao) * mix(0.88, 0.62, conif);
 			// From afar the snow in a bare broadleaf wood shows between its trees and on them, so the wood reads
 			// grey-white over the snowfield, the conifers' darker: not a dark hole in it.
 			canopy_snow = mix(canopy_snow, mix(0.8, 0.5, conif), far_fade);
-			// Among the trees up close, what shows between them is the floor: under its snow as the open ground is,
-			// a little less under a closed conifer canopy, which holds some of it in its crowns.
-			canopy_snow = mix(canopy_snow, mix(0.9, 0.55, wood_l * conif), trees_here);
-			snow_cover = mix(snow_cover, snowy * canopy_snow, forest_mask);
+			// Among the trees up close, the floor between them lies under its snow as the open ground does; the lower
+			// crowns hold it on their tops.
+			canopy_snow = mix(canopy_snow, mix(canopy_snow, 0.95, open_w), trees_here);
+			snow_cover = mix(snow_cover, snowy * canopy_snow, wood_mask);
+			floor_w *= wood_mask;
 		}
 	}
 
 	// Snow on ground (and crown tops in wooded areas).
 	land_color = mix(land_color, snow * (0.5 + 0.42 * sun) * mix(1.0, occlusion, 0.5), snow_cover);
+	// The crowns' shade on the wood's floor and its snow: snow between the trees shows grey in their shade, white
+	// only in the gaps the sun reaches.
+	// (On snow the shade is light and blue, lit by the sky: the snow between a winter wood's trees reads white.)
+	vec3 shade_rgb = mix(vec3(floor_shade), mix(vec3(1.0), vec3(0.8, 0.87, 1.0), clamp((1.0 - floor_shade) * 1.6, 0.0, 1.0)), snow_cover);
+	land_color *= mix(vec3(1.0), shade_rgb, floor_w);
 	// Occupied land's stripes, what's picked and where an army can't march (land_color.gdshaderinc).
 	land_color = dress_land(map_xz, land_color, sun, footprint);
 

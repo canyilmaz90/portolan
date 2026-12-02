@@ -162,10 +162,13 @@ void fragment() {
 			col_w = mix(col_w, texture(trees_winter, uv_b), v_blend);
 		}
 		float bare_t = 1.0 - smoothstep(0.08, 0.72, foliage);
+		// Bare twigs seen from above are a warm brown-grey lace (beech's grey bark warmed by its buds and its last
+		// leaves, oak's brown), darker than their drawing, and the floor shows through them.
+		col_w.rgb *= vec3(0.84, 0.76, 0.66);
 		col_s = mix(col_s, col_w, bare_t);
 	}
 
-	float cutoff = (bare_kind && foliage < 0.25) ? 0.30 : 0.44;
+	float cutoff = (bare_kind && foliage < 0.25) ? 0.5 : 0.44;
 	if (col_s.a < cutoff) {
 		discard;
 	}
@@ -221,7 +224,7 @@ void fragment() {
 		// Snow lies in clots on the tops of the boughs, white on the dark green, not as a grey veil over the whole
 		// crown; a bare tree's twigs hold little of it.
 		float snow_top = smoothstep(0.62, 0.86, n_world.y) * smoothstep(0.5, 0.8, crown_ao);
-		float s_mask = v_snowy * snow_top * (bare_kind ? 0.35 : 0.9);
+		float s_mask = v_snowy * snow_top * (bare_kind ? 0.12 : 0.9);
 		vec3 snow_lit = snow_color * (0.55 + 0.4 * ndl) * v_ground_light;
 		color = mix(color, snow_lit, s_mask);
 	}

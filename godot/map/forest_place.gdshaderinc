@@ -178,7 +178,7 @@ float stand_species(int biome, float lat, float lon, float metres, float conif, 
 		// Pines on the dry south slopes and by the sea (maritime and stone pines), Aleppo and black pines inland and
 		// up the hills; holm oak on the dry slopes; deciduous oak and chestnut on the cooler north slopes and in the
 		// valleys; beech and black pine high up.
-		float pines = clamp(conif * 1.6 + 0.12 * facing + (coastal ? 0.15 : 0.0), 0.05, 0.9);
+		float pines = clamp(conif * 0.9 + 0.1 * facing + (coastal ? 0.2 : 0.0), 0.03, 0.8);
 		if (u < pines) {
 			return coastal ? PINE : (metres > 800.0 ? ALEPPO : (fract(u * 5.7) < 0.6 ? ALEPPO : PINE));
 		}
@@ -212,7 +212,7 @@ float stand_species(int biome, float lat, float lon, float metres, float conif, 
 
 // The wood's stands at a point: stands of a map pixel or so (some hundred trees), their outlines wandering; the
 // stand's own number (x), its neighbour's across the nearest edge (y), how near that edge is (z: 1 on it, 0 a
-// third of a pixel in) and the stand's own tone (w).
+// pixel or so in) and the stand's own tone (w).
 vec4 stands_at(vec2 xz) {
 	vec4 warp = textureLod(noise_map, xz * 1.3 / NOISE_PX, 0.0);
 	vec2 p = (xz + (warp.rg - 0.5) * 1.1) / 1.15;
@@ -237,7 +237,7 @@ vec4 stands_at(vec2 xz) {
 			}
 		}
 	}
-	return vec4(h1.z, h2.z, 1.0 - smoothstep(0.0, 0.3, d2 - d1), h1.w);
+	return vec4(h1.z, h2.z, 1.0 - smoothstep(0.0, 0.75, d2 - d1), h1.w);
 }
 
 // The species of a tree standing in the open land at a point.
@@ -341,11 +341,12 @@ vec4 lattice_cell(ivec2 cell, int layer) {
 		return none;
 	}
 	float lon = xz.x / map_size.x * 360.0 - 180.0;
-	int biome = biome_at(lat, lon, metres, textureLod(ground, map_uv(xz), 4.0).rgb, cov);
+	vec4 st = stands_at(xz);
+	// (The biome's edge by whole stands, a few trees astray.)
+	int biome = biome_at(lat, lon, metres, textureLod(ground, map_uv(xz), 4.0).rgb, cov, (st.w - 0.5) * 1.5 + (r2.w - 0.5) * 0.5);
 	bool coastal = coast_linear_lod0(xz, map_size) < 1.5;
 	// The slope's facing: 1 toward the south (the sun's side, dry), -1 toward the north (cool), by the relief.
 	float facing = clamp(grad.y * 3.0, -1.0, 1.0) * (lat < 0.0 ? -1.0 : 1.0);
-	vec4 st = stands_at(xz);
 	float species;
 	float size;
 	float interior = 0.0;
@@ -354,9 +355,20 @@ vec4 lattice_cell(ivec2 cell, int layer) {
 		vec4 stand = textureLod(noise_map, xz * 0.55 / NOISE_PX, 0.0);
 		float conif = clamp(cov.g * 1.45 + (stand.r - 0.5) * 0.2, 0.0, 0.95);
 		// Most trees are their stand's; toward its edge more of the neighbour's mix in; a few of any kind.
-		float own = mix(0.85, 0.5, st.z);
-		float u = r2.x < own ? st.x : (r2.x < own + 0.6 * (1.0 - own) ? st.y : r2.y);
+		// (Over a wide band, so one stand fades into the next, a bare winter oak wood into the spruce beside it.)
+		float own = mix(0.88, 0.45, st.z);
+		float u = r2.x < own ? st.x : (r2.x < own + 0.75 * (1.0 - own) ? st.y : r2.y);
 		species = stand_species(biome, lat, lon, metres, conif, facing, coastal, u);
+		// A temperate wood mostly of conifers (the Black Forest's, the Alps' fir and spruce) is not cut into stands of
+		// beech and of fir: its beech and oak stand among the fir in small groups and as single trees, most on the
+		// lower slopes and the faces to the sun.
+		if (biome == TEMPERATE && conif > 0.4) {
+			float montane = 750.0 + 300.0 * clamp((46.0 - abs(lat)) / 6.0, 0.0, 1.0);
+			float low = 1.0 - clamp((metres - montane) / 700.0, 0.0, 1.0);
+			float groups = smoothstep(0.68, 0.82, group.b + 0.1 * facing + 0.08 * low);
+			bool broad = r.x < groups * 0.85 || r.y < (0.03 + 0.03 * facing) * low;
+			species = broad ? (metres > montane - 150.0 ? BEECH : OAK) : stand_species(biome, lat, lon, metres, conif, facing, coastal, st.x * max(conif - 0.16, 0.01));
+		}
 		// The rainforest's emergents rise here and there over its canopy.
 		if (biome == RAINFOREST && r2.z < 0.1) {
 			species = EMERGENT;
@@ -376,7 +388,8 @@ vec4 lattice_cell(ivec2 cell, int layer) {
 	} else if (species == PINE || species == ALEPPO) {
 		// (Their pictures' crowns are open and small in their frames: drawn a little larger, so a pine wood closes
 		// as a pine wood does.)
-		size *= 1.2;
+		// (Deep in, a pine wood's crowns close a little more, as stone and maritime pines' umbrellas do from above.)
+		size *= mix(1.0, 1.15, wood);
 	}
 	// Steeper than two cells' worth of surface: the crowns spread wider over the rest, as a slope's trees lean out
 	// over the fall of the ground.

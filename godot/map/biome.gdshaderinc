@@ -20,10 +20,15 @@ float land_dryness(vec3 ground_rgb) {
 }
 
 // The biome at a point: its signed latitude and longitude (degrees), height (metres), the colour of its ground
-// (linear) and its cover (land_color.gdshaderinc's: r wooded, g conifers' share, b crops, a not bare).
-int biome_at(float lat, float lon, float metres, vec3 ground_rgb, vec4 cov) {
+// (linear), its cover (land_color.gdshaderinc's: r wooded, g conifers' share, b crops, a not bare), and `j` (-1 to 1)
+// a jitter, so a biome's edge is a band where its stands and the next one's mingle, not a line: the trees pass their
+// stand's number, the canopy a fine noise.
+int biome_at(float lat, float lon, float metres, vec3 ground_rgb, vec4 cov, float j) {
+	lat += 0.9 * j;
+	lon += 1.2 * j;
+	metres += 150.0 * j;
 	float alat = abs(lat);
-	float dry = land_dryness(ground_rgb);
+	float dry = land_dryness(ground_rgb) + 0.18 * j;
 	// The tropics (and their mountains up to the cloud forest, which reads as rainforest from above).
 	if (alat < 23.5 + 2.5 * (1.0 - dry)) {
 		return (dry < 0.5 && cov.r > 0.35) ? RAINFOREST : SAVANNA;
@@ -50,12 +55,35 @@ int biome_at(float lat, float lon, float metres, vec3 ground_rgb, vec4 cov) {
 	return TEMPERATE;
 }
 
-// A glade in a wood (0 none, 1 open), a few trees across, its edge wandering (`fine_g`: land_color's noise at 24 a
-// map pixel, the terrain's `fine.g`): the trees' lattice leaves it open (forest_place.gdshaderinc) and the terrain
-// lights its floor (terrain.gdshader), so the two agree.
+// A glade in a wood (0 none, 1 open): rare, a few crowns across, where the land explains it: on a ridge's top
+// (thin soil, the herders' and charcoal burners' clearings by the tracks along it) and where the cover itself says
+// the wood is thinner (rocky or poor ground). At most one in a cell of 2.5 map pixels, its centre well inside it, so
+// one hash finds it; its outline lobed by a broad noise and ragged by `fine_g` (land_color's noise at 24 a map pixel,
+// the terrain's `fine.g`). The trees' lattice leaves it open but for a straggler or two (forest_place.gdshaderinc),
+// and the terrain shows its grass (terrain.gdshader), so the two agree.
 float wood_glade(vec2 xz, float fine_g) {
-	float n = textureLod(noise_map, xz * 6.0 / NOISE_PX, 0.0).r;
-	return smoothstep(0.64, 0.8, n + 0.16 * (fine_g - 0.5));
+	const float G = 2.5;
+	ivec2 cell = ivec2(floor(xz / G));
+	uvec2 q = uvec2(cell) * uvec2(2246822519u, 3266489917u);
+	uint n = (q.x ^ (q.y >> 7u) ^ q.y ^ 0x9e3779b9u) * 668265263u;
+	n ^= n >> 15u;
+	vec4 h = vec4(uvec4(n, n * 747796405u, n * 2891336453u, n * 1103515245u) >> 8u) / 16777216.0;
+	vec2 c = (vec2(cell) + 0.3 + 0.4 * h.zw) * G;
+	vec2 off = xz - c;
+	// (Out early, before any read: beyond any glade's reach, or a cell whose number allows none whatever its land.)
+	if (dot(off, off) > 0.09 || h.x > 0.66) {
+		return 0.0;
+	}
+	float h0 = ground_metres(c, 0.0);
+	float ridge = smoothstep(15.0, 90.0, h0 - ground_metres(c, 3.0));
+	float thin = 1.0 - smoothstep(0.55, 0.9, textureLod(cover, map_uv(c), 0.0).r);
+	if (h.x > 0.06 + 0.3 * ridge + 0.3 * thin) {
+		return 0.0;
+	}
+	float r = 0.06 + 0.07 * h.y + 0.03 * ridge;
+	vec4 w = textureLod(noise_map, xz * 6.0 / NOISE_PX, 0.0);
+	float d = length(off + (w.rg - 0.5) * 0.9 * r) * (0.8 + 0.5 * w.b) + 0.35 * r * (fine_g - 0.5);
+	return 1.0 - smoothstep(0.5 * r, r, d);
 }
 
 // How much of a year's leaf a deciduous tree carries today at a latitude (land_color.gdshaderinc's FOLIAGE, half a
