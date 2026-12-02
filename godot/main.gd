@@ -957,7 +957,8 @@ func _bench(dir: String, views_only: bool) -> void:
 		["palermo", map.project(13.36, 38.12), 5.0],
 		["bari", map.project(16.87, 41.12), 4.0],
 		["ancona", map.project(13.51, 43.62), 4.0],
-		["urbino", map.project(12.91, 43.91), 4.0],
+		["urbino", map.project(12.64, 43.73), 4.0],
+		["pesaro", map.project(12.91, 43.91), 4.0],
 		["fermo", map.project(13.72, 43.16), 4.0],
 		# Small towns, laid along their streets: Gubbio on its hillside, Varese.
 		["gubbio", map.project(12.58, 43.35), 3.5, 0.0, 50.0],
