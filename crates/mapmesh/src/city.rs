@@ -382,6 +382,29 @@ impl Wet {
         best
     }
 
+    /// Whether `p` (map pixels) lies in a river's open water as it is drawn: within some 0.7 of its half width of its
+    /// course (beyond, to its half width, its shallows and muddy edge are drawn dark).
+    fn in_water(&self, p: [f32; 2]) -> bool {
+        for band in &self.bands {
+            for k in 0..band.points.len().saturating_sub(1) {
+                let (a, b) = (band.points[k], band.points[k + 1]);
+                if away(&[a, b], p) > 0.5 {
+                    continue;
+                }
+                let steps = (length(sub(b, a)) / 0.02).ceil().max(1.0) as usize;
+                let mut last = band.course(k, 0.0);
+                for j in 1..=steps {
+                    let next = band.course(k, j as f32 / steps as f32);
+                    if away(&[last.0, next.0], p) < 0.7 * last.1.min(next.1) {
+                        return true;
+                    }
+                    last = next;
+                }
+            }
+        }
+        false
+    }
+
     /// The river nearest `p`, if one runs within `within` (map pixels): its nearest point, the way it runs there and
     /// how far its water reaches from it.
     fn nearest(&self, p: [f32; 2], within: f32) -> Option<RiverAt> {
@@ -446,6 +469,14 @@ impl Ground<'_> {
         (lat, lon)
     }
 
+    /// The point of the layout at longitude `lon` and latitude `lat` in degrees (`lat_lon`'s inverse).
+    pub(crate) fn at_lon_lat(&self, lon: f32, lat: f32) -> [f32; 2] {
+        let top = 1.25 * (PI / 4.0 + 0.4 * 84f32.to_radians()).tan().ln();
+        let y = 1.25 * (PI / 4.0 + 0.4 * lat.to_radians()).tan().ln();
+        let real = [(lon + 180.0) / 360.0 * self.width as f32, (top - y) * (self.width as f32 / TAU)];
+        self.local(real)
+    }
+
     /// Metres on the ground one unit of the layout spans at `p` (east to west at its latitude: the map is Miller's,
     /// its x the longitude). Read where the way goes, not at the anchor: the network's layout is anchored at the
     /// map's corner, at 84 degrees north, where a unit spans a seventh of what it does over Italy.
@@ -471,6 +502,11 @@ impl Ground<'_> {
         let h = |dx: f32, dy: f32| self.heights.surface_at(p[0] + dx, p[1] + dy);
         let (gx, gy) = (h(0.5, 0.0) - h(-0.5, 0.0), h(0.0, 0.5) - h(0.0, -0.5));
         (gx * gx + gy * gy).sqrt()
+    }
+
+    /// Whether a river's own water (not its bank) is here, as it is drawn.
+    pub(crate) fn in_water(&self, p: [f32; 2]) -> bool {
+        self.wet.is_some_and(|w| w.wet(self.real(p)) && w.in_water(self.real(p)))
     }
 
     /// Whether a river's water runs here as it is drawn (or its bank is here).
@@ -678,6 +714,10 @@ fn rgb(r: f32, g: f32, b: f32) -> Rgb {
 }
 fn shade(c: Rgb, k: f32) -> Rgb {
     [c[0] * k, c[1] * k, c[2] * k]
+}
+/// `a` taken `k` of the way toward `b`.
+fn mix_rgb(a: Rgb, b: Rgb, k: f32) -> Rgb {
+    [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]
 }
 
 fn mix(mut x: u32) -> u32 {
@@ -2611,6 +2651,233 @@ fn bridge(out: &mut Geometry, a: P2, b: P2, covered: bool, stone: Rgb, tiles: Rg
     out.following(from);
 }
 
+/// What a river bridge carries (`data/map/towns-1490.json`'s `kind`).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(crate) enum Span {
+    /// Stone (or brick) arches between parapets: Florence's Carraia and Santa Trinita, Verona's Ponte Pietra.
+    Plain,
+    /// Two rows of shops on it, their backrooms out over the water on brackets (the Ponte Vecchio's, the butchers'
+    /// from 1442).
+    Shops,
+    /// A small chapel or a hermit's cell on each pier (the Rubaconte's: Saints Catherine, Barbara and Lawrence).
+    Chapels,
+    /// Under a roof on arcades (Pavia's Ponte Coperto).
+    Roofed,
+    /// Battlemented, a tower over its piers (Verona's Ponte Scaligero).
+    Fortified,
+}
+
+impl Span {
+    pub(crate) fn of(kind: &str) -> Self {
+        match kind {
+            "shops" => Span::Shops,
+            "chapels" => Span::Chapels,
+            "roofed" => Span::Roofed,
+            "fortified" => Span::Fortified,
+            _ => Span::Plain,
+        }
+    }
+}
+
+/// A river bridge from `a` to `b` (each end on its bank), of `stone`, as the bridges of 1490 stood (the user, 2
+/// December, of the pale decks: real bridges are "stone arches in the colour of the town's stone or brick, with
+/// parapets"): its arches on piers with cutwaters up and down stream, the spandrels of its own stone over each arch's
+/// dark vault, its road between parapets; and what its `span` carries.
+pub(crate) fn arched(out: &mut Geometry, a: P2, b: P2, span: Span, stone: Rgb, tiles: Rgb) {
+    let from = out.positions.len();
+    let way = unit(sub(b, a));
+    let side = turn(way);
+    let (a, b) = (sub(a, mul(way, 0.03)), add(b, mul(way, 0.03)));
+    let long = length(sub(b, a));
+    let foot = lerp(a, b, 0.5);
+    let seed = ((a[0] * 997.0) as i32) ^ ((b[1] * 991.0) as i32);
+    let wide = match span {
+        Span::Shops => 0.07,
+        Span::Roofed => 0.04,
+        _ => 0.034,
+    };
+    let (deck, crown, spring) = (0.042, 0.03, 0.004);
+    let along = |t: f32| add(a, mul(way, t));
+    let edge = |t: f32, hand: f32, by: f32| add(along(t), mul(side, hand * by));
+    let (body, dark, parapet) = (stone, shade(stone, 0.42), shade(stone, 1.06));
+    // Its abutments on the banks.
+    for (t0, t1) in [(0.0, 0.035), (long - 0.035, long)] {
+        let q = [edge(t0, -1.0, wide), edge(t1, -1.0, wide), edge(t1, 1.0, wide), edge(t0, 1.0, wide)];
+        out.prism(foot, &q, -0.04, deck, shade(body, 0.95), STONE);
+    }
+    // Its arches: as many as its length takes (the Ponte Vecchio's three, the Rubaconte's nine), a pier between each.
+    let n = match span {
+        Span::Shops => 3,
+        Span::Chapels => ((long - 0.07) / 0.065).round().max(3.0) as usize,
+        _ => ((long - 0.07) / 0.1).round().max(2.0) as usize,
+    };
+    let pier_half = 0.011;
+    let (s0, s1) = (0.035, long - 0.035);
+    let pier_at = |k: usize| s0 + (s1 - s0) * k as f32 / n as f32;
+    for k in 1..n {
+        let t = pier_at(k);
+        let q = [
+            edge(t - pier_half, -1.0, wide),
+            edge(t + pier_half, -1.0, wide),
+            edge(t + pier_half, 1.0, wide),
+            edge(t - pier_half, 1.0, wide),
+        ];
+        out.prism(foot, &q, -0.04, deck, shade(body, 0.9), STONE);
+        for hand in [-1.0, 1.0] {
+            let cut = [edge(t - pier_half, hand, wide), edge(t + pier_half, hand, wide), edge(t, hand, wide + 0.022)];
+            out.prism(foot, &cut, -0.04, crown - 0.004, shade(body, 0.86), STONE);
+        }
+    }
+    // Each arch's spandrels over its curve on both faces, its vault dark beneath.
+    let steps = 4;
+    for k in 0..n {
+        let (t0, t1) = (
+            pier_at(k) + if k == 0 { 0.0 } else { pier_half },
+            pier_at(k + 1) - if k + 1 == n { 0.0 } else { pier_half },
+        );
+        let curve = |i: usize| {
+            let f = i as f32 / steps as f32;
+            (t0 + (t1 - t0) * f, spring + (crown - spring) * (PI * f).sin().powf(0.6))
+        };
+        for i in 0..steps {
+            let ((ta, ya), (tb, yb)) = (curve(i), curve(i + 1));
+            for hand in [-1.0, 1.0] {
+                let (p, q) = (edge(ta, hand, wide), edge(tb, hand, wide));
+                out.face(
+                    &[up(p, ya), up(q, yb), up(q, deck), up(p, deck)],
+                    &[
+                        [ta / BAY, ya / STOREY],
+                        [tb / BAY, yb / STOREY],
+                        [tb / BAY, deck / STOREY],
+                        [ta / BAY, deck / STOREY],
+                    ],
+                    foot,
+                    [side[0] * hand, 0.0, side[1] * hand],
+                    &[shade(body, 0.86), shade(body, 0.86), body, body],
+                    STONE,
+                );
+            }
+            let (p0, p1, q1, q0) =
+                (edge(ta, -1.0, wide), edge(ta, 1.0, wide), edge(tb, 1.0, wide), edge(tb, -1.0, wide));
+            out.face(
+                &[up(p0, ya), up(p1, ya), up(q1, yb), up(q0, yb)],
+                &[[0.0, 0.0]],
+                foot,
+                [0.0, -1.0, 0.0],
+                &[dark],
+                STONE,
+            );
+        }
+    }
+    // Its road, and its parapets (battlemented on a fortified bridge).
+    let road = [edge(0.0, -1.0, wide), edge(long, -1.0, wide), edge(long, 1.0, wide), edge(0.0, 1.0, wide)];
+    out.top(foot, &road, deck, shade(body, 0.8), STONE);
+    for hand in [-1.0, 1.0] {
+        let rail = [
+            edge(0.0, hand, wide),
+            edge(long, hand, wide),
+            edge(long, hand, wide - 0.006),
+            edge(0.0, hand, wide - 0.006),
+        ];
+        if span == Span::Fortified {
+            out.walls(
+                foot,
+                &rail,
+                deck,
+                deck + 0.03 + MERLON * 0.5,
+                parapet,
+                BATTLEMENT,
+                (MERLON * 0.5, deck + 0.03, 0.0),
+                0.8,
+            );
+            out.top(foot, &rail, deck + 0.03, parapet, STONE);
+        } else {
+            out.prism(foot, &rail, deck, deck + 0.012, parapet, STONE);
+        }
+    }
+    match span {
+        Span::Plain => {}
+        Span::Shops => {
+            // Shops wall to wall along both sides but at its middle, where the road opens on the river; each its own
+            // width, height and plaster, its back room hung out over the water.
+            let plasters =
+                [(0.86, 0.66, 0.44), (0.8, 0.6, 0.42), (0.9, 0.76, 0.56), (0.76, 0.55, 0.38), (0.84, 0.7, 0.5)];
+            let mut i = 0;
+            for hand in [-1.0f32, 1.0] {
+                for (u0, u1) in [(0.06, 0.44), (0.56, 0.94)] {
+                    let mut t = u0 * long;
+                    while t < u1 * long - 0.012 {
+                        let h = hash(seed, i, 0x5b0b);
+                        i += 1;
+                        let w = 0.018 + 0.014 * h;
+                        let t1 = (t + w).min(u1 * long);
+                        let (inner, outer) = (wide - 0.026, wide + 0.006 + 0.01 * hash(seed, i, 0x77));
+                        let q =
+                            [edge(t, hand, inner), edge(t1, hand, inner), edge(t1, hand, outer), edge(t, hand, outer)];
+                        let c = plasters[(h * 5.0) as usize % 5];
+                        let tall = deck + STOREY * (1.6 + 1.1 * hash(seed, i, 0x3a));
+                        out.walls(foot, &q, crown - 0.006, tall, rgb(c.0, c.1, c.2), PLASTER, (BAY, STOREY, 0.0), 0.8);
+                        out.roof(foot, &q, tall, 0.012, shade(tiles, 0.9 + 0.2 * h), rgb(c.0, c.1, c.2), false);
+                        t = t1;
+                    }
+                }
+            }
+        }
+        Span::Chapels => {
+            // On each pier, now on one face and now the other, a little chapel or a hermit's cell.
+            for k in 1..n {
+                let t = pier_at(k);
+                let hand = if k % 2 == 0 { 1.0 } else { -1.0 };
+                let q = [
+                    edge(t - 0.016, hand, wide - 0.012),
+                    edge(t + 0.016, hand, wide - 0.012),
+                    edge(t + 0.016, hand, wide + 0.016),
+                    edge(t - 0.016, hand, wide + 0.016),
+                ];
+                let wall = shade(rgb(0.86, 0.76, 0.6), 0.92 + 0.12 * hash(seed, k as i32, 0xc4));
+                out.hall(&q, deck + STOREY * 1.1, wall, PLASTER, STOREY, tiles, false);
+            }
+        }
+        Span::Roofed => {
+            out.walls(foot, &road, deck, deck + 0.06, stone, ARCADE, (BAY, STOREY, 0.0), 0.7);
+            out.roof(foot, &road, deck + 0.06, 0.03, tiles, stone, false);
+            // Its chapel at the middle.
+            let mid = 0.5 * long;
+            let q = [
+                edge(mid - 0.025, 1.0, wide),
+                edge(mid + 0.025, 1.0, wide),
+                edge(mid + 0.025, 1.0, wide + 0.03),
+                edge(mid - 0.025, 1.0, wide + 0.03),
+            ];
+            out.hall(&q, deck + 0.08, shade(stone, 1.05), BRICK, STOREY, tiles, false);
+        }
+        Span::Fortified => {
+            for k in [0, n] {
+                let t = if k == 0 { 0.02 } else { long - 0.02 };
+                let q = [
+                    edge(t - 0.02, -1.0, wide + 0.005),
+                    edge(t + 0.02, -1.0, wide + 0.005),
+                    edge(t + 0.02, 1.0, wide + 0.005),
+                    edge(t - 0.02, 1.0, wide + 0.005),
+                ];
+                out.walls(
+                    foot,
+                    &q,
+                    deck,
+                    deck + 0.09 + MERLON * 0.5,
+                    stone,
+                    BATTLEMENT,
+                    (MERLON * 0.5, deck + 0.09, 0.0),
+                    0.75,
+                );
+                out.top(foot, &q, deck + 0.09, shade(stone, 0.8), STONE);
+            }
+        }
+    }
+    // Each end on its own bank (`bridge`).
+    out.following(from);
+}
+
 /// A round bell tower in galleries of arcades, leaning `lean` (sideways per unit of height) as Pisa's does.
 fn leaning_tower(out: &mut Geometry, at: P2, radius: f32, tall: f32, lean: P2, color: Rgb) {
     let sides = 12;
@@ -2951,8 +3218,9 @@ impl Stuff {
     }
 
     /// The stone of its bridges.
+    /// (Its own stone or brick, as its walls: the user, 2 December, of pale decks reading as white sticks.)
     fn bridges(&self) -> Rgb {
-        if self.brick { self.stone } else { self.pale_stone }
+        self.stone
     }
 }
 
@@ -3239,6 +3507,113 @@ impl Town<'_> {
         monument(out, self.at(s1 - 0.08, t1 - 0.08), 2);
     }
 
+    /// A convent of the friars as they stood toward a town's walls in 1490 (Santa Maria Novella, Santa Croce, Santo
+    /// Spirito, the Carmine as the Pianta della Catena and Bonsignori's plan draw them): its long church, its front on
+    /// its little square, running back from the street; its great cloister beside it and a lesser one behind, their
+    /// arcades round grassed garths; the friars' ranges round them; and behind and beside, the orto within its wall,
+    /// fruit trees in loose rows and beds dug in it.
+    fn convent(&self, out: &mut Geometry, soil: &mut Geometry, b: Block, rng: &mut Rng) {
+        let Block { s0, s1, t0, t1 } = b;
+        soil.lay(&self.quad(s0, s1, t0, t1), &[[1.0, 0.4]], rgb(0.52, 0.49, 0.33), EARTH);
+        let lombard = self.church.1 == BRICK;
+        let (wall, stuff) = if lombard { (rgb(0.75, 0.53, 0.4), BRICK) } else { (rgb(0.86, 0.78, 0.62), STONE) };
+        let plaster = rgb_of(rng.pick(&PLASTERS));
+        let tiles = shade(self.tiles, rng.range(0.9, 1.08));
+        let (c0, c1) = (s0 + 0.03, s0 + 0.15);
+        // Its square before it.
+        soil.lay(&self.quad(s0, s0 + 0.2, t0, t0 + 0.03), &[[1.0, 0.0]], rgb(0.77, 0.68, 0.52), PAVED);
+        // The church, its nave running back from its front, its chapels and apse at the far end, its bell tower.
+        let nave = self.deep(c0, c1, t0 + 0.03, t0 + 0.41);
+        out.hall(&nave, 0.2, wall, stuff, STOREY, tiles, false);
+        let chapels = self.deep(c0 - 0.02, c1 + 0.02, t0 + 0.33, t0 + 0.39);
+        out.hall(&chapels, 0.15, wall, stuff, STOREY, shade(tiles, 0.95), false);
+        let apse = ngon(self.at((c0 + c1) / 2.0, t0 + 0.43), 0.04, 6, 0.0);
+        out.walls(middle(&apse), &apse, 0.0, 0.14, wall, stuff, (BAY, STOREY, 0.0), 0.7);
+        out.spire(middle(&apse), &apse, 0.14, 0.035, tiles, ROOF);
+        let bell = self.at(c1 + 0.03, t0 + 0.36);
+        out.tower(&ngon(bell, 0.032, 4, self.square(c1)), 0.36, shade(wall, 0.95), Some((0.09, tiles)));
+        // Its cloisters: arcades round a garth, the great one beside the church, a lesser behind it.
+        let (walk, low) = (0.04, 0.075);
+        let cloister =
+            |out: &mut Geometry, soil: &mut Geometry, (a0, a1): (f32, f32), (b0, b1): (f32, f32), rng: &mut Rng| {
+                out.hall(&self.quad(a0, a1, b0, b0 + walk), low, plaster, ARCADE, low, tiles, false);
+                out.hall(&self.quad(a0, a1, b1 - walk, b1), low, plaster, ARCADE, low, tiles, false);
+                out.hall(&self.deep(a0, a0 + walk, b0 + walk, b1 - walk), low, plaster, ARCADE, low, tiles, false);
+                out.hall(&self.deep(a1 - walk, a1, b0 + walk, b1 - walk), low, plaster, ARCADE, low, tiles, false);
+                soil.lay(
+                    &self.quad(a0 + walk, a1 - walk, b0 + walk, b1 - walk),
+                    &[[1.0, 0.0]],
+                    rgb(0.4, 0.47, 0.25),
+                    GRASS,
+                );
+                let mut trees = rng.trees(0xc105);
+                out.tree(self.at((a0 + a1) / 2.0, (b0 + b1) / 2.0), 0.7, TREE_CYPRESS, trees.unit());
+            };
+        let (k0, k1) = (c1 + 0.06, s0 + 0.44);
+        cloister(out, soil, (k0, k1), (t0 + 0.07, t0 + 0.3), rng);
+        cloister(out, soil, (k0, k1 - 0.04), (t0 + 0.32, t0 + 0.48), rng);
+        // The friars' ranges: along the street, and the dormitory over the chapter house and refectory behind.
+        out.hall(
+            &self.quad(c1 + 0.02, s0 + 0.5, t0 + 0.005, t0 + 0.065),
+            STOREY * 2.0,
+            plaster,
+            PLASTER,
+            STOREY,
+            tiles,
+            false,
+        );
+        out.hall(&self.deep(k1, s0 + 0.5, t0 + 0.065, t0 + 0.5), STOREY * 3.0, plaster, PLASTER, STOREY, tiles, false);
+        // The orto, walled: beside the ranges and behind everything.
+        let mut trees = rng.trees(0x0a70);
+        let beds = [rgb(0.45, 0.39, 0.27), rgb(0.38, 0.43, 0.25), rgb(0.43, 0.46, 0.28), rgb(0.5, 0.43, 0.3)];
+        let pieces = [(s0 + 0.52, s1 - 0.01, t0 + 0.02, t0 + 0.5), (s0 + 0.01, s1 - 0.01, t0 + 0.52, t1 - 0.01)];
+        for (a0, a1, b0, b1) in pieces {
+            if a1 - a0 < 0.04 || b1 - b0 < 0.04 {
+                continue;
+            }
+            soil.lay(
+                &self.quad(a0, a1, b0, b1),
+                &[[1.0, 0.0]],
+                shade(rgb(0.41, 0.47, 0.26), trees.range(0.9, 1.06)),
+                GRASS,
+            );
+            // Beds dug in a part of it, the trees in the rest.
+            let split = a0 + (a1 - a0) * trees.range(0.3, 0.55);
+            let mut a = a0 + 0.01;
+            while a < split - 0.03 {
+                let w = trees.range(0.025, 0.045).min(split - a);
+                let (v0, v1) = (b0 + trees.range(0.01, 0.03), b1 - trees.range(0.01, 0.04));
+                soil.lay(
+                    &self.quad(a, a + w - 0.008, v0, v1),
+                    &[[1.0, 0.0]],
+                    shade(trees.pick(&beds), trees.range(0.92, 1.08)),
+                    EARTH,
+                );
+                a += w;
+            }
+            let step = 0.05;
+            let (cols, rows) =
+                (((a1 - split) / step).floor().max(1.0) as usize, ((b1 - b0) / step).floor().max(1.0) as usize);
+            for i in 0..cols {
+                for j in 0..rows {
+                    if trees.chance(0.14) {
+                        continue;
+                    }
+                    let u = split + step * (i as f32 + 0.5 + trees.range(-0.2, 0.2));
+                    let v = b0 + step * (j as f32 + 0.5 + trees.range(-0.2, 0.2));
+                    let kind = trees.pick(&[TREE_WALNUT, TREE_WALNUT, TREE_OLIVE, TREE_SHRUB]);
+                    out.tree(self.at(u, v), trees.range(0.6, 0.85), kind, trees.unit());
+                }
+            }
+        }
+        // Its wall round the orto's outer sides.
+        let corners = [self.at(s0 + 0.5, t0), self.at(s1, t0), self.at(s1, t1), self.at(s0, t1), self.at(s0, t0 + 0.5)];
+        for k in 0..corners.len() - 1 {
+            garden_wall(out, corners[k], corners[k + 1], (0.004, 0.022), plaster);
+        }
+        well(out, self.at((k0 + k1) / 2.0, t0 + 0.4));
+    }
+
     /// A friary: its brick church along the street, its cloister's arcades around a garth, the friars' range, and
     /// its garden.
     fn friary(&self, out: &mut Geometry, soil: &mut Geometry, b: Block, rng: &mut Rng) {
@@ -3270,6 +3645,19 @@ impl Town<'_> {
         }
         out.hall(&self.deep(cb + 0.02, cb + 0.11, cc, cd), STOREY * 3.0, plaster, PLASTER, STOREY, tiles, false);
     }
+}
+
+/// A low garden wall from `a` to `b`, `high` (some two metres as a town's houses are drawn), following the ground and
+/// hidden on flat maps.
+fn garden_wall(out: &mut Geometry, a: P2, b: P2, (thick, high): (f32, f32), plaster: Rgb) {
+    let side = mul(turn(unit(sub(b, a))), thick);
+    let slab = [sub(a, side), sub(b, side), add(b, side), add(a, side)];
+    let from = out.positions.len();
+    // Its two long faces and its top: its ends, a hand's breadth across, no one sees.
+    let (foot, color) = (middle(&slab), shade(plaster, 0.9));
+    out.walls_but(foot, &slab, (0.0, high), color, STONE, (BAY, STOREY, 0.0), 0.72, &[false, true, false, true]);
+    out.top(foot, &slab, high, shade(color, 0.9), STONE);
+    out.garden_wall(from);
 }
 
 /// A monument on a square: a column with its statue (0), a fountain (1), a bronze on a plinth (2).
@@ -4790,7 +5178,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
         rooms[k.saturating_sub(3)..=(k + 3).min(rooms.len() - 1)].iter().copied().fold(f32::MAX, f32::min)
     };
     let stuff = Stuff::of(style);
-    let Stuff { brick, stone, pale_stone, marble, church, .. } = stuff;
+    let Stuff { brick: _, stone, pale_stone, marble, church, .. } = stuff;
     let plaster_of = move |c: Rgb| stuff.plaster(c);
     let town = Town { frame: &frame, stone, marble, tiles: rgb(0.62, 0.36, 0.26), church, special: site.special };
     let mut standing = Geometry::default();
@@ -6674,7 +7062,8 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
                 bridge(&mut standing, add(*at, mul(*out, 0.09)), add(*at, mul(*out, 0.21)), false, stone, town.tiles);
             }
         }
-        let bridge_stone = if brick { stone } else { pale_stone };
+        // Its bridges of its own stone or brick, as its walls are.
+        let bridge_stone = stone;
         bridges(
             &mut standing,
             ground,
@@ -6683,6 +7072,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
             (bridge_stone, town.tiles),
             &mut bridge_spans,
             ((1.0, 1.0), 0.3),
+            None,
         );
     }
     // Downhill valley brooks outside the walls, suburbs and built yards where no river runs nearby.
@@ -6813,7 +7203,8 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
         }
     }
     if !streams.is_empty() {
-        let bridge_stone = if brick { stone } else { pale_stone };
+        // Its bridges of its own stone or brick, as its walls are.
+        let bridge_stone = stone;
         stream_bridges(&mut standing, ground, &ways.list, &streams, (bridge_stone, town.tiles));
     }
 
@@ -6824,6 +7215,8 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
 
 /// Bridges where `crossings` (each line, whether its bridge is roofed, and whether it is a street of the town's own) cross
 /// a river within `within` of `center`, of `stone` with `tiles` on a roofed one; `built` holds those already built.
+/// With `decks`, each bridge's ends are handed back there (to be drawn as the town's history has it) instead.
+#[allow(clippy::too_many_arguments)]
 fn bridges(
     standing: &mut Geometry,
     ground: &Ground,
@@ -6832,6 +7225,7 @@ fn bridges(
     (stone, tiles): (Rgb, Rgb),
     built: &mut Vec<[P2; 2]>,
     (fine, apart): ((f32, f32), f32),
+    mut decks: Option<&mut Vec<([P2; 2], bool)>>,
 ) {
     // Each where a road crosses the river's water as it is drawn, across it from bank to bank: along the road
     // where it crosses near square, otherwise square across the stream. A street of the town's own that meets
@@ -6865,7 +7259,7 @@ fn bridges(
             if *street && dot(road_way, runs).abs() > 0.4 {
                 continue;
             }
-            let Some((a, b)) = deck(turn(runs)) else {
+            let Some((a, b)) = deck(across_river(ground, mid, turn(runs), water)) else {
                 continue;
             };
             // And on past any water the town sees there, onto dry ground.
@@ -6887,11 +7281,41 @@ fn bridges(
                 && built.iter().all(|deck| away(deck, mid) > apart)
             {
                 built.push([a, b]);
-                // Bank to bank, as wide and high as the town's measure (`fine`) has it.
-                stretched(standing, a, b, fine, |out, a, b| bridge(out, a, b, *covered, stone, tiles));
+                // Bank to bank, as wide and high as the town's measure (`fine`) has it (or handed back, to draw as the
+                // town's history has each).
+                if let Some(decks) = decks.as_deref_mut() {
+                    decks.push(([a, b], *covered));
+                } else {
+                    let span = if *covered { Span::Roofed } else { Span::Plain };
+                    stretched(standing, a, b, fine, |out, a, b| arched(out, a, b, span, stone, tiles));
+                }
             }
         }
     }
+}
+
+/// The way straight across a river's water at `mid` (on its course, `near` square to the course there) to the
+/// closest point of its far bank (the user, 20 November: bridges "should meet the closest point across the river,
+/// diagonal bridges do not make sense"): square to the way the river runs over a stretch of some four times its width,
+/// as its banks run, not to its course's swing just there (a meander's centre line swings to and fro by more than its
+/// banks seem to: Pisa's bridges stood askew square to it).
+pub(crate) fn across_river(ground: &Ground, mid: P2, near: P2, water: f32) -> P2 {
+    let Some(wet) = ground.wet else { return near };
+    let runs = turn(near);
+    let reach = (4.0 * water).max(0.12);
+    let mut sum = [0.0, 0.0];
+    for k in -2i32..=2 {
+        let p = add(ground.real(mid), mul(runs, reach * k as f32 / 2.0));
+        if let Some((_, w, _)) = wet.nearest(p, 0.6) {
+            let w = if dot(w, runs) >= 0.0 { w } else { mul(w, -1.0) };
+            sum = add(sum, w);
+        }
+    }
+    if length(sum) < 1e-6 {
+        return near;
+    }
+    let n = turn(unit(sum));
+    if dot(n, near) >= 0.0 { n } else { mul(n, -1.0) }
 }
 
 /// `line` (in the layout) coming to each river it crosses square, as a road comes to its bridge (`bridges` lays it
@@ -6910,7 +7334,7 @@ pub(crate) fn squared(ground: &Ground, line: &[P2]) -> Vec<P2> {
         .map(|(at, runs, water)| {
             let mid = ground.local(at);
             let a = path.along(mid);
-            let n = turn(runs);
+            let n = across_river(ground, mid, turn(runs), water);
             let n = if dot(n, path.at(a).1) >= 0.0 { n } else { mul(n, -1.0) };
             let h = 1.5 * water / ground.scale + 0.06;
             (a - h - 0.2, a + h + 0.2, sub(mid, mul(n, h)), add(mid, mul(n, h)))
@@ -7697,24 +8121,25 @@ mod tests {
         };
         let built = city(&ground, &site).expect("a town on its river");
         let g = &built.standing;
-        // Its bridges: piers in the stream (stone, from below the water to 0.03), decks (stone, their top at 0.04)
+        // Its bridges: piers in the stream (stone, their cutwaters from below the water to 0.026), decks (stone, their
+        // top at 0.042)
         // out past both its banks and no further than a short way onto the land.
         // (An inland town's bridges drawn BRIDGES high.)
         let high = inland::BRIDGES.1;
         let stone = |k: usize, y: f32| g.colors[k][3] == STONE && (g.positions[k][1] - y).abs() < 1e-4;
-        let piers = (0..g.positions.len()).filter(|&k| stone(k, 0.03 * high) && (g.positions[k][0] - x).abs() < half);
+        let piers = (0..g.positions.len()).filter(|&k| stone(k, 0.026 * high) && (g.positions[k][0] - x).abs() < half);
         assert!(piers.count() > 0, "no bridge stands in the river");
         let ashore = |side: f32| {
             (0..g.positions.len()).any(|k| {
                 let off = (g.positions[k][0] - x) * side;
-                stone(k, 0.04 * high) && off > 1.5 * half && off < 0.4
+                stone(k, 0.042 * high) && off > 1.5 * half && off < 0.4
             })
         };
         assert!(ashore(1.0) && ashore(-1.0), "a bridge stops short of a bank");
         // Each square across the stream (the user, 20 November: "diagonal bridges do not make sense"): its piers in
         // the water all in one line across it, none further along the river than a pier is wide.
         let mut piers: Vec<f32> = (0..g.positions.len())
-            .filter(|&k| stone(k, 0.03) && (g.positions[k][0] - x).abs() < half)
+            .filter(|&k| stone(k, 0.026 * high) && (g.positions[k][0] - x).abs() < half)
             .map(|k| g.positions[k][2])
             .collect();
         piers.sort_by(f32::total_cmp);

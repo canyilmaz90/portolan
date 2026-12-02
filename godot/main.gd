@@ -952,6 +952,7 @@ func _bench(dir: String, views_only: bool) -> void:
 		["florence", map.project(11.255, 43.773), 4.0],
 		["florence-wide", map.project(11.255, 43.773), 9.0],
 		["pisa", map.project(10.40, 43.72), 4.0],
+		["bologna", map.project(11.343, 44.494), 4.0],
 		["rome", map.project(12.48, 41.90), 6.0],
 		["naples", map.project(14.25, 40.84), 5.0],
 		["palermo", map.project(13.36, 38.12), 5.0],

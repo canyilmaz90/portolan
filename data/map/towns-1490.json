@@ -1,5 +1,5 @@
 {
- "note": "Each town's own plan and its bridges in 1490, for the towns the map draws (crates/mapmesh's city/inland.rs reads this file when it is built: `towns` in city.rs). `at` is the seat's lon/lat (a town is matched to the nearest seat within 0.08 degrees). `plan`: `roman` (the default for a town not listed: its Roman grid at its core, streets out to its gates beyond it, few cross-streets but on the lines of the walls it outgrew), or `radial` (Milan alone: a core, streets out to the gates and ring streets between, as Lafreri's plan of 1573 draws it). `castrum`: the Roman walls' length and width in metres, where the town's core is drawn at its own size rather than as much of the walls as its people fill. `oldWalls`: the share of the last walls' radius at which the circuit the town outgrew ran (a ring street on its line, the core's grid carried out to it). `farBank`: how far behind its quarter across the river starts growing (0.8 if not given; more, a smaller quarter). `amphitheatre`: a Roman amphitheatre's oval kept by the houses built into it, outside the core. `open`: how much of the ground toward the last walls was still gardens, orchards and convents' land in 1490 (0 to 1). `bridges.drawn`: how many bridges the town draws within its walls (the roads of its own, and as many more as this, unevenly spaced, square to the river, their streets on into the town on both banks); `bridges.list` the bridges standing in 1490, each with its dates and source. A river town not listed draws only the bridges its roads cross on (most small towns one). Towns not drawn yet (outside Italy) are kept for when they are.",
+ "note": "Each town's own plan and its bridges in 1490, for the towns the map draws (crates/mapmesh's city/inland.rs reads this file when it is built: `towns` in city.rs). `at` is the seat's lon/lat (a town is matched to the nearest seat within 0.08 degrees). `plan`: `roman` (the default for a town not listed: its Roman grid at its core, streets out to its gates beyond it, few cross-streets but on the lines of the walls it outgrew), or `radial` (Milan alone: a core, streets out to the gates and ring streets between, as Lafreri's plan of 1573 draws it). `castrum`: the Roman walls' length and width in metres, where the town's core is drawn at its own size rather than as much of the walls as its people fill. `oldWalls`: the share of the last walls' radius at which the circuit the town outgrew ran (a ring street on its line, the core's grid carried out to it). `farBank`: how far behind its quarter across the river starts growing (0.8 if not given; more, a smaller quarter). `amphitheatre`: a Roman amphitheatre's oval kept by the houses built into it, outside the core. `open`: how much of the ground toward the last walls was still gardens, orchards and convents' land in 1490 (0 to 1). `bridges.drawn`: how many bridges the town draws within its walls (the roads of its own, and as many more as this, unevenly spaced, square to the river, their streets on into the town on both banks); `bridges.list` the bridges standing in 1490, each with its dates, its place (`at`, lon/lat: drawn where it stands along the river, the town drawn some 1.4 times its size about its seat) and its `kind` (`plain`: stone arches with parapets; `shops`: two rows of shops on it, as the Ponte Vecchio's; `chapels`: small chapels and cells on its piers, as the Rubaconte's; `roofed`: under a roof on arcades, as Pavia's Ponte Coperto; `fortified`: battlemented, with towers, as the Scaligero), and its source. `convents`: the great convents at their places (`at`, placed as the bridges are), each a church, its cloisters and ranges and its walled orto; a town without a list has its friaries by rule toward its walls. `extent`: the walls' true extent in metres (the river's length within them, how far they stood from it on the seat's bank and across it), to place what is listed by where it stood within them. `farShare`: the share of the walled town the quarter across the river holds. A river town not listed draws only the bridges its roads cross on (most small towns one). Towns not drawn yet (outside Italy) are kept for when they are.",
  "towns": [
   {
    "town": "Florence",
@@ -13,24 +13,95 @@
    "farBankSource": "Bonsignori's plan of 1584 and the Catena view: the Oltrarno (the quarter of Santo Spirito, between the Arno and the hill of Boboli and San Giorgio) some third of what the walls of 1284-1333 hold; it.wikipedia, Mura di Firenze: before 1284 it had only a palisade.",
    "amphitheatre": true,
    "amphitheatreSource": "en.wikipedia, Florentia: the amphitheatre stood outside the castrum in today's Santa Croce quarter, the road about it called Via Torta since the Middle Ages; its oval is kept by Via Torta, Piazza de' Peruzzi and Via de' Bentaccordi.",
-   "open": 0.55,
-   "openSource": "it.wikipedia, Mura di Firenze: after the fourteenth century's crisis the people fell by a third to a half from nearly 100,000 about 1350 and came back only about 1850, which kept great green areas inside the circuit for centuries (gardens, crops, pasture); the mendicant orders settled at the city's margins. The Pianta della Catena (Francesco Rosselli, c. 1471-82) shows the green belt of orchards and convents' gardens within the walls: San Marco, Santissima Annunziata, Santa Croce, Santa Maria Novella, Santo Spirito and the Carmine, and the hill of San Giorgio and Boboli in the Oltrarno.",
+   "open": 0.4,
+   "openSource": "it.wikipedia, Mura di Firenze: after the fourteenth century's crisis the people fell by a third to a half from nearly 100,000 about 1350 and came back only about 1850, which kept great green areas inside the circuit for centuries (gardens, crops, pasture); the mendicant orders settled at the city's margins. The Pianta della Catena (Francesco Rosselli, c. 1471-82) shows the green belt of orchards and convents' gardens within the walls: San Marco, Santissima Annunziata, Santa Croce, Santa Maria Novella, Santo Spirito and the Carmine, and the hill of San Giorgio and Boboli in the Oltrarno. Bonsignori's plan of 1584 shows how: the streets out built along both sides right to the gates, the gardens and orchards inside the blocks behind the houses, each walled; the convents' cloisters and walled orti; a few open spaces by the walls (the Prato at Porta al Prato, the tiratoi where the wool was stretched to dry).",
    "bridges": {
     "drawn": 4,
     "list": [
-     {"name": "Ponte alla Carraia", "built": "1218 (wood); stone after the floods of 1269 and 1333", "note": "the Ponte Nuovo of 1218, named for the carts; a small chapel at each end"},
-     {"name": "Ponte Santa Trinita", "built": "1252 (wood); stone after 1259; rebuilt 1346-1415", "note": "paid for by Lamberto Frescobaldi"},
-     {"name": "Ponte Vecchio", "built": "rebuilt 1345 (Taddeo Gaddi, Neri Fioravanti) after the flood of 1333", "note": "three arches, two rows of shops"},
-     {"name": "Ponte alle Grazie (a Rubaconte)", "built": "1237", "note": "nine arches, the third stone bridge; chapels, hermitages and shops on its piers from 1292; survived the flood of 1333"}
+     {
+      "name": "Ponte alla Carraia",
+      "built": "1218 (wood); stone after the floods of 1269 and 1333",
+      "note": "the Ponte Nuovo of 1218, named for the carts; a small chapel at each end",
+      "at": [11.24725, 43.77024],
+      "kind": "plain"
+     },
+     {
+      "name": "Ponte Santa Trinita",
+      "built": "1252 (wood); stone after 1259; rebuilt 1346-1415",
+      "note": "paid for by Lamberto Frescobaldi",
+      "at": [11.2502, 43.7696],
+      "kind": "plain"
+     },
+     {
+      "name": "Ponte Vecchio",
+      "built": "rebuilt 1345 (Taddeo Gaddi, Neri Fioravanti) after the flood of 1333",
+      "note": "three arches, two rows of shops (the butchers' from 1442)",
+      "at": [11.25316, 43.76799],
+      "kind": "shops"
+     },
+     {
+      "name": "Ponte alle Grazie (a Rubaconte)",
+      "built": "1237",
+      "note": "nine arches, the third stone bridge; chapels, hermitages and shops on its piers from 1292; survived the flood of 1333",
+      "at": [11.25828, 43.76629],
+      "kind": "chapels"
+     }
     ],
-    "source": "it.wikipedia, Ponti di Firenze; the four are those the Pianta della Catena draws across the Arno, all within the walls."
-   }
+    "source": "it.wikipedia, Ponti di Firenze; the four are those the Pianta della Catena draws across the Arno, all within the walls.",
+    "atSource": "en.wikipedia, the bridges' articles (their coordinates: Carraia 43.77024 N 11.24725 E, Ponte Vecchio 43.76799 N 11.25316 E, Grazie 43.76629 N 11.25828 E; Ponte Vecchio: 'the association of butchers had monopolized the shops on the bridge since 1442'; Ponte alle Grazie: chapels of Saints Catherine, Barbara and Lawrence or the Romite's cells on each pier, later houses, cleared in the 1870s); Santa Trinita, whose article gives none, at the foot of Via Maggio between the two."
+   },
+   "farShare": 0.25,
+   "farShareSource": "Bonsignori's plan of 1584: the Oltrarno, from Porta San Frediano to Porta San Niccolo and up to the walls on the hill of San Giorgio and Boboli, about a quarter of what the walls of 1284-1333 hold; its streets along the river (Borgo San Jacopo, Via de' Bardi, Via di San Niccolo) and up the slope (Via Maggio, Via Romana, Costa San Giorgio).",
+   "convents": [
+    {
+     "name": "Santa Maria Novella",
+     "at": [11.2493, 43.7746],
+     "note": "Dominicans, from 1221; the great cloisters and the orto to the west, toward the Prato"
+    },
+    {
+     "name": "San Marco",
+     "at": [11.259, 43.7785],
+     "note": "Dominicans from 1436, Michelozzo's cloisters for Cosimo de' Medici (1437-52)"
+    },
+    {
+     "name": "Santissima Annunziata",
+     "at": [11.26097, 43.77736],
+     "note": "Servites, from 1250; its cloisters and orto behind toward the walls"
+    },
+    {
+     "name": "Santa Croce",
+     "at": [11.26272, 43.76842],
+     "note": "Franciscans, from 1294; its two cloisters and the Pazzi chapel"
+    },
+    {
+     "name": "Santo Spirito",
+     "at": [11.24825, 43.76728],
+     "note": "Augustinians, rebuilt to Brunelleschi's design from 1444, its cloisters behind"
+    },
+    {
+     "name": "Santa Maria del Carmine",
+     "at": [11.2439, 43.768],
+     "note": "Carmelites, from 1268; its cloister and orto by the walls of San Frediano"
+    },
+    {
+     "name": "Ognissanti",
+     "at": [11.24567, 43.77252],
+     "note": "the Umiliati, wool workers, from 1251, by the river and their tiratoi"
+    }
+   ],
+   "conventsSource": "en.wikipedia, each church's article (its coordinates); the Pianta della Catena (c. 1471-82) and Bonsignori's plan (1584) for the cloisters and walled orti behind each.",
+   "extent": [2600, 1900, 1000],
+   "extentSource": "The gates of the walls of 1284-1333 as Bonsignori's plan (1584) draws them: on the Arno from Porta San Frediano and the Prato to the Zecca and Porta San Niccolo some 2.6 km; from the Arno north to Porta San Gallo some 1.9 km; south to Porta Romana some 1 km (approximate, read from the modern street plan)."
   },
   {
    "town": "Milan",
    "at": [9.19, 45.46],
    "plan": "radial",
-   "bridges": {"drawn": 0, "list": [], "source": "No river through it: the Naviglio's circle round its walls and the Seveso and Nirone in culverts. Its plan: Antonio Lafreri's of 1573 (the Roman core about the Duomo and the Broletto, the corsi out to the gates, the ring streets on the lines of the walls it outgrew)."}
+   "bridges": {
+    "drawn": 0,
+    "list": [],
+    "source": "No river through it: the Naviglio's circle round its walls and the Seveso and Nirone in culverts. Its plan: Antonio Lafreri's of 1573 (the Roman core about the Duomo and the Broletto, the corsi out to the gates, the ring streets on the lines of the walls it outgrew)."
+   }
   },
   {
    "town": "Verona",
@@ -39,12 +110,36 @@
    "bridges": {
     "drawn": 4,
     "list": [
-     {"name": "Ponte Pietra", "built": "Roman (1st century BC), the Pons Marmoreus that carried the Via Postumia", "note": "rebuilt in parts in wood and stone over the centuries"},
-     {"name": "Ponte Scaligero (di Castelvecchio)", "built": "1354-56", "note": "Cangrande II's fortified bridge from his castle"},
-     {"name": "Ponte Nuovo", "built": "before 1179 (wood); stone piers 1299; stone 1336; wood again after a flood", "note": "collapsed under the Visconti's troops in 1439 and rebuilt in wood"},
-     {"name": "Ponte delle Navi", "built": "documented 895; stone, four arches, 1373 (Cansignorio della Scala)"}
+     {
+      "name": "Ponte Pietra",
+      "built": "Roman (1st century BC), the Pons Marmoreus that carried the Via Postumia",
+      "note": "rebuilt in parts in wood and stone over the centuries",
+      "at": [10.9998, 45.4478],
+      "kind": "plain"
+     },
+     {
+      "name": "Ponte Scaligero (di Castelvecchio)",
+      "built": "1354-56",
+      "note": "Cangrande II's fortified bridge from his castle",
+      "at": [10.9876, 45.4402],
+      "kind": "fortified"
+     },
+     {
+      "name": "Ponte Nuovo",
+      "built": "before 1179 (wood); stone piers 1299; stone 1336; wood again after a flood",
+      "note": "collapsed under the Visconti's troops in 1439 and rebuilt in wood",
+      "at": [11.0027, 45.4413],
+      "kind": "plain"
+     },
+     {
+      "name": "Ponte delle Navi",
+      "built": "documented 895; stone, four arches, 1373 (Cansignorio della Scala)",
+      "at": [11.0011, 45.4384],
+      "kind": "plain"
+     }
     ],
-    "source": "it.wikipedia, Ponte Navi and Ponte Nuovo (Verona); en.wikipedia, Ponte Pietra (Verona) and Castelvecchio Bridge."
+    "source": "it.wikipedia, Ponte Navi and Ponte Nuovo (Verona); en.wikipedia, Ponte Pietra (Verona) and Castelvecchio Bridge.",
+    "atSource": "where the bridges of today stand on their lines, approximately (from the map, not from a survey)"
    }
   },
   {
@@ -54,12 +149,33 @@
    "bridges": {
     "drawn": 3,
     "list": [
-     {"name": "Ponte a Mare (della Degazia)", "built": "1327 (wood); stone, five arches, 1354", "note": "by the Cittadella, one arch wider and higher for boats; fell in the flood of 1869"},
-     {"name": "Ponte Vecchio (di Mezzo)", "built": "documented 1111-1155; rebuilt after the floods of 1179", "note": "between San Michele in Borgo and San Sebastiano in Kinzica, shops and an oratory on it; the Gioco del Ponte from 1168"},
-     {"name": "Ponte della Spina (di San Barnaba, later alla Fortezza)", "built": "medieval; its date is not confirmed here", "note": "the Ponte Novo of 1182 by Santa Maria della Spina was destroyed in the fifteenth century and never rebuilt"}
+     {
+      "name": "Ponte a Mare (della Degazia)",
+      "built": "1327 (wood); stone, five arches, 1354",
+      "note": "by the Cittadella, one arch wider and higher for boats; fell in the flood of 1869",
+      "at": [10.3893, 43.7193],
+      "kind": "plain"
+     },
+     {
+      "name": "Ponte Vecchio (di Mezzo)",
+      "built": "documented 1111-1155; rebuilt after the floods of 1179",
+      "note": "between San Michele in Borgo and San Sebastiano in Kinzica, shops and an oratory on it; the Gioco del Ponte from 1168",
+      "at": [10.4021, 43.7163],
+      "kind": "shops"
+     },
+     {
+      "name": "Ponte della Spina (di San Barnaba, later alla Fortezza)",
+      "built": "medieval; its date is not confirmed here",
+      "note": "the Ponte Novo of 1182 by Santa Maria della Spina was destroyed in the fifteenth century and never rebuilt",
+      "at": [10.4087, 43.7146],
+      "kind": "plain"
+     }
     ],
-    "source": "turismo.pisa.it (Cittadella bridge; Ponte di Mezzo); it.wikipedia, Ponti di Pisa; M. Berretta, I Lungarni di Pisa (doctoral thesis, Bologna), 4.5.1 Il ponte di Spina o di San Barnaba."
-   }
+    "source": "turismo.pisa.it (Cittadella bridge; Ponte di Mezzo); it.wikipedia, Ponti di Pisa; M. Berretta, I Lungarni di Pisa (doctoral thesis, Bologna), 4.5.1 Il ponte di Spina o di San Barnaba.",
+    "atSource": "where the bridges of today stand on their lines, approximately (from the map, not from a survey)"
+   },
+   "extent": [2000, 900, 900],
+   "extentSource": "Pisa's walls of 1155-61 on the modern plan: on the Arno from the Cittadella to the eastern walls some 2 km; north to the walls by the Piazza dei Miracoli and south to Porta Fiorentina's line some 0.9 km each (approximate)."
   },
   {
    "town": "Rome",
@@ -68,10 +184,24 @@
    "bridges": {
     "drawn": 4,
     "list": [
-     {"name": "Ponte Sant'Angelo", "built": "AD 134 (Pons Aelius)"},
-     {"name": "Ponte Sisto", "built": "1473-79 (Sixtus IV), on the ruined Pons Aurelius"},
-     {"name": "Ponte Fabricio and Ponte Cestio", "built": "62 BC and 1st century BC", "note": "by the Isola Tiberina, one crossing over the island; drawn as one"},
-     {"name": "Ponte Santa Maria (Aemilius)", "built": "2nd century BC, repaired through the Middle Ages", "note": "broken in 1557, its last spans lost in 1598 (the Ponte Rotto)"}
+     {
+      "name": "Ponte Sant'Angelo",
+      "built": "AD 134 (Pons Aelius)"
+     },
+     {
+      "name": "Ponte Sisto",
+      "built": "1473-79 (Sixtus IV), on the ruined Pons Aurelius"
+     },
+     {
+      "name": "Ponte Fabricio and Ponte Cestio",
+      "built": "62 BC and 1st century BC",
+      "note": "by the Isola Tiberina, one crossing over the island; drawn as one"
+     },
+     {
+      "name": "Ponte Santa Maria (Aemilius)",
+      "built": "2nd century BC, repaired through the Middle Ages",
+      "note": "broken in 1557, its last spans lost in 1598 (the Ponte Rotto)"
+     }
     ],
     "source": "en.wikipedia, the bridges' articles; Rome is drawn by its own rules (its ancient walls about fields and ruins), so its count is kept for when its river is laid through it."
    }
@@ -80,7 +210,20 @@
    "town": "Pavia",
    "at": [9.16, 45.19],
    "plan": "roman",
-   "bridges": {"drawn": 1, "list": [{"name": "Ponte Coperto", "built": "1351-54 (on the Roman bridge's line)", "note": "roofed, seven arches over the Ticino"}], "source": "en.wikipedia, Ponte Coperto."}
+   "bridges": {
+    "drawn": 1,
+    "list": [
+     {
+      "name": "Ponte Coperto",
+      "built": "1351-54 (on the Roman bridge's line)",
+      "note": "roofed, seven arches over the Ticino",
+      "at": [9.1586, 45.1814],
+      "kind": "roofed"
+     }
+    ],
+    "source": "en.wikipedia, Ponte Coperto.",
+    "atSource": "where the bridges of today stand on their lines, approximately (from the map, not from a survey)"
+   }
   },
   {
    "town": "Turin",
@@ -88,24 +231,124 @@
    "plan": "roman",
    "castrum": [770, 710],
    "castrumSource": "Augusta Taurinorum's walls, some 770 by 710 m (Turin's Roman square, its grid still the streets of the Quadrilatero).",
-   "bridges": {"drawn": 0, "list": [{"name": "Ponte di Po", "built": "medieval, outside the walls", "note": "the Po ran outside the walls of 1490, east of the Roman square: its one bridge led to the Borgo Po"}], "source": "the Po lay outside the walls; its bridge is the road's, drawn where the road crosses."}
+   "bridges": {
+    "drawn": 0,
+    "list": [
+     {
+      "name": "Ponte di Po",
+      "built": "medieval, outside the walls",
+      "note": "the Po ran outside the walls of 1490, east of the Roman square: its one bridge led to the Borgo Po"
+     }
+    ],
+    "source": "the Po lay outside the walls; its bridge is the road's, drawn where the road crosses."
+   }
   },
   {
    "town": "Paris",
    "at": [2.35, 48.853],
    "plan": "roman",
-   "bridges": {"drawn": 5, "list": [
-    {"name": "Pont Notre-Dame", "built": "1413 (wood, with houses), fell 1499"},
-    {"name": "Pont au Change", "built": "medieval, with the money-changers' houses"},
-    {"name": "Pont aux Meuniers", "built": "medieval, millers' bridge"},
-    {"name": "Petit-Pont", "built": "Roman line, rebuilt many times"},
-    {"name": "Pont Saint-Michel", "built": "1378"}
-   ], "source": "not drawn yet (only Italy's towns are); from the brief, to confirm when Paris is drawn."}
+   "bridges": {
+    "drawn": 5,
+    "list": [
+     {
+      "name": "Pont Notre-Dame",
+      "built": "1413 (wood, with houses), fell 1499"
+     },
+     {
+      "name": "Pont au Change",
+      "built": "medieval, with the money-changers' houses"
+     },
+     {
+      "name": "Pont aux Meuniers",
+      "built": "medieval, millers' bridge"
+     },
+     {
+      "name": "Petit-Pont",
+      "built": "Roman line, rebuilt many times"
+     },
+     {
+      "name": "Pont Saint-Michel",
+      "built": "1378"
+     }
+    ],
+    "source": "not drawn yet (only Italy's towns are); from the brief, to confirm when Paris is drawn."
+   }
   },
-  {"town": "London", "at": [-0.09, 51.51], "plan": "roman", "bridges": {"drawn": 1, "list": [{"name": "London Bridge", "built": "1176-1209, with houses and a chapel"}], "source": "not drawn yet."}},
-  {"town": "Prague", "at": [14.42, 50.087], "plan": "roman", "bridges": {"drawn": 1, "list": [{"name": "Stone Bridge (Charles Bridge)", "built": "1357-c.1402"}], "source": "not drawn yet."}},
-  {"town": "Regensburg", "at": [12.1, 49.02], "plan": "roman", "bridges": {"drawn": 1, "list": [{"name": "Stone Bridge", "built": "1135-46"}], "source": "not drawn yet."}},
-  {"town": "Frankfurt", "at": [8.68, 50.11], "plan": "roman", "bridges": {"drawn": 1, "list": [{"name": "Alte Brucke", "built": "documented 1222, stone"}], "source": "not drawn yet."}},
-  {"town": "Avignon", "at": [4.81, 43.95], "plan": "roman", "bridges": {"drawn": 1, "list": [{"name": "Pont Saint-Benezet", "built": "1177-85, rebuilt c. 1234", "note": "arches lost to floods; still crossed in 1490, broken for good in the 1600s"}], "source": "not drawn yet."}}
+  {
+   "town": "London",
+   "at": [-0.09, 51.51],
+   "plan": "roman",
+   "bridges": {
+    "drawn": 1,
+    "list": [
+     {
+      "name": "London Bridge",
+      "built": "1176-1209, with houses and a chapel"
+     }
+    ],
+    "source": "not drawn yet."
+   }
+  },
+  {
+   "town": "Prague",
+   "at": [14.42, 50.087],
+   "plan": "roman",
+   "bridges": {
+    "drawn": 1,
+    "list": [
+     {
+      "name": "Stone Bridge (Charles Bridge)",
+      "built": "1357-c.1402"
+     }
+    ],
+    "source": "not drawn yet."
+   }
+  },
+  {
+   "town": "Regensburg",
+   "at": [12.1, 49.02],
+   "plan": "roman",
+   "bridges": {
+    "drawn": 1,
+    "list": [
+     {
+      "name": "Stone Bridge",
+      "built": "1135-46"
+     }
+    ],
+    "source": "not drawn yet."
+   }
+  },
+  {
+   "town": "Frankfurt",
+   "at": [8.68, 50.11],
+   "plan": "roman",
+   "bridges": {
+    "drawn": 1,
+    "list": [
+     {
+      "name": "Alte Brucke",
+      "built": "documented 1222, stone"
+     }
+    ],
+    "source": "not drawn yet."
+   }
+  },
+  {
+   "town": "Avignon",
+   "at": [4.81, 43.95],
+   "plan": "roman",
+   "bridges": {
+    "drawn": 1,
+    "list": [
+     {
+      "name": "Pont Saint-Benezet",
+      "built": "1177-85, rebuilt c. 1234",
+      "note": "arches lost to floods; still crossed in 1490, broken for good in the 1600s"
+     }
+    ],
+    "source": "not drawn yet."
+   }
+  }
  ]
 }

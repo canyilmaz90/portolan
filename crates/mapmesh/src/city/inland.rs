@@ -53,6 +53,10 @@ pub(super) const BRIDGES: (f32, f32) = (WALLED, 0.35);
 const MOAT: (f32, f32) = (0.07, 0.12);
 const MOAT_MIDDLE: f32 = 0.5 * (MOAT.0 + MOAT.1);
 
+/// A convent's ground as drawn, across its front and deep: its church, its cloisters and ranges and its walled orto
+/// (Santa Maria Novella's some 250 metres each way with its gardens; drawn GRAND).
+const CONVENT: (f32, f32) = (GRAND * 0.62, GRAND * 0.66);
+
 /// How far behind (in the cost of growing, in walled radii) the quarter across a town's river starts.
 const FAR_BANK: f32 = 0.8;
 
@@ -75,12 +79,30 @@ struct Plan {
     amphitheatre: bool,
     /// How much of the ground toward the last walls was still gardens and convents' land.
     open: Option<f32>,
+    /// The share of the walled town the quarter across the river holds (Florence's Oltrarno some quarter).
+    far_share: Option<f32>,
+    /// The walls' true extent in metres: the river's length within them, and how far they stood from it on the
+    /// seat's bank and across it.
+    extent: Option<[f32; 3]>,
     bridges: Option<Bridges>,
+    /// Its great convents where they stood.
+    #[serde(default)]
+    convents: Vec<Placed>,
 }
 
 #[derive(serde::Deserialize)]
 struct Bridges {
     drawn: usize,
+    #[serde(default)]
+    list: Vec<Placed>,
+}
+
+/// A bridge or a convent of a town's plan: where it stood (lon, lat) and, for a bridge, what it carried.
+#[derive(serde::Deserialize)]
+struct Placed {
+    at: Option<[f32; 2]>,
+    #[serde(default)]
+    kind: String,
 }
 
 #[derive(serde::Deserialize)]
@@ -1315,7 +1337,20 @@ fn spoked(wheel: &Wheel, arms: &[P2; 4], line: &Line) -> Option<(Line, Option<Sp
 /// Borgo Pinti, Borgo la Croce, Borgo Ognissanti: the roads the borghi grew along, taken in by the walls of 1284-1333),
 /// then on as it went. `None` if it does not leave the walls; where the core reaches the walls, round inside them as
 /// on the grid (`gridded`).
-fn outward(wheel: &Wheel, arms: &[P2; 4], line: &Line) -> Option<Line> {
+///
+/// Where the town outgrew an older circuit (`old`, a share of its walls' radius: Florence's of 1172-75), each leaves
+/// the old town by an old gate of its own on that line, not all from the core's: out of the core along the arm, along
+/// the street round the core to a lane of the grid, out along that lane to the old gate, then on to its gate (the user,
+/// 2 December, of Florence's streets fanning out from the Duomo: they "should leave from the old gates of the 1172
+/// circuit, not from the centre"). `taken` keeps the lanes already gone out along.
+fn outward(
+    wheel: &Wheel,
+    arms: &[P2; 4],
+    line: &Line,
+    old: Option<f32>,
+    grid: &Grid,
+    taken: &mut Vec<(usize, i32)>,
+) -> Option<Line> {
     let heart = wheel.heart;
     let (a, x) = {
         let mut last = None;
@@ -1347,6 +1382,55 @@ fn outward(wheel: &Wheel, arms: &[P2; 4], line: &Line) -> Option<Line> {
     }
     let steps = (core / 0.08).ceil() as usize;
     let mut points: Vec<P2> = (0..steps).map(|s| add(heart, mul(arm, core * s as f32 / steps as f32))).collect();
+    if let Some(o) = old {
+        let r_old = |p: P2| o * radius_at(&wheel.shape, angle_of(heart, p));
+        // Its lane across the grid: the grid's rows run along its axis, its columns across.
+        let index = arms.iter().position(|a| dot(*a, arm) > 0.99).unwrap_or(0);
+        let along_axis = index % 2 == 0;
+        let lat = if along_axis { turn(grid.axis) } else { grid.axis };
+        let list = if along_axis { &grid.rows } else { &grid.cols };
+        let lanes: Vec<f32> = list.windows(2).map(|w| 0.5 * (w[0].1 + w[1].0)).collect();
+        let g = add(heart, mul(unit(sub(x, heart)), r_old(x)));
+        let vg = dot(sub(g, heart), lat);
+        let mut by_near: Vec<f32> = lanes.iter().copied().filter(|l| (l - vg).abs() < 0.35).collect();
+        by_near.sort_by(|a, b| (a - vg).abs().total_cmp(&(b - vg).abs()));
+        let key = |l: f32| (index, (l * 1000.0).round() as i32);
+        if let Some(v) = by_near.iter().copied().find(|l| !taken.contains(&key(*l))).or(by_near.first().copied()) {
+            // Along the street round the core to the lane, then out along it to the old walls' line.
+            let turn_at = add(gate, mul(lat, v));
+            let mut old_gate = None;
+            let mut t = 0.0;
+            while t < 3.0 {
+                let p = add(turn_at, mul(arm, t));
+                if length(sub(p, heart)) >= r_old(p) {
+                    old_gate = Some(p);
+                    break;
+                }
+                t += 0.02;
+            }
+            if let Some(og) = old_gate
+                && within_ring(heart, &wheel.ring, og) > 0.25
+                && dot(sub(x, og), arm) > 0.1
+            {
+                taken.push(key(v));
+                let sideways = (v.abs() / 0.06).ceil().max(1.0) as usize;
+                points.extend((0..sideways).map(|s| lerp(gate, turn_at, s as f32 / sideways as f32)));
+                let out_steps = (t / 0.06).ceil().max(1.0) as usize;
+                points.extend((0..out_steps).map(|s| lerp(turn_at, og, s as f32 / out_steps as f32)));
+                // From the old gate on to the new, nearly straight, setting out the way it came.
+                let room = length(sub(x, og));
+                let control = add(og, mul(unit(add(arm, unit(sub(x, og)))), 0.3 * room));
+                let steps = (room / 0.06).ceil().max(3.0) as usize;
+                points.extend((0..=steps).map(|s| {
+                    let t = s as f32 / steps as f32;
+                    add(add(mul(og, (1.0 - t) * (1.0 - t)), mul(control, 2.0 * t * (1.0 - t))), mul(x, t * t))
+                }));
+                let k = line.lengths.partition_point(|l| *l <= a);
+                points.extend(line.points[k..].iter().copied());
+                return Some(Line::new(points));
+            }
+        }
+    }
     // Leaving the old gate along the arm, then bending toward the new gate: a curve drawn by its two ends and a
     // point a third of the way out along the arm.
     let control = add(gate, mul(arm, 0.35 * room * dot(unit(sub(x, gate)), arm).max(0.3)));
@@ -1944,6 +2028,238 @@ impl Fabric<'_, '_> {
         }
     }
 
+    /// A block of the green belt toward the walls (the Catena view and Bonsignori's plan: the streets out built along
+    /// both sides right to the gates, the gardens and orchards behind the houses inside the blocks): a row of houses
+    /// on each side of it that `faces` a street, and behind them its ground shared out in walled gardens, each its own
+    /// width and its own use (an orchard in loose rows, a kitchen garden dug in beds, a vineyard, a meadow), now and
+    /// then a shed, a garden house or a cloth-drying shed (a tiratoio). The user, 2 December, of pass 2's flat green and
+    /// dark grids: "if you can make it look natural and not empty, we can give a try".
+    fn garden_block(&self, out: &mut Geometry, soil: &mut Geometry, plot: &Plot, faces: [u8; 4], rng: &mut Rng) {
+        let q = &plot.quad;
+        let d = rng.range(0.13, 0.16) * FINE;
+        let by: [f32; 4] = faces.map(|f| if f == 2 { d } else { 0.0 });
+        // The houses on its streets, wall to wall: the rows on its first and third sides from end to end, those on
+        // its second and fourth between them. (Along its lanes, none: the gardens' walls.)
+        for k in (0..4).filter(|k| faces[*k] == 2) {
+            let end = |j: usize| side_line(q, j, if k % 2 == 1 && faces[j] == 2 { d } else { 0.0 });
+            let (from, to) = (end((k + 3) % 4), end((k + 1) % 4));
+            let (front, back) = (side_line(q, k, 0.0), side_line(q, k, d));
+            if let (Some(p0), Some(p1), Some(p2), Some(p3)) =
+                (meet_lines(front, from), meet_lines(front, to), meet_lines(back, to), meet_lines(back, from))
+            {
+                let keep = if faces[k] == 2 { 0.92 } else { 0.0 };
+                self.terrace(out, soil, &[p0, p1, p2, p3], plot.heart, keep, rng);
+            }
+        }
+        let Some(inner) = inset(q, by.map(|b| b + 0.004)) else { return };
+        // Shared out along its longer way, each garden its own width.
+        let (long, wide) = (length(sub(inner[1], inner[0])), length(sub(inner[3], inner[0])));
+        let turned = long < wide;
+        let inner = if turned { [inner[1], inner[2], inner[3], inner[0]] } else { inner };
+        // Whether the side of the block that the garden's side `j` (of `inner`'s) lies along has houses on it.
+        let housed = |j: usize| faces[if turned { (j + 1) % 4 } else { j }] == 2;
+        let long = long.max(wide);
+        let mut cuts = vec![0.0];
+        let mut at = 0.0;
+        while at < long {
+            let w = rng.range(0.05, 0.11);
+            at += w;
+            if long - at < 0.035 {
+                break;
+            }
+            cuts.push(at / long);
+        }
+        cuts.push(1.0);
+        let mut own = rng.trees(0x6a7d);
+        let plaster = self.stuff.plaster(shade(rgb_of(own.pick(&PLASTERS)), own.range(0.88, 1.0)));
+        // Its walls of rubble, plastered long ago and weathered: greyer and darker than a house's front.
+        let mortar = shade(mix_rgb(plaster, rgb(0.55, 0.52, 0.45), 0.5), 0.82);
+        for pair in cuts.windows(2) {
+            let (u0, u1) = (pair[0], pair[1]);
+            let at = |u: f32, v: f32| lerp(lerp(inner[0], inner[1], u), lerp(inner[3], inner[2], u), v);
+            // Its corners a little off true: a garden walled by hand.
+            let jog = |p: P2, own: &mut Rng| add(p, [own.range(-0.004, 0.004), own.range(-0.004, 0.004)]);
+            let g = [
+                jog(at(u0, 0.0), &mut own),
+                jog(at(u1, 0.0), &mut own),
+                jog(at(u1, 1.0), &mut own),
+                jog(at(u0, 1.0), &mut own),
+            ];
+            if !g.iter().chain([middle(&g)].iter()).all(|p| self.dry(*p)) || !self.free(&g) {
+                continue;
+            }
+            let way = unit(sub(g[3], g[0]));
+            let across = unit(sub(g[1], g[0]));
+            let (gl, gw) = (length(sub(g[3], g[0])), length(sub(g[1], g[0])));
+            let kind = own.unit();
+            // Winter grass, each garden its own: greener where watered, olive or straw where not.
+            let green = shade(
+                own.pick(&[rgb(0.4, 0.46, 0.26), rgb(0.44, 0.46, 0.29), rgb(0.37, 0.42, 0.25), rgb(0.47, 0.47, 0.31)]),
+                own.range(0.88, 1.06),
+            );
+            if kind < 0.66 {
+                // An orchard: grass under its trees, in loose rows, now and then one gone or another kind.
+                soil.lay(&g, &[[1.0, 0.0]], green, GRASS);
+                let step = own.range(0.026, 0.033);
+                let (rows, cols) = ((gw / step).floor().max(1.0) as usize, (gl / step).floor().max(1.0) as usize);
+                let tilt = own.range(-0.12, 0.12);
+                let kind = own.pick(&[TREE_OLIVE, TREE_OLIVE, TREE_WALNUT, TREE_SHRUB]);
+                for i in 0..rows {
+                    for j in 0..cols {
+                        if own.chance(0.15) {
+                            continue;
+                        }
+                        let a = (i as f32 + 0.5 + own.range(-0.2, 0.2)) / rows as f32;
+                        let b = ((j as f32 + 0.5 + own.range(-0.2, 0.2)) / cols as f32 + tilt * (a - 0.5))
+                            .clamp(0.08, 0.92);
+                        let p = lerp(lerp(g[0], g[1], a), lerp(g[3], g[2], a), b);
+                        let k = if own.chance(0.12) { TREE_CYPRESS } else { kind };
+                        out.tree(p, own.range(0.55, 0.8) * TREE_FINE, k, own.unit());
+                    }
+                }
+                // A great family's garden house at its head, now and then, its loggia to the trees.
+                if gl > 0.07 && gw > 0.05 && own.chance(0.18) {
+                    let c = lerp(lerp(g[2], g[3], 0.5), middle(&g), 0.2);
+                    let house = framed(c, across, way, (-0.018, 0.018), (-0.011, 0.011));
+                    let from = out.mark();
+                    out.hall(
+                        &house.map(|p| add(c, mul(sub(p, c), 1.0 / FINE))),
+                        STOREY * 2.0,
+                        plaster,
+                        ARCADE,
+                        STOREY,
+                        shade(rgb_of(own.pick(&TILES)), 0.95),
+                        true,
+                    );
+                    out.shrink(from, c, FINE, true);
+                }
+            } else if kind < 0.88 {
+                // A kitchen garden dug in beds: bare and dark where turned for the winter, green where the cabbages
+                // and leeks stand, a path down it; a fruit tree or two along its wall.
+                soil.lay(&g, &[[1.0, 0.0]], shade(rgb(0.5, 0.47, 0.33), own.range(0.94, 1.04)), GRASS);
+                let tones = [
+                    rgb(0.5, 0.44, 0.31),
+                    rgb(0.4, 0.44, 0.26),
+                    rgb(0.43, 0.47, 0.29),
+                    rgb(0.46, 0.46, 0.3),
+                    rgb(0.38, 0.43, 0.25),
+                ];
+                let beds = own.pick(&[2usize, 3, 3, 4]);
+                let mut from = 0.04;
+                for k in 0..beds {
+                    let to = if k + 1 == beds { 0.96 } else { from + (0.92 / beds as f32) * own.range(0.7, 1.3) };
+                    let to = to.min(0.96);
+                    let (v0, v1) = (own.range(0.04, 0.1), own.range(0.86, 0.96));
+                    let bed = [
+                        lerp(lerp(g[0], g[3], v0), lerp(g[1], g[2], v0), from),
+                        lerp(lerp(g[0], g[3], v0), lerp(g[1], g[2], v0), to - 0.03),
+                        lerp(lerp(g[0], g[3], v1), lerp(g[1], g[2], v1), to - 0.03),
+                        lerp(lerp(g[0], g[3], v1), lerp(g[1], g[2], v1), from),
+                    ];
+                    soil.lay(
+                        &bed,
+                        &[[1.0, 0.0]],
+                        shade(own.pick(&tones), own.range(0.94, 1.06)),
+                        if own.chance(0.7) { GRASS } else { EARTH },
+                    );
+                    from = to;
+                    if from >= 0.95 {
+                        break;
+                    }
+                }
+                for _ in 0..own.pick(&[1usize, 2, 2, 3]) {
+                    let p = lerp(
+                        lerp(g[0], g[1], own.range(0.1, 0.9)),
+                        lerp(g[3], g[2], own.range(0.1, 0.9)),
+                        own.pick(&[0.08, 0.92]),
+                    );
+                    out.tree(
+                        p,
+                        own.range(0.42, 0.6) * TREE_FINE,
+                        own.pick(&[TREE_WALNUT, TREE_SHRUB, TREE_OLIVE]),
+                        own.unit(),
+                    );
+                }
+            } else if kind < 0.9 {
+                // A vineyard.
+                let lie = way[1].atan2(way[0]);
+                soil.field(middle(&g), &g, |_| 1.0, lie, shade(rgb(0.52, 0.46, 0.33), own.range(0.92, 1.06)), VINES);
+            } else if kind < 0.97 {
+                // A meadow, a tree or two.
+                soil.lay(&g, &[[1.0, 0.0]], shade(rgb(0.42, 0.48, 0.27), own.range(0.9, 1.08)), GRASS);
+                for _ in 0..own.pick(&[1usize, 2]) {
+                    let p = lerp(lerp(g[0], g[1], own.range(0.2, 0.8)), lerp(g[3], g[2], own.range(0.2, 0.8)), 0.5);
+                    out.tree(p, own.range(0.5, 0.7) * TREE_FINE, own.pick(&[TREE_WALNUT, TREE_OAK]), own.unit());
+                }
+            } else {
+                // A tiratoio: the wool guild's long shed where the cloth was stretched to dry, open on arcades.
+                soil.lay(&g, &[[1.0, 0.0]], shade(rgb(0.6, 0.53, 0.4), own.range(0.92, 1.04)), EARTH);
+                let c = middle(&g);
+                let shed = framed(c, way, across, (-0.42 * gl, 0.42 * gl), (-0.012, 0.012));
+                let from = out.mark();
+                out.hall(
+                    &shed.map(|p| add(c, mul(sub(p, c), 1.0 / FINE))),
+                    STOREY * 2.0,
+                    plaster,
+                    ARCADE,
+                    STOREY,
+                    shade(rgb_of(own.pick(&TILES)), 0.9),
+                    false,
+                );
+                out.shrink(from, c, FINE, true);
+            }
+            // A shed in a corner now and then.
+            if kind < 0.88 && own.chance(0.22) {
+                let c = lerp(g[0], middle(&g), 0.25);
+                let shed = framed(c, across, way, (-0.008, 0.008), (-0.006, 0.006));
+                let from = out.mark();
+                out.hall(
+                    &shed.map(|p| add(c, mul(sub(p, c), 1.0 / FINE))),
+                    STOREY,
+                    shade(plaster, 0.92),
+                    PLASTER,
+                    STOREY,
+                    shade(rgb_of(own.pick(&TILES)), 0.9),
+                    false,
+                );
+                out.shrink(from, c, FINE, true);
+            }
+            // Its wall, low, of rubble plastered, its gate on one side; none along the houses' backs, and one between
+            // two gardens.
+            let gate = (own.unit() * 4.0) as usize % 4;
+            for k in 0..4 {
+                let along_houses = match k {
+                    0 => housed(0),
+                    2 => housed(2),
+                    1 => u1 >= 1.0 && housed(1),
+                    _ => u0 <= 0.0 && housed(3),
+                };
+                if along_houses || (k == 3 && u0 > 0.0) {
+                    continue;
+                }
+                let (a, b) = (g[k], g[(k + 1) % 4]);
+                let pieces: Vec<(P2, P2)> =
+                    if k == gate { vec![(a, lerp(a, b, 0.42)), (lerp(a, b, 0.58), b)] } else { vec![(a, b)] };
+                // Standing on the block's edge, by its lane or street; between two gardens of the block, its line
+                // on the ground (as low and as thin, it shows from above as a line: the GPU's houses are dearer).
+                let edge = (k == 1 && u1 >= 1.0) || (k == 3 && u0 <= 0.0) || k == 0 || k == 2;
+                for (a, b) in pieces {
+                    if edge {
+                        garden_wall(out, a, b, (0.0016, 0.0055), mortar);
+                    } else {
+                        let side = mul(turn(unit(sub(b, a))), 0.0016);
+                        soil.lay(
+                            &[sub(a, side), sub(b, side), add(b, side), add(a, side)],
+                            &[[1.0, 0.0]],
+                            shade(mortar, 0.85),
+                            EARTH,
+                        );
+                    }
+                }
+            }
+        }
+    }
+
     /// A parish church on its own little square in `plot`: its nave across the block, its bell tower beside it,
     /// a row of houses behind. Built at the town's own measure and drawn CHURCH.
     fn church(&self, out: &mut Geometry, soil: &mut Geometry, plot: &Plot, rng: &mut Rng) -> bool {
@@ -2176,7 +2492,6 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         mains.push(Main { line: Line::new(way), own, other: None, rank: VICINALE, leaves: None });
     }
 
-    let wets = |line: &[P2]| line.windows(2).any(|w| (0..=4).any(|k| ground.river(lerp(w[0], w[1], k as f32 / 4.0))));
     // A town by a river has its bridge, the road over it straight from its heart square across the stream where the
     // river runs nearest (the user, 20 November: bridges "should meet the closest point across the river, diagonal
     // bridges do not make sense"), on to where its quarter across stands a way off the water, then on its way: the
@@ -2363,7 +2678,9 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
     for attempt in 0..4 {
         quarters = vec![Quarter::new(&rays, heart, level, 1.0)?];
         for (landing, own_heart) in &landings {
-            let at = if both { *own_heart } else { *landing };
+            // (Where history gives the quarter its share, it grows from its bridgehead, along the river and up
+            // the slope behind, as Florence's Oltrarno did.)
+            let at = if both && own.and_then(|p| p.far_share).is_none() { *own_heart } else { *landing };
             let taken_already = quarters.iter().any(|q| q.outside(at) < 0.3);
             if !taken_already && !ground.river(at) {
                 let rays_here = Rays::new(&lie, &grown_from, at, extent);
@@ -2378,6 +2695,57 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             break;
         }
         level *= (target / got.max(0.1)).sqrt().clamp(1.05, 1.6);
+    }
+    // Where history gives the quarter across the river its share of the walled town (Florence's Oltrarno some
+    // quarter of it, along the river and up the slope of San Giorgio and Boboli behind), each quarter grown as far
+    // as its share of what they hold together.
+    if let Some(share) = own.and_then(|p| p.far_share).filter(|_| quarters.len() > 1) {
+        let total: f32 = quarters.iter().map(Quarter::area).sum();
+        // The quarter across no deeper from its river than a band along it (the Oltrarno some 600 to 900 metres from
+        // the Arno to the walls on the hill, along nearly all the town's length of river).
+        let depth = 0.36 * walled;
+        let fit = |rays: &Rays, at: P2, rank: f32, want: f32, band: Option<P2>| -> Option<Quarter> {
+            let make = |level: f32| {
+                Quarter::new(rays, at, level, rank).map(|mut q| {
+                    if let Some(n) = band {
+                        for (k, r) in q.walls.iter_mut().enumerate() {
+                            // Its walls' line wandering as the land took it, up the hill here and there.
+                            let a = TAU * k as f32 / Rays::COUNT as f32;
+                            let wander =
+                                0.8 + 0.45 * smooth2(1.6 * a.cos() + 7.0, 1.6 * a.sin() + 3.0, site.seed ^ 0x0175);
+                            *r = r.min(depth * wander / dot(ray(k), n).abs().max(0.08)).max(0.25);
+                        }
+                        q.walls = smoothed(&q.walls, 2);
+                    }
+                    q
+                })
+            };
+            let (mut low, mut high) = (0.0f32, 4.0 * level);
+            for _ in 0..24 {
+                let mid = 0.5 * (low + high);
+                if make(mid).map_or(0.0, |q| q.area()) < want {
+                    low = mid;
+                } else {
+                    high = mid;
+                }
+            }
+            make(high)
+        };
+        let across = quarters.len() - 1;
+        let mut refit: Vec<Quarter> = Vec::new();
+        if let Some(q) = fit(&rays, heart, quarters[0].rank, (1.0 - share) * total, None) {
+            refit.push(q);
+            for q in &quarters[1..] {
+                let rays_here = Rays::new(&lie, &grown_from, q.heart, extent);
+                let away = unit(sub(q.heart, heart));
+                if let Some(q) = fit(&rays_here, q.heart, q.rank, share * total / across as f32, Some(away)) {
+                    refit.push(q);
+                }
+            }
+        }
+        if refit.len() == quarters.len() {
+            quarters = refit;
+        }
     }
     // The circuits of its walls: one round all its quarters and the river between them; a quarter it does not
     // reach (none, as a rule) walled on its own.
@@ -2446,6 +2814,17 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
     };
     let wheel =
         Wheel { heart, centre, axis, half, ring: inner(&quarters[0]), shape: smoothed(&inner(&quarters[0]), 12) };
+    // The core's grid, its streets through every quarter's heart (laid out over all its walls hold, used where the
+    // core and the quarters across the river are).
+    let grid = {
+        let hearts: Vec<P2> = quarters.iter().map(|q| q.heart).collect();
+        let reach = circuits.iter().flatten().map(|p| length(sub(*p, heart))).fold(0.0, f32::max) + 0.3;
+        Grid::new(heart, axis, &hearts, reach, &mut rng)
+    };
+    // The line of the walls the town outgrew (a share of its last walls' radius), where its streets out to the
+    // gates left the old town by its old gates.
+    let old_walls = own.and_then(|p| p.old_walls).filter(|_| !radial && !small);
+    let mut taken_lanes: Vec<(usize, i32)> = Vec::new();
     let mut spokes: Vec<Spoke> = Vec::new();
     if !small {
         for m in &mut mains {
@@ -2455,7 +2834,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                     m.line = line;
                     spokes.extend(spoke);
                 }
-            } else if let Some(line) = outward(&wheel, &arms, &m.line) {
+            } else if let Some(line) = outward(&wheel, &arms, &m.line, old_walls, &grid, &mut taken_lanes) {
                 m.own = (m.own - (m.line.length() - line.length())).max(0.0);
                 m.line = line;
             }
@@ -2549,13 +2928,6 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         })
         .collect();
 
-    // The core's grid, its streets through every quarter's heart (laid out over all its walls hold, used where the
-    // core and the quarters across the river are).
-    let grid = {
-        let hearts: Vec<P2> = quarters.iter().map(|q| q.heart).collect();
-        let reach = circuits.iter().flatten().map(|p| length(sub(*p, heart))).fold(0.0, f32::max) + 0.3;
-        Grid::new(heart, axis, &hearts, reach, &mut rng)
-    };
     // Where the grid runs (before its streets' bend): the Roman core, and what the walls hold beyond the old town's
     // own walls' line (the quarters across the river, laid square to it as Florence's Oltrarno was).
     let on_grid = |p: P2| wheel.on_grid(p) || quarters[0].outside(p) > 0.0;
@@ -2605,10 +2977,52 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
     // where its streets came down to the river, never at an even pitch, each square to the stream and its street on
     // into the town on both banks along the grid's lanes (as Via Maggio runs on from the Ponte Santa Trinita and Por
     // Santa Maria from the Ponte Vecchio).
+    // Where a thing of the town's history stood (`towns-1490.json`, its lon and lat), as the town is drawn: some 1.4
+    // times its size about its seat (`ENLARGED`); in a river town along the river and out from it as it runs, so what
+    // stood across the water stays across it and a bridge on it.
+    // Where the file gives the walls' true extent (`extent`: the river's length within them, and how far they stood
+    // from it on the seat's bank and across it), along the river and out from it each by how much larger the town is
+    // drawn there; so a convent near the walls stands near them, one across the river across it.
+    let mpu = ground.metres_a_unit(heart);
+    let scales: Option<(f32, f32, f32, f32)> = match (&course, own.and_then(|p| p.extent)) {
+        (Some(course), Some([along, near, far])) => {
+            let a0 = course.along(heart);
+            let (c, w) = course.at(a0);
+            let n = turn(w);
+            let side = if dot(sub(heart, c), n) >= 0.0 { 1.0 } else { -1.0 };
+            let depth = |hand: f32| {
+                let mut t = 0.1;
+                while t < 6.0 && (in_walls(add(c, mul(n, hand * t))) || ground.river(add(c, mul(n, hand * t)))) {
+                    t += 0.02;
+                }
+                t
+            };
+            Some((course.length() * mpu / along, depth(side) * mpu / near, depth(-side) * mpu / far, side))
+        }
+        _ => None,
+    };
+    let true_place = |at: [f32; 2]| -> P2 {
+        let q = ground.at_lon_lat(at[0], at[1]);
+        match &course {
+            Some(course) => {
+                let (a, a0) = (course.along(q), course.along(site.at));
+                let (c, w) = course.at(a);
+                let across = dot(sub(q, c), turn(w));
+                let (k_along, k_across) = match scales {
+                    Some((k, near, far, side)) => (k, if across * side >= 0.0 { near } else { far }),
+                    None => (ENLARGED, ENLARGED),
+                };
+                let (c, w) = course.at((a0 + k_along * (a - a0)).clamp(0.0, course.length()));
+                add(c, mul(turn(w), k_across * across))
+            }
+            None => add(heart, mul(sub(q, site.at), ENLARGED)),
+        }
+    };
     let mut bridge_streets: Vec<Vec<P2>> = Vec::new();
-    if let (Some(course), Some(want)) = (&course, own.and_then(|p| p.bridges.as_ref()).map(|b| b.drawn))
+    if let (Some(course), Some(listed)) = (&course, own.and_then(|p| p.bridges.as_ref()))
         && let Some(wet) = ground.wet
     {
+        let want = listed.drawn;
         let long = course.length();
         let mut have: Vec<f32> = Vec::new();
         for street in &streets_in {
@@ -2622,51 +3036,56 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         }
         have.sort_by(f32::total_cmp);
         have.dedup_by(|a, b| (*a - *b).abs() < 0.15);
-        // Spread along the river within the walls (Pisa's from the Ponte a Mare by the Cittadella to the Spina by
-        // the eastern walls), each a little off its even place, so no two stretches between them are alike; where a
-        // road of the town's own already crosses near one's place, that is its bridge.
         let (lo, hi) = (0.25, long - 0.25);
-        let mut wanted: Vec<f32> = Vec::new();
-        if want > 0 && hi > lo {
+        // Where they stood, if the file says (Florence's four from the Carraia to the Rubaconte), each a road's own
+        // where one already crosses near; or else spread along the river within the walls, each a little off its even
+        // place, so no two stretches between them are alike.
+        let places: Vec<(f32, Span)> = if !listed.list.is_empty() && listed.list.iter().all(|b| b.at.is_some()) {
+            listed
+                .list
+                .iter()
+                .filter_map(|b| b.at.map(|at| (course.along(true_place(at)).clamp(lo, hi.max(lo)), Span::of(&b.kind))))
+                .collect()
+        } else if want > 0 && hi > lo {
             let step = (hi - lo) / want as f32;
-            let mut places: Vec<f32> =
-                (0..want).map(|k| lo + step * (k as f32 + 0.5 + rng.range(-0.28, 0.28))).collect();
-            for h in &have {
-                if let Some(k) =
-                    (0..places.len()).min_by(|a, b| (places[*a] - h).abs().total_cmp(&(places[*b] - h).abs()))
-                {
-                    places.remove(k);
-                }
+            (0..want).map(|k| (lo + step * (k as f32 + 0.5 + rng.range(-0.28, 0.28)), Span::Plain)).collect()
+        } else {
+            Vec::new()
+        };
+        let mut wanted: Vec<(f32, Span)> = Vec::new();
+        let mut matched = vec![false; places.len()];
+        for h in &have {
+            if let Some(k) = (0..places.len())
+                .filter(|k| !matched[*k])
+                .min_by(|a, b| (places[*a].0 - h).abs().total_cmp(&(places[*b].0 - h).abs()))
+                .filter(|k| (places[*k].0 - h).abs() < 0.45)
+            {
+                matched[k] = true;
             }
-            wanted = places.into_iter().filter(|p| have.iter().all(|h| (p - h).abs() > 0.2)).collect();
         }
-        let side = turn(axis);
-        let lanes: Vec<f32> = grid.rows.windows(2).map(|w| 0.5 * (w[0].1 + w[1].0)).collect();
+        for (k, place) in places.iter().enumerate() {
+            if !matched[k] && have.iter().all(|h| (place.0 - h).abs() > 0.12) {
+                wanted.push(*place);
+            }
+        }
         let near_streets = Near::new(&streets_in);
-        let mut standing_at: Vec<f32> = have.clone();
-        for s in wanted {
-            let (q, w) = course.at(s);
-            let n = turn(w);
-            // On the grid's lane nearest it, where the grid runs square enough to the river.
-            let (q, way) = if dot(n, axis).abs() > 0.8 && dot(w, side).abs() > 0.3 {
-                // The nearest lane that keeps it clear of the town's other bridges.
-                let v = dot(sub(q, heart), side);
-                let mut shifts: Vec<f32> = lanes.iter().map(|lane| (lane - v) / dot(w, side)).collect();
-                shifts.sort_by(|a, b| a.abs().total_cmp(&b.abs()));
-                let Some(shift) = shifts
-                    .into_iter()
-                    .take_while(|shift| shift.abs() < 0.16)
-                    .find(|shift| standing_at.iter().all(|b| (b - (s + shift)).abs() > 0.2))
-                else {
-                    continue;
-                };
-                standing_at.push(s + shift);
-                (course.at(s + shift).0, if dot(n, axis) > 0.0 { axis } else { mul(axis, -1.0) })
-            } else {
-                standing_at.push(s);
-                (q, n)
+        for (s, _) in wanted {
+            // Where the river runs straight near its place, not on a bend.
+            let bend_at = |s: f32| {
+                let (a, b) = (course.at((s - 0.25).max(0.0)).1, course.at((s + 0.25).min(long)).1);
+                1.0 - dot(a, b)
             };
-            // Out from the water each way, until it meets a street of the town's or nears the walls.
+            let s = [0.0f32, 0.05, -0.05, 0.1, -0.1, 0.15, -0.15]
+                .iter()
+                .map(|d| (s + d).clamp(lo, hi.max(lo)))
+                .find(|s| bend_at(*s) < 0.01)
+                .unwrap_or(s);
+            // Square across the river where it stands (the user, 20 November: "bridges should meet the closest point
+            // across the river, diagonal bridges do not make sense"), its street on square to it into the town on
+            // both banks, until it meets a street of the town's or nears the walls.
+            let (q, w) = course.at(s);
+            let water = wet.nearest(ground.real(q), 0.6).map_or(0.05, |r| r.2);
+            let way = across_river(ground, q, turn(w), water);
             let reach = |hand: f32| -> Vec<P2> {
                 let mut points = Vec::new();
                 let mut t = 0.0;
@@ -2691,7 +3110,14 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             }
             let mut points: Vec<P2> = back.into_iter().rev().collect();
             points.extend(ahead.into_iter().skip(1));
-            let bent: Vec<P2> = points.iter().map(|p| bend.at(*p)).collect();
+            // Bent with the town's streets away from the water, never on it.
+            let bent: Vec<P2> = points
+                .iter()
+                .map(|p| {
+                    let from_river = length(sub(*p, q));
+                    lerp(*p, bend.at(*p), smoothstep(0.15, 0.4, from_river))
+                })
+                .collect();
             bridge_streets.push(squared(ground, &bent));
         }
     }
@@ -2733,6 +3159,8 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             Walls,
             /// About a quarter across the river, so far out toward its walls.
             Across(usize, f32),
+            /// As near where it stood as there is room (`towns-1490.json`'s `convents`).
+            At(P2),
         }
         // As the town is great: the lord's castle in a city with stone walls; the commune's palace from 20,000
         // people, a cathedral from 30,000 (a bishop's city); a market hall, more churches and friaries in a city
@@ -2754,16 +3182,30 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         if size > 10.0 {
             wants.push((Kind::Market, Where::Ring(0.4), (GRAND * 0.56, GRAND * 0.42)));
         }
-        if size > 6.0 {
-            wants.push((Kind::Friary, Where::Ring(0.82), (GRAND * 0.52, GRAND * 0.42)));
+        // Its convents (each a church, its cloisters and ranges, its walled orto behind): where they stood if the
+        // file lists them (Florence's seven great ones), or else by rule toward the walls, where the orders settled.
+        let listed: Vec<P2> = own
+            .filter(|_| !small)
+            .map(|p| p.convents.iter().filter_map(|c| c.at.map(true_place)).collect())
+            .unwrap_or_default();
+        for at in &listed {
+            wants.push((Kind::Friary, Where::At(*at), CONVENT));
+        }
+        let by_rule = listed.is_empty();
+        if size > 6.0 && by_rule {
+            wants.push((Kind::Friary, Where::Ring(0.82), CONVENT));
         }
         if size > 8.5 {
             wants.push((Kind::Basilica, Where::Ring(0.55), (GRAND * 0.44, GRAND * 0.4)));
-            wants.push((Kind::Friary, Where::Ring(0.8), (GRAND * 0.52, GRAND * 0.42)));
+            if by_rule {
+                wants.push((Kind::Friary, Where::Ring(0.8), CONVENT));
+            }
         }
         if size > 11.0 {
             wants.push((Kind::Basilica, Where::Ring(0.6), (GRAND * 0.44, GRAND * 0.4)));
-            wants.push((Kind::Friary, Where::Ring(0.78), (GRAND * 0.52, GRAND * 0.42)));
+            if by_rule {
+                wants.push((Kind::Friary, Where::Ring(0.78), CONVENT));
+            }
         }
         // A quarter across the river has its share of them (Florence's Oltrarno its Santo Spirito and its
         // Carmine): the churches and friaries about the town's heart and about each quarter's in turn, and one more
@@ -2820,10 +3262,26 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                                 quarters[0].outside(front) < 0.0 && quarters[0].outside(middle(&rect)) < 0.0
                             }
                             Where::Square => wheel.in_core(front, 0.0) && wheel.in_core(middle(&rect), 0.0),
+                            Where::At(p) => length(sub(middle(&rect), p)) < 0.6,
                             _ => rect.iter().chain([middle(&rect)].iter()).all(|p| on_grid(*p)),
                         };
                         if here {
                             candidates.push((bend.quad(&rect), bend.at(front), facing));
+                        }
+                    }
+                }
+                if let Where::At(p) = at {
+                    for ring in 0..12 {
+                        let r = 0.05 * ring as f32;
+                        let n = (TAU * r / 0.05).ceil().max(1.0) as usize;
+                        for k in 0..n {
+                            let a = TAU * k as f32 / n as f32;
+                            let c = add(p, [r * a.cos(), r * a.sin()]);
+                            for facing in arms {
+                                let front = sub(c, mul(facing, 0.5 * sizes.1));
+                                let rect = grown(&Precinct::new(kind, front, facing, sizes).outline, 0.02 * GRAND);
+                                candidates.push((bend.quad(&rect), bend.at(front), facing));
+                            }
                         }
                     }
                 }
@@ -2859,6 +3317,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                                 let q = &quarters[i];
                                 (length(sub(c, q.heart)) / radius_at(&q.walls, angle_of(q.heart, c)).max(0.2) - f).abs()
                             }
+                            Where::At(p) => 4.0 * length(sub(c, p)),
                             Where::Walls => continue,
                         } + jitter
                             - 0.1 * apart;
@@ -2946,6 +3405,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                         [f, f - 0.1, f + 0.08].map(|f| (add(q.heart, mul(d, f * radius_at(&q.walls, a))), d))
                     })
                     .collect(),
+                Where::At(p) => vec![(p, axis)],
                 Where::Walls => {
                     let mut by_height: Vec<usize> = (0..Rays::COUNT).collect();
                     by_height.sort_by(|a, b| {
@@ -3049,11 +3509,13 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                 let f = (i as f32 + rng.range(-0.3, 0.3)) / (more + 1) as f32;
                 let angle = from + d * f;
                 let radial = [angle.cos(), angle.sin()];
-                let mut way = unit(add(mul(way_a, 1.0 - f), mul(way_b, f)));
-                if dot(way, radial) < 0.5 || length(add(mul(way_a, 1.0 - f), mul(way_b, f))) < 0.3 {
+                // Side by side with the street out nearer it, not fanned between the two (the user, 2 December:
+                // the lesser streets between the streets out "should not converge").
+                let mut way = if f < 0.5 { way_a } else { way_b };
+                if dot(way, radial) < 0.35 {
                     way = unit(add(way, radial));
                 }
-                let turned = rng.range(-0.1, 0.1);
+                let turned = rng.range(-0.07, 0.07);
                 let way =
                     [way[0] * turned.cos() - way[1] * turned.sin(), way[0] * turned.sin() + way[1] * turned.cos()];
                 let p0 = on_ring(heart, &[starts(angle)], angle);
@@ -3141,7 +3603,8 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
     // elsewhere: `strips`) in all its walls hold, clear of its squares, its main streets, its great buildings' grounds
     // and the river; toward the walls of a town that had not filled them, gardens and orchards (`open`).
     let mut plots: Vec<Plot> = Vec::new();
-    let mut gardens: Vec<[P2; 4]> = Vec::new();
+    // The green belt's blocks: each with which of its sides face a street (a row of houses on it).
+    let mut gardens: Vec<(Plot, [u8; 4])> = Vec::new();
     // Little squares where a ring street meets a street out to a gate.
     let mut piazzas: Vec<[P2; 4]> = Vec::new();
     if !small && !radial {
@@ -3212,10 +3675,23 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             grid.blocks(&|m: P2| !core_cell(m), &open_at, &mut rest);
         }
         plots.extend(core.iter().map(|quad| Plot { quad: *quad, heart: heart_of(middle(quad)) }));
+        // Which sides of a block face a street out or a lesser street (not a lane behind houses).
+        // (2: a street out or a lesser street, its houses wall to wall; 1: a lane; 0: taken in between two gardens.)
+        let faces = |quad: &[P2; 4]| -> [u8; 4] {
+            std::array::from_fn(|k| {
+                let mid = lerp(quad[k], quad[(k + 1) % 4], 0.5);
+                let probe = sub(mid, mul(inward(quad, k), LANE + 0.012));
+                if near_streets.away(probe) < MAIN + 0.02 || near_byways.away(probe) < 1.2 * LANE + 0.02 {
+                    2
+                } else {
+                    1
+                }
+            })
+        };
         for (quad, strip) in laid {
             let h = heart_of(middle(&quad));
             if strip > 0 && h < garden_below {
-                gardens.push(quad);
+                gardens.push((Plot { quad, heart: h }, faces(&quad)));
             } else {
                 plots.push(Plot { quad, heart: h });
             }
@@ -3224,9 +3700,28 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             let quad = bend.quad(q);
             let h = heart_of(middle(&quad));
             if h < garden_below + 0.05 {
-                gardens.push(quad);
+                gardens.push((Plot { quad, heart: h }, faces(&quad)));
             } else {
                 plots.push(Plot { quad, heart: h });
+            }
+        }
+        // Two gardens side by side across a lane are walled against each other, the lane between taken in (only the
+        // streets with houses on them run on through the belt).
+        let all = Quads::new(&gardens.iter().map(|(g, _)| g.quad).collect::<Vec<_>>());
+        for (g, faces) in &mut gardens {
+            let q = g.quad;
+            let by: [f32; 4] = std::array::from_fn(|k| {
+                let mid = lerp(q[k], q[(k + 1) % 4], 0.5);
+                let beyond = sub(mid, mul(inward(&q, k), 2.0 * LANE + 0.012));
+                if faces[k] < 2 && all.any_within(beyond) { -LANE } else { 0.0 }
+            });
+            for k in 0..4 {
+                if by[k] < 0.0 {
+                    faces[k] = 0;
+                }
+            }
+            if let Some(grown) = inset(&q, by) {
+                g.quad = grown;
             }
         }
     }
@@ -3298,7 +3793,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         }));
     }
     plots.retain(|p| p.quad.iter().all(|c| in_walls(*c)));
-    gardens.retain(|q| q.iter().all(|c| in_walls(*c)));
+    gardens.retain(|(g, _)| g.quad.iter().all(|c| in_walls(*c)));
 
     // Rome: within its ancient walls only its heart is lived in (the abitato); round it vineyards and gardens among
     // ruins, the Colosseum among them, Castel Sant'Angelo by the river, Old St Peter's beside it.
@@ -3378,9 +3873,27 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                     earth,
                     EARTH,
                 );
-                let apron =
-                    [q.wall_point(k, 0.0), q.wall_point(k, 0.45), q.wall_point(next, 0.45), q.wall_point(next, 0.0)];
-                soil.lay(&apron, &[[1.0, 0.55], [0.0, 0.8], [0.0, 0.8], [1.0, 0.55]], earth, EARTH);
+                // Out to the river's water and no further: over it, the trodden earth fading out from the walls
+                // hid the water's own bank, the river seemed to run along the town's line and its bridges stood
+                // askew to it (Pisa's); short of it, the bank between showed dark.
+                let out_to = |j: usize| {
+                    // (No river under it at all, as most of a town's rays have: out the whole way.)
+                    if (0..=9).all(|s| !ground.river(q.wall_point(j, 0.05 * s as f32))) {
+                        return 0.45;
+                    }
+                    let mut t = 0.0;
+                    while t < 0.45 && !ground.in_water(q.wall_point(j, t + 0.02)) {
+                        t += 0.02;
+                    }
+                    t
+                };
+                let (tk, tn) = (out_to(k), out_to(next));
+                if tk.min(tn) > 0.01 {
+                    let apron =
+                        [q.wall_point(k, 0.0), q.wall_point(k, tk), q.wall_point(next, tn), q.wall_point(next, 0.0)];
+                    let fade = |t: f32| [1.0 - t / 0.45, 0.55 + 0.25 * t / 0.45];
+                    soil.lay(&apron, &[[1.0, 0.55], fade(tk), fade(tn), [1.0, 0.55]], earth, EARTH);
+                }
             }
         }
         let cobble = rgb(0.67, 0.58, 0.44);
@@ -3491,51 +4004,10 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         }
         fabric.block(&mut near, &mut soil, plot, &mut rng);
     }
-    // Its gardens toward the walls (the Catena view's green within Florence's walls): kitchen gardens, orchards in
-    // rows, a vineyard now and then, each its own crop and lie, the trees on a stream of their own.
-    {
-        let mut trees = rng.trees(0x6a7d);
-        for quad in &gardens {
-            if !quad.iter().all(|p| fabric.dry(*p)) || !fabric.free(quad) {
-                continue;
-            }
-            let lie = unit(sub(quad[1], quad[0]));
-            let (kind, crop, planted) = trees.pick(&[
-                (SOWN, (0.46, 0.45, 0.3), 0.0),
-                (SOWN, (0.5, 0.47, 0.32), 0.15),
-                (MEADOW, (0.38, 0.45, 0.26), 0.8),
-                (MEADOW, (0.36, 0.43, 0.25), 0.6),
-                (VINES, (0.52, 0.46, 0.33), 0.0),
-            ]);
-            soil.field(
-                middle(quad),
-                quad,
-                |_| 1.0,
-                lie[1].atan2(lie[0]),
-                shade(rgb_of(crop), trees.range(0.9, 1.08)),
-                kind,
-            );
-            if planted > 0.0 {
-                // Fruit trees in loose rows along the plot.
-                let long = length(sub(quad[1], quad[0]));
-                let wide = length(sub(quad[3], quad[0]));
-                let (rows, cols) = ((wide / 0.05).floor().max(1.0) as usize, (long / 0.05).floor().max(1.0) as usize);
-                for i in 0..rows {
-                    for j in 0..cols {
-                        if !trees.chance(planted) {
-                            continue;
-                        }
-                        let (a, b) = (
-                            (j as f32 + 0.5 + trees.range(-0.15, 0.15)) / cols as f32,
-                            (i as f32 + 0.5 + trees.range(-0.15, 0.15)) / rows as f32,
-                        );
-                        let p = lerp(lerp(quad[0], quad[1], a), lerp(quad[3], quad[2], a), b);
-                        let kind = trees.pick(&[TREE_WALNUT, TREE_WALNUT, TREE_OLIVE, TREE_SHRUB]);
-                        standing.tree(p, trees.range(0.55, 0.8) * TREE_FINE, kind, trees.unit());
-                    }
-                }
-            }
-        }
+    // Its green belt toward the walls (the Catena view's green within Florence's walls): houses on its streets, walled
+    // gardens and orchards behind them (`Fabric::garden_block`).
+    for (plot, faces) in &gardens {
+        fabric.garden_block(&mut near, &mut soil, plot, *faces, &mut rng);
     }
     // Its lesser ways, cobbled as its lanes.
     for way in &byways {
@@ -3638,7 +4110,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             }
             Kind::Market => town.market(standing, soil, b, &mut rng),
             Kind::Basilica => town.basilica(standing, soil, b),
-            Kind::Friary => town.friary(standing, soil, b, &mut rng),
+            Kind::Friary => town.convent(standing, soil, b, &mut rng),
         });
     }
     if rome {
@@ -4346,11 +4818,11 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         }
     }
 
-    // Bridges where its roads and streets cross a river: the main roads (a great town's first roofed over, as
-    // Pavia's over the Ticino), its streets where they cross square, the lanes; over the moat at every gate.
+    // Bridges where its roads and streets cross a river (the main roads, its streets where they cross square, the
+    // lanes); over the moat at every gate. Those within its walls drawn as its history has them (`towns-1490.json`:
+    // the Ponte Vecchio's shops, the Rubaconte's chapels, Pavia's roof, the Scaligero's battlements).
     {
         let mut crossings: Vec<(Vec<P2>, bool, bool)> = Vec::new();
-        let mut roofed = size > 9.0;
         for m in &mains {
             let near: Vec<P2> = m
                 .line
@@ -4361,9 +4833,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                 .take_while(|(_, l)| **l <= m.own + 2.0)
                 .map(|(p, _)| p)
                 .collect();
-            let crosses = wets(&near);
-            crossings.push((near, roofed && crosses, false));
-            roofed &= !crosses;
+            crossings.push((near, false, false));
         }
         for (k, way) in ways.list.iter().enumerate() {
             if !(inner..own_ways).contains(&k) {
@@ -4371,20 +4841,27 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             }
         }
         let mut built: Vec<[P2; 2]> = Vec::new();
+        let stone = stuff.bridges();
         if great {
             for (at, out) in &gates {
                 let (a, b) = (add(*at, mul(*out, MOAT.0 - 0.02)), add(*at, mul(*out, MOAT.1 + 0.02)));
-                stretched(&mut standing, a, b, BRIDGES, |out, a, b| bridge(out, a, b, false, stuff.stone, tiles));
+                stretched(&mut standing, a, b, BRIDGES, |out, a, b| arched(out, a, b, Span::Plain, stone, tiles));
             }
         }
+        let mut decks: Vec<([P2; 2], bool)> = Vec::new();
+        let marks: Vec<(P2, Span)> = own
+            .and_then(|p| p.bridges.as_ref())
+            .map(|b| b.list.iter().filter_map(|l| l.at.map(|at| (true_place(at), Span::of(&l.kind)))).collect())
+            .unwrap_or_default();
         bridges(
             &mut standing,
             ground,
             &crossings,
             (heart, extent),
-            (stuff.bridges(), tiles),
+            (stone, tiles),
             &mut built,
             (BRIDGES, 0.3),
+            Some(&mut decks),
         );
         // Then the town's own bridges within its walls (they stand closer together than roads' crossings may).
         let own_bridges: Vec<(Vec<P2>, bool, bool)> =
@@ -4394,10 +4871,22 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             ground,
             &own_bridges,
             (heart, extent),
-            (stuff.bridges(), tiles),
+            (stone, tiles),
             &mut built,
             (BRIDGES, 0.16),
+            Some(&mut decks),
         );
+        for ([a, b], _) in decks {
+            let mid = lerp(a, b, 0.5);
+            // The listed bridge it is: the nearest where the file has one stand.
+            let span = marks
+                .iter()
+                .map(|(p, kind)| (length(sub(*p, mid)), *kind))
+                .filter(|(d, _)| *d < 0.4)
+                .min_by(|x, y| x.0.total_cmp(&y.0))
+                .map_or(Span::Plain, |(_, kind)| kind);
+            stretched(&mut standing, a, b, BRIDGES, |out, a, b| arched(out, a, b, span, stone, tiles));
+        }
         stream_bridges(&mut standing, ground, &ways.list, &streams, (stuff.bridges(), tiles));
     }
 
