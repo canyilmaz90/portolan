@@ -108,6 +108,8 @@ varying vec4 v_geom;
 varying vec4 v_course;
 varying vec4 v_meander;
 varying vec4 v_bed;
+// How free the river is of a town (CUSTOM3.z: 0 by a town's walls, where it runs embanked, straight between even banks).
+varying float v_free;
 
 void vertex() {
 	float place = VERTEX.y;
@@ -181,6 +183,7 @@ void vertex() {
 	v_course = vec4(along_river, map_px, mouth, shown);
 	v_meander = vec4(phase, swing, bend, beds);
 	v_bed = vec4(braid, stony, isles, per_map_px);
+	v_free = CUSTOM3.z;
 }
 
 // A number from 0 to 1 for each integer.
@@ -284,6 +287,11 @@ void fragment() {
 		bank_minus += min(unevenness * half_width, 0.08 * wave) * along(along_river, map_px, cells * 0.7, o + 57.9);
 		cells *= 0.3;
 	}
+	// By a town its banks are walled: its course wanders and its banks waver none there, so its water's edge is where
+	// the town's embankments and houses stand (crates/mapmesh's `Wet`, which knows its meanders but not these).
+	shift *= v_free;
+	bank_plus *= v_free;
+	bank_minus *= v_free;
 	// Screen pixels from the course as it meanders and wanders: across, less where it is, shortened where the course
 	// swings at a slant (so it's as wide there as anywhere). Uses analytical per_map_px (no dFdx quantization).
 	float swung = meander(phase);
@@ -474,7 +482,8 @@ void fragment() {
 				float alt_side = gnoise(vec2(beds / 3.2, 4.7));
 				float alt_bar = (0.14 + 0.22 * isles) * smoothstep(0.22, 0.68, alt_side * sign(x));
 				float bar_noise = 0.68 + 0.32 * noise1(beds / 2.2 + 21.0) + 0.18 * gnoise(vec2(beds * 1.5, xn * 2.4));
-				float urban_bar = mix(1.0, 0.40, smoothstep(0.2, 0.65, urban));
+				// By a town's walls none at all: it runs between its embankments (v_free).
+				float urban_bar = mix(1.0, 0.40, smoothstep(0.2, 0.65, urban)) * smoothstep(0.1, 0.6, v_free);
 				float inside = step(0.0, x * k);
 				float bar = clamp((inside * bend_strength + alt_bar) * bar_noise * urban_bar, 0.0, 0.85);
 				float bar_edge = 1.0 - 0.62 * bar;

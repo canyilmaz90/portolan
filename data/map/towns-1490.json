@@ -1,5 +1,5 @@
 {
- "note": "Each town's own plan and its bridges in 1490, for the towns the map draws (crates/mapmesh's city/inland.rs reads this file when it is built: `towns` in city.rs). `at` is the seat's lon/lat (a town is matched to the nearest seat within 0.08 degrees). `plan`: `roman` (the default for a town not listed: its Roman grid at its core, streets out to its gates beyond it, few cross-streets but on the lines of the walls it outgrew), or `radial` (Milan alone: a core, streets out to the gates and ring streets between, as Lafreri's plan of 1573 draws it). `castrum`: the Roman walls' length and width in metres, where the town's core is drawn at its own size rather than as much of the walls as its people fill. `oldWalls`: the share of the last walls' radius at which the circuit the town outgrew ran (a ring street on its line, the core's grid carried out to it). `farBank`: how far behind its quarter across the river starts growing (0.8 if not given; more, a smaller quarter). `amphitheatre`: a Roman amphitheatre's oval kept by the houses built into it, outside the core. `open`: how much of the ground toward the last walls was still gardens, orchards and convents' land in 1490 (0 to 1). `bridges.drawn`: how many bridges the town draws within its walls (the roads of its own, and as many more as this, unevenly spaced, square to the river, their streets on into the town on both banks); `bridges.list` the bridges standing in 1490, each with its dates, its place (`at`, lon/lat: drawn where it stands along the river, the town drawn some 1.4 times its size about its seat) and its `kind` (`plain`: stone arches with parapets; `shops`: two rows of shops on it, as the Ponte Vecchio's; `chapels`: small chapels and cells on its piers, as the Rubaconte's; `roofed`: under a roof on arcades, as Pavia's Ponte Coperto; `fortified`: battlemented, with towers, as the Scaligero), and its source. `convents`: the great convents at their places (`at`, placed as the bridges are), each a church, its cloisters and ranges and its walled orto; a town without a list has its friaries by rule toward its walls. `extent`: the walls' true extent in metres (the river's length within them, how far they stood from it on the seat's bank and across it), to place what is listed by where it stood within them. `farShare`: the share of the walled town the quarter across the river holds. A river town not listed draws only the bridges its roads cross on (most small towns one). Towns not drawn yet (outside Italy) are kept for when they are.",
+ "note": "Each town's own plan and its bridges in 1490, for the towns the map draws (crates/mapmesh's city/inland.rs reads this file when it is built: `towns` in city.rs). `at` is the seat's lon/lat (a town is matched to the nearest seat within 0.08 degrees). `plan`: `roman` (the default for a town not listed: its Roman grid at its core, streets out to its gates beyond it, few cross-streets but on the lines of the walls it outgrew), or `radial` (Milan alone: a core, streets out to the gates and ring streets between, as Lafreri's plan of 1573 draws it). `castrum`: the Roman walls' length and width in metres, where the town's core is drawn at its own size rather than as much of the walls as its people fill. `oldWalls`: the share of the last walls' radius at which the circuit the town outgrew ran (a ring street on its line, the core's grid carried out to it). `farBank`: how far behind its quarter across the river starts growing (0.8 if not given; more, a smaller quarter). `amphitheatre`: a Roman amphitheatre's oval kept by the houses built into it, outside the core. `open`: how much of the ground toward the last walls was still gardens, orchards and convents' land in 1490 (0 to 1). `bridges.drawn`: how many bridges the town draws within its walls (the roads of its own, and as many more as this, unevenly spaced, square to the river, their streets on into the town on both banks); `bridges.list` the bridges standing in 1490, each with its dates, its place (`at`, lon/lat: drawn where it stands along the river, the town drawn some 1.4 times its size about its seat) and its `kind` (`plain`: stone arches with parapets; `shops`: two rows of shops on it, as the Ponte Vecchio's; `chapels`: small chapels and cells on its piers, as the Rubaconte's; `roofed`: under a roof on arcades, as Pavia's Ponte Coperto; `fortified`: battlemented, with towers, as the Scaligero), and its source. `convents`: the great convents at their places (`at`, placed as the bridges are), each a church, its cloisters and ranges and its walled orto; a town without a list has its friaries by rule toward its walls. `extent`: the walls' true extent in metres (the river's length within them, how far they stood from it on the seat's bank and across it), to place what is listed by where it stood within them. `farShare`: the share of the walled town the quarter across the river holds. A river town not listed draws only the bridges its roads cross on (most small towns one). Towns not drawn yet (outside Italy) are kept for when they are. `citadel`: the castle or citadel the town had in 1490 (its name and source); a town not listed with one gets none (the user, 2 December: \"There is not a citadel in the city\" of Florence, whose Fortezza da Basso is of 1534). `dome`: the town's cathedral had a dome over its crossing in 1490 (Siena's; Florence's and Pisa's are drawn as their own landmarks); no other church is drawn domed.",
  "towns": [
   {
    "town": "Florence",
@@ -22,33 +22,33 @@
       "name": "Ponte alla Carraia",
       "built": "1218 (wood); stone after the floods of 1269 and 1333",
       "note": "the Ponte Nuovo of 1218, named for the carts; a small chapel at each end",
-      "at": [11.24725, 43.77024],
+      "at": [11.24734, 43.77027],
       "kind": "plain"
      },
      {
       "name": "Ponte Santa Trinita",
       "built": "1252 (wood); stone after 1259; rebuilt 1346-1415",
       "note": "paid for by Lamberto Frescobaldi",
-      "at": [11.2502, 43.7696],
+      "at": [11.25034, 43.76905],
       "kind": "plain"
      },
      {
       "name": "Ponte Vecchio",
       "built": "rebuilt 1345 (Taddeo Gaddi, Neri Fioravanti) after the flood of 1333",
       "note": "three arches, two rows of shops (the butchers' from 1442)",
-      "at": [11.25316, 43.76799],
+      "at": [11.25315, 43.76802],
       "kind": "shops"
      },
      {
       "name": "Ponte alle Grazie (a Rubaconte)",
       "built": "1237",
       "note": "nine arches, the third stone bridge; chapels, hermitages and shops on its piers from 1292; survived the flood of 1333",
-      "at": [11.25828, 43.76629],
+      "at": [11.25871, 43.76617],
       "kind": "chapels"
      }
     ],
     "source": "it.wikipedia, Ponti di Firenze; the four are those the Pianta della Catena draws across the Arno, all within the walls.",
-    "atSource": "en.wikipedia, the bridges' articles (their coordinates: Carraia 43.77024 N 11.24725 E, Ponte Vecchio 43.76799 N 11.25316 E, Grazie 43.76629 N 11.25828 E; Ponte Vecchio: 'the association of butchers had monopolized the shops on the bridge since 1442'; Ponte alle Grazie: chapels of Saints Catherine, Barbara and Lawrence or the Romite's cells on each pier, later houses, cleared in the 1870s); Santa Trinita, whose article gives none, at the foot of Via Maggio between the two."
+    "atSource": "OpenStreetMap contributors (ODbL), the bridges' outlines (man_made=bridge), their middles: Carraia 11.24734 E, 43.77027 N; Santa Trinita 11.25034 E, 43.76905 N; Ponte Vecchio 11.25315 E, 43.76802 N; Grazie 11.25871 E, 43.76617 N; with the walls' crossings of the Arno at some 11.2401 E (the weir of Santa Rosa) and 11.2652 to 11.2683 E (San Niccolo and the Zecca), they stand some 0.27, 0.38, 0.49 and 0.70 of the river's way within the walls. Ponte Vecchio: 'the association of butchers had monopolized the shops on the bridge since 1442' (en.wikipedia); Ponte alle Grazie: chapels of Saints Catherine, Barbara and Lawrence or the Romite's cells on each pier, later houses, cleared in the 1870s (en.wikipedia)."
    },
    "farShare": 0.25,
    "farShareSource": "Bonsignori's plan of 1584: the Oltrarno, from Porta San Frediano to Porta San Niccolo and up to the walls on the hill of San Giorgio and Boboli, about a quarter of what the walls of 1284-1333 hold; its streets along the river (Borgo San Jacopo, Via de' Bardi, Via di San Niccolo) and up the slope (Via Maggio, Via Romana, Costa San Giorgio).",
@@ -91,7 +91,643 @@
    ],
    "conventsSource": "en.wikipedia, each church's article (its coordinates); the Pianta della Catena (c. 1471-82) and Bonsignori's plan (1584) for the cloisters and walled orti behind each.",
    "extent": [2600, 1900, 1000],
-   "extentSource": "The gates of the walls of 1284-1333 as Bonsignori's plan (1584) draws them: on the Arno from Porta San Frediano and the Prato to the Zecca and Porta San Niccolo some 2.6 km; from the Arno north to Porta San Gallo some 1.9 km; south to Porta Romana some 1 km (approximate, read from the modern street plan)."
+   "extentSource": "The gates of the walls of 1284-1333 as Bonsignori's plan (1584) draws them: on the Arno from Porta San Frediano and the Prato to the Zecca and Porta San Niccolo some 2.6 km; from the Arno north to Porta San Gallo some 1.9 km; south to Porta Romana some 1 km (approximate, read from the modern street plan).",
+   "laid": {
+    "note": "Florence laid out as it stood in 1490 (P-58, pass 4; the user, 2 December, with the Pianta della Catena: 'Follow the walls on both sides of Arno ... Put the great buildings first, then fill the others'). Everything at one scale about one centre, the same each way: `centre` (lon, lat; on the Arno at the Ponte Vecchio, the river point nearest the seat's longitude, so that the river runs through the drawn town where it runs on the map and its bridges stand on it) and `scale` (how many times its true size the town is drawn: 2.5, so that the approved house (5 to 8 metres drawn some 25 to 50) fills it at about the density of the real town's lots between its great buildings, each drawn at its own true size times the scale, and the Duomo some ten houses long as in the Catena; crates/mapmesh/src/rivers.rs pins the Arno through the town at the same scale). `walls`: the circuit of 1284-1333 (lon, lat), both banks, the two river crossings included. `gates`: each with `street`, the way in from the Mercato Vecchio out to it. `river`: the Arno's centreline. `nearHeart`, `farHeart`: the Mercato Vecchio and Piazza Santo Spirito. `castrumAt`, `grid`: the castrum's middle and the bearing of its decumanus (Via Strozzi, Via del Corso). `amphitheatre`: lon, lat, the bearing of its long axis and its half axes in metres (Via Torta, Piazza de' Peruzzi). `squares`: piazzas (`market`: the Mercato Vecchio, the old forum). `grand`: how much larger than `scale` the great buildings are drawn, each about its own front or its group's `anchor` (1.6: the Duomo some fifteen houses long, as the Catena and the approved houses have it, its group keeping its spacing). `buildings`: each great building's `front` (its front's middle, lon, lat; a tower's or baptistery's own middle), `facing` (the way its front looks, degrees from north), `long` (back from the front) and `wide` in metres, `high` (its walls' or nave's height), and its parts (crates/mapmesh/src/city/named.rs). `streets`: the other streets within the walls (`main`: wide, houses over porticoes).",
+    "source": "OpenStreetMap contributors (ODbL 1.0, openstreetmap.org/copyright), read 2 December 2026 through the Overpass API: the standing stretches of the walls south of the Arno (barrier=city_wall) and the gates (historic=city_gate: Porta al Prato, Porta a Faenza, Porta San Gallo, Porta alla Croce, the Torre della Zecca, Porta San Niccolo, Porta San Miniato, Porta San Giorgio, Porta Romana, Porta San Frediano, the Torrino di Santa Rosa); north of the Arno, where the walls were pulled down in 1865, the line of the viali that replaced them (Viale Rosselli, Strozzi, Lavagnini, Matteotti, Gramsci, della Giovine Italia), drawn some 20 metres in, and Porta a Pinti at Borgo Pinti's end; the Arno's centreline (waterway=river); the streets of the old town (highway, by name; the streets cut after 1490 left out: Via Nazionale, Via Ricasoli, Via Verdi, the lungarni, Via Roma's widening, the viali); the outlines of the great buildings (Santa Maria del Fiore 156 by 97 m, the Baptistery, Giotto's Campanile, the Palazzo Vecchio, the Loggia dei Lanzi, the Bargello, the Badia, Orsanmichele, Santa Croce, Santa Maria Novella, San Lorenzo, Santissima Annunziata, San Marco, Santo Spirito, the Carmine, Ognissanti, Santa Trinita, San Miniato) and of the squares. Checked against the Pianta della Catena (Francesco Rosselli, c. 1471-82) and Bonsignori's plan (1584) for what stood in 1490: San Lorenzo's bare front faces east-south-east onto its piazza at the end of Borgo San Lorenzo (its apse and the later Medici chapels to the west); Santa Maria Novella's front (Alberti, 1470) faces south-south-east onto its piazza; Santo Spirito's (plastered, bare) south-south-west, its dome of 1479-81 over the crossing, its bell tower not yet built (1503); the Carmine's north onto its piazza; Santa Croce's (bare until 1863) west-north-west; the Annunziata's south-west, the Innocenti's loggia (Brunelleschi, 1419-45) on the square's south-east side; the Palazzo Pitti as Luca Pitti built it from 1458, seven bays (some 63 m) and three storeys, before Ammannati and the wings (it.wikipedia, Palazzo Pitti); the Palazzo Medici on Via Larga (Michelozzo, 1444-60); the Duomo's front left rough above Arnolfo's lower marble until 1887, its lantern finished 1461 and Verrocchio's ball set 1471; no citadel (the Fortezza da Basso is of 1534, the Belvedere of 1590).",
+    "centre": [11.2531, 43.768],
+    "scale": 2.5,
+    "grand": 1.6,
+    "walls": [[11.2401, 43.7737], [11.24, 43.7758], [11.2401, 43.7778], [11.2423, 43.7787], [11.2446, 43.7793], [11.247, 43.7798], [11.2492, 43.7808], [11.2552, 43.7821], [11.2605, 43.7835], [11.2616, 43.7835], [11.2629, 43.7826], [11.267, 43.7783], [11.2672, 43.7778], [11.2686, 43.7766], [11.2702, 43.7748], [11.2707, 43.7725], [11.2706, 43.7708], [11.2681, 43.7661], [11.2683, 43.7656], [11.2652, 43.7653], [11.26479, 43.76455], [11.26419, 43.76413], [11.25534, 43.76301], [11.25678, 43.76328], [11.25731, 43.76299], [11.25826, 43.76302], [11.26039, 43.76336], [11.26254, 43.76403], [11.26275, 43.76389], [11.25159, 43.76173], [11.25012, 43.76128], [11.24564, 43.76063], [11.24459, 43.7604], [11.24208, 43.76074], [11.24157, 43.76092], [11.24088, 43.76663], [11.23923, 43.76801], [11.2397, 43.76916], [11.24011, 43.77064], [11.2403, 43.7706], [11.24084, 43.77183], [11.2409, 43.7723]],
+    "gates": [
+     {
+      "name": "Porta al Prato",
+      "at": [11.2401, 43.7778],
+      "street": [[11.2539, 43.7716], [11.25352, 43.77151], [11.25143, 43.77152], [11.24818, 43.77097], [11.24758, 43.77119], [11.24697, 43.77149], [11.24596, 43.77218], [11.24286, 43.77453], [11.2434, 43.77507], [11.24268, 43.77547], [11.2423, 43.77519], [11.24079, 43.77697], [11.24017, 43.77759], [11.2404, 43.77741], [11.2401, 43.7778]]
+     },
+     {
+      "name": "Porta a Faenza",
+      "at": [11.2492, 43.7808],
+      "street": [[11.2539, 43.7716], [11.25383, 43.77345], [11.25222, 43.77342], [11.25127, 43.77395], [11.25034, 43.77455], [11.25264, 43.77513], [11.25131, 43.77723], [11.25073, 43.77839], [11.2492, 43.7808]]
+     },
+     {
+      "name": "Porta San Gallo",
+      "at": [11.2616, 43.7835],
+      "street": [[11.2539, 43.7716], [11.25444, 43.77151], [11.25453, 43.77346], [11.25539, 43.77574], [11.25578, 43.77656], [11.25782, 43.77933], [11.26078, 43.78243], [11.2616, 43.78356]]
+     },
+     {
+      "name": "Porta a Pinti",
+      "at": [11.2672, 43.7778],
+      "street": [[11.2539, 43.7716], [11.25641, 43.77148], [11.26202, 43.77147], [11.26178, 43.77179], [11.26297, 43.77321], [11.26454, 43.77478], [11.26722, 43.77783]]
+     },
+     {
+      "name": "Porta alla Croce",
+      "at": [11.2706, 43.7708],
+      "street": [[11.2539, 43.7716], [11.25641, 43.77148], [11.2588, 43.77151], [11.2616, 43.77148], [11.26349, 43.7714], [11.26727, 43.7714], [11.26791, 43.77134], [11.2706, 43.7708]]
+     },
+     {
+      "name": "Porta San Niccolo",
+      "at": [11.26479, 43.76455],
+      "street": [[11.2539, 43.7716], [11.2537, 43.7704], [11.2544, 43.76989], [11.25438, 43.76961], [11.25349, 43.76849], [11.25381, 43.76892], [11.2532, 43.7677], [11.25481, 43.76666], [11.25609, 43.76596], [11.2571, 43.76515], [11.25764, 43.76485], [11.25845, 43.76462], [11.25902, 43.76455], [11.26022, 43.7646], [11.26088, 43.76446], [11.26131, 43.76425], [11.26217, 43.76424], [11.26479, 43.76455]]
+     },
+     {
+      "name": "Porta San Miniato",
+      "at": [11.26162, 43.76376],
+      "street": [[11.2539, 43.7716], [11.2537, 43.7704], [11.2544, 43.76989], [11.25438, 43.76961], [11.25349, 43.76849], [11.25381, 43.76892], [11.2532, 43.7677], [11.25481, 43.76666], [11.25609, 43.76596], [11.25734, 43.76499], [11.25791, 43.76476], [11.25887, 43.76456], [11.25994, 43.76461], [11.26038, 43.76458], [11.26088, 43.76446], [11.26131, 43.76425], [11.26179, 43.76422], [11.26423, 43.76445], [11.2616, 43.7641], [11.26162, 43.76376]]
+     },
+     {
+      "name": "Porta San Giorgio",
+      "at": [11.25489, 43.76292],
+      "street": [[11.2539, 43.7716], [11.2537, 43.7704], [11.2544, 43.76989], [11.25438, 43.76961], [11.25349, 43.76849], [11.25381, 43.76892], [11.2532, 43.7677], [11.25481, 43.76666], [11.25609, 43.76596], [11.25734, 43.76499], [11.25802, 43.76472], [11.25598, 43.76439], [11.25601, 43.76414], [11.25588, 43.76378], [11.25498, 43.76295], [11.25488, 43.76277], [11.25489, 43.76292]]
+     },
+     {
+      "name": "Porta Romana",
+      "at": [11.24182, 43.76082],
+      "street": [[11.2539, 43.7716], [11.2537, 43.7704], [11.2544, 43.76989], [11.25438, 43.76961], [11.25349, 43.76849], [11.25381, 43.76892], [11.2532, 43.7677], [11.25236, 43.7672], [11.25123, 43.76671], [11.24777, 43.76492], [11.24706, 43.76461], [11.24386, 43.7629], [11.24335, 43.76247], [11.24235, 43.76123], [11.24182, 43.76082]]
+     },
+     {
+      "name": "Porta San Frediano",
+      "at": [11.24011, 43.77064],
+      "street": [[11.2539, 43.7716], [11.25352, 43.77151], [11.25143, 43.77152], [11.24818, 43.77097], [11.2472, 43.7706], [11.2471, 43.7697], [11.24655, 43.76907], [11.24322, 43.76988], [11.24045, 43.77047], [11.24011, 43.77064]]
+     }
+    ],
+    "river": [[11.21532, 43.78128], [11.21958, 43.77941], [11.22528, 43.77752], [11.23317, 43.77514], [11.23678, 43.77422], [11.23916, 43.77344], [11.24325, 43.77174], [11.24457, 43.77145], [11.24507, 43.77127], [11.25103, 43.76878], [11.25437, 43.76748], [11.25732, 43.76645], [11.25903, 43.76614], [11.26168, 43.76607], [11.26548, 43.76577], [11.26709, 43.76549], [11.26786, 43.76521], [11.27009, 43.76481], [11.27215, 43.7646], [11.27584, 43.76459], [11.28001, 43.76465], [11.29134, 43.76618], [11.29305, 43.76624], [11.29436, 43.76603]],
+    "nearHeart": [11.2539, 43.7716],
+    "farHeart": [11.2478, 43.7666],
+    "castrumAt": [11.2541, 43.771],
+    "grid": 85.0,
+    "amphitheatre": [11.2592, 43.769, 100.0, 63.0, 50.0],
+    "squares": [
+     {
+      "name": "Mercato Vecchio",
+      "market": true,
+      "outline": [[11.25361, 43.77119], [11.25361, 43.77181], [11.25439, 43.77181], [11.25439, 43.77119]]
+     },
+     {
+      "name": "Piazza della Signoria",
+      "outline": [[11.25676, 43.76988], [11.25677, 43.7699], [11.25677, 43.76992], [11.25664, 43.76993], [11.25648, 43.76995], [11.25627, 43.76997], [11.25615, 43.76998], [11.2561, 43.76998], [11.25606, 43.76998], [11.2558, 43.77001], [11.25565, 43.77001], [11.25547, 43.77001], [11.25532, 43.77001], [11.25527, 43.77001], [11.25522, 43.77002], [11.25521, 43.76991], [11.2552, 43.76989], [11.2552, 43.76988], [11.25515, 43.76953], [11.25514, 43.76945], [11.25513, 43.76941], [11.25535, 43.76933], [11.25581, 43.76918], [11.25585, 43.76918], [11.2559, 43.76916], [11.25591, 43.76915], [11.25593, 43.76922], [11.25597, 43.76935], [11.25601, 43.7695], [11.25602, 43.76954], [11.25608, 43.76954], [11.25637, 43.76949], [11.25642, 43.76949], [11.25644, 43.76949], [11.25645, 43.76949], [11.25654, 43.76949], [11.25654, 43.76949], [11.25656, 43.76956], [11.25658, 43.76959]]
+     },
+     {
+      "name": "Piazza di Santa Maria Novella",
+      "outline": [[11.25006, 43.7742], [11.2502, 43.77361], [11.25019, 43.77359], [11.25019, 43.77358], [11.2502, 43.77356], [11.25021, 43.77356], [11.25023, 43.77344], [11.25022, 43.77344], [11.2502, 43.77344], [11.25019, 43.77344], [11.25018, 43.77344], [11.25003, 43.77343], [11.25004, 43.7733], [11.24983, 43.77308], [11.24979, 43.77304], [11.24975, 43.773], [11.24953, 43.7728], [11.24952, 43.7728], [11.24951, 43.77278], [11.24949, 43.77277], [11.24949, 43.77276], [11.24948, 43.77277], [11.24946, 43.77279], [11.24944, 43.7728], [11.24944, 43.7728], [11.24885, 43.77316], [11.24877, 43.77322], [11.24878, 43.77323], [11.24881, 43.77325], [11.24889, 43.77329], [11.24897, 43.77352], [11.24906, 43.77379], [11.24912, 43.77394], [11.24912, 43.77397], [11.24914, 43.77396], [11.24916, 43.77407], [11.24916, 43.7741], [11.24917, 43.77421], [11.24989, 43.77421], [11.24993, 43.7742]]
+     },
+     {
+      "name": "Piazza del Carmine",
+      "outline": [[11.24389, 43.76911], [11.24383, 43.76904], [11.24339, 43.7685], [11.24338, 43.76848], [11.24337, 43.76846], [11.24336, 43.76845], [11.24375, 43.76837], [11.24373, 43.76829], [11.24386, 43.76826], [11.24412, 43.76822], [11.24417, 43.76821], [11.24412, 43.76803], [11.24414, 43.76803], [11.24422, 43.76802], [11.24427, 43.7682], [11.24427, 43.7682], [11.24428, 43.76828], [11.24429, 43.7683], [11.24429, 43.76831], [11.24464, 43.76875], [11.24464, 43.76876], [11.24465, 43.76877], [11.24501, 43.76927], [11.24508, 43.7694], [11.24509, 43.76942], [11.24501, 43.76945], [11.24491, 43.76948], [11.2449, 43.76946], [11.24481, 43.76932], [11.24444, 43.76889]]
+     },
+     {
+      "name": "Piazza dei Pitti",
+      "outline": [[11.24877, 43.76532], [11.24875, 43.76524], [11.24905, 43.76489], [11.24994, 43.76528], [11.25085, 43.76569], [11.25049, 43.76608], [11.25067, 43.76617], [11.25063, 43.76622], [11.25061, 43.76624], [11.2504, 43.76612], [11.25037, 43.76611], [11.25032, 43.76608], [11.24963, 43.76576], [11.24956, 43.76573], [11.24885, 43.7654], [11.24882, 43.76536]]
+     },
+     {
+      "name": "Piazza San Marco",
+      "outline": [[11.25823, 43.77803], [11.25805, 43.7778], [11.25818, 43.77775], [11.25846, 43.77764], [11.25853, 43.77761], [11.25866, 43.77756], [11.25873, 43.77753], [11.25886, 43.77748], [11.25899, 43.77743], [11.25906, 43.7774], [11.25918, 43.77756], [11.25923, 43.77762], [11.2594, 43.77781], [11.25949, 43.77792], [11.25939, 43.77798], [11.25897, 43.77816], [11.25874, 43.77825], [11.25861, 43.77831], [11.25848, 43.77836], [11.25836, 43.77819], [11.25828, 43.77809]]
+     },
+     {
+      "name": "Piazza di Santa Trinita",
+      "outline": [[11.25102, 43.77001], [11.25107, 43.76999], [11.25131, 43.76989], [11.25136, 43.76985], [11.25136, 43.76987], [11.25136, 43.76991], [11.25138, 43.77011], [11.25138, 43.77028], [11.25135, 43.77028], [11.2513, 43.77028], [11.25125, 43.77029], [11.25122, 43.77026]]
+     },
+     {
+      "name": "Piazza di Santa Croce",
+      "outline": [[11.26074, 43.76944], [11.26212, 43.76891], [11.26176, 43.76842], [11.26038, 43.76895]]
+     },
+     {
+      "name": "Piazza di Santo Spirito",
+      "outline": [[11.24746, 43.7661], [11.24802, 43.76686], [11.24844, 43.7667], [11.24788, 43.76594]]
+     },
+     {
+      "name": "Piazza della Santissima Annunziata",
+      "outline": [[11.25985, 43.77625], [11.26047, 43.77672], [11.26101, 43.77635], [11.26039, 43.77588]]
+     },
+     {
+      "name": "Piazza di San Lorenzo",
+      "outline": [[11.25483, 43.77499], [11.25519, 43.77492], [11.25507, 43.77457], [11.25471, 43.77464]]
+     }
+    ],
+    "buildings": [
+     {
+      "name": "Santa Maria del Fiore",
+      "form": "duomo",
+      "front": [11.255625, 43.773145],
+      "facing": 272,
+      "long": 153,
+      "wide": 90,
+      "high": 43,
+      "dome": [112, 26, 55, 34],
+      "face": "rough"
+     },
+     {
+      "name": "Campanile di Giotto",
+      "form": "campanile",
+      "front": [11.255697, 43.77285],
+      "facing": 272,
+      "long": 14.5,
+      "wide": 14.5,
+      "high": 85,
+      "anchor": [11.255625, 43.773145]
+     },
+     {
+      "name": "Battistero di San Giovanni",
+      "form": "baptistery",
+      "front": [11.25503, 43.773148],
+      "facing": 92,
+      "long": 34,
+      "wide": 34,
+      "high": 27,
+      "anchor": [11.255625, 43.773145]
+     },
+     {
+      "name": "Palazzo Vecchio",
+      "form": "signoria",
+      "front": [11.255905, 43.76933],
+      "facing": 282,
+      "long": 38,
+      "wide": 48,
+      "high": 34,
+      "tower": [3, -6, 9, 94]
+     },
+     {
+      "name": "Loggia dei Lanzi",
+      "form": "loggia",
+      "front": [11.255586, 43.769251],
+      "facing": 22,
+      "long": 14,
+      "wide": 39,
+      "high": 20,
+      "anchor": [11.255905, 43.76933]
+     },
+     {
+      "name": "Palazzo del Bargello",
+      "form": "bargello",
+      "front": [11.2579, 43.770403],
+      "facing": 276,
+      "long": 58,
+      "wide": 40,
+      "high": 26,
+      "tower": [4, 9, 8, 57]
+     },
+     {
+      "name": "Badia Fiorentina",
+      "form": "church",
+      "front": [11.257346, 43.770512],
+      "facing": 272,
+      "long": 34,
+      "wide": 20,
+      "high": 20,
+      "tower": [26, -12, 5, 70],
+      "spire": true,
+      "face": "rough",
+      "anchor": [11.2579, 43.770403]
+     },
+     {
+      "name": "Orsanmichele",
+      "form": "orsanmichele",
+      "front": [11.254801, 43.770719],
+      "facing": 272,
+      "long": 35,
+      "wide": 24,
+      "high": 32
+     },
+     {
+      "name": "Santa Croce",
+      "form": "church",
+      "front": [11.262221, 43.768667],
+      "facing": 298,
+      "long": 116,
+      "wide": 38,
+      "high": 32,
+      "aisles": true,
+      "transept": [24, 70],
+      "tower": [96, 26, 7, 46],
+      "face": "brick",
+      "cloisters": [[52, 92, 22, 60]],
+      "orto": [92, 132, 22, 72]
+     },
+     {
+      "name": "Santa Maria Novella",
+      "form": "church",
+      "front": [11.249576, 43.774241],
+      "facing": 165,
+      "long": 100,
+      "wide": 32,
+      "high": 30,
+      "aisles": true,
+      "transept": [20, 60],
+      "tower": [84, 20, 6, 68],
+      "spire": true,
+      "face": "marble",
+      "cloisters": [[16, 66, -72, -20], [66, 100, -70, -30]],
+      "orto": [60, 120, -120, -72]
+     },
+     {
+      "name": "San Lorenzo",
+      "form": "church",
+      "front": [11.254594, 43.774808],
+      "facing": 104,
+      "long": 84,
+      "wide": 32,
+      "high": 28,
+      "aisles": true,
+      "transept": [24, 62],
+      "face": "rough",
+      "cloisters": [[12, 50, -52, -18]]
+     },
+     {
+      "name": "Palazzo Medici",
+      "form": "palazzo",
+      "front": [11.25624, 43.77512],
+      "facing": 112,
+      "long": 48,
+      "wide": 40,
+      "high": 26,
+      "storeys": 3
+     },
+     {
+      "name": "Santissima Annunziata",
+      "form": "church",
+      "front": [11.260958, 43.776736],
+      "facing": 224,
+      "long": 100,
+      "wide": 30,
+      "high": 22,
+      "dome": [90, 13, 26, 9],
+      "face": "plaster",
+      "cloisters": [[12, 58, -50, -16]],
+      "orto": [58, 110, -70, -16]
+     },
+     {
+      "name": "Spedale degli Innocenti",
+      "form": "innocenti",
+      "front": [11.26072, 43.77648],
+      "facing": 314,
+      "long": 66,
+      "wide": 72,
+      "anchor": [11.260958, 43.776736]
+     },
+     {
+      "name": "San Marco",
+      "form": "church",
+      "front": [11.258853, 43.778207],
+      "facing": 210,
+      "long": 53,
+      "wide": 20,
+      "high": 18,
+      "tower": [44, 14, 5, 40],
+      "spire": true,
+      "face": "plaster",
+      "cloisters": [[6, 50, 12, 58], [50, 90, 12, 58]],
+      "orto": [90, 150, -12, 70]
+     },
+     {
+      "name": "Santo Spirito",
+      "form": "church",
+      "front": [11.248006, 43.767031],
+      "facing": 208,
+      "long": 97,
+      "wide": 32,
+      "high": 26,
+      "aisles": true,
+      "transept": [30, 58],
+      "dome": [78, 10, 30, 8],
+      "face": "plaster",
+      "cloisters": [[14, 60, -56, -18]]
+     },
+     {
+      "name": "Santa Maria del Carmine",
+      "form": "church",
+      "front": [11.244018, 43.76824],
+      "facing": 10,
+      "long": 88,
+      "wide": 22,
+      "high": 22,
+      "transept": [16, 50],
+      "tower": [70, 15, 5, 42],
+      "spire": true,
+      "face": "rough",
+      "cloisters": [[14, 56, -52, -12]],
+      "orto": [56, 100, -70, -12]
+     },
+     {
+      "name": "Ognissanti",
+      "form": "church",
+      "front": [11.245942, 43.772354],
+      "facing": 200,
+      "long": 60,
+      "wide": 18,
+      "high": 20,
+      "tower": [46, 12, 5, 42],
+      "spire": true,
+      "face": "plaster",
+      "cloisters": [[10, 50, -48, -10]]
+     },
+     {
+      "name": "Santa Trinita",
+      "form": "church",
+      "front": [11.251044, 43.770087],
+      "facing": 110,
+      "long": 48,
+      "wide": 24,
+      "high": 20,
+      "aisles": true,
+      "tower": [40, -15, 4, 30],
+      "face": "rough"
+     },
+     {
+      "name": "Palazzo Pitti",
+      "form": "palazzo",
+      "front": [11.24978, 43.76548],
+      "facing": 328,
+      "long": 36,
+      "wide": 63,
+      "high": 32,
+      "storeys": 3
+     },
+     {
+      "name": "San Miniato al Monte",
+      "form": "church",
+      "front": [11.264871, 43.759597],
+      "facing": 310,
+      "long": 55,
+      "wide": 22,
+      "high": 18,
+      "aisles": true,
+      "tower": [46, -15, 6, 42],
+      "face": "marble"
+     }
+    ],
+    "streets": [
+     {
+      "name": "Borgo Santa Croce",
+      "main": true,
+      "line": [[11.26172, 43.76827], [11.25954, 43.76782]]
+     },
+     {
+      "name": "Borgo Tegolaio",
+      "main": false,
+      "line": [[11.2483, 43.76675], [11.24643, 43.76452]]
+     },
+     {
+      "name": "Borgo de' Greci",
+      "main": false,
+      "line": [[11.25753, 43.76945], [11.25926, 43.7691], [11.26052, 43.76896]]
+     },
+     {
+      "name": "Sdrucciolo dei Pitti",
+      "main": false,
+      "line": [[11.24975, 43.76586], [11.24885, 43.76658]]
+     },
+     {
+      "name": "Via Camillo Cavour",
+      "main": true,
+      "line": [[11.25733, 43.77669], [11.25592, 43.77481], [11.25585, 43.77479], [11.25629, 43.77541], [11.2581, 43.77776]]
+     },
+     {
+      "name": "Via Camillo Cavour",
+      "main": true,
+      "line": [[11.26174, 43.78234], [11.2585, 43.77829]]
+     },
+     {
+      "name": "Via Ghibellina",
+      "main": true,
+      "line": [[11.25787, 43.77061], [11.25865, 43.77055], [11.25866, 43.77059], [11.25785, 43.77062], [11.2606, 43.77041], [11.26832, 43.76884]]
+     },
+     {
+      "name": "Via Laura",
+      "main": false,
+      "line": [[11.2649, 43.77523], [11.26373, 43.77575], [11.26153, 43.77688]]
+     },
+     {
+      "name": "Via Maggio",
+      "main": true,
+      "line": [[11.24812, 43.7653], [11.24978, 43.76817]]
+     },
+     {
+      "name": "Via Mazzetta",
+      "main": false,
+      "line": [[11.24705, 43.76611], [11.24787, 43.7651]]
+     },
+     {
+      "name": "Via Palazzuolo",
+      "main": false,
+      "line": [[11.24907, 43.77243], [11.24729, 43.77334], [11.24652, 43.77364], [11.24349, 43.77508]]
+     },
+     {
+      "name": "Via Porta Rossa",
+      "main": false,
+      "line": [[11.25135, 43.7703], [11.25264, 43.77021], [11.25528, 43.77021]]
+     },
+     {
+      "name": "Via Sant'Agostino",
+      "main": false,
+      "line": [[11.24577, 43.7677], [11.24674, 43.76648]]
+     },
+     {
+      "name": "Via Sant'Egidio",
+      "main": false,
+      "line": [[11.26178, 43.77179], [11.25953, 43.77315]]
+     },
+     {
+      "name": "Via Toscanella",
+      "main": false,
+      "line": [[11.25101, 43.76793], [11.25045, 43.76693], [11.24948, 43.76611]]
+     },
+     {
+      "name": "Via Vacchereccia",
+      "main": false,
+      "line": [[11.25438, 43.76961], [11.25514, 43.76945]]
+     },
+     {
+      "name": "Via degli Alfani",
+      "main": false,
+      "line": [[11.25731, 43.77673], [11.25972, 43.7757], [11.26364, 43.77385]]
+     },
+     {
+      "name": "Via dei Benci",
+      "main": true,
+      "line": [[11.25904, 43.76687], [11.25942, 43.76767], [11.26052, 43.76896]]
+     },
+     {
+      "name": "Via dei Calzaiuoli",
+      "main": true,
+      "line": [[11.25527, 43.77001], [11.25538, 43.77273]]
+     },
+     {
+      "name": "Via dei Federighi",
+      "main": false,
+      "line": [[11.24842, 43.77101], [11.24957, 43.77188]]
+     },
+     {
+      "name": "Via dei Fossi",
+      "main": false,
+      "line": [[11.24907, 43.77243], [11.24797, 43.77138], [11.24905, 43.77243], [11.24907, 43.77239], [11.24784, 43.77117]]
+     },
+     {
+      "name": "Via dei Macci",
+      "main": false,
+      "line": [[11.26456, 43.76815], [11.26543, 43.76943], [11.26643, 43.7714]]
+     },
+     {
+      "name": "Via dei Malcontenti",
+      "main": false,
+      "line": [[11.26546, 43.76782], [11.26816, 43.76691]]
+     },
+     {
+      "name": "Via dei Martelli",
+      "main": false,
+      "line": [[11.25532, 43.77344], [11.25585, 43.77479]]
+     },
+     {
+      "name": "Via dei Neri",
+      "main": false,
+      "line": [[11.25691, 43.76868], [11.25816, 43.76807], [11.25856, 43.76805], [11.25942, 43.76767]]
+     },
+     {
+      "name": "Via dei Pecori",
+      "main": false,
+      "line": [[11.25445, 43.77278], [11.25223, 43.77275], [11.25272, 43.77271]]
+     },
+     {
+      "name": "Via dei Pecori",
+      "main": false,
+      "line": [[11.25286, 43.77271], [11.25356, 43.7727]]
+     },
+     {
+      "name": "Via dei Pecori",
+      "main": false,
+      "line": [[11.25287, 43.77281], [11.2539, 43.77279]]
+     },
+     {
+      "name": "Via dei Pepi",
+      "main": false,
+      "line": [[11.26451, 43.77313], [11.26391, 43.77217], [11.26222, 43.76898]]
+     },
+     {
+      "name": "Via dei Pucci",
+      "main": false,
+      "line": [[11.25788, 43.77412], [11.25677, 43.77448]]
+     },
+     {
+      "name": "Via dei Renai",
+      "main": false,
+      "line": [[11.26101, 43.76481], [11.26096, 43.76488], [11.26071, 43.76491], [11.25827, 43.7652]]
+     },
+     {
+      "name": "Via dei Serragli",
+      "main": true,
+      "line": [[11.2416, 43.76215], [11.24247, 43.7619]]
+     },
+     {
+      "name": "Via dei Serragli",
+      "main": true,
+      "line": [[11.24655, 43.76907], [11.244, 43.7647], [11.24212, 43.76126]]
+     },
+     {
+      "name": "Via dei Servi",
+      "main": true,
+      "line": [[11.26036, 43.77624], [11.25719, 43.77353]]
+     },
+     {
+      "name": "Via dei Tornabuoni",
+      "main": true,
+      "line": [[11.25067, 43.76949], [11.25134, 43.77033], [11.25135, 43.77228]]
+     },
+     {
+      "name": "Via dei Velluti",
+      "main": false,
+      "line": [[11.25075, 43.76638], [11.25028, 43.76675], [11.24925, 43.76726]]
+     },
+     {
+      "name": "Via del Campuccio",
+      "main": false,
+      "line": [[11.24129, 43.76694], [11.24667, 43.7644]]
+     },
+     {
+      "name": "Via del Leone",
+      "main": false,
+      "line": [[11.24179, 43.76741], [11.24262, 43.76864], [11.24322, 43.76988]]
+     },
+     {
+      "name": "Via del Moro",
+      "main": false,
+      "line": [[11.24886, 43.77173], [11.25075, 43.77331], [11.25075, 43.77353]]
+     },
+     {
+      "name": "Via del Proconsolo",
+      "main": true,
+      "line": [[11.25775, 43.77021], [11.25793, 43.77122], [11.25783, 43.77258], [11.25793, 43.77149]]
+     },
+     {
+      "name": "Via del Proconsolo",
+      "main": true,
+      "line": [[11.25784, 43.7705], [11.25792, 43.77089]]
+     },
+     {
+      "name": "Via dell'Agnolo",
+      "main": false,
+      "line": [[11.26908, 43.76936], [11.2646, 43.77016], [11.26197, 43.77072]]
+     },
+     {
+      "name": "Via dell'Anguillara",
+      "main": false,
+      "line": [[11.26063, 43.76909], [11.25953, 43.76962], [11.25866, 43.76973], [11.25769, 43.76997]]
+     },
+     {
+      "name": "Via dell'Ariento",
+      "main": false,
+      "line": [[11.25361, 43.7755], [11.25205, 43.77716]]
+     },
+     {
+      "name": "Via dell'Oriuolo",
+      "main": false,
+      "line": [[11.2621, 43.77169], [11.25899, 43.77244], [11.25783, 43.77258]]
+     },
+     {
+      "name": "Via della Chiesa",
+      "main": false,
+      "line": [[11.24701, 43.76514], [11.24433, 43.76639], [11.24179, 43.76741]]
+     },
+     {
+      "name": "Via della Colonna",
+      "main": false,
+      "line": [[11.26115, 43.77657], [11.2644, 43.77489], [11.26633, 43.774]]
+     },
+     {
+      "name": "Via della Colonna",
+      "main": false,
+      "line": [[11.26456, 43.77487], [11.2615, 43.77642], [11.26457, 43.77483]]
+     },
+     {
+      "name": "Via della Condotta",
+      "main": false,
+      "line": [[11.25769, 43.76997], [11.25685, 43.7702], [11.25528, 43.77021]]
+     },
+     {
+      "name": "Via della Scala",
+      "main": true,
+      "line": [[11.24344, 43.77706], [11.24899, 43.77315]]
+     },
+     {
+      "name": "Via della Vigna Vecchia",
+      "main": false,
+      "line": [[11.25775, 43.77021], [11.25944, 43.77018], [11.26005, 43.77013], [11.26028, 43.77004]]
+     },
+     {
+      "name": "Via delle Casine",
+      "main": false,
+      "line": [[11.2648, 43.76641], [11.26485, 43.76684], [11.26546, 43.76782], [11.2663, 43.76836], [11.26788, 43.76885], [11.26792, 43.76892]]
+     },
+     {
+      "name": "Via dello Sprone",
+      "main": false,
+      "line": [[11.24978, 43.76817], [11.25056, 43.76721], [11.25105, 43.76687], [11.25085, 43.76676], [11.25072, 43.76682]]
+     },
+     {
+      "name": "Via di Santo Spirito",
+      "main": false,
+      "line": [[11.24978, 43.76817], [11.24841, 43.76844], [11.24716, 43.7689], [11.24655, 43.76907]]
+     }
+    ]
+   }
   },
   {
    "town": "Milan",
@@ -101,7 +737,19 @@
     "drawn": 0,
     "list": [],
     "source": "No river through it: the Naviglio's circle round its walls and the Seveso and Nirone in culverts. Its plan: Antonio Lafreri's of 1573 (the Roman core about the Duomo and the Broletto, the corsi out to the gates, the ring streets on the lines of the walls it outgrew)."
-   }
+   },
+   "citadel": {
+    "name": "Castello di Porta Giovia",
+    "source": "Galeazzo II Visconti's castle on the walls (from 1360), rebuilt by Francesco Sforza from 1450 (Filarete's tower 1452): en.wikipedia, Sforza Castle."
+   },
+   "cathedral": {
+    "form": "milan",
+    "front": [9.1907, 45.4641],
+    "facing": 270,
+    "long": 158,
+    "wide": 93
+   },
+   "cathedralSource": "Milan's Duomo in 1490: begun 1386; the apse, choir and transepts standing in Candoglia marble with their tracery; the nave rising from the east; the tiburio over the crossing begun that year by Giovanni Antonio Amadeo and Gian Giacomo Dolcebuono (the Madonnina's spire only 1762-74); the old front of Santa Maria Maggiore still standing where the facade is now (the facade 1805-13). Its nave runs west to east, its front west on the piazza; some 158 m long and 93 m across the transept (en.wikipedia and it.wikipedia, Milan Cathedral; Fabbrica del Duomo)."
   },
   {
    "town": "Verona",
@@ -140,6 +788,10 @@
     ],
     "source": "it.wikipedia, Ponte Navi and Ponte Nuovo (Verona); en.wikipedia, Ponte Pietra (Verona) and Castelvecchio Bridge.",
     "atSource": "where the bridges of today stand on their lines, approximately (from the map, not from a survey)"
+   },
+   "citadel": {
+    "name": "Castelvecchio and Castel San Pietro",
+    "source": "Castelvecchio built by Cangrande II della Scala 1354-56 with its fortified bridge; Castel San Pietro on its hill across the Adige, rebuilt by Gian Galeazzo Visconti in the 1390s: en.wikipedia, Castelvecchio (Verona); it.wikipedia, Castel San Pietro (Verona)."
    }
   },
   {
@@ -175,7 +827,11 @@
     "atSource": "where the bridges of today stand on their lines, approximately (from the map, not from a survey)"
    },
    "extent": [2000, 900, 900],
-   "extentSource": "Pisa's walls of 1155-61 on the modern plan: on the Arno from the Cittadella to the eastern walls some 2 km; north to the walls by the Piazza dei Miracoli and south to Porta Fiorentina's line some 0.9 km each (approximate)."
+   "extentSource": "Pisa's walls of 1155-61 on the modern plan: on the Arno from the Cittadella to the eastern walls some 2 km; north to the walls by the Piazza dei Miracoli and south to Porta Fiorentina's line some 0.9 km each (approximate).",
+   "citadel": {
+    "name": "Cittadella Vecchia",
+    "source": "the Florentines' citadel by the Arno at the arsenal (the Torre Guelfa), rebuilt after Florence took Pisa in 1406: it.wikipedia, Cittadella (Pisa)."
+   }
   },
   {
    "town": "Rome",
@@ -223,6 +879,10 @@
     ],
     "source": "en.wikipedia, Ponte Coperto.",
     "atSource": "where the bridges of today stand on their lines, approximately (from the map, not from a survey)"
+   },
+   "citadel": {
+    "name": "Castello Visconteo",
+    "source": "built by Galeazzo II Visconti 1360-65 at the town's north edge: en.wikipedia, Castello Visconteo (Pavia)."
    }
   },
   {
@@ -241,6 +901,10 @@
      }
     ],
     "source": "the Po lay outside the walls; its bridge is the road's, drawn where the road crosses."
+   },
+   "citadel": {
+    "name": "Castello d'Acaja",
+    "source": "the Roman eastern gate made a castle by the Savoy-Acaja (1276; rebuilt c. 1402), later Palazzo Madama: en.wikipedia, Palazzo Madama, Turin."
    }
   },
   {
@@ -349,6 +1013,58 @@
     ],
     "source": "not drawn yet."
    }
+  },
+  {
+   "town": "Ferrara",
+   "at": [11.62, 44.84],
+   "plan": "roman",
+   "citadel": {
+    "name": "Castello Estense",
+    "source": "built by Bartolino da Novara for Niccolo II d'Este from 1385: en.wikipedia, Castello Estense."
+   }
+  },
+  {
+   "town": "Mantua",
+   "at": [10.79, 45.16],
+   "plan": "roman",
+   "citadel": {
+    "name": "Castello di San Giorgio",
+    "source": "built for Francesco I Gonzaga 1395-1406 by Bartolino da Novara: en.wikipedia, Castle of Saint George (Mantua)."
+   }
+  },
+  {
+   "town": "Padua",
+   "at": [11.88, 45.41],
+   "plan": "roman",
+   "citadel": {
+    "name": "Castello Carrarese",
+    "source": "the Carrara lords' castle (rebuilt 1374), kept by Venice after 1405: it.wikipedia, Castello Carrarese (Padova)."
+   }
+  },
+  {
+   "town": "Genoa",
+   "at": [8.93, 44.41],
+   "plan": "roman",
+   "citadel": {
+    "name": "Castelletto",
+    "source": "the fortress over the town, rebuilt 1401 under the French governor Boucicaut and held by the Sforza's men from 1464: it.wikipedia, Castelletto (Genova)."
+   }
+  },
+  {
+   "town": "Naples",
+   "at": [14.25, 40.85],
+   "plan": "roman",
+   "citadel": {
+    "name": "Castel Nuovo",
+    "source": "the Angevin castle on the harbour (1279-82), rebuilt by Alfonso of Aragon from 1443: en.wikipedia, Castel Nuovo."
+   }
+  },
+  {
+   "town": "Siena",
+   "at": [11.33, 43.32],
+   "plan": "roman",
+   "dome": true,
+   "domeSource": "Siena Cathedral's hexagonal dome over its crossing, built 1259-64, under lead (the lantern above is Bernini's of 1667, not drawn): en.wikipedia, Siena Cathedral."
   }
  ]
 }

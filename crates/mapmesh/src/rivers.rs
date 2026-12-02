@@ -86,19 +86,48 @@ const COURSES: [([f32; 2], [f32; 2], f32, f32); 3] = [
 ///   at 10.402 E, 43.716 N, the Ponte della Spina by the Fortezza at 10.409 E, 43.715 N, `towns-1490.json`), turning
 ///   toward the sea at the Cittadella; the town's bridges, square to its course, stood askew to one another and to
 ///   the river as it was seen (P-58).
-const PINS: [(f32, f32, &[[f32; 2]]); 1] = [(
-    4331.0,
-    4333.40,
-    &[
-        [4331.66, 1546.72],
-        [4331.92, 1546.55],
-        [4332.13, 1546.54],
-        [4332.32, 1546.60],
-        [4332.61, 1546.68],
-        [4332.76, 1546.73],
-        [4333.05, 1546.81],
-    ],
-)];
+/// - Florence: the Arno through the town as the town is drawn (`towns-1490.json`'s `laid`: its walls, bridges and
+///   buildings at 2.5 times their true distance from the Ponte Vecchio, the same each way), so that its four
+///   bridges and its embankments stand where they did on its banks: its centreline as OpenStreetMap surveys it (ODbL),
+///   from the Cascine to below San Niccolo, scaled 2.5 times about the Ponte Vecchio (11.2531 E, 43.768 N) within the
+///   walls and eased back to its true course a kilometre and a half beyond them (P-58, pass 4).
+const PINS: [(f32, f32, &[[f32; 2]]); 2] = [
+    (
+        4331.0,
+        4333.40,
+        &[
+            [4331.66, 1546.72],
+            [4331.92, 1546.55],
+            [4332.13, 1546.54],
+            [4332.32, 1546.60],
+            [4332.61, 1546.68],
+            [4332.76, 1546.73],
+            [4333.05, 1546.81],
+        ],
+    ),
+    (
+        4351.1,
+        4353.2,
+        &[
+            [4351.211, 1544.877],
+            [4351.308, 1544.929],
+            [4351.328, 1544.925],
+            [4351.51, 1544.951],
+            [4351.585, 1544.974],
+            [4351.614, 1544.988],
+            [4351.953, 1545.184],
+            [4352.143, 1545.286],
+            [4352.311, 1545.368],
+            [4352.408, 1545.392],
+            [4352.558, 1545.398],
+            [4352.775, 1545.421],
+            [4352.866, 1545.444],
+            [4352.91, 1545.465],
+            [4353.022, 1545.493],
+            [4353.083, 1545.494],
+        ],
+    ),
+];
 
 /// `points` with each of `PINS` laid in, in the river's own order.
 fn pinned(points: &mut Vec<[f32; 2]>) {

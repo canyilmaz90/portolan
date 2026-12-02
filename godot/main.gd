@@ -987,6 +987,10 @@ func _bench(dir: String, views_only: bool) -> void:
 		["verona-turned", map.project(11.0, 45.44), 3.0, 120.0, 40.0],
 		["pavia-turned", map.project(9.16, 45.185), 3.0, 200.0, 40.0],
 		["florence-turned", map.project(11.255, 43.773), 3.0, 300.0, 40.0],
+		# Florence as the Pianta della Catena (c. 1471-82) draws it: from the hill of Monte Oliveto, west of the walls
+		# over the Arno, looking up the river to the east, the Oltrarno on the right; and Milan's Duomo up close.
+		["florence-catena", map.project(11.254, 43.770), 2.2, 290.0, MapCamera.MIN_PITCH],
+		["milan-duomo", map.project(9.1915, 45.4640), MapCamera.MIN_HEIGHT, 20.0, 42.0],
 		["verona-top", map.project(11.0, 45.44), 2.5, 0.0, 80.0],
 		# The open country up close, away from any town, and a hill town's roads coming up to it.
 		["country-close", map.project(9.33, 45.27), MapCamera.MIN_HEIGHT, 30.0, 45.0],

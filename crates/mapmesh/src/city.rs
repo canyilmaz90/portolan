@@ -102,6 +102,11 @@ const FURROW: f32 = 0.028;
 const BAND: f32 = 0.03;
 const MERLON: f32 = 0.042;
 
+/// Lead as it covered the domes and spires that had it in 1490 (Venice's San Marco, Padua's Santo, Siena's and
+/// Pisa's cathedrals): a soft grey, never the green of copper (the user, 2 December: "There are blue domed churches
+/// all over the Italy in our game, but it seems not in the Catena").
+const LEAD_GREY: Rgb = [0.27, 0.29, 0.3];
+
 /// How much finer than the town's own measure an inland town's houses, lots, lanes and streets are drawn (P-58; the
 /// user, 1 December: "the buildings must be smaller and denser inside the town"): a house's front some 25 to 50
 /// metres as drawn (5 to 8 in life), its lanes some 25 metres across (3 to 6), so that the town within its walls,
@@ -160,6 +165,7 @@ pub const VENETIAN: u8 = 6;
 
 mod country;
 mod inland;
+mod named;
 mod venice;
 pub use venice::mainland as venice_mainland;
 
@@ -524,6 +530,48 @@ impl Ground<'_> {
     fn buildable(&self, land: &Land, p: [f32; 2], from_shore: f32) -> bool {
         land.holds(self.county(p), p) && self.shore(p) > from_shore && self.grade(p) < GRADE_MOST && !self.river(p)
     }
+
+    /// The same where a town walled its river's banks (Florence's Arno between its embankments): up to the water's
+    /// edge as it is drawn, not a bank's breadth off it.
+    /// (Read on a grid some five metres fine and kept for the town being built, as `embanked_water`: a town laid out
+    /// as it stood asks it of every point of its many streets' strips.)
+    fn buildable_embanked(&self, land: &Land, p: [f32; 2], from_shore: f32) -> bool {
+        let key = ((p[0] / 0.004).round() as i32, (p[1] / 0.004).round() as i32, (from_shore * 100.0) as i32);
+        if let Some(known) = BUILDABLE.with(|cache| cache.borrow().get(&key).copied()) {
+            return known;
+        }
+        let q = [key.0 as f32 * 0.004, key.1 as f32 * 0.004];
+        let ok = land.holds(self.county(q), q)
+            && self.shore(q) > from_shore
+            && self.grade(q) < GRADE_MOST
+            && !self.embanked_water(q);
+        BUILDABLE.with(|cache| cache.borrow_mut().insert(key, ok));
+        ok
+    }
+
+    /// Whether `p` is within a walled river's water (`inland::EMBANKED` and a little), read on a fine grid and kept
+    /// for the town being built (`EMBANKED_WATER`, cleared as each starts): its houses, blocks and quarters ask often.
+    pub(crate) fn embanked_water(&self, p: [f32; 2]) -> bool {
+        let real = self.real(p);
+        if !self.wet.is_some_and(|w| w.wet(real)) {
+            return false;
+        }
+        let key = ((p[0] / 0.003).round() as i32, (p[1] / 0.003).round() as i32);
+        EMBANKED_WATER.with(|cache| {
+            *cache.borrow_mut().entry(key).or_insert_with(|| {
+                self.in_water_by([key.0 as f32 * 0.003, key.1 as f32 * 0.003], inland::EMBANKED + 0.03)
+            })
+        })
+    }
+}
+
+thread_local! {
+    /// `Ground::embanked_water` as read for the town being built on this thread.
+    pub(crate) static EMBANKED_WATER: std::cell::RefCell<HashMap<(i32, i32), bool>> =
+        std::cell::RefCell::new(HashMap::new());
+    /// `Ground::buildable_embanked` as read for the town being built on this thread.
+    pub(crate) static BUILDABLE: std::cell::RefCell<HashMap<(i32, i32, i32), bool>> =
+        std::cell::RefCell::new(HashMap::new());
 }
 
 /// The land a town may build on: its own county; and, once its roads are laid, a neighbor's whose seat one of its
@@ -3257,6 +3305,8 @@ struct Town<'a> {
     church: (Rgb, f32),
     /// Its own landmarks (`Site::special`).
     special: u8,
+    /// Whether its cathedral had a dome over its crossing in 1490 (`towns-1490.json`'s `dome`: Siena's).
+    dome: bool,
 }
 
 impl Town<'_> {
@@ -3309,12 +3359,28 @@ impl Town<'_> {
         let transept = self.deep(xc - 0.06, xc + 0.06, mid - 0.19, mid + 0.19);
         out.walls(foot, &transept, 0.0, 0.27, marble, banded, grand, 0.7);
         out.roof(foot, &transept, 0.27, 0.06, tiles, marble, false);
-        // The dome over the crossing, on its drum, with its lantern; Florence's is Brunelleschi's, far greater than
-        // any other, its eight red sails between white ribs.
+        // The dome over the crossing, on its drum, with its lantern, only where the cathedral had one in 1490 (the user,
+        // 2 December: "There are blue domed churches all over the Italy in our game, but it seems not in the
+        // Catena"): Florence's is Brunelleschi's, far greater than any other, its eight red sails between white ribs;
+        // Pisa's and Siena's lead-covered. Elsewhere its crossing under its roofs.
         let crossing = self.at(xc, mid);
+        let domed = self.special == FLORENCE || self.special == PISA || self.dome;
         let (radius, drum, rise) = if self.special == FLORENCE { (0.17, 0.45, 0.22) } else { (0.09, 0.37, 0.1) };
-        out.walls(foot, &ngon(crossing, radius, 8, 0.4), 0.27, drum, marble, STONE, grand, 1.0);
-        out.dome(foot, crossing, radius * 1.045, 8, 0.4, drum, rise, tiles, ROOF);
+        let covering = if self.special == FLORENCE { tiles } else { LEAD_GREY };
+        if domed {
+            out.walls(foot, &ngon(crossing, radius, 8, 0.4), 0.27, drum, marble, STONE, grand, 1.0);
+            out.dome(
+                foot,
+                crossing,
+                radius * 1.045,
+                8,
+                0.4,
+                drum,
+                rise,
+                covering,
+                if covering == tiles { ROOF } else { LEAD },
+            );
+        }
         if self.special == FLORENCE {
             for corner in ngon(crossing, radius * 1.05, 8, 0.4) {
                 let rib = [crossing, corner];
@@ -3339,9 +3405,11 @@ impl Town<'_> {
                 }
             }
         }
-        let lantern = ngon(crossing, 0.02 + 0.1 * (radius - 0.09), 8, 0.4);
-        out.walls(foot, &lantern, drum + rise * 0.9, drum + rise * 0.9 + 0.04, marble, STONE, grand, 1.0);
-        out.spire(foot, &lantern, drum + rise * 0.9 + 0.04, 0.045, rgb(0.4, 0.52, 0.45), LEAD);
+        if domed {
+            let lantern = ngon(crossing, 0.02 + 0.1 * (radius - 0.09), 8, 0.4);
+            out.walls(foot, &lantern, drum + rise * 0.9, drum + rise * 0.9 + 0.04, marble, STONE, grand, 1.0);
+            out.spire(foot, &lantern, drum + rise * 0.9 + 0.04, 0.045, marble, STONE);
+        }
         let apse = ngon(self.at(x1, mid), 0.07, 8, rng.unit());
         out.walls(foot, &apse, 0.0, 0.2, marble, banded, grand, 0.7);
         out.spire(foot, &apse, 0.2, 0.05, tiles, ROOF);
@@ -3497,13 +3565,11 @@ impl Town<'_> {
         let at = self.at(sm, tm);
         out.hall(&self.quad(sm - 0.17, sm + 0.17, tm - 0.05, tm + 0.05), 0.15, brick, BRICK, STOREY, self.tiles, false);
         out.hall(&self.deep(sm - 0.05, sm + 0.05, tm - 0.17, tm + 0.17), 0.15, brick, BRICK, STOREY, self.tiles, false);
-        let angle = self.square(sm) + PI / 8.0;
-        out.walls(at, &ngon(at, 0.105, 8, angle), 0.0, 0.23, brick, BRICK, (BAY, STOREY, 0.0), 0.7);
-        let copper = rgb(0.4, 0.55, 0.46);
-        out.dome(at, at, 0.109, 8, angle, 0.23, 0.11, copper, LEAD);
-        let lantern = ngon(at, 0.02, 8, angle);
-        out.walls(at, &lantern, 0.33, 0.37, self.marble, STONE, (BAY, STOREY, 0.0), 1.0);
-        out.spire(at, &lantern, 0.37, 0.05, copper, LEAD);
+        // Its crossing under a low tiled roof of four slopes (no dome: the user, 2 December, of the blue domes over
+        // Italy's churches, none of which the Catena shows), a little higher than its arms.
+        let crossing = self.quad(sm - 0.06, sm + 0.06, tm - 0.06, tm + 0.06);
+        out.walls(at, &crossing, 0.0, 0.19, brick, BRICK, (BAY, STOREY, 0.0), 0.7);
+        out.spire(at, &crossing, 0.19, 0.05, self.tiles, ROOF);
         let bell = self.at(s1 - 0.05, t0 + 0.07);
         let square = self.square(s1);
         out.walls(bell, &ngon(bell, 0.042, 4, square), 0.0, 0.48, brick, BRICK, (BAY, STOREY, 0.0), 0.7);
@@ -5185,7 +5251,15 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
     let stuff = Stuff::of(style);
     let Stuff { brick: _, stone, pale_stone, marble, church, .. } = stuff;
     let plaster_of = move |c: Rgb| stuff.plaster(c);
-    let town = Town { frame: &frame, stone, marble, tiles: rgb(0.62, 0.36, 0.26), church, special: site.special };
+    let town = Town {
+        frame: &frame,
+        stone,
+        marble,
+        tiles: rgb(0.62, 0.36, 0.26),
+        church,
+        special: site.special,
+        dome: inland::had_dome(ground, site),
+    };
     let mut standing = Geometry::default();
     let mut soil = Geometry::default();
     let mut fields = Geometry::default();
@@ -5262,7 +5336,8 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
             // Naples' castle, the Aragonese Castel Nuovo, stands on its harbor.
             let s = -0.55 * half;
             wants.push((Kind::Citadel, s, front_at(s).max(0.0) + 0.05, wide, far));
-        } else if great || (site.walls >= 2 && size > 6.0) {
+        } else if inland::had_citadel(ground, site) {
+            // (Only where one stood in 1490: `towns-1490.json`'s `citadel`, Genoa's Castelletto among them.)
             wants.push((Kind::Citadel, high, depth(high) - far + 0.02, wide, far));
         }
         // Inland, as the Po plain's towns had them: the market on the old forum by the crossing of the main streets,
@@ -6817,7 +6892,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
                 let upper = ngon(head, 0.048, 4, 0.3);
                 standing.walls(head, &upper, 0.46, 0.78 + 0.028, pale_stone, BATTLEMENT, (0.028, 0.32, 0.0), 0.9);
                 standing.top(head, &upper, 0.78, shade(pale_stone, 0.8), STONE);
-                standing.dome(head, head, 0.03, 6, 0.0, 0.78, 0.05, rgb(0.4, 0.55, 0.46), LEAD);
+                standing.dome(head, head, 0.03, 6, 0.0, 0.78, 0.05, LEAD_GREY, LEAD);
             }
             if inner.len() > 4 {
                 let head = inner[inner.len() - 1];
