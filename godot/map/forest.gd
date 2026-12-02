@@ -22,7 +22,7 @@ extends Node3D
 
 ## Map pixels between the lattice's cells, the cells a block's side, the blocks a side, and its layers (the second
 ## fills in on steep slopes: forest_place.gdshaderinc).
-const SPACING := 0.044
+const SPACING := 0.040
 const BLOCK := 32
 const BLOCKS := 11
 const LAYERS := 2
@@ -63,10 +63,8 @@ var _mask_dirty := true
 var _bake_view := SubViewport.new()
 var _bake_mat := ShaderMaterial.new()
 var _bake_frames := 0
-## The relief (terrain.gd's), to tell which blocks lie on slopes steep enough for the second layer.
-var _relief: Heights
+## The bake's height scale (for forest_bake.gdshader).
 var _height_scale := 0.0
-var _block_steep: Array[bool] = []
 var _cam: Camera3D
 var _shown := false
 ## Trees the towns placed, as drawn now.
@@ -74,11 +72,8 @@ var placed_trees := 0
 
 
 func setup(terrain: Terrain, map_size: Vector2, lat_top: float, cam: Camera3D) -> void:
-	_relief = terrain.relief
 	_cam = cam
 	visible = false
-	_block_steep.resize(BLOCKS * BLOCKS)
-	_block_steep.fill(false)
 	var albedo := _texture("trees_albedo.png")
 	var normal := _texture("trees_normal.png")
 	var winter := _texture("trees_winter.png")
@@ -292,10 +287,9 @@ func update(focus: Vector2, height: float, ground: float, forward: Vector2, terr
 			for list in [_blocks, _shadow_blocks]:
 				list[b].set_instance_shader_parameter("block_cell", Vector2(cell))
 				list[b].custom_aabb = aabb
-			_block_steep[b] = _steep(Vector2(cell) * SPACING, span)
-	# A block wholly beyond where the trees are gone is not drawn at all, and far blocks drop to half density
-	# (the interleaved checkerboard sub-grids in forest_place.gdshaderinc) or drop the steep-slope second layer once
-	# those trees have faded out in the vertex shader.
+	# A block wholly beyond where the trees are gone is not drawn at all, and mid/far blocks step down through the
+	# 8 interleaved 2x2 sub-grids (4 in layer 1, 4 in layer 0: forest_place.gdshaderinc) once those trees have faded
+	# out in the vertex shader.
 	var eye := _cam.global_position if _cam else Vector3(focus.x, ground + height, focus.y)
 	var vp_h := float(get_viewport().get_visible_rect().size.y) if get_viewport() else 1080.0
 	var fov := _cam.fov if _cam else 30.0
@@ -319,17 +313,23 @@ func update(focus: Vector2, height: float, ground: float, forward: Vector2, terr
 			var max_px := LATTICE_REF * pixels / cam_dist
 			if max_px < 5.8:
 				vis = false
-			elif max_px < 9.3:
+			elif max_px < 6.8:
 				_blocks[b].multimesh.visible_instance_count = quarter_layer
 				shadow_count = quarter_layer
-			elif max_px < 14.8:
+			elif max_px < 8.8:
 				_blocks[b].multimesh.visible_instance_count = half_layer
 				shadow_count = half_layer
-			elif max_px < 18.2:
+			elif max_px < 11.3:
 				_blocks[b].multimesh.visible_instance_count = three_quarter_layer
 				shadow_count = three_quarter_layer
-			elif not _block_steep[b]:
+			elif max_px < 16.2:
 				_blocks[b].multimesh.visible_instance_count = full_layer
+			elif max_px < 18.7:
+				_blocks[b].multimesh.visible_instance_count = full_layer + quarter_layer
+			elif max_px < 21.2:
+				_blocks[b].multimesh.visible_instance_count = full_layer + half_layer
+			elif max_px < 23.7:
+				_blocks[b].multimesh.visible_instance_count = full_layer + three_quarter_layer
 			else:
 				_blocks[b].multimesh.visible_instance_count = -1
 		_blocks[b].visible = vis
@@ -350,26 +350,6 @@ func update(focus: Vector2, height: float, ground: float, forward: Vector2, terr
 	if _bake_frames > 0:
 		_bake_frames -= 1
 		_bake_view.render_target_update_mode = SubViewport.UPDATE_ONCE
-
-
-## Whether the raised ground over the square from `low`, `span` wide, is anywhere steep enough for the lattice's second
-## layer (forest_place.gdshaderinc: where it holds more surface than the map's grid).
-func _steep(low: Vector2, span: float) -> bool:
-	var n := 6
-	var step := span / (n - 1)
-	var prev_row := PackedFloat32Array()
-	prev_row.resize(n)
-	for j in n:
-		var prev := 0.0
-		for i in n:
-			var h := _relief.surface_at(low.x + i * step, low.y + j * step) * _height_scale
-			if i > 0 and absf(h - prev) / step > 0.38:
-				return true
-			if j > 0 and absf(h - prev_row[i]) / step > 0.38:
-				return true
-			prev = h
-			prev_row[i] = h
-	return false
 
 
 ## A tree's card (standing, facing the camera: forest_impostor.gdshader turns it) or its shadow's (lying flat).

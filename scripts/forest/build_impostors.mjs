@@ -641,8 +641,8 @@ function renderCell(tree, viewDir, bareWinter) {
   for (const br of tree.branches) {
     const pa = project(br.a);
     const pb = project(br.b);
-    const rPixA = Math.max(bareWinter ? 1.15 : 0.85, br.ra * scale);
-    const rPixB = Math.max(bareWinter ? 0.85 : 0.65, br.rb * scale);
+    const rPixA = Math.max(bareWinter ? 1.35 : 0.85, br.ra * scale * (bareWinter ? 1.06 : 1.0));
+    const rPixB = Math.max(bareWinter ? 1.05 : 0.65, br.rb * scale * (bareWinter ? 1.06 : 1.0));
     const maxR = Math.ceil(Math.max(rPixA, rPixB)) + 1;
     const minX = Math.max(0, Math.floor(Math.min(pa[0], pb[0]) - maxR));
     const maxX = Math.min(CELL - 1, Math.ceil(Math.max(pa[0], pb[0]) + maxR));
@@ -692,10 +692,12 @@ function renderCell(tree, viewDir, bareWinter) {
 
   // 2. Rasterize serrated, feathery 3D leaf clusters (skipped for bare winter broadleaf, replaced with fine twig lace!).
   if (bareWinter && !tree.evergreen) {
-    // Draw delicate winter bare twig spray around each former leaf cluster so bare trees read as real lacy winter crowns!
+    // Draw a full, interwoven winter bare twig crown spanning the summer leaf reach so bare deciduous woods read
+    // as real dense branching twig canopies (still lacy and see-through, especially toward the rim) that survive
+    // mipmapping instead of shrinking into dots.
     for (const lf of tree.leaves) {
       const c = project(lf.pos);
-      const rPix = lf.rad * scale * 0.82;
+      const rPix = lf.rad * scale * 0.98;
       const minX = Math.max(0, Math.floor(c[0] - rPix));
       const maxX = Math.min(CELL - 1, Math.ceil(c[0] + rPix));
       const minY = Math.max(0, Math.floor(c[1] - rPix));
@@ -706,19 +708,24 @@ function renderCell(tree, viewDir, bareWinter) {
           const dy = (y + 0.5 - c[1]) / Math.max(rPix, 0.5);
           const r2 = dx * dx + dy * dy;
           if (r2 > 1.0) continue;
+          const r = Math.sqrt(r2);
           const ang = Math.atan2(dy, dx);
-          // Fine lacy winter twig pattern (thin radial branches + high-frequency lace).
-          const lace = Math.sin(ang * 5.0 + lf.seed) * Math.cos(Math.sqrt(r2) * 7.0 - lf.seed * 1.7);
-          if (lace < 0.28 + 0.35 * r2) continue;
+          // Crisper, slightly airier branching twig lace: clear dark limbs and fine pinholes show through up close
+          // (unmistakably bare winter twigs, never solid foliage) while keeping full crown span at mid distance.
+          const laceA = Math.sin(ang * 4.0 + lf.seed + r * 2.0) * Math.cos(r * 5.2 - lf.seed * 1.7);
+          const laceB = Math.cos(ang * 7.0 - lf.seed * 2.1 - r * 1.5) * Math.sin(r * 7.8 + lf.seed * 0.8);
+          const lace = Math.max(laceA, 0.72 * laceB);
+          if (lace < 0.14 + 0.44 * r2) continue;
           const z = c[2] + (Math.sqrt(1 - r2) * lf.rad) * 0.6;
           const idx = y * CELL + x;
           if (z > zBuf[idx]) {
             zBuf[idx] = z;
             const p4 = idx * 4;
-            colBuf[p4] = 0.25 * lf.ao + 0.06;
-            colBuf[p4 + 1] = 0.21 * lf.ao + 0.05;
-            colBuf[p4 + 2] = 0.17 * lf.ao + 0.04;
-            colBuf[p4 + 3] = 0.82;
+            const twigVar = 0.84 + 0.30 * (0.5 + 0.5 * lace);
+            colBuf[p4] = (0.24 * lf.ao + 0.06) * twigVar;
+            colBuf[p4 + 1] = (0.20 * lf.ao + 0.05) * twigVar;
+            colBuf[p4 + 2] = (0.16 * lf.ao + 0.04) * twigVar;
+            colBuf[p4 + 3] = Math.min(1.0, 0.82 + 0.16 * (1.0 - r2));
             nrmBuf[p4] = lf.outDir[0];
             nrmBuf[p4 + 1] = lf.outDir[1];
             nrmBuf[p4 + 2] = lf.outDir[2];

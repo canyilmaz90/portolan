@@ -154,23 +154,35 @@ void fragment() {
 	bool bare_kind = v_bare_kind > 0.5;
 
 	bool two = v_blend > 0.001;
-	vec4 col_s = texture(trees_albedo, uv_a);
-	if (two) {
-		col_s = mix(col_s, texture(trees_albedo, uv_b), v_blend);
-	}
-	if (bare_kind && foliage < 0.85) {
-		vec4 col_w = texture(trees_winter, uv_a);
+	vec4 col_s;
+	float bare_t = 0.0;
+	if (bare_kind && foliage <= 0.08) {
+		// Full winter bare crown: skip trees_albedo entirely (saves a texture fetch on every winter broadleaf fragment).
+		bare_t = 1.0;
+		col_s = texture(trees_winter, uv_a);
 		if (two) {
-			col_w = mix(col_w, texture(trees_winter, uv_b), v_blend);
+			col_s = mix(col_s, texture(trees_winter, uv_b), v_blend);
 		}
-		float bare_t = 1.0 - smoothstep(0.08, 0.72, foliage);
-		// Bare twigs seen from above are a warm brown-grey lace (beech's grey bark warmed by its buds and its last
-		// leaves, oak's brown), darker than their drawing, and the floor shows through them.
-		col_w.rgb *= vec3(0.84, 0.76, 0.66);
-		col_s = mix(col_s, col_w, bare_t);
+		col_s.rgb *= vec3(0.84, 0.76, 0.66);
+	} else {
+		col_s = texture(trees_albedo, uv_a);
+		if (two) {
+			col_s = mix(col_s, texture(trees_albedo, uv_b), v_blend);
+		}
+		if (bare_kind && foliage < 0.85) {
+			vec4 col_w = texture(trees_winter, uv_a);
+			if (two) {
+				col_w = mix(col_w, texture(trees_winter, uv_b), v_blend);
+			}
+			bare_t = 1.0 - smoothstep(0.08, 0.72, foliage);
+			// Bare twigs seen from above are a warm brown-grey lace (beech's grey bark warmed by its buds and its last
+			// leaves, oak's brown), darker than their drawing, and the floor shows through them.
+			col_w.rgb *= vec3(0.84, 0.76, 0.66);
+			col_s = mix(col_s, col_w, bare_t);
+		}
 	}
 
-	float cutoff = 0.44;
+	float cutoff = mix(0.44, 0.36, bare_t);
 	if (col_s.a < cutoff) {
 		discard;
 	}
