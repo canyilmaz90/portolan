@@ -24,11 +24,11 @@ float land_dryness(vec3 ground_rgb) {
 // a jitter, so a biome's edge is a band where its stands and the next one's mingle, not a line: the trees pass their
 // stand's number, the canopy a fine noise.
 int biome_at(float lat, float lon, float metres, vec3 ground_rgb, vec4 cov, float j) {
-	lat += 0.9 * j;
-	lon += 1.2 * j;
-	metres += 150.0 * j;
+	lat += 0.35 * j;
+	lon += 0.5 * j;
+	metres += 60.0 * j;
 	float alat = abs(lat);
-	float dry = land_dryness(ground_rgb) + 0.18 * j;
+	float dry = land_dryness(ground_rgb) + 0.07 * j;
 	// The tropics (and their mountains up to the cloud forest, which reads as rainforest from above).
 	if (alat < 23.5 + 2.5 * (1.0 - dry)) {
 		return (dry < 0.5 && cov.r > 0.35) ? RAINFOREST : SAVANNA;
@@ -105,14 +105,14 @@ vec3 leaf_at(float lat) {
 }
 
 // The floor of a wood (linear, before the light), as it shows between its trees: the ground's own, by biome: dry tan
-// soil and grass under Mediterranean pines and oaks; brown leaf litter under broadleaves (green under them in summer
+// soil and grass under Mediterranean pines, brown oak litter under oaks; brown leaf litter under broadleaves (green under them in summer
 // where the light comes through); dark needle litter and moss under spruce and fir; red-brown earth and green
 // undergrowth in the tropics; dry grass in the savanna. `conif` is the conifers' share, `foliage` the broadleaves'
 // leaf today, `ground_rgb` the land's colour round about (a little of it, so each place keeps its own cast).
 vec3 forest_floor(int biome, float conif, float foliage, vec3 ground_rgb, float noise) {
 	vec3 floor_col;
 	if (biome == MEDITERRANEAN) {
-		floor_col = mix(vec3(0.56, 0.43, 0.27), vec3(0.47, 0.42, 0.25), noise);
+		floor_col = mix(vec3(0.42, 0.32, 0.2), vec3(0.4, 0.35, 0.21), noise);
 	} else if (biome == SAVANNA) {
 		floor_col = mix(vec3(0.56, 0.47, 0.3), vec3(0.46, 0.33, 0.22), noise);
 	} else if (biome == RAINFOREST) {

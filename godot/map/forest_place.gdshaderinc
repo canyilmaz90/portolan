@@ -197,8 +197,10 @@ float stand_species(int biome, float lat, float lon, float metres, float conif, 
 		if (metres > montane + 700.0) {
 			return v < 0.35 ? LARCH : SPRUCE;
 		}
+		// (Spruce and fir in the mountains and the north; on the lowland south of them the conifers are pines.)
 		bool americas = lon < -50.0;
-		return (metres < montane && v < (americas ? 0.6 : 0.4)) ? PINE : SPRUCE;
+		bool spruce_land = metres > montane - 250.0 || alat > 50.0;
+		return (!spruce_land || v < (americas ? 0.6 : 0.4)) && metres < montane ? PINE : SPRUCE;
 	}
 	float v = fract(u * 3.31);
 	if (metres > montane) {

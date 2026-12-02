@@ -280,7 +280,12 @@ void fragment() {
 			// Only up close, where a streak would show.
 			vec3 face = normalize(vec3(-slope_xz.x, 1.0, -slope_xz.y));
 			float side_w = smoothstep(0.85, 0.5, face.y) * (1.0 - smoothstep(0.03, 0.06, footprint));
-			vec2 side_xz = vec2(abs(face.x) > abs(face.z) ? map_xz.y : map_xz.x, -world_y);
+			// (Along x or z by which the slope faces more, eased between the two where it faces both alike: a hard
+			// switch drew a straight seam down a hillside's woods.)
+			float side_turn = smoothstep(-0.12, 0.12, abs(face.x) - abs(face.z));
+			vec2 side_xz = vec2(side_turn > 0.5 ? map_xz.y : map_xz.x, -world_y);
+			vec2 side_xz2 = vec2(side_turn > 0.5 ? map_xz.x : map_xz.y, -world_y);
+			float side_mix = 0.5 - abs(side_turn - 0.5);
 			vec2 canopy_xz = map_xz;
 
 			vec3 canopy_albedo_c = vec3(0.18, 0.24, 0.10);
@@ -324,6 +329,10 @@ void fragment() {
 				if (side_w > 0.0) {
 					vec4 alb_s = texture(canopy_albedo, side_xz / 1.12);
 					vec4 dat_s = texture(canopy_data, side_xz / 1.12);
+					if (side_mix > 0.001) {
+						alb_s = mix(alb_s, texture(canopy_albedo, side_xz2 / 1.12), side_mix);
+						dat_s = mix(dat_s, texture(canopy_data, side_xz2 / 1.12), side_mix);
+					}
 					raw_alb = mix(raw_alb, alb_s.rgb, side_w);
 					bh = mix(bh, alb_s.a, side_w);
 					ch = mix(ch, dat_s.a, side_w);
@@ -425,18 +434,20 @@ void fragment() {
 				float leafy = mix(foliage, 1.0, evergreen);
 				// Bare boughs still shade the floor, in a lace of twigs: the winter wood's floor is grey-brown and
 				// broken, never a pale flat field.
-				float twigs = mix(0.55 + 0.45 * fine.r, 1.0, leafy);
+				float twigs = mix(0.42 + 0.4 * fine.r, 1.0, leafy);
 				// (A dry land's pine wood is open: its floor lies in the sun but for the crowns' own shadows.)
 				float open_pines = (biome == MEDITERRANEAN || biome == SAVANNA) ? 0.45 * conif : 0.0;
 				// How much of what shows between the trees is the floor: where the wood is thin, in its glades, in a dry
 				// pine wood, and under bare boughs in winter. Elsewhere, in a closed wood in leaf, what shows between
 				// the lattice's crowns is more crowns of the same stand, a little lower, lit as theirs (the canopy's
 				// own texture): a closed wood reads as one roof of green, as photographs from above show it.
-				open_w = max(max(glade, 1.0 - wood_l), max(0.8 * open_pines, 0.85 * (1.0 - leafy)));
+				// (Under bare boughs the floor shows through their lace, the more so under snow; the lace itself is the
+				// canopy's winter twigs.)
+				open_w = max(max(glade, 1.0 - wood_l), max(0.8 * open_pines, (0.55 + 0.35 * snowy) * (1.0 - leafy)));
 				vec3 through = mix(vec3(1.0), vec3(0.85, 1.0, 0.8), wood_l * leafy * (1.0 - glade));
 				floor_col *= light * through;
 				float side_k = trees_here * (1.0 - 0.45 * side_w);
-				vec3 lower = mix(vec3(dot(forest_col, vec3(0.2126, 0.7152, 0.0722))), forest_col, 0.85) * 0.74;
+				vec3 lower = mix(vec3(dot(forest_col, vec3(0.2126, 0.7152, 0.0722))), forest_col, 0.92) * 0.5;
 				forest_col = mix(forest_col, mix(lower, floor_col, open_w), side_k);
 				floor_w = side_k * open_w;
 				// The crowns' shade over the floor, laid after its snow (below), so snow between the trees lies in it:
@@ -468,7 +479,7 @@ void fragment() {
 	// The crowns' shade on the wood's floor and its snow: snow between the trees shows grey in their shade, white
 	// only in the gaps the sun reaches.
 	// (On snow the shade is light and blue, lit by the sky: the snow between a winter wood's trees reads white.)
-	vec3 shade_rgb = mix(vec3(floor_shade), mix(vec3(1.0), vec3(0.8, 0.87, 1.0), clamp((1.0 - floor_shade) * 1.6, 0.0, 1.0)), snow_cover);
+	vec3 shade_rgb = mix(vec3(floor_shade), mix(vec3(1.0), vec3(0.84, 0.9, 1.0), clamp((1.0 - floor_shade) * 1.6, 0.0, 1.0)), snow_cover);
 	land_color *= mix(vec3(1.0), shade_rgb, floor_w);
 	// Occupied land's stripes, what's picked and where an army can't march (land_color.gdshaderinc).
 	land_color = dress_land(map_xz, land_color, sun, footprint);
