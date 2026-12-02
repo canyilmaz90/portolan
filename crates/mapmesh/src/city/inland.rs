@@ -3912,7 +3912,8 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             for pair in street.windows(2) {
                 let n = mul(turn(unit(sub(pair[1], pair[0]))), MAIN + 0.012 * FINE);
                 let piece = [sub(pair[0], n), sub(pair[1], n), add(pair[1], n), add(pair[0], n)];
-                if piece.iter().all(|p| !ground.river(*p)) {
+                // (Down to the water's edge as it is drawn, over its bank, to the bridge.)
+                if piece.iter().all(|p| !ground.in_water_by(*p, 1.0)) {
                     soil.lay(&piece, &[[1.0, 0.0]], cobble, COBBLE);
                 }
             }

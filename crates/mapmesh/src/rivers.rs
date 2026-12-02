@@ -46,6 +46,7 @@ pub fn parse_rivers(bytes: &[u8]) -> Result<Vec<River>, String> {
         for point in &mut river.points {
             *point = corrected(*point);
         }
+        pinned(&mut river.points);
     }
     Ok(rivers)
 }
@@ -75,6 +76,54 @@ const COURSES: [([f32; 2], [f32; 2], f32, f32); 3] = [
     ([4271.0, 1508.8], [0.65, 0.0], 1.2, 3.0),
     ([4332.69, 1546.68], [0.0, 0.1], 1.0, 2.4),
 ];
+
+/// Stretches of river whose true course through a town is drawn point by point (map pixels, west to east), where
+/// Natural Earth's few points put a corner in the wrong place: the line's points from `from` to `to` (in x, within
+/// 0.6 px of the course) give way to these.
+/// - Pisa: Natural Earth's Arno turned 23 degrees at a point between the Cittadella and the Ponte di Mezzo and ran
+///   east-west past it, where the Arno runs through the town in one gentle line from the Cittadella to the Fortezza
+///   (east-south-east, some 16 degrees: the Ponte a Mare by the Cittadella at 10.389 E, 43.719 N, the Ponte di Mezzo
+///   at 10.402 E, 43.716 N, the Ponte della Spina by the Fortezza at 10.409 E, 43.715 N, `towns-1490.json`), turning
+///   toward the sea at the Cittadella; the town's bridges, square to its course, stood askew to one another and to
+///   the river as it was seen (P-58).
+const PINS: [(f32, f32, &[[f32; 2]]); 1] = [(
+    4331.0,
+    4333.40,
+    &[
+        [4331.66, 1546.72],
+        [4331.92, 1546.55],
+        [4332.13, 1546.54],
+        [4332.32, 1546.60],
+        [4332.61, 1546.68],
+        [4332.76, 1546.73],
+        [4333.05, 1546.81],
+    ],
+)];
+
+/// `points` with each of `PINS` laid in, in the river's own order.
+fn pinned(points: &mut Vec<[f32; 2]>) {
+    for (from, to, pin) in PINS {
+        let near = |p: &[f32; 2]| {
+            p[0] > from
+                && p[0] < to
+                && pin.windows(2).any(|w| {
+                    let t = ((p[0] - w[0][0]) / (w[1][0] - w[0][0])).clamp(0.0, 1.0);
+                    (p[1] - (w[0][1] + t * (w[1][1] - w[0][1]))).abs() < 0.6
+                })
+        };
+        let Some(first) = points.iter().position(near) else { continue };
+        let last = points.iter().rposition(near).unwrap_or(first);
+        if points[first + 1..last].iter().any(|p| !near(p)) {
+            continue;
+        }
+        let eastward = points.len() < 2 || points[points.len() - 1][0] > points[0][0];
+        let mut laid: Vec<[f32; 2]> = pin.to_vec();
+        if !eastward {
+            laid.reverse();
+        }
+        points.splice(first..=last, laid);
+    }
+}
 
 /// How free a river is to stray from its points at `point`: not at all where its true course was measured at a great
 /// town (`COURSES`, within the stretch the shift holds whole). Its own bends (`bent`), its meanders, its relaxing

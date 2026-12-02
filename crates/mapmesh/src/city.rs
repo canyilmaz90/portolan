@@ -382,9 +382,9 @@ impl Wet {
         best
     }
 
-    /// Whether `p` (map pixels) lies in a river's open water as it is drawn: within some 0.7 of its half width of its
-    /// course (beyond, to its half width, its shallows and muddy edge are drawn dark).
-    fn in_water(&self, p: [f32; 2]) -> bool {
+    /// Whether `p` (map pixels) lies within `by` times a river's half width of its course as it is drawn (some 0.7: its
+    /// open water; beyond, to its half width, its shallows and muddy edge are drawn dark).
+    fn in_water(&self, p: [f32; 2], by: f32) -> bool {
         for band in &self.bands {
             for k in 0..band.points.len().saturating_sub(1) {
                 let (a, b) = (band.points[k], band.points[k + 1]);
@@ -395,7 +395,7 @@ impl Wet {
                 let mut last = band.course(k, 0.0);
                 for j in 1..=steps {
                     let next = band.course(k, j as f32 / steps as f32);
-                    if away(&[last.0, next.0], p) < 0.7 * last.1.min(next.1) {
+                    if away(&[last.0, next.0], p) < by * last.1.min(next.1) {
                         return true;
                     }
                     last = next;
@@ -506,7 +506,12 @@ impl Ground<'_> {
 
     /// Whether a river's own water (not its bank) is here, as it is drawn.
     pub(crate) fn in_water(&self, p: [f32; 2]) -> bool {
-        self.wet.is_some_and(|w| w.wet(self.real(p)) && w.in_water(self.real(p)))
+        self.in_water_by(p, 0.7)
+    }
+
+    /// Whether `p` is within `k` times a river's half width of its course, as it is drawn.
+    pub(crate) fn in_water_by(&self, p: [f32; 2], k: f32) -> bool {
+        self.wet.is_some_and(|w| w.wet(self.real(p)) && w.in_water(self.real(p), k))
     }
 
     /// Whether a river's water runs here as it is drawn (or its bank is here).
@@ -7245,7 +7250,7 @@ fn bridges(
             let deck = |way: P2| {
                 let span = |hand: f32| {
                     let mut t = 0.0;
-                    while t < 1.5 && wet.off_course(ground.real(add(mid, mul(way, hand * t))), 1.0) < 1.5 * water {
+                    while t < 1.5 && wet.off_course(ground.real(add(mid, mul(way, hand * t))), 1.0) < 1.05 * water {
                         t += 0.01;
                     }
                     (t < 1.5).then_some(t + 0.04)
@@ -7262,15 +7267,8 @@ fn bridges(
             let Some((a, b)) = deck(across_river(ground, mid, turn(runs), water)) else {
                 continue;
             };
-            // And on past any water the town sees there, onto dry ground.
-            let ashore = |end: P2, out: P2| {
-                let mut t = 0.0;
-                while t < 0.3 && ground.river(add(end, mul(out, t))) {
-                    t += 0.01;
-                }
-                add(end, mul(out, t))
-            };
-            let (a, b) = (ashore(a, unit(sub(a, b))), ashore(b, unit(sub(b, a))));
+            // (From the water's edge as it is drawn: no longer on over a wide grass bank where the town stands back
+            // from the river; its street comes down to the water instead.)
             // Ashore at both ends, no longer than the water and its banks are wide (a crossing whose stream runs
             // another way than the water there would lay one along the river); one bridge where roads cross the river
             // close together.
@@ -7281,6 +7279,28 @@ fn bridges(
                 && built.iter().all(|deck| away(deck, mid) > apart)
             {
                 built.push([a, b]);
+                // (PORTOLAN_BRIDGE_STATS: how far off square to the river as it is drawn each bridge stands.)
+                if std::env::var_os("PORTOLAN_BRIDGE_STATS").is_some() {
+                    let d = unit(sub(b, a));
+                    // The drawn course's way at the crossing, over the water's width either side.
+                    let w = water / ground.scale;
+                    let probe = |t: f32| {
+                        let p = add(mid, mul(turn(d), t));
+                        let q = [ground.real(sub(p, mul(d, 3.0 * w))), ground.real(add(p, mul(d, 3.0 * w)))];
+                        wet.crossings(&q).first().map(|c| ground.local(c.0))
+                    };
+                    let local = (|| Some(unit(sub(probe(0.5 * w)?, probe(-0.5 * w)?))))();
+                    let wide = (|| Some(unit(sub(probe(2.0 * w)?, probe(-2.0 * w)?))))();
+                    let off = |r: Option<P2>| r.map_or(-1.0, |r| dot(d, r).abs().min(1.0).asin().to_degrees());
+                    eprintln!(
+                        "BRIDGE {:?} off local normal {:.1} deg, off normal over 4 widths {:.1} deg, deck {:.3} water {:.3}",
+                        ground.lat_lon(mid),
+                        off(local),
+                        off(wide),
+                        length(sub(b, a)),
+                        2.0 * w
+                    );
+                }
                 // Bank to bank, as wide and high as the town's measure (`fine`) has it (or handed back, to draw as the
                 // town's history has each).
                 if let Some(decks) = decks.as_deref_mut() {
@@ -7294,27 +7314,33 @@ fn bridges(
     }
 }
 
-/// The way straight across a river's water at `mid` (on its course, `near` square to the course there) to the
-/// closest point of its far bank (the user, 20 November: bridges "should meet the closest point across the river,
-/// diagonal bridges do not make sense"): square to the way the river runs over a stretch of some four times its width,
-/// as its banks run, not to its course's swing just there (a meander's centre line swings to and fro by more than its
-/// banks seem to: Pisa's bridges stood askew square to it).
+/// The way straight across a river's water at `mid` (on its course, `near` near square to it, `water` its half width
+/// in map pixels) to the closest point of its far bank (the user, 20 November: bridges "should meet the closest point
+/// across the river, diagonal bridges do not make sense"): square to the course as it is drawn (its meanders' swing
+/// too, as river.gdshader swings them) over the water's width either side, read where lines across it a little up
+/// and down stream cross it. (Square to the course's points alone, a bridge over a meander stood askew to the water
+/// by up to 50 degrees.)
 pub(crate) fn across_river(ground: &Ground, mid: P2, near: P2, water: f32) -> P2 {
     let Some(wet) = ground.wet else { return near };
-    let runs = turn(near);
-    let reach = (4.0 * water).max(0.12);
-    let mut sum = [0.0, 0.0];
-    for k in -2i32..=2 {
-        let p = add(ground.real(mid), mul(runs, reach * k as f32 / 2.0));
-        if let Some((_, w, _)) = wet.nearest(p, 0.6) {
-            let w = if dot(w, runs) >= 0.0 { w } else { mul(w, -1.0) };
-            sum = add(sum, w);
+    let w = water / ground.scale;
+    let mut n = unit(near);
+    for _ in 0..3 {
+        let at = |t: f32| {
+            let p = add(mid, mul(turn(n), t));
+            let line = [ground.real(sub(p, mul(n, 3.0 * w))), ground.real(add(p, mul(n, 3.0 * w)))];
+            wet.crossings(&line)
+                .into_iter()
+                .map(|c| ground.local(c.0))
+                .min_by(|a, b| length(sub(*a, p)).total_cmp(&length(sub(*b, p))))
+        };
+        let (Some(up), Some(down)) = (at(w), at(-w)) else { break };
+        let runs = sub(up, down);
+        if length(runs) < 1e-6 {
+            break;
         }
+        let m = turn(unit(runs));
+        n = if dot(m, n) >= 0.0 { m } else { mul(m, -1.0) };
     }
-    if length(sum) < 1e-6 {
-        return near;
-    }
-    let n = turn(unit(sum));
     if dot(n, near) >= 0.0 { n } else { mul(n, -1.0) }
 }
 
