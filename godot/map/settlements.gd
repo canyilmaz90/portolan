@@ -114,9 +114,6 @@ var _small_walls := PackedInt32Array()
 var town_positions := PackedVector2Array()
 var town_names := PackedStringArray()
 var town_pops := PackedInt32Array()
-## Cheap far silhouettes for distant or not-yet-built small towns: [MultiMesh, instance_index, tint] per town id.
-var _far_material: ShaderMaterial
-var _far_slots := {}
 ## The towns standing: id -> {walls, node} (separated into seats and small towns for independent cache budgets);
 ## and those asked for, nearest first, with their walls.
 var _towns := {}
@@ -172,7 +169,6 @@ func build(map: WorldMap, sim: SimHost, terrain: Terrain) -> void:
 		special.append(SPECIAL.get(names[i], 0) | HAVEN.get(names[i], 0) << 4)
 		evidence.append(0)
 	# Small towns of 1490 from `places.bin.zst` (P-49): appended after the county seats.
-	var small_styles := PackedByteArray()
 	var raw_places := FileAccess.get_file_as_bytes(PLACES_FILE)
 	if not raw_places.is_empty():
 		var places_size := _zstd_content_size(raw_places)
@@ -191,7 +187,6 @@ func build(map: WorldMap, sim: SimHost, terrain: Terrain) -> void:
 				all_pops.append(town_pops[j])
 				all_counties.append(town_counties[j])
 				region.append(st)
-				small_styles.append(st)
 				special.append(0)
 				evidence.append(town_evidence[j])
 	_built = towns.start(map.ids, terrain.coast_bytes, map.width, map.height, terrain.coast_zero, terrain.coast_steps,
@@ -220,7 +215,6 @@ func build(map: WorldMap, sim: SimHost, terrain: Terrain) -> void:
 				_buildable_seats.append(i)
 			else:
 				_buildable_towns.append(i)
-	_build_far_towns(map, terrain, small_styles)
 	# Instances by block and model: [Transform3D, roof Color] lists (seats outside Italy only).
 	var blocks := {}
 	for i in _seat_count:
@@ -306,7 +300,7 @@ static func _zstd_content_size(raw: PackedByteArray) -> int:
 	var fcs_flag := (fhd >> 6) & 3
 	var single_seg := (fhd >> 5) & 1
 	var dict_id := fhd & 3
-	var off := 5 + (0 if single_seg == 1 else 1) + [0, 1, 2, 4][dict_id]
+	var off: int = 5 + (0 if single_seg == 1 else 1) + ([0, 1, 2, 4][dict_id] as int)
 	if fcs_flag == 0 and single_seg == 1 and off + 1 <= raw.size():
 		return raw[off]
 	if fcs_flag == 1 and off + 2 <= raw.size():
@@ -468,6 +462,11 @@ func follow(focus: Vector2, camera_height: float) -> void:
 			_let_go(i)
 
 
+## How many seats and small towns stand built (for --measure).
+func standing_counts() -> Array[int]:
+	return [_towns.size(), _small_towns.size()]
+
+
 ## Whether a town asked for, or the roads, are still being built.
 func building() -> bool:
 	return not _roads_laid or not _wanted.is_empty()
@@ -533,16 +532,17 @@ func _process(delta: float) -> void:
 							for shade in _shade(far.mesh, node, true, HOUSES_SEEN_TO):
 								shade.visibility_range_end = HOUSES_SEEN_TO
 						far.visibility_range_begin = HOUSES_SEEN_TO
-						far.visibility_range_begin_margin = 0.25
+						# (A small town is built with the camera anywhere: with margins, one built with the camera
+						# within them of HOUSES_SEEN_TO showed neither its houses nor their runs until it moved.)
+						far.visibility_range_begin_margin = 0.25 if is_seat else 0.0
 						if near:
-							near.visibility_range_end_margin = 0.25
+							near.visibility_range_end_margin = 0.25 if is_seat else 0.0
 						# The trees keep off the houses as their runs cover them.
 						_keep_trees_off(far, Forest.Mask.SOLID)
 					_keep_trees_off(_add_mesh(done.ground, city_materials[2], node, ground_to, done.style), Forest.Mask.GROUND)
 					_keep_trees_off(_add_mesh(done.roads, city_materials[3], node, ground_to, done.style), Forest.Mask.WAYS)
 					if forest:
 						forest.add_placed(node, done.trees)
-					_set_far_built(i, true)
 				_inner_shown(i)
 
 
@@ -584,7 +584,6 @@ func _let_go(i: int) -> void:
 	if table.has(i):
 		table[i].node.queue_free()
 		table.erase(i)
-		_set_far_built(i, false)
 		_inner_shown(i)
 
 
@@ -597,152 +596,6 @@ func _inner_shown(i: int) -> void:
 		var ground_to: float = GROUND_SEEN_TO if is_seat else SMALL_GROUND_SEEN_TO
 		var built: bool = table.has(i) and table[i].node.get_child_count() > 0
 		_inner_roads[i].visibility_range_begin = ground_to - 1.0 if built else 0.0
-
-
-## Cheap far silhouettes for distant or not-yet-built small towns: two batched MultiMeshInstance3D nodes across Italy
-## (one for walled terre murate, one for open street towns), hidden automatically when the full town stands nearby.
-func _build_far_towns(map: WorldMap, terrain: Terrain, small_styles: PackedByteArray) -> void:
-	if _buildable_towns.is_empty():
-		return
-	_far_material = ShaderMaterial.new()
-	_far_material.shader = load("res://map/small_far.gdshader")
-	_far_material.set_shader_parameter("relief_map", terrain.relief_texture)
-	_far_material.set_shader_parameter("map_size", Vector2(map.width, map.height))
-	_far_material.set_shader_parameter("seen_to", SMALL_SEEN_TO - 1.0)
-	_far_material.set_shader_parameter("far_to", TOWN_SEEN_TO + 30.0)
-	var walled_mesh := _far_town_mesh(true)
-	var open_mesh := _far_town_mesh(false)
-	var groups := {true: [], false: []}
-	for i in _buildable_towns:
-		var j: int = i - _seat_count
-		var is_walled: bool = j < _small_walls.size() and _small_walls[j] > 0
-		var st: int = small_styles[j] if j < small_styles.size() else LOMBARD
-		var pop: float = float(town_pops[j]) if j < town_pops.size() else 2000.0
-		var s: float = clampf((0.20 * sqrt(pop / 1000.0) + 0.12) * Towns.scale(), 0.11, 0.34)
-		var angle := fmod(float(i) * 1.6180339, 1.0) * TAU
-		var xform := Transform3D(Basis(Vector3.UP, angle).scaled(Vector3(s, s, s)), Vector3(_at[i].x, 0.0, _at[i].y))
-		var tint := _style_tint(st)
-		groups[is_walled].append([i, xform, tint])
-	for is_walled in [true, false]:
-		var list: Array = groups[is_walled]
-		if list.is_empty():
-			continue
-		var mm := MultiMesh.new()
-		mm.transform_format = MultiMesh.TRANSFORM_3D
-		mm.use_custom_data = true
-		mm.mesh = walled_mesh if is_walled else open_mesh
-		mm.instance_count = list.size()
-		for k in list.size():
-			var item: Array = list[k]
-			mm.set_instance_transform(k, item[1])
-			var c: Color = item[2]
-			mm.set_instance_custom_data(k, Color(c.r, c.g, c.b, 0.0))
-			_far_slots[item[0]] = [mm, k, c]
-		var inst := MultiMeshInstance3D.new()
-		inst.multimesh = mm
-		inst.material_override = _far_material
-		inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		var aabb := mm.get_aabb()
-		inst.custom_aabb = AABB(aabb.position - Vector3(2, 10, 2), aabb.size + Vector3(4, 60, 4))
-		add_child(inst)
-
-
-func _set_far_built(i: int, built: bool) -> void:
-	if _far_slots.has(i):
-		var slot: Array = _far_slots[i]
-		var mm: MultiMesh = slot[0]
-		var idx: int = slot[1]
-		var c: Color = slot[2]
-		mm.set_instance_custom_data(idx, Color(c.r, c.g, c.b, 1.0 if built else 0.0))
-
-
-static func _style_tint(style: int) -> Color:
-	match style:
-		LOMBARD: return Color(0.68, 0.45, 0.34)
-		TUSCAN: return Color(0.76, 0.67, 0.50)
-		ROMAN: return Color(0.72, 0.54, 0.42)
-		SOUTHERN: return Color(0.84, 0.80, 0.70)
-		VENETIAN: return Color(0.78, 0.58, 0.46)
-		_: return Color(0.78, 0.70, 0.58)
-
-
-## Low-poly unit-radius silhouette mesh for a distant small town (~80-120 tris): pitched terracotta roof blocks, a
-## slender campanile/rocca tower, and (if `walled`) an 8-sided low perimeter curtain.
-static func _far_town_mesh(walled: bool) -> ArrayMesh:
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var wall_col := Color(0.75, 0.72, 0.66, 0.0)
-	var roof_col := Color(0.66, 0.36, 0.25, 1.0)
-	var roof_alt := Color(0.58, 0.32, 0.23, 1.0)
-	var add_box := func(cx: float, cz: float, hx: float, hz: float, h: float, col: Color) -> void:
-		var pts := [
-			Vector3(cx - hx, 0.0, cz - hz), Vector3(cx + hx, 0.0, cz - hz),
-			Vector3(cx + hx, 0.0, cz + hz), Vector3(cx - hx, 0.0, cz + hz),
-			Vector3(cx - hx, h, cz - hz), Vector3(cx + hx, h, cz - hz),
-			Vector3(cx + hx, h, cz + hz), Vector3(cx - hx, h, cz + hz),
-		]
-		var faces := [
-			[0, 1, 5, 4, Vector3(0, 0, -1)], [1, 2, 6, 5, Vector3(1, 0, 0)],
-			[2, 3, 7, 6, Vector3(0, 0, 1)], [3, 0, 4, 7, Vector3(-1, 0, 0)],
-			[4, 5, 6, 7, Vector3(0, 1, 0)],
-		]
-		st.set_color(col)
-		for f in faces:
-			st.set_normal(f[4])
-			st.add_vertex(pts[f[0]]); st.add_vertex(pts[f[1]]); st.add_vertex(pts[f[2]])
-			st.add_vertex(pts[f[0]]); st.add_vertex(pts[f[2]]); st.add_vertex(pts[f[3]])
-	var add_house := func(cx: float, cz: float, hx: float, hz: float, h: float, rcol: Color) -> void:
-		add_box.call(cx, cz, hx, hz, h, wall_col)
-		# Gabled roof cap.
-		var ridge := h + minf(hx, hz) * 0.75
-		var a := Vector3(cx - hx, h, cz - hz)
-		var b := Vector3(cx + hx, h, cz - hz)
-		var c := Vector3(cx + hx, h, cz + hz)
-		var d := Vector3(cx - hx, h, cz + hz)
-		var r0 := Vector3(cx - hx, ridge, cz)
-		var r1 := Vector3(cx + hx, ridge, cz)
-		st.set_color(rcol)
-		st.set_normal(Vector3(0, 0.8, -0.6).normalized())
-		st.add_vertex(a); st.add_vertex(b); st.add_vertex(r1)
-		st.add_vertex(a); st.add_vertex(r1); st.add_vertex(r0)
-		st.set_normal(Vector3(0, 0.8, 0.6).normalized())
-		st.add_vertex(c); st.add_vertex(d); st.add_vertex(r0)
-		st.add_vertex(c); st.add_vertex(r0); st.add_vertex(r1)
-	# Cluster of houses + central church/campanile silhouette.
-	var layout := [
-		[-0.32, -0.18, 0.26, 0.14, 0.12, roof_col],
-		[0.24, -0.22, 0.28, 0.13, 0.13, roof_alt],
-		[-0.18, 0.24, 0.30, 0.14, 0.11, roof_alt],
-		[0.34, 0.18, 0.22, 0.15, 0.12, roof_col],
-		[0.0, 0.0, 0.22, 0.14, 0.15, roof_col],
-	]
-	for h in layout:
-		add_house.call(h[0], h[1], h[2], h[3], h[4], h[5])
-	# Campanile / rocca tower.
-	add_box.call(0.06, -0.04, 0.07, 0.07, 0.34, wall_col)
-	if walled:
-		var segs := 8
-		var r_in := 0.82
-		var r_out := 0.94
-		var wh := 0.14
-		st.set_color(wall_col)
-		for k in segs:
-			var a0 := TAU * float(k) / float(segs)
-			var a1 := TAU * float(k + 1) / float(segs)
-			var p0 := Vector3(cos(a0) * r_out, 0.0, sin(a0) * r_out)
-			var p1 := Vector3(cos(a1) * r_out, 0.0, sin(a1) * r_out)
-			var q0 := Vector3(cos(a0) * r_out, wh, sin(a0) * r_out)
-			var q1 := Vector3(cos(a1) * r_out, wh, sin(a1) * r_out)
-			var i0 := Vector3(cos(a0) * r_in, wh, sin(a0) * r_in)
-			var i1 := Vector3(cos(a1) * r_in, wh, sin(a1) * r_in)
-			var n := Vector3(cos(0.5 * (a0 + a1)), 0.0, sin(0.5 * (a0 + a1)))
-			st.set_normal(n)
-			st.add_vertex(p0); st.add_vertex(p1); st.add_vertex(q1)
-			st.add_vertex(p0); st.add_vertex(q1); st.add_vertex(q0)
-			st.set_normal(Vector3(0, 1, 0))
-			st.add_vertex(q0); st.add_vertex(q1); st.add_vertex(i1)
-			st.add_vertex(q0); st.add_vertex(i1); st.add_vertex(i0)
-	return st.commit()
 
 
 ## A mesh of a town's or the roads' (crates/mapmesh's city geometry) under `parent`, drawn with `drawn_with` up to
@@ -824,9 +677,6 @@ func set_view(camera_height: float, height_scale: float, chart: bool) -> void:
 	if visible:
 		material.set_shader_parameter("height_scale", height_scale)
 		material.set_shader_parameter("fade", fade)
-		if _far_material:
-			_far_material.set_shader_parameter("height_scale", height_scale)
-			_far_material.set_shader_parameter("fade", fade)
 		for m in city_materials:
 			m.set_shader_parameter("height_scale", height_scale)
 			m.set_shader_parameter("fade", fade)

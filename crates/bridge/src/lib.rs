@@ -1556,7 +1556,8 @@ impl TownWork {
     /// Where the rivers run as drawn, over the region's seats and some way around them.
     fn wet(&self, rivers: &[u8], shapes: &[u8], wanted: &[bool]) -> portolan_mapmesh::Wet {
         let (mut low, mut high) = ([f32::MAX; 2], [f32::MIN; 2]);
-        for (seat, _) in self.seats.iter().zip(wanted).filter(|(_, w)| **w) {
+        // (Over the seats alone: the small towns stand among them, and the rivers' raster stays as the seats had it.)
+        for (seat, _) in self.seats[..self.seat_count].iter().zip(wanted).filter(|(_, w)| **w) {
             low = [low[0].min(seat.at[0] - 30.0), low[1].min(seat.at[1] - 30.0)];
             high = [high[0].max(seat.at[0] + 30.0), high[1].max(seat.at[1] + 30.0)];
         }
@@ -1620,11 +1621,15 @@ impl TownWork {
         };
         let mut links = Vec::new();
         for road in &net.roads {
-            let other = match road.ends {
-                [Some(a), b] if a == k => b,
-                [a, Some(b)] if b == k => a,
+            let (other, leads) = match road.ends {
+                [Some(a), b] if a == k => (b, road.leads[0]),
+                [a, Some(b)] if b == k => (a, road.leads[1]),
                 _ => continue,
             };
+            // A seat's road chained through a small town leads on to the seat beyond it, as it did before the small
+            // towns stood on it: the seat is laid out toward that.
+            let other =
+                if seat.is_seat && other.is_some_and(|j| !self.seats[j].is_seat) { leads.or(other) } else { other };
             let mut points = road.points.clone();
             if road.ends[0] != Some(k) {
                 points.reverse();
@@ -1636,6 +1641,33 @@ impl TownWork {
                 is_seat: self.seats[j].is_seat,
             });
             links.push(portolan_mapmesh::CityLink { points, other, rank: road.rank });
+        }
+        // A small town's road that comes into a seat along a road the seat has already is that road within the
+        // seat's circle: the seat is laid out as before, by the gates it had, and the small town's road forks off
+        // outside them.
+        if seat.is_seat {
+            let r = circle * CITY_SCALE;
+            let inside = |l: &portolan_mapmesh::CityLink| -> Vec<[f32; 2]> {
+                l.points.iter().filter(|p| (p[0] - seat.at[0]).hypot(p[1] - seat.at[1]) < r).copied().collect()
+            };
+            let off_line = |p: [f32; 2], line: &[[f32; 2]]| -> f32 {
+                line.windows(2).fold(f32::INFINITY, |best, w| {
+                    let (a, b) = (w[0], w[1]);
+                    let ab = [b[0] - a[0], b[1] - a[1]];
+                    let t = (((p[0] - a[0]) * ab[0] + (p[1] - a[1]) * ab[1])
+                        / (ab[0] * ab[0] + ab[1] * ab[1]).max(1e-9))
+                    .clamp(0.0, 1.0);
+                    best.min((p[0] - a[0] - t * ab[0]).hypot(p[1] - a[1] - t * ab[1]))
+                })
+            };
+            let to_seat: Vec<Vec<[f32; 2]>> =
+                links.iter().filter(|l| l.other.as_ref().is_some_and(|n| n.is_seat)).map(&inside).collect();
+            links.retain(|l| {
+                l.other.as_ref().is_none_or(|n| n.is_seat) || {
+                    let own = inside(l);
+                    !to_seat.iter().any(|line| line.len() > 1 && own.iter().all(|p| off_line(*p, line) < 0.12))
+                }
+            });
         }
         let near = |p: &[f32; 2]| (p[0] - seat.at[0]).hypot(p[1] - seat.at[1]) < around;
         let passing: Vec<portolan_mapmesh::RoadStretch> =
@@ -1708,7 +1740,9 @@ impl TownWork {
                     city.as_ref().map_or(0, |c| c.trees.len())
                 );
             }
-            if let Some(flat) = city.as_ref().and_then(|city| portolan_mapmesh::town_flat(&ground, city)) {
+            if let Some(flat) = city.as_ref().and_then(|city| {
+                portolan_mapmesh::town_flat(&ground, city, k >= self.seat_count, k >= self.seat_count && walls == 0)
+            }) {
                 self.flats.write().unwrap_or_else(|e| e.into_inner()).merge(&flat);
                 self.flats_changed.store(true, Ordering::Release);
             }
@@ -1849,7 +1883,9 @@ impl Towns {
                 let gx = (field.surface_at(s.at[0] + e, s.at[1]) - field.surface_at(s.at[0] - e, s.at[1])) / (2.0 * e);
                 let gy = (field.surface_at(s.at[0], s.at[1] + e) - field.surface_at(s.at[0], s.at[1] - e)) / (2.0 * e);
                 let grade = gx.hypot(gy);
-                let is_hill = h > 160.0 || grade > 130.0;
+                // (The high plain of Lombardy lies some 150 to 300 metres up: there a hill is the ground's rise, not
+                // its height; Vimercate, the Vicus Mercati, was an open market town.)
+                let is_hill = grade > 130.0 || (h > 160.0 && style != portolan_mapmesh::LOMBARD);
                 let mix = (k as u32).wrapping_mul(2_654_435_761) >> 24;
                 if is_see && s.pop >= 10_000.0 {
                     2
@@ -1889,7 +1925,7 @@ impl Towns {
         // The level ground's raster: over the region's seats and the reach of their towns.
         {
             let (mut low, mut high) = ([f32::MAX; 2], [f32::MIN; 2]);
-            for (seat, _) in work.seats.iter().zip(&wanted).filter(|(_, w)| **w) {
+            for (seat, _) in work.seats[..work.seat_count].iter().zip(&wanted).filter(|(_, w)| **w) {
                 low = [low[0].min(seat.at[0] - 15.0), low[1].min(seat.at[1] - 15.0)];
                 high = [high[0].max(seat.at[0] + 15.0), high[1].max(seat.at[1] + 15.0)];
             }

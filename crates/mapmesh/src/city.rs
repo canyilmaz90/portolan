@@ -670,6 +670,13 @@ impl Land<'_> {
                 }
             }
         }
+        self.holds_among_seats(county, p)
+    }
+
+    /// As `holds`, as if no small town stood about it: how a seat grew its walls before the small towns were drawn
+    /// (its walled town is laid out as approved; what it builds outside keeps off them by `holds`).
+    fn holds_among_seats(&self, county: u16, p: P2) -> bool {
+        let mine = length(sub(p, self.home));
         // About the towns, each holds what is nearer it than the others about it (each nearer by its size), whatever
         // the county: a town straddles the border its coarse county lies along.
         let about = self.others.iter().filter(|(at, _, circle, _, other_is_town)| {
@@ -1905,6 +1912,15 @@ impl Taken {
             }
         }
         (cells, on)
+    }
+
+    /// Takes what `other` (laid on the same grid) took too.
+    fn absorb(&mut self, other: &Taken) {
+        if other.size == self.size && other.low == self.low {
+            for (a, b) in self.cells.iter_mut().zip(&other.cells) {
+                *a |= *b;
+            }
+        }
     }
 
     fn free(&self, shape: &[P2]) -> bool {
@@ -3393,12 +3409,13 @@ impl Stuff {
 #[derive(Clone, Copy, Debug, PartialEq)]
 enum Kind {
     Citadel,
-    Rocca,
     Palace,
     Cathedral,
     Market,
     Basilica,
     Friary,
+    // Last, so the others keep the numbers their layouts are seeded by.
+    Rocca,
 }
 
 /// A turn of the town's wall: a tower stands here, and a gate between it and the next if `gate`.
@@ -8505,7 +8522,7 @@ mod tests {
         };
         let ground = ground(&parts);
         let built = city(&ground, &site).expect("a town");
-        let flat = crate::flats::flat(&ground, &built).expect("its level ground");
+        let flat = crate::flats::flat(&ground, &built, false, false).expect("its level ground");
         let mut flats = crate::flats::Flats::new([0.0, 0.0], [64.0, 64.0]);
         flats.merge(&flat);
         // Its middle, level: the same height a little east and west of its seat.

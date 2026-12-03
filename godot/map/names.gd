@@ -23,7 +23,7 @@ const STYLE := {
 		heights = [0.0, 0.0, 120.0, 175.0]},
 	Kind.TOWN: {font = "res://fonts/EBGaramond.ttf", weight = 400, spacing = 0.02, fill = 0.40, max_height = 0.24,
 		min_px = 9.0, max_px = 50.0, clamp_px = 24.0, ink = Color(0.24, 0.17, 0.12), halo_alpha = 0.45,
-		heights = [0.0, 0.0, 26.0, 38.0]},
+		heights = [0.0, 0.0, 12.0, 18.0]},
 }
 ## Kinds of names each mode shows (WorldMap.Mode's order).
 const SHOWN := [
