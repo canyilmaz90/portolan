@@ -51,6 +51,8 @@ export function contentProblems(world: Content, meta: MapMeta, topo: Topology, c
         continue;
       }
       if (onMapSub.name !== county.name) errors.push(`county "${county.id}" is "${county.name}" here but "${onMapSub.name}" on the map`);
+      if (!Number.isInteger(county.walls) || county.walls < 0 || county.walls > 3) errors.push(`county "${county.id}" has invalid walls "${county.walls}" (must be 0 to 3)`);
+      if (typeof county.wallsSource !== "string" || county.wallsSource.trim().length === 0) errors.push(`county "${county.id}" has no wallsSource`);
       const shape = shapes.get(county.id)!;
       const places = [
         { id: `${county.id}'s seat`, lonLat: county.seat },

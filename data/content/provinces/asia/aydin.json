@@ -15,6 +15,8 @@
       ],
       "pop": 18900,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "resources": [
         {
           "id": "cotton",
@@ -36,6 +38,8 @@
       ],
       "pop": 25200,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Kale Gate (Kuşadası) (Q134728646) (+1 nearby)",
       "port": [
         27.26,
         37.86
@@ -77,6 +81,8 @@
       ],
       "pop": 22100,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "resources": [
         {
           "id": "grain",
@@ -98,6 +104,8 @@
       ],
       "pop": 28400,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "resources": [
         {
           "id": "fruit",
@@ -119,6 +127,8 @@
       ],
       "pop": 22100,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "resources": [
         {
           "id": "cotton",
@@ -152,6 +162,8 @@
       ],
       "pop": 15800,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "port": [
         26.77,
         38.32
@@ -177,6 +189,8 @@
       ],
       "pop": 44200,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): İzmir Port Castle (Q6035023, built 1200)",
       "port": [
         27.14,
         38.42

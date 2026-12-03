@@ -15,6 +15,8 @@
       ],
       "pop": 55300,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Arlon Citadel (Q126916977); Buringh 1500: Arlon 2k (CC0)",
       "resources": [
         {
           "id": "iron",
@@ -40,6 +42,8 @@
       ],
       "pop": 53300,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Moenchengladbach 1k (CC0)",
       "resources": [
         {
           "id": "timber",
@@ -61,6 +65,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": []
     },
     {
@@ -73,6 +79,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": []
     },
     {
@@ -85,6 +93,8 @@
       ],
       "pop": 68100,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Trier Gate (Q30731139)",
       "resources": [
         {
           "id": "timber",
@@ -110,6 +120,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Citadelle du Saint-Esprit (Q126193653); Buringh 1500: Luxemburg 2k (CC0)",
       "resources": []
     },
     {
@@ -122,6 +134,8 @@
       ],
       "pop": 63200,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Malmedy 1k (CC0)",
       "resources": [
         {
           "id": "timber",

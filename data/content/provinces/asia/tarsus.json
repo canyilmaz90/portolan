@@ -15,6 +15,8 @@
       ],
       "pop": 6600,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Kızkalesi (Q1957163, built 1104) (+1 nearby)",
       "port": [
         34.145,
         36.46
@@ -52,6 +54,8 @@
       ],
       "pop": 39400,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "port": [
         34.64,
         36.8

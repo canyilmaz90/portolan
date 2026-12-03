@@ -15,6 +15,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": []
     },
     {
@@ -27,6 +29,8 @@
       ],
       "pop": 97600,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Stadtturm (Q37864401); Buringh 1500: Linz 3k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -48,6 +52,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": []
     },
     {
@@ -60,6 +66,8 @@
       ],
       "pop": 65800,
       "slots": 5,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Kollertor (Q1779421) (+5 nearby); Buringh 1500: Steyr 6k (CC0)",
       "resources": [
         {
           "id": "iron",
@@ -89,6 +97,8 @@
       ],
       "pop": 18800,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": [
         {
           "id": "salt",
@@ -110,6 +120,8 @@
       ],
       "pop": 48800,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Stadtmauer (Q38087115) (+1 nearby); Buringh 1500: Wels 4k (CC0)",
       "resources": [
         {
           "id": "grain",

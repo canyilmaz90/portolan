@@ -15,6 +15,8 @@
       ],
       "pop": 24300,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts; Buringh 1500: Arad 2k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -40,6 +42,8 @@
       ],
       "pop": 42500,
       "slots": 6,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Oradea Citadel (Q12723866); Buringh 1500: Oradea 1k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -69,6 +73,8 @@
       ],
       "pop": 21300,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts; Buringh 1500: Baia Mare 6k (CC0)",
       "resources": [
         {
           "id": "salt",
@@ -98,6 +104,8 @@
       ],
       "pop": 24300,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts; Buringh 1500: Satu Mare 2k (CC0)",
       "resources": [
         {
           "id": "grain",

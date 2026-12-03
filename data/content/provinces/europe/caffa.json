@@ -15,6 +15,8 @@
       ],
       "pop": 43800,
       "slots": 9,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "port": [
         37.32,
         44.89
@@ -56,6 +58,8 @@
       ],
       "pop": 49800,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Genoese fortress (Feodosia): Genoese double stone walls and citadel taken by the Ottomans in 1475",
       "port": [
         34.97,
         44.85
@@ -93,6 +97,8 @@
       ],
       "pop": 18200,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "port": [
         36.48,
         45.36
@@ -118,6 +124,8 @@
       ],
       "pop": 99700,
       "slots": 10,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Kalamita Fortress (Q19660003, built 600); Buringh 1500: Sebastopol 1k (CC0)",
       "port": [
         33.52,
         44.6

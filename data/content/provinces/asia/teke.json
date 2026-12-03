@@ -15,6 +15,8 @@
       ],
       "pop": 30300,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "port": [
         30.7,
         36.89
@@ -62,6 +64,8 @@
       ],
       "pop": 12000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "resources": [
         {
           "id": "fruit",
@@ -83,6 +87,8 @@
       ],
       "pop": 14200,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): city gate (Q139430787) (+1 nearby)",
       "port": [
         30.15,
         36.3
@@ -124,6 +130,8 @@
       ],
       "pop": 8200,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "resources": [
         {
           "id": "livestock",

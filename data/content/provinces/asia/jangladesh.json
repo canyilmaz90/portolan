@@ -15,6 +15,8 @@
       ],
       "pop": 176000,
       "slots": 5,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Kote Gate (Q140957631) (+2 nearby)",
       "resources": [
         {
           "id": "livestock",

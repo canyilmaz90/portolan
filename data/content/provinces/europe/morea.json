@@ -15,6 +15,8 @@
       ],
       "pop": 25500,
       "slots": 6,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Acropolis of Thestieis (Q103819730)",
       "port": [
         21.85,
         38.395
@@ -52,6 +54,8 @@
       ],
       "pop": 31600,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Acrocorinth (Q420810, built -700); Buringh 1500: Korinthos 2k (CC0)",
       "port": [
         22.93,
         37.94
@@ -77,6 +81,8 @@
       ],
       "pop": 22500,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "port": [
         21.15,
         37.93
@@ -122,6 +128,8 @@
       ],
       "pop": 9700,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "port": [
         22.11,
         37.04
@@ -147,6 +155,8 @@
       ],
       "pop": 21900,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "port": [
         20.9,
         37.78
@@ -184,6 +194,8 @@
       ],
       "pop": 15800,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Acropolis of Sparta (Q38281363) (+1 nearby)",
       "resources": [
         {
           "id": "olive-oil",
@@ -217,6 +229,8 @@
       ],
       "pop": 25500,
       "slots": 4,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Acropolis of Patras (Q124626027); Buringh 1500: Patrai 4k (CC0)",
       "port": [
         21.73,
         38.25
@@ -242,6 +256,8 @@
       ],
       "pop": 15800,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Acropolis of Pallantion (Q133963408); Buringh 1500: Tripolis 1k (CC0)",
       "resources": [
         {
           "id": "grain",

@@ -15,6 +15,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Britain): unwalled market town under royal peace (Creighton & Higham)",
       "resources": []
     },
     {
@@ -27,6 +29,8 @@
       ],
       "pop": 32500,
       "slots": 7,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Cardiff town walls (Q5038498, built 1111) (+1 nearby)",
       "port": [
         -3.48,
         51.4
@@ -72,6 +76,8 @@
       ],
       "pop": 35600,
       "slots": 8,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Caerleon Town Walls (Q38622084) (+2 nearby)",
       "port": [
         -2.68,
         51.64
@@ -121,6 +127,8 @@
       ],
       "pop": 49400,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Hereford city walls, ramparts and ditch (Q17642855) (+1 nearby); Buringh 1500: Hereford 5k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -146,6 +154,8 @@
       ],
       "pop": 27700,
       "slots": 7,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Montgomery Town Defences (Q39011469) (+1 nearby)",
       "resources": [
         {
           "id": "grain",
@@ -191,6 +201,8 @@
       ],
       "pop": 47200,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Town Wall To South Of Numbers 3-10 (Q26561287) (+3 nearby); Buringh 1500: Shrewsbury 4k (CC0)",
       "resources": [
         {
           "id": "wool",
@@ -236,6 +248,8 @@
       ],
       "pop": 12900,
       "slots": 5,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Swansea Town Walls (Q39011779) (+3 nearby); Buringh 1500: Swansea 1k (CC0)",
       "port": [
         -3.94,
         51.62

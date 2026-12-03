@@ -15,6 +15,8 @@
       ],
       "pop": 34700,
       "slots": 6,
+      "walls": 3,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Walls of Dubrovnik: massive 15th-century stone walls, Minčeta (1464), Bokar and Lovrijenac fortresses",
       "port": [
         18.09,
         42.65

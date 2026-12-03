@@ -2108,6 +2108,7 @@ mod tests {
             port: None,
             pop: 0,
             slots: 0,
+            walls: 0,
             resources: Vec::new(),
             landmarks: Vec::new(),
             people: None,

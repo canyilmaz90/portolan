@@ -15,6 +15,8 @@
       ],
       "pop": 264000,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "rule (India): walled regional centre or fort town (Nossov)",
       "resources": [
         {
           "id": "rice",
@@ -40,6 +42,8 @@
       ],
       "pop": 193600,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "rule (India): walled regional centre or fort town (Nossov)",
       "resources": [
         {
           "id": "timber",
@@ -65,6 +69,8 @@
       ],
       "pop": 52800,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (India): unwalled rural district",
       "resources": [
         {
           "id": "coal",

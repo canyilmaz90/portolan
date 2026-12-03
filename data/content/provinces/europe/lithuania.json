@@ -15,6 +15,8 @@
       ],
       "pop": 45100,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts",
       "resources": [
         {
           "id": "grain",
@@ -44,6 +46,8 @@
       ],
       "pop": 75300,
       "slots": 7,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): City wall tower, Kaunas (Q31199266); Buringh 1500: Kaunas 2k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -77,6 +81,8 @@
       ],
       "pop": 21100,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
       "resources": [
         {
           "id": "grain",
@@ -98,6 +104,8 @@
       ],
       "pop": 36200,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
       "resources": [
         {
           "id": "grain",
@@ -119,6 +127,8 @@
       ],
       "pop": 69300,
       "slots": 7,
+      "walls": 1,
+      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts",
       "resources": [
         {
           "id": "fish",
@@ -148,6 +158,8 @@
       ],
       "pop": 77900,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Gate of Dawn (Q937212); Buringh 1500: Vilnjus 20k (CC0)",
       "resources": [
         {
           "id": "grain",

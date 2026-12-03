@@ -15,6 +15,8 @@
       ],
       "pop": 6300,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
       "resources": [
         {
           "id": "gold",
@@ -48,6 +50,8 @@
       ],
       "pop": 6400,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
       "port": [
         -64.475,
         48.825
@@ -89,6 +93,8 @@
       ],
       "pop": 31600,
       "slots": 10,
+      "walls": 0,
+      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
       "port": [
         -68.52,
         48.45
@@ -130,6 +136,8 @@
       ],
       "pop": 13900,
       "slots": 10,
+      "walls": 0,
+      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
       "port": [
         -78.9,
         53.79
@@ -183,6 +191,8 @@
       ],
       "pop": 49600,
       "slots": 11,
+      "walls": 0,
+      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
       "port": [
         -73.57,
         45.5

@@ -15,6 +15,8 @@
       ],
       "pop": 179500,
       "slots": 8,
+      "walls": 1,
+      "wallsSource": "rule (Ming China): Ming walled county seat / xiancheng (Sen-dou Chang; Tracy)",
       "resources": [
         {
           "id": "bauxite",
@@ -52,6 +54,8 @@
       ],
       "pop": 379100,
       "slots": 10,
+      "walls": 2,
+      "wallsSource": "rule (Ming China): Ming brick-walled prefectural or provincial seat (Sen-dou Chang; Tracy)",
       "resources": [
         {
           "id": "timber",
@@ -93,6 +97,8 @@
       ],
       "pop": 60600,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "rule (Ming China): Ming walled county seat / xiancheng (Sen-dou Chang; Tracy)",
       "resources": [
         {
           "id": "tin",
@@ -118,6 +124,8 @@
       ],
       "pop": 177500,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Zhennan Gate Ancient City Wall of Liuzhou (Q17003253)",
       "resources": [
         {
           "id": "timber",
@@ -147,6 +155,8 @@
       ],
       "pop": 312600,
       "slots": 9,
+      "walls": 2,
+      "wallsSource": "rule (Ming China): Ming brick-walled prefectural or provincial seat (Sen-dou Chang; Tracy)",
       "resources": [
         {
           "id": "rice",
@@ -180,6 +190,8 @@
       ],
       "pop": 258100,
       "slots": 8,
+      "walls": 1,
+      "wallsSource": "rule (Ming China): Ming walled county seat / xiancheng (Sen-dou Chang; Tracy)",
       "port": [
         108.65,
         21.95
@@ -229,6 +241,8 @@
       ],
       "pop": 393300,
       "slots": 8,
+      "walls": 2,
+      "wallsSource": "rule (Ming China): Ming brick-walled prefectural or provincial seat (Sen-dou Chang; Tracy)",
       "resources": [
         {
           "id": "rice",
@@ -266,6 +280,8 @@
       ],
       "pop": 312700,
       "slots": 7,
+      "walls": 1,
+      "wallsSource": "rule (Ming China): Ming walled county seat / xiancheng (Sen-dou Chang; Tracy)",
       "resources": [
         {
           "id": "rice",

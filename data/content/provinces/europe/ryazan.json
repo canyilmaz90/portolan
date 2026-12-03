@@ -15,6 +15,8 @@
       ],
       "pop": 87000,
       "slots": 6,
+      "walls": 2,
+      "wallsSource": "rule (Rus'): major principality capital with stone or timber kremlin (Martin)",
       "resources": [
         {
           "id": "grain",
@@ -40,6 +42,8 @@
       ],
       "pop": 48000,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "rule (Rus'): timber-and-earth ostrog / detinets enclosure (Martin); Buringh 1500: Skopin 1k (CC0)",
       "resources": [
         {
           "id": "grain",

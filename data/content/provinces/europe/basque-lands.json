@@ -15,6 +15,8 @@
       ],
       "pop": 55300,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Vitoria 3k (CC0)",
       "resources": [
         {
           "id": "salt",
@@ -52,6 +54,8 @@
       ],
       "pop": 50200,
       "slots": 7,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Bilbao 3k (CC0)",
       "port": [
         -2.72,
         43.42
@@ -89,6 +93,8 @@
       ],
       "pop": 42600,
       "slots": 7,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Portaleta (Donostia) (Q125886123); Buringh 1500: San-Sebastian 1k (CC0)",
       "port": [
         -1.98,
         43.32

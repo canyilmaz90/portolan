@@ -15,6 +15,8 @@
       ],
       "pop": 9100,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
       "resources": [
         {
           "id": "grain",
@@ -40,6 +42,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
       "resources": []
     },
     {
@@ -52,6 +56,8 @@
       ],
       "pop": 3600,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
       "resources": [
         {
           "id": "grain",
@@ -73,6 +79,8 @@
       ],
       "pop": 54700,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts",
       "resources": [
         {
           "id": "grain",

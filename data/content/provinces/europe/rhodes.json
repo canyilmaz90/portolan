@@ -15,6 +15,8 @@
       ],
       "pop": 55300,
       "slots": 7,
+      "walls": 3,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Fortifications of Rhodes: Hospitaller Palace of the Grand Master and massive triple walls rebuilt after the 1480 siege",
       "port": [
         28.23,
         36.44

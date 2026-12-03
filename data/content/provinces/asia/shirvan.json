@@ -15,6 +15,8 @@
       ],
       "pop": 29900,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Fortress of Baku (Q6869733, built 1101) (+2 nearby)",
       "port": [
         49.87,
         40.41
@@ -78,6 +80,8 @@
       ],
       "pop": 4700,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Persia/Central Asia): sparse desert or high mountain district without town walls",
       "resources": [
         {
           "id": "livestock",
@@ -99,6 +103,8 @@
       ],
       "pop": 39400,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (Persia/Central Asia): walled mudbrick or stone town (Tracy; McChesney)",
       "resources": [
         {
           "id": "grain",
@@ -128,6 +134,8 @@
       ],
       "pop": 37900,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (Persia/Central Asia): walled mudbrick or stone town (Tracy; McChesney)",
       "resources": [
         {
           "id": "livestock",
@@ -157,6 +165,8 @@
       ],
       "pop": 36300,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (Persia/Central Asia): walled mudbrick or stone town (Tracy; McChesney)",
       "resources": [
         {
           "id": "livestock",
@@ -182,6 +192,8 @@
       ],
       "pop": 41000,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (Persia/Central Asia): walled mudbrick or stone town (Tracy; McChesney)",
       "resources": [
         {
           "id": "grain",
@@ -227,6 +239,8 @@
       ],
       "pop": 94600,
       "slots": 8,
+      "walls": 2,
+      "wallsSource": "rule (Persia/Central Asia): major walled oasis or plateau city (Tracy; McChesney)",
       "resources": [
         {
           "id": "silk",

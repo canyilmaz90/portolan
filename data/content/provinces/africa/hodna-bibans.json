@@ -15,6 +15,8 @@
       ],
       "pop": 22200,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "rule (Maghreb): walled medina or coastal port (Bennison; Raymond)",
       "resources": [
         {
           "id": "grain",
@@ -36,6 +38,8 @@
       ],
       "pop": 88200,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "rule (Maghreb): walled medina or coastal port (Bennison; Raymond)",
       "resources": [
         {
           "id": "livestock",

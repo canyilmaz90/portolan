@@ -15,6 +15,8 @@
       ],
       "pop": 4500,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
       "port": [
         24.155,
         65.85
@@ -44,6 +46,8 @@
       ],
       "pop": 11100,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
       "port": [
         21.62,
         63.1
@@ -69,6 +73,8 @@
       ],
       "pop": 9400,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
       "port": [
         25.47,
         65.01
@@ -106,6 +112,8 @@
       ],
       "pop": 8200,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
       "resources": [
         {
           "id": "grain",

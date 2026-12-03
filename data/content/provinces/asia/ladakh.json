@@ -15,6 +15,8 @@
       ],
       "pop": 246400,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (India): walled regional centre or fort town (Nossov)",
       "resources": [
         {
           "id": "fruit",
@@ -44,6 +46,8 @@
       ],
       "pop": 228800,
       "slots": 7,
+      "walls": 1,
+      "wallsSource": "rule (India): walled regional centre or fort town (Nossov)",
       "resources": [
         {
           "id": "livestock",

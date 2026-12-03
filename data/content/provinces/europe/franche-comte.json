@@ -15,6 +15,8 @@
       ],
       "pop": 135700,
       "slots": 8,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Free Imperial City of Besançon (Q2351359, built 1180) (+2 nearby); Buringh 1500: Besancon 9k (CC0)",
       "resources": [
         {
           "id": "livestock",
@@ -44,6 +46,8 @@
       ],
       "pop": 87600,
       "slots": 7,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Dole 3k (CC0)",
       "resources": [
         {
           "id": "salt",
@@ -73,6 +77,8 @@
       ],
       "pop": 52600,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Gray 2k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -94,6 +100,8 @@
       ],
       "pop": 81100,
       "slots": 7,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Lons le saunier 1k (CC0)",
       "resources": [
         {
           "id": "salt",
@@ -123,6 +131,8 @@
       ],
       "pop": 26300,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Montbeliard 1k (CC0)",
       "resources": [
         {
           "id": "iron",
@@ -144,6 +154,8 @@
       ],
       "pop": 91900,
       "slots": 7,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Vesoul 1k (CC0)",
       "resources": [
         {
           "id": "grain",

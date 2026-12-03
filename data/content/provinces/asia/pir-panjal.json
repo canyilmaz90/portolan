@@ -15,6 +15,8 @@
       ],
       "pop": 105600,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (India): unwalled rural district",
       "resources": [
         {
           "id": "gems",
@@ -36,6 +38,8 @@
       ],
       "pop": 660000,
       "slots": 8,
+      "walls": 2,
+      "wallsSource": "rule (India): fortified sultanate or kingdom capital (Nossov)",
       "resources": [
         {
           "id": "grain",
@@ -77,6 +81,8 @@
       ],
       "pop": 158400,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "rule (India): walled regional centre or fort town (Nossov)",
       "resources": [
         {
           "id": "grain",

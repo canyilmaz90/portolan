@@ -15,6 +15,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (India): unwalled rural district",
       "resources": []
     },
     {
@@ -27,6 +29,8 @@
       ],
       "pop": 616000,
       "slots": 6,
+      "walls": 3,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Daulatabad Fort: impenetrable Yadava-Bahmani rock-cut hill citadel (Devagiri)",
       "resources": [
         {
           "id": "cotton",
@@ -74,6 +78,8 @@
       ],
       "pop": 176000,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "rule (India): walled regional centre or fort town (Nossov)",
       "resources": [
         {
           "id": "livestock",
@@ -95,6 +101,8 @@
       ],
       "pop": 352000,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "rule (India): walled regional centre or fort town (Nossov)",
       "resources": [
         {
           "id": "fruit",
@@ -116,6 +124,8 @@
       ],
       "pop": 352000,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "rule (India): walled regional centre or fort town (Nossov)",
       "resources": [
         {
           "id": "grain",

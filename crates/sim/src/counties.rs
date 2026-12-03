@@ -9,8 +9,8 @@
 //! - **Garrisons** hold walled counties: men for each level of walls and a share of the people, filling up month by
 //!   month and worn down by a siege.
 //!
-//! The game starts with what such a place had built in 1490, by its size, what it leads and its land, as the
-//! buildings' start rules say: about half its slots, so there's room to build.
+//! The game starts with what such a place had built in 1490: its historical walls from its content, and about half
+//! its slots by its size, what it leads and its land, as the buildings' start rules say, so there's room to build.
 
 use crate::content::{BuildingScope, Capital, Content, Era};
 use crate::event::Event;
@@ -352,14 +352,17 @@ fn starting_buildings(content: &Content, state: &State, county: CountyId) -> Vec
         Capital::Nation => of_nation,
     };
     let mut chosen: Vec<BuildingId> = Vec::new();
-    // Walls: the strongest whose rule fits, with the levels below it.
-    let fits_walls = |b: BuildingId| {
-        let start = content.buildings[b.index()].start.as_ref();
-        start.is_some_and(|s| c.pop >= s.pop.max(1) || s.capital.is_some_and(leads))
-    };
-    let mut top = BuildingId::all(content.buildings.len())
-        .filter(|&b| content.buildings[b.index()].fort > 0 && fits_walls(b))
-        .max_by_key(|&b| (content.buildings[b.index()].fort, std::cmp::Reverse(b)));
+    // Walls: from the county's 1490 content, with the levels below it.
+    let mut top = (c.walls > 0)
+        .then(|| {
+            BuildingId::all(content.buildings.len())
+                .filter(|&b| {
+                    let fort = content.buildings[b.index()].fort;
+                    fort > 0 && fort <= c.walls
+                })
+                .max_by_key(|&b| (content.buildings[b.index()].fort, std::cmp::Reverse(b)))
+        })
+        .flatten();
     let mut walls = Vec::new();
     while let Some(b) = top {
         walls.push(b);
@@ -519,5 +522,51 @@ mod tests {
             place_problem(&content, &state, tiny_id::county(&world, "alba-2"), farm),
             Err("a farm goes in Alba One, the capital of Alba North".into())
         );
+    }
+
+    #[test]
+    fn counties_start_with_the_walls_their_content_gives() {
+        let world = tiny();
+        let mut content = world.content.clone();
+        content.rules.starting_buildings = true;
+        let w1 = content.building("walls").unwrap();
+        let mut stone = content.buildings[w1.index()].clone();
+        stone.id = "walls-2".into();
+        stone.name = "Stone walls".into();
+        stone.fort = 2;
+        stone.needs = Some(w1);
+        let w2 = BuildingId::new(content.buildings.len());
+        content.buildings.push(stone);
+        let mut citadel = content.buildings[w1.index()].clone();
+        citadel.id = "walls-3".into();
+        citadel.name = "Citadel".into();
+        citadel.fort = 3;
+        citadel.needs = Some(w2);
+        let w3 = BuildingId::new(content.buildings.len());
+        content.buildings.push(citadel);
+
+        let alba_1 = tiny_id::county(&world, "alba-1");
+        let alba_2 = tiny_id::county(&world, "alba-2");
+        let alba_3 = tiny_id::county(&world, "alba-3");
+        let brem_1 = tiny_id::county(&world, "brem-1");
+        // Even a nation's capital starts unwalled if content says 0, and small counties get their historical walls.
+        content.counties[alba_1.index()].walls = 0;
+        content.counties[alba_1.index()].pop = 2_000_000;
+        content.counties[alba_2.index()].walls = 1;
+        content.counties[alba_2.index()].pop = 5_000;
+        content.counties[alba_3.index()].walls = 2;
+        content.counties[alba_3.index()].pop = 5_000;
+        content.counties[brem_1.index()].walls = 3;
+        content.counties[brem_1.index()].pop = 5_000;
+
+        let state = State::start(&content, 1);
+        assert_eq!(walls(&content, &state, alba_1), 0);
+        assert_eq!(state.counties[alba_1.index()].buildings, vec![]);
+        assert_eq!(walls(&content, &state, alba_2), 1);
+        assert_eq!(state.counties[alba_2.index()].buildings, vec![w1]);
+        assert_eq!(walls(&content, &state, alba_3), 2);
+        assert_eq!(state.counties[alba_3.index()].buildings, vec![w1, w2]);
+        assert_eq!(walls(&content, &state, brem_1), 3);
+        assert_eq!(state.counties[brem_1.index()].buildings, vec![w1, w2, w3]);
     }
 }
