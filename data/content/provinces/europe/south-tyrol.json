@@ -15,6 +15,8 @@
       ],
       "pop": 11600,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Bolzano 4k (CC0)",
       "resources": [
         {
           "id": "wine",
@@ -40,6 +42,8 @@
       ],
       "pop": 26300,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann)",
       "resources": [
         {
           "id": "livestock",
@@ -77,6 +81,8 @@
       ],
       "pop": 7000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": [
         {
           "id": "livestock",
@@ -98,6 +104,8 @@
       ],
       "pop": 10100,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Bozner Tor (Q98608888) (+1 nearby)",
       "resources": [
         {
           "id": "fruit",

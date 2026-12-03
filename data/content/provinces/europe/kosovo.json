@@ -15,6 +15,8 @@
       ],
       "pop": 23800,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "resources": [
         {
           "id": "grain",
@@ -44,6 +46,8 @@
       ],
       "pop": 32900,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "resources": [
         {
           "id": "grain",
@@ -81,6 +85,8 @@
       ],
       "pop": 35300,
       "slots": 7,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Zvečan Fortress (Q2631834, built 1100)",
       "resources": [
         {
           "id": "silver",
@@ -114,6 +120,8 @@
       ],
       "pop": 38400,
       "slots": 7,
+      "walls": 1,
+      "wallsSource": "rule (Ottoman lands): major provincial administrative seat with retained medieval walls (Faroqhi)",
       "resources": [
         {
           "id": "grain",
@@ -147,6 +155,8 @@
       ],
       "pop": 37200,
       "slots": 6,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Fortress of Prizren (Q3078443, built 500); Buringh 1500: Prizrend 12k (CC0)",
       "resources": [
         {
           "id": "wine",

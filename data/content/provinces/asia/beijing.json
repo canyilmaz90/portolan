@@ -15,6 +15,8 @@
       ],
       "pop": 979200,
       "slots": 9,
+      "walls": 3,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Beijing city fortifications and Forbidden City: Ming brick walls (rebuilt 1406-39) and moated Imperial/Forbidden City citadel",
       "resources": [
         {
           "id": "grain",
@@ -64,6 +66,8 @@
       ],
       "pop": 217600,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "rule (Ming China): Ming walled county seat / xiancheng (Sen-dou Chang; Tracy)",
       "resources": [
         {
           "id": "livestock",
@@ -97,6 +101,8 @@
       ],
       "pop": 587500,
       "slots": 8,
+      "walls": 1,
+      "wallsSource": "rule (Ming China): Ming walled county seat / xiancheng (Sen-dou Chang; Tracy)",
       "port": [
         117.68,
         38.99

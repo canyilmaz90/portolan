@@ -15,6 +15,8 @@
       ],
       "pop": 16900,
       "slots": 3,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Zytglogge (Q246105, built 1220) (+2 nearby); Buringh 1500: Bern 3k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -36,6 +38,8 @@
       ],
       "pop": 39400,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): city gate (Q126709597)",
       "resources": [
         {
           "id": "livestock",
@@ -61,6 +65,8 @@
       ],
       "pop": 37600,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": [
         {
           "id": "livestock",
@@ -98,6 +104,8 @@
       ],
       "pop": 22500,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": [
         {
           "id": "fish",
@@ -119,6 +127,8 @@
       ],
       "pop": 28200,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": [
         {
           "id": "livestock",

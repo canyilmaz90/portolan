@@ -15,6 +15,8 @@
       ],
       "pop": 806800,
       "slots": 9,
+      "walls": 2,
+      "wallsSource": "rule (Ming China): Ming brick-walled prefectural or provincial seat (Sen-dou Chang; Tracy)",
       "resources": [
         {
           "id": "coal",
@@ -52,6 +54,8 @@
       ],
       "pop": 665700,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "rule (Ming China): Ming brick-walled prefectural or provincial seat (Sen-dou Chang; Tracy)",
       "resources": [
         {
           "id": "grain",
@@ -97,6 +101,8 @@
       ],
       "pop": 403400,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (Ming China): Ming walled county seat / xiancheng (Sen-dou Chang; Tracy)",
       "resources": [
         {
           "id": "wine",
@@ -126,6 +132,8 @@
       ],
       "pop": 151300,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "rule (Ming China): Ming walled county seat / xiancheng (Sen-dou Chang; Tracy)",
       "resources": [
         {
           "id": "livestock",
@@ -167,6 +175,8 @@
       ],
       "pop": 786600,
       "slots": 9,
+      "walls": 2,
+      "wallsSource": "rule (Ming China): Ming brick-walled prefectural or provincial seat (Sen-dou Chang; Tracy)",
       "resources": [
         {
           "id": "grain",
@@ -220,6 +230,8 @@
       ],
       "pop": 504200,
       "slots": 7,
+      "walls": 1,
+      "wallsSource": "rule (Ming China): Ming walled county seat / xiancheng (Sen-dou Chang; Tracy)",
       "resources": [
         {
           "id": "salt",

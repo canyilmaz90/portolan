@@ -15,6 +15,8 @@
       ],
       "pop": 89700,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Motril 3k (CC0)",
       "port": [
         -3.52,
         36.75
@@ -60,6 +62,8 @@
       ],
       "pop": 44500,
       "slots": 5,
+      "walls": 3,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Alhambra and Granada: Nasrid fortress-palace citadel (Alcazaba) and walled Albaicín and medina",
       "resources": [
         {
           "id": "silk",

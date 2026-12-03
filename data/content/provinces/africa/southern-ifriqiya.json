@@ -15,6 +15,8 @@
       ],
       "pop": 139800,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "rule (Maghreb): major walled medina and kasbah (Bennison; Raymond)",
       "port": [
         10.1,
         33.88
@@ -56,6 +58,8 @@
       ],
       "pop": 102500,
       "slots": 7,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): City walls of Gafsa (Q42764216)",
       "resources": [
         {
           "id": "fruit",
@@ -97,6 +101,8 @@
       ],
       "pop": 89200,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (Maghreb): walled medina or coastal port (Bennison; Raymond)",
       "resources": [
         {
           "id": "grain",
@@ -118,6 +124,8 @@
       ],
       "pop": 94400,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Ksar Ouled Brahim (Q73800530) (+8 nearby)",
       "port": [
         10.86,
         33.88
@@ -147,6 +155,8 @@
       ],
       "pop": 16000,
       "slots": 3,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Ksar Dghaghra (Ouled Abdallah) (Q73805417) (+13 nearby)",
       "resources": [
         {
           "id": "livestock",

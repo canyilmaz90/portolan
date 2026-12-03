@@ -15,6 +15,8 @@
       ],
       "pop": 33700,
       "slots": 3,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Portal de ses Taules (Q56293524) (+2 nearby)",
       "port": [
         1.44,
         38.91
@@ -40,6 +42,8 @@
       ],
       "pop": 56600,
       "slots": 5,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Arc de l'Almudaina (Q108418398) (+4 nearby); Buringh 1500: Palma 13k (CC0)",
       "port": [
         2.65,
         39.57
@@ -85,6 +89,8 @@
       ],
       "pop": 47000,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Mahón city walls (Q43142629) (+1 nearby); Buringh 1500: Mahon 6k (CC0)",
       "port": [
         4.27,
         39.89

@@ -15,6 +15,8 @@
       ],
       "pop": 52200,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Sengoku Japan): unwalled town in 1490 (mountain yamajiro castles rather than city walls; Turnbull)",
       "resources": [
         {
           "id": "horses",
@@ -48,6 +50,8 @@
       ],
       "pop": 130600,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Sengoku Japan): unwalled town in 1490 (mountain yamajiro castles rather than city walls; Turnbull)",
       "resources": [
         {
           "id": "rice",
@@ -69,6 +73,8 @@
       ],
       "pop": 130600,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "rule (Sengoku Japan): unwalled town in 1490 (mountain yamajiro castles rather than city walls; Turnbull)",
       "resources": [
         {
           "id": "rice",
@@ -90,6 +96,8 @@
       ],
       "pop": 204500,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "rule (Sengoku Japan): unwalled town in 1490 (mountain yamajiro castles rather than city walls; Turnbull)",
       "port": [
         130.6,
         32.51

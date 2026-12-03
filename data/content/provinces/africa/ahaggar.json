@@ -15,6 +15,8 @@
       ],
       "pop": 10900,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
       "resources": [
         {
           "id": "livestock",
@@ -62,6 +64,8 @@
       ],
       "pop": 7700,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
       "resources": [
         {
           "id": "petroleum",
@@ -99,6 +103,8 @@
       ],
       "pop": 21200,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
       "resources": [
         {
           "id": "salt",
@@ -120,6 +126,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
       "resources": []
     },
     {
@@ -132,6 +140,8 @@
       ],
       "pop": 19100,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
       "resources": [
         {
           "id": "fruit",

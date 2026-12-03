@@ -215,6 +215,7 @@ pub fn tiny() -> World {
                 port: None,
                 pop: 100_000,
                 slots: 3,
+                walls: 0,
                 resources: vec![(ResourceId(0), 2)],
                 landmarks: vec![],
                 people: None,

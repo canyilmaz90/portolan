@@ -15,6 +15,8 @@
       ],
       "pop": 38400,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Ceske Tesin 1k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -44,6 +46,8 @@
       ],
       "pop": 12000,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Defensive walls in Jelenia Góra (Q30055483); Buringh 1500: Jelenia Gora 2k (CC0)",
       "resources": [
         {
           "id": "timber",
@@ -65,6 +69,8 @@
       ],
       "pop": 19200,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Defensive walls in Będzin (Q11786723) (+1 nearby); Buringh 1500: Sosnowiec 1k (CC0)",
       "resources": [
         {
           "id": "coal",
@@ -90,6 +96,8 @@
       ],
       "pop": 52700,
       "slots": 6,
+      "walls": 2,
+      "wallsSource": "rule (HRE/Central Europe): major chartered or imperial city with stone walls (Isenmann); Buringh 1500: Glogow 9k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -115,6 +123,8 @@
       ],
       "pop": 19200,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Nysa 5k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -136,6 +146,8 @@
       ],
       "pop": 64700,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): city walls (Q30236736, built 1300); Buringh 1500: Opole 4k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -157,6 +169,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Defensive walls in Świdnica (Q11786747) (+1 nearby); Buringh 1500: Swidnik 2k (CC0)",
       "resources": []
     },
     {
@@ -169,6 +183,8 @@
       ],
       "pop": 79100,
       "slots": 6,
+      "walls": 2,
+      "wallsSource": "rule (HRE/Central Europe): major chartered or imperial city with stone walls (Isenmann); Buringh 1500: Wroclaw 25k (CC0)",
       "resources": [
         {
           "id": "grain",

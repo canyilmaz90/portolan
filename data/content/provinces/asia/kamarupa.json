@@ -15,6 +15,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (India): unwalled rural district",
       "resources": []
     },
     {
@@ -27,6 +29,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (India): unwalled rural district",
       "resources": []
     },
     {
@@ -39,6 +43,8 @@
       ],
       "pop": 105600,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (India): unwalled rural district",
       "resources": [
         {
           "id": "rice",
@@ -60,6 +66,8 @@
       ],
       "pop": 308000,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "rule (India): walled regional centre or fort town (Nossov)",
       "resources": [
         {
           "id": "rice",
@@ -85,6 +93,8 @@
       ],
       "pop": 440000,
       "slots": 6,
+      "walls": 2,
+      "wallsSource": "rule (India): fortified sultanate or kingdom capital (Nossov)",
       "resources": [
         {
           "id": "rice",
@@ -122,6 +132,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (India): unwalled rural district",
       "resources": []
     },
     {
@@ -134,6 +146,8 @@
       ],
       "pop": 158400,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "rule (India): walled regional centre or fort town (Nossov)",
       "resources": [
         {
           "id": "rice",
@@ -155,6 +169,8 @@
       ],
       "pop": 114400,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "rule (India): unwalled rural district",
       "resources": [
         {
           "id": "petroleum",
@@ -184,6 +200,8 @@
       ],
       "pop": 176000,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "rule (India): walled regional centre or fort town (Nossov)",
       "resources": [
         {
           "id": "rice",

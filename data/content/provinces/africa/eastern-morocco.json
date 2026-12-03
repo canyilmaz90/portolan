@@ -15,6 +15,8 @@
       ],
       "pop": 10800,
       "slots": 3,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Ksar of Ouled Slimane (Q63613106) (+4 nearby)",
       "resources": [
         {
           "id": "fruit",
@@ -36,6 +38,8 @@
       ],
       "pop": 26800,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "rule (Maghreb): walled medina or coastal port (Bennison; Raymond)",
       "port": [
         -2.93,
         35.17

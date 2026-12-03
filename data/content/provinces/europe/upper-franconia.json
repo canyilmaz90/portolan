@@ -15,6 +15,8 @@
       ],
       "pop": 34200,
       "slots": 4,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Cultural heritage D-4-6131-1028 in Bamberg (Q98217556) (+10 nearby); Buringh 1500: Bamberg 7k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -36,6 +38,8 @@
       ],
       "pop": 48800,
       "slots": 4,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Stadtmauer Bauergasse 4 in Kulmbach (Q98587707) (+9 nearby)",
       "resources": [
         {
           "id": "timber",
@@ -61,6 +65,8 @@
       ],
       "pop": 32700,
       "slots": 3,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Stadtmauer (Q98577574) (+10 nearby); Buringh 1500: Coburg 3k (CC0)",
       "resources": [
         {
           "id": "timber",
@@ -82,6 +88,8 @@
       ],
       "pop": 22900,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Stadtmauer (Q98575968) (+1 nearby)",
       "resources": [
         {
           "id": "flax",
@@ -103,6 +111,8 @@
       ],
       "pop": 25900,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Hof 2k (CC0)",
       "resources": [
         {
           "id": "flax",
@@ -124,6 +134,8 @@
       ],
       "pop": 25900,
       "slots": 3,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Stadttor Melchior-Otto-Platz 13 in Kronach (Q98583857) (+3 nearby)",
       "resources": [
         {
           "id": "timber",

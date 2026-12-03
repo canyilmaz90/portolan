@@ -15,6 +15,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Sub-Saharan Africa): unwalled towns or mobile royal camps in 1490 (Connah)",
       "resources": []
     },
     {
@@ -27,6 +29,8 @@
       ],
       "pop": 106200,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "rule (Sub-Saharan Africa): unwalled towns or mobile royal camps in 1490 (Connah)",
       "resources": [
         {
           "id": "timber",
@@ -72,6 +76,8 @@
       ],
       "pop": 140200,
       "slots": 8,
+      "walls": 1,
+      "wallsSource": "rule (Sub-Saharan Africa): walled birni/iya earthwork, Swahili stone town or Shona enclosure (Connah)",
       "port": [
         34.72,
         -20.165

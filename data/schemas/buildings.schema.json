@@ -139,7 +139,7 @@
           "$ref": "#/$defs/Scope"
         },
         "start": {
-          "description": "Which counties have it when the game starts: those of `pop` people or more that lead their nation or province\n(if `capital` says), and, for a producer, whose resource is at least `richness`. A county takes such buildings\nby `rank`, lowest first and one per rank, until half its slots are built (rounded up, always leaving one free).\nWalls go by `pop` or `capital`, either, and a county takes the strongest that fits.",
+          "description": "Which counties have it when the game starts: those of `pop` people or more that lead their nation or province\n(if `capital` says), and, for a producer, whose resource is at least `richness`. A county takes such buildings\nby `rank`, lowest first and one per rank, until half its slots are built (rounded up, always leaving one free).\nWalls do not use `start`: each county states its own 1490 `walls` level.",
           "anyOf": [
             {
               "$ref": "#/$defs/Start"

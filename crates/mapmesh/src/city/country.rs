@@ -2674,7 +2674,7 @@ mod tests {
         let g = ground(&l);
         let scene = scene();
         let heart = ANCHOR;
-        let mut taken = Taken::new(heart, reach);
+        let mut taken = Taken::fine(heart, reach, 0.02);
         taken.claim(&ngon(heart, 1.15, 24, 0.0));
         for h in &scene.houses {
             let c = middle(h);
@@ -3106,7 +3106,7 @@ mod tests {
                     rank: VICINALE,
                 });
             }
-            let mut taken = Taken::new(heart, reach);
+            let mut taken = Taken::fine(heart, reach, 0.02);
             taken.claim(&ngon(heart, r + 0.1, 32, 0.0));
             let belt = 2.0 + 0.3 * walled;
             let farmed = move |p: P2| {
@@ -3163,6 +3163,9 @@ mod tests {
                 style: LOMBARD,
                 special: 0,
                 haven: 0,
+                is_town: false,
+                circle: 0.0,
+                evidence: 0,
             };
             let started = std::time::Instant::now();
             let built = city(&g, &site);

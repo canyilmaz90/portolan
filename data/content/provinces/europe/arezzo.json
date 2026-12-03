@@ -15,6 +15,8 @@
       ],
       "pop": 97500,
       "slots": 6,
+      "walls": 2,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Mura di Arezzo: Tarlati communal stone walls of 1319-28 (prior to Cosimo I's 1538 fortress)",
       "resources": [
         {
           "id": "grain",
@@ -44,6 +46,8 @@
       ],
       "pop": 25600,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Anghiari (at county seat) and Poppi: Florentine frontier terra murata stone walls",
       "resources": [
         {
           "id": "timber",

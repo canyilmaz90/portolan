@@ -15,6 +15,8 @@
       ],
       "pop": 88700,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Morlaix City Walls (Q22962463); Buringh 1500: Morlaix 5k (CC0)",
       "port": [
         -3.83,
         48.58
@@ -48,6 +50,8 @@
       ],
       "pop": 47100,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy)",
       "port": [
         -3.37,
         47.75
@@ -81,6 +85,8 @@
       ],
       "pop": 94200,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Remparts de Quimper (Q3424622)",
       "port": [
         -4.33,
         48.09
@@ -110,6 +116,8 @@
       ],
       "pop": 94200,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: St Brieuc 3k (CC0)",
       "port": [
         -2.76,
         48.51
@@ -139,6 +147,8 @@
       ],
       "pop": 125900,
       "slots": 7,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy)",
       "port": [
         -3.46,
         48.73
@@ -176,6 +186,8 @@
       ],
       "pop": 130300,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Saint-Jean Gate (Q98438111) (+4 nearby); Buringh 1500: Vannes 5k (CC0)",
       "port": [
         -2.76,
         47.66

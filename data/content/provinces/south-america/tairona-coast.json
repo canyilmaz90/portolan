@@ -15,6 +15,8 @@
       ],
       "pop": 197500,
       "slots": 10,
+      "walls": 0,
+      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
       "port": [
         -75.51,
         10.4
@@ -56,6 +58,8 @@
       ],
       "pop": 118500,
       "slots": 9,
+      "walls": 0,
+      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
       "resources": [
         {
           "id": "fish",
@@ -97,6 +101,8 @@
       ],
       "pop": 166000,
       "slots": 9,
+      "walls": 0,
+      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
       "port": [
         -76.13,
         9.24
@@ -154,6 +160,8 @@
       ],
       "pop": 72800,
       "slots": 9,
+      "walls": 0,
+      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
       "port": [
         -72.91,
         11.54
@@ -191,6 +199,8 @@
       ],
       "pop": 128000,
       "slots": 9,
+      "walls": 0,
+      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
       "resources": [
         {
           "id": "petroleum",

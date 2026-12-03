@@ -15,6 +15,8 @@
       ],
       "pop": 101300,
       "slots": 6,
+      "walls": 2,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Mura di Benevento: Lombard-papal stone circuit and Rocca dei Rettori (1321)",
       "resources": [
         {
           "id": "grain",
@@ -40,6 +42,8 @@
       ],
       "pop": 144000,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Casertavecchia: medieval walled hill seat prior to the 18th-century lowland palace",
       "resources": [
         {
           "id": "grain",
@@ -61,6 +65,8 @@
       ],
       "pop": 22400,
       "slots": 3,
+      "walls": 2,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Gaeta: Aragonese maritime fortress promontory with stone walls and castle",
       "port": [
         13.57,
         41.21
@@ -86,6 +92,8 @@
       ],
       "pop": 123000,
       "slots": 6,
+      "walls": 3,
+      "wallsSource": "towns-1490.json (P-58): Aragonese walls (expanded 1484) and Castel Nuovo (1279-82, rebuilt by Alfonso of Aragon from 1443)",
       "port": [
         14.25,
         40.85
@@ -127,6 +135,8 @@
       ],
       "pop": 44900,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Sora: medieval walled town beneath Rocca Sorella",
       "resources": [
         {
           "id": "grain",

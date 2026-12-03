@@ -15,6 +15,8 @@
       ],
       "pop": 11600,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "data/places/REVIEW.md and it.wikipedia (CC BY-SA 4.0), Grado (county seat): fortified Venetian lagoon castrum",
       "port": [
         13.39,
         45.68
@@ -40,6 +42,8 @@
       ],
       "pop": 11600,
       "slots": 3,
+      "walls": 2,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Trieste: Habsburg medieval walls and Castello di San Giusto (begun 1470)",
       "port": [
         13.77,
         45.65

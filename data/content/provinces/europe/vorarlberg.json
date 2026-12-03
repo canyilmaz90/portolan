@@ -15,6 +15,8 @@
       ],
       "pop": 31900,
       "slots": 5,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Churer Tor, Feldkirch (Q37952266) (+2 nearby)",
       "resources": [
         {
           "id": "livestock",
@@ -40,6 +42,8 @@
       ],
       "pop": 43200,
       "slots": 6,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Ehemaliges Stadttor und Wohnhaus in der Oberstadt (Bregenz) (Q27847787) (+4 nearby)",
       "resources": [
         {
           "id": "livestock",

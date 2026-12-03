@@ -15,6 +15,8 @@
       ],
       "pop": 14000,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "port": [
         21.705,
         36.825
@@ -48,6 +50,8 @@
       ],
       "pop": 10900,
       "slots": 3,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): West Wall of Lower town (Q125537160) (+3 nearby)",
       "port": [
         23.05,
         36.69
@@ -73,6 +77,8 @@
       ],
       "pop": 22500,
       "slots": 5,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Lower Acropolis of Tiryns (Q38279681) (+4 nearby); Buringh 1500: Argos 3k (CC0)",
       "port": [
         22.8,
         37.57

@@ -32,7 +32,8 @@ pub struct Flat {
 }
 
 /// The level ground of what `city` built on `ground` (its geometry on the map, as `city` gives it), if anything.
-pub fn flat(ground: &Ground, city: &City) -> Option<Flat> {
+/// (`open`: a small open town, levelled under its houses only: no pad of its own ground standing out of the land.)
+pub fn flat(ground: &Ground, city: &City, small: bool, open: bool) -> Option<Flat> {
     let cell = 1.0 / FLAT_PER_PX;
     // What was built: all that stands, and the town's own ground but its fields and roads.
     let mut triangles: Vec<[[f32; 2]; 3]> = Vec::new();
@@ -47,11 +48,17 @@ pub fn flat(ground: &Ground, city: &City) -> Option<Flat> {
         }
     };
     take(&city.standing, &|_| true);
+    // A small town's houses are its runs (`far`); a seat's houses stand on its own ground already, as approved.
+    if small {
+        take(&city.far, &|_| true);
+    }
     let own = |v: usize| {
         let made_of = city.ground.colors[v][3];
         (made_of - PLOT).abs() > 0.01 && (made_of - ROAD).abs() > 0.01 && (made_of - CANAL).abs() > 0.01
     };
-    take(&city.ground, &own);
+    if !open {
+        take(&city.ground, &own);
+    }
     if triangles.is_empty() {
         return None;
     }
