@@ -15,6 +15,8 @@
       ],
       "pop": 25200,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Ramparts of Dorat (Q3424640); Buringh 1500: Thiers 2k (CC0)",
       "resources": [
         {
           "id": "timber",
@@ -36,6 +38,8 @@
       ],
       "pop": 63500,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Aurillac 3k (CC0)",
       "resources": [
         {
           "id": "livestock",
@@ -57,6 +61,8 @@
       ],
       "pop": 133600,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Clermont-Ferrand 3k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -102,6 +108,8 @@
       ],
       "pop": 45900,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Porte fortifiée de Montpeyroux (Q15953131); Buringh 1500: Issoire 3k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -131,6 +139,8 @@
       ],
       "pop": 41600,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): porte des Tuiles (Q22936020); Buringh 1500: St Flour 4k (CC0)",
       "resources": [
         {
           "id": "livestock",
@@ -156,6 +166,8 @@
       ],
       "pop": 120400,
       "slots": 8,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Le Puy 5k (CC0)",
       "resources": [
         {
           "id": "livestock",

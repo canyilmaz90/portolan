@@ -15,6 +15,8 @@
       ],
       "pop": 300,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy)",
       "port": [
         -28.635,
         38.525
@@ -36,6 +38,8 @@
       ],
       "pop": 100,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Palácio de São Lourenço (Q3510219, built 1490)",
       "port": [
         -16.91,
         32.65

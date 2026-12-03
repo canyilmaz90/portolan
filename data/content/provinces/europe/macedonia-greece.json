@@ -15,6 +15,8 @@
       ],
       "pop": 11000,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "port": [
         23.88,
         40.39
@@ -56,6 +58,8 @@
       ],
       "pop": 21900,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "resources": [
         {
           "id": "fish",
@@ -85,6 +89,8 @@
       ],
       "pop": 23800,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "resources": [
         {
           "id": "fish",
@@ -118,6 +124,8 @@
       ],
       "pop": 7900,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "resources": [
         {
           "id": "grain",
@@ -151,6 +159,8 @@
       ],
       "pop": 28700,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "resources": [
         {
           "id": "grain",
@@ -188,6 +198,8 @@
       ],
       "pop": 18200,
       "slots": 4,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Acropolis of Serres (Q20500280, built 900); Buringh 1500: Serrai 15k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -209,6 +221,8 @@
       ],
       "pop": 91200,
       "slots": 6,
+      "walls": 3,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Walls of Thessaloniki and Heptapyrgion: Byzantine stone circuit and Acropolis/Heptapyrgion citadel",
       "port": [
         22.94,
         40.64
@@ -234,6 +248,8 @@
       ],
       "pop": 34000,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "resources": [
         {
           "id": "fruit",

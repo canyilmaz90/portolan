@@ -15,6 +15,8 @@
       ],
       "pop": 352000,
       "slots": 5,
+      "walls": 3,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Vijayanagara (Hampi): seven concentric granite fortification walls enclosing the imperial capital",
       "resources": [
         {
           "id": "iron",
@@ -48,6 +50,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (India): unwalled rural district",
       "resources": []
     },
     {
@@ -60,6 +64,8 @@
       ],
       "pop": 158400,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Dharwad Fort (Q115468802, built 1403)",
       "resources": [
         {
           "id": "grain",
@@ -81,6 +87,8 @@
       ],
       "pop": 220000,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "rule (India): walled regional centre or fort town (Nossov)",
       "resources": [
         {
           "id": "cotton",
@@ -102,6 +110,8 @@
       ],
       "pop": 220000,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "rule (India): walled regional centre or fort town (Nossov)",
       "resources": [
         {
           "id": "grain",
@@ -123,6 +133,8 @@
       ],
       "pop": 158400,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "rule (India): walled regional centre or fort town (Nossov)",
       "resources": [
         {
           "id": "rice",

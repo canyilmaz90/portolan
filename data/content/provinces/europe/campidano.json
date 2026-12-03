@@ -15,6 +15,8 @@
       ],
       "pop": 54200,
       "slots": 6,
+      "walls": 2,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Castello (Cagliari): Pisan stone walls, Torre dell'Elefante (1307) and Torre di San Pancrazio (1305)",
       "port": [
         9.11,
         39.22
@@ -60,6 +62,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Sanluri (at county seat): Aragonese fortified town and castle (1355)",
       "resources": []
     },
     {
@@ -72,6 +76,8 @@
       ],
       "pop": 17000,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Ogliastra: sparse pastoral Sardinian region with unwalled villages in 1490",
       "port": [
         9.65,
         39.93
@@ -101,6 +107,8 @@
       ],
       "pop": 59600,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Mura di Oristano: Mariano II's stone walls and Torre di Mariano II (1290)",
       "port": [
         8.44,
         39.88
@@ -134,6 +142,8 @@
       ],
       "pop": 22500,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "data/places/REVIEW.md and it.wikipedia (CC BY-SA 4.0), Iglesias (county seat): Pisan-Aragonese walled mining town (walls 13th-14th c.)",
       "port": [
         8.41,
         39.07

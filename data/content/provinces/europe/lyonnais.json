@@ -15,6 +15,8 @@
       ],
       "pop": 26300,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Gate of Anse (Q89602593); Buringh 1500: Villefranche sur Saone 2k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -40,6 +42,8 @@
       ],
       "pop": 37200,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): city walls (Q139829931); Buringh 1500: Montbrison 3k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -69,6 +73,8 @@
       ],
       "pop": 261800,
       "slots": 9,
+      "walls": 2,
+      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Lyon 35k (CC0)",
       "resources": [
         {
           "id": "wine",
@@ -106,6 +112,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Roanne 3k (CC0)",
       "resources": []
     }
   ]

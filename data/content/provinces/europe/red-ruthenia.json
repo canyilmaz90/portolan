@@ -15,6 +15,8 @@
       ],
       "pop": 21900,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
       "resources": [
         {
           "id": "grain",
@@ -36,6 +38,8 @@
       ],
       "pop": 34000,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
       "resources": [
         {
           "id": "grain",
@@ -61,6 +65,8 @@
       ],
       "pop": 36500,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts",
       "resources": [
         {
           "id": "salt",
@@ -98,6 +104,8 @@
       ],
       "pop": 24300,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
       "resources": [
         {
           "id": "salt",
@@ -123,6 +131,8 @@
       ],
       "pop": 21900,
       "slots": 4,
+      "walls": 2,
+      "wallsSource": "rule (Eastern Europe): major royal or regional walled city; Buringh 1500: Lvov 15k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -144,6 +154,8 @@
       ],
       "pop": 58300,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts",
       "resources": [
         {
           "id": "salt",
@@ -173,6 +185,8 @@
       ],
       "pop": 14600,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts; Buringh 1500: Ternopol 2k (CC0)",
       "resources": [
         {
           "id": "grain",

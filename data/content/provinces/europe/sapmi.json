@@ -15,6 +15,8 @@
       ],
       "pop": 3100,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
       "resources": [
         {
           "id": "fish",
@@ -44,6 +46,8 @@
       ],
       "pop": 4300,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
       "resources": [
         {
           "id": "furs",
@@ -73,6 +77,8 @@
       ],
       "pop": 4200,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
       "resources": [
         {
           "id": "iron",
@@ -114,6 +120,8 @@
       ],
       "pop": 1300,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
       "resources": [
         {
           "id": "furs",
@@ -139,6 +147,8 @@
       ],
       "pop": 3600,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
       "resources": [
         {
           "id": "furs",

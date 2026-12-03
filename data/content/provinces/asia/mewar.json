@@ -15,6 +15,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (India): unwalled rural district",
       "resources": [],
       "landmarks": [
         {
@@ -39,6 +41,8 @@
       ],
       "pop": 264000,
       "slots": 4,
+      "walls": 3,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Chittor Fort: massive Mewar Rajput hilltop fortress (280 ha) fortified by Rana Kumbha (1433-68)",
       "resources": [
         {
           "id": "stone",
@@ -60,6 +64,8 @@
       ],
       "pop": 501600,
       "slots": 7,
+      "walls": 1,
+      "wallsSource": "rule (India): walled regional centre or fort town (Nossov)",
       "resources": [
         {
           "id": "silver",
@@ -101,6 +107,8 @@
       ],
       "pop": 132000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (India): unwalled rural district",
       "resources": [
         {
           "id": "grain",

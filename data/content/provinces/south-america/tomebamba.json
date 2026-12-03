@@ -15,6 +15,8 @@
       ],
       "pop": 166000,
       "slots": 8,
+      "walls": 0,
+      "wallsSource": "rule (Americas): unwalled Mesoamerican, Andean or indigenous settlement in 1490 (Hassig; D'Altroy)",
       "resources": [
         {
           "id": "maize",
@@ -48,6 +50,8 @@
       ],
       "pop": 39500,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "rule (Americas): unwalled Mesoamerican, Andean or indigenous settlement in 1490 (Hassig; D'Altroy)",
       "resources": [
         {
           "id": "maize",
@@ -69,6 +73,8 @@
       ],
       "pop": 29900,
       "slots": 8,
+      "walls": 0,
+      "wallsSource": "rule (Americas): unwalled Mesoamerican, Andean or indigenous settlement in 1490 (Hassig; D'Altroy)",
       "resources": [
         {
           "id": "gold",

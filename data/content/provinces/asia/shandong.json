@@ -15,6 +15,8 @@
       ],
       "pop": 435200,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (Ming China): Ming walled county seat / xiancheng (Sen-dou Chang; Tracy)",
       "port": [
         118.9,
         37.55
@@ -48,6 +50,8 @@
       ],
       "pop": 1087900,
       "slots": 9,
+      "walls": 2,
+      "wallsSource": "rule (Ming China): Ming brick-walled prefectural or provincial seat (Sen-dou Chang; Tracy)",
       "resources": [
         {
           "id": "grain",
@@ -85,6 +89,8 @@
       ],
       "pop": 1109700,
       "slots": 9,
+      "walls": 2,
+      "wallsSource": "rule (Ming China): Ming brick-walled prefectural or provincial seat (Sen-dou Chang; Tracy)",
       "resources": [
         {
           "id": "grain",
@@ -138,6 +144,8 @@
       ],
       "pop": 935700,
       "slots": 8,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Qufu City Wall (Q17025540)",
       "resources": [
         {
           "id": "grain",
@@ -179,6 +187,8 @@
       ],
       "pop": 761600,
       "slots": 8,
+      "walls": 2,
+      "wallsSource": "rule (Ming China): Ming brick-walled prefectural or provincial seat (Sen-dou Chang; Tracy)",
       "port": [
         119.53,
         35.42
@@ -228,6 +238,8 @@
       ],
       "pop": 557000,
       "slots": 7,
+      "walls": 1,
+      "wallsSource": "rule (Ming China): Ming walled county seat / xiancheng (Sen-dou Chang; Tracy)",
       "port": [
         120.1,
         36.28
@@ -265,6 +277,8 @@
       ],
       "pop": 870400,
       "slots": 8,
+      "walls": 2,
+      "wallsSource": "rule (Ming China): Ming brick-walled prefectural or provincial seat (Sen-dou Chang; Tracy)",
       "port": [
         119.93,
         37.18
@@ -302,6 +316,8 @@
       ],
       "pop": 522300,
       "slots": 7,
+      "walls": 1,
+      "wallsSource": "rule (Ming China): Ming walled county seat / xiancheng (Sen-dou Chang; Tracy)",
       "port": [
         120.76,
         37.81
@@ -351,6 +367,8 @@
       ],
       "pop": 304600,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "rule (Ming China): Ming walled county seat / xiancheng (Sen-dou Chang; Tracy)",
       "resources": [
         {
           "id": "grain",

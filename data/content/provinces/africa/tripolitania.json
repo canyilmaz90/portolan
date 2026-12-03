@@ -15,6 +15,8 @@
       ],
       "pop": 65000,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "rule (Maghreb): walled medina or coastal port (Bennison; Raymond)",
       "port": [
         15.09,
         32.38
@@ -44,6 +46,8 @@
       ],
       "pop": 35600,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "rule (Maghreb): walled medina or coastal port (Bennison; Raymond)",
       "port": [
         16.59,
         31.21
@@ -77,6 +81,8 @@
       ],
       "pop": 139700,
       "slots": 8,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Bab al Hurriya (Q140368097) (+3 nearby)",
       "port": [
         14.26,
         32.65
@@ -118,6 +124,8 @@
       ],
       "pop": 59300,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (Maghreb): walled medina or coastal port (Bennison; Raymond)",
       "port": [
         12.48,
         32.8

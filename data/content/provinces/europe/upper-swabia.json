@@ -15,6 +15,8 @@
       ],
       "pop": 75100,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): city walls (Q134570971)",
       "resources": [
         {
           "id": "flax",
@@ -40,6 +42,8 @@
       ],
       "pop": 199100,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Rheintor (Q104035609) (+3 nearby); Buringh 1500: Konstanz 1k (CC0)",
       "resources": [
         {
           "id": "fish",
@@ -77,6 +81,8 @@
       ],
       "pop": 48800,
       "slots": 3,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): city walls of Ravensburg (Q34341050) (+1 nearby); Buringh 1500: Ravensburg 5k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -98,6 +104,8 @@
       ],
       "pop": 28200,
       "slots": 3,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Schwabentor (Q1396832) (+2 nearby); Buringh 1500: Schaffhausen 4k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -119,6 +127,8 @@
       ],
       "pop": 82600,
       "slots": 4,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Free Imperial City of Ulm (Q5499881, built 1181) (+3 nearby); Buringh 1500: Ulm 16k (CC0)",
       "resources": [
         {
           "id": "grain",

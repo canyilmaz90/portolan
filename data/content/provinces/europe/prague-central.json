@@ -15,6 +15,8 @@
       ],
       "pop": 18800,
       "slots": 3,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): city walls (Q30127720) (+2 nearby)",
       "resources": [
         {
           "id": "timber",
@@ -36,6 +38,8 @@
       ],
       "pop": 86400,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): City walls of Kolín (Q37424986); Buringh 1500: Kolin 2k (CC0)",
       "resources": [
         {
           "id": "silver",
@@ -61,6 +65,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): City walls of Mladá Boleslav (Q37821249) (+1 nearby)",
       "resources": []
     },
     {
@@ -73,6 +79,8 @@
       ],
       "pop": 187900,
       "slots": 7,
+      "walls": 3,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Prague Castle, Vyšehrad and Hunger Wall: royal citadel, Vyšehrad fortress and Charles IV's New Town walls",
       "resources": [
         {
           "id": "grain",
@@ -114,6 +122,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": []
     }
   ]

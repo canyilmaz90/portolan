@@ -15,6 +15,8 @@
       ],
       "pop": 25400,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "rule (Persia/Central Asia): walled mudbrick or stone town (Tracy; McChesney)",
       "resources": [
         {
           "id": "grain",
@@ -40,6 +42,8 @@
       ],
       "pop": 22100,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Persia/Central Asia): sparse desert or high mountain district without town walls",
       "resources": [
         {
           "id": "grain",
@@ -61,6 +65,8 @@
       ],
       "pop": 38600,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "rule (Persia/Central Asia): walled mudbrick or stone town (Tracy; McChesney)",
       "resources": [
         {
           "id": "grain",
@@ -86,6 +92,8 @@
       ],
       "pop": 27600,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "rule (Persia/Central Asia): walled mudbrick or stone town (Tracy; McChesney)",
       "resources": [
         {
           "id": "grain",
@@ -107,6 +115,8 @@
       ],
       "pop": 16600,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Pir-e Shabib Gate (Q5888712)",
       "resources": [
         {
           "id": "fruit",
@@ -128,6 +138,8 @@
       ],
       "pop": 22100,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Persia/Central Asia): sparse desert or high mountain district without town walls",
       "resources": [
         {
           "id": "fruit",
@@ -149,6 +161,8 @@
       ],
       "pop": 6600,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Persia/Central Asia): sparse desert or high mountain district without town walls",
       "resources": [
         {
           "id": "fruit",
@@ -170,6 +184,8 @@
       ],
       "pop": 24200,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "rule (Persia/Central Asia): sparse desert or high mountain district without town walls",
       "resources": [
         {
           "id": "livestock",
@@ -195,6 +211,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Persia/Central Asia): sparse desert or high mountain district without town walls",
       "resources": []
     },
     {
@@ -207,6 +225,8 @@
       ],
       "pop": 28700,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (Persia/Central Asia): walled mudbrick or stone town (Tracy; McChesney)",
       "resources": [
         {
           "id": "grain",
@@ -268,6 +288,8 @@
       ],
       "pop": 8800,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Persia/Central Asia): sparse desert or high mountain district without town walls",
       "resources": [
         {
           "id": "silver",
@@ -289,6 +311,8 @@
       ],
       "pop": 66300,
       "slots": 5,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Shiraz: Buyid-Muzaffarid-Timurid walled city",
       "resources": [
         {
           "id": "grain",

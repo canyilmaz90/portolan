@@ -15,6 +15,8 @@
       ],
       "pop": 21300,
       "slots": 4,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Castle of Chios: Genoese Maona stone fortress and walled port",
       "port": [
         26.14,
         38.37

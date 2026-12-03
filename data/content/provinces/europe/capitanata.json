@@ -15,6 +15,8 @@
       ],
       "pop": 56500,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Lucera and Troia (Monti Dauni): medieval walled hilltop towns",
       "resources": [
         {
           "id": "grain",
@@ -36,6 +38,8 @@
       ],
       "pop": 56500,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Foggia: medieval royal market town with circuit walls and gates",
       "resources": [
         {
           "id": "grain",
@@ -61,6 +65,8 @@
       ],
       "pop": 76700,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Manfredonia and Monte Sant'Angelo: Manfred's walled town (1256) and castle",
       "port": [
         15.89,
         41.6

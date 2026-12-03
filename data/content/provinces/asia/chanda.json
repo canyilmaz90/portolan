@@ -15,6 +15,8 @@
       ],
       "pop": 440000,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "rule (India): fortified sultanate or kingdom capital (Nossov)",
       "resources": [
         {
           "id": "timber",
@@ -48,6 +50,8 @@
       ],
       "pop": 176000,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "rule (India): walled regional centre or fort town (Nossov)",
       "resources": [
         {
           "id": "coal",
@@ -69,6 +73,8 @@
       ],
       "pop": 396000,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Jumma Gate (Q98969560)",
       "resources": [
         {
           "id": "cotton",
@@ -98,6 +104,8 @@
       ],
       "pop": 193600,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "rule (India): walled regional centre or fort town (Nossov)",
       "resources": [
         {
           "id": "timber",

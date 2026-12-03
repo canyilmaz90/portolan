@@ -15,6 +15,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Arabia): open desert or pastoral tribal district",
       "resources": []
     },
     {
@@ -27,6 +29,8 @@
       ],
       "pop": 4400,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "rule (Arabia): open desert or pastoral tribal district",
       "port": [
         35.7,
         27.35
@@ -52,6 +56,8 @@
       ],
       "pop": 18700,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "rule (Arabia): open desert or pastoral tribal district",
       "port": [
         39.17,
         21.54
@@ -85,6 +91,8 @@
       ],
       "pop": 30800,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "rule (Arabia): open desert or pastoral tribal district",
       "port": [
         42.55,
         16.89
@@ -130,6 +138,8 @@
       ],
       "pop": 44200,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (Arabia): walled Yemeni highland, Hejazi or coastal trade town",
       "resources": [
         {
           "id": "livestock",
@@ -173,6 +183,8 @@
       ],
       "pop": 41900,
       "slots": 8,
+      "walls": 0,
+      "wallsSource": "rule (Arabia): open desert or pastoral tribal district",
       "resources": [
         {
           "id": "gold",
@@ -218,6 +230,8 @@
       ],
       "pop": 4400,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Arabia): open desert or pastoral tribal district",
       "resources": [
         {
           "id": "fruit",
@@ -239,6 +253,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Arabia): open desert or pastoral tribal district",
       "resources": []
     },
     {
@@ -251,6 +267,8 @@
       ],
       "pop": 3300,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Arabia): open desert or pastoral tribal district",
       "resources": [
         {
           "id": "fruit",
@@ -284,6 +302,8 @@
       ],
       "pop": 18700,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "rule (Arabia): open desert or pastoral tribal district",
       "port": [
         40.27,
         20.15
@@ -325,6 +345,8 @@
       ],
       "pop": 11000,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "rule (Arabia): open desert or pastoral tribal district",
       "port": [
         38.06,
         24.09

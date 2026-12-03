@@ -15,6 +15,8 @@
       ],
       "pop": 139400,
       "slots": 11,
+      "walls": 1,
+      "wallsSource": "rule (Maritime Southeast Asia): palisaded or brick-walled royal kraton port (Reid)",
       "port": [
         119.41,
         -5.15

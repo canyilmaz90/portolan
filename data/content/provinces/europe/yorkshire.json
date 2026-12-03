@@ -15,6 +15,8 @@
       ],
       "pop": 52600,
       "slots": 9,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Beverley town walls (Q4899449); Buringh 1500: Beverley 2k (CC0)",
       "port": [
         -0.19,
         54.08
@@ -44,6 +46,8 @@
       ],
       "pop": 60400,
       "slots": 10,
+      "walls": 1,
+      "wallsSource": "rule (Britain): chartered royal borough with town walls (Creighton & Higham)",
       "port": [
         -0.61,
         54.49
@@ -85,6 +89,8 @@
       ],
       "pop": 42500,
       "slots": 8,
+      "walls": 1,
+      "wallsSource": "rule (Britain): chartered royal borough with town walls (Creighton & Higham); Buringh 1500: Rotherham 3k (CC0)",
       "resources": [
         {
           "id": "iron",
@@ -114,6 +120,8 @@
       ],
       "pop": 53800,
       "slots": 9,
+      "walls": 1,
+      "wallsSource": "rule (Britain): chartered royal borough with town walls (Creighton & Higham); Buringh 1500: Leeds 3k (CC0)",
       "resources": [
         {
           "id": "wool",
@@ -147,6 +155,8 @@
       ],
       "pop": 22200,
       "slots": 6,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): City Walls, gates, posterns (not including the section from Bootham Bar to Monk Bar, N of the Minster, now part of National Monument No 13280), moats, mounds, Bayle (or Baile) Hill, St Leonard's Hospital and Merchant Taylor's Hall, Aldwark (Q17643780) (+7 nearby); Buringh 1500: York 7k (CC0)",
       "resources": [
         {
           "id": "grain",

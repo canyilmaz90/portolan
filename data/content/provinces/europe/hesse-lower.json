@@ -15,6 +15,8 @@
       ],
       "pop": 142300,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Bad Hersfeld 2k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -40,6 +42,8 @@
       ],
       "pop": 142400,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Fulda Town Wall (Q126910062) (+1 nearby); Buringh 1500: Fulda 4k (CC0)",
       "resources": [
         {
           "id": "timber",
@@ -61,6 +65,8 @@
       ],
       "pop": 81900,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Kassel 4k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -82,6 +88,8 @@
       ],
       "pop": 17700,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": [
         {
           "id": "iron",
@@ -103,6 +111,8 @@
       ],
       "pop": 107100,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Felsberg city wall (Q126485352)",
       "resources": [
         {
           "id": "grain",

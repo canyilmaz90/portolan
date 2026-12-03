@@ -15,6 +15,8 @@
       ],
       "pop": 64100,
       "slots": 11,
+      "walls": 0,
+      "wallsSource": "rule (Americas): unwalled Mesoamerican, Andean or indigenous settlement in 1490 (Hassig; D'Altroy)",
       "resources": [
         {
           "id": "livestock",
@@ -76,6 +78,8 @@
       ],
       "pop": 98000,
       "slots": 12,
+      "walls": 0,
+      "wallsSource": "rule (Americas): unwalled Mesoamerican, Andean or indigenous settlement in 1490 (Hassig; D'Altroy)",
       "resources": [
         {
           "id": "livestock",

@@ -15,6 +15,8 @@
       ],
       "pop": 58100,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Meaux 3k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -36,6 +38,8 @@
       ],
       "pop": 130300,
       "slots": 8,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Provins (Q28827968) (+1 nearby); Buringh 1500: Provins 10k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -69,6 +73,8 @@
       ],
       "pop": 171900,
       "slots": 7,
+      "walls": 3,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Wall of Charles V, Bastille and Louvre: Charles V stone ramparts (1356-83), Bastille (1370-83) and Louvre fortress",
       "resources": [
         {
           "id": "timber",
@@ -128,6 +134,8 @@
       ],
       "pop": 98500,
       "slots": 7,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy)",
       "resources": [
         {
           "id": "timber",

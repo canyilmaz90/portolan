@@ -15,6 +15,8 @@
       ],
       "pop": 8800,
       "slots": 9,
+      "walls": 0,
+      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
       "resources": [
         {
           "id": "fish",
@@ -64,6 +66,8 @@
       ],
       "pop": 7700,
       "slots": 8,
+      "walls": 0,
+      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
       "port": [
         -133.04,
         69.45
@@ -101,6 +105,8 @@
       ],
       "pop": 13700,
       "slots": 9,
+      "walls": 0,
+      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
       "resources": [
         {
           "id": "fish",

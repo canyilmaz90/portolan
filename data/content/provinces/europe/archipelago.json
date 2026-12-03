@@ -15,6 +15,8 @@
       ],
       "pop": 20100,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Castle of Naxos: fortified hilltop Kastro of the Duchy of the Archipelago (founded 1207)",
       "port": [
         25.385,
         37.1

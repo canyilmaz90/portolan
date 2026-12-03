@@ -15,6 +15,8 @@
       ],
       "pop": 248100,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "rule (Sengoku Japan): unwalled town in 1490 (mountain yamajiro castles rather than city walls; Turnbull)",
       "port": [
         134.56,
         34.07
@@ -52,6 +54,8 @@
       ],
       "pop": 43500,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Sengoku Japan): unwalled town in 1490 (mountain yamajiro castles rather than city walls; Turnbull)",
       "port": [
         132.93,
         32.99
@@ -77,6 +81,8 @@
       ],
       "pop": 65300,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Sengoku Japan): unwalled town in 1490 (mountain yamajiro castles rather than city walls; Turnbull)",
       "port": [
         132.56,
         33.22
@@ -102,6 +108,8 @@
       ],
       "pop": 239300,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "rule (Sengoku Japan): unwalled town in 1490 (mountain yamajiro castles rather than city walls; Turnbull)",
       "port": [
         134.05,
         34.34
@@ -127,6 +135,8 @@
       ],
       "pop": 195800,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "rule (Sengoku Japan): unwalled town in 1490 (mountain yamajiro castles rather than city walls; Turnbull)",
       "port": [
         133.55,
         33.52
@@ -156,6 +166,8 @@
       ],
       "pop": 304600,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "rule (Sengoku Japan): unwalled town in 1490 (mountain yamajiro castles rather than city walls; Turnbull)",
       "port": [
         132.77,
         33.84
