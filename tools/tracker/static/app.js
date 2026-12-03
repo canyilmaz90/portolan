@@ -27,8 +27,12 @@ function h(tag, props, ...kids) {
 }
 const $ = (s) => document.querySelector(s);
 // ---------- image viewer ----------
-// A click on any thumbnail opens every image of the task in a viewer over the page, in the order the
-// task shows them: arrows, the keys or a swipe move between them; Esc, the cross or the backdrop close it.
+// A click on any thumbnail opens every image of the task full screen, in the order the task shows them.
+// - Moving: the arrows, the keys or a sideways swipe.
+// - Closing: a swipe down, Esc, the cross or a tap beside the image. A tap on the image hides or shows
+//   the controls.
+// - Browsers that can't put a page element full screen (Safari on the iPhone) get the viewer over the
+//   whole window instead.
 // A ctrl-, shift- or middle-click still opens the image in a new tab.
 let viewer = null;
 function openViewer(ev) {
@@ -39,15 +43,16 @@ function openViewer(ev) {
   const items = links.map((a) => ({ url: a.getAttribute("href"), name: a.title || "" }));
   let i = Math.max(0, links.indexOf(ev.currentTarget));
   closeViewer();
-  const img = h("img", { class: "lb-img", alt: "" });
+  const img = h("img", { class: "lb-img", alt: "", draggable: "false",
+    onclick: (e) => { e.stopPropagation(); root.classList.toggle("lb-bare"); } });
   const cap = h("div", { class: "lb-cap" });
   const orig = h("a", { class: "lb-orig", target: "_blank", rel: "noopener", text: "Original ↗" });
   const prev = h("button", { class: "lb-nav lb-prev", type: "button", "aria-label": "Previous image", text: "‹", onclick: (e) => { e.stopPropagation(); go(-1); } });
   const next = h("button", { class: "lb-nav lb-next", type: "button", "aria-label": "Next image", text: "›", onclick: (e) => { e.stopPropagation(); go(1); } });
   const close = h("button", { class: "lb-close", type: "button", "aria-label": "Close", text: "×", onclick: closeViewer });
+  const stage = h("div", { class: "lb-stage" }, img);
   const root = h("div", { class: "lightbox", role: "dialog", "aria-modal": "true", tabindex: "-1",
     onclick: (e) => { if (e.target === root || e.target === stage) closeViewer(); } });
-  const stage = h("div", { class: "lb-stage" }, img);
   root.append(stage, prev, next, close, h("div", { class: "lb-bar" }, cap, orig));
   function show() {
     const it = items[i];
@@ -67,28 +72,57 @@ function openViewer(ev) {
     e.preventDefault();
     e.stopPropagation(); // the page's own Esc would close the task under the viewer too
   }
-  let tx = null, ty = null;
-  stage.addEventListener("touchstart", (e) => { if (e.touches.length === 1) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; } else tx = null; }, { passive: true });
-  stage.addEventListener("touchend", (e) => {
-    if (tx === null || (window.visualViewport && window.visualViewport.scale > 1.01)) return;
-    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
-    tx = null;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) go(dx < 0 ? 1 : -1);
+  // Touch: the image follows the finger. Let go after a long enough drag sideways to move to the next
+  // image, or down to close; otherwise it springs back.
+  let t0 = null, axis = null;
+  const zoomed = () => window.visualViewport && window.visualViewport.scale > 1.01;
+  function place(dx, dy) {
+    img.style.transform = dx || dy ? `translate(${dx}px, ${dy}px)` + (dy > 0 ? ` scale(${Math.max(0.8, 1 - dy / 1500)})` : "") : "";
+    root.style.backgroundColor = dy > 0 ? `rgba(12,10,7,${Math.max(0.3, 0.97 - dy / 500)})` : "";
+  }
+  stage.addEventListener("touchstart", (e) => {
+    if (e.touches.length !== 1 || zoomed()) { t0 = null; place(0, 0); return; }
+    t0 = { x: e.touches[0].clientX, y: e.touches[0].clientY }; axis = null;
+    img.classList.add("lb-drag");
   }, { passive: true });
+  stage.addEventListener("touchmove", (e) => {
+    if (!t0) return;
+    if (e.touches.length !== 1) { t0 = null; img.classList.remove("lb-drag"); place(0, 0); return; }
+    const dx = e.touches[0].clientX - t0.x, dy = e.touches[0].clientY - t0.y;
+    if (!axis && Math.hypot(dx, dy) > 10) axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+    if (!axis) return;
+    e.preventDefault();
+    place(axis === "x" ? dx : 0, axis === "y" ? Math.max(0, dy) : 0);
+  }, { passive: false });
+  stage.addEventListener("touchend", (e) => {
+    if (!t0) return;
+    const dx = e.changedTouches[0].clientX - t0.x, dy = e.changedTouches[0].clientY - t0.y;
+    t0 = null;
+    img.classList.remove("lb-drag");
+    if (axis === "y" && dy > 90) return closeViewer();
+    place(0, 0);
+    if (axis === "x" && Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+  }, { passive: true });
+  function leftFullscreen() { if (viewer && viewer.root === root && !document.fullscreenElement) closeViewer(); }
   document.addEventListener("keydown", key, true);
   document.body.classList.add("lb-open");
   document.body.append(root);
-  viewer = { root, key, back: ev.currentTarget };
+  viewer = { root, key, back: ev.currentTarget, leftFullscreen };
   show();
   root.focus();
+  // Full screen where the browser allows it. Leaving full screen (Esc, the system's own back gesture)
+  // closes the viewer too, so it never stays behind as a window-sized overlay.
+  if (root.requestFullscreen) root.requestFullscreen({ navigationUI: "hide" }).then(() => document.addEventListener("fullscreenchange", leftFullscreen)).catch(() => {});
 }
 function closeViewer() {
   if (!viewer) return;
-  document.removeEventListener("keydown", viewer.key, true);
-  viewer.root.remove();
-  document.body.classList.remove("lb-open");
-  const back = viewer.back;
+  const { root, key, back, leftFullscreen } = viewer;
   viewer = null;
+  document.removeEventListener("keydown", key, true);
+  document.removeEventListener("fullscreenchange", leftFullscreen);
+  if (document.fullscreenElement === root) document.exitFullscreen().catch(() => {});
+  root.remove();
+  document.body.classList.remove("lb-open");
   if (back && back.isConnected) back.focus();
 }
 
