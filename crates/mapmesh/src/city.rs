@@ -149,6 +149,12 @@ pub struct Site {
     /// A port's haven as history knew it (`HAVENS`: 1 an inlet closed by its chain, 2 a bay behind one mole, 3 two
     /// moles round a basin, 4 a river's mouth between piers, 5 an open beach); 0 to read it from its coast.
     pub haven: u8,
+    /// True for a small town of `places.bin`; false for a county seat.
+    pub is_town: bool,
+    /// Road handoff circle radius in layout units (`roads::Network::circles`); if `<= 0.0`, defaults to `roads::reach`.
+    pub circle: f32,
+    /// Historical evidence bits from `places.bin` (`EVIDENCE_*`), 0 for seats.
+    pub evidence: u8,
 }
 
 pub const LIGURIAN: u8 = 1;
@@ -179,18 +185,32 @@ pub struct Link {
     pub rank: u8,
 }
 
-/// A town a road leads to: where its seat is (map pixels), its people and its county's number.
+/// A town a road leads to: where its seat is (map pixels), its people, its county's number, and whether it is a
+/// county seat (`true`) or a small town of `places.bin` (`false`).
 #[derive(Clone, Debug)]
 pub struct Neighbor {
     pub at: [f32; 2],
     pub pop: f32,
     pub county: u16,
+    pub is_seat: bool,
 }
 
 /// How far a town of `pop` reaches along its shore each way from its middle (or across, inland), in the layout's
 /// units.
 pub(crate) fn town_half(pop: f32) -> f32 {
     (0.36 * (pop / 1000.0).sqrt()).clamp(1.3, 3.4)
+}
+
+/// Walled radius of a small town of `places.bin` (layout units): varies smoothly from 0.32 (1,000 people) to 0.92
+/// (16,000 people), meeting the smallest seats seamlessly so town sizes read along a believable spread.
+pub fn small_walled(pop: f32) -> f32 {
+    (0.20 * (pop / 1000.0).sqrt() + 0.12).clamp(0.32, 3.8)
+}
+
+/// Effective walled radius of a seat or small town (layout units), used to partition territory without cutting any
+/// town's walls.
+pub(crate) fn walled_radius(pop: f32, is_seat: bool) -> f32 {
+    if is_seat { (0.21 * (pop / 1000.0).sqrt()).clamp(0.55, 3.8) } else { small_walled(pop) }
 }
 
 /// A way laid on the land: its middle line (layout units), half its width, and its rank.
@@ -583,10 +603,11 @@ struct Land<'a> {
     site: &'a Site,
     home: P2,
     pull: f32,
+    walled: f32,
     /// How far around its seat it reaches (its walls and the road around them), and the other towns' about it:
-    /// where it is, how hard it pulls and how far it reaches.
+    /// where it is, how hard it pulls, how far it reaches, its walled radius, and whether it is a small town.
     circle: f32,
-    others: Vec<(P2, f32, f32)>,
+    others: Vec<(P2, f32, f32, f32, bool)>,
     shares: Vec<Share>,
     /// The cells (of `Share::CELL`) near the town's main roads.
     near: HashSet<(i32, i32)>,
@@ -610,12 +631,23 @@ impl Share {
 impl Land<'_> {
     /// Its own county only.
     fn own<'a>(site: &'a Site, ground: &Ground) -> Land<'a> {
+        let walled = walled_radius(site.pop as f32, !site.is_town);
+        let circle = if site.is_town { walled + 0.9 } else { town_half(site.pop as f32) + 1.2 };
         Land {
             site,
             home: site.at,
             pull: pull(site.pop as f32),
-            circle: town_half(site.pop as f32) + 1.2,
-            others: site.near.iter().map(|n| (ground.local(n.at), pull(n.pop), town_half(n.pop) + 1.2)).collect(),
+            walled,
+            circle,
+            others: site
+                .near
+                .iter()
+                .map(|n| {
+                    let ow = walled_radius(n.pop, n.is_seat);
+                    let oc = if n.is_seat { town_half(n.pop) + 1.2 } else { ow + 0.9 };
+                    (ground.local(n.at), pull(n.pop), oc, ow, !n.is_seat)
+                })
+                .collect(),
             shares: Vec::new(),
             near: HashSet::new(),
         }
@@ -623,14 +655,28 @@ impl Land<'_> {
 
     /// Whether the town holds `p` (in county `county`; 0 for a water pixel of the coarse county image). Near its
     /// main roads it holds what is nearer it than any neighbor it shares that land with (in either's county), each
-    /// nearer by its size; elsewhere its own county.
+    /// nearer by its size; elsewhere its own county. When either side is a small town (or shares the county),
+    /// territory splits by distance outside each town's walled radius (`dist - walled`) so two towns never overlap
+    /// and a large seat never cuts into a nearby small town's walls.
     fn holds(&self, county: u16, p: P2) -> bool {
+        let mine = length(sub(p, self.home));
+        // Any small town (or same-county town) partitions space with every nearby town by clearance from its walls,
+        // so towns in the same county never overlap fields, suburbs, or walls.
+        for &(at, _, _, other_walled, other_is_town) in &self.others {
+            if self.site.is_town || other_is_town {
+                let d_other = length(sub(p, at));
+                if d_other - other_walled < mine - self.walled {
+                    return false;
+                }
+            }
+        }
         // About the towns, each holds what is nearer it than the others about it (each nearer by its size), whatever
         // the county: a town straddles the border its coarse county lies along.
-        let mine = length(sub(p, self.home));
-        let about = self.others.iter().filter(|(at, _, circle)| length(sub(p, *at)) < *circle);
+        let about = self.others.iter().filter(|(at, _, circle, _, other_is_town)| {
+            !other_is_town && !self.site.is_town && length(sub(p, *at)) < *circle
+        });
         if mine < self.circle || about.clone().next().is_some() {
-            let nearer = about.clone().any(|(at, pull, _)| length(sub(p, *at)) * self.pull < mine * pull);
+            let nearer = about.clone().any(|(at, pull, _, _, _)| length(sub(p, *at)) * self.pull < mine * pull);
             if mine < self.circle || !nearer {
                 return !nearer && (mine < self.circle || county == self.site.county || county == 0);
             }
@@ -640,7 +686,6 @@ impl Land<'_> {
         if !self.near.contains(&Share::cell(p)) {
             return own;
         }
-        let mine = length(sub(p, self.home));
         let mut shared = false;
         for s in &self.shares {
             if own || s.county == county {
@@ -2273,15 +2318,24 @@ pub(crate) fn wandering(line: &[P2], (wave, settle): (f32, f32), seed: u32, swin
 
 /// A house of the suburbs on `outline` (its first side fronting the street): lower than the town's, of plaster or
 /// now and then of brick, with its shop open under arches where the street is busy.
-/// Drawn `k` times the town's measure (1, or an inland town's FINE).
-fn cottage_by(out: &mut Geometry, k: f32, outline: &[P2; 4], storeys: f32, shop: bool, rng: &mut Rng) {
+/// Drawn `k` times the town's measure (1, or an inland town's FINE). Returns `(height, wall_color, tiles_color)`.
+fn cottage_by(
+    out: &mut Geometry,
+    k: f32,
+    outline: &[P2; 4],
+    storeys: f32,
+    shop: bool,
+    rng: &mut Rng,
+) -> (f32, Rgb, Rgb) {
     let (wall, material) = if !shop && rng.chance(0.12) {
         (shade(rgb(0.74, 0.52, 0.4), rng.range(0.9, 1.05)), BRICK)
     } else {
         (shade(rgb_of(rng.pick(&PLASTERS)), rng.range(0.85, 1.03)), if shop { ARCADE } else { PLASTER })
     };
     let tiles = shade(rgb_of(rng.pick(&TILES)), rng.range(0.8, 1.06));
-    out.hall_by(k, outline, STOREY * storeys + rng.range(0.0, 0.01), wall, material, STOREY, tiles, rng.chance(0.08));
+    let tall = STOREY * storeys + rng.range(0.0, 0.01);
+    out.hall_by(k, outline, tall, wall, material, STOREY, tiles, rng.chance(0.08));
+    (tall, wall, tiles)
 }
 
 /// How much of a street is built (0 to 1), by how far along it.
@@ -2316,17 +2370,49 @@ fn frontage(
     dense: &dyn Fn(f32) -> f32,
     fits: &dyn Fn(P2) -> bool,
 ) -> Vec<[P2; 2]> {
+    frontage_lod(out, None, soil, taken, rng, road, street, dense, fits)
+}
+
+/// As `frontage`, optionally emitting merged wall-to-wall runs into `far` (for `City::far` beyond `HOUSES_SEEN_TO`).
+#[allow(clippy::too_many_arguments)]
+fn frontage_lod(
+    out: &mut Geometry,
+    far: Option<&std::cell::RefCell<Geometry>>,
+    soil: &mut Geometry,
+    taken: &mut Taken,
+    rng: &mut Rng,
+    road: &Line,
+    street: Street,
+    dense: &dyn Fn(f32) -> f32,
+    fits: &dyn Fn(P2) -> bool,
+) -> Vec<[P2; 2]> {
     let Street { hand, from, to, setback, plot, lanes, fine } = street;
     let seed = rng.0;
     let side = |a: f32| {
         let (p, u) = road.at(a);
         (p, mul(turn(u), hand))
     };
+    // Run of consecutive houses along the street for the far mesh:
+    // (front_start, back_start, front_end, back_end, start_n, tall_sum, count, wall, tiles).
+    type FarRun = (P2, P2, P2, P2, P2, f32, f32, Rgb, Rgb);
+    let mut far_run: Option<FarRun> = None;
+    let flush_far = |far_run: &mut Option<FarRun>| {
+        if let (Some(far_cell), Some((f0, b0, f1, b1, _, sum, count, wall, tiles))) = (far, far_run.take()) {
+            let whole = [f0, f1, b1, b0];
+            if length(sub(f1, f0)) > 0.02 * fine && length(sub(b0, f0)) > 0.02 * fine {
+                let mut f = far_cell.borrow_mut();
+                let mark = f.mark();
+                f.hall_by(fine, &whole, sum / count, wall, PLASTER, STOREY, tiles, false);
+                f.one_by_one(mark.0);
+            }
+        }
+    };
     let mut cut = Vec::new();
     let (mut a, mut run, mut every) = (from, 0, rng.pick(&[4, 5, 6, 7]));
     while a < to - 0.04 * fine {
         let d = dense(a);
         if lanes && run >= every && d > 0.35 {
+            flush_far(&mut far_run);
             let (p, n) = side(a + 0.017 * fine);
             let lane = [add(p, mul(n, setback - 0.012 * fine)), add(p, mul(n, setback + 0.13 * fine + plot))];
             if fits(lane[1]) {
@@ -2341,6 +2427,7 @@ fn frontage(
         let ((p0, n0), (p1, n1)) = (side(a), side(a + wide));
         // Not where the road turns hard under it (a hairpin at its end): its lot would cross itself.
         if dot(n0, n1) < 0.9 || length(sub(p1, p0)) < 0.7 * wide {
+            flush_far(&mut far_run);
             a += wide;
             run = 0;
             continue;
@@ -2361,6 +2448,7 @@ fn frontage(
         a += wide;
         if !(rng.chance((d * (0.8 + 0.3 * busy)).min(0.99)) && outline.iter().all(|p| fits(*p)) && taken.free(&outline))
         {
+            flush_far(&mut far_run);
             if d < 0.35 {
                 run = 0;
             }
@@ -2368,7 +2456,29 @@ fn frontage(
         }
         taken.claim(&outline);
         let storeys = (0.8 + 2.4 * d * rng.range(0.45, 1.0)).round().max(1.0);
-        cottage_by(out, fine, &outline, storeys, d > 0.88 && rng.chance(0.45), rng);
+        let (tall, wall, tiles) = cottage_by(out, fine, &outline, storeys, d > 0.88 && rng.chance(0.45), rng);
+        if far.is_some() {
+            let break_run = far_run
+                .as_ref()
+                .is_some_and(|r| r.6 >= 8.0 || dot(r.4, n1) < 0.94 || length(sub(outline[0], r.2)) > 0.04 * fine);
+            if break_run {
+                flush_far(&mut far_run);
+            }
+            match &mut far_run {
+                Some(r) => {
+                    r.2 = outline[1];
+                    r.3 = outline[2];
+                    r.5 += tall;
+                    r.6 += 1.0;
+                    if r.6 == 2.0 {
+                        r.8 = tiles;
+                    }
+                }
+                None => {
+                    far_run = Some((outline[0], outline[3], outline[1], outline[2], n0, tall, 1.0, wall, tiles));
+                }
+            }
+        }
         run += 1;
         // Its garden behind, as deep as there is room for.
         for k in [1.0, 0.6, 0.3] {
@@ -2414,6 +2524,7 @@ fn frontage(
             break;
         }
     }
+    flush_far(&mut far_run);
     cut
 }
 
@@ -3282,6 +3393,7 @@ impl Stuff {
 #[derive(Clone, Copy, Debug, PartialEq)]
 enum Kind {
     Citadel,
+    Rocca,
     Palace,
     Cathedral,
     Market,
@@ -3520,6 +3632,37 @@ impl Town<'_> {
                 false,
             );
         }
+    }
+
+    /// A compact Italian rocca (hilltop or terra murata fortress of 1490, after Montalcino, San Gimignano,
+    /// Montepulciano, Vigevano): a battlemented curtain around a small bailey, corner towers, a square mastio keep,
+    /// and a palazzetto range, in the town's own stone or brick.
+    fn rocca(&self, out: &mut Geometry, soil: &mut Geometry, b: Block) {
+        let Block { s0, s1, t0, t1 } = b;
+        let stone = shade(self.stone, 0.94);
+        soil.lay(&self.quad(s0 - 0.04, s1 + 0.04, t0 - 0.04, t1 + 0.04), &[[1.0, 0.15]], rgb(0.62, 0.52, 0.38), EARTH);
+        let (sm, tm) = ((s0 + s1) / 2.0, (t0 + t1) / 2.0);
+        let ring = [self.at(s0, t0), self.at(s1, t0), self.at(s1, t1), self.at(s0, t1)];
+        let angle = self.square(sm);
+        for k in 0..ring.len() {
+            let (p, q) = (ring[k], ring[(k + 1) % ring.len()]);
+            out.curtain(p, q, 0.21, 0.06, stone);
+            out.great_tower(p, 0.065, 4, angle, 0.33, shade(stone, 1.03), None);
+        }
+        // The mastio (tall square keep tower) crowning the rocca.
+        let keep = self.at(sm + 0.06 * (s1 - s0), tm + 0.05 * (t1 - t0));
+        out.great_tower(keep, 0.09, 4, angle, 0.48, shade(stone, 1.06), None);
+        // Modest stone/brick palazzetto/barracks range inside the bailey.
+        let plain = shade(self.stone, 1.04);
+        out.hall(
+            &self.quad(s0 + 0.07, sm - 0.01, t1 - 0.16, t1 - 0.06),
+            0.085,
+            plain,
+            STONE,
+            STOREY,
+            self.tiles,
+            false,
+        );
     }
 
     /// The market: a brick-paved square with its loggia, its stalls under their awnings and its fountain.
@@ -6263,6 +6406,7 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
     for (kind, b) in &precincts {
         match kind {
             Kind::Citadel => town.citadel(&mut standing, &mut soil, *b, great),
+            Kind::Rocca => town.rocca(&mut standing, &mut soil, *b),
             Kind::Palace => town.palace(&mut standing, &mut soil, *b),
             Kind::Cathedral => {
                 town.cathedral(&mut standing, &mut soil, *b, &mut rng);
@@ -8012,6 +8156,9 @@ mod tests {
             style: LIGURIAN,
             special: 0,
             haven: 0,
+            is_town: false,
+            circle: 0.0,
+            evidence: 0,
         };
         let built = city(&ground(&parts), &site).expect("a city by the sea");
         let g = &built.standing;
@@ -8049,6 +8196,9 @@ mod tests {
             style: LIGURIAN,
             special: 0,
             haven: 0,
+            is_town: false,
+            circle: 0.0,
+            evidence: 0,
         };
         let (a, b) = (site([10.0, 10.0], 1, 60_000), site([30.0, 10.0], 2, 15_000));
         let mut near = HashSet::new();
@@ -8062,6 +8212,7 @@ mod tests {
                 site: me,
                 home: me.at,
                 pull: pull(me.pop as f32),
+                walled: walled_radius(me.pop as f32, !me.is_town),
                 circle: 0.0,
                 others: Vec::new(),
                 shares: vec![Share { county: other.county, seat: other.at, pull: pull(other.pop as f32) }],
@@ -8120,6 +8271,9 @@ mod tests {
             style: VENETIAN,
             special: VENICE,
             haven: 0,
+            is_town: false,
+            circle: 0.0,
+            evidence: 0,
         };
         let built = city(&ground(&parts), &site).expect("Venice");
         let g = &built.standing;
@@ -8183,6 +8337,9 @@ mod tests {
                 style: LOMBARD,
                 special: 0,
                 haven: 0,
+                is_town: false,
+                circle: 0.0,
+                evidence: 0,
             };
             city(&ground, &site).expect("a town");
             let built = inland::BUILT.with(|b| b.borrow().clone());
@@ -8220,6 +8377,9 @@ mod tests {
             style: LOMBARD,
             special: 0,
             haven: 0,
+            is_town: false,
+            circle: 0.0,
+            evidence: 0,
         };
         let built = city(&ground, &site).expect("a town on its river");
         let g = &built.standing;
@@ -8303,6 +8463,9 @@ mod tests {
                 style: LOMBARD,
                 special: 0,
                 haven: 0,
+                is_town: false,
+                circle: 0.0,
+                evidence: 0,
             };
             let built = city(&ground(&parts), &site).expect("a town");
             let g = &built.standing;
@@ -8336,6 +8499,9 @@ mod tests {
             style: LOMBARD,
             special: 0,
             haven: 0,
+            is_town: false,
+            circle: 0.0,
+            evidence: 0,
         };
         let ground = ground(&parts);
         let built = city(&ground, &site).expect("a town");
@@ -8368,6 +8534,9 @@ mod tests {
             style: LIGURIAN,
             special: 0,
             haven: 0,
+            is_town: false,
+            circle: 0.0,
+            evidence: 0,
         };
         let built = city(&ground(&parts), &site).expect("a town inland");
         let g = &built.standing;
@@ -8425,6 +8594,9 @@ mod tests {
             style,
             special: 0,
             haven: 0,
+            is_town: false,
+            circle: 0.0,
+            evidence: 0,
         };
         // LOMBARD (lat ~ 52 on this test grid -> Po/Adige/plain rule): floating mills have WOOD wheels/hulls in the river.
         let lombard = city(&g, &make_site(LOMBARD, 80_000)).expect("Lombard town");
@@ -8507,6 +8679,9 @@ mod ways_tests {
                 style: LOMBARD,
                 special: 0,
                 haven: 0,
+                is_town: false,
+                circle: 0.0,
+                evidence: 0,
             };
             let built = city(&ground, &site).expect("a town");
             let mut by_rank = [0usize; 5];

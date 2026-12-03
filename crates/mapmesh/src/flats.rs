@@ -47,6 +47,7 @@ pub fn flat(ground: &Ground, city: &City) -> Option<Flat> {
         }
     };
     take(&city.standing, &|_| true);
+    take(&city.far, &|_| true);
     let own = |v: usize| {
         let made_of = city.ground.colors[v][3];
         (made_of - PLOT).abs() > 0.01 && (made_of - ROAD).abs() > 0.01 && (made_of - CANAL).abs() > 0.01

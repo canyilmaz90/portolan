@@ -42,7 +42,7 @@ use std::collections::{BTreeMap, BinaryHeap, HashMap, HashSet};
 
 use crate::city::{
     Geometry, Ground, HALF_WIDE, MAESTRA, P2, STRADA, Stretch, VICINALE, away, dot, hash, lay_way, length, lerp,
-    natural, smooth2, smoothstep, squared, sub, town_half, unit, wandering,
+    natural, small_walled, smooth2, smoothstep, squared, sub, town_half, unit, walled_radius, wandering,
 };
 
 /// The people of a great city, which the great roads join.
@@ -124,16 +124,18 @@ const SETTLE: f32 = 0.35;
 /// How far back from its end a branch bends to meet the road it leaves.
 const MEET: f32 = 0.6;
 
-/// A county's seat: where it is (map pixels), its people and its county's number.
+/// A county's seat or a small town of `places.bin`: where it is (map pixels), its people, its county's number, and
+/// whether it is a county seat (`true`) or a small town (`false`).
 #[derive(Clone, Debug)]
 pub struct Seat {
     pub at: [f32; 2],
     pub pop: f32,
     pub county: u16,
+    pub is_seat: bool,
 }
 
 /// A road: its points (map pixels) from the middle of one town to the middle of the next, the seats at its ends, and
-/// its rank (`MAESTRA` or `STRADA`). Roads that go the same way share their points there.
+/// its rank (`MAESTRA`, `STRADA`, or `VICINALE`). Roads that go the same way share their points there.
 #[derive(Clone, Debug)]
 pub struct Road {
     pub points: Vec<[f32; 2]>,
@@ -142,20 +144,28 @@ pub struct Road {
 }
 
 /// The roads between the seats, and the net as it is drawn: each stretch once, outside the towns that are built;
-/// and what it has within each such town's circle (`inner`, by seat), drawn only while the town's own roads are not
-/// (far off, or before it is built), so that the net never stops short of a town.
+/// what it has within each such town's circle (`inner`, by seat), drawn only while the town's own roads are not
+/// (far off, or before it is built), so that the net never stops short of a town; and each town's collision-free
+/// road handoff circle in layout units (`circles`).
 #[derive(Clone, Debug, Default)]
 pub struct Network {
     pub roads: Vec<Road>,
     pub drawn: Vec<Stretch>,
     pub inner: Vec<(usize, Stretch)>,
+    pub circles: Vec<f32>,
 }
 
-/// How far around its seat a town of `pop` keeps its own streets, in the layout's units: past its walls and the road
-/// around them (an inland town may lie off its seat, on its river's bank or its own county's land), with room for its
-/// streets to reach the roads.
+/// How far around its seat a county seat of `pop` keeps its own streets, in the layout's units: past its walls and
+/// the road around them (an inland town may lie off its seat, on its river's bank or its own county's land), with
+/// room for its streets to reach the roads.
 pub fn reach(pop: f32) -> f32 {
     1.5 * town_half(pop) + 0.9
+}
+
+/// How far around a seat (`is_seat = true`) or a small town (`is_seat = false`) it keeps its own streets, in layout
+/// units, before capping against close neighbours.
+pub fn seat_reach(pop: f32, is_seat: bool) -> f32 {
+    if is_seat { reach(pop) } else { 1.5 * small_walled(pop) + 0.55 }
 }
 
 /// A place on the net: a town's seat, or a cell of the lattice.
@@ -538,7 +548,10 @@ impl<'a> Net<'a> {
     /// if none goes over the land; it keeps out of every other town's circle, and out of seat `shut.0`'s circle the
     /// ways its roads already leave it by (`shut.1`), so it leaves by another.
     fn find(&self, a: usize, b: usize, rank: u8, shut: Option<(usize, &[P2])>) -> Option<Vec<P2>> {
-        self.search(self.at[a], self.at[b], Some([a, b]), DEAREST[rank as usize], shut).filter(|path| path.len() >= 3)
+        // Town-to-town roads (even lesser `VICINALE` roads between small towns) allow the `STRADA` valley detour cap
+        // so hill and mountain towns always find passes to their seat and neighbours.
+        let dearest = DEAREST[rank.min(STRADA) as usize];
+        self.search(self.at[a], self.at[b], Some([a, b]), dearest, shut).filter(|path| path.len() >= 3)
     }
 
     /// The way over the land from `from` to `to` on the lattice: a road's between the seats `ends` (out of every other
@@ -802,7 +815,6 @@ fn lands(ground: &Ground, at: &[P2], which: &[bool]) -> Vec<Option<u32>> {
 pub fn network(ground: &Ground, seats: &[Seat], wanted: &[bool], built: &[bool], town_scale: f32) -> Network {
     let n = seats.len();
     let at: Vec<P2> = seats.iter().map(|s| ground.local(s.at)).collect();
-    let circle: Vec<f32> = seats.iter().map(|s| reach(s.pop) * town_scale / ground.scale).collect();
     let (longest, neighbors) = (LONGEST / ground.scale, NEIGHBORS / ground.scale);
     let gap = |a: P2, b: P2| dot(sub(a, b), sub(a, b));
     let grid = 8.0;
@@ -828,6 +840,36 @@ pub fn network(ground: &Ground, seats: &[Seat], wanted: &[bool], built: &[bool],
     // The seats the net is made over: the region's and those near enough to it to be joined to it.
     let considered: Vec<bool> =
         (0..n).map(|k| wanted[k] || around_init(at[k], neighbors).iter().any(|&j| wanted[j])).collect();
+    // Each town's road-handoff circle (in layout units): small towns keep a tight circle around their walls, and any
+    // pair of close towns caps its circles proportionally so two towns' circles never overlap or engulf a neighbour.
+    let mut layout_circles: Vec<f32> = seats.iter().map(|s| seat_reach(s.pop, s.is_seat)).collect();
+    let min_circles: Vec<f32> = seats.iter().map(|s| walled_radius(s.pop, s.is_seat) + 0.22).collect();
+    let max_reach_net = layout_circles.iter().copied().fold(0.0, f32::max) * 2.0 * town_scale / ground.scale + 1.0;
+    for a in (0..n).filter(|&k| considered[k]) {
+        for b in around_init(at[a], max_reach_net) {
+            if b <= a || !considered[b] {
+                continue;
+            }
+            let dist_layout = length(sub(seats[a].at, seats[b].at)) / town_scale;
+            let limit = 0.88 * dist_layout;
+            if layout_circles[a] + layout_circles[b] > limit {
+                let min_sum = min_circles[a] + min_circles[b];
+                if limit <= min_sum {
+                    let s = (limit / min_sum.max(1e-4)).clamp(0.1, 1.0);
+                    layout_circles[a] = layout_circles[a].min(min_circles[a] * s);
+                    layout_circles[b] = layout_circles[b].min(min_circles[b] * s);
+                } else {
+                    let spare = limit - min_sum;
+                    let ea = (layout_circles[a] - min_circles[a]).max(0.0);
+                    let eb = (layout_circles[b] - min_circles[b]).max(0.0);
+                    let tot = (ea + eb).max(1e-4);
+                    layout_circles[a] = layout_circles[a].min(min_circles[a] + spare * (ea / tot));
+                    layout_circles[b] = layout_circles[b].min(min_circles[b] + spare * (eb / tot));
+                }
+            }
+        }
+    }
+    let circle: Vec<f32> = layout_circles.iter().map(|&r| r * town_scale / ground.scale).collect();
     let pad_px = LONGEST * ASIDE_ROAD + NEAR * ground.scale + 12.0;
     let terrain = Terrain::new(ground, &at, &considered, pad_px);
     let mut net = Net {
@@ -845,8 +887,29 @@ pub fn network(ground: &Ground, seats: &[Seat], wanted: &[bool], built: &[bool],
     };
     let land = lands(ground, &at, &considered);
 
-    // The great roads, each leg from town to town along it; a leg two great roads share is made once.
-    let great: Vec<usize> = (0..n).filter(|k| seats[*k].pop >= GREAT).collect();
+    // Helper: chain a link (a, b) through any intermediate towns lying right along the way (within `detour_seat` for
+    // seats, `detour_small` for small towns) so roads enter and leave towns on their corridor by their gates rather
+    // than skirting around them.
+    let chain = |net: &Net, a: usize, b: usize, detour_seat: f32, detour_small: f32| -> Vec<(usize, usize)> {
+        let span = length(sub(at[b], at[a]));
+        let mut stops: Vec<usize> = net
+            .around(lerp(at[a], at[b], 0.5), 0.5 * detour_seat.max(detour_small) * span)
+            .into_iter()
+            .filter(|&k| {
+                k != a && k != b && considered[k] && (land[k].is_none() || land[k] == land[a]) && {
+                    let d = if seats[k].is_seat { detour_seat } else { detour_small };
+                    length(sub(at[k], at[a])) + length(sub(at[b], at[k])) < d * span
+                }
+            })
+            .collect();
+        stops.sort_by(|x, y| gap(at[*x], at[a]).total_cmp(&gap(at[*y], at[a])).then(x.cmp(y)));
+        stops.insert(0, a);
+        stops.push(b);
+        stops.windows(2).map(|w| (w[0].min(w[1]), w[0].max(w[1]))).collect()
+    };
+
+    // 1. The great roads (MAESTRA), joining great cities through seats (DETOUR) and small towns right on the way.
+    let great: Vec<usize> = (0..n).filter(|k| seats[*k].is_seat && seats[*k].pop >= GREAT).collect();
     let mut legs: Vec<(usize, usize)> = Vec::new();
     for (i, &a) in great.iter().enumerate() {
         for &b in &great[i + 1..] {
@@ -857,16 +920,7 @@ pub fn network(ground: &Ground, seats: &[Seat], wanted: &[bool], built: &[bool],
             if great.iter().any(|&x| x != a && x != b && gap(at[a], at[x]) + gap(at[x], at[b]) < gap(at[a], at[b])) {
                 continue;
             }
-            let mut stops: Vec<usize> = net
-                .around(lerp(at[a], at[b], 0.5), 0.5 * DETOUR * span)
-                .into_iter()
-                .filter(|&k| k != a && k != b && length(sub(at[k], at[a])) + length(sub(at[b], at[k])) < DETOUR * span)
-                .collect();
-            stops.sort_by(|x, y| gap(at[*x], at[a]).total_cmp(&gap(at[*y], at[a])).then(x.cmp(y)));
-            stops.insert(0, a);
-            stops.push(b);
-            for pair in stops.windows(2) {
-                let key = (pair[0].min(pair[1]), pair[0].max(pair[1]));
+            for key in chain(&net, a, b, DETOUR, 1.04) {
                 if !legs.contains(&key) {
                     legs.push(key);
                 }
@@ -885,9 +939,71 @@ pub fn network(ground: &Ground, seats: &[Seat], wanted: &[bool], built: &[bool],
         |net, &(a, b), path| net.make(&path, a, b, MAESTRA),
     );
 
-    // Every town to its neighbours on the same land (Gabriel's rule over all the seats), the nearest first, unless
-    // the roads made already join them nearly as short.
-    let mut pairs: Vec<(f32, usize, usize)> = Vec::new();
+    // 2. Seat-to-seat roads (STRADA): Gabriel pairs among county seats, chained through any small towns directly on
+    // their corridor so major inter-seat roads keep a continuous rank and pass through intermediate towns' gates.
+    let mut seat_legs: Vec<(f32, usize, usize)> = Vec::new();
+    let mut seen_seat_legs: HashSet<(usize, usize)> = HashSet::new();
+    for a in (0..n).filter(|k| considered[*k] && seats[*k].is_seat && land[*k].is_some()) {
+        for b in net.around(at[a], neighbors) {
+            if b <= a || !considered[b] || !seats[b].is_seat || !(wanted[a] || wanted[b]) || land[b] != land[a] {
+                continue;
+            }
+            let span2 = gap(at[a], at[b]);
+            let mid = lerp(at[a], at[b], 0.5);
+            let between = net
+                .around(mid, 0.5 * span2.sqrt())
+                .into_iter()
+                .any(|x| x != a && x != b && seats[x].is_seat && gap(at[a], at[x]) + gap(at[x], at[b]) < span2);
+            if !between {
+                for (u, v) in chain(&net, a, b, 1.0, 1.06) {
+                    if seen_seat_legs.insert((u, v)) {
+                        seat_legs.push((length(sub(at[u], at[v])), u, v));
+                    }
+                }
+            }
+        }
+    }
+    seat_legs.sort_by(|x, y| x.0.total_cmp(&y.0).then(x.1.cmp(&y.1)).then(x.2.cmp(&y.2)));
+    in_rounds(
+        &mut net,
+        seat_legs,
+        |&(_, a, b)| room(a, b),
+        |net, &(span, a, b)| !net.joined(a, b, ALREADY * span),
+        |net, &(_, a, b)| net.find(a, b, STRADA, None),
+        |net, &(_, a, b), path| net.make(&path, a, b, STRADA),
+    );
+
+    // 3. Every small town joined to its county seat (if on the same landmass and not already joined within ALREADY),
+    // chained through towns directly along the way: STRADA for major secondary towns (>= 6,000), VICINALE otherwise.
+    let seat_of_county: HashMap<u16, usize> =
+        (0..n).filter(|&k| seats[k].is_seat).map(|k| (seats[k].county, k)).collect();
+    let mut to_seat: Vec<(f32, usize, usize, u8)> = Vec::new();
+    let mut seen_to_seat: HashSet<(usize, usize)> = HashSet::new();
+    for k in (0..n).filter(|&k| wanted[k] && !seats[k].is_seat && land[k].is_some()) {
+        let Some(&s) = seat_of_county.get(&seats[k].county) else { continue };
+        if land[s] != land[k] || length(sub(at[k], at[s])) > neighbors {
+            continue;
+        }
+        let rank = if seats[k].pop >= 6000.0 { STRADA } else { VICINALE };
+        for (u, v) in chain(&net, k, s, 1.04, 1.05) {
+            if seen_to_seat.insert((u, v)) {
+                to_seat.push((length(sub(at[u], at[v])), u, v, rank));
+            }
+        }
+    }
+    to_seat.sort_by(|x, y| x.0.total_cmp(&y.0).then(x.1.cmp(&y.1)).then(x.2.cmp(&y.2)));
+    in_rounds(
+        &mut net,
+        to_seat,
+        |&(_, a, b, _)| room(a, b),
+        |net, &(span, a, b, _)| !net.joined(a, b, ALREADY * span),
+        |net, &(_, a, b, rank)| net.find(a, b, rank, None),
+        |net, &(_, a, b, rank), path| net.make(&path, a, b, rank),
+    );
+
+    // 4. Every town to its nearest neighbours on the same land (Gabriel's rule over all seats and small towns),
+    // nearest first, unless already joined within ALREADY: lesser roads (VICINALE) where either end is a small town.
+    let mut pairs: Vec<(f32, usize, usize, u8)> = Vec::new();
     for a in (0..n).filter(|k| considered[*k] && land[*k].is_some()) {
         for b in net.around(at[a], neighbors) {
             if b <= a || !considered[b] || !(wanted[a] || wanted[b]) || land[b] != land[a] {
@@ -898,9 +1014,10 @@ pub fn network(ground: &Ground, seats: &[Seat], wanted: &[bool], built: &[bool],
             let between = net
                 .around(mid, 0.5 * span2.sqrt())
                 .into_iter()
-                .any(|x| x != a && x != b && gap(at[a], at[x]) + gap(at[x], at[b]) < span2);
+                .any(|x| x != a && x != b && considered[x] && gap(at[a], at[x]) + gap(at[x], at[b]) < span2);
             if !between {
-                pairs.push((span2.sqrt(), a, b));
+                let rank = if seats[a].is_seat && seats[b].is_seat { STRADA } else { VICINALE };
+                pairs.push((span2.sqrt(), a, b, rank));
             }
         }
     }
@@ -908,13 +1025,13 @@ pub fn network(ground: &Ground, seats: &[Seat], wanted: &[bool], built: &[bool],
     in_rounds(
         &mut net,
         pairs,
-        |&(_, a, b)| room(a, b),
-        |net, &(span, a, b)| !net.joined(a, b, ALREADY * span),
-        |net, &(_, a, b)| net.find(a, b, STRADA, None),
-        |net, &(_, a, b), path| net.make(&path, a, b, STRADA),
+        |&(_, a, b, _)| room(a, b),
+        |net, &(span, a, b, _)| !net.joined(a, b, ALREADY * span),
+        |net, &(_, a, b, rank)| net.find(a, b, rank, None),
+        |net, &(_, a, b, rank), path| net.make(&path, a, b, rank),
     );
 
-    // Every town the land joins to others leaves by two ways at least: from one with fewer, a road to the nearest
+    // 5. Every town the land joins to others leaves by two ways at least: from one with fewer, a road to the nearest
     // town it is not joined to, leaving by another way.
     for k in (0..n).filter(|k| wanted[*k] && land[*k].is_some()) {
         let mut ways = net.ways_out(k);
@@ -932,19 +1049,20 @@ pub fn network(ground: &Ground, seats: &[Seat], wanted: &[bool], built: &[bool],
             if ways.len() >= 2 {
                 break;
             }
-            let Some(mut path) = net.find(k, j, STRADA, Some((k, &ways))) else { continue };
+            let rank = if seats[k].is_seat && seats[j].is_seat { STRADA } else { VICINALE };
+            let Some(mut path) = net.find(k, j, rank, Some((k, &ways))) else { continue };
             // Found from `k`'s side, made from the lesser seat's, as the rest are.
             let (a, b) = if k < j { (k, j) } else { (j, k) };
             if a != k {
                 path.reverse();
             }
-            net.make(&path, a, b, STRADA);
+            net.make(&path, a, b, rank);
             ways = net.ways_out(k);
         }
     }
 
     lanes(&mut net, wanted, &considered, &land);
-    drawn_net(&net, built)
+    drawn_net(&net, built, layout_circles)
 }
 
 /// The lanes across the open country (vie vicinali), so that the roads cover the land as a net (the user, 21
@@ -1285,7 +1403,7 @@ fn in_rounds<T: Copy + Sync>(
 
 /// The net as it is drawn (see the module's doc): its strokes, eased and wandering, the branches set on the roads they
 /// leave; each road's line pieced from them; the stretches outside the circles of the seats `built`.
-fn drawn_net(net: &Net, built: &[bool]) -> Network {
+fn drawn_net(net: &Net, built: &[bool], circles: Vec<f32>) -> Network {
     let ground = net.ground;
     // At each junction the straightest two links of the same rank go on through it; at a town every road ends.
     let mut through: HashMap<(Node, Node), Node> = HashMap::new();
@@ -1523,7 +1641,7 @@ fn drawn_net(net: &Net, built: &[bool]) -> Network {
         }
     }
     inner.retain(|(_, stretch)| stretch.points.len() >= 2);
-    Network { roads, drawn, inner }
+    Network { roads, drawn, inner, circles }
 }
 
 /// The grade from `a` to `b` on the ground as it is shaded (`Ground::heights`: its valleys and ridges), metres up a
@@ -2077,7 +2195,7 @@ mod tests {
     }
 
     fn seat(at: [f32; 2], pop: f32) -> Seat {
-        Seat { at, pop, county: 1 }
+        Seat { at, pop, county: 1, is_seat: true }
     }
 
     /// How far each seat keeps its own streets on the map, as the bridge has towns drawn (0.37 their layout).
@@ -2502,7 +2620,7 @@ mod tests {
                 let at = project(nums[0], nums[1]);
                 let is_it = in_poly([nums[0], nums[1]], &italy_a) || in_poly([nums[0], nums[1]], &italy_b);
                 if (4.0..=21.0).contains(&nums[0]) && (35.0..=49.0).contains(&nums[1]) {
-                    seats.push(Seat { at, pop, county: (seats.len() + 1) as u16 });
+                    seats.push(Seat { at, pop, county: (seats.len() + 1) as u16, is_seat: true });
                     names.push(name);
                     wanted.push(is_it);
                 }

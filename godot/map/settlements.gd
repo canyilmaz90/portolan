@@ -65,18 +65,24 @@ const HAVEN := {"Palermo": 1, "Messina": 1, "Syracuse": 1, "Trapani": 1, "Brindi
 	"Marseille": 1, "Genoa": 2, "Naples": 2, "Ancona": 2, "Savona": 2, "Bari": 2, "Cagliari": 2, "Barcelona": 2,
 	"Ragusa": 3, "Rhodes": 3, "Rimini": 4, "Pesaro": 4, "Fano": 4, "Senigallia": 4, "Nice": 5}
 ## Towns are built within this many map pixels of the view's middle while the camera is low enough to show them, and
-## at most TOWNS_KEPT are kept.
+## at most TOWNS_KEPT seats and SMALL_KEPT small towns are kept.
 const BUILD_WITHIN := 90.0
 const TOWNS_KEPT := 40
+const SMALL_BUILD_WITHIN := 48.0
+const SMALL_KEPT := 64
 ## How far from the camera (world units, as map pixels) a town is drawn, its ground and its shadows:
 ## further off they are specks, and drawing every town in view at once costs the GPU too dear. (The user, 19
 ## November: "we load the cities too close to the ground ... show the cities from a little more zoom out".)
 const TOWN_SEEN_TO := 70.0
+const SMALL_SEEN_TO := 45.0
 ## How far from the camera an inland town's houses are drawn each its own (crates/mapmesh's City::near); beyond, each
 ## run of them wall to wall as one long house (City::far), far fewer faces to draw where a house is a few pixels.
 const HOUSES_SEEN_TO := 3.5
 const GROUND_SEEN_TO := 60.0
+const SMALL_GROUND_SEEN_TO := 40.0
 const SHADOWS_SEEN_TO := 8.0
+const SMALL_SHADOWS_SEEN_TO := 5.5
+const PLACES_FILE := "res://data/map/places.bin.zst"
 ## How often (seconds) the sim's walls are asked again, so a town whose walls changed is built anew.
 const WALLS_EVERY := 3.0
 ## The surfaces a city is drawn with, as the shaders count them.
@@ -97,12 +103,24 @@ var _houses_skirt: ShaderMaterial
 var towns := Towns.new()
 var _meshes := {}
 var _sim: SimHost
-## Per seat (its place in the content's order): its middle in map pixels, and whether it is built as a town (1).
+## Per seat + small town: its middle in map pixels, whether it is built as a town (1), and index lists.
+var _seat_count := 0
 var _at := PackedVector2Array()
 var _built := PackedByteArray()
-var _buildable := PackedInt32Array()
-## The towns standing: seat -> {walls, nodes}; and those asked for, nearest first, with their walls.
+var _buildable_seats := PackedInt32Array()
+var _buildable_towns := PackedInt32Array()
+var _small_walls := PackedInt32Array()
+## Small towns of `places.bin`, exposed for close-zoom names (`names.gd`).
+var town_positions := PackedVector2Array()
+var town_names := PackedStringArray()
+var town_pops := PackedInt32Array()
+## Cheap far silhouettes for distant or not-yet-built small towns: [MultiMesh, instance_index, tint] per town id.
+var _far_material: ShaderMaterial
+var _far_slots := {}
+## The towns standing: id -> {walls, node} (separated into seats and small towns for independent cache budgets);
+## and those asked for, nearest first, with their walls.
 var _towns := {}
+var _small_towns := {}
 var _wanted := PackedInt32Array()
 var _wanted_walls := PackedInt32Array()
 var _roads_laid := false
@@ -138,15 +156,55 @@ func build(map: WorldMap, sim: SimHost, terrain: Terrain) -> void:
 	var walls: PackedInt32Array = sizes.walls
 	_sim = sim
 	_walls = walls
+	_seat_count = pops.size()
 	_city_materials(map, terrain)
+	var all_pops := PackedInt32Array()
+	var all_counties := PackedInt32Array()
 	var region := PackedByteArray()
 	var special := PackedByteArray()
+	var evidence := PackedByteArray()
 	var names: PackedStringArray = sim.seats().names
-	for i in pops.size():
+	for i in _seat_count:
 		_at.append(map.project(seats[i].x, seats[i].y))
+		all_pops.append(pops[i])
+		all_counties.append(i + 1)
 		region.append(VENETIAN if names[i] == "Venice" else (_style(seats[i]) if not names[i] in LEFT_OUT else 0))
 		special.append(SPECIAL.get(names[i], 0) | HAVEN.get(names[i], 0) << 4)
-	_built = towns.start(map.ids, terrain.coast_bytes, map.width, map.height, terrain.coast_zero, terrain.coast_steps, terrain.heights, terrain.relief, _at, pops, region, special, map.river_bytes, map.finest_bytes)
+		evidence.append(0)
+	# Small towns of 1490 from `places.bin.zst` (P-49): appended after the county seats.
+	var small_styles := PackedByteArray()
+	var raw_places := FileAccess.get_file_as_bytes(PLACES_FILE)
+	if not raw_places.is_empty():
+		var places_size := _zstd_content_size(raw_places)
+		var decompressed := raw_places.decompress(places_size, FileAccess.COMPRESSION_ZSTD) if places_size > 0 else PackedByteArray()
+		var parsed := Towns.read_towns(decompressed) if not decompressed.is_empty() else {}
+		if not parsed.is_empty():
+			town_positions = parsed.positions
+			town_pops = parsed.pops
+			town_names = parsed.names
+			var town_counties: PackedInt32Array = parsed.counties
+			var town_evidence: PackedByteArray = parsed.evidence
+			for j in town_positions.size():
+				var p := town_positions[j]
+				var st := _style_of(map.unproject(p))
+				_at.append(p)
+				all_pops.append(town_pops[j])
+				all_counties.append(town_counties[j])
+				region.append(st)
+				small_styles.append(st)
+				special.append(0)
+				evidence.append(town_evidence[j])
+	_built = towns.start(map.ids, terrain.coast_bytes, map.width, map.height, terrain.coast_zero, terrain.coast_steps,
+		terrain.heights, terrain.relief, {
+			"seats": _at,
+			"pops": all_pops,
+			"counties": all_counties,
+			"seat_count": _seat_count,
+			"region": region,
+			"special": special,
+			"evidence": evidence,
+		}, map.river_bytes, map.finest_bytes)
+	_small_walls = towns.small_walls()
 	_roads_laid = _built.is_empty()
 	# The towns' level ground, which every shader's ground and the camera's read.
 	var cells := towns.flat_size()
@@ -158,10 +216,14 @@ func build(map: WorldMap, sim: SimHost, terrain: Terrain) -> void:
 	terrain.relief.share_flats(towns)
 	for i in _built.size():
 		if _built[i] == 1:
-			_buildable.append(i)
-	# Instances by block and model: [Transform3D, roof Color] lists.
+			if i < _seat_count:
+				_buildable_seats.append(i)
+			else:
+				_buildable_towns.append(i)
+	_build_far_towns(map, terrain, small_styles)
+	# Instances by block and model: [Transform3D, roof Color] lists (seats outside Italy only).
 	var blocks := {}
-	for i in pops.size():
+	for i in _seat_count:
 		var at := _at[i]
 		if i < _built.size() and _built[i] == 1:
 			continue
@@ -236,6 +298,26 @@ func _settlement(block: Dictionary, map: WorldMap, at: Vector2, county: int, pop
 			_add(block, KEEP, Transform3D(tangent.scaled(Vector3.ONE * SCALE * 0.8), Vector3(p.x, 0.0, p.y)), roof)
 
 
+## Reads the uncompressed content size from a ZSTD frame header (RFC 8878), or 0 if absent/invalid.
+static func _zstd_content_size(raw: PackedByteArray) -> int:
+	if raw.size() < 6 or raw.decode_u32(0) != 0xFD2FB528:
+		return 0
+	var fhd := raw[4]
+	var fcs_flag := (fhd >> 6) & 3
+	var single_seg := (fhd >> 5) & 1
+	var dict_id := fhd & 3
+	var off := 5 + (0 if single_seg == 1 else 1) + [0, 1, 2, 4][dict_id]
+	if fcs_flag == 0 and single_seg == 1 and off + 1 <= raw.size():
+		return raw[off]
+	if fcs_flag == 1 and off + 2 <= raw.size():
+		return raw.decode_u16(off) + 256
+	if fcs_flag == 2 and off + 4 <= raw.size():
+		return raw.decode_u32(off)
+	if fcs_flag == 3 and off + 8 <= raw.size():
+		return raw.decode_u64(off)
+	return 0
+
+
 ## A seat's town style (0: not built), by where it lies.
 static func _style(lon_lat: Vector2) -> int:
 	var inside := false
@@ -243,6 +325,11 @@ static func _style(lon_lat: Vector2) -> int:
 		inside = inside or Geometry2D.is_point_in_polygon(lon_lat, PackedVector2Array(shape))
 	if not inside:
 		return 0
+	return _style_of(lon_lat)
+
+
+## Regional Italian town style for a point known to belong to Italy (seats inside ITALY and all towns of places.bin).
+static func _style_of(lon_lat: Vector2) -> int:
 	var lon := lon_lat.x
 	var lat := lon_lat.y
 	# Istria and Trieste: Venetian plaster and Istrian stone.
@@ -325,8 +412,8 @@ func _share_land(m: ShaderMaterial, terrain: Terrain) -> void:
 		m.set_shader_parameter(name, value)
 
 
-## Asks for the towns near `focus` (map pixels) while the camera is low enough to show them, nearest first, and lets
-## go of the farthest beyond TOWNS_KEPT.
+## Asks for the seats and small towns near `focus` (map pixels) while the camera is low enough to show them, nearest
+## first, with independent caches so small towns never evict county seats.
 func follow(focus: Vector2, camera_height: float) -> void:
 	var limit: float = FLAT_CLOSE_UP_TO[1] if _chart else CLOSE_UP_TO[1]
 	for mesh in _net_meshes:
@@ -337,27 +424,47 @@ func follow(focus: Vector2, camera_height: float) -> void:
 	if now - _walls_asked > WALLS_EVERY:
 		_walls_asked = now
 		_walls = _sim.county_sizes().walls
-	var near := []
-	for i in _buildable:
+	var near_seats := []
+	for i in _buildable_seats:
 		if _at[i].distance_to(focus) < BUILD_WITHIN:
-			near.append(i)
-	near.sort_custom(func(a: int, b: int) -> bool: return _at[a].distance_squared_to(focus) < _at[b].distance_squared_to(focus))
-	near = near.slice(0, TOWNS_KEPT)
+			near_seats.append(i)
+	near_seats.sort_custom(func(a: int, b: int) -> bool: return _at[a].distance_squared_to(focus) < _at[b].distance_squared_to(focus))
+	near_seats = near_seats.slice(0, TOWNS_KEPT)
+	# Scale small-town build radius with camera height so close-ups stay snappy while wide views build every town in sight.
+	var small_radius := clampf(camera_height * 2.2 + 8.0, 14.0, SMALL_BUILD_WITHIN)
+	var near_towns := []
+	for i in _buildable_towns:
+		if _at[i].distance_to(focus) < small_radius:
+			near_towns.append(i)
+	near_towns.sort_custom(func(a: int, b: int) -> bool: return _at[a].distance_squared_to(focus) < _at[b].distance_squared_to(focus))
+	near_towns = near_towns.slice(0, SMALL_KEPT)
+	var combined := []
+	combined.append_array(near_seats)
+	combined.append_array(near_towns)
+	combined.sort_custom(func(a: int, b: int) -> bool: return _at[a].distance_squared_to(focus) < _at[b].distance_squared_to(focus))
 	var wanted := PackedInt32Array()
 	var walls := PackedInt32Array()
-	for i in near:
-		if not _towns.has(i) or _towns[i].walls != _walls[i]:
+	for i in combined:
+		var is_seat: bool = i < _seat_count
+		var w: int = _walls[i] if is_seat else _small_walls[i - _seat_count]
+		var table: Dictionary = _towns if is_seat else _small_towns
+		if not table.has(i) or table[i].walls != w:
 			wanted.append(i)
-			walls.append(_walls[i])
+			walls.append(w)
 	if wanted != _wanted or walls != _wanted_walls:
 		_wanted = wanted
 		_wanted_walls = walls
 		towns.want(wanted, walls)
-	# The farthest go once there are too many.
+	# The farthest seats and small towns go once their respective caches are full.
 	if _towns.size() > TOWNS_KEPT:
 		var standing := _towns.keys()
 		standing.sort_custom(func(a: int, b: int) -> bool: return _at[a].distance_squared_to(focus) > _at[b].distance_squared_to(focus))
 		for i in standing.slice(0, _towns.size() - TOWNS_KEPT):
+			_let_go(i)
+	if _small_towns.size() > SMALL_KEPT:
+		var standing_small := _small_towns.keys()
+		standing_small.sort_custom(func(a: int, b: int) -> bool: return _at[a].distance_squared_to(focus) > _at[b].distance_squared_to(focus))
+		for i in standing_small.slice(0, _small_towns.size() - SMALL_KEPT):
 			_let_go(i)
 
 
@@ -392,6 +499,10 @@ func _process(delta: float) -> void:
 				_roads_laid = true
 			"town", "none":
 				var i: int = done.seat
+				var is_seat: bool = i < _seat_count
+				var seen_to: float = TOWN_SEEN_TO if is_seat else SMALL_SEEN_TO
+				var ground_to: float = GROUND_SEEN_TO if is_seat else SMALL_GROUND_SEEN_TO
+				var shadow_to: float = SHADOWS_SEEN_TO if is_seat else SMALL_SHADOWS_SEEN_TO
 				var at := _wanted.find(i)
 				if at >= 0:
 					_wanted.remove_at(at)
@@ -399,11 +510,12 @@ func _process(delta: float) -> void:
 				_let_go(i)
 				var node := Node3D.new()
 				add_child(node)
-				_towns[i] = {"walls": done.walls, "node": node}
+				var table: Dictionary = _towns if is_seat else _small_towns
+				table[i] = {"walls": done.walls, "node": node}
 				if done.kind == "town":
-					var standing := _add_mesh(done.standing, city_materials[0], node, TOWN_SEEN_TO, done.style)
+					var standing := _add_mesh(done.standing, city_materials[0], node, seen_to, done.style)
 					if standing:
-						_shade(standing.mesh, node)
+						_shade(standing.mesh, node, false, shadow_to)
 						_keep_trees_off(standing, Forest.Mask.SOLID)
 					# An inland town's houses within its walls: each its own up close, with its shadow; from further
 					# off each run of them along a street as one. Their seen ranges are measured from the ground.
@@ -411,14 +523,14 @@ func _process(delta: float) -> void:
 					if near:
 						_on_ground(near)
 						near.set_instance_shader_parameter("closed", 1.0)
-					var far := _add_mesh(done.far, city_materials[0], node, TOWN_SEEN_TO, done.style)
+					var far := _add_mesh(done.far, city_materials[0], node, seen_to, done.style)
 					if far:
 						_on_ground(far)
 						far.set_instance_shader_parameter("closed", 1.0)
 						# The houses' shadows up close, cast by their runs (as long, as high on the whole, at less than
 						# half the faces), from what is drawn near.
 						if near:
-							for shade in _shade(far.mesh, node, true):
+							for shade in _shade(far.mesh, node, true, HOUSES_SEEN_TO):
 								shade.visibility_range_end = HOUSES_SEEN_TO
 						far.visibility_range_begin = HOUSES_SEEN_TO
 						far.visibility_range_begin_margin = 0.25
@@ -426,10 +538,11 @@ func _process(delta: float) -> void:
 							near.visibility_range_end_margin = 0.25
 						# The trees keep off the houses as their runs cover them.
 						_keep_trees_off(far, Forest.Mask.SOLID)
-					_keep_trees_off(_add_mesh(done.ground, city_materials[2], node, GROUND_SEEN_TO, done.style), Forest.Mask.GROUND)
-					_keep_trees_off(_add_mesh(done.roads, city_materials[3], node, GROUND_SEEN_TO, done.style), Forest.Mask.WAYS)
+					_keep_trees_off(_add_mesh(done.ground, city_materials[2], node, ground_to, done.style), Forest.Mask.GROUND)
+					_keep_trees_off(_add_mesh(done.roads, city_materials[3], node, ground_to, done.style), Forest.Mask.WAYS)
 					if forest:
 						forest.add_placed(node, done.trees)
+					_set_far_built(i, true)
 				_inner_shown(i)
 
 
@@ -442,14 +555,14 @@ func _keep_trees_off(mesh: MeshInstance3D, kind: Forest.Mask) -> void:
 ## The shadow on the ground of what a mesh holds, and the darker skirt round its feet where it meets the ground.
 ## Their boxes are set about the ground, or Godot would measure the seen range to a box raised over the town and
 ## draw nothing.
-func _shade(mesh: Mesh, parent: Node3D, closed := false) -> Array[MeshInstance3D]:
+func _shade(mesh: Mesh, parent: Node3D, closed := false, seen_to := SHADOWS_SEEN_TO) -> Array[MeshInstance3D]:
 	var out: Array[MeshInstance3D] = []
 	for drawn_with in [city_materials[4], _houses_skirt] if closed else [city_materials[1], _skirt]:
 		var shade := MeshInstance3D.new()
 		shade.mesh = mesh
 		shade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		shade.material_override = drawn_with
-		shade.visibility_range_end = SHADOWS_SEEN_TO
+		shade.visibility_range_end = seen_to
 		parent.add_child(shade)
 		_on_ground(shade)
 		out.append(shade)
@@ -467,9 +580,11 @@ func _on_ground(instance: MeshInstance3D) -> void:
 
 
 func _let_go(i: int) -> void:
-	if _towns.has(i):
-		_towns[i].node.queue_free()
-		_towns.erase(i)
+	var table: Dictionary = _towns if i < _seat_count else _small_towns
+	if table.has(i):
+		table[i].node.queue_free()
+		table.erase(i)
+		_set_far_built(i, false)
 		_inner_shown(i)
 
 
@@ -477,8 +592,157 @@ func _let_go(i: int) -> void:
 ## town's own roads are drawn, so the net never stops short of a town.
 func _inner_shown(i: int) -> void:
 	if _inner_roads.has(i):
-		var built: bool = _towns.has(i) and _towns[i].node.get_child_count() > 0
-		_inner_roads[i].visibility_range_begin = GROUND_SEEN_TO - 1.0 if built else 0.0
+		var is_seat: bool = i < _seat_count
+		var table: Dictionary = _towns if is_seat else _small_towns
+		var ground_to: float = GROUND_SEEN_TO if is_seat else SMALL_GROUND_SEEN_TO
+		var built: bool = table.has(i) and table[i].node.get_child_count() > 0
+		_inner_roads[i].visibility_range_begin = ground_to - 1.0 if built else 0.0
+
+
+## Cheap far silhouettes for distant or not-yet-built small towns: two batched MultiMeshInstance3D nodes across Italy
+## (one for walled terre murate, one for open street towns), hidden automatically when the full town stands nearby.
+func _build_far_towns(map: WorldMap, terrain: Terrain, small_styles: PackedByteArray) -> void:
+	if _buildable_towns.is_empty():
+		return
+	_far_material = ShaderMaterial.new()
+	_far_material.shader = load("res://map/small_far.gdshader")
+	_far_material.set_shader_parameter("relief_map", terrain.relief_texture)
+	_far_material.set_shader_parameter("map_size", Vector2(map.width, map.height))
+	_far_material.set_shader_parameter("seen_to", SMALL_SEEN_TO - 1.0)
+	_far_material.set_shader_parameter("far_to", TOWN_SEEN_TO + 30.0)
+	var walled_mesh := _far_town_mesh(true)
+	var open_mesh := _far_town_mesh(false)
+	var groups := {true: [], false: []}
+	for i in _buildable_towns:
+		var j: int = i - _seat_count
+		var is_walled: bool = j < _small_walls.size() and _small_walls[j] > 0
+		var st: int = small_styles[j] if j < small_styles.size() else LOMBARD
+		var pop: float = float(town_pops[j]) if j < town_pops.size() else 2000.0
+		var s: float = clampf((0.20 * sqrt(pop / 1000.0) + 0.12) * Towns.scale(), 0.11, 0.34)
+		var angle := fmod(float(i) * 1.6180339, 1.0) * TAU
+		var xform := Transform3D(Basis(Vector3.UP, angle).scaled(Vector3(s, s, s)), Vector3(_at[i].x, 0.0, _at[i].y))
+		var tint := _style_tint(st)
+		groups[is_walled].append([i, xform, tint])
+	for is_walled in [true, false]:
+		var list: Array = groups[is_walled]
+		if list.is_empty():
+			continue
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.use_custom_data = true
+		mm.mesh = walled_mesh if is_walled else open_mesh
+		mm.instance_count = list.size()
+		for k in list.size():
+			var item: Array = list[k]
+			mm.set_instance_transform(k, item[1])
+			var c: Color = item[2]
+			mm.set_instance_custom_data(k, Color(c.r, c.g, c.b, 0.0))
+			_far_slots[item[0]] = [mm, k, c]
+		var inst := MultiMeshInstance3D.new()
+		inst.multimesh = mm
+		inst.material_override = _far_material
+		inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var aabb := mm.get_aabb()
+		inst.custom_aabb = AABB(aabb.position - Vector3(2, 10, 2), aabb.size + Vector3(4, 60, 4))
+		add_child(inst)
+
+
+func _set_far_built(i: int, built: bool) -> void:
+	if _far_slots.has(i):
+		var slot: Array = _far_slots[i]
+		var mm: MultiMesh = slot[0]
+		var idx: int = slot[1]
+		var c: Color = slot[2]
+		mm.set_instance_custom_data(idx, Color(c.r, c.g, c.b, 1.0 if built else 0.0))
+
+
+static func _style_tint(style: int) -> Color:
+	match style:
+		LOMBARD: return Color(0.68, 0.45, 0.34)
+		TUSCAN: return Color(0.76, 0.67, 0.50)
+		ROMAN: return Color(0.72, 0.54, 0.42)
+		SOUTHERN: return Color(0.84, 0.80, 0.70)
+		VENETIAN: return Color(0.78, 0.58, 0.46)
+		_: return Color(0.78, 0.70, 0.58)
+
+
+## Low-poly unit-radius silhouette mesh for a distant small town (~80-120 tris): pitched terracotta roof blocks, a
+## slender campanile/rocca tower, and (if `walled`) an 8-sided low perimeter curtain.
+static func _far_town_mesh(walled: bool) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var wall_col := Color(0.75, 0.72, 0.66, 0.0)
+	var roof_col := Color(0.66, 0.36, 0.25, 1.0)
+	var roof_alt := Color(0.58, 0.32, 0.23, 1.0)
+	var add_box := func(cx: float, cz: float, hx: float, hz: float, h: float, col: Color) -> void:
+		var pts := [
+			Vector3(cx - hx, 0.0, cz - hz), Vector3(cx + hx, 0.0, cz - hz),
+			Vector3(cx + hx, 0.0, cz + hz), Vector3(cx - hx, 0.0, cz + hz),
+			Vector3(cx - hx, h, cz - hz), Vector3(cx + hx, h, cz - hz),
+			Vector3(cx + hx, h, cz + hz), Vector3(cx - hx, h, cz + hz),
+		]
+		var faces := [
+			[0, 1, 5, 4, Vector3(0, 0, -1)], [1, 2, 6, 5, Vector3(1, 0, 0)],
+			[2, 3, 7, 6, Vector3(0, 0, 1)], [3, 0, 4, 7, Vector3(-1, 0, 0)],
+			[4, 5, 6, 7, Vector3(0, 1, 0)],
+		]
+		st.set_color(col)
+		for f in faces:
+			st.set_normal(f[4])
+			st.add_vertex(pts[f[0]]); st.add_vertex(pts[f[1]]); st.add_vertex(pts[f[2]])
+			st.add_vertex(pts[f[0]]); st.add_vertex(pts[f[2]]); st.add_vertex(pts[f[3]])
+	var add_house := func(cx: float, cz: float, hx: float, hz: float, h: float, rcol: Color) -> void:
+		add_box.call(cx, cz, hx, hz, h, wall_col)
+		# Gabled roof cap.
+		var ridge := h + minf(hx, hz) * 0.75
+		var a := Vector3(cx - hx, h, cz - hz)
+		var b := Vector3(cx + hx, h, cz - hz)
+		var c := Vector3(cx + hx, h, cz + hz)
+		var d := Vector3(cx - hx, h, cz + hz)
+		var r0 := Vector3(cx - hx, ridge, cz)
+		var r1 := Vector3(cx + hx, ridge, cz)
+		st.set_color(rcol)
+		st.set_normal(Vector3(0, 0.8, -0.6).normalized())
+		st.add_vertex(a); st.add_vertex(b); st.add_vertex(r1)
+		st.add_vertex(a); st.add_vertex(r1); st.add_vertex(r0)
+		st.set_normal(Vector3(0, 0.8, 0.6).normalized())
+		st.add_vertex(c); st.add_vertex(d); st.add_vertex(r0)
+		st.add_vertex(c); st.add_vertex(r0); st.add_vertex(r1)
+	# Cluster of houses + central church/campanile silhouette.
+	var layout := [
+		[-0.32, -0.18, 0.26, 0.14, 0.12, roof_col],
+		[0.24, -0.22, 0.28, 0.13, 0.13, roof_alt],
+		[-0.18, 0.24, 0.30, 0.14, 0.11, roof_alt],
+		[0.34, 0.18, 0.22, 0.15, 0.12, roof_col],
+		[0.0, 0.0, 0.22, 0.14, 0.15, roof_col],
+	]
+	for h in layout:
+		add_house.call(h[0], h[1], h[2], h[3], h[4], h[5])
+	# Campanile / rocca tower.
+	add_box.call(0.06, -0.04, 0.07, 0.07, 0.34, wall_col)
+	if walled:
+		var segs := 8
+		var r_in := 0.82
+		var r_out := 0.94
+		var wh := 0.14
+		st.set_color(wall_col)
+		for k in segs:
+			var a0 := TAU * float(k) / float(segs)
+			var a1 := TAU * float(k + 1) / float(segs)
+			var p0 := Vector3(cos(a0) * r_out, 0.0, sin(a0) * r_out)
+			var p1 := Vector3(cos(a1) * r_out, 0.0, sin(a1) * r_out)
+			var q0 := Vector3(cos(a0) * r_out, wh, sin(a0) * r_out)
+			var q1 := Vector3(cos(a1) * r_out, wh, sin(a1) * r_out)
+			var i0 := Vector3(cos(a0) * r_in, wh, sin(a0) * r_in)
+			var i1 := Vector3(cos(a1) * r_in, wh, sin(a1) * r_in)
+			var n := Vector3(cos(0.5 * (a0 + a1)), 0.0, sin(0.5 * (a0 + a1)))
+			st.set_normal(n)
+			st.add_vertex(p0); st.add_vertex(p1); st.add_vertex(q1)
+			st.add_vertex(p0); st.add_vertex(q1); st.add_vertex(q0)
+			st.set_normal(Vector3(0, 1, 0))
+			st.add_vertex(q0); st.add_vertex(q1); st.add_vertex(i1)
+			st.add_vertex(q0); st.add_vertex(i1); st.add_vertex(i0)
+	return st.commit()
 
 
 ## A mesh of a town's or the roads' (crates/mapmesh's city geometry) under `parent`, drawn with `drawn_with` up to
@@ -560,6 +824,9 @@ func set_view(camera_height: float, height_scale: float, chart: bool) -> void:
 	if visible:
 		material.set_shader_parameter("height_scale", height_scale)
 		material.set_shader_parameter("fade", fade)
+		if _far_material:
+			_far_material.set_shader_parameter("height_scale", height_scale)
+			_far_material.set_shader_parameter("fade", fade)
 		for m in city_materials:
 			m.set_shader_parameter("height_scale", height_scale)
 			m.set_shader_parameter("fade", fade)

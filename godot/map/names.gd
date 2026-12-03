@@ -9,7 +9,7 @@ extends Node3D
 ## changes: the curves on a thread of the bridge's, the glyphs a few milliseconds a frame, so a batch of conquests
 ## doesn't stall the map. The resources map leaves counties unnamed, for their goods' symbols.
 
-enum Kind { REALM, PROVINCE, COUNTY }
+enum Kind { REALM, PROVINCE, COUNTY, TOWN }
 
 const STYLE := {
 	Kind.REALM: {font = "res://fonts/Cinzel.ttf", weight = 600, spacing = 0.18, fill = 0.55, max_height = 70.0,
@@ -21,11 +21,14 @@ const STYLE := {
 	Kind.COUNTY: {font = "res://fonts/EBGaramond.ttf", weight = 450, spacing = 0.03, fill = 0.42, max_height = 0.88,
 		min_px = 8.5, max_px = 90.0, clamp_px = 56.0, ink = Color(0.22, 0.16, 0.12), halo_alpha = 0.4,
 		heights = [0.0, 0.0, 120.0, 175.0]},
+	Kind.TOWN: {font = "res://fonts/EBGaramond.ttf", weight = 400, spacing = 0.02, fill = 0.40, max_height = 0.24,
+		min_px = 9.0, max_px = 50.0, clamp_px = 24.0, ink = Color(0.24, 0.17, 0.12), halo_alpha = 0.45,
+		heights = [0.0, 0.0, 26.0, 38.0]},
 }
 ## Kinds of names each mode shows (WorldMap.Mode's order).
 const SHOWN := [
-	[Kind.REALM, Kind.PROVINCE, Kind.COUNTY],
-	[Kind.REALM, Kind.PROVINCE, Kind.COUNTY],
+	[Kind.REALM, Kind.PROVINCE, Kind.COUNTY, Kind.TOWN],
+	[Kind.REALM, Kind.PROVINCE, Kind.COUNTY, Kind.TOWN],
 	[Kind.REALM, Kind.PROVINCE],
 ]
 ## The MSDF fonts' glyph size and distance range, in atlas pixels.
@@ -161,6 +164,30 @@ func place(kind: Kind, group_of: PackedInt32Array, names: Dictionary) -> void:
 			_quads[kind].erase(group)
 			_meta[kind].erase(group)
 	_rebuild(kind)
+
+
+## Names the small towns of `places.bin` at close zoom only, set straight just below each town's walls.
+func place_towns(positions: PackedVector2Array, town_names: PackedStringArray, pops: PackedInt32Array) -> void:
+	_quads[Kind.TOWN].clear()
+	_meta[Kind.TOWN].clear()
+	for i in positions.size():
+		var text: String = town_names[i]
+		if text == "":
+			continue
+		var label := {
+			origin = positions[i] + Vector2(0.0, 0.46),
+			axis = Vector2(1.0, 0.0),
+			bend = 0.0,
+			slope = 0.0,
+			thickness = 0.7,
+			length = 8.0,
+			red = 0.0,
+		}
+		var built := _lay_out(Kind.TOWN, text, label)
+		built[1].importance = float(pops[i])
+		_quads[Kind.TOWN][i] = built[0]
+		_meta[Kind.TOWN][i] = built[1]
+	_rebuild(Kind.TOWN)
 
 
 ## As `place`, but over the next frames (`process` carries it on): the old names stay until the new are ready.
@@ -405,7 +432,7 @@ func _update_visibility(scale: float) -> void:
 	var y0 := maxi(0, floori(view.position.y / BUCKET_SIZE))
 	var y1 := mini(rows - 1, floori(view.end.y / BUCKET_SIZE))
 	var taken: Array = []
-	for kind in [Kind.REALM, Kind.PROVINCE, Kind.COUNTY]:
+	for kind in [Kind.REALM, Kind.PROVINCE, Kind.COUNTY, Kind.TOWN]:
 		if not _nodes[kind].visible:
 			continue
 		var entries: Array = _slot_data[kind]

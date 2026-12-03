@@ -174,6 +174,7 @@ func _ready() -> void:
 		county_groups.append(c)
 		counties[c] = map.counties[c - 1].name
 	names.update(Names.Kind.COUNTY, county_groups, counties)
+	names.place_towns(settlements.town_positions, settlements.town_names, settlements.town_pops)
 	names_ms = Time.get_ticks_msec() - names_start
 	load_ms = Time.get_ticks_msec() - start
 	RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), true)
@@ -948,9 +949,18 @@ func _bench(dir: String, views_only: bool) -> void:
 		["asti", map.project(8.21, 44.90), 4.0],
 		["piacenza", map.project(9.70, 45.05), 4.0],
 		["lodi", map.project(9.50, 45.31), 4.0],
+		["crema", map.project(9.68, 45.36), 3.5],
+		["vigevano", map.project(8.8545, 45.3140), 2.8, 0.0, 48.0],
 		["verona", map.project(11.0, 45.44), 4.0],
 		["florence", map.project(11.255, 43.773), 4.0],
 		["florence-wide", map.project(11.255, 43.773), 9.0],
+		# Small towns of 1490 (P-49): wide Tuscany (Florence to Siena), Val d'Elsa (Colle, Poggibonsi, San Gimignano),
+		# Marche (Ancona, Fermo, Macerata), and hill towns up close (Montepulciano, Cortona).
+		["tuscany", map.project(11.25, 43.54), 24.0],
+		["val-d-elsa", map.project(11.1006, 43.4561), 6.5],
+		["marche", map.project(13.50, 43.39), 24.0],
+		["montepulciano", map.project(11.7870, 43.0998), 2.8, 20.0, 45.0],
+		["cortona", map.project(11.9852, 43.2747), 2.8, 20.0, 45.0],
 		["pisa", map.project(10.40, 43.72), 4.0],
 		["bologna", map.project(11.343, 44.494), 4.0],
 		["rome", map.project(12.48, 41.90), 6.0],
