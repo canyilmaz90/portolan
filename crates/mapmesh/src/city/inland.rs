@@ -124,6 +124,9 @@ struct Plan {
     spine: Vec<[f32; 2]>,
     /// How many of its noble towers still stood in 1490 (San Gimignano's), along its main street.
     towers: Option<usize>,
+    /// Its walls' true width in metres, where its county's people (the countryside's with the town's) would draw it
+    /// far larger than it stood (Palermo's, Trapani's: P-60); drawn `ENLARGED` as the others' are.
+    walled_across: Option<f32>,
 }
 
 /// A town laid out as it stood in 1490 from its surveyed lines (Florence: P-58, pass 4; the user, 2 December, of the
@@ -154,6 +157,21 @@ struct Laid {
     buildings: Vec<super::named::Building>,
     /// The Roman amphitheatre's middle, its long axis (degrees from north) and its half axes in metres.
     amphitheatre: Option<[f32; 5]>,
+    /// A port's shore as it ran in 1490 (lon, lat, along it), which the town is laid along: the map's coast is
+    /// coarser than a harbour and is not drawn at the town's scale, so what the survey gives is laid as far along the
+    /// coast as drawn and as far from it as it stood along and from its true shore, at the town's scale (`Survey`).
+    #[serde(default)]
+    shore: Vec<[f32; 2]>,
+    /// Its harbour works as they stood in 1490 (`super::harbour`).
+    pub(super) harbour: Option<super::harbour::Works>,
+    /// Whether it grew out of a Roman (or Greek) grid, which orders its core and what its streets leave (Florence's,
+    /// Naples' decumani); a town that never had one (Genoa, about its castle hill) is filled from its streets alone.
+    #[serde(default = "grown_from_grid")]
+    roman: bool,
+}
+
+fn grown_from_grid() -> bool {
+    true
 }
 
 #[derive(serde::Deserialize)]
@@ -184,27 +202,168 @@ struct Piazza {
 }
 
 /// Where what a town's survey gives (lon, lat) is drawn: `scale` times as far from its centre as on the ground, the
-/// same each way (the map's own measure east to west at the centre: the drawn town keeps its true shape).
-struct Survey {
+/// same each way (the map's own measure east to west at the centre: the drawn town keeps its true shape). A port's
+/// (`Laid::shore`) along the coast as drawn: as far along it and off it as along and off its true shore, at the same
+/// scale, so that its waterfront stays on the water and its moles out in it where the coast is drawn smoother than
+/// it ran.
+pub(super) struct Survey {
     lon: f32,
     lat: f32,
     centre: P2,
     /// Layout units a metre on the ground.
-    per_m: f32,
+    pub(super) per_m: f32,
+    shore: Option<Shore>,
+}
+
+/// A port's true shore (metres about the survey's centre, east and south as the layout runs), smoothed and walked at
+/// even steps, each step with where it is laid on the coast as drawn and how it is turned there: a point of the
+/// survey is laid as the steps near it lay their own ground (each its piece of the shore turned onto the drawn coast
+/// at the town's scale, blended by how near they are), so that what stood by the water stays by it and what stood
+/// out in the harbour stays out in it, however the bay ran.
+struct Shore {
+    steps: Vec<Step>,
+}
+
+struct Step {
+    /// Where it is on the true shore (metres).
+    at: P2,
+    /// Where it is laid, and the true shore's way there turned onto the drawn coast's (cosine, sine).
+    laid: P2,
+    turn: P2,
+}
+
+impl Shore {
+    const STEP: f32 = 20.0;
+    /// How far (metres) a step's ground reaches in the blend.
+    const REACH: f32 = 220.0;
+
+    fn place(&self, m: P2, per_m: f32) -> P2 {
+        let nearest = self.steps.iter().map(|s| dot(sub(m, s.at), sub(m, s.at))).fold(f32::MAX, f32::min);
+        let (mut sum, mut weights) = ([0.0, 0.0], 0.0);
+        for s in &self.steps {
+            let d = sub(m, s.at);
+            let w = (-(dot(d, d) - nearest) / (Self::REACH * Self::REACH)).exp();
+            if w < 1e-4 {
+                continue;
+            }
+            let [c, n] = s.turn;
+            let turned = [c * d[0] - n * d[1], n * d[0] + c * d[1]];
+            sum = add(sum, mul(add(s.laid, mul(turned, per_m)), w));
+            weights += w;
+        }
+        mul(sum, 1.0 / weights.max(1e-6))
+    }
 }
 
 impl Survey {
     fn new(ground: &Ground, laid: &Laid) -> Self {
         let [lon, lat] = laid.centre;
         let centre = ground.at_lon_lat(lon, lat);
-        Self { lon, lat, centre, per_m: laid.scale / ground.metres_a_unit(centre) }
+        let per_m = laid.scale / ground.metres_a_unit(centre);
+        let mut survey = Self { lon, lat, centre, per_m, shore: None };
+        if laid.shore.len() >= 2 {
+            survey.shore = survey.shore_of(ground, &laid.shore, laid.near_heart);
+        }
+        survey
     }
 
-    fn place(&self, [lon, lat]: [f32; 2]) -> P2 {
+    /// The true shore smoothed over some 250 metres and walked every `Shore::STEP` metres, carried straight on 3 km
+    /// past each end; each step laid as far along the drawn coast (its frame by the centre) from the centre's as it is
+    /// along the true shore, the land on the same hand.
+    fn shore_of(&self, ground: &Ground, points: &[[f32; 2]], inland: [f32; 2]) -> Option<Shore> {
+        let raw: Vec<P2> = points.iter().map(|p| self.metres(*p)).collect();
+        let mut line: Vec<P2> = Vec::new();
+        for pair in raw.windows(2) {
+            let n = (length(sub(pair[1], pair[0])) / 10.0).ceil().max(1.0) as usize;
+            for k in 0..n {
+                line.push(lerp(pair[0], pair[1], k as f32 / n as f32));
+            }
+        }
+        line.push(raw[raw.len() - 1]);
+        // (Its ways from the line smoothed over some 250 metres; its points as surveyed, so that what stood on the
+        // water's edge is laid on the drawn one.)
+        let mut smooth = line.clone();
+        for _ in 0..3 {
+            let before = smooth.clone();
+            for i in 0..smooth.len() {
+                let (from, to) = (i.saturating_sub(12), (i + 12).min(smooth.len() - 1));
+                smooth[i] = middle(&before[from..=to]);
+            }
+        }
+        let (first, last) = (line[0], line[line.len() - 1]);
+        let (into, out) = (unit(sub(line[0], line[3])), unit(sub(last, line[line.len() - 4])));
+        let mut whole: Vec<P2> = (1..=300).rev().map(|k| add(first, mul(into, k as f32 * 10.0))).collect();
+        whole.extend(&line);
+        whole.extend((1..=300).map(|k| add(last, mul(out, k as f32 * 10.0))));
+        let mut ways: Vec<P2> = vec![unit(mul(into, -1.0)); 300];
+        ways.extend(
+            (0..smooth.len()).map(|i| unit(sub(smooth[(i + 1).min(smooth.len() - 1)], smooth[i.saturating_sub(1)]))),
+        );
+        ways.extend(vec![out; 300]);
+        // At even steps along it, how far along each is.
+        let mut along = vec![0.0f32; whole.len()];
+        for i in 1..whole.len() {
+            along[i] = along[i - 1] + length(sub(whole[i], whole[i - 1]));
+        }
+        let at = |a: f32| -> (P2, P2) {
+            let i = along.partition_point(|x| *x <= a).clamp(1, whole.len() - 1);
+            let f = ((a - along[i - 1]) / (along[i] - along[i - 1]).max(1e-6)).clamp(0.0, 1.0);
+            (lerp(whole[i - 1], whole[i], f), unit(lerp(ways[i - 1], ways[i], f)))
+        };
+        // The centre's place along it (the nearest), and which hand the land is on.
+        let nearest = |m: P2| -> (f32, f32) {
+            let mut best = (f32::MAX, 0.0, 0.0);
+            for i in 1..whole.len() {
+                let (a, b) = (whole[i - 1], whole[i]);
+                let d = sub(b, a);
+                let f = (dot(sub(m, a), d) / dot(d, d).max(1e-6)).clamp(0.0, 1.0);
+                let foot = add(a, mul(d, f));
+                let gap = length(sub(m, foot));
+                if gap < best.0 {
+                    best = (gap, along[i - 1] + f * length(d), dot(sub(m, foot), turn(unit(d))));
+                }
+            }
+            (best.1, best.2)
+        };
+        let (zero, _) = nearest([0.0, 0.0]);
+        let land = if nearest(self.metres(inland)).1 >= 0.0 { 1.0 } else { -1.0 };
+        let total = along[along.len() - 1];
+        let frame = Frame::new(ground, self.centre, (zero.max(total - zero) + 200.0) * self.per_m + 1.0)?;
+        // The way along the drawn coast with its land on the same hand as the true shore's.
+        let ahead = unit(sub(frame.at(0.05, 0.0), frame.at(-0.05, 0.0)));
+        let sign = if dot(turn(ahead), frame.inland(0.0)) * land > 0.0 { 1.0 } else { -1.0 };
+        let mut steps = Vec::new();
+        let mut a = 0.0;
+        while a <= total {
+            let (p, way) = at(a);
+            let s = sign * (a - zero) * self.per_m;
+            let drawn = mul(unit(sub(frame.at(s + 0.02, 0.0), frame.at(s - 0.02, 0.0))), sign);
+            // The turn taking `way` onto `drawn`.
+            let turn = [dot(way, drawn), way[0] * drawn[1] - way[1] * drawn[0]];
+            // (The centre is laid where the drawn coast's frame starts, on the drawn shore.)
+            steps.push(Step { at: p, laid: frame.shore(s), turn });
+            a += Shore::STEP;
+        }
+        Some(Shore { steps })
+    }
+
+    /// Metres east and south of the centre.
+    fn metres(&self, [lon, lat]: [f32; 2]) -> P2 {
         let r = 40_075_000.0 / TAU;
         let east = (lon - self.lon).to_radians() * r * self.lat.to_radians().cos();
         let north = (lat - self.lat).to_radians() * r;
-        add(self.centre, mul([east, -north], self.per_m))
+        [east, -north]
+    }
+
+    fn laid_at(&self, m: P2) -> P2 {
+        match &self.shore {
+            Some(s) => s.place(m, self.per_m),
+            None => add(self.centre, mul(m, self.per_m)),
+        }
+    }
+
+    pub(super) fn place(&self, p: [f32; 2]) -> P2 {
+        self.laid_at(self.metres(p))
     }
 
     fn line(&self, points: &[[f32; 2]]) -> Vec<P2> {
@@ -215,6 +374,15 @@ impl Survey {
     fn way(degrees: f32) -> P2 {
         let b = degrees.to_radians();
         [b.sin(), -b.cos()]
+    }
+
+    /// The same at `at` (lon, lat), as the town is laid there (a port's turns with its coast).
+    pub(super) fn way_at(&self, at: [f32; 2], degrees: f32) -> P2 {
+        if self.shore.is_none() {
+            return Self::way(degrees);
+        }
+        let m = self.metres(at);
+        unit(sub(self.laid_at(add(m, mul(Self::way(degrees), 20.0))), self.laid_at(m)))
     }
 }
 
@@ -292,6 +460,7 @@ struct Lie {
 }
 
 impl Lie {
+    #[allow(clippy::too_many_arguments)]
     fn new(
         ground: &Ground,
         land: &Land,
@@ -300,6 +469,7 @@ impl Lie {
         seed: u32,
         roads: &[Vec<P2>],
         contour_hill: bool,
+        waterfront: f32,
     ) -> Self {
         let cell = (extent / 150.0).max(0.045);
         let n = (2.0 * extent / cell).ceil() as usize + 1;
@@ -311,7 +481,7 @@ impl Lie {
             for i in 0..n {
                 let k = j * n + i;
                 let p = [low[0] + i as f32 * cell, low[1] + j as f32 * cell];
-                if ground.shore(p) < 0.12 {
+                if ground.shore(p) < waterfront {
                     kind[k] = WATER;
                 } else if ground.river(p) {
                     kind[k] = RIVER;
@@ -2337,6 +2507,8 @@ struct Fabric<'a, 'g> {
     far: std::cell::RefCell<Geometry>,
     /// Whether its river runs between embankments, its houses right behind them (`Ground::buildable_embanked`).
     embanked: bool,
+    /// How far off the sea its houses keep (a port laid from its survey: up to its quay).
+    waterfront: f32,
 }
 
 /// What a lot was built with: nothing, a house still to draw (`Hall`), or a noble's tower.
@@ -2372,9 +2544,9 @@ impl Hall {
 impl Fabric<'_, '_> {
     fn dry(&self, p: P2) -> bool {
         if self.embanked {
-            self.ground.buildable_embanked(self.land, p, 0.12)
+            self.ground.buildable_embanked(self.land, p, self.waterfront)
         } else {
-            self.ground.buildable(self.land, p, 0.12)
+            self.ground.buildable(self.land, p, self.waterfront)
         }
     }
 
@@ -2944,8 +3116,15 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
     // Its old town as big as its people make it (a circle `walled` across each way, in the layout's units: some
     // 3.8 for Milan, 2.7 for Florence, 1.6 for Asti, 0.32..0.92 for small towns of places.bin); Rome's ancient walls
     // hold far more than its people fill.
-    let walled =
-        if site.is_town { small_walled(pop) } else { (0.21 * size).clamp(0.55, 3.8) * if rome { 1.45 } else { 1.0 } };
+    let own_across = plan_of(ground.lat_lon(site.at), site.is_town).and_then(|p| p.walled_across);
+    let walled = if site.is_town {
+        small_walled(pop)
+    } else if let Some(m) = own_across {
+        // (As wide as its walls stood, at the measure the drawn towns' walls are: P-60.)
+        (m * ENLARGED / ground.metres_a_unit(site.at)).min((0.21 * size).clamp(0.55, 3.8))
+    } else {
+        (0.21 * size).clamp(0.55, 3.8) * if rome { 1.45 } else { 1.0 }
+    };
     // How far its borghi grow out along its roads, in the cost of growing (about three times as far along a road as
     // across the fields).
     let spread = walled * (0.1 + 0.25 * growth) * if rome { 0.4 } else { 1.0 };
@@ -2961,6 +3140,8 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
     // Laid out as it stood, where the file has its survey (Florence).
     let laid = own.and_then(|p| p.laid.as_ref()).filter(|_| !rome);
     let survey = laid.map(|l| Survey::new(ground, l));
+    // How far off the sea it builds: a port laid from its survey up to its quay, else well back from the water.
+    let waterfront = if survey.as_ref().is_some_and(|s| s.shore.is_some()) { 0.035 } else { 0.12 };
 
     // Its heart: the seat, or the dry ground nearest it a way off its river (the floods), on whichever bank.
     let heart = {
@@ -3233,7 +3414,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
     // How it grew: the cost of reaching each point of its land from its heart; its old town all that its people
     // fill, nearest first.
     let roads: Vec<Vec<P2>> = mains.iter().map(|m| m.line.points.clone()).collect();
-    let lie = Lie::new(ground, land, heart, extent, site.seed, &roads, site.is_town);
+    let lie = Lie::new(ground, land, heart, extent, site.seed, &roads, site.is_town, waterfront);
     let start = lie.index(heart)?;
     // The old town grew along its main streets too, though less than its borghi did along the roads.
     // A walled small town of `places.bin` (a terra murata) grew round its piazza within one circuit, its walls
@@ -3621,7 +3802,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
     // walls, round inside them (`gridded`).
     let axis = match (laid, bridge_main, river_way) {
         // Laid out as it stood: along its castrum's decumanus (Florence's Via Strozzi and Via del Corso).
-        (Some(l), _, _) => Survey::way(l.grid),
+        (Some(l), _, _) => survey.as_ref().map_or(Survey::way(l.grid), |s| s.way_at(l.castrum_at, l.grid)),
         (_, Some(_), Some((_, d))) => d,
         _ => mains
             .iter()
@@ -4198,7 +4379,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             };
             let mason = super::named::Mason {
                 origin,
-                inward: mul(Survey::way(b.facing), -1.0),
+                inward: mul(s.way_at(b.front, b.facing), -1.0),
                 h: l.grand * s.per_m,
                 v: 1.25 * l.grand * s.per_m,
             };
@@ -4217,7 +4398,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             let (lat, lon) = ground.lat_lon(heart);
             [lon, lat]
         });
-        let sv = Survey { lon, lat, centre: heart, per_m: p.place_scale.unwrap_or(2.5) / mpu };
+        let sv = Survey { lon, lat, centre: heart, per_m: p.place_scale.unwrap_or(2.5) / mpu, shore: None };
         let h = NAMED_GRAND * 2.5 / mpu;
         let near_mains = Near::new(&streets_in);
         let square_ring: Vec<P2> = square.iter().chain(square.first()).copied().collect();
@@ -4228,7 +4409,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                 .collect();
             probes.iter().all(|p| {
                 inside_by(*p, 0.08)
-                    && ground.buildable(land, *p, 0.12)
+                    && ground.buildable(land, *p, waterfront)
                     && near_mains.away(*p) > MAIN + 0.01
                     && !within(&square, *p)
                     && away(&square_ring, *p) > 0.02
@@ -4323,7 +4504,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                 lerp(outline[0], outline[2], 0.25),
                 lerp(outline[1], outline[3], 0.75),
             ];
-            probes.iter().all(|p| outside(*p) < -0.06 * WALLED && ground.buildable(land, *p, 0.12))
+            probes.iter().all(|p| outside(*p) < -0.06 * WALLED && ground.buildable(land, *p, waterfront))
                 && clear_of_mains(outline)
                 && precincts.iter().all(|o| !overlap(&grown(&o.outline, 0.06 * GRAND), outline))
                 && !overlap(outline, &square)
@@ -4427,7 +4608,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                     lerp(lerp(rect[0], rect[1], i as f32 / 4.0), lerp(rect[3], rect[2], i as f32 / 4.0), j as f32 / 4.0)
                 })
                 .collect();
-            probes.iter().all(|p| inside_by(*p, 0.1 * WALLED) && ground.buildable(land, *p, 0.12))
+            probes.iter().all(|p| inside_by(*p, 0.1 * WALLED) && ground.buildable(land, *p, waterfront))
                 && streets_in
                     .iter()
                     .all(|m| m.iter().all(|q| !within(rect, *q)) && probes.iter().all(|p| away(m, *p) > MAIN))
@@ -4546,7 +4727,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                     probes(rect).iter().all(|p| {
                         quarters[0].outside(*p) < -by
                             && inside_by(*p, by)
-                            && ground.buildable(land, *p, 0.12)
+                            && ground.buildable(land, *p, waterfront)
                             && near_streets.away(*p) > MAIN
                     }) && streets_in.iter().all(|m| m.iter().all(|q| !within(rect, *q)))
                         && !overlap(rect, &square)
@@ -4674,7 +4855,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
     // a little larger than the town's measure so its curve reads among the houses.
     let laid_oval = match (laid.and_then(|l| l.amphitheatre), &survey) {
         (Some([lon, lat, bearing, a, b]), Some(s)) => {
-            Some((s.place([lon, lat]), Survey::way(bearing), (a * s.per_m, b * s.per_m)))
+            Some((s.place([lon, lat]), s.way_at([lon, lat], bearing), (a * s.per_m, b * s.per_m)))
         }
         _ => None,
     };
@@ -4693,7 +4874,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                 let bound = framed(c, way, turn(way), (-a - 0.03, a + 0.03), (-b - 0.03, b + 0.03));
                 let clear = bound.iter().chain([c].iter()).all(|p| {
                     inside_by(*p, 0.15)
-                        && ground.buildable(land, *p, 0.12)
+                        && ground.buildable(land, *p, waterfront)
                         && streets_in.iter().all(|s| away(s, *p) > MAIN)
                 }) && yards.iter().all(|y| !overlap(y, &bound))
                     && !overlap(&bound, &square);
@@ -4721,7 +4902,8 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                 let r0 = wheel.core_r(angle) + RING + 0.01;
                 old.map_or(r0, |o| r0.max(o * radius_at(shape, angle)))
             };
-            let usable = |p: P2| inside_by(p, 0.1 * WALLED) && !ground.river(p) && ground.buildable(land, p, 0.12);
+            let usable =
+                |p: P2| inside_by(p, 0.1 * WALLED) && !ground.river(p) && ground.buildable(land, p, waterfront);
             // Lesser streets out, between gates far apart, never at an even pitch: each runs the way its neighbours out
             // to the gates run there (Florence's streets toward its northern gates, Via San Gallo, Via Larga, Via de'
             // Servi, Via della Colonna and Borgo Pinti, run nearly side by side, not fanned out from its heart), from the
@@ -4925,9 +5107,9 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                 && grown_yards.iter().all(|(g, b)| !near_bounds(b, p) || !within(g, p))
                 && inside_by(p, 0.1 * WALLED)
                 && if laid.is_some() {
-                    ground.buildable_embanked(land, p, 0.12)
+                    ground.buildable_embanked(land, p, waterfront)
                 } else {
-                    ground.buildable(land, p, 0.12)
+                    ground.buildable(land, p, waterfront)
                 }
         };
         let ok = |p: P2| {
@@ -4962,8 +5144,9 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             let shape = wheel.shape.clone();
             move |m: P2| length(sub(m, heart)) < o * radius_at(&shape, angle_of(heart, m)) - 0.06
         });
+        let gridded = laid.is_none_or(|l| l.roman);
         let core_cell = |m: P2| {
-            wheel.in_core(m, -0.12)
+            gridded && wheel.in_core(m, -0.12)
                 || (wheel.thin(angle_of(heart, m)) && quarters[0].outside(m) < 0.0)
                 || old_line.as_ref().is_some_and(|within| within(m))
         };
@@ -4997,7 +5180,9 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                 let b = bend.at(p);
                 taken.index(b).is_some_and(|k| !taken.cells[k]) && ok(b) && !wheel.in_core(p, -RING)
             };
-            grid.blocks(&|m: P2| !core_cell(m), &open_at, &mut rest);
+            if gridded {
+                grid.blocks(&|m: P2| !core_cell(m), &open_at, &mut rest);
+            }
         }
         plots.extend(core.iter().map(|quad| Plot { quad: *quad, heart: heart_of(middle(quad)) }));
         // Which sides of a block face a street out or a lesser street (not a lane behind houses).
@@ -5099,7 +5284,9 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                             // streets, a yard of grass and a tree, as the yards behind Florence's houses were.)
                             let on_bank = near_banks.away(p) < 0.06;
                             let on_square = square_rings.iter().any(|(_, ring, _)| away(ring, p) < 0.06);
-                            if on_bank || on_square {
+                            // (A town filled from its streets alone, with no grid's blocks behind them, builds
+                            // there too: Genoa's caruggi had no yards behind their houses.)
+                            if on_bank || on_square || !gridded {
                                 plots.push(Plot { quad, heart: heart_of(p) });
                             } else {
                                 fills.push((Plot { quad, heart: heart_of(p) }, [0; 4]));
@@ -5121,7 +5308,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         };
         let ok = |p: P2| {
             inside_by(p, 0.1 * WALLED)
-                && ground.buildable(land, p, 0.12)
+                && ground.buildable(land, p, waterfront)
                 && off_square(&square, p)
                 && squares.iter().all(|q| off_square(q, p))
                 && near_streets.away(p) > MAIN + 0.01 * FINE
@@ -5260,6 +5447,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         keep_off,
         far: Default::default(),
         embanked: laid.is_some(),
+        waterfront,
     };
     // Its houses within its walls, drawn up close (`City::near`); `fabric.far` from further off.
     let mut near = Geometry::default();
@@ -6576,9 +6764,17 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         stream_bridges(&mut standing, ground, &ways.list, &streams, (stuff.bridges(), tiles));
     }
 
-    // By the sea or a lake, a small port's boats drawn up on the beach before it, a timber jetty or two out from
-    // it, fishing boats off the shore.
-    {
+    // A great port's harbour works (P-60): as they stood where its survey gives them (Genoa's, Naples'), else as its
+    // coast makes them; by the sea or a lake, a small port's boats drawn up on the beach before it, a timber jetty or
+    // two out from it, fishing boats off the shore.
+    let stones = super::harbour::Stones { pale: stuff.pale_stone, tiles };
+    let surveyed = laid.and_then(|l| l.harbour.as_ref()).zip(survey.as_ref());
+    let great = if surveyed.is_none() { super::harbour::great(ground, site) } else { None };
+    if let Some((works, s)) = surveyed {
+        super::harbour::laid(&mut standing, ground, s, works, &stones, &mut rng);
+    } else if let (Some(g), Some(ring)) = (great, circuits.first()) {
+        super::harbour::by_rule(&mut standing, ground, g, ring, walled, size, &stones, &mut rng);
+    } else {
         let mut drawn: Vec<P2> = Vec::new();
         let mut jetties: Vec<P2> = Vec::new();
         for k in 0..96 {

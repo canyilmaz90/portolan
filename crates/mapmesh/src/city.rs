@@ -171,6 +171,7 @@ pub const VENICE: u8 = 5;
 pub const VENETIAN: u8 = 6;
 
 mod country;
+mod harbour;
 mod inland;
 mod named;
 mod venice;
@@ -2918,7 +2919,7 @@ pub(crate) fn arched(out: &mut Geometry, a: P2, b: P2, span: Span, stone: Rgb, t
         );
         let curve = |i: usize| {
             let f = i as f32 / steps as f32;
-            (t0 + (t1 - t0) * f, spring + (crown - spring) * (PI * f).sin().powf(0.6))
+            (t0 + (t1 - t0) * f, spring + (crown - spring) * (PI * f).sin().max(0.0).powf(0.6))
         };
         for i in 0..steps {
             let ((ta, ya), (tb, yb)) = (curve(i), curve(i + 1));
@@ -5291,6 +5292,9 @@ pub fn houses_built() -> u32 {
     inland::HOUSES.with(|h| h.get())
 }
 
+/// Whether the great ports are still built the old way (P-60 builds them as the inland towns are).
+const OLD_PORTS: bool = false;
+
 /// Builds the port city at `site`; `None` if its seat is not by the water.
 pub fn city(ground: &Ground, site: &Site) -> Option<City> {
     if site.special == VENICE {
@@ -5322,7 +5326,9 @@ pub fn city(ground: &Ground, site: &Site) -> Option<City> {
     // (no moles: its boats drawn up on its beach) grows from its heart along its streets as an inland town does
     // (the user, 20 November, of small towns laid as rectangles of blocks along the shore).
     let haven = shore_frame.as_ref().map(|frame| haven_of(ground, frame, site, half).0);
-    if !coastal || site.special == PISA || size <= 6.0 || haven == Some(Haven::Beach) {
+    // (P-60: every port is built so, its houses as fine as an inland town's, and its harbour works beside it:
+    // `harbour`.)
+    if !coastal || site.special == PISA || size <= 6.0 || haven == Some(Haven::Beach) || !OLD_PORTS {
         return inland::town(ground, site, if site.style == 0 { LOMBARD } else { site.style });
     }
     let (axis, hilly, lies, smaller) =
@@ -8293,7 +8299,8 @@ mod tests {
             evidence: 0,
         };
         let built = city(&ground(&parts), &site).expect("Venice");
-        let g = &built.standing;
+        // (Its houses are drawn each up close: `near`, P-60.)
+        let g = &built.near;
         let plaster: Vec<usize> = (0..g.feet.len()).filter(|&k| g.colors[k][3] == PLASTER).collect();
         assert!(plaster.len() > 2000, "{} plaster vertices", plaster.len());
         // Its houses stand on its islands off the mainland's shore, and in Mestre on the mainland.
