@@ -15,6 +15,8 @@
       ],
       "pop": 71400,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -36,6 +38,8 @@
       ],
       "pop": 73200,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "coal",
@@ -69,6 +73,8 @@
       ],
       "pop": 24400,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -90,6 +96,8 @@
       ],
       "pop": 71400,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "iron",
@@ -115,6 +123,8 @@
       ],
       "pop": 41300,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "iron",
@@ -136,6 +146,8 @@
       ],
       "pop": 30100,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "iron",

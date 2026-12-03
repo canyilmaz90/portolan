@@ -15,6 +15,8 @@
       ],
       "pop": 1566800,
       "slots": 11,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -64,6 +66,8 @@
       ],
       "pop": 1066200,
       "slots": 9,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",
@@ -97,6 +101,8 @@
       ],
       "pop": 1479600,
       "slots": 10,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -138,6 +144,8 @@
       ],
       "pop": 435200,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -163,6 +171,8 @@
       ],
       "pop": 718000,
       "slots": 8,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "tea",
@@ -200,6 +210,8 @@
       ],
       "pop": 696400,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -233,6 +245,8 @@
       ],
       "pop": 913900,
       "slots": 8,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",

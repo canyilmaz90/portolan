@@ -15,6 +15,8 @@
       ],
       "pop": 17000,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Cuneo: Savoyard walled wedge-plateau town (founded 1198, fortified 14th-15th c.)",
       "resources": [
         {
           "id": "grain",
@@ -36,6 +38,8 @@
       ],
       "pop": 19300,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Mondovì: medieval walled hilltop commune (founded 1198)",
       "resources": [
         {
           "id": "grain",

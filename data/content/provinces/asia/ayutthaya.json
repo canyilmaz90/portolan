@@ -15,6 +15,8 @@
       ],
       "pop": 104400,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Ayutthaya Kingdom: island capital founded 1351, surrounded by rivers, moats and brick-and-earth ramparts",
       "resources": [
         {
           "id": "rice",
@@ -36,6 +38,8 @@
       ],
       "pop": 52200,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         100.6,
         13.6
@@ -69,6 +73,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -81,6 +87,8 @@
       ],
       "pop": 95600,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -114,6 +122,8 @@
       ],
       "pop": 43500,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",

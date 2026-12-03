@@ -15,6 +15,8 @@
       ],
       "pop": 20000,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Stari Bar: Venetian fortified hill town (Antivari) with stone walls",
       "port": [
         19.09,
         42.09
@@ -40,6 +42,8 @@
       ],
       "pop": 65700,
       "slots": 6,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Durrës Castle: Byzantine-Venetian stone city walls and Venetian Tower (15th c.)",
       "port": [
         19.45,
         41.32
@@ -77,6 +81,8 @@
       ],
       "pop": 18800,
       "slots": 5,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Fortifications of Kotor: Venetian coastal stone walls ascending to San Giovanni fortress",
       "port": [
         18.765,
         42.435

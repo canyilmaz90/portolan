@@ -15,6 +15,8 @@
       ],
       "pop": 148400,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "coal",
@@ -44,6 +46,8 @@
       ],
       "pop": 95000,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

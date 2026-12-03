@@ -15,6 +15,8 @@
       ],
       "pop": 35500,
       "slots": 8,
+      "walls": 2,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Mura romane di Aosta: intact Roman ashlar stone circuit with medieval towers",
       "resources": [
         {
           "id": "iron",

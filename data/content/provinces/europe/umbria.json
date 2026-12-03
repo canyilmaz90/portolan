@@ -15,6 +15,8 @@
       ],
       "pop": 22400,
       "slots": 3,
+      "walls": 2,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Orvieto: volcanic-cliff natural fortress with medieval stone walls and Rocca Albornoz (1364)",
       "resources": [
         {
           "id": "wine",
@@ -36,6 +38,8 @@
       ],
       "pop": 48000,
       "slots": 4,
+      "walls": 2,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Mura di Perugia: Etruscan and medieval stone circuits (prior to Rocca Paolina of 1540)",
       "resources": [
         {
           "id": "grain",
@@ -61,6 +65,8 @@
       ],
       "pop": 33300,
       "slots": 4,
+      "walls": 2,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Spoleto: medieval stone circuit crowned by Rocca Albornoziana (1359-70)",
       "resources": [
         {
           "id": "grain",
@@ -86,6 +92,8 @@
       ],
       "pop": 18600,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Terni: Roman-medieval walled town in Umbria",
       "resources": [
         {
           "id": "grain",

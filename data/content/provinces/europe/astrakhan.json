@@ -15,6 +15,8 @@
       ],
       "pop": 24000,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "salt",
@@ -40,6 +42,8 @@
       ],
       "pop": 21900,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",
@@ -73,6 +77,8 @@
       ],
       "pop": 9600,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         47.35,
         45.38
@@ -106,6 +112,8 @@
       ],
       "pop": 12800,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -127,6 +135,8 @@
       ],
       "pop": 6100,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",

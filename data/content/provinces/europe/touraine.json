@@ -15,6 +15,8 @@
       ],
       "pop": 75600,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",
@@ -44,6 +46,8 @@
       ],
       "pop": 31800,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -65,6 +69,8 @@
       ],
       "pop": 145700,
       "slots": 6,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Arcis enclosure (Q106780173)",
       "resources": [
         {
           "id": "wine",

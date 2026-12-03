@@ -15,6 +15,8 @@
       ],
       "pop": 215100,
       "slots": 9,
+      "walls": 3,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Ark of Bukhara: monumental royal citadel and walled shahristan",
       "resources": [
         {
           "id": "cotton",
@@ -56,6 +58,8 @@
       ],
       "pop": 123400,
       "slots": 8,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "cotton",
@@ -85,6 +89,8 @@
       ],
       "pop": 56200,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -114,6 +120,8 @@
       ],
       "pop": 66800,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -143,6 +151,8 @@
       ],
       "pop": 53500,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "cotton",
@@ -168,6 +178,8 @@
       ],
       "pop": 242000,
       "slots": 10,
+      "walls": 3,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Samarkand: Timur's rebuilt city walls (6 gates) and Gök Saray citadel",
       "resources": [
         {
           "id": "grain",
@@ -219,6 +231,8 @@
       ],
       "pop": 116100,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

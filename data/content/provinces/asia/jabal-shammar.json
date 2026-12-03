@@ -15,6 +15,8 @@
       ],
       "pop": 6600,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -48,6 +50,8 @@
       ],
       "pop": 6600,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         48.49,
         28.43
@@ -81,6 +85,8 @@
       ],
       "pop": 41900,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fruit",
@@ -132,6 +138,8 @@
       ],
       "pop": 3300,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -153,6 +161,8 @@
       ],
       "pop": 3300,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -174,6 +184,8 @@
       ],
       "pop": 23100,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fruit",

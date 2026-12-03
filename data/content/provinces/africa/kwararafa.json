@@ -15,6 +15,8 @@
       ],
       "pop": 144400,
       "slots": 8,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",
@@ -48,6 +50,8 @@
       ],
       "pop": 134100,
       "slots": 8,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",

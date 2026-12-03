@@ -15,6 +15,8 @@
       ],
       "pop": 99600,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "stone",
@@ -70,6 +72,8 @@
       ],
       "pop": 81500,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -91,6 +95,8 @@
       ],
       "pop": 52100,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         36.695,
         22.185
@@ -128,6 +134,8 @@
       ],
       "pop": 154100,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -157,6 +165,8 @@
       ],
       "pop": 199100,
       "slots": 8,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -204,6 +214,8 @@
       ],
       "pop": 99600,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

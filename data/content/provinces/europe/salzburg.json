@@ -15,6 +15,8 @@
       ],
       "pop": 73200,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "salt",
@@ -40,6 +42,8 @@
       ],
       "pop": 18800,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -61,6 +65,8 @@
       ],
       "pop": 37600,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "gold",
@@ -90,6 +96,8 @@
       ],
       "pop": 139000,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Hohensalzburg Fortress (Q679292, built 1077)",
       "resources": [
         {
           "id": "salt",

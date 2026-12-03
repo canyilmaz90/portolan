@@ -15,6 +15,8 @@
       ],
       "pop": 36400,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -48,6 +50,8 @@
       ],
       "pop": 57400,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fruit",
@@ -103,6 +107,8 @@
       ],
       "pop": 14000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -124,6 +130,8 @@
       ],
       "pop": 77000,
       "slots": 8,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Qazvin: medieval Seljuk-Timurid walled plateau city",
       "resources": [
         {
           "id": "grain",
@@ -173,6 +181,8 @@
       ],
       "pop": 53200,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "salt",
@@ -222,6 +232,8 @@
       ],
       "pop": 42000,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wool",
@@ -247,6 +259,8 @@
       ],
       "pop": 35000,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -272,6 +286,8 @@
       ],
       "pop": 51100,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -313,6 +329,8 @@
       ],
       "pop": 151800,
       "slots": 10,
+      "walls": 0,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Tehran: unwalled market village in 1490 (first wall was Shah Tahmasp's adobe circuit built 1553-54)",
       "resources": [
         {
           "id": "grain",

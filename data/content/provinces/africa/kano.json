@@ -15,6 +15,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -27,6 +29,8 @@
       ],
       "pop": 149500,
       "slots": 8,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Ancient Kano City Walls: 14 km earthen city walls begun 1095 and expanded under Muhammad Rumfa (1463-99)",
       "resources": [
         {
           "id": "dyes",

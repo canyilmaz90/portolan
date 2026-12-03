@@ -15,6 +15,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -27,6 +29,8 @@
       ],
       "pop": 55900,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Enceintes médiévales de Colmar (Q3053757, built 1220)",
       "resources": [
         {
           "id": "wine",
@@ -56,6 +60,8 @@
       ],
       "pop": 127000,
       "slots": 8,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Porte des Bouchers (Q108773993, built 1280)",
       "resources": [
         {
           "id": "grain",
@@ -93,6 +99,8 @@
       ],
       "pop": 45900,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -122,6 +130,8 @@
       ],
       "pop": 43800,
       "slots": 5,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Porte des Chevaliers (Q1411045, built 1230)",
       "resources": [
         {
           "id": "grain",

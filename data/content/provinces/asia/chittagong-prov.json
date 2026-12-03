@@ -15,6 +15,8 @@
       ],
       "pop": 308000,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         91.83,
         22.34

@@ -15,6 +15,8 @@
       ],
       "pop": 14000,
       "slots": 4,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Methoni Castle and Koroni Castle: massive Venetian stone sea fortresses in 1490 (taken by the Ottomans in 1500)",
       "port": [
         21.705,
         36.825
@@ -48,6 +50,8 @@
       ],
       "pop": 10900,
       "slots": 3,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Monemvasia: Venetian rock-island stone fortress with upper citadel and lower sea walls",
       "port": [
         23.05,
         36.69
@@ -73,6 +77,8 @@
       ],
       "pop": 22500,
       "slots": 5,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Akronauplia and Bourtzi: Venetian fortified peninsula city and sea castle (1473)",
       "port": [
         22.8,
         37.57

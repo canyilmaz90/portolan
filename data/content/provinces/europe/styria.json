@@ -15,6 +15,8 @@
       ],
       "pop": 30100,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "iron",
@@ -36,6 +38,8 @@
       ],
       "pop": 62000,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -69,6 +73,8 @@
       ],
       "pop": 35700,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "Wikipedia (CC BY-SA 4.0): Graz (\"fortified settlement\")",
       "resources": [
         {
           "id": "grain",
@@ -90,6 +96,8 @@
       ],
       "pop": 18800,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",
@@ -111,6 +119,8 @@
       ],
       "pop": 35700,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",
@@ -132,6 +142,8 @@
       ],
       "pop": 35700,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "iron",
@@ -165,6 +177,8 @@
       ],
       "pop": 24400,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -186,6 +200,8 @@
       ],
       "pop": 47000,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",
@@ -211,6 +227,8 @@
       ],
       "pop": 35700,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "iron",
@@ -232,6 +250,8 @@
       ],
       "pop": 94000,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",
@@ -253,6 +273,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": []
     }
   ]

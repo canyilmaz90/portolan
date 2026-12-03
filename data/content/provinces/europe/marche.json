@@ -15,6 +15,8 @@
       ],
       "pop": 66600,
       "slots": 6,
+      "walls": 2,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Mura di Ancona: maritime republic stone circuit and papal Rocca",
       "port": [
         13.51,
         43.62
@@ -44,6 +46,8 @@
       ],
       "pop": 37100,
       "slots": 4,
+      "walls": 2,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Ascoli Piceno: medieval travertine city walls, gates and Forte Malatesta (1349)",
       "port": [
         13.88,
         42.95
@@ -73,6 +77,8 @@
       ],
       "pop": 18600,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Camerino: Da Varano hilltop city walls (prior to Rocca Borgesca of 1503)",
       "resources": [
         {
           "id": "livestock",
@@ -94,6 +100,8 @@
       ],
       "pop": 22400,
       "slots": 3,
+      "walls": 2,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Fermo: Sforza-era brick walls (1440s) crowning Girfalco hill",
       "resources": [
         {
           "id": "grain",
@@ -115,6 +123,8 @@
       ],
       "pop": 18600,
       "slots": 3,
+      "walls": 2,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Mura di Macerata: brick communal circuit rebuilt in the 14th-15th centuries",
       "resources": [
         {
           "id": "grain",

@@ -15,6 +15,8 @@
       ],
       "pop": 34300,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         -8.65,
         40.64
@@ -48,6 +50,8 @@
       ],
       "pop": 51300,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wool",
@@ -85,6 +89,8 @@
       ],
       "pop": 68000,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         -8.86,
         40.155
@@ -146,6 +152,8 @@
       ],
       "pop": 49600,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -187,6 +195,8 @@
       ],
       "pop": 57200,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",

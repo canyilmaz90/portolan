@@ -15,6 +15,8 @@
       ],
       "pop": 121200,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",

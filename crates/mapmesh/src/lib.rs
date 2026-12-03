@@ -14,6 +14,7 @@ mod heights;
 mod hills;
 mod labels;
 mod noise;
+mod places;
 mod ports;
 mod rivers;
 mod roads;
@@ -22,8 +23,9 @@ mod water;
 
 pub use build::{Mesh, Shore, Tile, borders, build, shores, smooth_borders};
 pub use city::{
-    City, Geometry as CityGeometry, Ground as CityGround, Link as CityLink, Neighbor as CityNeighbor, Site as CitySite,
-    Stretch as RoadStretch, Tree as CityTree, VENETIAN, VENICE, Wet, by_water, city, houses_built, venice_mainland,
+    City, Geometry as CityGeometry, Ground as CityGround, LOMBARD, Link as CityLink, Neighbor as CityNeighbor,
+    Site as CitySite, Stretch as RoadStretch, Tree as CityTree, VENETIAN, VENICE, Wet, by_water, city, houses_built,
+    small_walled, venice_mainland,
 };
 pub use coast::coast_detail;
 pub use flats::{FLAT_PER_PX, Flat, Flats, flat as town_flat};
@@ -31,9 +33,14 @@ pub use heights::{HeightField, f16_bits};
 pub use hills::{Hill, hills};
 pub use labels::{Label, LabelMap};
 pub use noise::tiling_noise;
+pub use places::{
+    EVIDENCE_BURINGH, EVIDENCE_COMMUNE, EVIDENCE_HAND, EVIDENCE_MOVED, EVIDENCE_PLACED, EVIDENCE_SEE, PLACE_TOWN,
+    PLACE_VILLAGE, Place, PlaceCounty, Places, parse_places,
+};
 pub use ports::{CoastField, Port, PortName};
 pub use rivers::{River, RiverBand, build_rivers, parse_rivers, river_bands};
 pub use roads::{
     Network as RoadNetwork, Road, Seat as RoadSeat, lay as lay_roads, network as road_network, reach as town_reach,
+    seat_reach,
 };
 pub use shapes::{Shape, Shapes, parse};

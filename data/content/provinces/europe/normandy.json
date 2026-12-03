@@ -15,6 +15,8 @@
       ],
       "pop": 85200,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "horses",
@@ -48,6 +50,8 @@
       ],
       "pop": 51500,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Donjon d'Argentan (Q22963484, built 1200)",
       "resources": [
         {
           "id": "horses",
@@ -77,6 +81,8 @@
       ],
       "pop": 64400,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         -1.36,
         48.69
@@ -106,6 +112,8 @@
       ],
       "pop": 48200,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -131,6 +139,8 @@
       ],
       "pop": 112300,
       "slots": 8,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         -0.75,
         49.35
@@ -168,6 +178,8 @@
       ],
       "pop": 80400,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         -1.62,
         49.64
@@ -201,6 +213,8 @@
       ],
       "pop": 72300,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         1.415,
         50.045
@@ -226,6 +240,8 @@
       ],
       "pop": 126900,
       "slots": 8,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -259,6 +275,8 @@
       ],
       "pop": 56300,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         0.37,
         49.76
@@ -284,6 +302,8 @@
       ],
       "pop": 88500,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         0.23,
         49.42
@@ -317,6 +337,8 @@
       ],
       "pop": 111900,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Rouen and Rouen Castle: extensive 13th-14th c. Capetian stone enceinte and Philip Augustus's Château Bouvreuil (1204)",
       "resources": [
         {
           "id": "grain",
@@ -346,6 +368,8 @@
       ],
       "pop": 88500,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",

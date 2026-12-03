@@ -15,6 +15,8 @@
       ],
       "pop": 35700,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         147.18,
         -9.44
@@ -52,6 +54,8 @@
       ],
       "pop": 25500,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         145.78,
         -7.97
@@ -81,6 +85,8 @@
       ],
       "pop": 35700,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         151.07,
         -8.53
@@ -126,6 +132,8 @@
       ],
       "pop": 18700,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",
@@ -151,6 +159,8 @@
       ],
       "pop": 17000,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         143.2,
         -9.04
