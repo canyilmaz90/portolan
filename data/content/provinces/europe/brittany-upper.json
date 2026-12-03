@@ -38,8 +38,8 @@
       ],
       "pop": 74400,
       "slots": 5,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Gate Saint-Léonard (Q115193416, built 1250) (+2 nearby); Buringh 1500: Fougeres 4k (CC0)",
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Gate Saint-Léonard (Q115193416, built 1250) (+1 nearby); Buringh 1500: Fougeres 4k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -65,8 +65,8 @@
       ],
       "pop": 60200,
       "slots": 5,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Gate Vannetaise (Q107343808, built 1301) (+4 nearby); Buringh 1500: Guerande 4k (CC0)",
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Gate Vannetaise (Q107343808, built 1301) (+2 nearby); Buringh 1500: Guerande 4k (CC0)",
       "port": [
         -2.43,
         47.33
@@ -93,7 +93,7 @@
       "pop": 150100,
       "slots": 7,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Porte Saint-Pierre (Nantes) (Q3398969) (+2 nearby); Buringh 1500: Nantes 14k (CC0)",
+      "wallsSource": "Wikidata (CC0): Medieval wall of Nantes (Q16632074); Buringh 1500: Nantes 14k (CC0)",
       "resources": [
         {
           "id": "wine",
@@ -124,7 +124,7 @@
       "pop": 130300,
       "slots": 6,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Porte Mordelaise (Q3399205) (+1 nearby); Buringh 1500: Rennes 13k (CC0)",
+      "wallsSource": "Wikidata (CC0): City walls of Rennes (Q3424625, built 300); Buringh 1500: Rennes 13k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -155,7 +155,7 @@
       "pop": 75600,
       "slots": 6,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): fortifications of Dol-de-Bretagne (Q138465435)",
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: St Malo 4k (CC0)",
       "port": [
         -2.02,
         48.65

@@ -16,7 +16,7 @@
       "pop": 43800,
       "slots": 5,
       "walls": 1,
-      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts",
+      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts; Buringh 1500: Novi Sad 1k (CC0)",
       "resources": [
         {
           "id": "grain",

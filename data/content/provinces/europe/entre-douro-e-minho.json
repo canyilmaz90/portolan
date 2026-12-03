@@ -39,7 +39,7 @@
       "pop": 36200,
       "slots": 5,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Muralha Primitiva (Q10333260) (+2 nearby); Buringh 1500: Porto 14k (CC0)",
+      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Porto 14k (CC0)",
       "port": [
         -8.61,
         41.15
@@ -66,7 +66,7 @@
       "pop": 28600,
       "slots": 5,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): city gate (Q126911539)",
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Viana do Castelo 6k (CC0)",
       "port": [
         -8.83,
         41.695

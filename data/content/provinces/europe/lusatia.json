@@ -43,7 +43,7 @@
       "pop": 28900,
       "slots": 4,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Stadtmauer Cottbus (Q98144967) (+1 nearby); Buringh 1500: Cottbus 3k (CC0)",
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Cottbus 3k (CC0)",
       "resources": [
         {
           "id": "fish",
@@ -96,8 +96,8 @@
       ],
       "pop": 36100,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Zittau 5k (CC0)",
+      "walls": 2,
+      "wallsSource": "rule (HRE/Central Europe): major chartered or imperial city with stone walls (Isenmann); Buringh 1500: Goerlitz 8k (CC0)",
       "resources": [
         {
           "id": "flax",

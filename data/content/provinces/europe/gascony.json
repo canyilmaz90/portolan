@@ -70,7 +70,7 @@
       "pop": 110700,
       "slots": 7,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Town gate of Fourcès (Q22939138); Buringh 1500: Condom 2k (CC0)",
+      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Condom 2k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -97,7 +97,7 @@
       "pop": 42700,
       "slots": 3,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Enceinte gallo-romaine de Dax (Q3053747); Buringh 1500: Dax 3k (CC0)",
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Dax 3k (CC0)",
       "resources": [
         {
           "id": "salt",
@@ -119,8 +119,8 @@
       ],
       "pop": 61300,
       "slots": 4,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Porte de Mousserolles (Q17486662) (+2 nearby); Buringh 1500: Bayonne 7k (CC0)",
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Bayonne 7k (CC0)",
       "port": [
         -1.47,
         43.49

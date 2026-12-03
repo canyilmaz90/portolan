@@ -15,8 +15,8 @@
       ],
       "pop": 14200,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Porte de ville de Montjoie-en-Couserans (Q22937147)",
+      "walls": 0,
+      "wallsSource": "rule (France/Iberia): rural or mountain district without a walled seat",
       "resources": [
         {
           "id": "livestock",

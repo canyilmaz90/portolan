@@ -39,7 +39,7 @@
       "pop": 31200,
       "slots": 5,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Alcazaba of Badajoz (Q527301) (+1 nearby); Buringh 1500: Badajoz 9k (CC0)",
+      "wallsSource": "Wikidata (CC0): Alcazaba of Badajoz (Q527301); Buringh 1500: Badajoz 9k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -66,7 +66,7 @@
       "pop": 24200,
       "slots": 4,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Arco del Cristo (Q5703183) (+2 nearby); Buringh 1500: Cacares 8k (CC0)",
+      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Cacares 8k (CC0)",
       "resources": [
         {
           "id": "livestock",
@@ -198,7 +198,7 @@
       "pop": 17200,
       "slots": 4,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Alcázar de los Bejarano (Q99295390); Buringh 1500: Trujillo 8k (CC0)",
+      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Trujillo 8k (CC0)",
       "resources": [
         {
           "id": "livestock",
@@ -220,8 +220,8 @@
       ],
       "pop": 19100,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Arco de Jerez (Q5703138) (+1 nearby); Buringh 1500: Fuente del Maestre 4k (CC0)",
+      "walls": 0,
+      "wallsSource": "rule (France/Iberia): rural or mountain district without a walled seat",
       "resources": [
         {
           "id": "livestock",

@@ -16,7 +16,7 @@
       "pop": 5000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Persia/Central Asia): sparse desert or high mountain district without town walls",
+      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
       "resources": [
         {
           "id": "livestock",
@@ -39,7 +39,7 @@
       "pop": 26800,
       "slots": 5,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): city gate (Q139436088) (+3 nearby)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Erzurum Castle: Byzantine-Saltukid-Aq Qoyunlu double basalt city walls and inner citadel",
       "resources": [
         {
           "id": "livestock",

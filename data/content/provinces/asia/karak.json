@@ -50,8 +50,8 @@
       ],
       "pop": 11600,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): city gate (Q126709460)",
+      "walls": 0,
+      "wallsSource": "rule (Egypt/Levant): open rural Nile or desert district",
       "port": [
         35,
         29.53
@@ -172,7 +172,7 @@
       "pop": 5500,
       "slots": 4,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Jebal el Habis (Crusader castle) (Q71551736) (+1 nearby)",
+      "wallsSource": "Wikidata (CC0): Jebal el Habis (Crusader castle) (Q71551736)",
       "resources": [
         {
           "id": "fruit",

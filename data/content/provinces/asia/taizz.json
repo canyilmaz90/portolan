@@ -86,8 +86,8 @@
       ],
       "pop": 22100,
       "slots": 6,
-      "walls": 0,
-      "wallsSource": "rule (Arabia): open desert or pastoral tribal district",
+      "walls": 1,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Taiz and Cairo Castle (Taiz): Rasulid-Tahirid walled highland city beneath Al-Qahira fortress",
       "port": [
         43.25,
         13.32

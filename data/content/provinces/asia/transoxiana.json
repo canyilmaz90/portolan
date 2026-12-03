@@ -59,7 +59,7 @@
       "pop": 123400,
       "slots": 8,
       "walls": 0,
-      "wallsSource": "rule (Persia/Central Asia): sparse desert or high mountain district without town walls",
+      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
       "resources": [
         {
           "id": "cotton",
@@ -89,8 +89,8 @@
       ],
       "pop": 56200,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (Persia/Central Asia): walled mudbrick or stone town (Tracy; McChesney)",
+      "walls": 0,
+      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
       "resources": [
         {
           "id": "grain",
@@ -152,7 +152,7 @@
       "pop": 53500,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (Persia/Central Asia): sparse desert or high mountain district without town walls",
+      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
       "resources": [
         {
           "id": "cotton",
@@ -232,7 +232,7 @@
       "pop": 116100,
       "slots": 6,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): City walls (Shahrisabz) (Q122808843)",
+      "wallsSource": "rule (Persia/Central Asia): walled mudbrick or stone town (Tracy; McChesney)",
       "resources": [
         {
           "id": "grain",

@@ -73,8 +73,8 @@
       ],
       "pop": 35700,
       "slots": 4,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Neutor (Q1571323) (+3 nearby); Buringh 1500: Graz 5k (CC0)",
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Graz 5k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -96,8 +96,8 @@
       ],
       "pop": 18800,
       "slots": 3,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): city walls (Q60351717) (+2 nearby)",
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": [
         {
           "id": "wine",
@@ -142,8 +142,8 @@
       ],
       "pop": 35700,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): city walls (Q38126043) (+1 nearby)",
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": [
         {
           "id": "iron",
@@ -227,8 +227,8 @@
       ],
       "pop": 35700,
       "slots": 4,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Sautörl (Q38178219) (+5 nearby)",
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": [
         {
           "id": "iron",

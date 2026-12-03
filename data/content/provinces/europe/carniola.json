@@ -39,7 +39,7 @@
       "pop": 80800,
       "slots": 6,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): City wall of Kranj (Q12794275)",
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann)",
       "resources": [
         {
           "id": "iron",
@@ -167,8 +167,8 @@
       ],
       "pop": 22500,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): City walls of Novo mesto (Q60353851)",
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": [
         {
           "id": "wine",

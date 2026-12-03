@@ -77,8 +77,8 @@
       ],
       "pop": 60700,
       "slots": 7,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Citadel of Cluj-Napoca (Q998942); Buringh 1500: Cluj 6k (CC0)",
+      "walls": 1,
+      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts; Buringh 1500: Cluj 6k (CC0)",
       "resources": [
         {
           "id": "salt",
@@ -122,8 +122,8 @@
       ],
       "pop": 36500,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Citadel of Târgu Mureș (Q12723882)",
+      "walls": 1,
+      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts",
       "resources": [
         {
           "id": "grain",

@@ -15,8 +15,8 @@
       ],
       "pop": 176000,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (India): walled regional centre or fort town (Nossov)",
+      "walls": 0,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Pudukkottai: rural dryland Tamil district in 1490 (planned town founded only in the 17th-18th centuries)",
       "resources": [
         {
           "id": "grain",

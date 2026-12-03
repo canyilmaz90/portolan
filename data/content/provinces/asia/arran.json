@@ -62,8 +62,8 @@
       ],
       "pop": 126100,
       "slots": 10,
-      "walls": 2,
-      "wallsSource": "rule (Persia/Central Asia): major walled oasis or plateau city (Tracy; McChesney)",
+      "walls": 1,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Ganja: medieval walled city of Arran (prior to 1588 Ottoman fortress)",
       "resources": [
         {
           "id": "grain",
@@ -144,8 +144,8 @@
       ],
       "pop": 20500,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "rule (Persia/Central Asia): walled mudbrick or stone town (Tracy; McChesney)",
+      "walls": 0,
+      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
       "resources": [
         {
           "id": "livestock",
@@ -240,8 +240,8 @@
       ],
       "pop": 18900,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (Persia/Central Asia): walled mudbrick or stone town (Tracy; McChesney)",
+      "walls": 0,
+      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
       "resources": [
         {
           "id": "livestock",
@@ -271,8 +271,8 @@
       ],
       "pop": 29900,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (Persia/Central Asia): walled mudbrick or stone town (Tracy; McChesney)",
+      "walls": 0,
+      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
       "resources": [
         {
           "id": "grain",
@@ -303,7 +303,7 @@
       "pop": 14200,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Persia/Central Asia): sparse desert or high mountain district without town walls",
+      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
       "resources": [
         {
           "id": "grain",

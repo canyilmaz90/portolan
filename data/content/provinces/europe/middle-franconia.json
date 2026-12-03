@@ -15,8 +15,8 @@
       ],
       "pop": 74700,
       "slots": 4,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Cultural heritage D-5-6629-0019 in Ansbach (Q98255166) (+4 nearby); Buringh 1500: Ansbach 2k (CC0)",
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Ansbach 2k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -42,8 +42,8 @@
       ],
       "pop": 2000,
       "slots": 3,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Cultural heritage D-5-6431-0153 in Herzogenaurach (Q98267065) (+6 nearby); Buringh 1500: Erlangen 1k (CC0)",
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": []
     },
     {
@@ -56,8 +56,8 @@
       ],
       "pop": 58600,
       "slots": 4,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Pleinfelder Tor (Q1228215) (+17 nearby)",
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann)",
       "resources": [
         {
           "id": "grain",
@@ -83,8 +83,8 @@
       ],
       "pop": 2000,
       "slots": 3,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Schauflersturm (Q98630058) (+10 nearby)",
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": []
     },
     {

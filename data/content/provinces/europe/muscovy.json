@@ -38,8 +38,8 @@
       ],
       "pop": 28700,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): kremlin (Q84149782); Buringh 1500: Kaluga 2k (CC0)",
+      "walls": 0,
+      "wallsSource": "rule (Rus'): unwalled northern forest or frontier settlement",
       "resources": [
         {
           "id": "timber",
@@ -185,7 +185,7 @@
       "pop": 27100,
       "slots": 5,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Serpukhov Kremlin (Q4417806); Buringh 1500: Serpuhov 2k (CC0)",
+      "wallsSource": "rule (Rus'): timber-and-earth ostrog / detinets enclosure (Martin)",
       "resources": [
         {
           "id": "grain",
@@ -211,8 +211,8 @@
       ],
       "pop": 92600,
       "slots": 8,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Volokolamsk Kremlin (Q4123862)",
+      "walls": 1,
+      "wallsSource": "rule (Rus'): timber-and-earth ostrog / detinets enclosure (Martin)",
       "resources": [
         {
           "id": "timber",

@@ -30,7 +30,7 @@
       "pop": 50700,
       "slots": 5,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): city gate (Q126372215)",
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann)",
       "resources": [
         {
           "id": "wine",
@@ -91,8 +91,8 @@
       ],
       "pop": 50700,
       "slots": 5,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Rampart of the Rue des Tonneliers (Q29928461) (+2 nearby); Buringh 1500: Sion 2k (CC0)",
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Sion 2k (CC0)",
       "resources": [
         {
           "id": "wine",

@@ -15,8 +15,8 @@
       ],
       "pop": 94700,
       "slots": 5,
-      "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Nicomedia (İzmit): Byzantine stone city walls standing in 1490 (repaired by Bayezid II after the 1509 earthquake)",
       "port": [
         29.92,
         40.77

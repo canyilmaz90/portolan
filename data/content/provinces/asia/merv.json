@@ -16,7 +16,7 @@
       "pop": 69900,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Persia/Central Asia): sparse desert or high mountain district without town walls",
+      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
       "resources": [
         {
           "id": "grain",
@@ -46,8 +46,8 @@
       ],
       "pop": 181100,
       "slots": 9,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Shahriar Ark (Q111034855)",
+      "walls": 0,
+      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
       "resources": [
         {
           "id": "grain",
@@ -104,7 +104,7 @@
       "pop": 13600,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Persia/Central Asia): sparse desert or high mountain district without town walls",
+      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
       "resources": [
         {
           "id": "grain",
@@ -127,7 +127,7 @@
       "pop": 26900,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Persia/Central Asia): sparse desert or high mountain district without town walls",
+      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
       "resources": [
         {
           "id": "grain",

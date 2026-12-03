@@ -62,7 +62,7 @@
       "pop": 32400,
       "slots": 5,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Puerta de Toledo (Q42904680); Buringh 1500: Ciudad Real 6k (CC0)",
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Ciudad Real 6k (CC0)",
       "resources": [
         {
           "id": "grain",

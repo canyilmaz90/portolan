@@ -16,7 +16,7 @@
       "pop": 528000,
       "slots": 7,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): City wall of Jaipur (Q5124044) (+1 nearby)",
+      "wallsSource": "rule (India): fortified sultanate or kingdom capital (Nossov)",
       "resources": [
         {
           "id": "salt",

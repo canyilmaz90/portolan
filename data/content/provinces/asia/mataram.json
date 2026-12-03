@@ -73,8 +73,8 @@
       ],
       "pop": 492200,
       "slots": 9,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Plengkung Jagasura (Q122843054) (+3 nearby)",
+      "walls": 0,
+      "wallsSource": "rule (Maritime Southeast Asia): open coastal or island settlement (Reid)",
       "resources": [
         {
           "id": "rice",

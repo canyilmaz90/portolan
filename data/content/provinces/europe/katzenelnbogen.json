@@ -16,7 +16,7 @@
       "pop": 21400,
       "slots": 3,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): city walls (Q116749088); Buringh 1500: Darmstadt 1k (CC0)",
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Darmstadt 1k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -52,8 +52,8 @@
       ],
       "pop": 2000,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): city gate (Q126710372)",
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": []
     }
   ]

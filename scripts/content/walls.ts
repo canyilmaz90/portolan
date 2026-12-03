@@ -307,8 +307,10 @@ const WALLED_AFRICA_STATES = new Set([
   "pate",
   "torwa",
   "mutapa",
-  "adal",
 ]);
+const SWAHILI_STATES = new Set(["kilwa", "mombasa", "malindi", "pate"]);
+const SHONA_STATES = new Set(["torwa", "mutapa"]);
+const SAHEL_STATES = new Set(["songhai", "mali"]);
 const PALISADED_NA_STATES = new Set(["iroquois", "plaquemine", "caddo"]);
 const MAORI_PA_COUNTIES = new Set([
   "northland",
@@ -374,12 +376,14 @@ function classifyRegion(
   if (STEPPE_STATES.has(h) || (nation.government.form === "tribal" && (continent === "asia" || continent === "europe"))) {
     return "Nomad & Unowned Lands";
   }
+  if (h === "portugal" && province.id === "portuguese-morocco") return "Maghreb";
+  if (h === "portugal" && continent === "africa") return "Sub-Saharan Africa";
   if (WESTERN_EU_STATES.has(h)) return "France & Iberia";
   if (BRITISH_STATES.has(h) || IRISH_STATES.has(h)) return "Britain & Ireland";
   if (SCANDINAVIAN_STATES.has(h)) return "Scandinavia";
   if (EASTERN_EU_STATES.has(h)) return "Poland, Hungary & Eastern Europe";
   if (RUS_STATES.has(h)) return "Rus'";
-  if (MAGHREB_STATES.has(h) || (h === "portugal" && continent === "africa")) return "Maghreb";
+  if (MAGHREB_STATES.has(h)) return "Maghreb";
   if (h === "mamluks") return "Egypt & Levant";
   if (PERSIA_CA_STATES.has(h)) return "Persia & Central Asia";
   if (ARABIA_STATES.has(h)) return "Arabia";
@@ -414,21 +418,134 @@ const VALID_WIKIDATA_KINDS = new Set([
 ]);
 
 const CITADEL_KINDS = new Set(["citadel", "kremlin", "detinets", "alcazaba"]);
-const DATED_ONLY_KINDS = new Set(["fortress_pre1490", "pre1490_fort", "defensive_wall_pre1490", "fortification_pre1490"]);
+const MEDIEVAL_CLASS_KINDS = new Set([
+  "free_imperial_city_all",
+  "free_imperial_city",
+  "detinets",
+  "alcazaba",
+  "chinese_wall",
+]);
+const MEDIEVAL_LABEL_RX =
+  /\b(medieval|middle ages|byzantine|romanesque|gothic|almohad|almoravid|marinid|abbasid|ayyubid|mamluk|seljuk|hafsid|zayyanid|nasrid|ming|song|tang|yuan|carolingian|norman|crusader|templars?|teutonic|barbarossa|philippe auguste|charles v|visconti|scaliger|piast|lusignan|1[0-4]th|15th)\b/i;
 const EXCLUDED_LABEL_RX =
-  /\b(star fort|vauban|world war|wwii|ww2|bunker|battery|colonial|presidio|maginot|atlantic wall|berlin wall|16th|17th|18th|19th|20th|hadrian|antonine|offa|danewirke|limes|great wall)\b/i;
+  /\b(acropolis|oppidum|hillfort|hill fort|cyclopean|pagoda tree|archaeological|excavations?|sagalassos|antioch in pisidia|laodikeia|cyrene|mycenae|tiryns|pallantion|cadmeia|elymian|punic|gallo-roman|celtic|bronze age|iron age|neolithic|star fort|vauban|world war|wwii|ww2|bunker|battery|colonial|presidio|maginot|atlantic wall|berlin wall|16th|17th|18th|19th|20th|hadrian|antonine|offa|danewirke|valdemarsmuren|limes|great wall|sirou|ansi city|saint-jean-d.acre)\b/i;
+
+function normalizePlaceName(s: string): string {
+  return s
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/ae/g, "a")
+    .replace(/oe/g, "o")
+    .replace(/ue/g, "u")
+    .replace(/\bst\.?\s+/g, "saint ")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+const BURINGH_ALIASES: Record<string, string> = {
+  ghent: "gent",
+  copenhagen: "kobenhaven",
+  brussels: "bruxelles",
+  cologne: "koeln",
+  nuremberg: "nuernberg",
+  prague: "praha",
+  vienna: "wien",
+  florence: "firenze",
+  venice: "venezia",
+  naples: "napoli",
+  rome: "roma",
+  milan: "milano",
+  turin: "torino",
+  genoa: "genova",
+  syracuse: "siracusa",
+  lisbon: "lisboa",
+  seville: "sevilla",
+  antwerp: "antwerpen",
+  bruges: "brugge",
+  munich: "muenchen",
+  hanover: "hannover",
+  brunswick: "braunschweig",
+  geneva: "geneve",
+  lucerne: "luzern",
+  zurich: "zuerich",
+  krakow: "cracow",
+  warsaw: "warszawa",
+  thessaloniki: "salonika",
+  athens: "athina",
+  patras: "patrai",
+  corinth: "korinthos",
+  serres: "serrai",
+  tver: "kalinin",
+  samara: "kujbysev",
+  rodoscuk: "tekirdag",
+  chisinau: "kisinev",
+  tighina: "bendery",
+  hadjibey: "odessa",
+  nauplia: "nafplion",
+  lipetsk: "lipeck",
+  polotsk: "polock",
+  yelets: "elec",
+  iziaslav: "izjaslav",
+  kremenets: "kremenec",
+  rivne: "rovno",
+  barysaw: "borisov",
+  iasi: "iasa",
+  xativa: "jativa",
+  nakhchivan: "nahicevan",
+  astrakhan: "astrakan",
+  soroca: "soroki",
+  chernivtsi: "cernovtsy",
+  trikala: "trikkala",
+  jena: "iena",
+  tarki: "mahackala",
+  girona: "gerona",
+  lleida: "lerida",
+  chios: "khios",
+};
+
+function placeNameMatches(countyName: string, otherName: string): boolean {
+  const cn = normalizePlaceName(countyName);
+  const on = normalizePlaceName(otherName);
+  if (!cn || !on) return false;
+  const cnAlias = BURINGH_ALIASES[cn] ? normalizePlaceName(BURINGH_ALIASES[cn]!) : cn;
+  if (cn === on || cnAlias === on) return true;
+  if (cn.length >= 4 && (on.startsWith(cn + " ") || on.endsWith(" " + cn) || on.includes(" " + cn + " "))) return true;
+  if (cnAlias.length >= 4 && (on.startsWith(cnAlias + " ") || on.endsWith(" " + cnAlias) || on.includes(" " + cnAlias + " "))) return true;
+  if (on.length >= 4 && (cn.startsWith(on + " ") || cn.endsWith(" " + on))) return true;
+  return false;
+}
+
+function matchBuringh(county: CountyJson, buringhGrid: Map<string, BuringhCity[]>): BuringhCity | null {
+  const cands = queryGrid(buringhGrid, county.seat[0], county.seat[1], 35);
+  if (cands.length === 0) return null;
+  // 1. Prefer an explicit name match (handles e.g. Ghent -> Gent, Frankfurt -> Frankfurt am Main over Frankenthal)
+  const byName = cands.find((x) => placeNameMatches(county.name, x.item.city));
+  if (byName) return byName.item;
+  // 2. Otherwise only accept a city sitting right on the county seat (<= 2.5 km, e.g. Devon -> Exeter, Breisgau -> Freiburg)
+  const exactSeat = cands.find((x) => x.km <= 2.5);
+  return exactSeat ? exactSeat.item : null;
+}
 
 function filterWikidataItems(raw: WikidataItem[]): WikidataItem[] {
   return raw.filter((it) => {
-    if (it.inc !== null && it.inc > 1490) return false;
     if (it.dem !== null && it.dem < 1490) return false;
     if (it.label && EXCLUDED_LABEL_RX.test(it.label)) return false;
     const goodKinds = it.kinds.filter((k) => VALID_WIKIDATA_KINDS.has(k));
     if (goodKinds.length === 0) return false;
-    // Dated-only generic fort/wall classes must have medieval/pre-1490 inception (500..1490), not ancient BC ruins
-    const onlyGeneric = goodKinds.every((k) => DATED_ONLY_KINDS.has(k));
-    if (onlyGeneric && (it.inc === null || it.inc < 500 || it.inc > 1490)) return false;
-    return true;
+    if (it.inc !== null) {
+      if (it.inc > 1490) return false;
+      // Reject ancient/prehistoric ruins (< 500 AD), except standing Roman city-wall circuits (100..499 AD)
+      if (it.inc < 500) {
+        if (it.inc < 100) return false;
+        if (!goodKinds.some((k) => k === "city_walls" || k === "city_walls_p131")) return false;
+      }
+      return true;
+    }
+    // Undated items count only if plainly medieval by class or label
+    if (goodKinds.some((k) => MEDIEVAL_CLASS_KINDS.has(k))) return true;
+    if (it.label && MEDIEVAL_LABEL_RX.test(it.label)) return true;
+    return false;
   });
 }
 
@@ -488,9 +605,8 @@ function decideCounty(
     return { walls: cur.walls, source: cur.source, basis: "evidence", detail: "curated" };
   }
 
-  // Nearest Buringh 1500 city within 12 km (Europe)
-  const buringhNear = queryGrid(buringhGrid, county.seat[0], county.seat[1], 12);
-  const buringh = buringhNear[0]?.item ?? null;
+  // Buringh 1500 match (prefer name match within 35 km, else exact seat within 2.5 km)
+  const buringh = matchBuringh(county, buringhGrid);
   const buringhNote = buringh ? `; Buringh 1500: ${buringh.city} ${buringh.popK}k (CC0)` : "";
 
   // Colonial / unwalled-tradition guard: require explicit pre-1490 inception date on Wikidata items
@@ -503,23 +619,27 @@ function decideCounty(
     !h ||
     (continent === "africa" && !MAGHREB_STATES.has(h) && h !== "mamluks" && h !== "portugal" && !WALLED_AFRICA_STATES.has(h));
 
-  // 2. Wikidata fortification evidence (within 12 km)
+  // 2. Wikidata fortification evidence (within 4 km, or up to 12 km only if label names the county)
   const wdNear =
     region === "Japan"
       ? []
-      : queryGrid(wdGrid, county.seat[0], county.seat[1], 12).filter(({ item }) => {
+      : queryGrid(wdGrid, county.seat[0], county.seat[1], 12).filter(({ item, km }) => {
           const goodKinds = item.kinds.filter((k) => VALID_WIKIDATA_KINDS.has(k));
           if (goodKinds.length === 1 && goodKinds[0] === "ksar" && region !== "Maghreb") return false;
           if (strictPre1490 && (item.inc === null || item.inc < 500 || item.inc > 1490)) return false;
+          if (km > 4.0 && !(item.label && placeNameMatches(county.name, item.label))) return false;
           return true;
         });
 
   if (wdNear.length > 0) {
-    const best = wdNear[0]!.item;
+    const isVillageKsar = (it: WikidataItem) =>
+      region === "Maghreb" && it.kinds.every((k) => k === "ksar" || k === "fortified_town");
+    const nonKsarNear = wdNear.filter((x) => !isVillageKsar(x.item));
+    const best = (nonKsarNear[0] ?? wdNear[0]!).item;
     const allKinds = new Set(wdNear.flatMap((x) => x.item.kinds.filter((k) => VALID_WIKIDATA_KINDS.has(k))));
     const isFreeImperial = allKinds.has("free_imperial_city") || allKinds.has("free_imperial_city_all");
-    const hasCitadelKind = [...allKinds].some((k) => CITADEL_KINDS.has(k));
-    const datedCitadel = wdNear.find(
+    const hasCitadelKind = nonKsarNear.some((x) => x.item.kinds.some((k) => CITADEL_KINDS.has(k)));
+    const datedCitadel = nonKsarNear.find(
       (x) =>
         x.item.kinds.some((k) => CITADEL_KINDS.has(k)) &&
         x.item.inc !== null &&
@@ -530,16 +650,18 @@ function decideCounty(
     let level = 1;
     // Level 3 only for explicitly dated pre-1490 citadels/kremlins/alcazabas at great capitals/cities (never Italian outside curated)
     const majorForCitadel = (buringh && buringh.popK >= 25) || isNationCap;
+    const notTinyEuropean = !buringh || buringh.popK >= 5;
     if (datedCitadel && majorForCitadel && region !== "Italy") {
       level = 3;
     } else if (
-      isFreeImperial ||
-      (buringh && buringh.popK >= 8) ||
-      (isNationCap && nation?.government.form !== "tribal") ||
-      wdNear.length >= 3 ||
-      (hasCitadelKind && (isProvCap || county.slots >= 6)) ||
-      (isProvCap && county.slots >= 7 && region !== "Ottoman Lands") ||
-      (region === "Ming China" && (isProvCap || county.pop >= 300_000))
+      nonKsarNear.length > 0 &&
+      (isFreeImperial ||
+        (buringh && buringh.popK >= 8) ||
+        (isNationCap && nation?.government.form !== "tribal") ||
+        (nonKsarNear.length >= 3 && notTinyEuropean) ||
+        (hasCitadelKind && (isProvCap || county.slots >= 6) && notTinyEuropean) ||
+        (isProvCap && county.slots >= 7 && region !== "Ottoman Lands" && notTinyEuropean) ||
+        (region === "Ming China" && (isProvCap || county.pop >= 300_000)))
     ) {
       level = 2;
     }
@@ -633,7 +755,7 @@ function decideCounty(
         detail: "hre-stone",
       };
     }
-    if (isProvCap || (buringh && buringh.popK >= 1) || (county.slots >= 4 && county.terrain !== "mountains" && county.terrain !== "marsh")) {
+    if (isProvCap || (buringh && buringh.popK >= 2) || (county.slots >= 4 && county.terrain !== "mountains" && county.terrain !== "marsh" && county.pop >= 10_000)) {
       return {
         walls: 1,
         source: `rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann)${buringhNote}`,
@@ -659,7 +781,7 @@ function decideCounty(
         detail: "west-stone",
       };
     }
-    if (isProvCap || (buringh && buringh.popK >= 1) || county.slots >= 5 || county.pop >= 50_000) {
+    if ((isProvCap && county.pop >= 5_000) || (buringh && buringh.popK >= 2) || (county.slots >= 5 && county.pop >= 5_000) || county.pop >= 50_000) {
       return {
         walls: 1,
         source: `rule (France/Iberia): chartered town with town walls (Nicholas; Tracy)${buringhNote}`,
@@ -816,6 +938,14 @@ function decideCounty(
 
   // Ming China
   if (region === "Ming China") {
+    if (county.terrain === "steppe" || county.terrain === "jungle") {
+      return {
+        walls: 0,
+        source: "rule (Ming China): peripheral steppe or tropical tusi frontier without a Ming walled county seat",
+        basis: "rule",
+        detail: "ming-frontier-open",
+      };
+    }
     if (isProvCap || county.slots >= 9 || county.pop >= 600_000) {
       return {
         walls: 2,
@@ -862,7 +992,8 @@ function decideCounty(
 
   // Maghreb
   if (region === "Maghreb") {
-    if (isNationCap || (isProvCap && county.slots >= 6)) {
+    const harshTerrain = county.terrain === "desert" || county.terrain === "steppe" || county.terrain === "mountains";
+    if (isNationCap || (isProvCap && !harshTerrain && county.slots >= 7 && county.pop >= 100_000)) {
       return {
         walls: 2,
         source: "rule (Maghreb): major walled medina and kasbah (Bennison; Raymond)",
@@ -870,7 +1001,7 @@ function decideCounty(
         detail: "maghreb-stone",
       };
     }
-    if (county.terrain !== "desert" || county.port || isProvCap || county.slots >= 4) {
+    if (!harshTerrain && (isProvCap || (county.port && county.slots >= 6) || (county.terrain === "plains" && county.slots >= 7))) {
       return {
         walls: 1,
         source: "rule (Maghreb): walled medina or coastal port (Bennison; Raymond)",
@@ -880,7 +1011,7 @@ function decideCounty(
     }
     return {
       walls: 0,
-      source: "rule (Maghreb): open Saharan or pastoral district",
+      source: "rule (Maghreb): open Saharan, steppe, mountain or rural tribal district without a walled medina",
       basis: "rule",
       detail: "maghreb-open",
     };
@@ -914,7 +1045,12 @@ function decideCounty(
 
   // Persia & Central Asia
   if (region === "Persia & Central Asia") {
-    if (isNationCap || (isProvCap && (county.slots >= 7 || county.pop >= 150_000))) {
+    const sparseTerrain =
+      county.terrain === "desert" ||
+      county.terrain === "mountains" ||
+      county.terrain === "steppe" ||
+      county.terrain === "marsh";
+    if (isNationCap || (isProvCap && !sparseTerrain && (county.slots >= 7 || county.pop >= 150_000))) {
       return {
         walls: 2,
         source: "rule (Persia/Central Asia): major walled oasis or plateau city (Tracy; McChesney)",
@@ -922,7 +1058,10 @@ function decideCounty(
         detail: "persia-stone",
       };
     }
-    if ((isProvCap || county.slots >= 4 || county.pop >= 40_000) && county.terrain !== "desert") {
+    if (
+      (isProvCap && county.terrain !== "desert" && county.pop >= 25_000) ||
+      (!sparseTerrain && county.pop >= 30_000 && (county.slots >= 5 || county.pop >= 50_000))
+    ) {
       return {
         walls: 1,
         source: "rule (Persia/Central Asia): walled mudbrick or stone town (Tracy; McChesney)",
@@ -932,7 +1071,7 @@ function decideCounty(
     }
     return {
       walls: 0,
-      source: "rule (Persia/Central Asia): sparse desert or high mountain district without town walls",
+      source: "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
       basis: "rule",
       detail: "persia-open",
     };
@@ -1044,17 +1183,29 @@ function decideCounty(
 
   // Sub-Saharan Africa (held states)
   if (region === "Sub-Saharan Africa") {
-    if (WALLED_AFRICA_STATES.has(h) && (isNationCap || isProvCap)) {
+    if (
+      WALLED_AFRICA_STATES.has(h) &&
+      (isNationCap || isProvCap) &&
+      county.terrain !== "desert" &&
+      county.terrain !== "steppe"
+    ) {
+      const ruleSrc = SWAHILI_STATES.has(h)
+        ? "rule (Sub-Saharan Africa): Swahili coral-rag stone port town (Connah)"
+        : SHONA_STATES.has(h)
+          ? "rule (Sub-Saharan Africa): Shona dry-stone enclosure centre (Connah)"
+          : SAHEL_STATES.has(h)
+            ? "rule (Sub-Saharan Africa): West African mudbrick or tata-walled regional seat (Connah)"
+            : "rule (Sub-Saharan Africa): walled Hausa/Kanuri birni or Benin/Yoruba iya earthwork town (Connah)";
       return {
         walls: 1,
-        source: "rule (Sub-Saharan Africa): walled birni/iya earthwork, Swahili stone town or Shona enclosure (Connah)",
+        source: ruleSrc,
         basis: "rule",
         detail: "africa-walled",
       };
     }
     return {
       walls: 0,
-      source: "rule (Sub-Saharan Africa): unwalled towns or mobile royal camps in 1490 (Connah)",
+      source: "rule (Sub-Saharan Africa): unwalled towns, pastoral lands or mobile royal camps in 1490 (Connah)",
       basis: "rule",
       detail: "africa-open",
     };

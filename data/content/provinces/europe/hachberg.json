@@ -39,7 +39,7 @@
       "pop": 82600,
       "slots": 5,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Offenburg city walls (Q142204250) (+2 nearby); Buringh 1500: Lahr 1k (CC0)",
+      "wallsSource": "Wikidata (CC0): Offenburg (Q4044, built 1148)",
       "resources": [
         {
           "id": "wine",

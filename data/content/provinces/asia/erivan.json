@@ -103,8 +103,8 @@
       ],
       "pop": 56900,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (Persia/Central Asia): walled mudbrick or stone town (Tracy; McChesney)",
+      "walls": 0,
+      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
       "resources": [
         {
           "id": "fish",
@@ -260,8 +260,8 @@
       ],
       "pop": 25200,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (Persia/Central Asia): walled mudbrick or stone town (Tracy; McChesney)",
+      "walls": 0,
+      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
       "resources": [
         {
           "id": "salt",

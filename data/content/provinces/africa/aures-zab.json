@@ -15,8 +15,8 @@
       ],
       "pop": 121200,
       "slots": 7,
-      "walls": 2,
-      "wallsSource": "rule (Maghreb): major walled medina and kasbah (Bennison; Raymond)",
+      "walls": 0,
+      "wallsSource": "rule (Maghreb): open Saharan, steppe, mountain or rural tribal district without a walled medina",
       "resources": [
         {
           "id": "grain",
@@ -68,8 +68,8 @@
       ],
       "pop": 114400,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (Maghreb): walled medina or coastal port (Bennison; Raymond)",
+      "walls": 0,
+      "wallsSource": "rule (Maghreb): open Saharan, steppe, mountain or rural tribal district without a walled medina",
       "resources": [
         {
           "id": "fruit",
@@ -91,8 +91,8 @@
       ],
       "pop": 37600,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (Maghreb): walled medina or coastal port (Bennison; Raymond)",
+      "walls": 0,
+      "wallsSource": "rule (Maghreb): open Saharan, steppe, mountain or rural tribal district without a walled medina",
       "resources": [
         {
           "id": "fruit",
@@ -119,7 +119,7 @@
       "pop": 121200,
       "slots": 7,
       "walls": 1,
-      "wallsSource": "rule (Maghreb): walled medina or coastal port (Bennison; Raymond)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Tébessa: intact Byzantine stone rectangular city wall of Justinian (535) still enclosing the medieval town",
       "resources": [
         {
           "id": "grain",

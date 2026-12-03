@@ -15,8 +15,8 @@
       ],
       "pop": 7500,
       "slots": 3,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): City walls of České Budějovice (Q36859662) (+5 nearby); Buringh 1500: Ceske Budejovice 3k (CC0)",
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Ceske Budejovice 3k (CC0)",
       "resources": [
         {
           "id": "fish",
@@ -38,8 +38,8 @@
       ],
       "pop": 22500,
       "slots": 3,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Stadtmauer Gmünd (Q38113965) (+2 nearby)",
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": [
         {
           "id": "fish",
@@ -61,8 +61,8 @@
       ],
       "pop": 22500,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): City walls of Prachatice (Q38050779) (+1 nearby)",
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": [
         {
           "id": "timber",
@@ -84,8 +84,8 @@
       ],
       "pop": 2000,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Ringwall in Písek (Q38089844) (+1 nearby)",
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": []
     },
     {
@@ -99,7 +99,7 @@
       "pop": 67600,
       "slots": 4,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): City walls of Pelhřimov (Q38047244) (+1 nearby)",
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann)",
       "resources": [
         {
           "id": "grain",

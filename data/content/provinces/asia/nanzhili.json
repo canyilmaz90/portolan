@@ -132,8 +132,8 @@
       ],
       "pop": 718000,
       "slots": 8,
-      "walls": 2,
-      "wallsSource": "rule (Ming China): Ming brick-walled prefectural or provincial seat (Sen-dou Chang; Tracy)",
+      "walls": 0,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Old City of Shanghai: unwalled county market town in 1490 (first city wall built only in 1553 against wokou raids)",
       "port": [
         121.34,
         30.74
@@ -168,7 +168,7 @@
       "pop": 2132500,
       "slots": 11,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Changmen (Q15916230) (+1 nearby)",
+      "wallsSource": "rule (Ming China): Ming brick-walled prefectural or provincial seat (Sen-dou Chang; Tracy)",
       "port": [
         120.28,
         31.91
@@ -297,7 +297,7 @@
       "pop": 2067200,
       "slots": 11,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Dongquan Gate (Q10869806)",
+      "wallsSource": "rule (Ming China): Ming brick-walled prefectural or provincial seat (Sen-dou Chang; Tracy)",
       "resources": [
         {
           "id": "rice",

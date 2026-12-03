@@ -16,7 +16,7 @@
       "pop": 94900,
       "slots": 6,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Hafsid Castle (Q101095903, built 1300)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Annaba: Hafsid walled coastal port and 1300 Hafsid citadel",
       "port": [
         7.77,
         36.9
@@ -63,7 +63,7 @@
       "pop": 117100,
       "slots": 6,
       "walls": 2,
-      "wallsSource": "rule (Maghreb): major walled medina and kasbah (Bennison; Raymond)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Constantine, Algeria: Hafsid cliff-gorge stone fortress city and medieval Casbah",
       "resources": [
         {
           "id": "grain",
@@ -89,8 +89,8 @@
       ],
       "pop": 77400,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (Maghreb): walled medina or coastal port (Bennison; Raymond)",
+      "walls": 0,
+      "wallsSource": "rule (Maghreb): open Saharan, steppe, mountain or rural tribal district without a walled medina",
       "resources": [
         {
           "id": "grain",

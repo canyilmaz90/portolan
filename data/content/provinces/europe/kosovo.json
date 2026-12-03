@@ -120,8 +120,8 @@
       ],
       "pop": 38400,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (Ottoman lands): major provincial administrative seat with retained medieval walls (Faroqhi)",
+      "walls": 0,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Pristina: open Serbian-Ottoman market and caravan town without city walls in 1490",
       "resources": [
         {
           "id": "grain",
@@ -156,7 +156,7 @@
       "pop": 37200,
       "slots": 6,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Fortress of Prizren (Q3078443, built 500); Buringh 1500: Prizrend 12k (CC0)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Prizren Fortress: Byzantine-Serbian-Ottoman hilltop stone citadel; Buringh 1500: Prizrend 12k (CC0)",
       "resources": [
         {
           "id": "wine",

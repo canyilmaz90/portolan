@@ -15,8 +15,8 @@
       ],
       "pop": 12600,
       "slots": 3,
-      "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Gallipoli: Byzantine-Ottoman Dardanelles naval base castle, dockyard walls and harbour tower",
       "port": [
         26.665,
         40.42

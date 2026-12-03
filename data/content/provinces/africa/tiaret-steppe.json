@@ -15,8 +15,8 @@
       ],
       "pop": 11800,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "rule (Maghreb): walled medina or coastal port (Bennison; Raymond)",
+      "walls": 0,
+      "wallsSource": "rule (Maghreb): open Saharan, steppe, mountain or rural tribal district without a walled medina",
       "resources": [
         {
           "id": "livestock",
@@ -42,8 +42,8 @@
       ],
       "pop": 21700,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "rule (Maghreb): walled medina or coastal port (Bennison; Raymond)",
+      "walls": 0,
+      "wallsSource": "rule (Maghreb): open Saharan, steppe, mountain or rural tribal district without a walled medina",
       "resources": [
         {
           "id": "livestock",
@@ -69,8 +69,8 @@
       ],
       "pop": 18000,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (Maghreb): walled medina or coastal port (Bennison; Raymond)",
+      "walls": 0,
+      "wallsSource": "rule (Maghreb): open Saharan, steppe, mountain or rural tribal district without a walled medina",
       "resources": [
         {
           "id": "livestock",
@@ -100,8 +100,8 @@
       ],
       "pop": 21600,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "rule (Maghreb): walled medina or coastal port (Bennison; Raymond)",
+      "walls": 0,
+      "wallsSource": "rule (Maghreb): open Saharan, steppe, mountain or rural tribal district without a walled medina",
       "resources": [
         {
           "id": "livestock",
@@ -123,8 +123,8 @@
       ],
       "pop": 20100,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (Maghreb): walled medina or coastal port (Bennison; Raymond)",
+      "walls": 0,
+      "wallsSource": "rule (Maghreb): open Saharan, steppe, mountain or rural tribal district without a walled medina",
       "resources": [
         {
           "id": "livestock",
@@ -146,8 +146,8 @@
       ],
       "pop": 78800,
       "slots": 7,
-      "walls": 2,
-      "wallsSource": "rule (Maghreb): major walled medina and kasbah (Bennison; Raymond)",
+      "walls": 1,
+      "wallsSource": "rule (Maghreb): walled medina or coastal port (Bennison; Raymond)",
       "resources": [
         {
           "id": "horses",

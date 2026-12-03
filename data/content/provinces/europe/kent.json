@@ -75,7 +75,7 @@
       "pop": 80700,
       "slots": 11,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Canterbury city walls (Q15207190) (+2 nearby); Buringh 1500: Canterbury 3k (CC0)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Canterbury city walls: Roman-medieval flint city circuit rebuilt in the late 14th c. with Westgate (1379); Buringh 1500: Canterbury 5k (CC0)",
       "port": [
         1.34,
         51.28
@@ -137,8 +137,8 @@
       ],
       "pop": 43000,
       "slots": 9,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): City Walls (Q17529010) (+1 nearby); Buringh 1500: Chichester 2k (CC0)",
+      "walls": 0,
+      "wallsSource": "rule (Britain): unwalled market town under royal peace (Creighton & Higham)",
       "port": [
         -0.78,
         50.84

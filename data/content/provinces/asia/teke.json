@@ -15,8 +15,8 @@
       ],
       "pop": 30300,
       "slots": 4,
-      "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Antalya: Roman-Byzantine-Seljuk double stone city walls and harbour fortifications maintained under Ottoman rule",
       "port": [
         30.7,
         36.89
@@ -87,8 +87,8 @@
       ],
       "pop": 14200,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): city gate (Q139430787) (+1 nearby)",
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "port": [
         30.15,
         36.3

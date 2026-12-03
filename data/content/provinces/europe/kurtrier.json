@@ -16,7 +16,7 @@
       "pop": 53400,
       "slots": 4,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Graach Gate (Q153891) (+1 nearby)",
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann)",
       "resources": [
         {
           "id": "wine",
@@ -34,8 +34,8 @@
       ],
       "pop": 2000,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): city walls (Q126364287) (+1 nearby)",
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": []
     },
     {
@@ -49,7 +49,7 @@
       "pop": 189000,
       "slots": 6,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): city gate (Q126910057); Buringh 1500: Koblenz 1k (CC0)",
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Koblenz 1k (CC0)",
       "resources": [
         {
           "id": "stone",
@@ -80,7 +80,7 @@
       "pop": 34200,
       "slots": 4,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Porta Nigra (Q152339, built 180) (+1 nearby); Buringh 1500: Trier 8k (CC0)",
+      "wallsSource": "rule (HRE/Central Europe): major chartered or imperial city with stone walls (Isenmann); Buringh 1500: Trier 8k (CC0)",
       "resources": [
         {
           "id": "wine",

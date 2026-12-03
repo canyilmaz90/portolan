@@ -15,8 +15,8 @@
       ],
       "pop": 11000,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Ramparts of Briançon (Q22998403)",
+      "walls": 0,
+      "wallsSource": "rule (France/Iberia): rural or mountain district without a walled seat",
       "resources": [
         {
           "id": "livestock",
@@ -38,8 +38,8 @@
       ],
       "pop": 18600,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Porte Saint-Marcel (Q22966804)",
+      "walls": 0,
+      "wallsSource": "rule (France/Iberia): rural or mountain district without a walled seat",
       "resources": [
         {
           "id": "wine",
@@ -89,7 +89,7 @@
       "pop": 83200,
       "slots": 7,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Gate of the Alpes (Q124542098) (+1 nearby); Buringh 1500: Grenoble 2k (CC0)",
+      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Grenoble 2k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -162,8 +162,8 @@
       ],
       "pop": 26300,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): city gate (Q126910153)",
+      "walls": 0,
+      "wallsSource": "rule (France/Iberia): rural or mountain district without a walled seat",
       "resources": [
         {
           "id": "grain",
@@ -186,7 +186,7 @@
       "pop": 76700,
       "slots": 5,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Porte de ville (Q22966786); Buringh 1500: Valence 4k (CC0)",
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Valence 4k (CC0)",
       "resources": [
         {
           "id": "wine",

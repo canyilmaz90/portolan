@@ -62,8 +62,8 @@
       ],
       "pop": 30800,
       "slots": 8,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Derry city walls (Q126715635)",
+      "walls": 0,
+      "wallsSource": "rule (Gaelic Ireland): unwalled Gaelic lordship (tower houses rather than town walls)",
       "port": [
         -7.32,
         54.99

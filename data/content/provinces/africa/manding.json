@@ -16,7 +16,7 @@
       "pop": 67000,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (Sub-Saharan Africa): unwalled towns or mobile royal camps in 1490 (Connah)",
+      "wallsSource": "rule (Sub-Saharan Africa): unwalled towns, pastoral lands or mobile royal camps in 1490 (Connah)",
       "resources": [
         {
           "id": "gold",
@@ -39,7 +39,7 @@
       "pop": 25800,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Sub-Saharan Africa): unwalled towns or mobile royal camps in 1490 (Connah)",
+      "wallsSource": "rule (Sub-Saharan Africa): unwalled towns, pastoral lands or mobile royal camps in 1490 (Connah)",
       "resources": [
         {
           "id": "gold",
@@ -62,7 +62,7 @@
       "pop": 46400,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (Sub-Saharan Africa): unwalled towns or mobile royal camps in 1490 (Connah)",
+      "wallsSource": "rule (Sub-Saharan Africa): unwalled towns, pastoral lands or mobile royal camps in 1490 (Connah)",
       "resources": [
         {
           "id": "grain",
@@ -89,7 +89,7 @@
       "pop": 41300,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (Sub-Saharan Africa): unwalled towns or mobile royal camps in 1490 (Connah)",
+      "wallsSource": "rule (Sub-Saharan Africa): unwalled towns, pastoral lands or mobile royal camps in 1490 (Connah)",
       "resources": [
         {
           "id": "grain",
@@ -112,7 +112,7 @@
       "pop": 154700,
       "slots": 9,
       "walls": 0,
-      "wallsSource": "rule (Sub-Saharan Africa): unwalled towns or mobile royal camps in 1490 (Connah)",
+      "wallsSource": "rule (Sub-Saharan Africa): unwalled towns, pastoral lands or mobile royal camps in 1490 (Connah)",
       "resources": [
         {
           "id": "grain",
@@ -151,7 +151,7 @@
       "pop": 36100,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Sub-Saharan Africa): unwalled towns or mobile royal camps in 1490 (Connah)",
+      "wallsSource": "rule (Sub-Saharan Africa): unwalled towns, pastoral lands or mobile royal camps in 1490 (Connah)",
       "resources": [
         {
           "id": "grain",
@@ -174,7 +174,7 @@
       "pop": 185700,
       "slots": 8,
       "walls": 0,
-      "wallsSource": "rule (Sub-Saharan Africa): unwalled towns or mobile royal camps in 1490 (Connah)",
+      "wallsSource": "rule (Sub-Saharan Africa): unwalled towns, pastoral lands or mobile royal camps in 1490 (Connah)",
       "resources": [
         {
           "id": "grain",
@@ -209,7 +209,7 @@
       "pop": 98000,
       "slots": 7,
       "walls": 1,
-      "wallsSource": "rule (Sub-Saharan Africa): walled birni/iya earthwork, Swahili stone town or Shona enclosure (Connah)",
+      "wallsSource": "rule (Sub-Saharan Africa): West African mudbrick or tata-walled regional seat (Connah)",
       "resources": [
         {
           "id": "gold",

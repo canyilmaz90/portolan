@@ -16,7 +16,7 @@
       "pop": 86500,
       "slots": 4,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): City walls of Angoulême (Q15953218); Buringh 1500: Angouleme 4k (CC0)",
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Angouleme 4k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -38,8 +38,8 @@
       ],
       "pop": 37200,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Porte Saint-Jacques (Q3399197)",
+      "walls": 0,
+      "wallsSource": "rule (France/Iberia): rural or mountain district without a walled seat",
       "resources": [
         {
           "id": "wine",

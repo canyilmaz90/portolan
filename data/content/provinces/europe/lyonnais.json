@@ -16,7 +16,7 @@
       "pop": 26300,
       "slots": 5,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Gate of Anse (Q89602593); Buringh 1500: Villefranche sur Saone 2k (CC0)",
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy)",
       "resources": [
         {
           "id": "grain",
@@ -43,7 +43,7 @@
       "pop": 37200,
       "slots": 5,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): city walls (Q139829931); Buringh 1500: Montbrison 3k (CC0)",
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Montbrison 3k (CC0)",
       "resources": [
         {
           "id": "grain",

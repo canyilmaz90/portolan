@@ -82,7 +82,7 @@
       "pop": 67700,
       "slots": 7,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): city gate (Q38099646) (+1 nearby); Buringh 1500: Eisenstadt 2k (CC0)",
+      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts; Buringh 1500: Eisenstadt 2k (CC0)",
       "resources": [
         {
           "id": "wine",
@@ -109,7 +109,7 @@
       "pop": 37600,
       "slots": 5,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Stadtschlaining city walls (Q115780571)",
+      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts",
       "resources": [
         {
           "id": "grain",

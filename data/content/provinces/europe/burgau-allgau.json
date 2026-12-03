@@ -16,7 +16,7 @@
       "pop": 29300,
       "slots": 4,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Cultural heritage D-7-7631-0517 in Augsburg (Q98284416) (+9 nearby); Buringh 1500: Augsburg 30k (CC0)",
+      "wallsSource": "rule (HRE/Central Europe): major chartered or imperial city with stone walls (Isenmann); Buringh 1500: Augsburg 30k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -53,7 +53,7 @@
       "pop": 104100,
       "slots": 5,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Stadtmauer (Kempten) (Q15848802) (+1 nearby); Buringh 1500: Kempten 4k (CC0)",
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Kempten 4k (CC0)",
       "resources": [
         {
           "id": "livestock",
@@ -83,8 +83,8 @@
       ],
       "pop": 58600,
       "slots": 4,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Lindau gate (Q1294868) (+6 nearby); Buringh 1500: Memmingen 5k (CC0)",
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Memmingen 5k (CC0)",
       "resources": [
         {
           "id": "flax",
@@ -110,8 +110,8 @@
       ],
       "pop": 32700,
       "slots": 3,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Cultural heritage D-7-8430-0049 in Füssen (Q98288396) (+2 nearby)",
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": [
         {
           "id": "timber",

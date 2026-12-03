@@ -15,8 +15,8 @@
       ],
       "pop": 29400,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (Persia/Central Asia): walled mudbrick or stone town (Tracy; McChesney)",
+      "walls": 0,
+      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
       "resources": [
         {
           "id": "spices",
@@ -69,8 +69,8 @@
       ],
       "pop": 77000,
       "slots": 8,
-      "walls": 1,
-      "wallsSource": "rule (Persia/Central Asia): walled mudbrick or stone town (Tracy; McChesney)",
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Mashhad: Timurid walled shrine city and regional centre of Khorasan",
       "resources": [
         {
           "id": "grain",
@@ -187,7 +187,7 @@
       "pop": 17500,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Persia/Central Asia): sparse desert or high mountain district without town walls",
+      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
       "resources": [
         {
           "id": "livestock",

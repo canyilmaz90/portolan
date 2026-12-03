@@ -16,7 +16,7 @@
       "pop": 41200,
       "slots": 4,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): City walls of Bizerte (Q42604261) (+1 nearby)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Bizerte: Hafsid walled harbour medina and Kasbah",
       "port": [
         9.86,
         37.27
@@ -46,8 +46,8 @@
       ],
       "pop": 35600,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (Maghreb): walled medina or coastal port (Bennison; Raymond)",
+      "walls": 0,
+      "wallsSource": "rule (Maghreb): open Saharan, steppe, mountain or rural tribal district without a walled medina",
       "port": [
         10.74,
         36.45

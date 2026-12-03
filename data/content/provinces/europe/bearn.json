@@ -15,8 +15,8 @@
       ],
       "pop": 2000,
       "slots": 3,
-      "walls": 0,
-      "wallsSource": "rule (France/Iberia): rural or mountain district without a walled seat",
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Bagneres de bigorre 2k (CC0)",
       "resources": []
     },
     {
@@ -53,7 +53,7 @@
       "pop": 117200,
       "slots": 6,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): city gate (Q22975786); Buringh 1500: Pau 2k (CC0)",
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Pau 2k (CC0)",
       "resources": [
         {
           "id": "grain",

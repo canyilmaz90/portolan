@@ -66,8 +66,8 @@
       ],
       "pop": 60300,
       "slots": 8,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Town Wall To North Of North Walk House (Q26316257)",
+      "walls": 0,
+      "wallsSource": "rule (Britain): unwalled market town under royal peace (Creighton & Higham)",
       "resources": [
         {
           "id": "wool",
@@ -101,8 +101,8 @@
       ],
       "pop": 60600,
       "slots": 8,
-      "walls": 1,
-      "wallsSource": "rule (Britain): chartered royal borough with town walls (Creighton & Higham); Buringh 1500: Leicester 3k (CC0)",
+      "walls": 0,
+      "wallsSource": "rule (Britain): unwalled market town under royal peace (Creighton & Higham)",
       "resources": [
         {
           "id": "grain",
@@ -175,8 +175,8 @@
       ],
       "pop": 2000,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (Britain): chartered royal borough with town walls (Creighton & Higham); Buringh 1500: Northampton 3k (CC0)",
+      "walls": 0,
+      "wallsSource": "rule (Britain): unwalled market town under royal peace (Creighton & Higham)",
       "resources": []
     },
     {
@@ -189,7 +189,7 @@
       ],
       "pop": 76200,
       "slots": 9,
-      "walls": 2,
+      "walls": 1,
       "wallsSource": "Wikidata (CC0): Medieval city wall (Q17642909); Buringh 1500: Nottingham 3k (CC0)",
       "resources": [
         {

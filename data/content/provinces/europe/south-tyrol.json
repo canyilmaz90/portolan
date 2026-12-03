@@ -104,8 +104,8 @@
       ],
       "pop": 10100,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Bozner Tor (Q98608888) (+1 nearby)",
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": [
         {
           "id": "fruit",

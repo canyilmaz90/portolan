@@ -77,8 +77,8 @@
       ],
       "pop": 130500,
       "slots": 7,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Dien Hai Citadel (Q3917231)",
+      "walls": 0,
+      "wallsSource": "rule (Southeast Asia): unwalled rural or highland district (Reid)",
       "port": [
         108.33,
         15.88

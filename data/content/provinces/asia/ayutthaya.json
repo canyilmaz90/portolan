@@ -16,7 +16,7 @@
       "pop": 104400,
       "slots": 7,
       "walls": 2,
-      "wallsSource": "rule (Southeast Asia): brick-walled and moated royal capital (Reid)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Ayutthaya Kingdom: island capital founded 1351, surrounded by rivers, moats and brick-and-earth ramparts",
       "resources": [
         {
           "id": "rice",

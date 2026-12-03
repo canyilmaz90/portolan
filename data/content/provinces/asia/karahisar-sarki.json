@@ -15,8 +15,8 @@
       ],
       "pop": 9800,
       "slots": 3,
-      "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "walls": 1,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Şebinkarahisar Castle: Byzantine-Mengücekid hilltop stone fortress",
       "resources": [
         {
           "id": "alum",

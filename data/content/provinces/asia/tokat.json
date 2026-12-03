@@ -15,8 +15,8 @@
       ],
       "pop": 36600,
       "slots": 5,
-      "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Tokat Castle: Byzantine-Danishmendid-Seljuk rock citadel and medieval fortifications on the Yeşilırmak",
       "resources": [
         {
           "id": "copper",
@@ -42,8 +42,8 @@
       ],
       "pop": 31500,
       "slots": 5,
-      "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "walls": 1,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Niksar Castle: Byzantine-Danishmendid-Seljuk hilltop stone walls and fortress",
       "resources": [
         {
           "id": "grain",

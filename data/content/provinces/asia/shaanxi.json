@@ -150,8 +150,8 @@
       ],
       "pop": 147900,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (Ming China): Ming walled county seat / xiancheng (Sen-dou Chang; Tracy)",
+      "walls": 0,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Ordos Loop: Mongol-occupied pastoral steppe outside the Ming Great Wall from the 1470s; no walled Ming county seat",
       "resources": [
         {
           "id": "coal",
@@ -367,8 +367,8 @@
       ],
       "pop": 201700,
       "slots": 8,
-      "walls": 1,
-      "wallsSource": "rule (Ming China): Ming walled county seat / xiancheng (Sen-dou Chang; Tracy)",
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Yulin, Shaanxi: major Ming Nine Garrisons brick fortress (Yulinwei, walled and expanded 1473)",
       "resources": [
         {
           "id": "coal",

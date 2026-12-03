@@ -42,8 +42,8 @@
       ],
       "pop": 69900,
       "slots": 5,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Tangermünder Tor (Q2392472) (+2 nearby); Buringh 1500: Stendal 6k (CC0)",
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Stendal 6k (CC0)",
       "resources": [
         {
           "id": "grain",

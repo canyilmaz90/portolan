@@ -144,8 +144,8 @@
       ],
       "pop": 58000,
       "slots": 4,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Bab Tuma (Q1021901) (+7 nearby)",
+      "walls": 0,
+      "wallsSource": "rule (Egypt/Levant): open rural Nile or desert district",
       "resources": [
         {
           "id": "fruit",

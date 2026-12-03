@@ -16,7 +16,7 @@
       "pop": 125400,
       "slots": 8,
       "walls": 0,
-      "wallsSource": "rule (Sub-Saharan Africa): unwalled towns or mobile royal camps in 1490 (Connah)",
+      "wallsSource": "rule (Sub-Saharan Africa): unwalled towns, pastoral lands or mobile royal camps in 1490 (Connah)",
       "resources": [
         {
           "id": "coal",
@@ -59,7 +59,7 @@
       "pop": 136200,
       "slots": 9,
       "walls": 1,
-      "wallsSource": "rule (Sub-Saharan Africa): walled birni/iya earthwork, Swahili stone town or Shona enclosure (Connah)",
+      "wallsSource": "rule (Sub-Saharan Africa): Shona dry-stone enclosure centre (Connah)",
       "port": [
         36.89,
         -17.88

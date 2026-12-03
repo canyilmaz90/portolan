@@ -15,8 +15,8 @@
       ],
       "pop": 47000,
       "slots": 6,
-      "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "walls": 1,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Niğde Castle: Seljuk hilltop stone citadel and medieval town walls",
       "resources": [
         {
           "id": "fruit",

@@ -88,8 +88,8 @@
       ],
       "pop": 71900,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Minsk Kremlin (Q3917580)",
+      "walls": 1,
+      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts",
       "resources": [
         {
           "id": "grain",

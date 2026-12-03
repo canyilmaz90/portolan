@@ -39,7 +39,7 @@
       "pop": 21900,
       "slots": 3,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Porte de Saignon (Q15953113) (+1 nearby); Buringh 1500: Apt 3k (CC0)",
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Apt 3k (CC0)",
       "resources": [
         {
           "id": "fruit",
@@ -62,7 +62,7 @@
       "pop": 89800,
       "slots": 4,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Porte de la Cavalerie (Q15953118) (+1 nearby); Buringh 1500: Arles 10k (CC0)",
+      "wallsSource": "Wikidata (CC0): Tower of Roland (Q128377942, built 500); Buringh 1500: Arles 10k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -127,8 +127,8 @@
       ],
       "pop": 70100,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Citadel of Fréjus (Q22916425) (+1 nearby)",
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Draguignan 2k (CC0)",
       "port": [
         6.74,
         43.43
@@ -162,8 +162,8 @@
       ],
       "pop": 83200,
       "slots": 7,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Porte de la Saunerie (Q3399135) (+5 nearby); Buringh 1500: Manosque 2k (CC0)",
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Manosque 2k (CC0)",
       "resources": [
         {
           "id": "olive-oil",
@@ -206,7 +206,7 @@
       "pop": 52600,
       "slots": 6,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Porte Sarrazine de Mougins (Q3424599); Buringh 1500: Grasse 3k (CC0)",
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Grasse 3k (CC0)",
       "port": [
         7.12,
         43.58

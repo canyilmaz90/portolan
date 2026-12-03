@@ -16,7 +16,7 @@
       "pop": 113300,
       "slots": 9,
       "walls": 2,
-      "wallsSource": "rule (Persia/Central Asia): major walled oasis or plateau city (Tracy; McChesney)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Balkh: Timurid walled capital of Bactria (Bala Hissar and outer mudbrick circuit)",
       "resources": [
         {
           "id": "grain",
@@ -62,8 +62,8 @@
       ],
       "pop": 71400,
       "slots": 8,
-      "walls": 1,
-      "wallsSource": "rule (Persia/Central Asia): walled mudbrick or stone town (Tracy; McChesney)",
+      "walls": 0,
+      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
       "resources": [
         {
           "id": "wool",
@@ -93,8 +93,8 @@
       ],
       "pop": 73500,
       "slots": 8,
-      "walls": 1,
-      "wallsSource": "rule (Persia/Central Asia): walled mudbrick or stone town (Tracy; McChesney)",
+      "walls": 0,
+      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
       "resources": [
         {
           "id": "grain",
@@ -144,8 +144,8 @@
       ],
       "pop": 58800,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (Persia/Central Asia): walled mudbrick or stone town (Tracy; McChesney)",
+      "walls": 0,
+      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
       "resources": [
         {
           "id": "grain",

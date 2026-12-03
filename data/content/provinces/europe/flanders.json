@@ -16,7 +16,7 @@
       "pop": 35300,
       "slots": 5,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Fortifications at Bergues (Q22962542) (+1 nearby); Buringh 1500: Bergues 1k (CC0)",
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Bergues 1k (CC0)",
       "port": [
         2.38,
         51.04
@@ -51,7 +51,7 @@
       "pop": 107300,
       "slots": 6,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Porte Notre-Dame (Cambrai) (Q3398932) (+2 nearby); Buringh 1500: Cambrai 11k (CC0)",
+      "wallsSource": "rule (HRE/Central Europe): major chartered or imperial city with stone walls (Isenmann); Buringh 1500: Valenciennes 15k (CC0)",
       "resources": [
         {
           "id": "flax",
@@ -82,7 +82,7 @@
       "pop": 76600,
       "slots": 6,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Paris Gate (Q1359548) (+5 nearby); Buringh 1500: Lille 26k (CC0)",
+      "wallsSource": "rule (HRE/Central Europe): major chartered or imperial city with stone walls (Isenmann); Buringh 1500: Lille 26k (CC0)",
       "resources": [
         {
           "id": "flax",

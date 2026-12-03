@@ -101,8 +101,8 @@
       ],
       "pop": 631000,
       "slots": 7,
-      "walls": 2,
-      "wallsSource": "rule (Ming China): Ming brick-walled prefectural or provincial seat (Sen-dou Chang; Tracy)",
+      "walls": 0,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Jingdezhen: major Ming porcelain market town (zhen) under Fuliang County; remained unwalled throughout the Ming dynasty",
       "resources": [
         {
           "id": "stone",

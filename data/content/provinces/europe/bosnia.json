@@ -42,8 +42,8 @@
       ],
       "pop": 38200,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Walled city of Vratnik (Q43958640); Buringh 1500: Sarajevo 5k (CC0)",
+      "walls": 0,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Sarajevo and Vratnik: open Ottoman bazaar town founded 1461 (Vratnik stone walls built only in 1727-39)",
       "resources": [
         {
           "id": "livestock",
@@ -66,7 +66,7 @@
       "pop": 63800,
       "slots": 7,
       "walls": 1,
-      "wallsSource": "rule (Ottoman lands): major provincial administrative seat with retained medieval walls (Faroqhi)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Travnik Castle: medieval Bosnian stone hill fortress expanded under Ottoman rule after 1463",
       "resources": [
         {
           "id": "iron",

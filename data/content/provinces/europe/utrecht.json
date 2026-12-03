@@ -15,8 +15,8 @@
       ],
       "pop": 37900,
       "slots": 4,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Zandpoort (Q47490333) (+19 nearby); Buringh 1500: Deventer 7k (CC0)",
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Deventer 7k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -76,7 +76,7 @@
       "pop": 50300,
       "slots": 4,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Pauluspoort, Utrecht (Q2550036) (+10 nearby); Buringh 1500: Utrecht 25k (CC0)",
+      "wallsSource": "rule (HRE/Central Europe): major chartered or imperial city with stone walls (Isenmann); Buringh 1500: Utrecht 25k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -98,8 +98,8 @@
       ],
       "pop": 55200,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): city gate (Q2678542) (+36 nearby); Buringh 1500: Zwolle 7k (CC0)",
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Sassenpoort (Q2221010, built 1406); Buringh 1500: Zwolle 7k (CC0)",
       "resources": [
         {
           "id": "grain",

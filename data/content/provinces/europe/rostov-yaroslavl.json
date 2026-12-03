@@ -47,7 +47,7 @@
       "pop": 45000,
       "slots": 5,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Kostroma Kremlin (Q4235581); Buringh 1500: Kostroma 2k (CC0)",
+      "wallsSource": "rule (Rus'): timber-and-earth ostrog / detinets enclosure (Martin); Buringh 1500: Kostroma 2k (CC0)",
       "resources": [
         {
           "id": "flax",
@@ -73,8 +73,8 @@
       ],
       "pop": 167700,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Rostov kremlin (Q4398506); Buringh 1500: Rostov 4k (CC0)",
+      "walls": 1,
+      "wallsSource": "rule (Rus'): timber-and-earth ostrog / detinets enclosure (Martin); Buringh 1500: Rostov 4k (CC0)",
       "resources": [
         {
           "id": "fish",

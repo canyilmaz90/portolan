@@ -15,8 +15,8 @@
       ],
       "pop": 26200,
       "slots": 4,
-      "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Kütahya Castle: triple Byzantine-Germiyanid stone hilltop circuit of the Anatolian beylerbeylik capital",
       "resources": [
         {
           "id": "grain",
@@ -73,8 +73,8 @@
       ],
       "pop": 44200,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Laodikeia East Byzantine Gate (Q134728636, built 390) (+1 nearby)",
+      "walls": 0,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Denizli and Laodicea on the Lycus: ancient Laodicea was abandoned; Denizli was an open Anatolian town under Ottoman rule",
       "resources": [
         {
           "id": "wool",

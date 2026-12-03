@@ -39,7 +39,7 @@
       "pop": 37300,
       "slots": 6,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Vieille Porte (Q67674283)",
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann)",
       "resources": [
         {
           "id": "livestock",

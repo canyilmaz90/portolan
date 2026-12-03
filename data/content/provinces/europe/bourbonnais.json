@@ -112,7 +112,7 @@
       "pop": 37200,
       "slots": 5,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Ancienne porte de ville de Billy (Q3399142)",
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy)",
       "resources": [
         {
           "id": "grain",

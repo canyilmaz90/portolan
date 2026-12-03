@@ -43,8 +43,8 @@
       ],
       "pop": 105600,
       "slots": 3,
-      "walls": 0,
-      "wallsSource": "rule (India): unwalled rural district",
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Dimapur (Kachari ruins): burnt-brick walled capital of the Dimasa Kachari Kingdom in 1490 (Chedinchipen, 16-foot walls and arched gateway)",
       "resources": [
         {
           "id": "rice",

@@ -15,8 +15,8 @@
       ],
       "pop": 528000,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Mandvi Gate (Q2768277)",
+      "walls": 2,
+      "wallsSource": "rule (India): fortified sultanate or kingdom capital (Nossov)",
       "resources": [
         {
           "id": "grain",

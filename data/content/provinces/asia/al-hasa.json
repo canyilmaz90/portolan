@@ -29,8 +29,8 @@
       ],
       "pop": 36300,
       "slots": 8,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Bab Al Bahrain (Q2877666)",
+      "walls": 0,
+      "wallsSource": "rule (Arabia): open desert or pastoral tribal district",
       "port": [
         50.58,
         26.23
@@ -117,8 +117,8 @@
       ],
       "pop": 33100,
       "slots": 8,
-      "walls": 0,
-      "wallsSource": "rule (Arabia): open desert or pastoral tribal district",
+      "walls": 1,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Qatif Castle: Jabrid Emirate walled oasis town and coastal fortress in eastern Arabia",
       "port": [
         50.005,
         26.56

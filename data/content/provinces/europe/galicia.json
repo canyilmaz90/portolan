@@ -16,7 +16,7 @@
       "pop": 64800,
       "slots": 6,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Wall of Corunna (Q25509988); Buringh 1500: La Coruna 3k (CC0)",
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: La Coruna 3k (CC0)",
       "port": [
         -8.41,
         43.37
@@ -59,7 +59,7 @@
       "pop": 83200,
       "slots": 6,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Lucus Augusti (Q21095150) (+1 nearby); Buringh 1500: Lugo 3k (CC0)",
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Lugo 3k (CC0)",
       "resources": [
         {
           "id": "livestock",

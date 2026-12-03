@@ -16,7 +16,7 @@
       "pop": 8400,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Persia/Central Asia): sparse desert or high mountain district without town walls",
+      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
       "resources": [
         {
           "id": "grain",
@@ -39,7 +39,7 @@
       "pop": 63000,
       "slots": 7,
       "walls": 2,
-      "wallsSource": "rule (Persia/Central Asia): major walled oasis or plateau city (Tracy; McChesney)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Old Kandahar: Timurid-Arghun walled mudbrick city and mountain citadel",
       "resources": [
         {
           "id": "fruit",
@@ -70,7 +70,7 @@
       "pop": 46900,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Persia/Central Asia): sparse desert or high mountain district without town walls",
+      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
       "resources": [
         {
           "id": "grain",
@@ -119,7 +119,7 @@
       "pop": 18900,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (Persia/Central Asia): sparse desert or high mountain district without town walls",
+      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
       "resources": [
         {
           "id": "livestock",
@@ -142,7 +142,7 @@
       "pop": 14000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Persia/Central Asia): sparse desert or high mountain district without town walls",
+      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
       "resources": [
         {
           "id": "fruit",
@@ -165,7 +165,7 @@
       "pop": 7000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Persia/Central Asia): sparse desert or high mountain district without town walls",
+      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
       "resources": [
         {
           "id": "livestock",
@@ -187,8 +187,8 @@
       ],
       "pop": 28700,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (Persia/Central Asia): walled mudbrick or stone town (Tracy; McChesney)",
+      "walls": 0,
+      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
       "resources": [
         {
           "id": "grain",
@@ -222,8 +222,8 @@
       ],
       "pop": 40600,
       "slots": 7,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Qalat City Fort (Q99883353)",
+      "walls": 0,
+      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
       "resources": [
         {
           "id": "grain",

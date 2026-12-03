@@ -16,7 +16,7 @@
       "pop": 31900,
       "slots": 4,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Walkenbrückentor (Q2542378); Buringh 1500: Coesfeld 1k (CC0)",
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Coesfeld 1k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -70,7 +70,7 @@
       "pop": 91300,
       "slots": 6,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): City wall in Münster (Q96205618); Buringh 1500: Muenster 10k (CC0)",
+      "wallsSource": "rule (HRE/Central Europe): major chartered or imperial city with stone walls (Isenmann); Buringh 1500: Muenster 10k (CC0)",
       "resources": [
         {
           "id": "horses",

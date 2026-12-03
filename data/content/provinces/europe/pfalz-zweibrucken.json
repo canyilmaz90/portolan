@@ -39,7 +39,7 @@
       "pop": 28600,
       "slots": 3,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Bad Kreuznach city walls (Q131647240); Buringh 1500: Bad Kreuznach 3k (CC0)",
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Bad Kreuznach 3k (CC0)",
       "resources": [
         {
           "id": "wine",

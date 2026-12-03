@@ -16,7 +16,7 @@
       "pop": 135300,
       "slots": 4,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): city gate (Q13593638) (+1 nearby); Buringh 1500: Opava 2k (CC0)",
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Opava 2k (CC0)",
       "resources": [
         {
           "id": "grain",

@@ -16,7 +16,7 @@
       "pop": 76600,
       "slots": 9,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Aiolou street excavations (Q38279581) (+13 nearby); Buringh 1500: Athens 10k (CC0)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Acropolis of Athens: fortified hilltop Ottoman garrison citadel and medieval Rizokastro walls; Buringh 1500: Athens 10k (CC0)",
       "port": [
         23.65,
         37.94
@@ -84,8 +84,8 @@
       ],
       "pop": 33400,
       "slots": 5,
-      "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Chalcis (Negroponte): Venetian-Ottoman walled island fortress and fortified Euripus bridgehead (taken 1470)",
       "port": [
         23.6,
         38.46
@@ -176,8 +176,8 @@
       ],
       "pop": 88700,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Agora in the Cadmeia of Thebes (Q133969619) (+1 nearby)",
+      "walls": 1,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Thebes, Greece: medieval Frankish-Ottoman fortifications and Tower of St. Omer on the Cadmeia",
       "resources": [
         {
           "id": "silk",

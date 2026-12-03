@@ -15,8 +15,8 @@
       ],
       "pop": 10800,
       "slots": 3,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Ksar of Ouled Slimane (Q63613106) (+4 nearby)",
+      "walls": 0,
+      "wallsSource": "rule (Maghreb): open Saharan, steppe, mountain or rural tribal district without a walled medina",
       "resources": [
         {
           "id": "fruit",

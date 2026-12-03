@@ -78,7 +78,7 @@
       "pop": 92000,
       "slots": 6,
       "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy)",
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Fontenay le Comte 2k (CC0)",
       "resources": [
         {
           "id": "salt",

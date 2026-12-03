@@ -97,8 +97,8 @@
       ],
       "pop": 18200,
       "slots": 4,
-      "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "walls": 1,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Kerch (Vospro): Genoese-Ottoman fortified strait port (prior to 18th-c. Yenikale)",
       "port": [
         36.48,
         45.36
@@ -124,8 +124,8 @@
       ],
       "pop": 99700,
       "slots": 10,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Kalamita Fortress (Q19660003, built 600); Buringh 1500: Sebastopol 1k (CC0)",
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Mangup and Kalamita Fortress: Crimean Principality of Theodoro stone cliff citadel and port fortress (taken 1475)",
       "port": [
         33.52,
         44.6

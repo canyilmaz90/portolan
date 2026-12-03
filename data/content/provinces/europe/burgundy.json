@@ -16,7 +16,7 @@
       "pop": 93100,
       "slots": 5,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Saint-André Gate (Q1739273); Buringh 1500: Autun 5k (CC0)",
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Autun 5k (CC0)",
       "resources": [
         {
           "id": "coal",
@@ -51,7 +51,7 @@
       "pop": 135900,
       "slots": 7,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Porte de ville (Q22966020); Buringh 1500: Auxerre 2k (CC0)",
+      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Auxerre 2k (CC0)",
       "resources": [
         {
           "id": "wine",
@@ -159,7 +159,7 @@
       "pop": 78800,
       "slots": 6,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Guillaume's Gate (Q3398917); Buringh 1500: Dijon 13k (CC0)",
+      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Dijon 13k (CC0)",
       "resources": [
         {
           "id": "wine",
@@ -224,8 +224,8 @@
       ],
       "pop": 131500,
       "slots": 7,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Porte de Paris (Q3399076) (+3 nearby); Buringh 1500: Nevers 4k (CC0)",
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Nevers 4k (CC0)",
       "resources": [
         {
           "id": "wine",
@@ -260,7 +260,7 @@
       "pop": 70100,
       "slots": 6,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Porte de Paris (Q20083805) (+1 nearby)",
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy)",
       "resources": [
         {
           "id": "iron",

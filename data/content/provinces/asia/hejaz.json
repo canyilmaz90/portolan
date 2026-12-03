@@ -57,7 +57,7 @@
       "pop": 18700,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (Arabia): open desert or pastoral tribal district",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Jeddah: open Red Sea pilgrimage port in 1490 (city wall built only in 1511 under Mamluk Sultan Qansuh al-Ghuri against the Portuguese)",
       "port": [
         39.17,
         21.54
@@ -183,8 +183,8 @@
       ],
       "pop": 41900,
       "slots": 8,
-      "walls": 0,
-      "wallsSource": "rule (Arabia): open desert or pastoral tribal district",
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Medina: medieval Ayyubid-Mamluk double stone walls and gates (prior to Suleiman's 1532 rebuild)",
       "resources": [
         {
           "id": "gold",

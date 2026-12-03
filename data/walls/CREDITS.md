@@ -5,11 +5,11 @@ Sources and historiographical references for each county seat's fortifications i
 ## Datasets
 
 - **Wikidata SPARQL fortification items (city walls Q16748868, city gates Q82117, citadels Q88291, fortified towns Q677678, kremlins Q263274, detinets Q27404, kasbahs Q89468, alcazabas Q91717, ksars Q89691, medinas Q1128906, Chinese city walls Q9306132, Free Imperial Cities Q57318, and pre-1490 fortresses/forts/defensive walls Q57831/Q1785071/Q57346/Q57821)** — Wikidata contributors (CC0 1.0). https://www.wikidata.org/
-  - Use: Primary site-specific evidence near county seats, filtered by inception (<= 1490) and demolition (>= 1490) dates
+  - Use: Primary site-specific evidence near county seats, requiring pre-1490 inception dates (500-1490, or 100-499 for standing Roman city-wall circuits) or plainly medieval class/label, demolition >= 1490, and tight distance (<= 4 km, or <= 12 km with place-name match); excludes ancient ruins and rural ksar upgrades
 - **English and Italian Wikipedia articles (introductory extracts verified by coordinates, and hand-checked seat articles)** — Wikipedia contributors (CC BY-SA 4.0). https://en.wikipedia.org/
   - Use: Site-specific wall and citadel attestations where Wikidata lacks a separate fortification item
 - **European urban population, 700-2000 (Buringh 2021)** — Eltjo Buringh, DANS (CC0 1.0). https://doi.org/10.17026/dans-xzy-u62q
-  - Use: 1500 urban population figures across Europe (data/raw/places/buringh-eup.tab) used to distinguish major stone-walled cities (level 2) from smaller walled towns (level 1)
+  - Use: 1500 urban population figures across Europe (data/raw/places/buringh-eup.tab), matched by place name (within 35 km) or exact seat coincidence (<= 2.5 km), used to distinguish major stone-walled cities (level 2) from smaller walled towns (level 1)
 - **Portolan P-58 Italian town surveys (data/map/towns-1490.json)** — Portolan project (citing OpenStreetMap ODbL, Wikipedia CC BY-SA 4.0, Treccani) (Project content / ODbL / CC BY-SA 4.0). data/map/towns-1490.json
   - Use: Authoritative 1490 Italian citadel list (Milan, Pavia, Verona, Turin, Pisa, Ferrara, Mantua, Padua, Genoa, Naples) and Florence's lack of a citadel in 1490
 
@@ -23,15 +23,15 @@ Sources and historiographical references for each county seat's fortifications i
   - Reference: David Nicholas, The Later Medieval City 1300-1500 (1997); Oliver Creighton & Robert Higham, Medieval Town Walls (2005); James D. Tracy (ed.), City Walls (2000)
 - **Rus', Lithuania, Baltic & Balkans:** Major Russian and Lithuanian seats had timber-and-earth ostrog/detinets circuits (1) or stone kremlins (2-3); Livonian/Teutonic towns walled (1-2); sparsely settled northern forests and steppe frontiers unwalled (0).
   - Reference: James D. Tracy (ed.), City Walls (2000); Janet Martin, Medieval Russia 980-1584
-- **Ottoman Anatolia and Balkans:** Under Ottoman peace (Pax Ottomanica), most interior Anatolian and Balkan market towns were unwalled (0), apart from strategic frontier fortresses, major former capitals and preserved Byzantine/Seljuk stone circuits (1-3).
+- **Ottoman Anatolia and Balkans:** Under Ottoman peace (Pax Ottomanica), small or new interior Anatolian and Balkan market towns were generally unwalled (0), while standing Byzantine, Seljuk, beylik, Serbian, Bulgarian, Venetian and Hospitaller stone circuits and Danube/maritime frontier fortresses remained walled and garrisoned (1-3).
   - Reference: Suraiya Faroqhi, Towns and Townsmen of Ottoman Anatolia (1984); Halil İnalcık, The Ottoman Empire: The Classical Age
-- **Persia, Iraq, Levant, Caucasus & Transoxiana:** Urban seats and oasis capitals walled with mudbrick or stone circuits (1-2); desert/mountain tribal districts unwalled (0).
+- **Persia, Iraq, Levant, Caucasus & Transoxiana:** Urban seats and oasis capitals walled with mudbrick or stone circuits (1-2); sparse desert, steppe and high mountain districts unwalled (0).
   - Reference: James D. Tracy (ed.), City Walls (2000); R. D. McChesney, Central Asia
-- **Maghreb and Egypt:** Urban medinas and coastal ports walled in rammed earth or stone (1-2); Saharan oases mostly ksour or open (0-1); desert/pastoral interiors unwalled (0).
+- **Maghreb and Egypt:** Urban medinas and coastal ports walled in rammed earth or stone (1-2); Saharan oases, steppe, mountain and rural tribal interiors unwalled (0), with village ksour not upgraded to city walls.
   - Reference: André Raymond, Arab Cities in the Ottoman Period; Amira K. Bennison, The Almoravid and Almohad Empires
-- **Sub-Saharan Africa:** Most regions unwalled (0), with attested exceptions for Hausa walled cities (birni), Benin's earthworks (iya), Yoruba walled towns, Swahili stone towns, Sahelian trade capitals, and Zimbabwe/Torwa stone enclosures.
+- **Sub-Saharan Africa:** Most regions unwalled (0), including pastoral Horn of Africa/Adal lands (Harar walled only 1551-68), with attested exceptions for Hausa walled cities (birni), Bornu's Birni Ngazargamu (1472-84) and Sao towns, Benin's earthworks (iya), Yoruba walled towns, Swahili stone towns, Sahelian trade capitals, and Zimbabwe/Torwa stone enclosures.
   - Reference: Graham Connah, African Civilizations (2016); James D. Tracy (ed.), City Walls (2000)
-- **Ming China, Joseon Korea & Đại Việt:** Ming prefectural and county seats systematically walled in rammed earth or brick (1, major prefectural/provincial seats 2, imperial capitals 3); Joseon eupseong county fortresses walled along coasts and major seats (1-2); Dai Viet capitals walled (1-2), peripheral highland seats unwalled (0).
+- **Ming China, Joseon Korea & Đại Việt:** Ming prefectural and county seats systematically walled in rammed earth or brick (1, major prefectural/provincial seats 2, imperial capitals 3), excluding unwalled market towns (zhen, e.g. Jingdezhen), late-walled towns (Shanghai 1553), Lijiang, and peripheral steppe/tropical/Jurchen frontiers (0); Joseon eupseong county fortresses walled along coasts and major seats (1-2); Dai Viet capitals walled (1-2), peripheral highland seats unwalled (0).
   - Reference: Sen-dou Chang, 'The Morphology of Walled Capitals' in Skinner (ed.), The City in Late Imperial China (1977); James D. Tracy (ed.), City Walls (2000)
 - **Sengoku Japan (1490):** Japanese cities in 1490 were unwalled (0) — defensive architecture centred on hill castles (yamajiro) rather than urban enceintes, prior to late-16th-century stone castle towns.
   - Reference: Stephen Turnbull, Japanese Castles 1540-1640; Mary Elizabeth Berry, The Culture of Civil War in Kyoto

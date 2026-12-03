@@ -52,8 +52,8 @@
       ],
       "pop": 33600,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): kremlin (Q127420474)",
+      "walls": 0,
+      "wallsSource": "rule (Rus'): unwalled northern forest or frontier settlement",
       "resources": [
         {
           "id": "grain",
@@ -79,8 +79,8 @@
       ],
       "pop": 69500,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Tula Kremlin (Q770040); Buringh 1500: Tula 1k (CC0)",
+      "walls": 1,
+      "wallsSource": "rule (Rus'): timber-and-earth ostrog / detinets enclosure (Martin); Buringh 1500: Tula 1k (CC0)",
       "resources": [
         {
           "id": "iron",

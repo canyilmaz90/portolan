@@ -46,8 +46,8 @@
       ],
       "pop": 132400,
       "slots": 10,
-      "walls": 1,
-      "wallsSource": "rule (Rus'): timber-and-earth ostrog / detinets enclosure (Martin); Buringh 1500: Gorkij 2k (CC0)",
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Nizhny Novgorod Kremlin: Muscovite Volga-Oka frontier citadel (stone-and-timber kremlin begun 1374, prior to 1500 brick rebuild)",
       "resources": [
         {
           "id": "timber",

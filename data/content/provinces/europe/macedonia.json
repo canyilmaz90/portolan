@@ -66,8 +66,8 @@
       ],
       "pop": 48100,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (Ottoman lands): major provincial administrative seat with retained medieval walls (Faroqhi)",
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Skopje Fortress: Byzantine-Serbian-Ottoman Kale stone citadel overlooking the Vardar",
       "resources": [
         {
           "id": "grain",

@@ -16,7 +16,7 @@
       "pop": 152400,
       "slots": 6,
       "walls": 2,
-      "wallsSource": "rule (Persia/Central Asia): major walled oasis or plateau city (Tracy; McChesney)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Ardabil: medieval walled Azerbaijani city and Safavid shrine centre",
       "resources": [
         {
           "id": "grain",
@@ -43,7 +43,7 @@
       "pop": 33100,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Persia/Central Asia): sparse desert or high mountain district without town walls",
+      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
       "resources": [
         {
           "id": "livestock",
@@ -77,8 +77,8 @@
       ],
       "pop": 46400,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "rule (Persia/Central Asia): walled mudbrick or stone town (Tracy; McChesney)",
+      "walls": 0,
+      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
       "resources": [
         {
           "id": "grain",

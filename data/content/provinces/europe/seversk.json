@@ -38,8 +38,8 @@
       ],
       "pop": 24000,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Bryansk Kremlin (Q124360846); Buringh 1500: Brjansk 1k (CC0)",
+      "walls": 0,
+      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
       "resources": [
         {
           "id": "timber",
@@ -65,7 +65,7 @@
       ],
       "pop": 95900,
       "slots": 6,
-      "walls": 2,
+      "walls": 1,
       "wallsSource": "Wikidata (CC0): Chernihiv Val (Q4513535); Buringh 1500: Cernigov 1k (CC0)",
       "resources": [
         {
@@ -92,8 +92,8 @@
       ],
       "pop": 24000,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Karachev Hillfort (Q86681826, built 1101); Buringh 1500: Karacev 1k (CC0)",
+      "walls": 0,
+      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
       "resources": [
         {
           "id": "timber",

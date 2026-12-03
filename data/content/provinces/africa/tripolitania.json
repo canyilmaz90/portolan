@@ -15,8 +15,8 @@
       ],
       "pop": 65000,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (Maghreb): walled medina or coastal port (Bennison; Raymond)",
+      "walls": 0,
+      "wallsSource": "rule (Maghreb): open Saharan, steppe, mountain or rural tribal district without a walled medina",
       "port": [
         15.09,
         32.38
@@ -46,8 +46,8 @@
       ],
       "pop": 35600,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (Maghreb): walled medina or coastal port (Bennison; Raymond)",
+      "walls": 0,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Sirte: medieval coastal town abandoned after the 11th-century Hilalian invasions; open pastoral coast in 1490",
       "port": [
         16.59,
         31.21
@@ -82,7 +82,7 @@
       "pop": 139700,
       "slots": 8,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Bab al Hurriya (Q140368097) (+3 nearby)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Red Castle of Tripoli and Medina of Tripoli: Hafsid coastal walled medina and Assaraya al-Hamra citadel standing in 1490",
       "port": [
         14.26,
         32.65

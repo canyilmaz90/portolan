@@ -47,7 +47,7 @@
       "pop": 126100,
       "slots": 8,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Citadelle d'Amiens (Q13517324); Buringh 1500: Amiens 20k (CC0)",
+      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Amiens 20k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -167,7 +167,7 @@
       "pop": 73600,
       "slots": 5,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Porte d'Ardon (Q20750343) (+2 nearby); Buringh 1500: Laon 10k (CC0)",
+      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Laon 10k (CC0)",
       "resources": [
         {
           "id": "wine",
@@ -198,7 +198,7 @@
       "pop": 65900,
       "slots": 6,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Porte des Canonniers (Q3399158); Buringh 1500: St Quentin 4k (CC0)",
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: St Quentin 4k (CC0)",
       "resources": [
         {
           "id": "grain",

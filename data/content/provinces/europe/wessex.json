@@ -117,8 +117,8 @@
       ],
       "pop": 85600,
       "slots": 10,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Part Of The City, Palace And Castle Wall Running East From Priory Gate To Angle Near To Hall Above Magdalen Hospital (Q17528618) (+5 nearby); Buringh 1500: Winchester 3k (CC0)",
+      "walls": 1,
+      "wallsSource": "rule (Britain): chartered royal borough with town walls (Creighton & Higham); Buringh 1500: Winchester 3k (CC0)",
       "port": [
         -1.4,
         50.9
@@ -196,8 +196,8 @@
       ],
       "pop": 80600,
       "slots": 9,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): North Gate (Q17529286); Buringh 1500: Salisbury 8k (CC0)",
+      "walls": 1,
+      "wallsSource": "rule (Britain): chartered royal borough with town walls (Creighton & Higham); Buringh 1500: Salisbury 8k (CC0)",
       "resources": [
         {
           "id": "wool",

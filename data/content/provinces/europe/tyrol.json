@@ -39,7 +39,7 @@
       "pop": 33800,
       "slots": 5,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Münzertor (Q37987581) (+1 nearby); Buringh 1500: Innsbruck 4k (CC0)",
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Innsbruck 4k (CC0)",
       "resources": [
         {
           "id": "salt",

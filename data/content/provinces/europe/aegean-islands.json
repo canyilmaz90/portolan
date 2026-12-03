@@ -15,8 +15,8 @@
       ],
       "pop": 39500,
       "slots": 5,
-      "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Castle of Mytilene: Byzantine-Gattilusio-Ottoman coastal stone fortress reinforced after 1462",
       "port": [
         26.56,
         39.11

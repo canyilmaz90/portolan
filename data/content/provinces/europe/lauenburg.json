@@ -16,7 +16,7 @@
       "pop": 65800,
       "slots": 8,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): city gate (Q126710159) (+5 nearby); Buringh 1500: Hamburg 30k (CC0)",
+      "wallsSource": "Wikidata (CC0): Hamburg (Q1055) (+1 nearby); Buringh 1500: Hamburg 30k (CC0)",
       "port": [
         9.81,
         53.56

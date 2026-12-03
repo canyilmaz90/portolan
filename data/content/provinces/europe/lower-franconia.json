@@ -15,8 +15,8 @@
       ],
       "pop": 2000,
       "slots": 3,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Cultural heritage D-6-6020-0166 in Aschaffenburg (Q98160425) (+4 nearby); Buringh 1500: Aschaffenburg 1k (CC0)",
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": []
     },
     {
@@ -29,8 +29,8 @@
       ],
       "pop": 2000,
       "slots": 3,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Cultural heritage D-6-6023-0051 in Lohr am Main (Q98171760) (+8 nearby)",
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": []
     },
     {
@@ -43,8 +43,8 @@
       ],
       "pop": 2000,
       "slots": 3,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): city walls (Q113472637) (+4 nearby)",
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": []
     },
     {
@@ -57,8 +57,8 @@
       ],
       "pop": 48800,
       "slots": 3,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): city walls p131 (Q131303767) (+6 nearby); Buringh 1500: Schweinfurt 4k (CC0)",
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Schweinfurt 4k (CC0)",
       "resources": [
         {
           "id": "wine",
@@ -80,8 +80,8 @@
       ],
       "pop": 97600,
       "slots": 5,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Maintor (Q67447438) (+7 nearby)",
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann)",
       "resources": [
         {
           "id": "wine",
@@ -107,8 +107,8 @@
       ],
       "pop": 55200,
       "slots": 5,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Cultural heritage D-6-6225-0283 in Würzburg (Q98176829) (+15 nearby); Buringh 1500: Wuerzburg 7k (CC0)",
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Wuerzburg 7k (CC0)",
       "resources": [
         {
           "id": "wine",

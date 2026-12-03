@@ -15,8 +15,8 @@
       ],
       "pop": 67100,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): city gate (Q121885908) (+2 nearby); Buringh 1500: Przemysl 2k (CC0)",
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): fortress pre1490 (Q65132354, built 1000); Buringh 1500: Przemysl 2k (CC0)",
       "resources": [
         {
           "id": "grain",

@@ -15,8 +15,8 @@
       ],
       "pop": 52300,
       "slots": 8,
-      "walls": 1,
-      "wallsSource": "rule (Ottoman lands): major provincial administrative seat with retained medieval walls (Faroqhi)",
+      "walls": 0,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Burgas: small unfortified fishing settlement in 1490 (regional fortresses lay at Sozopol and Mesembria)",
       "port": [
         27.73,
         42.66

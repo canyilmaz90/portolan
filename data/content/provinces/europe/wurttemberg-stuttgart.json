@@ -29,8 +29,8 @@
       ],
       "pop": 155800,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): city walls (Q137733003) (+2 nearby); Buringh 1500: Schwaebisch Hall 6k (CC0)",
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Schwaebisch Hall 6k (CC0)",
       "resources": [
         {
           "id": "salt",
@@ -61,7 +61,7 @@
       "pop": 97600,
       "slots": 5,
       "walls": 1,
-      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Heilbronn 6k (CC0)",
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann)",
       "resources": [
         {
           "id": "wine",
@@ -110,8 +110,8 @@
       ],
       "pop": 90100,
       "slots": 5,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Königstor (Q16006194) (+2 nearby); Buringh 1500: Stuttgart 6k (CC0)",
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Stuttgart 6k (CC0)",
       "resources": [
         {
           "id": "wine",
@@ -137,8 +137,8 @@
       ],
       "pop": 131400,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): City wall of Waiblingen (Q125198952) (+2 nearby); Buringh 1500: Esslingen 7k (CC0)",
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann)",
       "resources": [
         {
           "id": "grain",

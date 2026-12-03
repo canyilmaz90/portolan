@@ -15,8 +15,8 @@
       ],
       "pop": 14600,
       "slots": 3,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Portal de Molina (Q52180740) (+2 nearby)",
+      "walls": 0,
+      "wallsSource": "rule (France/Iberia): rural or mountain district without a walled seat",
       "resources": [
         {
           "id": "livestock",
@@ -62,7 +62,7 @@
       "pop": 89000,
       "slots": 7,
       "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy)",
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Barbastro 2k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -96,8 +96,8 @@
       ],
       "pop": 48300,
       "slots": 5,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Gate of Zaragoza, Calatayud (Q121757526) (+4 nearby); Buringh 1500: Calatayud 4k (CC0)",
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Calatayud 4k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -166,7 +166,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Wall of Huesca (Q55371145); Buringh 1500: Huesca 7k (CC0)",
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Huesca 7k (CC0)",
       "resources": []
     },
     {
@@ -179,8 +179,8 @@
       ],
       "pop": 14600,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): city walls (Q107128126)",
+      "walls": 0,
+      "wallsSource": "rule (France/Iberia): rural or mountain district without a walled seat",
       "resources": [
         {
           "id": "livestock",
@@ -242,7 +242,7 @@
       "pop": 26000,
       "slots": 5,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): City walls of Teruel (Q55387018) (+1 nearby); Buringh 1500: Teruel 3k (CC0)",
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Teruel 3k (CC0)",
       "resources": [
         {
           "id": "livestock",
@@ -273,7 +273,7 @@
       "pop": 45100,
       "slots": 5,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Puerta de Santa Engracia (Q52828833) (+10 nearby); Buringh 1500: Zaragoza 20k (CC0)",
+      "wallsSource": "Wikidata (CC0): Puerta del Sol (Q52829307, built 1400) (+2 nearby); Buringh 1500: Zaragoza 20k (CC0)",
       "resources": [
         {
           "id": "grain",

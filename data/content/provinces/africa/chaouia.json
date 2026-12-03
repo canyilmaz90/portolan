@@ -15,8 +15,8 @@
       ],
       "pop": 122200,
       "slots": 8,
-      "walls": 2,
-      "wallsSource": "rule (Maghreb): major walled medina and kasbah (Bennison; Raymond)",
+      "walls": 0,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Casablanca (Anfa): medieval Anfa destroyed by the Portuguese in 1468 and left in unwalled ruins until 1515",
       "port": [
         -7.62,
         33.59

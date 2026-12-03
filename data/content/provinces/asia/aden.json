@@ -50,8 +50,8 @@
       ],
       "pop": 33100,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (Arabia): walled Yemeni highland, Hejazi or coastal trade town",
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Aden: Tahirid volcanic-crater fortress port with medieval sea and mountain-pass stone walls",
       "port": [
         45.03,
         12.78

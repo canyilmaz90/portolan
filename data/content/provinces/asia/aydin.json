@@ -38,8 +38,8 @@
       ],
       "pop": 25200,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Kale Gate (Kuşadası) (Q134728646) (+1 nearby)",
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "port": [
         27.26,
         37.86
@@ -190,7 +190,7 @@
       "pop": 44200,
       "slots": 4,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): İzmir Port Castle (Q6035023, built 1200)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Kadifekale and İzmir: Byzantine hilltop citadel and Harbour Castle (Liman Kalesi)",
       "port": [
         27.14,
         38.42

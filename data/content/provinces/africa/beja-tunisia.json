@@ -15,8 +15,8 @@
       ],
       "pop": 134200,
       "slots": 7,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Kasbah of Béja (Q20396207)",
+      "walls": 1,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Béja: Byzantine-Hafsid hilltop Kasbah and walled grain-market town",
       "port": [
         8.76,
         36.95
@@ -63,7 +63,7 @@
       "pop": 89200,
       "slots": 5,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Kasbah of Le Kef (Q23799088)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), El Kef: Hafsid-era hilltop Kasbah and town walls",
       "resources": [
         {
           "id": "grain",

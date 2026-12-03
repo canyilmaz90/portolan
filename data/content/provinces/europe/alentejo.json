@@ -16,7 +16,7 @@
       "pop": 60900,
       "slots": 7,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Arco romano de Beja (Q7204979); Buringh 1500: Beja 6k (CC0)",
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Beja 6k (CC0)",
       "port": [
         -8.78,
         37.73
@@ -59,7 +59,7 @@
       "pop": 76100,
       "slots": 8,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Porta romana (Arco de D. Isabel) (Q9627851) (+4 nearby); Buringh 1500: Evora 13k (CC0)",
+      "wallsSource": "Wikidata (CC0): Évora Medieval City Walls (Q10333274); Buringh 1500: Evora 13k (CC0)",
       "resources": [
         {
           "id": "marble",

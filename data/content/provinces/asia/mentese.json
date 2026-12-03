@@ -84,8 +84,8 @@
       ],
       "pop": 12600,
       "slots": 3,
-      "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Bodrum Castle: Knights Hospitaller stone Castle of St. Peter (begun 1402, thickened for artillery in the late 15th c.)",
       "port": [
         27.43,
         37.04
@@ -181,8 +181,8 @@
       ],
       "pop": 15800,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): city gate (Q139435638)",
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "resources": [
         {
           "id": "marble",

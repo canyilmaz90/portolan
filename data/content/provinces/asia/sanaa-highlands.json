@@ -66,8 +66,8 @@
       ],
       "pop": 44200,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (Arabia): walled Yemeni highland, Hejazi or coastal trade town",
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Old City of Sanaa: ancient rammed-earth city walls, Bab al-Yaman and Qasr al-Silah citadel",
       "resources": [
         {
           "id": "grain",

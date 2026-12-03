@@ -29,8 +29,8 @@
       ],
       "pop": 83900,
       "slots": 7,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Brest Fortress Citadel (Q63872677); Buringh 1500: Brest 1k (CC0)",
+      "walls": 1,
+      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts; Buringh 1500: Brest 1k (CC0)",
       "resources": [
         {
           "id": "fish",
@@ -114,7 +114,7 @@
       ],
       "pop": 110200,
       "slots": 7,
-      "walls": 2,
+      "walls": 1,
       "wallsSource": "Wikidata (CC0): detinets (Q86662705); Buringh 1500: Pinsk 1k (CC0)",
       "resources": [
         {

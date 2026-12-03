@@ -50,8 +50,8 @@
       ],
       "pop": 21000,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Rhuddlan Town Defences (Q39006421)",
+      "walls": 0,
+      "wallsSource": "rule (Britain): unwalled market town under royal peace (Creighton & Higham)",
       "port": [
         -3.47,
         53.29
@@ -85,8 +85,8 @@
       ],
       "pop": 20900,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Holt Town Defences (Q39006629) (+1 nearby)",
+      "walls": 0,
+      "wallsSource": "rule (Britain): unwalled market town under royal peace (Creighton & Higham)",
       "port": [
         -3.28,
         53.27
@@ -140,8 +140,8 @@
       ],
       "pop": 22600,
       "slots": 7,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Bangor Town Defences (Q39006333) (+2 nearby)",
+      "walls": 1,
+      "wallsSource": "rule (Britain): chartered royal borough with town walls (Creighton & Higham)",
       "port": [
         -4.13,
         53.23

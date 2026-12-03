@@ -55,7 +55,7 @@
       "pop": 128400,
       "slots": 7,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): city walls (Q117782512) (+4 nearby); Buringh 1500: Alicante 3k (CC0)",
+      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Alicante 3k (CC0)",
       "port": [
         -0.48,
         38.35
@@ -94,7 +94,7 @@
       "pop": 50800,
       "slots": 5,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): City wall of Almassora (Q15651327); Buringh 1500: Castellon-de-la-Plana 7k (CC0)",
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Castellon-de-la-Plana 7k (CC0)",
       "resources": [
         {
           "id": "fruit",
@@ -160,7 +160,7 @@
       "pop": 50200,
       "slots": 6,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): City walls of València 14th-century (Q6032870, built 1400) (+2 nearby); Buringh 1500: Valencia 75k (CC0)",
+      "wallsSource": "Wikidata (CC0): City walls of València 14th-century (Q6032870, built 1400) (+1 nearby); Buringh 1500: Valencia 75k (CC0)",
       "port": [
         -0.38,
         39.47
@@ -215,7 +215,7 @@
       "pop": 87600,
       "slots": 6,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): City Walls of Xàtiva (Q50678620); Buringh 1500: Jativa 9k (CC0)",
+      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Jativa 9k (CC0)",
       "port": [
         -0.18,
         38.97

@@ -183,7 +183,7 @@
       "pop": 79600,
       "slots": 8,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Stambol Gate in Niš Fortress (Q61134326)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Niš Fortress: medieval stone ramparts on the Nišava (prior to the 1719-23 Ottoman star fortress)",
       "resources": [
         {
           "id": "grain",
@@ -221,8 +221,8 @@
       ],
       "pop": 51000,
       "slots": 8,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Stalać Fortress (Q3402859, built 1350)",
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "resources": [
         {
           "id": "grain",
@@ -260,8 +260,8 @@
       ],
       "pop": 8500,
       "slots": 3,
-      "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "walls": 3,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Smederevo Fortress: massive 25-tower lowland stone citadel on the Danube (1427-30), Ottoman sanjak capital facing Hungary",
       "resources": [
         {
           "id": "wine",

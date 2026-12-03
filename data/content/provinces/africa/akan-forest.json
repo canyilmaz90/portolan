@@ -93,8 +93,8 @@
       ],
       "pop": 70200,
       "slots": 8,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Elmina Castle (Q55264655, built 1482)",
+      "walls": 0,
+      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
       "port": [
         -1.25,
         5.11

@@ -16,7 +16,7 @@
       "pop": 18800,
       "slots": 3,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Koepoort (Q98804937); Buringh 1500: Aalst 5k (CC0)",
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Aalst 5k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -39,7 +39,7 @@
       "pop": 59000,
       "slots": 6,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Ezelpoort (Q1851037) (+6 nearby); Buringh 1500: Brugge 35k (CC0)",
+      "wallsSource": "rule (HRE/Central Europe): major chartered or imperial city with stone walls (Isenmann); Buringh 1500: Brugge 35k (CC0)",
       "port": [
         2.67,
         51.07
@@ -73,8 +73,8 @@
       ],
       "pop": 53000,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Oudenaarde 7k (CC0)",
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Ghent, Rabot and Gravensteen: 14th-century stone walls, gates, Rabot fortified sluice (1489-91) and medieval Gravensteen; Buringh 1500: Gent 45k (CC0)",
       "resources": [
         {
           "id": "flax",
@@ -112,8 +112,8 @@
       ],
       "pop": 71000,
       "slots": 5,
-      "walls": 2,
-      "wallsSource": "rule (HRE/Central Europe): major chartered or imperial city with stone walls (Isenmann); Buringh 1500: Ieper 10k (CC0)",
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Kortrijk 6k (CC0)",
       "resources": [
         {
           "id": "flax",

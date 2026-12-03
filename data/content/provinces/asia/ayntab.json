@@ -38,8 +38,8 @@
       ],
       "pop": 52400,
       "slots": 7,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): city gate (Q139431276) (+1 nearby)",
+      "walls": 1,
+      "wallsSource": "rule (Egypt/Levant): walled Mamluk town or port",
       "resources": [
         {
           "id": "grain",

@@ -89,8 +89,8 @@
       ],
       "pop": 23800,
       "slots": 6,
-      "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "walls": 1,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Kastoria: Byzantine stone fortification walls across the Lake Orestiada peninsula",
       "resources": [
         {
           "id": "fish",
@@ -199,7 +199,7 @@
       "pop": 18200,
       "slots": 4,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Acropolis of Serres (Q20500280, built 900); Buringh 1500: Serrai 15k (CC0)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Acropolis of Serres: Byzantine-Serbian-Ottoman stone citadel and Koulas tower; Buringh 1500: Serrai 15k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -248,8 +248,8 @@
       ],
       "pop": 34000,
       "slots": 6,
-      "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "walls": 1,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Veria: Byzantine stone city walls retained under Ottoman rule",
       "resources": [
         {
           "id": "fruit",

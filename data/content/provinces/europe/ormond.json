@@ -16,7 +16,7 @@
       "pop": 24800,
       "slots": 7,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Myles Tower (Q137755480) (+3 nearby); Buringh 1500: Kilkenny 3k (CC0)",
+      "wallsSource": "Wikidata (CC0): City wall (Q124537450, built 1275); Buringh 1500: Kilkenny 3k (CC0)",
       "resources": [
         {
           "id": "grain",

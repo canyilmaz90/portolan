@@ -84,7 +84,7 @@
       "pop": 28700,
       "slots": 4,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): kremlin (Q4453273); Buringh 1500: Kalinin 1k (CC0)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Tver Kremlin: grand principality timber-and-earth fortress and ramparts at the Volga-Tmaka confluence",
       "resources": [
         {
           "id": "grain",

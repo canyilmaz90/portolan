@@ -61,8 +61,8 @@
       ],
       "pop": 352000,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): City Wall Jodhpur (Q140667484)",
+      "walls": 2,
+      "wallsSource": "rule (India): fortified sultanate or kingdom capital (Nossov)",
       "resources": [
         {
           "id": "livestock",

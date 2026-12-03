@@ -15,8 +15,8 @@
       ],
       "pop": 30600,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Citadel of Saint-Jean-Pied-de-Port (Q16518346) (+1 nearby)",
+      "walls": 0,
+      "wallsSource": "rule (France/Iberia): rural or mountain district without a walled seat",
       "resources": [
         {
           "id": "livestock",
@@ -42,8 +42,8 @@
       ],
       "pop": 17800,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): city gate (Q126910671) (+1 nearby)",
+      "walls": 0,
+      "wallsSource": "rule (France/Iberia): rural or mountain district without a walled seat",
       "resources": [
         {
           "id": "wine",
@@ -66,7 +66,7 @@
       "pop": 59800,
       "slots": 7,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Portal de San Nicolás (Q19694104) (+2 nearby); Buringh 1500: Pamplona 7k (CC0)",
+      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Pamplona 7k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -109,7 +109,7 @@
       "pop": 31800,
       "slots": 4,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Walls of Tudela (Q6032925); Buringh 1500: Tudela 7k (CC0)",
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Tudela 7k (CC0)",
       "resources": [
         {
           "id": "grain",

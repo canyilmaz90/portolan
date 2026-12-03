@@ -15,8 +15,8 @@
       ],
       "pop": 31900,
       "slots": 5,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Churer Tor, Feldkirch (Q37952266) (+2 nearby)",
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": [
         {
           "id": "livestock",
@@ -42,8 +42,8 @@
       ],
       "pop": 43200,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Ehemaliges Stadttor und Wohnhaus in der Oberstadt (Bregenz) (Q27847787) (+4 nearby)",
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann)",
       "resources": [
         {
           "id": "livestock",

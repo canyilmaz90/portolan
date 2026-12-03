@@ -16,7 +16,7 @@
       "pop": 44400,
       "slots": 4,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): city gate (Q126910119); Buringh 1500: Wetzlar 2k (CC0)",
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann)",
       "resources": [
         {
           "id": "iron",
@@ -42,8 +42,8 @@
       ],
       "pop": 35700,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): city walls (Q47536480)",
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": [
         {
           "id": "grain",
@@ -65,8 +65,8 @@
       ],
       "pop": 48800,
       "slots": 5,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Schlosstor (Q126912083) (+2 nearby); Buringh 1500: Mainz 6k (CC0)",
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Wiesbaden 1k (CC0)",
       "resources": [
         {
           "id": "wine",

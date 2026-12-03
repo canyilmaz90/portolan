@@ -39,7 +39,7 @@
       "pop": 143700,
       "slots": 7,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Golden Gate (Q1427503, built 1018) (+3 nearby); Buringh 1500: Kiev 6k (CC0)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Kyiv Castle: Lithuanian hilltop fortress on Zamkova Hora (rebuilt after the 1482 Crimean sack)",
       "resources": [
         {
           "id": "grain",

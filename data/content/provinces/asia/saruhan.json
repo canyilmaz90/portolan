@@ -15,8 +15,8 @@
       ],
       "pop": 60000,
       "slots": 6,
-      "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "walls": 1,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Manisa: Byzantine-Saruhanid Sandıkkale hill walls overlooking the Ottoman princely sanjak capital",
       "port": [
         26.75,
         38.67
@@ -85,8 +85,8 @@
       ],
       "pop": 41000,
       "slots": 5,
-      "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "walls": 1,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Philadelphia (Alaşehir): Byzantine double stone city walls (held until 1390)",
       "resources": [
         {
           "id": "wine",

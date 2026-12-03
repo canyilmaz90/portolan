@@ -93,7 +93,7 @@
       ],
       "pop": 36000,
       "slots": 4,
-      "walls": 2,
+      "walls": 1,
       "wallsSource": "Wikidata (CC0): Mill Gate in Słupsk (Q4801401, built 1329) (+2 nearby); Buringh 1500: Slupsk 4k (CC0)",
       "port": [
         16.86,
@@ -125,7 +125,7 @@
       "pop": 24000,
       "slots": 3,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Defensive walls in Stargard Szczeciński (Q11786741); Buringh 1500: Stargard Szczecinski 4k (CC0)",
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Stargard Szczecinski 4k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -148,7 +148,7 @@
       "pop": 28700,
       "slots": 4,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Harbour Gate in Szczecin (Q4373316); Buringh 1500: Szczecin 9k (CC0)",
+      "wallsSource": "rule (HRE/Central Europe): major chartered or imperial city with stone walls (Isenmann); Buringh 1500: Szczecin 9k (CC0)",
       "resources": [
         {
           "id": "fish",

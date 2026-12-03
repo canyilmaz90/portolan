@@ -43,7 +43,7 @@
       "pop": 129200,
       "slots": 7,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Qalat (Q6403706)",
+      "wallsSource": "rule (Persia/Central Asia): major walled oasis or plateau city (Tracy; McChesney)",
       "resources": [
         {
           "id": "grain",
@@ -94,7 +94,7 @@
       "pop": 19900,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Persia/Central Asia): sparse desert or high mountain district without town walls",
+      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
       "resources": [
         {
           "id": "livestock",

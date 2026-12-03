@@ -15,8 +15,8 @@
       ],
       "pop": 25500,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Acropolis of Thestieis (Q103819730)",
+      "walls": 0,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Aetolia-Acarnania: rural Ottoman mountain district in 1490 (ancient Thestieis was ruined)",
       "port": [
         21.85,
         38.395
@@ -54,8 +54,8 @@
       ],
       "pop": 31600,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Acrocorinth (Q420810, built -700); Buringh 1500: Korinthos 2k (CC0)",
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Acrocorinth: triple-walled Byzantine-Frankish-Ottoman mountain fortress overlooking the Isthmus",
       "port": [
         22.93,
         37.94
@@ -128,8 +128,8 @@
       ],
       "pop": 9700,
       "slots": 3,
-      "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "walls": 1,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Kalamata Castle: Frankish Villehardouin hill fortress overlooking the town",
       "port": [
         22.11,
         37.04
@@ -155,8 +155,8 @@
       ],
       "pop": 21900,
       "slots": 6,
-      "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "walls": 1,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), St. George's Castle, Kefalonia: medieval hilltop fortress held by the Ottomans 1479-1500",
       "port": [
         20.9,
         37.78
@@ -194,8 +194,8 @@
       ],
       "pop": 15800,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Acropolis of Sparta (Q38281363) (+1 nearby)",
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Mystras: Byzantine-Frankish hilltop fortress and double walled city of the Morea",
       "resources": [
         {
           "id": "olive-oil",
@@ -230,7 +230,7 @@
       "pop": 25500,
       "slots": 4,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Acropolis of Patras (Q124626027); Buringh 1500: Patrai 4k (CC0)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Patras Castle: Byzantine-Frankish-Ottoman hilltop stone fortress and lower walls; Buringh 1500: Patrai 4k (CC0)",
       "port": [
         21.73,
         38.25
@@ -256,8 +256,8 @@
       ],
       "pop": 15800,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Acropolis of Pallantion (Q133963408); Buringh 1500: Tripolis 1k (CC0)",
+      "walls": 0,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Tripoli, Greece: small open Ottoman inland town in Arcadia in 1490 (stone walls built only in the 1770s; Pallantion was an ancient ruin)",
       "resources": [
         {
           "id": "grain",

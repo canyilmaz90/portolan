@@ -16,7 +16,7 @@
       "pop": 41300,
       "slots": 8,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): section of the Carmarthen town wall behind Nos 27 to 30 (Q29488288) (+3 nearby)",
+      "wallsSource": "Wikidata (CC0): sections of the medieval town wall (Q29488217)",
       "port": [
         -4.3,
         51.74
@@ -66,8 +66,8 @@
       ],
       "pop": 29500,
       "slots": 8,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Aberystwyth Town Walls (Q38622473)",
+      "walls": 0,
+      "wallsSource": "rule (Britain): unwalled market town under royal peace (Creighton & Higham)",
       "port": [
         -4.66,
         52.08

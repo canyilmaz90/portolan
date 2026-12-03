@@ -43,7 +43,7 @@
       "pop": 46800,
       "slots": 5,
       "walls": 1,
-      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts; Buringh 1500: Gyula 1k (CC0)",
+      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts; Buringh 1500: Bekes 1k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -66,7 +66,7 @@
       "pop": 42500,
       "slots": 4,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Porta Heroum (Q1057994); Buringh 1500: Szeged 7k (CC0)",
+      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts; Buringh 1500: Szeged 7k (CC0)",
       "resources": [
         {
           "id": "salt",
@@ -128,7 +128,7 @@
       "pop": 46800,
       "slots": 5,
       "walls": 1,
-      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts; Buringh 1500: Nyiregyhaza 3k (CC0)",
+      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts",
       "resources": [
         {
           "id": "grain",

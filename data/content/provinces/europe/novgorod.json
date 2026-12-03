@@ -116,8 +116,8 @@
       ],
       "pop": 43200,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): kremlin (Q108440039); Buringh 1500: Rzhev 2k (CC0)",
+      "walls": 1,
+      "wallsSource": "rule (Rus'): timber-and-earth ostrog / detinets enclosure (Martin); Buringh 1500: Rzhev 2k (CC0)",
       "resources": [
         {
           "id": "grain",

@@ -15,8 +15,8 @@
       ],
       "pop": 85100,
       "slots": 5,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Argobba Bari (Q119805566)",
+      "walls": 0,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Harar Jugol: unwalled in 1490 (the Jugol stone walls were built 1551-68 by Emir Nur ibn Mujahid)",
       "resources": [
         {
           "id": "coffee",
@@ -39,7 +39,7 @@
       "pop": 212600,
       "slots": 8,
       "walls": 0,
-      "wallsSource": "rule (Sub-Saharan Africa): unwalled towns or mobile royal camps in 1490 (Connah)",
+      "wallsSource": "rule (Sub-Saharan Africa): unwalled towns, pastoral lands or mobile royal camps in 1490 (Connah)",
       "resources": [
         {
           "id": "coffee",
@@ -70,7 +70,7 @@
       "pop": 85100,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (Sub-Saharan Africa): unwalled towns or mobile royal camps in 1490 (Connah)",
+      "wallsSource": "rule (Sub-Saharan Africa): unwalled towns, pastoral lands or mobile royal camps in 1490 (Connah)",
       "resources": [
         {
           "id": "livestock",

@@ -16,7 +16,7 @@
       "pop": 2002000,
       "slots": 10,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Yongjin Gate (Q11151794) (+6 nearby)",
+      "wallsSource": "rule (Ming China): Ming brick-walled prefectural or provincial seat (Sen-dou Chang; Tracy)",
       "resources": [
         {
           "id": "rice",
@@ -73,7 +73,7 @@
       "pop": 544000,
       "slots": 6,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Zicheng (Q114835959, built 231) (+1 nearby)",
+      "wallsSource": "Wikidata (CC0): Zicheng (Q114835959, built 231)",
       "port": [
         120.7,
         30.42

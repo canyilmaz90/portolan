@@ -16,7 +16,7 @@
       "pop": 321600,
       "slots": 8,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Puerta del Puente (Q1105932) (+8 nearby); Buringh 1500: Cordoba 35k (CC0)",
+      "wallsSource": "Wikidata (CC0): Calle Portillo nº 3, 5 y 7 (Córdoba) (Q97625567, built 1400) (+2 nearby); Buringh 1500: Cordoba 35k (CC0)",
       "resources": [
         {
           "id": "olive-oil",

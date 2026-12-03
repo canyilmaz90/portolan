@@ -107,7 +107,7 @@
       "pop": 267200,
       "slots": 6,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Ramparts of Toulouse (Q48748724) (+1 nearby); Buringh 1500: Toulouse 30k (CC0)",
+      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Toulouse 30k (CC0)",
       "resources": [
         {
           "id": "dyes",

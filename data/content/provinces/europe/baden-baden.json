@@ -15,8 +15,8 @@
       ],
       "pop": 48800,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Baden-Baden 1k (CC0)",
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": [
         {
           "id": "wine",
@@ -39,7 +39,7 @@
       "pop": 131400,
       "slots": 6,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Rüppurrer Tor (Q18604080)",
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann)",
       "resources": [
         {
           "id": "grain",

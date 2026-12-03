@@ -70,7 +70,7 @@
       "pop": 31600,
       "slots": 5,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Severin Medieval Fortress (Q18547580, built 1230); Buringh 1500: Drobeta-Turnu Severin 1k (CC0)",
+      "wallsSource": "Wikidata (CC0): Severin Medieval Fortress (Q18547580, built 1230)",
       "resources": [
         {
           "id": "fish",
