@@ -34,7 +34,7 @@ void vertex() {
 		t = placed_tree(MODEL_MATRIX[3].xz, INSTANCE_CUSTOM, INV_VIEW_MATRIX[3].xyz, abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y * 0.5, 12.0);
 	} else {
 		float pixels = abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y * 0.5;
-		t = lattice_tree(INSTANCE_ID, block_cell, INV_VIEW_MATRIX[3].xyz, pixels, 14.0);
+		t = lattice_tree(INSTANCE_ID, block_cell, INV_VIEW_MATRIX[3].xyz, pixels, 6.0);
 	}
 	v_species = t.species;
 	v_leaf = (t.size >= 0.004 && deciduous(floor(t.species + 0.5))) ? foliage_at(place_latitude(t.xz.y)) : 1.0;
@@ -66,7 +66,7 @@ void vertex() {
 		vec2 middle = t.xz + away * (0.45 * size * cot_e);
 		vec2 xz = middle + across * (VERTEX.x * size) + away * (-VERTEX.z * size / sin_e);
 		v_map_xz = xz;
-		float gy = ground_height(xz, 0.0);
+		float gy = terrain_mesh_height(xz);
 		VERTEX = vec3(xz.x, gy, xz.y) - MODEL_MATRIX[3].xyz;
 	}
 }
@@ -93,6 +93,6 @@ void fragment() {
 	ALBEDO = dark;
 	// Only nearer the camera's focus than most of the trees: further off a tree's shadow is a speck among the canopy's
 	// own shade, and costs as much as a near one.
-	float near = 1.0 - smoothstep(0.5 * forest_near.w, 0.65 * forest_near.w, length(v_map_xz - forest_near.xy));
+	float near = 1.0 - smoothstep(0.42 * forest_near.w, 0.55 * forest_near.w, length(v_map_xz - forest_near.xy));
 	ALPHA = strength * smoothstep(0.08, 0.65, a) * smoothstep(0.1, 0.9, shore) * near;
 }

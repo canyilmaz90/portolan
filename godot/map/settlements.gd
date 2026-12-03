@@ -72,6 +72,9 @@ const TOWNS_KEPT := 40
 ## further off they are specks, and drawing every town in view at once costs the GPU too dear. (The user, 19
 ## November: "we load the cities too close to the ground ... show the cities from a little more zoom out".)
 const TOWN_SEEN_TO := 70.0
+## How far from the camera an inland town's houses are drawn each its own (crates/mapmesh's City::near); beyond, each
+## run of them wall to wall as one long house (City::far), far fewer faces to draw where a house is a few pixels.
+const HOUSES_SEEN_TO := 3.5
 const GROUND_SEEN_TO := 60.0
 const SHADOWS_SEEN_TO := 8.0
 ## How often (seconds) the sim's walls are asked again, so a town whose walls changed is built anew.
@@ -90,6 +93,7 @@ var city_materials: Array[ShaderMaterial] = []
 var houses := 0
 ## The skirt of contact shade round every foot (a chain of coats: `_city_materials`).
 var _skirt: ShaderMaterial
+var _houses_skirt: ShaderMaterial
 var towns := Towns.new()
 var _meshes := {}
 var _sim: SimHost
@@ -285,9 +289,13 @@ func _city_materials(map: WorldMap, terrain: Terrain) -> void:
 	# The shadows over the rivers' water (drawn at 5 and 6) and under the names (8+), so shadow stencils never cut rivers.
 	city_materials[1].render_priority = 7
 	terrain.share_coast(city_materials[1])
+	# The houses' shadows (closed solids): only their faces toward the sun cast.
+	var houses_shadow: ShaderMaterial = city_materials[1].duplicate()
+	houses_shadow.set_shader_parameter("sunward_only", true)
+	city_materials.append(houses_shadow)
 	# The skirt: three coats, each wider and fainter, so the shade is soft, deepest at the foot.
 	var next: ShaderMaterial = null
-	for widths in [[0.7, 0.10], [0.4, 0.12], [0.18, 0.14]]:
+	for widths in [[0.006, 0.10], [0.0035, 0.12], [0.0015, 0.14]]:
 		var coat := ShaderMaterial.new()
 		coat.shader = load("res://map/city_skirt.gdshader")
 		for k in ["relief_map", "height_map"]:
@@ -300,6 +308,11 @@ func _city_materials(map: WorldMap, terrain: Terrain) -> void:
 		coat.next_pass = next
 		next = coat
 	_skirt = next
+	# The houses' skirt (closed solids standing wall to wall, many): one coat, between the three's widths.
+	_houses_skirt = _skirt.duplicate()
+	_houses_skirt.next_pass = null
+	_houses_skirt.set_shader_parameter("skirt", 0.004)
+	_houses_skirt.set_shader_parameter("strength", 0.22)
 
 
 ## Gives a ground material (anything drawn with land_color.gdshaderinc) the land's colour as the terrain has it: the
@@ -392,6 +405,27 @@ func _process(delta: float) -> void:
 					if standing:
 						_shade(standing.mesh, node)
 						_keep_trees_off(standing, Forest.Mask.SOLID)
+					# An inland town's houses within its walls: each its own up close, with its shadow; from further
+					# off each run of them along a street as one. Their seen ranges are measured from the ground.
+					var near := _add_mesh(done.near, city_materials[0], node, HOUSES_SEEN_TO, done.style)
+					if near:
+						_on_ground(near)
+						near.set_instance_shader_parameter("closed", 1.0)
+					var far := _add_mesh(done.far, city_materials[0], node, TOWN_SEEN_TO, done.style)
+					if far:
+						_on_ground(far)
+						far.set_instance_shader_parameter("closed", 1.0)
+						# The houses' shadows up close, cast by their runs (as long, as high on the whole, at less than
+						# half the faces), from what is drawn near.
+						if near:
+							for shade in _shade(far.mesh, node, true):
+								shade.visibility_range_end = HOUSES_SEEN_TO
+						far.visibility_range_begin = HOUSES_SEEN_TO
+						far.visibility_range_begin_margin = 0.25
+						if near:
+							near.visibility_range_end_margin = 0.25
+						# The trees keep off the houses as their runs cover them.
+						_keep_trees_off(far, Forest.Mask.SOLID)
 					_keep_trees_off(_add_mesh(done.ground, city_materials[2], node, GROUND_SEEN_TO, done.style), Forest.Mask.GROUND)
 					_keep_trees_off(_add_mesh(done.roads, city_materials[3], node, GROUND_SEEN_TO, done.style), Forest.Mask.WAYS)
 					if forest:
@@ -408,9 +442,9 @@ func _keep_trees_off(mesh: MeshInstance3D, kind: Forest.Mask) -> void:
 ## The shadow on the ground of what a mesh holds, and the darker skirt round its feet where it meets the ground.
 ## Their boxes are set about the ground, or Godot would measure the seen range to a box raised over the town and
 ## draw nothing.
-func _shade(mesh: Mesh, parent: Node3D) -> Array[MeshInstance3D]:
+func _shade(mesh: Mesh, parent: Node3D, closed := false) -> Array[MeshInstance3D]:
 	var out: Array[MeshInstance3D] = []
-	for drawn_with in [city_materials[1], _skirt]:
+	for drawn_with in [city_materials[4], _houses_skirt] if closed else [city_materials[1], _skirt]:
 		var shade := MeshInstance3D.new()
 		shade.mesh = mesh
 		shade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -529,6 +563,8 @@ func set_view(camera_height: float, height_scale: float, chart: bool) -> void:
 		for m in city_materials:
 			m.set_shader_parameter("height_scale", height_scale)
 			m.set_shader_parameter("fade", fade)
+		_houses_skirt.set_shader_parameter("height_scale", height_scale)
+		_houses_skirt.set_shader_parameter("fade", fade)
 		var s: Material = _skirt
 		while s is ShaderMaterial:
 			s.set_shader_parameter("height_scale", height_scale)

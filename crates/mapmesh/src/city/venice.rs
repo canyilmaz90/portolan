@@ -525,7 +525,7 @@ pub(super) fn venice(ground: &Ground, site: &Site) -> City {
                         (BAY, STOREY, 0.0),
                         0.8,
                     );
-                    standing.dome(bell, bell, 0.026, 8, 0.0, 0.56, 0.05, rgb(0.42, 0.55, 0.47), LEAD);
+                    standing.dome(bell, bell, 0.026, 8, 0.0, 0.56, 0.05, LEAD_GREY, LEAD);
                 }
                 Role::Monastery => {
                     let white = isle.isle == Isle::SanMichele;
@@ -585,7 +585,7 @@ pub(super) fn venice(ground: &Ground, site: &Site) -> City {
         let angle = PI / 4.0;
         standing.walls(bell, &ngon(bell, 0.04, 4, angle), 0.0, 0.62, brick, BRICK, (BAY, STOREY, 0.0), 0.7);
         standing.walls(bell, &ngon(bell, 0.043, 4, angle), 0.62, 0.7, istrian, ARCADE, (BAY, STOREY, 0.0), 0.8);
-        standing.spire(bell, &ngon(bell, 0.04, 4, angle), 0.7, 0.16, rgb(0.42, 0.55, 0.47), LEAD);
+        standing.spire(bell, &ngon(bell, 0.04, 4, angle), 0.7, 0.16, LEAD_GREY, LEAD);
         // The Doge's Palace: arcades of Istrian stone below, its walls of pink and white above.
         let p = q((845.0, 934.0), (889.0, 964.0));
         standing.hall(&p, STOREY * 1.6, istrian, ARCADE, STOREY * 0.8, tiles, true);
@@ -1158,7 +1158,7 @@ fn monastery(
     out.prism(middle(&front), &front, 0.0, 0.19, walls, material);
     let bell = add(c, [0.1, -0.07]);
     out.walls(bell, &ngon(bell, 0.022, 4, PI / 4.0), 0.0, 0.4, brick, BRICK, (BAY, STOREY, 0.0), 0.7);
-    out.spire(bell, &ngon(bell, 0.022, 4, PI / 4.0), 0.4, 0.08, rgb(0.42, 0.55, 0.47), LEAD);
+    out.spire(bell, &ngon(bell, 0.022, 4, PI / 4.0), 0.4, 0.08, LEAD_GREY, LEAD);
     // The cloister: four low ranges round the garth.
     let garth = add(c, [0.0, 0.05]);
     soil.lay(&framed(garth, east, south, (-0.07, 0.07), (-0.05, 0.05)), &[[1.0, 0.0]], rgb(0.44, 0.52, 0.28), GRASS);
@@ -1187,7 +1187,7 @@ fn campo(out: &mut Geometry, soil: &mut Geometry, block: &[P2; 4], way: P2, bric
     let angle = PI / 4.0 + way[1].atan2(way[0]);
     out.walls(bell, &ngon(bell, 0.022, 4, angle), 0.0, 0.42, brick, BRICK, (BAY, STOREY, 0.0), 0.7);
     out.walls(bell, &ngon(bell, 0.025, 4, angle), 0.42, 0.47, rgb(0.9, 0.87, 0.79), ARCADE, (BAY, STOREY, 0.0), 0.8);
-    out.spire(bell, &ngon(bell, 0.022, 4, angle), 0.47, rng.range(0.06, 0.1), rgb(0.42, 0.55, 0.47), LEAD);
+    out.spire(bell, &ngon(bell, 0.022, 4, angle), 0.47, rng.range(0.06, 0.1), LEAD_GREY, LEAD);
     well(out, add(center, mul(side, -0.06)));
 }
 
@@ -1201,7 +1201,7 @@ fn basilica(out: &mut Geometry, at: P2, way: P2, stone: Rgb) {
         let arm = framed(c, way, side, (-0.04, 0.04), (-0.04, 0.04));
         out.prism(c, &arm, 0.0, 0.13, walls, ARCADE);
         out.walls(c, &ngon(c, 0.028, 8, 0.0), 0.13, 0.16, stone, STONE, (BAY, STOREY, 0.0), 0.8);
-        out.dome(c, c, 0.03, 8, 0.0, 0.16, 0.045, rgb(0.42, 0.55, 0.47), LEAD);
+        out.dome(c, c, 0.03, 8, 0.0, 0.16, 0.045, LEAD_GREY, LEAD);
         out.spire(c, &ngon(c, 0.006, 6, 0.0), 0.205, 0.025, rgb(0.85, 0.7, 0.3), LEAD);
     }
     let front = framed(add(at, mul(way, -0.115)), way, side, (-0.005, 0.005), (-0.11, 0.11));

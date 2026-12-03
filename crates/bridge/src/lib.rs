@@ -1673,7 +1673,21 @@ impl TownWork {
             let (roads, wet) = roads;
             let site = self.site(k, walls, &roads);
             let ground = self.ground(site.at, Some(&wet), CITY_SCALE);
+            let started = std::time::Instant::now();
             let city = portolan_mapmesh::city(&ground, &site);
+            if std::env::var_os("PORTOLAN_TOWN_STATS").is_some() {
+                let tris = |g: &portolan_mapmesh::CityGeometry| g.indices.len() / 3;
+                let (standing, near, far, soil) = city
+                    .as_ref()
+                    .map_or((0, 0, 0, 0), |c| (tris(&c.standing), tris(&c.near), tris(&c.far), tris(&c.ground)));
+                println!(
+                    "TOWN {k} pop {} built in {} ms: {} houses in its walls, {standing} triangles standing, {near} near, {far} far, {soil} on the ground, {} trees",
+                    site.pop,
+                    started.elapsed().as_millis(),
+                    portolan_mapmesh::houses_built(),
+                    city.as_ref().map_or(0, |c| c.trees.len())
+                );
+            }
             if let Some(flat) = city.as_ref().and_then(|city| portolan_mapmesh::town_flat(&ground, city)) {
                 self.flats.write().unwrap_or_else(|e| e.into_inner()).merge(&flat);
                 self.flats_changed.store(true, Ordering::Release);
@@ -1873,6 +1887,8 @@ impl Towns {
                     "walls" => walls as i64,
                     "style" => work.styles[k] as i64,
                     "standing" => &geometry_dict(&city.standing).to_variant(),
+                    "near" => &geometry_dict(&city.near).to_variant(),
+                    "far" => &geometry_dict(&city.far).to_variant(),
                     "ground" => &geometry_dict(&city.ground).to_variant(),
                     "roads" => &geometry_dict(&city.roads).to_variant(),
                     "trees" => &trees_array(&city.trees).to_variant(),

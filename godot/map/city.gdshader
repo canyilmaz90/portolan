@@ -25,6 +25,10 @@ uniform float unit = 1.7;
 // Aurelian walls are brick-faced), 5 the south's rough yellow tuff, its houses whitewashed, 6 Venice's Istrian stone,
 // its houses' plaster over brick.
 instance uniform int style = 1;
+// Closed solids only, their faces turned outward (an inland town's houses, crates/mapmesh's City::near and ::far): a
+// face turned from the camera is left out before it is drawn (the mesh is drawn from both sides for what is not
+// closed, a sail, an awning).
+instance uniform float closed = 0.0;
 
 // The layer (as settlements.gd's SURFACES count them) of the town's walls' stone.
 float stone_layer() {
@@ -37,6 +41,8 @@ varying float made_of;
 varying vec3 at;
 varying float above;
 varying float hide_flat;
+// 1 on a run of houses drawn as one from afar (crates/mapmesh's ROW), whose houses are told apart by their tints.
+varying float one_by_one;
 
 const vec3 SUN = vec3(-0.55, 0.68, -0.48);
 const vec3 SUNLIGHT = vec3(1.0, 0.92, 0.78);
@@ -73,6 +79,18 @@ void vertex() {
 	base = COLOR.rgb;
 	made_of = COLOR.a;
 	hide_flat = (CUSTOM0.w > 1.5 || CUSTOM0.w < -0.5) ? 1.0 : 0.0;
+	one_by_one = abs(CUSTOM0.w - 0.25) < 0.1 ? 1.0 : 0.0;
+	// Godot takes POSITION as written once a shader writes it anywhere: written for every vertex.
+	POSITION = PROJECTION_MATRIX * (MODELVIEW_MATRIX * vec4(VERTEX, 1.0));
+	// Whether the camera stands behind the plane of the face through its thing's foot (every corner of a face shares
+	// its normal and its foot, so all of them agree, to the last bit: measured from each corner's own position, a face
+	// seen nearly edge on had some corners left and some sent off, and drew a long streak across the screen to where
+	// they went). The foot is a corner of the thing's base and the thing is convex (a house, a run of them, a tower),
+	// so it lies on or behind every face's own plane: a face the camera is behind that plane of is turned from it.
+	vec3 foot = vec3(CUSTOM0.x, level, CUSTOM0.y);
+	if (closed > 0.5 && dot(NORMAL, INV_VIEW_MATRIX[3].xyz - foot) < 0.0) {
+		POSITION = vec4(2.0, 2.0, 2.0, 1.0);
+	}
 }
 
 // The normal `n` turned by a surface's own (`grain`, in the surface's frame, which runs with `uv`).
@@ -112,6 +130,12 @@ void fragment() {
 	if (wall && above < -0.0005 && material != 3 && material != 10) {
 		material = 1;
 		color = mix(base, vec3(0.42, 0.38, 0.33), 0.65) * 0.85;
+	}
+	// A run of houses drawn as one: each house's stretch of it (some three bays) its own plaster and tiles' tone.
+	if (one_by_one > 0.5) {
+		float house = hash(vec2(floor(uv.x / 3.0), floor(base.r * 251.0 + base.b * 37.0)));
+		color *= 0.84 + 0.3 * house;
+		color.r *= 0.96 + 0.08 * fract(house * 7.31);
 	}
 	vec2 run = normalize(vec2(-n.z, n.x) + vec2(1e-5, 0.0));
 	vec2 on = wall ? vec2(dot(at.xz, run), above) / unit : uv * 0.034;

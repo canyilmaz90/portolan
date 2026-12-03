@@ -952,6 +952,7 @@ func _bench(dir: String, views_only: bool) -> void:
 		["florence", map.project(11.255, 43.773), 4.0],
 		["florence-wide", map.project(11.255, 43.773), 9.0],
 		["pisa", map.project(10.40, 43.72), 4.0],
+		["bologna", map.project(11.343, 44.494), 4.0],
 		["rome", map.project(12.48, 41.90), 6.0],
 		["naples", map.project(14.25, 40.84), 5.0],
 		["palermo", map.project(13.36, 38.12), 5.0],
@@ -986,6 +987,13 @@ func _bench(dir: String, views_only: bool) -> void:
 		["verona-turned", map.project(11.0, 45.44), 3.0, 120.0, 40.0],
 		["pavia-turned", map.project(9.16, 45.185), 3.0, 200.0, 40.0],
 		["florence-turned", map.project(11.255, 43.773), 3.0, 300.0, 40.0],
+		# Florence as the Pianta della Catena (c. 1471-82) draws it: from the hill of Monte Oliveto, west of the walls
+		# over the Arno, looking up the river to the east, the Oltrarno on the right; and Milan's Duomo up close.
+		["florence-catena", map.project(11.254, 43.770), 2.2, 290.0, MapCamera.MIN_PITCH],
+		# Florence's Porta Romana up close, as the road from Siena comes to it (drawn 2.5 times its distance from the
+		# Ponte Vecchio: towns-1490.json's `laid`).
+		["porta-romana", map.project(11.2531, 43.768) + Vector2(-0.62, 0.60), MapCamera.MIN_HEIGHT, 20.0, 40.0],
+		["milan-duomo", map.project(9.1915, 45.4640), MapCamera.MIN_HEIGHT, 20.0, 42.0],
 		["verona-top", map.project(11.0, 45.44), 2.5, 0.0, 80.0],
 		# The open country up close, away from any town, and a hill town's roads coming up to it.
 		["country-close", map.project(9.33, 45.27), MapCamera.MIN_HEIGHT, 30.0, 45.0],
@@ -1069,6 +1077,11 @@ func _bench(dir: String, views_only: bool) -> void:
 	if args.has("--only"):
 		only = args[args.find("--only") + 1].split(",")
 		views = views.filter(func(v: Array) -> bool: return v[0] in only)
+	# --measure: in the terrain mode, how long the towns in each view take to stand, then the GPU's time there.
+	if args.has("--measure"):
+		await _measure(views)
+		get_tree().quit()
+		return
 	for m in WorldMap.Mode.values():
 		_set_mode(m)
 		var prefix: String = WorldMap.Mode.keys()[m].to_lower() + "-"
@@ -1282,6 +1295,30 @@ func _gpu_by_mode() -> void:
 		print("BENCH %s, terrain mode: GPU median %.2f ms, p25 %.2f" % [view[0], samples[samples.size() / 2], samples[samples.size() / 4]])
 	cam.yaw = 0.0
 	cam.near_pitch = MapCamera.NEAR_PITCH
+
+
+## The terrain mode's cost at each of `views`: the time its towns take to stand (from the camera's arrival), and the
+## GPU's median and quartile over 300 frames, uncapped.
+func _measure(views: Array) -> void:
+	var rid := get_viewport().get_viewport_rid()
+	Engine.max_fps = 0
+	_set_mode(WorldMap.Mode.TERRAIN)
+	for view in views:
+		cam.yaw = deg_to_rad(view[3]) if view.size() > 3 else 0.0
+		cam.near_pitch = view[4] if view.size() > 4 else MapCamera.NEAR_PITCH
+		var start := Time.get_ticks_msec()
+		cam.look_at_map(view[1], view[2])
+		await _towns_built()
+		var built := Time.get_ticks_msec() - start
+		for i in 60:
+			await get_tree().process_frame
+		var samples := PackedFloat32Array()
+		for i in 300:
+			await get_tree().process_frame
+			samples.append(RenderingServer.viewport_get_measured_render_time_gpu(rid))
+		samples.sort()
+		print("MEASURE %s · map loaded in %d ms · towns built in %d ms · GPU median %.2f ms, p25 %.2f, p90 %.2f" % [
+			view[0], load_ms, built, samples[samples.size() / 2], samples[samples.size() / 4], samples[samples.size() * 9 / 10]])
 
 
 func _shoot(dir: String, name: String) -> void:

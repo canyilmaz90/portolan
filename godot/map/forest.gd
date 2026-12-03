@@ -22,16 +22,18 @@ extends Node3D
 
 ## Map pixels between the lattice's cells, the cells a block's side, the blocks a side, and its layers (the second
 ## fills in on steep slopes: forest_place.gdshaderinc).
-const SPACING := 0.08
+const SPACING := 0.040
 const BLOCK := 32
-const BLOCKS := 9
+const BLOCKS := 11
 const LAYERS := 2
 ## Camera heights over which the trees fade into the canopy's texture (higher, they are a few pixels across and the
 ## canopy draws the woods alone), and how far from the camera's focus (in camera heights, and at most in map pixels)
 ## they stand out to and are gone by.
-const FADE := [8.0, 12.0]
-const NEAR := [1.6, 1.6]
-const NEAREST := [7.0, 9.2]
+const FADE := [7.0, 10.0]
+const NEAR := [1.5, 1.8]
+const NEAREST := [5.0, 7.0]
+## Reference lattice tree size (world units, matching forest_place.gdshaderinc's LATTICE_REF) for CPU block LOD.
+const LATTICE_REF := 0.055
 ## How far ahead of the camera's focus the lattice's middle lies (camera heights, and at most in map pixels): a tilted
 ## view sees further beyond its focus than before it.
 const AHEAD := [0.25, 3.0]
@@ -61,16 +63,17 @@ var _mask_dirty := true
 var _bake_view := SubViewport.new()
 var _bake_mat := ShaderMaterial.new()
 var _bake_frames := 0
-## The relief (terrain.gd's), to tell which blocks lie on slopes steep enough for the second layer.
-var _relief: Heights
+## The bake's height scale (for forest_bake.gdshader).
 var _height_scale := 0.0
+var _cam: Camera3D
 var _shown := false
 ## Trees the towns placed, as drawn now.
 var placed_trees := 0
 
 
 func setup(terrain: Terrain, map_size: Vector2, lat_top: float, cam: Camera3D) -> void:
-	_relief = terrain.relief
+	_cam = cam
+	visible = false
 	var albedo := _texture("trees_albedo.png")
 	var normal := _texture("trees_normal.png")
 	var winter := _texture("trees_winter.png")
@@ -266,8 +269,8 @@ func update(focus: Vector2, height: float, ground: float, forward: Vector2, terr
 	if not shown:
 		return
 	focus += forward.normalized() * minf(AHEAD[0] * height, AHEAD[1]) if forward.length() > 1e-4 else Vector2.ZERO
-	var r0 := minf(NEAR[0] * height + 4.0, NEAREST[0])
-	var r1 := minf(NEAR[1] * height + 6.0, NEAREST[1])
+	var r0 := minf(NEAR[0] * height + 1.5, NEAREST[0])
+	var r1 := minf(NEAR[1] * height + 2.5, NEAREST[1])
 	RenderingServer.global_shader_parameter_set("forest_near", Vector4(focus.x, focus.y, r0, r1))
 	RenderingServer.global_shader_parameter_set("forest_ground", ground)
 	# Whole blocks at a time, the focus in the middle block, so the cells are baked again only every BLOCK cells.
@@ -284,18 +287,56 @@ func update(focus: Vector2, height: float, ground: float, forward: Vector2, terr
 			for list in [_blocks, _shadow_blocks]:
 				list[b].set_instance_shader_parameter("block_cell", Vector2(cell))
 				list[b].custom_aabb = aabb
-			# The second layer's quads (after the first's) only on a block with steep ground in it: elsewhere they
-			# would all be empty, and cost their vertices for nothing.
-			_blocks[b].multimesh.visible_instance_count = -1 if _steep(Vector2(cell) * SPACING, span) else BLOCK * BLOCK
-	# A block wholly beyond where the trees are gone is not drawn at all (its vertices cost the GPU too).
+	# A block wholly beyond where the trees are gone is not drawn at all, and mid/far blocks step down through the
+	# 8 interleaved 2x2 sub-grids (4 in layer 1, 4 in layer 0: forest_place.gdshaderinc) once those trees have faded
+	# out in the vertex shader.
+	var eye := _cam.global_position if _cam else Vector3(focus.x, ground + height, focus.y)
+	var vp_h := float(get_viewport().get_visible_rect().size.y) if get_viewport() else 1080.0
+	var fov := _cam.fov if _cam else 30.0
+	var pixels := vp_h * 0.5 / tan(deg_to_rad(fov * 0.5))
+	var full_layer := BLOCK * BLOCK
+	@warning_ignore("integer_division")
+	var quarter_layer := full_layer / 4
+	var half_layer := quarter_layer * 2
+	var three_quarter_layer := quarter_layer * 3
 	for b in _blocks.size():
 		var cell := first + Vector2i(b % BLOCKS, b / BLOCKS) * BLOCK
 		var low := Vector2(cell) * SPACING
-		var nearest := focus.clamp(low, low + Vector2(span, span))
+		var high := low + Vector2(span, span)
+		var nearest := focus.clamp(low, high)
 		var d := nearest.distance_to(focus)
-		_blocks[b].visible = d < r1
-		# The shadows only nearer (forest_shadow.gdshader fades them out by 0.65 r1).
-		_shadow_blocks[b].visible = d < 0.66 * r1
+		var vis := d < r1
+		var shadow_count := -1
+		if vis:
+			var near_cam := Vector2(eye.x, eye.z).clamp(low, high)
+			var cam_dist := maxf(Vector3(near_cam.x - eye.x, ground - eye.y, near_cam.y - eye.z).length(), 0.01)
+			var max_px := LATTICE_REF * pixels / cam_dist
+			if max_px < 5.8:
+				vis = false
+			elif max_px < 6.8:
+				_blocks[b].multimesh.visible_instance_count = quarter_layer
+				shadow_count = quarter_layer
+			elif max_px < 8.8:
+				_blocks[b].multimesh.visible_instance_count = half_layer
+				shadow_count = half_layer
+			elif max_px < 11.3:
+				_blocks[b].multimesh.visible_instance_count = three_quarter_layer
+				shadow_count = three_quarter_layer
+			elif max_px < 16.2:
+				_blocks[b].multimesh.visible_instance_count = full_layer
+			elif max_px < 18.7:
+				_blocks[b].multimesh.visible_instance_count = full_layer + quarter_layer
+			elif max_px < 21.2:
+				_blocks[b].multimesh.visible_instance_count = full_layer + half_layer
+			elif max_px < 23.7:
+				_blocks[b].multimesh.visible_instance_count = full_layer + three_quarter_layer
+			else:
+				_blocks[b].multimesh.visible_instance_count = -1
+		_blocks[b].visible = vis
+		# The shadows only nearer (forest_shadow.gdshader fades them out by 0.55 r1).
+		_shadow_blocks[b].visible = vis and d < 0.56 * r1
+		if _shadow_blocks[b].visible:
+			_shadow_blocks[b].multimesh.visible_instance_count = shadow_count
 	if _mask_dirty or focus.distance_to(_mask_at) > MASK_MOVE:
 		_mask_dirty = false
 		# On the mask's texel grid, so what it holds doesn't shimmer as it moves.
@@ -309,26 +350,6 @@ func update(focus: Vector2, height: float, ground: float, forward: Vector2, terr
 	if _bake_frames > 0:
 		_bake_frames -= 1
 		_bake_view.render_target_update_mode = SubViewport.UPDATE_ONCE
-
-
-## Whether the raised ground over the square from `low`, `span` wide, is anywhere steep enough for the lattice's second
-## layer (forest_place.gdshaderinc: where it holds more surface than the map's grid).
-func _steep(low: Vector2, span: float) -> bool:
-	var n := 6
-	var step := span / (n - 1)
-	var prev_row := PackedFloat32Array()
-	prev_row.resize(n)
-	for j in n:
-		var prev := 0.0
-		for i in n:
-			var h := _relief.surface_at(low.x + i * step, low.y + j * step) * _height_scale
-			if i > 0 and absf(h - prev) / step > 0.2:
-				return true
-			if j > 0 and absf(h - prev_row[i]) / step > 0.2:
-				return true
-			prev = h
-			prev_row[i] = h
-	return false
 
 
 ## A tree's card (standing, facing the camera: forest_impostor.gdshader turns it) or its shadow's (lying flat).

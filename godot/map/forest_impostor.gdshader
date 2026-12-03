@@ -58,7 +58,7 @@ void vertex() {
 		t = placed_tree(MODEL_MATRIX[3].xz, INSTANCE_CUSTOM, INV_VIEW_MATRIX[3].xyz, abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y * 0.5, 7.0);
 	} else {
 		float pixels = abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y * 0.5;
-		t = lattice_tree(INSTANCE_ID, block_cell, INV_VIEW_MATRIX[3].xyz, pixels, 14.0);
+		t = lattice_tree(INSTANCE_ID, block_cell, INV_VIEW_MATRIX[3].xyz, pixels, 6.0);
 	}
 	v_cell_uv = UV;
 	v_species = t.species;
@@ -79,9 +79,11 @@ void vertex() {
 	} else {
 		v_bare_kind = deciduous(floor(t.species + 0.5)) ? 1.0 : 0.0;
 		float tree_lat = place_latitude(t.xz.y);
-		v_season = vec4(foliage_at(tree_lat), pow(clamp(leaf_at(tree_lat), vec3(0.45), vec3(1.65)), vec3(1.8)));
+		if (v_bare_kind > 0.5) {
+			v_season = vec4(foliage_at(tree_lat), pow(clamp(leaf_at(tree_lat), vec3(0.45), vec3(1.65)), vec3(1.8)));
+		}
 		float size = t.size;
-		float gy = ground_height(t.xz, 0.0);
+		float gy = terrain_mesh_height(t.xz);
 		// Deep in the wood a tree stands a little lower, its bare trunk below its neighbours' crowns.
 		vec3 pivot = vec3(t.xz.x, gy + size * (0.45 - 0.1 * t.interior), t.xz.y);
 
@@ -92,9 +94,9 @@ void vertex() {
 		vec3 cam_up = normalize(cross(to_cam, cam_right));
 
 		vec3 pos_w = pivot + (cam_right * VERTEX.x + cam_up * VERTEX.y) * size;
-		// Toward the camera by nearly half its size: a camera-facing card leans back, and on a hillside its crown would
+		// Toward the camera by half its size: a camera-facing card leans back, and on a hillside its crown would
 		// cut into the slope behind it in a straight line.
-		pos_w += to_cam * (size * 0.45);
+		pos_w += to_cam * (size * 0.50);
 		// The instance is a translation only (the lattice's at the origin; a placed tree's at its foot).
 		VERTEX = pos_w - MODEL_MATRIX[3].xyz;
 
@@ -131,7 +133,7 @@ void vertex() {
 		float metres = t.metres;
 		v_ground_light = 0.52 + 0.52 * t.sun;
 
-		float lat = abs(place_latitude(t.xz.y));
+		float lat = abs(tree_lat);
 		float snowline = 4800.0 * (1.0 - smoothstep(25.0, 72.0, lat)) + 300.0 * step(lat, 25.0) - season_snow_drop(lat);
 		// Snow lies longer on faces away from the sun (level ground's sun is about 0.73).
 		float shaded_face = 260.0 * clamp((0.733 - t.sun) * 8.0, -1.0, 1.0);
@@ -152,23 +154,35 @@ void fragment() {
 	bool bare_kind = v_bare_kind > 0.5;
 
 	bool two = v_blend > 0.001;
-	vec4 col_s = texture(trees_albedo, uv_a);
-	if (two) {
-		col_s = mix(col_s, texture(trees_albedo, uv_b), v_blend);
-	}
-	if (bare_kind && foliage < 0.85) {
-		vec4 col_w = texture(trees_winter, uv_a);
+	vec4 col_s;
+	float bare_t = 0.0;
+	if (bare_kind && foliage <= 0.08) {
+		// Full winter bare crown: skip trees_albedo entirely (saves a texture fetch on every winter broadleaf fragment).
+		bare_t = 1.0;
+		col_s = texture(trees_winter, uv_a);
 		if (two) {
-			col_w = mix(col_w, texture(trees_winter, uv_b), v_blend);
+			col_s = mix(col_s, texture(trees_winter, uv_b), v_blend);
 		}
-		float bare_t = 1.0 - smoothstep(0.08, 0.72, foliage);
-		// Bare twigs seen from above are a warm brown-grey lace (beech's grey bark warmed by its buds and its last
-		// leaves, oak's brown), darker than their drawing, and the floor shows through them.
-		col_w.rgb *= vec3(0.84, 0.76, 0.66);
-		col_s = mix(col_s, col_w, bare_t);
+		col_s.rgb *= vec3(0.84, 0.76, 0.66);
+	} else {
+		col_s = texture(trees_albedo, uv_a);
+		if (two) {
+			col_s = mix(col_s, texture(trees_albedo, uv_b), v_blend);
+		}
+		if (bare_kind && foliage < 0.85) {
+			vec4 col_w = texture(trees_winter, uv_a);
+			if (two) {
+				col_w = mix(col_w, texture(trees_winter, uv_b), v_blend);
+			}
+			bare_t = 1.0 - smoothstep(0.08, 0.72, foliage);
+			// Bare twigs seen from above are a warm brown-grey lace (beech's grey bark warmed by its buds and its last
+			// leaves, oak's brown), darker than their drawing, and the floor shows through them.
+			col_w.rgb *= vec3(0.84, 0.76, 0.66);
+			col_s = mix(col_s, col_w, bare_t);
+		}
 	}
 
-	float cutoff = (bare_kind && foliage < 0.25) ? 0.5 : 0.44;
+	float cutoff = mix(0.44, 0.36, bare_t);
 	if (col_s.a < cutoff) {
 		discard;
 	}

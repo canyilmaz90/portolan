@@ -306,3 +306,42 @@ fn rivers_never_fold_at_closest_zoom() {
     assert_eq!(folded, 0, "{folded} river triangles folded at closest zoom");
     assert_eq!(clipped, 0, "{clipped} river vertices clipped inside their close-zoom reach");
 }
+
+#[test]
+fn the_arno_runs_by_florence_and_pisa_where_it_did_as_the_towns_see_it() {
+    // As the towns see it (`river_bands`, the course as drawn): the Arno at the Ponte Vecchio (43.7679 N, row
+    // 1545.25) south of Florence's seat (row 1545.135), and at the Ponte di Mezzo (43.7165 N, row 1546.68) south of
+    // Pisa's (row 1546.58).
+    let read = |name: &str| {
+        let path = format!("{}/../../godot/data/map/{name}", env!("CARGO_MANIFEST_DIR"));
+        let mut bytes = Vec::new();
+        ruzstd::decoding::StreamingDecoder::new(std::fs::File::open(&path).unwrap())
+            .unwrap()
+            .read_to_end(&mut bytes)
+            .unwrap();
+        bytes
+    };
+    let rivers = portolan_mapmesh::parse_rivers(&read("rivers.bin.zst")).unwrap();
+    let mut shapes = portolan_mapmesh::parse(&read("shapes_max.bin.zst")).unwrap();
+    portolan_mapmesh::smooth_borders(&mut shapes);
+    let (borders, shores) = (portolan_mapmesh::borders(&shapes), portolan_mapmesh::shores(&shapes));
+    let seats = [[4352.0, 1545.135], [4332.66, 1546.58]];
+    let bands = portolan_mapmesh::river_bands(&rivers, &borders, &shores, None, &seats, MAP_WIDTH);
+    for (x, true_row) in [(4352.07f32, 1545.25f32), (4332.69, 1546.68)] {
+        let mut rows = Vec::new();
+        for band in &bands {
+            for k in 0..band.points.len().saturating_sub(1) {
+                for j in 0..=20 {
+                    let (p, _) = band.course(k, j as f32 / 20.0);
+                    if (p[0] - x).abs() < 0.01 && (p[1] - true_row).abs() < 1.0 {
+                        rows.push(p[1]);
+                    }
+                }
+            }
+        }
+        assert!(!rows.is_empty(), "no river at {x}");
+        for row in rows {
+            assert!((row - true_row).abs() < 0.05, "the Arno at {x} runs at row {row}, not {true_row}");
+        }
+    }
+}

@@ -46,6 +46,7 @@ pub fn parse_rivers(bytes: &[u8]) -> Result<Vec<River>, String> {
         for point in &mut river.points {
             *point = corrected(*point);
         }
+        pinned(&mut river.points);
     }
     Ok(rivers)
 }
@@ -60,11 +61,112 @@ pub fn parse_rivers(bytes: &[u8]) -> Result<Vec<River>, String> {
 /// - Turin: the Po runs some 2.3 km east of where the line has it (at 7.703 E, 45.07 N), so that the Roman square and
 ///   the cathedral stand on its west bank, the Borgo Po across; the line ran west of the seat.
 ///
-/// (Pisa's, Pavia's, Verona's, Piacenza's and Rome's rivers were measured against their towns and stand right.)
+/// - Pisa: the Arno runs 0.1 px (some 350 m) south of where the line has it, measured at the Ponte di Mezzo (10.4015
+///   E, 43.7165 N), so that the Duomo's square and Borgo Stretto stand north of it and Kinzica south; the line ran
+///   through the seat.
+///
+/// About each, the river's own bends (`bent`) and its meanders are calmed (`meander_free`): they swung the Arno back
+/// over Florence's and Pisa's seats.
+///
+/// (Pavia's, Verona's, Piacenza's and Rome's rivers were measured against their towns and stand right.)
 ///
 /// Every point of every river moves by the same function of where it is, so rivers that meet still meet.
-const COURSES: [([f32; 2], [f32; 2], f32, f32); 2] =
-    [([4352.0, 1544.95], [0.0, 0.33], 1.4, 3.2), ([4271.0, 1508.8], [0.65, 0.0], 1.2, 3.0)];
+const COURSES: [([f32; 2], [f32; 2], f32, f32); 3] = [
+    ([4352.0, 1544.95], [0.0, 0.33], 1.4, 3.2),
+    ([4271.0, 1508.8], [0.65, 0.0], 1.2, 3.0),
+    ([4332.69, 1546.68], [0.0, 0.1], 1.0, 2.4),
+];
+
+/// Stretches of river whose true course through a town is drawn point by point (map pixels, west to east), where
+/// Natural Earth's few points put a corner in the wrong place: the line's points from `from` to `to` (in x, within
+/// 0.6 px of the course) give way to these.
+/// - Pisa: Natural Earth's Arno turned 23 degrees at a point between the Cittadella and the Ponte di Mezzo and ran
+///   east-west past it, where the Arno runs through the town in one gentle line from the Cittadella to the Fortezza
+///   (east-south-east, some 16 degrees: the Ponte a Mare by the Cittadella at 10.389 E, 43.719 N, the Ponte di Mezzo
+///   at 10.402 E, 43.716 N, the Ponte della Spina by the Fortezza at 10.409 E, 43.715 N, `towns-1490.json`), turning
+///   toward the sea at the Cittadella; the town's bridges, square to its course, stood askew to one another and to
+///   the river as it was seen (P-58).
+/// - Florence: the Arno through the town as the town is drawn (`towns-1490.json`'s `laid`: its walls, bridges and
+///   buildings at 2.5 times their true distance from the Ponte Vecchio, the same each way), so that its four
+///   bridges and its embankments stand where they did on its banks: its centreline as OpenStreetMap surveys it (ODbL),
+///   from the Cascine to below San Niccolo, scaled 2.5 times about the Ponte Vecchio (11.2531 E, 43.768 N) within the
+///   walls and eased back to its true course a kilometre and a half beyond them (P-58, pass 4).
+const PINS: [(f32, f32, &[[f32; 2]]); 2] = [
+    (
+        4331.0,
+        4333.40,
+        &[
+            [4331.66, 1546.72],
+            [4331.92, 1546.55],
+            [4332.13, 1546.54],
+            [4332.32, 1546.60],
+            [4332.61, 1546.68],
+            [4332.76, 1546.73],
+            [4333.05, 1546.81],
+        ],
+    ),
+    (
+        4351.1,
+        4353.2,
+        &[
+            [4351.211, 1544.877],
+            [4351.308, 1544.929],
+            [4351.328, 1544.925],
+            [4351.51, 1544.951],
+            [4351.585, 1544.974],
+            [4351.614, 1544.988],
+            [4351.953, 1545.184],
+            [4352.143, 1545.286],
+            [4352.311, 1545.368],
+            [4352.408, 1545.392],
+            [4352.558, 1545.398],
+            [4352.775, 1545.421],
+            [4352.866, 1545.444],
+            [4352.91, 1545.465],
+            [4353.022, 1545.493],
+            [4353.083, 1545.494],
+        ],
+    ),
+];
+
+/// `points` with each of `PINS` laid in, in the river's own order.
+fn pinned(points: &mut Vec<[f32; 2]>) {
+    for (from, to, pin) in PINS {
+        let near = |p: &[f32; 2]| {
+            p[0] > from
+                && p[0] < to
+                && pin.windows(2).any(|w| {
+                    let t = ((p[0] - w[0][0]) / (w[1][0] - w[0][0])).clamp(0.0, 1.0);
+                    (p[1] - (w[0][1] + t * (w[1][1] - w[0][1]))).abs() < 0.6
+                })
+        };
+        let Some(first) = points.iter().position(near) else { continue };
+        let last = points.iter().rposition(near).unwrap_or(first);
+        if points[first + 1..last].iter().any(|p| !near(p)) {
+            continue;
+        }
+        let eastward = points.len() < 2 || points[points.len() - 1][0] > points[0][0];
+        let mut laid: Vec<[f32; 2]> = pin.to_vec();
+        if !eastward {
+            laid.reverse();
+        }
+        points.splice(first..=last, laid);
+    }
+}
+
+/// How free a river is to stray from its points at `point`: not at all where its true course was measured at a great
+/// town (`COURSES`, within the stretch the shift holds whole). Its own bends (`bent`), its meanders, its relaxing
+/// toward its sparse neighbouring points (`relax`) and a county's border near it (`Borders::follow`) carried the Arno
+/// back over Florence's seat, putting the Duomo on the Oltrarno's bank. Through Florence the Arno runs in one long
+/// gentle bend (the Carta della Catena, Bonsignori's plan of 1584), as embanked rivers run through towns.
+fn meander_free(point: [f32; 2]) -> f32 {
+    let mut free: f32 = 1.0;
+    for (center, _, whole, out) in COURSES {
+        let d = ((point[0] - center[0]).powi(2) + (point[1] - center[1]).powi(2)).sqrt();
+        free = free.min(smoothstep(whole, out, d));
+    }
+    free
+}
 
 fn corrected(point: [f32; 2]) -> [f32; 2] {
     let mut at = point;
@@ -629,7 +731,8 @@ fn strips(
                 (1.0 + (VARY + VARY_BRAIDED * braid) * wave * settle * urban_vary + bend_swell).clamp(0.72, 1.45);
             let bed = 1.0 + BED * braid;
             // A braided river runs straight down its bed: its threads wander, not its course.
-            let swing = (SWING * wavelength).min(MOST_SWING).min(0.5 * tightest) * calm * (1.0 - braid);
+            let swing =
+                (SWING * wavelength).min(MOST_SWING).min(0.5 * tightest) * calm * (1.0 - braid) * meander_free(path[k]);
             let half = 0.5 * width * vary * bed;
             if let Some((s0, h0)) = last_half {
                 bed_phase += (s - s0) / (h0 + half);
@@ -1115,7 +1218,11 @@ fn bent(points: &[[f32; 2]]) -> Vec<[f32; 2]> {
             // From `a`, so the bends are the same from either end.
             let s = if a == w[0] { t * length } else { (1.0 - t) * length };
             let ends = smoothstep(0.0, 1.0, s) * smoothstep(0.0, 1.0, length - s);
-            let swing = BEND_SWING * ends * (0.7 * drift(s / 2.5, seed) + 0.3 * drift(s / 0.9, seed ^ 0x9e37_79b9));
+            let at = [w[0][0] + t * dx, w[0][1] + t * dy];
+            let swing = BEND_SWING
+                * ends
+                * meander_free(at)
+                * (0.7 * drift(s / 2.5, seed) + 0.3 * drift(s / 0.9, seed ^ 0x9e37_79b9));
             out.push([w[0][0] + t * dx - flip * swing * dy / length, w[0][1] + t * dy + flip * swing * dx / length]);
         }
     }
@@ -1316,9 +1423,12 @@ fn relax(points: &[[f32; 2]]) -> Vec<[f32; 2]> {
     for _ in 0..RELAXING {
         let last = out.clone();
         for i in 1..out.len().saturating_sub(1) {
+            // Held where its true course was measured at a great town (`COURSES`): relaxed toward its sparse
+            // neighbours, the Arno ran back over Florence's seat.
+            let free = meander_free(last[i]);
             out[i] = [
-                0.25 * last[i - 1][0] + 0.5 * last[i][0] + 0.25 * last[i + 1][0],
-                0.25 * last[i - 1][1] + 0.5 * last[i][1] + 0.25 * last[i + 1][1],
+                last[i][0] + free * (0.25 * last[i - 1][0] - 0.5 * last[i][0] + 0.25 * last[i + 1][0]),
+                last[i][1] + free * (0.25 * last[i - 1][1] - 0.5 * last[i][1] + 0.25 * last[i + 1][1]),
             ];
         }
     }
@@ -1432,7 +1542,9 @@ impl<'a> Borders<'a> {
         let mut on: Vec<Option<OnBorder>> = vec![None; n];
         for i in 1..n.saturating_sub(1) {
             let dir = [points[i + 1][0] - points[i - 1][0], points[i + 1][1] - points[i - 1][1]];
-            on[i] = self.nearest(points[i], dir);
+            // Not where its true course was measured at a great town (`COURSES`): a county's border drawn near it there
+            // would carry it back over the town's heart.
+            on[i] = if meander_free(points[i]) < 0.5 { None } else { self.nearest(points[i], dir) };
         }
         // Too short a run is a river crossing a border, or passing near one.
         let gap = |a: [f32; 2], b: [f32; 2]| ((b[0] - a[0]).powi(2) + (b[1] - a[1]).powi(2)).sqrt();
