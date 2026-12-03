@@ -164,6 +164,15 @@ struct Laid {
     shore: Vec<[f32; 2]>,
     /// Its harbour works as they stood in 1490 (`super::harbour`).
     pub(super) harbour: Option<super::harbour::Works>,
+    /// A port's coast of 1490 (lon, lat, along it), which the town draws its own as within `coastReach` metres of its
+    /// centre (as the survey measures them, before its scale) where the map's coast is too coarse to hold its harbour
+    /// (Genoa's round bay: `super::Coast`). The town is then laid at its one scale with no shore to follow.
+    #[serde(default)]
+    coast: Vec<[f32; 2]>,
+    coast_reach: Option<f32>,
+    /// Built up its hills as the land lies, not levelled (Genoa: `City::terraced`).
+    #[serde(default)]
+    terraced: bool,
     /// Whether it grew out of a Roman (or Greek) grid, which orders its core and what its streets leave (Florence's,
     /// Naples' decumani); a town that never had one (Genoa, about its castle hill) is filled from its streets alone.
     #[serde(default = "grown_from_grid")]
@@ -419,16 +428,6 @@ struct Placed {
 #[derive(serde::Deserialize)]
 struct Plans {
     towns: Vec<Plan>,
-}
-
-/// Whether the town at `site` had a castle or citadel in 1490 (`towns-1490.json`'s `citadel`, with its source).
-pub(super) fn had_citadel(ground: &Ground, site: &Site) -> bool {
-    plan_of(ground.lat_lon(site.at), site.is_town).is_some_and(|p| p.citadel.is_some())
-}
-
-/// Whether the town at `site`'s cathedral had a dome in 1490 (`towns-1490.json`'s `dome`).
-pub(super) fn had_dome(ground: &Ground, site: &Site) -> bool {
-    plan_of(ground.lat_lon(site.at), site.is_town).is_some_and(|p| p.dome)
 }
 
 /// The town's plan, if the file lists the seat (or, `small`, the small town) at (`lat`, `lon`).
@@ -3100,6 +3099,200 @@ fn stall_by(out: &mut Geometry, at: P2, way: P2, rng: &mut Rng) {
 }
 
 /// Builds the inland town at `site`, of its region's `style`.
+/// Clears the town's own coast (`super::COAST`) however its building ends.
+struct CoastGuard;
+
+impl Drop for CoastGuard {
+    fn drop(&mut self) {
+        super::COAST.with(|c| *c.borrow_mut() = None);
+    }
+}
+
+/// A port's own coast (`Laid::coast`): its coast of 1490 laid at the town's scale within `reach` of its centre, joined
+/// to the map's coast beyond it (walked along the drawn shore), as a field of signed distances (`super::Coast`).
+fn coast_of(ground: &Ground, survey: &Survey, laid: &Laid) -> Option<super::Coast> {
+    let reach = laid.coast_reach? * survey.per_m;
+    let centre = survey.place(laid.centre);
+    let own: Vec<P2> =
+        laid.coast.iter().map(|p| survey.place(*p)).filter(|p| length(sub(*p, centre)) < reach).collect();
+    if own.len() < 2 {
+        return None;
+    }
+    let span = reach * 1.5 + 1.0;
+    let frame = Frame::new(ground, centre, span + 1.0)?;
+    let along = |p: P2| -> f32 {
+        let mut best = (f32::MAX, 0.0);
+        let mut s = -span;
+        while s <= span {
+            let d = length(sub(frame.shore(s), p));
+            if d < best.0 {
+                best = (d, s);
+            }
+            s += 0.05;
+        }
+        best.1
+    };
+    let mut own = own;
+    if along(own[0]) > along(own[own.len() - 1]) {
+        own.reverse();
+    }
+    let drawn = |from: f32, to: f32| -> Vec<P2> {
+        let n = ((to - from).abs() / 0.05).ceil().max(1.0) as usize;
+        (0..=n).map(|k| frame.shore(from + (to - from) * k as f32 / n as f32)).collect::<Vec<P2>>()
+    };
+    // Each end of its own coast is brought back to the map's some way on along it, on a smooth curve that leaves its
+    // own coast the way it ran (no straight cut across the sea or the land).
+    let (o0, o1) = (own[0], own[own.len() - 1]);
+    let (s_west, s_east) = (along(o0) - 1.2, along(o1) + 1.2);
+    let curve = |from: P2, way: P2, to: P2| -> Vec<P2> {
+        let d = length(sub(to, from));
+        let control = add(from, mul(way, 0.5 * d));
+        (1..12)
+            .map(|k| {
+                let t = k as f32 / 12.0;
+                add(add(mul(from, (1.0 - t) * (1.0 - t)), mul(control, 2.0 * t * (1.0 - t))), mul(to, t * t))
+            })
+            .collect()
+    };
+    let (w_to, e_to) = (frame.shore(s_west), frame.shore(s_east));
+    let mut line = drawn(-span, s_west);
+    let mut west_curve = curve(o0, unit(sub(o0, own[1.min(own.len() - 1)])), w_to);
+    west_curve.reverse();
+    line.extend(west_curve);
+    line.extend(&own);
+    line.extend(curve(o1, unit(sub(o1, own[own.len().saturating_sub(2)])), e_to));
+    line.extend(drawn(s_east, span));
+    // How far from the centre the town's coast is its own: to the farthest of where it rejoins the map's.
+    let inner = line
+        .iter()
+        .filter(|p| {
+            let a = along(**p);
+            a > s_west - 0.01 && a < s_east + 0.01
+        })
+        .map(|p| length(sub(*p, centre)))
+        .fold(reach, f32::max)
+        .max(length(sub(w_to, centre)))
+        .max(length(sub(e_to, centre)))
+        + 0.1;
+    let outer = inner + 0.5;
+    let line = simplified(&line, 0.004);
+    // The land: the coast closed far inland at both ends (which hand is the land, from its heart), so a point's side
+    // is whether the land holds it, never the nearest stretch's (which a sharp turn gets wrong).
+    let (first, last) = (line[0], line[line.len() - 1]);
+    let inland_at = |s: f32| mul(frame.inland(s), 4.0 * outer);
+    let mut land_ring = line.clone();
+    land_ring.push(add(last, inland_at(span)));
+    land_ring.push(add(first, inland_at(-span)));
+    let heart = survey.place(laid.near_heart);
+    if !within(&land_ring, heart) {
+        land_ring.truncate(line.len());
+        land_ring.push(sub(last, inland_at(span)));
+        land_ring.push(sub(first, inland_at(-span)));
+    }
+    let cell = 0.03;
+    let low = sub(centre, [outer + 0.1, outer + 0.1]);
+    let n = ((2.0 * outer + 0.2) / cell).ceil() as usize + 1;
+    let field: Vec<f32> = (0..n * n)
+        .map(|k| {
+            let p = add(low, [(k % n) as f32 * cell, (k / n) as f32 * cell]);
+            let d = away(&line, p);
+            if within(&land_ring, p) { d } else { -d }
+        })
+        .collect();
+    Some(super::Coast { low, cell, nx: n, ny: n, field, centre, inner, outer })
+}
+
+/// What a port's own coast changes of the map's (`super::Coast`), laid on its ground: water where the map draws land
+/// (Genoa's harbour), land where it draws water (the Capo di Faro under the Lanterna), each cell of a fine grid cut to
+/// where it changes, so the water's edge runs smooth.
+fn lay_coast(ground: &Ground, around: (P2, f32)) -> (Geometry, Geometry) {
+    let (mut dry_ground, mut wet_ground) = (Geometry::default(), Geometry::default());
+    let (centre, reach) = around;
+    let cell = 0.025;
+    let low = sub(centre, [reach, reach]);
+    let n = (2.0 * reach / cell).ceil() as usize + 1;
+    let at = |i: usize, j: usize| add(low, [i as f32 * cell, j as f32 * cell]);
+    let mut water = vec![0.0f32; n * n];
+    let mut dry = vec![0.0f32; n * n];
+    for j in 0..n {
+        for i in 0..n {
+            let p = at(i, j);
+            let (map, own) = (ground.drawn_shore(p), ground.shore(p));
+            // (Its water laid a way out over the map's too, over the shallows the map draws along its own coast,
+            // fading into the map's sea.)
+            water[j * n + i] = (map + 0.7).min(-own).min(map - own - 0.02);
+            dry[j * n + i] = (-map).min(own);
+        }
+    }
+    let sea = rgb(0.2, 0.37, 0.44);
+    let earth = rgb(0.33, 0.36, 0.23);
+    for (field, color, material) in [(&water, sea, CANAL), (&dry, earth, GRASS)] {
+        for j in 0..n - 1 {
+            for i in 0..n - 1 {
+                let corners = [(i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)];
+                let f: Vec<f32> = corners.iter().map(|(a, b)| field[b * n + a]).collect();
+                if f.iter().all(|v| *v <= 0.0) {
+                    continue;
+                }
+                let mut piece: Vec<P2> = Vec::new();
+                for k in 0..4 {
+                    let (a, b) = (corners[k], corners[(k + 1) % 4]);
+                    let (fa, fb) = (f[k], f[(k + 1) % 4]);
+                    if fa > 0.0 {
+                        piece.push(at(a.0, a.1));
+                    }
+                    if (fa > 0.0) != (fb > 0.0) {
+                        piece.push(lerp(at(a.0, a.1), at(b.0, b.1), fa / (fa - fb)));
+                    }
+                }
+                if piece.len() >= 3 {
+                    if material == CANAL {
+                        let marks: Vec<[f32; 2]> = piece
+                            .iter()
+                            .map(|p| [1.0 - smoothstep(0.35, 0.68, -ground.drawn_shore(*p)), 0.0])
+                            .collect();
+                        let from = wet_ground.feet.len();
+                        wet_ground.lay(&piece, &marks, color, material);
+                        // (Kept where the map draws its own water too: city_ground.gdshader's CUSTOM0.x 3.)
+                        for foot in &mut wet_ground.feet[from..] {
+                            foot[0] = 3.0;
+                        }
+                    } else {
+                        dry_ground.lay(&piece, &[[1.0, 0.0]], color, material);
+                        // Scrub and a few pines on what it makes land of the map's water (the Capo di Faro).
+                        let m = middle(&piece);
+                        if hash((m[0] * 97.0) as i32, (m[1] * 89.0) as i32, 0x5c2b) < 0.05 {
+                            let kind = if hash((m[0] * 31.0) as i32, (m[1] * 37.0) as i32, 7) < 0.5 {
+                                TREE_PINE
+                            } else {
+                                TREE_HOLM_OAK
+                            };
+                            dry_ground.tree(m, 0.5, kind, hash((m[0] * 13.0) as i32, (m[1] * 17.0) as i32, 3));
+                        }
+                    }
+                }
+            }
+        }
+    }
+    (dry_ground, wet_ground)
+}
+
+/// Keeps the town's ground drawn where its own coast makes land of the map's water (`super::Coast`): its points
+/// there are marked (CUSTOM0.x 3: city_ground.gdshader draws the ground only on the land but there, as on Venice's
+/// islands).
+fn keep_on_water(soil: &mut Geometry, ground: &Ground) {
+    for ((p, color), foot) in soil.positions.iter().zip(&soil.colors).zip(soil.feet.iter_mut()) {
+        let made_of = color[3];
+        if [PLOT, ROAD, CANAL].iter().any(|m| (made_of - m).abs() < 0.01) {
+            continue;
+        }
+        let at = [p[0], p[2]];
+        if ground.drawn_shore(at) < 0.03 && ground.shore(at) > -0.01 {
+            foot[0] = 3.0;
+        }
+    }
+}
+
 pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
     HOUSES.with(|h| h.set(0));
     EMBANKED_WATER.with(|cache| cache.borrow_mut().clear());
@@ -3108,6 +3301,9 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
     let pop = site.pop as f32;
     let size = (pop / 1000.0).sqrt();
     let great = site.pop >= 200_000;
+    // (Its moat and Navigli are Milan's, a great city of the plain: no port had them, Palermo's walls stood on the
+    // Papireto's and Kemonia's banks and the sea: the joint pass.)
+    let moated = great && super::harbour::great(ground, site).is_none();
     let rome = site.special == ROME;
     let stuff = Stuff::of(style);
     let tiles = rgb(0.62, 0.36, 0.26);
@@ -3141,7 +3337,19 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
     let laid = own.and_then(|p| p.laid.as_ref()).filter(|_| !rome);
     let survey = laid.map(|l| Survey::new(ground, l));
     // How far off the sea it builds: a port laid from its survey up to its quay, else well back from the water.
-    let waterfront = if survey.as_ref().is_some_and(|s| s.shore.is_some()) { 0.035 } else { 0.12 };
+    // A port that draws its own coast (Genoa's bay) builds on it while it is built.
+    let _coast_guard = CoastGuard;
+    let own_coast = match (laid, &survey) {
+        (Some(l), Some(s)) if l.coast.len() >= 2 => coast_of(ground, s, l),
+        _ => None,
+    };
+    let coast_around = own_coast.as_ref().map(|c| (c.centre, c.outer));
+    if let Some(c) = own_coast {
+        super::COAST.with(|cell| *cell.borrow_mut() = Some(c));
+        BUILDABLE.with(|cache| cache.borrow_mut().clear());
+    }
+    let waterfront =
+        if survey.as_ref().is_some_and(|s| s.shore.is_some()) || coast_around.is_some() { 0.035 } else { 0.12 };
 
     // Its heart: the seat, or the dry ground nearest it a way off its river (the floods), on whichever bank.
     let heart = {
@@ -4377,6 +4585,25 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                 Some(a) => add(s.place(a), mul(sub(s.place(b.front), s.place(a)), l.grand)),
                 None => s.place(b.front),
             };
+            // (A castle on its hill stands on the highest ground about its place, as Sant'Elmo over Naples: the map's
+            // relief is not drawn at the town's scale.)
+            let origin = if b.hill {
+                let mut best = (ground.metres(origin), origin);
+                for ring in 1..=12 {
+                    let r = 0.07 * ring as f32;
+                    for k in 0..(8 * ring) {
+                        let a = TAU * k as f32 / (8 * ring) as f32;
+                        let p = add(origin, [r * a.cos(), r * a.sin()]);
+                        let m = ground.metres(p);
+                        if m > best.0 + 4.0 * ring as f32 && ground.shore(p) > 0.3 {
+                            best = (m, p);
+                        }
+                    }
+                }
+                best.1
+            } else {
+                origin
+            };
             let mason = super::named::Mason {
                 origin,
                 inward: mul(s.way_at(b.front, b.facing), -1.0),
@@ -5547,7 +5774,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         }
     }
     // A great inland city's moat, filled from its canals, all around its walls (Milan's circle of the Naviglio).
-    if great {
+    if moated {
         for q in &quarters {
             for k in 0..Rays::COUNT {
                 let next = (k + 1) % Rays::COUNT;
@@ -6085,6 +6312,27 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                 stretched(&mut standing, p, next.at, (WALLED, TOWERS_HIGH), |out, a, b| {
                     gatehouse(out, a, b, 0.4 * k, stone, Some(tiles))
                 });
+            } else if site.is_town {
+                // A small town's curtain between its towers wanders a little, out from the town, as it was built
+                // along the ground (the coordinator: "walls drawn as short straight runs between towers should wander a
+                // little"): in three pieces, its two bends pushed out by a few metres each, unevenly.
+                let (a, b) = (p, next.at);
+                let along = sub(b, a);
+                let mut out_way = unit(turn(along));
+                if dot(out_way, sub(lerp(a, b, 0.5), heart)) < 0.0 {
+                    out_way = mul(out_way, -1.0);
+                }
+                let swing = |f: f32, salt: u32| {
+                    let m = lerp(a, b, f);
+                    let w = 0.004 + 0.008 * hash((m[0] * 211.0) as i32, (m[1] * 197.0) as i32, site.seed ^ salt);
+                    add(m, mul(out_way, w.min(0.08 * length(along))))
+                };
+                let points = [a, swing(0.33, 0x1d), swing(0.67, 0x2e), b];
+                for pair in points.windows(2) {
+                    stretched(&mut standing, pair[0], pair[1], by, |out, a, b| {
+                        out.curtain(a, b, 0.3 * k, 0.09 * k, stone)
+                    });
+                }
             } else {
                 stretched(&mut standing, p, next.at, by, |out, a, b| out.curtain(a, b, 0.3 * k, 0.09 * k, stone));
             }
@@ -6131,7 +6379,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             taken.claim_line(&m.line.points, MAIN);
         }
         // A great inland city's radial Navigli canals feeding its moat (Milan's Naviglio Grande and Martesana).
-        if great {
+        if moated {
             let mut angles: Vec<f32> = mains.iter().map(|m| angle_of(heart, m.line.at(1.2).0)).collect();
             angles.sort_by(f32::total_cmp);
             let mut gaps: Vec<(f32, f32)> = (0..angles.len())
@@ -6580,7 +6828,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             want,
             &mut rng,
         );
-        if great {
+        if moated {
             // Watermills along Milan's circular Naviglio moat and its feeding canals.
             let mut moat_mills: Vec<P2> = Vec::new();
             for step in (2..Rays::COUNT).step_by(3) {
@@ -6716,7 +6964,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         }
         let mut built: Vec<[P2; 2]> = Vec::new();
         let stone = stuff.bridges();
-        if great {
+        if moated {
             for (at, out) in &gates {
                 let (a, b) = (add(*at, mul(*out, MOAT.0 - 0.02)), add(*at, mul(*out, MOAT.1 + 0.02)));
                 stretched(&mut standing, a, b, BRIDGES, |out, a, b| arched(out, a, b, Span::Plain, stone, tiles));
@@ -6814,7 +7062,17 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
 
     fields.append(soil);
     let far = fabric.far.take();
-    Some(finish_all(ground, (standing, near, far), fields, ways.drawn))
+    if let Some(around) = coast_around {
+        // What it makes land under its own ground, what it makes water over it.
+        let (mut dry_ground, wet_ground) = lay_coast(ground, around);
+        dry_ground.append(fields);
+        fields = dry_ground;
+        fields.append(wet_ground);
+        keep_on_water(&mut fields, ground);
+    }
+    let mut city = finish_all(ground, (standing, near, far), fields, ways.drawn);
+    city.terraced = laid.is_some_and(|l| l.terraced);
+    Some(city)
 }
 
 /// A timber jetty on piles from the beach at `from` out over the water to `to`.

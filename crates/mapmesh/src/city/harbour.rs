@@ -642,6 +642,8 @@ mod tests {
                 let rgb = [(col[0] * 255.0) as u8, (col[1] * 255.0) as u8, (col[2] * 255.0) as u8];
                 let p: Vec<(f32, f32)> = v.iter().map(|q| px(q[0], q[2])).collect();
                 let h = v.iter().map(|q| q[1]).fold(f32::MIN, f32::max);
+                // (The town's ground on its own coast's land is kept on the water, as city_ground.gdshader keeps it.)
+                let kept = g.feet[t[0] as usize][0] > 2.5 || (col[3] - CANAL).abs() < 0.01;
                 let (x0, x1) =
                     (p.iter().map(|q| q.0).fold(f32::MAX, f32::min), p.iter().map(|q| q.0).fold(f32::MIN, f32::max));
                 let (y0, y1) =
@@ -657,7 +659,7 @@ mod tests {
                         let w1 = (p[2].0 - fx) * (p[0].1 - fy) - (p[0].0 - fx) * (p[2].1 - fy);
                         let w2 = (p[0].0 - fx) * (p[1].1 - fy) - (p[1].0 - fx) * (p[0].1 - fy);
                         let inside = (w0 >= 0.0 && w1 >= 0.0 && w2 >= 0.0) || (w0 <= 0.0 && w1 <= 0.0 && w2 <= 0.0);
-                        if inside && h >= top[y * size + x] && (k >= 2 || !wet[y * size + x]) {
+                        if inside && h >= top[y * size + x] && (k >= 2 || kept || !wet[y * size + x]) {
                             top[y * size + x] = h;
                             img[y * size + x] = rgb;
                         }

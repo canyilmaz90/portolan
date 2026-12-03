@@ -1,5 +1,5 @@
 {
- "note": "Each town's own plan and its bridges in 1490, for the towns the map draws (crates/mapmesh's city/inland.rs reads this file when it is built: `towns` in city.rs). `at` is the seat's lon/lat (a town is matched to the nearest seat within 0.08 degrees). `plan`: `roman` (the default for a town not listed: its Roman grid at its core, streets out to its gates beyond it, few cross-streets but on the lines of the walls it outgrew), or `radial` (Milan alone: a core, streets out to the gates and ring streets between, as Lafreri's plan of 1573 draws it). `castrum`: the Roman walls' length and width in metres, where the town's core is drawn at its own size rather than as much of the walls as its people fill. `oldWalls`: the share of the last walls' radius at which the circuit the town outgrew ran (a ring street on its line, the core's grid carried out to it). `farBank`: how far behind its quarter across the river starts growing (0.8 if not given; more, a smaller quarter). `amphitheatre`: a Roman amphitheatre's oval kept by the houses built into it, outside the core. `open`: how much of the ground toward the last walls was still gardens, orchards and convents' land in 1490 (0 to 1). `bridges.drawn`: how many bridges the town draws within its walls (the roads of its own, and as many more as this, unevenly spaced, square to the river, their streets on into the town on both banks); `bridges.list` the bridges standing in 1490, each with its dates, its place (`at`, lon/lat: drawn where it stands along the river, the town drawn some 1.4 times its size about its seat) and its `kind` (`plain`: stone arches with parapets; `shops`: two rows of shops on it, as the Ponte Vecchio's; `chapels`: small chapels and cells on its piers, as the Rubaconte's; `roofed`: under a roof on arcades, as Pavia's Ponte Coperto; `fortified`: battlemented, with towers, as the Scaligero), and its source. `convents`: the great convents at their places (`at`, placed as the bridges are), each a church, its cloisters and ranges and its walled orto; a town without a list has its friaries by rule toward its walls. `extent`: the walls' true extent in metres (the river's length within them, how far they stood from it on the seat's bank and across it), to place what is listed by where it stood within them. `farShare`: the share of the walled town the quarter across the river holds. A river town not listed draws only the bridges its roads cross on (most small towns one). Towns not drawn yet (outside Italy) are kept for when they are. `citadel`: the castle or citadel the town had in 1490 (its name and source); a town not listed with one gets none (the user, 2 December: \"There is not a citadel in the city\" of Florence, whose Fortezza da Basso is of 1534). `dome`: the town's cathedral had a dome over its crossing in 1490 (Siena's; Florence's and Pisa's are drawn as their own landmarks); no other church is drawn domed. `buildings`, `heartAt`, `placeScale`, `replaces` (a town not laid out from its survey): its great buildings where they stood, each a `laid` building, placed about the town's drawn heart as they lie about `heartAt`, `placeScale` times as far, at Florence's great buildings' measure, each group moved the least it must to stand inside the walls clear of the main streets; `onWalls` a castle astride the walls the way it lay; `replaces` the kinds of great building by rule they stand in for. `small`: a small town of places.bin (P-49), matched only to a small town within 0.02 degrees; its `walls` (lon/lat points of OpenStreetMap's barrier=city_wall, any order: read out ray by ray round the town's middle) and `spine` (its main street from gate to gate, in order), both drawn at the town's own size about its heart. A port laid out from its survey (P-60: Genoa, Naples) has its `laid.shore`, its shore of 1490 (lon, lat, along it), which the town is laid along as the map's coast is drawn (each stretch as far along the drawn coast and turned onto it), its walls out over the harbour's water where none stood (not drawn), `laid.roman` false where it never had a Roman grid (Genoa: filled from its streets alone), and `laid.harbour`, its works as they stood: `moles` (each from its root out, `wide` metres, a `light` or `tower` at its head), `lights` (a tower on its rock, its lantern), `islets` (the rock and its causeway), `arsenal` (its shore, sheds along it), `quay`, `piers` and `anchorage`. Castles (`form: castle`) may be of `stuff` (`stone`, `piperno`, `tuff`; brick by default), `round`-towered, with a marble `arch` between two of their towers (Castel Nuovo). `walledAcross`: a seat's walls' true width in metres, where its county's people would draw it far larger than its walls stood (P-60: the ports of Sicily and Apulia), drawn 1.4 times as the others' walls are.",
+ "note": "Each town's own plan and its bridges in 1490, for the towns the map draws (crates/mapmesh's city/inland.rs reads this file when it is built: `towns` in city.rs). `at` is the seat's lon/lat (a town is matched to the nearest seat within 0.08 degrees). `plan`: `roman` (the default for a town not listed: its Roman grid at its core, streets out to its gates beyond it, few cross-streets but on the lines of the walls it outgrew), or `radial` (Milan alone: a core, streets out to the gates and ring streets between, as Lafreri's plan of 1573 draws it). `castrum`: the Roman walls' length and width in metres, where the town's core is drawn at its own size rather than as much of the walls as its people fill. `oldWalls`: the share of the last walls' radius at which the circuit the town outgrew ran (a ring street on its line, the core's grid carried out to it). `farBank`: how far behind its quarter across the river starts growing (0.8 if not given; more, a smaller quarter). `amphitheatre`: a Roman amphitheatre's oval kept by the houses built into it, outside the core. `open`: how much of the ground toward the last walls was still gardens, orchards and convents' land in 1490 (0 to 1). `bridges.drawn`: how many bridges the town draws within its walls (the roads of its own, and as many more as this, unevenly spaced, square to the river, their streets on into the town on both banks); `bridges.list` the bridges standing in 1490, each with its dates, its place (`at`, lon/lat: drawn where it stands along the river, the town drawn some 1.4 times its size about its seat) and its `kind` (`plain`: stone arches with parapets; `shops`: two rows of shops on it, as the Ponte Vecchio's; `chapels`: small chapels and cells on its piers, as the Rubaconte's; `roofed`: under a roof on arcades, as Pavia's Ponte Coperto; `fortified`: battlemented, with towers, as the Scaligero), and its source. `convents`: the great convents at their places (`at`, placed as the bridges are), each a church, its cloisters and ranges and its walled orto; a town without a list has its friaries by rule toward its walls. `extent`: the walls' true extent in metres (the river's length within them, how far they stood from it on the seat's bank and across it), to place what is listed by where it stood within them. `farShare`: the share of the walled town the quarter across the river holds. A river town not listed draws only the bridges its roads cross on (most small towns one). Towns not drawn yet (outside Italy) are kept for when they are. `citadel`: the castle or citadel the town had in 1490 (its name and source); a town not listed with one gets none (the user, 2 December: \"There is not a citadel in the city\" of Florence, whose Fortezza da Basso is of 1534). `dome`: the town's cathedral had a dome over its crossing in 1490 (Siena's; Florence's and Pisa's are drawn as their own landmarks); no other church is drawn domed. `buildings`, `heartAt`, `placeScale`, `replaces` (a town not laid out from its survey): its great buildings where they stood, each a `laid` building, placed about the town's drawn heart as they lie about `heartAt`, `placeScale` times as far, at Florence's great buildings' measure, each group moved the least it must to stand inside the walls clear of the main streets; `onWalls` a castle astride the walls the way it lay; `replaces` the kinds of great building by rule they stand in for. `small`: a small town of places.bin (P-49), matched only to a small town within 0.02 degrees; its `walls` (lon/lat points of OpenStreetMap's barrier=city_wall, any order: read out ray by ray round the town's middle) and `spine` (its main street from gate to gate, in order), both drawn at the town's own size about its heart. A port laid out from its survey (P-60: Genoa, Naples) has its `laid.shore`, its shore of 1490 (lon, lat, along it), which the town is laid along as the map's coast is drawn (each stretch as far along the drawn coast and turned onto it), its walls out over the harbour's water where none stood (not drawn), `laid.roman` false where it never had a Roman grid (Genoa: filled from its streets alone), and `laid.harbour`, its works as they stood: `moles` (each from its root out, `wide` metres, a `light` or `tower` at its head), `lights` (a tower on its rock, its lantern), `islets` (the rock and its causeway), `arsenal` (its shore, sheds along it), `quay`, `piers` and `anchorage`. Castles (`form: castle`) may be of `stuff` (`stone`, `piperno`, `tuff`; brick by default), `round`-towered, with a marble `arch` between two of their towers (Castel Nuovo). `walledAcross`: a seat's walls' true width in metres, where its county's people would draw it far larger than its walls stood (P-60: the ports of Sicily and Apulia), drawn 1.4 times as the others' walls are. A port laid from its survey may draw its own coast of 1490 where the map's is too coarse for its harbour (`laid.coast`, lon/lat along it, and `coastReach`, metres before the scale: Genoa's round harbour, Palermo's La Cala), and is then laid at its one scale with no `shore` to follow; `laid.terraced`: built up its hills as they lie, not levelled (Genoa); a castle may stand on its `hill` (the highest ground about its place).",
  "towns": [
   {
    "town": "Florence",
@@ -1181,7 +1181,9 @@
     "centre": [8.9284, 44.4092],
     "scale": 2.5,
     "grand": 1.6,
-    "shore": [[8.9427, 44.398], [8.938, 44.3998], [8.9345, 44.4015], [8.9318, 44.403], [8.9295, 44.4045], [8.9269, 44.4058], [8.9256, 44.407], [8.9248, 44.4081], [8.9265, 44.4077], [8.928, 44.408], [8.9284, 44.4092], [8.9282, 44.4105], [8.9274, 44.4121], [8.9255, 44.4128], [8.9235, 44.414], [8.9208, 44.4155], [8.916, 44.4152], [8.912, 44.4135], [8.9085, 44.41], [8.905, 44.405]],
+    "coast": [[8.9, 44.4062], [8.9012, 44.405], [8.9026, 44.4039], [8.904, 44.4033], [8.9052, 44.4036], [8.9061, 44.4047], [8.9075, 44.4075], [8.91, 44.411], [8.9135, 44.414], [8.917, 44.4152], [8.9208, 44.4155], [8.9235, 44.414], [8.9255, 44.4128], [8.9274, 44.4121], [8.9282, 44.4105], [8.9284, 44.4092], [8.928, 44.408], [8.9265, 44.4077], [8.9248, 44.4081], [8.9256, 44.407], [8.9269, 44.4058], [8.9295, 44.4045], [8.9318, 44.403], [8.9345, 44.4015], [8.938, 44.3998], [8.9427, 44.398], [8.946, 44.397]],
+    "coastReach": 2400,
+    "terraced": true,
     "walls": [[8.9198, 44.4147], [8.9207, 44.4161], [8.92, 44.4178], [8.9216, 44.4196], [8.9235, 44.4192], [8.9249, 44.4186], [8.9262, 44.418], [8.9282, 44.4184], [8.93, 44.4185], [8.9318, 44.4171], [8.9334, 44.415], [8.9346, 44.413], [8.9356, 44.4116], [8.9378, 44.4105], [8.9396, 44.4094], [8.9398, 44.4083], [8.9395, 44.4073], [8.9391, 44.4063], [8.9386, 44.4054], [8.9398, 44.4041], [8.9404, 44.402], [8.943, 44.4007], [8.9428, 44.3986], [8.938, 44.4002], [8.9345, 44.402], [8.932, 44.4034], [8.9297, 44.4049], [8.9271, 44.4062], [8.9258, 44.4073], [8.9251, 44.408], [8.9262, 44.4086], [8.9276, 44.4094], [8.9276, 44.4108], [8.9268, 44.412], [8.925, 44.4122], [8.923, 44.4133]],
     "gates": [
      {
@@ -1395,7 +1397,8 @@
       "wide": 46,
       "high": 12,
       "tower": [35, 0, 14, 32],
-      "stuff": "stone"
+      "stuff": "stone",
+      "hill": true
      }
     ],
     "streets": [
@@ -1911,7 +1914,7 @@
      {
       "name": "Castel dell'Ovo",
       "form": "castle",
-      "front": [14.24799, 40.82783],
+      "front": [14.248145, 40.829015],
       "facing": 55,
       "long": 150,
       "wide": 48,
@@ -1938,7 +1941,8 @@
       "wide": 80,
       "high": 14,
       "tower": [55, 0, 20, 30],
-      "stuff": "tuff"
+      "stuff": "tuff",
+      "hill": true
      },
      {
       "name": "Duomo di Santa Maria Assunta",
@@ -2250,9 +2254,9 @@
      ],
      "islets": [
       {
-       "outline": [[14.2466, 40.8288], [14.2478, 40.829], [14.2492, 40.828], [14.2496, 40.8268], [14.2486, 40.8262], [14.247, 40.827], [14.2462, 40.828]],
+       "outline": [[14.24745, 40.8295], [14.24805, 40.8296], [14.24875, 40.8291], [14.24895, 40.8285], [14.24845, 40.8282], [14.24765, 40.8286], [14.24725, 40.8291]],
        "high": 8,
-       "causeway": [[14.2483, 40.8302], [14.2481, 40.8289]]
+       "causeway": [[14.2483, 40.8302], [14.24812, 40.82903]]
       }
      ],
      "quay": [[14.2552, 40.84], [14.2562, 40.842], [14.2585, 40.8438], [14.262, 40.8448]],
@@ -2408,82 +2412,687 @@
    "town": "Palermo",
    "at": [13.36, 38.12],
    "plan": "roman",
-   "heartAt": [13.3614, 38.1157],
-   "placeScale": 2.5,
-   "buildings": [
-    {
-     "name": "Cattedrale di Palermo",
-     "form": "church",
-     "front": [13.35548, 38.11408],
-     "facing": 236,
-     "long": 108,
-     "wide": 47,
-     "high": 28,
-     "aisles": true,
-     "face": "rough",
-     "tower": [6, -28, 9, 42]
-    },
-    {
-     "name": "Palazzo dei Normanni",
-     "form": "castle",
-     "front": [13.3535, 38.1106],
-     "facing": 56,
-     "long": 140,
-     "wide": 95,
-     "high": 20,
-     "tower": [0, -30, 16, 36],
-     "stuff": "tuff"
+   "laid": {
+    "note": "Palermo laid out as it stood in 1490 (P-60's joint pass), as Genoa is: one scale about one centre, La Cala drawn from its coast of 1490 (`coast`) where the map's runs straight; `walls` the medieval circuit (across La Cala's mouth where its chain hung: not drawn); its gates and their roads; the Cassaro its main street from Porta Nuova down to La Cala; its streets as OpenStreetMap has them but those laid out after 1490 (Via Maqueda of 1600, Via Roma, the 1800s'); its great buildings first.",
+    "source": "OpenStreetMap contributors (ODbL 1.0, openstreetmap.org/copyright), read 3 December 2026 through the Overpass API: the streets, the churches' places, Porta dei Greci, Porta Sant'Agata, Porta di Vicari; the walls and gates after it.wikipedia, Mura di Palermo and Porte di Palermo; La Cala after it.wikipedia, Cala (Palermo) (the ancient port silted back through the Middle Ages, its chain from the Castellammare to Santa Maria della Catena); the cathedral's and the palace's footprints from OpenStreetMap.",
+    "centre": [13.365, 38.1196],
+    "scale": 2.5,
+    "grand": 1.6,
+    "coast": [[13.3668, 38.1238], [13.3676, 38.1228], [13.3664, 38.1214], [13.3646, 38.121], [13.363, 38.1206], [13.3622, 38.1201], [13.363, 38.1195], [13.3652, 38.1194], [13.3678, 38.1192], [13.37, 38.119], [13.3712, 38.118], [13.3728, 38.1164]],
+    "coastReach": 1300,
+    "roman": false,
+    "walls": [[13.3668, 38.1232], [13.364, 38.123], [13.361, 38.1228], [13.3578, 38.1215], [13.3548, 38.1196], [13.3524, 38.1168], [13.3512, 38.1132], [13.3514, 38.1116], [13.3518, 38.11], [13.356, 38.1088], [13.3617, 38.1094], [13.3651, 38.1099], [13.369, 38.1102], [13.3725, 38.1112], [13.3746, 38.1138], [13.3741, 38.1162], [13.3726, 38.118], [13.371, 38.1192], [13.37, 38.1205], [13.3685, 38.1222]],
+    "gates": [
+     {
+      "name": "Porta Nuova",
+      "at": [13.3514, 38.1116],
+      "toward": [12.51, 38.02],
+      "street": [[13.3606, 38.115], [13.360421, 38.115254], [13.369378, 38.118899], [13.3514, 38.1116]]
+     },
+     {
+      "name": "Porta Carini",
+      "at": [13.3578, 38.1215],
+      "toward": [13.17, 38.13],
+      "street": [[13.3606, 38.115], [13.359, 38.117], [13.3584, 38.1196], [13.3578, 38.1215]]
+     },
+     {
+      "name": "Porta di Termini",
+      "at": [13.369, 38.1102],
+      "toward": [13.7, 37.98],
+      "street": [[13.3606, 38.115], [13.364, 38.114], [13.367, 38.112], [13.369, 38.1102]]
+     },
+     {
+      "name": "Porta Sant'Agata",
+      "at": [13.3617, 38.1094],
+      "toward": [13.58, 37.31],
+      "street": [[13.3606, 38.115], [13.3612, 38.1125], [13.3617, 38.1094]]
+     },
+     {
+      "name": "Porta dei Greci",
+      "at": [13.3741, 38.1162],
+      "street": [[13.3606, 38.115], [13.368, 38.116], [13.3712, 38.116], [13.3741, 38.1162]]
+     },
+     {
+      "name": "Porta San Giorgio",
+      "at": [13.361, 38.1228],
+      "street": [[13.3606, 38.115], [13.3612, 38.1185], [13.361, 38.1228]]
+     }
+    ],
+    "nearHeart": [13.3606, 38.115],
+    "farHeart": [13.3712, 38.115],
+    "castrumAt": [13.36, 38.115],
+    "grid": 63.0,
+    "squares": [
+     {
+      "name": "Piazza Marina",
+      "market": true,
+      "outline": [[13.368347, 38.116615], [13.367853, 38.11684], [13.368253, 38.117385], [13.368747, 38.11716]]
+     },
+     {
+      "name": "Piano della Cattedrale",
+      "outline": [[13.355349, 38.113914], [13.35497, 38.113713], [13.354651, 38.114086], [13.35503, 38.114287]]
+     }
+    ],
+    "buildings": [
+     {
+      "name": "Cattedrale di Palermo",
+      "form": "church",
+      "front": [13.355519, 38.114049],
+      "facing": 236,
+      "long": 108,
+      "wide": 47,
+      "high": 28,
+      "aisles": true,
+      "face": "rough",
+      "tower": [6, -28, 9, 42]
+     },
+     {
+      "name": "Palazzo dei Normanni",
+      "form": "castle",
+      "front": [13.3535, 38.1106],
+      "facing": 56,
+      "long": 140,
+      "wide": 95,
+      "high": 20,
+      "tower": [0, -30, 16, 36],
+      "stuff": "tuff"
+     },
+     {
+      "name": "Castellammare",
+      "form": "castle",
+      "front": [13.3662, 38.1228],
+      "facing": 180,
+      "long": 110,
+      "wide": 80,
+      "high": 16,
+      "tower": [55, 0, 18, 28],
+      "stuff": "stone"
+     },
+     {
+      "name": "Steri",
+      "form": "palazzo",
+      "front": [13.3693, 38.1168],
+      "facing": 300,
+      "long": 40,
+      "wide": 40,
+      "high": 24,
+      "storeys": 3
+     },
+     {
+      "name": "Santa Maria della Catena",
+      "form": "church",
+      "front": [13.369379, 38.119134],
+      "facing": 250,
+      "long": 30,
+      "wide": 16,
+      "high": 14,
+      "face": "rough"
+     },
+     {
+      "name": "San Francesco d'Assisi",
+      "form": "church",
+      "front": [13.366454, 38.116522],
+      "facing": 250,
+      "long": 70,
+      "wide": 26,
+      "high": 22,
+      "aisles": true,
+      "face": "rough",
+      "tower": [60, 15, 6, 30],
+      "cloisters": [[10, 50, 15, 45]]
+     },
+     {
+      "name": "La Martorana",
+      "form": "church",
+      "front": [13.362729, 38.114786],
+      "facing": 290,
+      "long": 30,
+      "wide": 20,
+      "high": 14,
+      "face": "rough",
+      "tower": [-4, 0, 8, 30],
+      "dome": [18, 5, 4, 4]
+     },
+     {
+      "name": "San Cataldo",
+      "form": "church",
+      "front": [13.362352, 38.114784],
+      "facing": 290,
+      "long": 22,
+      "wide": 14,
+      "high": 12,
+      "face": "rough",
+      "dome": [11, 3, 3, 3]
+     },
+     {
+      "name": "San Giovanni degli Eremiti",
+      "form": "church",
+      "front": [13.354519, 38.10957],
+      "facing": 270,
+      "long": 30,
+      "wide": 14,
+      "high": 12,
+      "face": "rough",
+      "dome": [15, 5, 3, 4],
+      "cloisters": [[0, 30, 10, 34]]
+     },
+     {
+      "name": "Sant'Agostino",
+      "form": "church",
+      "front": [13.357308, 38.117948],
+      "facing": 250,
+      "long": 60,
+      "wide": 22,
+      "high": 20,
+      "face": "rough",
+      "cloisters": [[10, 50, 12, 40]]
+     },
+     {
+      "name": "La Magione",
+      "form": "church",
+      "front": [13.368705, 38.11362],
+      "facing": 270,
+      "long": 50,
+      "wide": 20,
+      "high": 18,
+      "aisles": true,
+      "face": "rough",
+      "cloisters": [[5, 40, 10, 36]]
+     }
+    ],
+    "streets": [
+     {
+      "name": "Via Albergheria",
+      "main": true,
+      "line": [[13.361169, 38.111475], [13.359761, 38.110673], [13.358463, 38.110128], [13.357485, 38.1096], [13.356861, 38.109344]]
+     },
+     {
+      "name": "Via Alessandro Paternostro",
+      "main": false,
+      "line": [[13.365178, 38.117196], [13.366047, 38.116632], [13.366396, 38.115959], [13.366629, 38.115034]]
+     },
+     {
+      "name": "Via Alessandro Scarlatti",
+      "main": false,
+      "line": [[13.357115, 38.119046], [13.358866, 38.119703]]
+     },
+     {
+      "name": "Via Alloro",
+      "main": true,
+      "line": [[13.37217, 38.11719], [13.370606, 38.116601], [13.370226, 38.116408], [13.369861, 38.116309], [13.368843, 38.115817], [13.367247, 38.11514], [13.366629, 38.115034]]
+     },
+     {
+      "name": "Via Antonino Mongitore",
+      "main": false,
+      "line": [[13.359053, 38.111201], [13.356271, 38.109978]]
+     },
+     {
+      "name": "Via Antonio Gagini",
+      "main": false,
+      "line": [[13.361525, 38.1217], [13.361794, 38.12073], [13.362565, 38.11956], [13.362995, 38.119053], [13.362908, 38.119012], [13.362876, 38.119055]]
+     },
+     {
+      "name": "Via Antonio Ugo",
+      "main": false,
+      "line": [[13.371272, 38.111608], [13.370855, 38.112118], [13.370675, 38.11203], [13.371073, 38.111515]]
+     },
+     {
+      "name": "Via Antonio di Rudinì",
+      "main": false,
+      "line": [[13.369597, 38.110825], [13.371827, 38.111868]]
+     },
+     {
+      "name": "Via Bara All'Olivella",
+      "main": true,
+      "line": [[13.362597, 38.12146], [13.358349, 38.120507]]
+     },
+     {
+      "name": "Via Bari",
+      "main": false,
+      "line": [[13.362646, 38.117987], [13.361979, 38.118142], [13.360287, 38.117918], [13.360064, 38.117846]]
+     },
+     {
+      "name": "Via Beati Paoli",
+      "main": false,
+      "line": [[13.354727, 38.117665], [13.355159, 38.116765], [13.355406, 38.116498], [13.356142, 38.115941]]
+     },
+     {
+      "name": "Via Benedettini",
+      "main": false,
+      "line": [[13.353566, 38.110131], [13.353953, 38.110394], [13.354208, 38.110045], [13.354695, 38.109752], [13.355041, 38.109429]]
+     },
+     {
+      "name": "Via Bottai",
+      "main": false,
+      "line": [[13.366784, 38.117847], [13.367998, 38.117338], [13.368264, 38.117263], [13.368513, 38.117298]]
+     },
+     {
+      "name": "Via Buon Pastore",
+      "main": false,
+      "line": [[13.36472, 38.121691], [13.364835, 38.121452], [13.364937, 38.121354], [13.364839, 38.121278], [13.364551, 38.121181], [13.364635, 38.120888], [13.365069, 38.121037], [13.365109, 38.120982]]
+     },
+     {
+      "name": "Via Butera",
+      "main": false,
+      "line": [[13.37217, 38.11719], [13.370747, 38.119132]]
+     },
+     {
+      "name": "Via Calderai",
+      "main": false,
+      "line": [[13.36416, 38.11431], [13.363322, 38.114312], [13.362957, 38.114228], [13.362428, 38.11419]]
+     },
+     {
+      "name": "Via Camillo Conte Benso di Cavour",
+      "main": false,
+      "line": [[13.364316, 38.122826], [13.364121, 38.122689], [13.3632, 38.122542], [13.36313, 38.122496], [13.364059, 38.122563], [13.364525, 38.122504]]
+     },
+     {
+      "name": "Via Candelai",
+      "main": false,
+      "line": [[13.357247, 38.116528], [13.357815, 38.116605], [13.358487, 38.116563], [13.358728, 38.116587], [13.360472, 38.117206]]
+     },
+     {
+      "name": "Via Cappuccinelle",
+      "main": false,
+      "line": [[13.354584, 38.117569], [13.353622, 38.116857], [13.352173, 38.116087]]
+     },
+     {
+      "name": "Via Carrettieri",
+      "main": false,
+      "line": [[13.353555, 38.115372], [13.354634, 38.116683], [13.355063, 38.116968]]
+     },
+     {
+      "name": "Via Cassari",
+      "main": false,
+      "line": [[13.36504, 38.118027], [13.365732, 38.118227], [13.366428, 38.118498], [13.367105, 38.118868]]
+     },
+     {
+      "name": "Via Castello",
+      "main": false,
+      "line": [[13.364026, 38.120527], [13.365796, 38.121275]]
+     },
+     {
+      "name": "Via Castrofilippo",
+      "main": false,
+      "line": [[13.369538, 38.113586], [13.368923, 38.114355], [13.367957, 38.115423]]
+     },
+     {
+      "name": "Via Cesare Battisti",
+      "main": false,
+      "line": [[13.361563, 38.109619], [13.364708, 38.110661]]
+     },
+     {
+      "name": "Via Chiappara al Carmine",
+      "main": false,
+      "line": [[13.364511, 38.110967], [13.361639, 38.109923]]
+     },
+     {
+      "name": "Via Colleggio Giusino",
+      "main": false,
+      "line": [[13.358445, 38.11445], [13.357478, 38.115747], [13.357161, 38.116073]]
+     },
+     {
+      "name": "Via Concettina Ramondetti Fileti",
+      "main": false,
+      "line": [[13.359611, 38.121102], [13.361181, 38.121381]]
+     },
+     {
+      "name": "Via Dell' Università",
+      "main": false,
+      "line": [[13.362232, 38.114493], [13.361694, 38.114413], [13.3611, 38.114215], [13.360914, 38.11411], [13.360657, 38.113823]]
+     },
+     {
+      "name": "Via Divisi",
+      "main": true,
+      "line": [[13.363507, 38.112519], [13.36457, 38.11286], [13.365386, 38.113208], [13.365977, 38.113555], [13.366346, 38.113856], [13.366427, 38.11403]]
+     },
+     {
+      "name": "Via Fiume",
+      "main": false,
+      "line": [[13.365578, 38.112526], [13.36394, 38.111849]]
+     },
+     {
+      "name": "Via Francesco Guardione",
+      "main": false,
+      "line": [[13.361082, 38.122715], [13.359582, 38.122125]]
+     },
+     {
+      "name": "Via Francesco Riso",
+      "main": false,
+      "line": [[13.370086, 38.115588], [13.36869, 38.114607]]
+     },
+     {
+      "name": "Via Gaetano Donizetti",
+      "main": false,
+      "line": [[13.358366, 38.118046], [13.357431, 38.119737]]
+     },
+     {
+      "name": "Via Gianferrara",
+      "main": false,
+      "line": [[13.353855, 38.115203], [13.354656, 38.11623], [13.355051, 38.116429], [13.355215, 38.116428]]
+     },
+     {
+      "name": "Via Gioiamia",
+      "main": false,
+      "line": [[13.355406, 38.116498], [13.355215, 38.116428], [13.354291, 38.115308]]
+     },
+     {
+      "name": "Via Giovanni Grasso",
+      "main": false,
+      "line": [[13.359793, 38.109867], [13.362222, 38.110849]]
+     },
+     {
+      "name": "Via Giuliano Majali",
+      "main": false,
+      "line": [[13.361563, 38.109619], [13.359603, 38.109202]]
+     },
+     {
+      "name": "Via Giuseppe Garibaldi",
+      "main": false,
+      "line": [[13.367684, 38.112192], [13.366609, 38.114012]]
+     },
+     {
+      "name": "Via Giuseppe Patania",
+      "main": false,
+      "line": [[13.360334, 38.120357], [13.360152, 38.119484], [13.36015, 38.119256], [13.360326, 38.118515]]
+     },
+     {
+      "name": "Via Gorizia",
+      "main": false,
+      "line": [[13.367448, 38.112558], [13.365809, 38.112068]]
+     },
+     {
+      "name": "Via Judica",
+      "main": false,
+      "line": [[13.35745, 38.117074], [13.35585, 38.116675], [13.355406, 38.116498]]
+     },
+     {
+      "name": "Via Lampionelli",
+      "main": false,
+      "line": [[13.36442, 38.112819], [13.364044, 38.113715], [13.364171, 38.11446]]
+     },
+     {
+      "name": "Via Luigi Siciliano Villanueva",
+      "main": false,
+      "line": [[13.359077, 38.110595], [13.358989, 38.110672], [13.356801, 38.109704]]
+     },
+     {
+      "name": "Via Lungarini",
+      "main": false,
+      "line": [[13.366427, 38.115812], [13.367231, 38.115714], [13.367415, 38.115768], [13.36895, 38.116803]]
+     },
+     {
+      "name": "Via Maestri d'Acqua",
+      "main": false,
+      "line": [[13.367101, 38.112454], [13.366346, 38.113856]]
+     },
+     {
+      "name": "Via Magione",
+      "main": false,
+      "line": [[13.369538, 38.113586], [13.368404, 38.113068], [13.368217, 38.113105], [13.36733, 38.112774]]
+     },
+     {
+      "name": "Via Matteo Bonello",
+      "main": true,
+      "line": [[13.355951, 38.113447], [13.353143, 38.116594]]
+     },
+     {
+      "name": "Via Merlo",
+      "main": true,
+      "line": [[13.368297, 38.116728], [13.366556, 38.116409]]
+     },
+     {
+      "name": "Via Milano",
+      "main": false,
+      "line": [[13.366069, 38.111553], [13.367684, 38.112192]]
+     },
+     {
+      "name": "Via Montesanto",
+      "main": false,
+      "line": [[13.36537, 38.112954], [13.365491, 38.112977], [13.366067, 38.112779], [13.366976, 38.112546], [13.367048, 38.112438]]
+     },
+     {
+      "name": "Via Montevergini",
+      "main": false,
+      "line": [[13.359065, 38.1147], [13.358068, 38.115877], [13.357969, 38.116158]]
+     },
+     {
+      "name": "Via Nicolò Cervello",
+      "main": false,
+      "line": [[13.374292, 38.114286], [13.373297, 38.115658]]
+     },
+     {
+      "name": "Via Orologio",
+      "main": false,
+      "line": [[13.358628, 38.120073], [13.360216, 38.120607]]
+     },
+     {
+      "name": "Via Parrocchia dei Tartari",
+      "main": false,
+      "line": [[13.365707, 38.111421], [13.36457, 38.11286]]
+     },
+     {
+      "name": "Via Pietro Novelli",
+      "main": true,
+      "line": [[13.35678, 38.112743], [13.356233, 38.113559]]
+     },
+     {
+      "name": "Via Ponticello",
+      "main": false,
+      "line": [[13.36123, 38.113382], [13.361541, 38.113763], [13.361823, 38.113887], [13.362156, 38.113962], [13.362428, 38.11419]]
+     },
+     {
+      "name": "Via Porta di Castro",
+      "main": true,
+      "line": [[13.360078, 38.11237], [13.358344, 38.111717], [13.35406, 38.110256]]
+     },
+     {
+      "name": "Via Rosselli",
+      "main": false,
+      "line": [[13.360088, 38.10952], [13.361639, 38.109923]]
+     },
+     {
+      "name": "Via San Basilio",
+      "main": false,
+      "line": [[13.360198, 38.119162], [13.361442, 38.118717], [13.361831, 38.118481]]
+     },
+     {
+      "name": "Via San Giovanni di Cristina",
+      "main": false,
+      "line": [[13.356997, 38.110297], [13.357729, 38.109098]]
+     },
+     {
+      "name": "Via San Gregorio",
+      "main": false,
+      "line": [[13.356643, 38.118627], [13.355151, 38.118595], [13.35447, 38.118742], [13.354069, 38.118622]]
+     },
+     {
+      "name": "Via San Nicolò All'Albergheria",
+      "main": false,
+      "line": [[13.359521, 38.112138], [13.359804, 38.111459], [13.360214, 38.110927]]
+     },
+     {
+      "name": "Via Sant'Agostino",
+      "main": true,
+      "line": [[13.359708, 38.118394], [13.358976, 38.118186], [13.356971, 38.117735], [13.355934, 38.117827], [13.355271, 38.117796], [13.354727, 38.117665]]
+     },
+     {
+      "name": "Via Santissimo Salvatore",
+      "main": false,
+      "line": [[13.358337, 38.113264], [13.358883, 38.113488], [13.358848, 38.114054], [13.359042, 38.114256], [13.358793, 38.11459]]
+     },
+     {
+      "name": "Via Schiavuzzo",
+      "main": false,
+      "line": [[13.368284, 38.115055], [13.366609, 38.114012]]
+     },
+     {
+      "name": "Via Scopari",
+      "main": false,
+      "line": [[13.371803, 38.117677], [13.370652, 38.117201], [13.370034, 38.116995]]
+     },
+     {
+      "name": "Via Squarcialupo",
+      "main": false,
+      "line": [[13.364063, 38.120357], [13.363978, 38.120877], [13.364087, 38.121823]]
+     },
+     {
+      "name": "Via Tavola Tonda",
+      "main": false,
+      "line": [[13.36435, 38.119384], [13.365621, 38.119889], [13.365841, 38.120185]]
+     },
+     {
+      "name": "Via Teatro Garibaldi",
+      "main": false,
+      "line": [[13.369448, 38.113542], [13.368477, 38.114339], [13.36869, 38.114607]]
+     },
+     {
+      "name": "Via Torino",
+      "main": false,
+      "line": [[13.366069, 38.111553], [13.364544, 38.110914]]
+     },
+     {
+      "name": "Via Torremuzza",
+      "main": false,
+      "line": [[13.373019, 38.11601], [13.37217, 38.11719]]
+     },
+     {
+      "name": "Via Trapezzato",
+      "main": false,
+      "line": [[13.361569, 38.110088], [13.359982, 38.109649]]
+     },
+     {
+      "name": "Via Trieste",
+      "main": false,
+      "line": [[13.366243, 38.111205], [13.364708, 38.110661]]
+     },
+     {
+      "name": "Via Ugo Antonio Amico",
+      "main": false,
+      "line": [[13.359241, 38.11912], [13.358535, 38.118851], [13.35716, 38.118515]]
+     },
+     {
+      "name": "Via Valverde",
+      "main": false,
+      "line": [[13.361804, 38.120174], [13.363231, 38.120662], [13.363705, 38.120802], [13.363989, 38.12082]]
+     },
+     {
+      "name": "Via Vittorio Emanuele",
+      "main": true,
+      "line": [[13.353975, 38.112656], [13.369378, 38.118899]]
+     },
+     {
+      "name": "Via Vittorio Emanuele",
+      "main": true,
+      "line": [[13.367653, 38.118245], [13.367373, 38.118112], [13.367684, 38.118179]]
+     },
+     {
+      "name": "Via dei Barilai",
+      "main": false,
+      "line": [[13.364937, 38.12243], [13.365161, 38.122316], [13.365749, 38.121341], [13.366037, 38.120977]]
+     },
+     {
+      "name": "Via dei Biscottari",
+      "main": false,
+      "line": [[13.357396, 38.11235], [13.358554, 38.112529], [13.359604, 38.112925]]
+     },
+     {
+      "name": "Via del Bastione",
+      "main": false,
+      "line": [[13.35536, 38.111761], [13.355381, 38.111629], [13.355026, 38.111357], [13.3545, 38.110796], [13.353953, 38.110394]]
+     },
+     {
+      "name": "Via del Bosco",
+      "main": false,
+      "line": [[13.363507, 38.112519], [13.3627, 38.112209], [13.361614, 38.111679]]
+     },
+     {
+      "name": "Via del Celso",
+      "main": true,
+      "line": [[13.360694, 38.116862], [13.360238, 38.116684], [13.359833, 38.116463], [13.359227, 38.116267], [13.358342, 38.116177], [13.357364, 38.116153], [13.356365, 38.115708]]
+     },
+     {
+      "name": "Via della Cala",
+      "main": false,
+      "line": [[13.366432, 38.12026], [13.366603, 38.119502], [13.366705, 38.119288], [13.367105, 38.118868], [13.367545, 38.118683], [13.368032, 38.118673], [13.368579, 38.118875], [13.369405, 38.119454], [13.369903, 38.119672]]
+     },
+     {
+      "name": "Via della Cala",
+      "main": false,
+      "line": [[13.369488, 38.119614], [13.368605, 38.119007], [13.368133, 38.118803], [13.367817, 38.118758], [13.367491, 38.118805], [13.367154, 38.118967], [13.366826, 38.119309], [13.366692, 38.119618], [13.366574, 38.1203]]
+     },
+     {
+      "name": "Via della Vetriera",
+      "main": false,
+      "line": [[13.370967, 38.114448], [13.369624, 38.116204]]
+     },
+     {
+      "name": "Via delle Pergole",
+      "main": false,
+      "line": [[13.364334, 38.11124], [13.362976, 38.110718], [13.361569, 38.110088]]
+     },
+     {
+      "name": "Via delle Sedie Volanti",
+      "main": false,
+      "line": [[13.357356, 38.117546], [13.356731, 38.117417], [13.355575, 38.116814]]
+     },
+     {
+      "name": "Via dello Spasimo",
+      "main": false,
+      "line": [[13.371707, 38.114985], [13.371258, 38.114559], [13.371074, 38.114438], [13.370967, 38.114448], [13.370427, 38.114115]]
+     }
+    ],
+    "harbour": {
+     "quay": [[13.3664, 38.1214], [13.364, 38.1209], [13.3626, 38.1203], [13.364, 38.1195], [13.3678, 38.1192]],
+     "piers": [
+      [[13.3655, 38.1195], [13.3655, 38.12]],
+      [[13.364, 38.121], [13.3641, 38.1205]]
+     ],
+     "anchorage": [[13.3645, 38.1202], [13.3668, 38.1202], [13.37, 38.1215]]
     }
-   ],
-   "replaces": [
-    "cathedral",
-    "palace"
-   ],
-   "buildingsSource": "The cathedral (1185, Walter Ophamil; Gothic porch of 1430 on its south side), its west front toward the archbishop's palace across the arches of Via Matteo Bonello (en.wikipedia, Palermo Cathedral), and the Norman kings' palace on the town's high ground by Porta Nuova, its Torre Pisana, the viceroys' seat (en.wikipedia, Palazzo dei Normanni); places, axes and lengths from OpenStreetMap (ODbL), the cathedral's footprint 108 by 47 m.",
-   "walledAcross": 1500,
-   "walledAcrossSource": "the walls' width (metres) as they stood in 1490, approximately, from the modern plan of the old town: Palermo's from the Cala to Porta Nuova along the Cassaro (some 1.4 km, the circuit with the Kalsa some 1.5 km across); Trapani's peninsula from the Torre di Ligny to the Porta Oscura (some 0.9 km); Messina's along its harbour (some 1.3 km); Taranto's island (some 0.8 km); Brindisi's between its two harbour arms (some 1 km); Bari's on its peninsula (some 0.7 km); Syracuse's Ortigia (some 0.9 km). Their counties' people (the town's with its countryside's) would draw them three to five times larger."
+   }
   },
   {
    "town": "Trapani",
    "at": [12.51, 38.02],
    "plan": "roman",
    "walledAcross": 800,
-   "walledAcrossSource": "the walls' width (metres) as they stood in 1490, approximately, from the modern plan of the old town: Palermo's from the Cala to Porta Nuova along the Cassaro (some 1.4 km, the circuit with the Kalsa some 1.5 km across); Trapani's peninsula from the Torre di Ligny to the Porta Oscura (some 0.9 km); Messina's along its harbour (some 1.3 km); Taranto's island (some 0.8 km); Brindisi's between its two harbour arms (some 1 km); Bari's on its peninsula (some 0.7 km); Syracuse's Ortigia (some 0.9 km). Their counties' people (the town's with its countryside's) would draw them three to five times larger."
+   "walledAcrossSource": "the walls' width (metres) as they stood in 1490, approximately, from the modern plan of the old town: Trapani's peninsula from the Torre di Ligny to the Porta Oscura (some 0.9 km); Messina's along its harbour (some 1.3 km); Taranto's island (some 0.8 km); Brindisi's between its two harbour arms (some 1 km); Bari's on its peninsula (some 0.7 km); Syracuse's Ortigia (some 0.9 km). Their counties' people (the town's with its countryside's) would draw them three to five times larger."
   },
   {
    "town": "Messina",
    "at": [15.55, 38.19],
    "plan": "roman",
    "walledAcross": 1100,
-   "walledAcrossSource": "the walls' width (metres) as they stood in 1490, approximately, from the modern plan of the old town: Palermo's from the Cala to Porta Nuova along the Cassaro (some 1.4 km, the circuit with the Kalsa some 1.5 km across); Trapani's peninsula from the Torre di Ligny to the Porta Oscura (some 0.9 km); Messina's along its harbour (some 1.3 km); Taranto's island (some 0.8 km); Brindisi's between its two harbour arms (some 1 km); Bari's on its peninsula (some 0.7 km); Syracuse's Ortigia (some 0.9 km). Their counties' people (the town's with its countryside's) would draw them three to five times larger."
+   "walledAcrossSource": "the walls' width (metres) as they stood in 1490, approximately, from the modern plan of the old town: Trapani's peninsula from the Torre di Ligny to the Porta Oscura (some 0.9 km); Messina's along its harbour (some 1.3 km); Taranto's island (some 0.8 km); Brindisi's between its two harbour arms (some 1 km); Bari's on its peninsula (some 0.7 km); Syracuse's Ortigia (some 0.9 km). Their counties' people (the town's with its countryside's) would draw them three to five times larger."
   },
   {
    "town": "Taranto",
    "at": [17.24, 40.47],
    "plan": "roman",
    "walledAcross": 700,
-   "walledAcrossSource": "the walls' width (metres) as they stood in 1490, approximately, from the modern plan of the old town: Palermo's from the Cala to Porta Nuova along the Cassaro (some 1.4 km, the circuit with the Kalsa some 1.5 km across); Trapani's peninsula from the Torre di Ligny to the Porta Oscura (some 0.9 km); Messina's along its harbour (some 1.3 km); Taranto's island (some 0.8 km); Brindisi's between its two harbour arms (some 1 km); Bari's on its peninsula (some 0.7 km); Syracuse's Ortigia (some 0.9 km). Their counties' people (the town's with its countryside's) would draw them three to five times larger."
+   "walledAcrossSource": "the walls' width (metres) as they stood in 1490, approximately, from the modern plan of the old town: Trapani's peninsula from the Torre di Ligny to the Porta Oscura (some 0.9 km); Messina's along its harbour (some 1.3 km); Taranto's island (some 0.8 km); Brindisi's between its two harbour arms (some 1 km); Bari's on its peninsula (some 0.7 km); Syracuse's Ortigia (some 0.9 km). Their counties' people (the town's with its countryside's) would draw them three to five times larger."
   },
   {
    "town": "Brindisi",
    "at": [17.94, 40.64],
    "plan": "roman",
    "walledAcross": 900,
-   "walledAcrossSource": "the walls' width (metres) as they stood in 1490, approximately, from the modern plan of the old town: Palermo's from the Cala to Porta Nuova along the Cassaro (some 1.4 km, the circuit with the Kalsa some 1.5 km across); Trapani's peninsula from the Torre di Ligny to the Porta Oscura (some 0.9 km); Messina's along its harbour (some 1.3 km); Taranto's island (some 0.8 km); Brindisi's between its two harbour arms (some 1 km); Bari's on its peninsula (some 0.7 km); Syracuse's Ortigia (some 0.9 km). Their counties' people (the town's with its countryside's) would draw them three to five times larger."
+   "walledAcrossSource": "the walls' width (metres) as they stood in 1490, approximately, from the modern plan of the old town: Trapani's peninsula from the Torre di Ligny to the Porta Oscura (some 0.9 km); Messina's along its harbour (some 1.3 km); Taranto's island (some 0.8 km); Brindisi's between its two harbour arms (some 1 km); Bari's on its peninsula (some 0.7 km); Syracuse's Ortigia (some 0.9 km). Their counties' people (the town's with its countryside's) would draw them three to five times larger."
   },
   {
    "town": "Bari",
    "at": [16.87, 41.12],
    "plan": "roman",
    "walledAcross": 700,
-   "walledAcrossSource": "the walls' width (metres) as they stood in 1490, approximately, from the modern plan of the old town: Palermo's from the Cala to Porta Nuova along the Cassaro (some 1.4 km, the circuit with the Kalsa some 1.5 km across); Trapani's peninsula from the Torre di Ligny to the Porta Oscura (some 0.9 km); Messina's along its harbour (some 1.3 km); Taranto's island (some 0.8 km); Brindisi's between its two harbour arms (some 1 km); Bari's on its peninsula (some 0.7 km); Syracuse's Ortigia (some 0.9 km). Their counties' people (the town's with its countryside's) would draw them three to five times larger."
+   "walledAcrossSource": "the walls' width (metres) as they stood in 1490, approximately, from the modern plan of the old town: Trapani's peninsula from the Torre di Ligny to the Porta Oscura (some 0.9 km); Messina's along its harbour (some 1.3 km); Taranto's island (some 0.8 km); Brindisi's between its two harbour arms (some 1 km); Bari's on its peninsula (some 0.7 km); Syracuse's Ortigia (some 0.9 km). Their counties' people (the town's with its countryside's) would draw them three to five times larger."
   },
   {
    "town": "Syracuse",
    "at": [15.29, 37.07],
    "plan": "roman",
    "walledAcross": 800,
-   "walledAcrossSource": "the walls' width (metres) as they stood in 1490, approximately, from the modern plan of the old town: Palermo's from the Cala to Porta Nuova along the Cassaro (some 1.4 km, the circuit with the Kalsa some 1.5 km across); Trapani's peninsula from the Torre di Ligny to the Porta Oscura (some 0.9 km); Messina's along its harbour (some 1.3 km); Taranto's island (some 0.8 km); Brindisi's between its two harbour arms (some 1 km); Bari's on its peninsula (some 0.7 km); Syracuse's Ortigia (some 0.9 km). Their counties' people (the town's with its countryside's) would draw them three to five times larger."
+   "walledAcrossSource": "the walls' width (metres) as they stood in 1490, approximately, from the modern plan of the old town: Trapani's peninsula from the Torre di Ligny to the Porta Oscura (some 0.9 km); Messina's along its harbour (some 1.3 km); Taranto's island (some 0.8 km); Brindisi's between its two harbour arms (some 1 km); Bari's on its peninsula (some 0.7 km); Syracuse's Ortigia (some 0.9 km). Their counties' people (the town's with its countryside's) would draw them three to five times larger."
   }
  ]
 }

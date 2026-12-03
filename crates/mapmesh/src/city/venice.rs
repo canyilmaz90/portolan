@@ -42,7 +42,7 @@ const QUAYSIDE: f32 = 0.35;
 const SHIPS: f32 = 0.42;
 /// The Grand Canal's width, the rii's, the Canal Salso's.
 const GRAND: f32 = 0.11;
-const RIO: f32 = 0.045;
+const RIO: f32 = 0.024;
 const SALSO: f32 = 0.07;
 /// A block of houses between its streets, east-west and north-south.
 const BLOCK: (f32, f32) = (0.28, 0.24);
@@ -493,16 +493,19 @@ pub(super) fn venice(ground: &Ground, site: &Site) -> City {
             };
             let material = if matches!(role, Role::Garden | Role::Monastery) { GRASS } else { PAVED };
             soil.lay(piece, &[[1.0, 1.0]], ground_color, material);
-            // The quays, edged with Istrian stone where the block meets the water.
+            // The fondamenta, edged with Istrian stone, only where a block faces open water (the Riva, the Zattere,
+            // the Grand Canal's few): along the rii the houses rise straight from the water, as de' Barbari draws them.
             let c = middle(piece);
+            let mut quayed = false;
             for (k, wet) in water_sides(piece, isle, ground).into_iter().enumerate() {
-                if wet {
-                    let (a, b) = (piece[k], piece[(k + 1) % piece.len()]);
-                    let n = outward(a, b, c);
-                    soil.lay(&[a, b, sub(b, mul(n, 0.022)), sub(a, mul(n, 0.022))], &[[1.0, 0.0]], istrian, PAVED);
+                let (a, b) = (piece[k], piece[(k + 1) % piece.len()]);
+                let n = outward(a, b, c);
+                if wet && isle.wet(ground, add(lerp(a, b, 0.5), mul(n, 0.13))) {
+                    soil.lay(&[a, b, sub(b, mul(n, 0.014)), sub(a, mul(n, 0.014))], &[[1.0, 0.0]], istrian, PAVED);
+                    quayed = true;
                 }
             }
-            let inner = inset(piece, 0.022);
+            let inner = inset(piece, if quayed && *role != Role::Houses { 0.016 } else { 0.004 });
             match role {
                 Role::Houses => insula((&mut near, &mut far), &inner, tiles, &palace, &mut rng),
                 Role::Furnace => furnace(&mut standing, &inner, brick, tiles, &mut rng),
@@ -550,6 +553,9 @@ pub(super) fn venice(ground: &Ground, site: &Site) -> City {
         }
     }
 
+    // (St Mark's, the Doge's Palace, the Arsenale and the bridges: as much higher than the finer houses as they stood,
+    // P-60's joint pass.)
+    let grand_from = standing.mark();
     // St Mark's: the square paved in brick laid herringbone, the old procuracies' arcades along its north side, the
     // basilica at its head, the campanile at its corner, the Doge's Palace on the water beside the piazzetta, its two
     // columns at the water; the Molo's edge of Istrian stone.
@@ -612,6 +618,8 @@ pub(super) fn venice(ground: &Ground, site: &Site) -> City {
         }
     }
 
+    let civic = city.at((850.0, 930.0));
+    standing.shrink_by(grand_from, civic, (1.0, 0.55), true);
     // The Rialto: the wooden bridge of 1458 over the Grand Canal at its bend, its shops along it.
     {
         let want = city.at((744.0, 818.0));
@@ -632,13 +640,17 @@ pub(super) fn venice(ground: &Ground, site: &Site) -> City {
                 let over = turn(along);
                 let (from, to) = (sub(p, mul(over, wide * 0.5 + 0.02)), add(p, mul(over, wide * 0.5 + 0.02)));
                 if !isle.wet(ground, from) && !isle.wet(ground, to) && rng.chance(0.55) {
-                    bridge(&mut standing, from, to, false, istrian, tiles);
+                    // (Of timber, most of them in 1490, low over the rio.)
+                    let from_mark = standing.mark();
+                    bridge(&mut standing, from, to, false, rgb(0.47, 0.37, 0.26), tiles);
+                    standing.shrink_by(from_mark, lerp(from, to, 0.5), (1.0, 0.45), true);
                 }
                 a += rng.range(0.3, 0.55);
             }
         }
     }
 
+    let arsenal_from = standing.mark();
     // The Arsenale: its walls with their towers round the basin, its sheds about the water on every side, its water
     // gate between two towers at the canal from St Mark's, and its land gate (1460) beside it.
     {
@@ -715,6 +727,7 @@ pub(super) fn venice(ground: &Ground, site: &Site) -> City {
         }
     }
 
+    standing.shrink_by(arsenal_from, lerp(arsenale.0, arsenale.1, 0.5), (1.0, 0.5), true);
     // Ships: galleys moored along the Molo and the Riva, carracks at anchor in the basin of St Mark and the Giudecca
     // canal; boats on the canals; the ferries across to the mainland.
     {
@@ -1088,7 +1101,7 @@ fn insula(
         })
         .unwrap_or(0);
     // (Some blocks' rows run the other way, as the calli of a sestiere do from rio to rio.)
-    let k = if rng.chance(0.3) { (k + 1) % n } else { k };
+    let k = if rng.chance(0.5) { (k + 1) % n } else { k };
     let a = block[k];
     let u = unit(sub(block[(k + 1) % n], a));
     let v = if dot(turn(u), sub(center, a)) >= 0.0 { turn(u) } else { mul(turn(u), -1.0) };
@@ -1104,6 +1117,19 @@ fn insula(
     let calle = 0.011;
     let mut t = 0.0;
     let mut row = 0;
+    // The calli across each pair of rows, every few houses, never in line with the next pair's (de' Barbari's view
+    // draws no long straight lanes but the Mercerie): where they fall along the rows.
+    let crossings = |rng: &mut Rng| -> Vec<(f32, f32)> {
+        let mut at = s0 + rng.range(0.03, 0.12);
+        let mut out = Vec::new();
+        while at < s1 {
+            let wide = calle * rng.range(0.55, 0.9);
+            out.push((at, at + wide));
+            at += wide + rng.range(0.06, 0.15);
+        }
+        out
+    };
+    let mut across = crossings(rng);
     while t < t1 - 0.012 {
         let deep = FINE * rng.range(0.07, 0.095);
         // Back to back: this row faces the calle (or the quay) before it, the next the one after it.
@@ -1130,7 +1156,14 @@ fn insula(
                 add(a, add(mul(u, s + wide + lean), mul(v, back + rng.range(-0.002, 0.002)))),
                 add(a, add(mul(u, s + lean), mul(v, back))),
             ];
+            let from = s;
             s += wide;
+            if let Some(gap) = across.iter().find(|(g0, g1)| from < *g1 - 1e-4 && s > *g0) {
+                // A calle across: the house gives way to it.
+                s = gap.1.max(from + 1e-3);
+                flush(&mut run, far);
+                continue;
+            }
             if !fits(&quad) {
                 flush(&mut run, far);
                 continue;
@@ -1165,6 +1198,7 @@ fn insula(
         if row >= 2 && (row >= 3 || rng.chance(0.7)) {
             t += calle * rng.range(0.55, 1.2);
             row = 0;
+            across = crossings(rng);
         }
     }
 }

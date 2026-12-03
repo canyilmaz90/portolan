@@ -1740,7 +1740,8 @@ impl TownWork {
                     city.as_ref().map_or(0, |c| c.trees.len())
                 );
             }
-            if let Some(flat) = city.as_ref().and_then(|city| {
+            // (A town built up its hills as they lie, Genoa's amphitheatre, has no flat of its own.)
+            if let Some(flat) = city.as_ref().filter(|city| !city.terraced).and_then(|city| {
                 portolan_mapmesh::town_flat(&ground, city, k >= self.seat_count, k >= self.seat_count && walls == 0)
             }) {
                 self.flats.write().unwrap_or_else(|e| e.into_inner()).merge(&flat);

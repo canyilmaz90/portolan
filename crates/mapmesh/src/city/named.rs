@@ -81,6 +81,9 @@ pub(super) struct Building {
     /// 1453-71), the towers drawn in to flank it and a fifth on its back.
     #[serde(default)]
     pub arch: bool,
+    /// A castle on its hill (Sant'Elmo's, the Castelletto): it stands on the highest ground about its place.
+    #[serde(default)]
+    pub hill: bool,
 }
 
 /// Where a named building stands as drawn, and how big its metres are.
@@ -1012,6 +1015,21 @@ fn castle(out: &mut Geometry, soil: &mut Geometry, m: &Mason, b: &Building, s: &
         let arch = m.back(-a - 3.0, -a + 3.0, -0.6 * flank, 0.6 * flank);
         out.walls(middle(&arch), &arch, 0.0, m.y(1.25 * high), marble, STONE, (BAY, STOREY, 0.0), 0.8);
         out.top(middle(&arch), &arch, m.y(1.25 * high), shade(marble, 0.86), STONE);
+    }
+    // A castle of stone, not the Po plain's brick, is a mass, not a ring of curtains (the coordinator, of the
+    // Castelletto and Castel dell'Ovo drawn as frames): its ranges stand against its walls round a small court, as
+    // high as its curtains, under their roofs.
+    if !b.stuff.is_empty() {
+        let ring = 0.32 * b.long.min(b.wide);
+        let ranges = [
+            m.back(-a + 3.0, -a + ring, -c + 3.0, c - 3.0),
+            m.back(a - ring, a - 3.0, -c + 3.0, c - 3.0),
+            m.back(-a + ring, a - ring, -c + 3.0, -c + ring),
+            m.back(-a + ring, a - ring, c - ring, c - 3.0),
+        ];
+        for range in &ranges {
+            out.hall(range, m.y(0.92 * high), shade(stone, 0.97), STONE, m.y(4.0), s.tiles, false);
+        }
     }
     for p in corners {
         out.great_tower(p, radius, sides, angle, m.y(high * 1.5), stone, None);
