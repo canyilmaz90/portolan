@@ -16,7 +16,7 @@
       "pop": 17000,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -43,7 +43,7 @@
       "pop": 59300,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -70,7 +70,7 @@
       "pop": 73800,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -119,7 +119,7 @@
       "pop": 49000,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -154,7 +154,7 @@
       "pop": 34000,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -177,7 +177,7 @@
       "pop": 53600,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "port": [
         37.33,
         19.1

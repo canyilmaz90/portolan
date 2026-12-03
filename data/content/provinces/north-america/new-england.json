@@ -16,7 +16,7 @@
       "pop": 37700,
       "slots": 8,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "port": [
         -72.1,
         41.36
@@ -51,7 +51,7 @@
       "pop": 71000,
       "slots": 11,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "port": [
         -70.3,
         41.7
@@ -108,7 +108,7 @@
       "pop": 34400,
       "slots": 8,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "port": [
         -71.41,
         41.82
@@ -147,7 +147,7 @@
       "pop": 24000,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",

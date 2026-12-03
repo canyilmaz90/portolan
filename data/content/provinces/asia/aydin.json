@@ -16,7 +16,7 @@
       "pop": 18900,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "cotton",
@@ -39,7 +39,7 @@
       "pop": 25200,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "port": [
         27.26,
         37.86
@@ -82,7 +82,7 @@
       "pop": 22100,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -105,7 +105,7 @@
       "pop": 28400,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fruit",
@@ -128,7 +128,7 @@
       "pop": 22100,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "cotton",
@@ -163,7 +163,7 @@
       "pop": 15800,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "port": [
         26.77,
         38.32

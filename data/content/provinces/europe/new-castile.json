@@ -15,8 +15,8 @@
       ],
       "pop": 27300,
       "slots": 4,
-      "walls": 2,
-      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Alcala de Henares 8k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -47,7 +47,7 @@
       "pop": 38800,
       "slots": 6,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Muslim Walls of Madrid (Q3827251, built 855); Buringh 1500: Madrid 13k (CC0)",
+      "wallsSource": "Wikidata (CC0): Walls del Arrabal (Q25112787)",
       "resources": [
         {
           "id": "livestock",
@@ -85,8 +85,8 @@
       ],
       "pop": 14000,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Consuegra 5k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -105,7 +105,7 @@
       "pop": 45800,
       "slots": 5,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Walls of Talavera de la Reina (Q6032878, built 1000); Buringh 1500: Talavera 5k (CC0)",
+      "wallsSource": "Wikidata (CC0): Walls of Talavera de la Reina (Q6032878, built 1000)",
       "resources": [
         {
           "id": "grain",

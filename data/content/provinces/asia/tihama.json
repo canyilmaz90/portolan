@@ -16,7 +16,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Arabia): open desert or pastoral tribal district",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -30,7 +30,7 @@
       "pop": 3300,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Arabia): open desert or pastoral tribal district",
+      "wallsSource": "none found yet",
       "port": [
         42.7,
         15.7

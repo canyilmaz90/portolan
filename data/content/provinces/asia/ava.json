@@ -16,7 +16,7 @@
       "pop": 113000,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Southeast Asia): unwalled rural or highland district (Reid)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -61,7 +61,7 @@
       "pop": 24400,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (Southeast Asia): unwalled rural or highland district (Reid)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -84,7 +84,7 @@
       "pop": 55600,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Southeast Asia): unwalled rural or highland district (Reid)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -115,7 +115,7 @@
       "pop": 113000,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (Southeast Asia): unwalled rural or highland district (Reid)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -165,7 +165,7 @@
       "pop": 74800,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (Southeast Asia): unwalled rural or highland district (Reid)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "cotton",
@@ -196,7 +196,7 @@
       "pop": 99200,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Southeast Asia): unwalled rural or highland district (Reid)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",

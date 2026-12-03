@@ -81,8 +81,8 @@
       ],
       "pop": 17100,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (Venetian/Latin East): fortified Mediterranean maritime stronghold",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         25.72,
         35.19
@@ -112,8 +112,8 @@
       ],
       "pop": 10900,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (Venetian/Latin East): fortified Mediterranean maritime stronghold",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         24.485,
         35.37

@@ -16,7 +16,7 @@
       "pop": 20600,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -51,7 +51,7 @@
       "pop": 61900,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -90,7 +90,7 @@
       "pop": 61900,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "gold",
@@ -125,7 +125,7 @@
       "pop": 123700,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

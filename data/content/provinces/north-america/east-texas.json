@@ -15,8 +15,8 @@
       ],
       "pop": 71300,
       "slots": 8,
-      "walls": 1,
-      "wallsSource": "rule (Eastern Woodlands): palisaded Iroquoian or Mississippian village (Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",

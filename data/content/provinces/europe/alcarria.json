@@ -15,8 +15,8 @@
       ],
       "pop": 25400,
       "slots": 4,
-      "walls": 2,
-      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Cuenca 13k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -38,8 +38,8 @@
       ],
       "pop": 52100,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Guadalajara 4k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -65,8 +65,8 @@
       ],
       "pop": 25400,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Huete 5k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -89,7 +89,7 @@
       "pop": 11400,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (France/Iberia): rural or mountain district without a walled seat",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -111,8 +111,8 @@
       ],
       "pop": 13300,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Requena 4k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",
@@ -134,8 +134,8 @@
       ],
       "pop": 17800,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: San Clemente 3k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

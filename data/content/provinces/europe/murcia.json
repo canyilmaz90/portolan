@@ -15,8 +15,8 @@
       ],
       "pop": 28000,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Albacete 2k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -38,8 +38,8 @@
       ],
       "pop": 20300,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Alcaraz 4k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -69,8 +69,8 @@
       ],
       "pop": 25400,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Hellin 4k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -96,8 +96,8 @@
       ],
       "pop": 13300,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Jumilla 2k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",
@@ -119,8 +119,8 @@
       ],
       "pop": 57200,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Lorca 7k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         -1.31,
         37.6
@@ -158,8 +158,8 @@
       ],
       "pop": 110600,
       "slots": 7,
-      "walls": 2,
-      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Murcia 10k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         -0.99,
         37.6
@@ -209,8 +209,8 @@
       ],
       "pop": 20300,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Villena 3k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",

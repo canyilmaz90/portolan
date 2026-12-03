@@ -16,7 +16,7 @@
       "pop": 11000,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "port": [
         23.88,
         40.39
@@ -59,7 +59,7 @@
       "pop": 21900,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",
@@ -125,7 +125,7 @@
       "pop": 7900,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -160,7 +160,7 @@
       "pop": 28700,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -199,7 +199,7 @@
       "pop": 18200,
       "slots": 4,
       "walls": 2,
-      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Acropolis of Serres: Byzantine-Serbian-Ottoman stone citadel and Koulas tower; Buringh 1500: Serrai 15k (CC0)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Acropolis of Serres: Byzantine-Serbian-Ottoman stone citadel and Koulas tower",
       "resources": [
         {
           "id": "grain",

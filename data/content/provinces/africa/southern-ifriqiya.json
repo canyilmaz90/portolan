@@ -102,7 +102,7 @@
       "pop": 89200,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (Maghreb): open Saharan, steppe, mountain or rural tribal district without a walled medina",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -124,8 +124,8 @@
       ],
       "pop": 94400,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (Maghreb): walled medina or coastal port (Bennison; Raymond)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         10.86,
         33.88
@@ -156,7 +156,7 @@
       "pop": 16000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Maghreb): open Saharan, steppe, mountain or rural tribal district without a walled medina",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",

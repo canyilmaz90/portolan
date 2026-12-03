@@ -16,7 +16,7 @@
       "pop": 40800,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (Maritime Southeast Asia): open coastal or island settlement (Reid)",
+      "wallsSource": "none found yet",
       "port": [
         95.32,
         5.55
@@ -47,7 +47,7 @@
       "pop": 13600,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Maritime Southeast Asia): open coastal or island settlement (Reid)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -70,7 +70,7 @@
       "pop": 18700,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (Maritime Southeast Asia): open coastal or island settlement (Reid)",
+      "wallsSource": "none found yet",
       "port": [
         96.13,
         4.14

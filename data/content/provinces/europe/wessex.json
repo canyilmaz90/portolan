@@ -15,8 +15,8 @@
       ],
       "pop": 77300,
       "slots": 8,
-      "walls": 1,
-      "wallsSource": "rule (Britain): chartered royal borough with town walls (Creighton & Higham); Buringh 1500: Reading 4k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -62,8 +62,8 @@
       ],
       "pop": 93200,
       "slots": 10,
-      "walls": 1,
-      "wallsSource": "rule (Britain): chartered royal borough with town walls (Creighton & Higham)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         -2.11,
         50.69
@@ -118,7 +118,7 @@
       "pop": 85600,
       "slots": 10,
       "walls": 1,
-      "wallsSource": "rule (Britain): chartered royal borough with town walls (Creighton & Higham); Buringh 1500: Winchester 3k (CC0)",
+      "wallsSource": "Wikidata (CC0): Kingsgate (Q6413221)",
       "port": [
         -1.4,
         50.9
@@ -183,7 +183,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Britain): unwalled market town under royal peace (Creighton & Higham)",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -196,8 +196,8 @@
       ],
       "pop": 80600,
       "slots": 9,
-      "walls": 1,
-      "wallsSource": "rule (Britain): chartered royal borough with town walls (Creighton & Higham); Buringh 1500: Salisbury 8k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wool",

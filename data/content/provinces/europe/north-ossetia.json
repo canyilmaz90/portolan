@@ -16,7 +16,7 @@
       "pop": 40100,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (nomad/steppe): pastoral nomadic or steppe lands without walled towns",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "horses",
@@ -51,7 +51,7 @@
       "pop": 41900,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (nomad/steppe): pastoral nomadic or steppe lands without walled towns",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",

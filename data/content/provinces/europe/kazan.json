@@ -16,7 +16,7 @@
       "pop": 28700,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (nomad/steppe): pastoral nomadic or steppe lands without walled towns",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -39,7 +39,7 @@
       "pop": 167600,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (nomad/steppe): pastoral nomadic or steppe lands without walled towns",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -78,7 +78,7 @@
       "pop": 184400,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (nomad/steppe): pastoral nomadic or steppe lands without walled towns",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -121,7 +121,7 @@
       "pop": 35900,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (nomad/steppe): pastoral nomadic or steppe lands without walled towns",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -144,7 +144,7 @@
       "pop": 35900,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (nomad/steppe): pastoral nomadic or steppe lands without walled towns",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -198,7 +198,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (nomad/steppe): pastoral nomadic or steppe lands without walled towns",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -212,7 +212,7 @@
       "pop": 14400,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (nomad/steppe): pastoral nomadic or steppe lands without walled towns",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -235,7 +235,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (nomad/steppe): pastoral nomadic or steppe lands without walled towns",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -249,7 +249,7 @@
       "pop": 93300,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (nomad/steppe): pastoral nomadic or steppe lands without walled towns",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -280,7 +280,7 @@
       "pop": 36700,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (nomad/steppe): pastoral nomadic or steppe lands without walled towns",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -307,7 +307,7 @@
       "pop": 45300,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (nomad/steppe): pastoral nomadic or steppe lands without walled towns",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

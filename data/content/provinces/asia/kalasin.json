@@ -16,7 +16,7 @@
       "pop": 40000,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (Southeast Asia): unwalled rural or highland district (Reid)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -39,7 +39,7 @@
       "pop": 60900,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (Southeast Asia): unwalled rural or highland district (Reid)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -66,7 +66,7 @@
       "pop": 66100,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (Southeast Asia): unwalled rural or highland district (Reid)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -92,8 +92,8 @@
       ],
       "pop": 99200,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (Southeast Asia): earthen-rampart and moated regional muang (Reid)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -128,7 +128,7 @@
       "pop": 87000,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (Southeast Asia): unwalled rural or highland district (Reid)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -151,7 +151,7 @@
       "pop": 57400,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (Southeast Asia): unwalled rural or highland district (Reid)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",

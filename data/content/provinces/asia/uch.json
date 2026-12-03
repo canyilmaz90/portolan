@@ -15,8 +15,8 @@
       ],
       "pop": 616000,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "rule (India): fortified sultanate or kingdom capital (Nossov)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

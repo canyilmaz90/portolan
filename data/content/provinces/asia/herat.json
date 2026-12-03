@@ -16,7 +16,7 @@
       "pop": 42700,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fruit",
@@ -63,7 +63,7 @@
       "pop": 33600,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -110,7 +110,7 @@
       "pop": 30100,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -157,7 +157,7 @@
       "pop": 18900,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -241,7 +241,7 @@
       "pop": 10500,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -264,7 +264,7 @@
       "pop": 14000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

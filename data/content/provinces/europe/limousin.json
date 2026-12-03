@@ -15,8 +15,8 @@
       ],
       "pop": 142400,
       "slots": 8,
-      "walls": 2,
-      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Brive 2k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -46,8 +46,8 @@
       ],
       "pop": 124800,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Limoges 3k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -82,7 +82,7 @@
       "pop": 25200,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (France/Iberia): rural or mountain district without a walled seat",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -105,7 +105,7 @@
       "pop": 20800,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (France/Iberia): rural or mountain district without a walled seat",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",

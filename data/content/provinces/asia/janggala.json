@@ -16,7 +16,7 @@
       "pop": 203700,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (Maritime Southeast Asia): open coastal or island settlement (Reid)",
+      "wallsSource": "none found yet",
       "port": [
         112.91,
         -7.65
@@ -47,7 +47,7 @@
       "pop": 220700,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (Maritime Southeast Asia): open coastal or island settlement (Reid)",
+      "wallsSource": "none found yet",
       "port": [
         112.75,
         -7.25
@@ -78,7 +78,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Maritime Southeast Asia): open coastal or island settlement (Reid)",
+      "wallsSource": "none found yet",
       "resources": []
     }
   ]

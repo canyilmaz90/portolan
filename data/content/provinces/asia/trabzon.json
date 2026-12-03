@@ -16,7 +16,7 @@
       "pop": 19600,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "silver",
@@ -70,7 +70,7 @@
       "pop": 6600,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -144,7 +144,7 @@
       "pop": 13900,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "port": [
         40.12,
         40.91
@@ -187,7 +187,7 @@
       "pop": 17700,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "port": [
         38.81,
         41.005
@@ -269,7 +269,7 @@
       "pop": 7900,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "port": [
         39.28,
         41.05

@@ -16,7 +16,7 @@
       "pop": 41300,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (Sub-Saharan Africa): unwalled towns, pastoral lands or mobile royal camps in 1490 (Connah)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -42,8 +42,8 @@
       ],
       "pop": 115000,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (Sub-Saharan Africa): West African mudbrick or tata-walled regional seat (Connah)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -86,7 +86,7 @@
       "pop": 44900,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (Sub-Saharan Africa): unwalled towns, pastoral lands or mobile royal camps in 1490 (Connah)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",

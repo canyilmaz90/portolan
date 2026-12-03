@@ -16,7 +16,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (France/Iberia): rural or mountain district without a walled seat",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -29,8 +29,8 @@
       ],
       "pop": 39400,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Loja 4k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -87,8 +87,8 @@
       ],
       "pop": 108700,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Ronda 7k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         -4.89,
         36.51
@@ -122,8 +122,8 @@
       ],
       "pop": 2000,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Olvera 2k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": []
     }
   ]

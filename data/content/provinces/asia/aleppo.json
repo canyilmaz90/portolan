@@ -72,8 +72,8 @@
       ],
       "pop": 132500,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (Egypt/Levant): walled Mamluk town or port",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "olive-oil",
@@ -115,8 +115,8 @@
       ],
       "pop": 66200,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (Egypt/Levant): walled Mamluk town or port",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -138,8 +138,8 @@
       ],
       "pop": 69500,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (Egypt/Levant): walled Mamluk town or port",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -185,8 +185,8 @@
       ],
       "pop": 26100,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (Egypt/Levant): walled Mamluk town or port",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

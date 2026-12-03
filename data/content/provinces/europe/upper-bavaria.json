@@ -16,7 +16,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -30,7 +30,7 @@
       "pop": 113800,
       "slots": 4,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Ziegeltor (Q116046988, built 1433) (+5 nearby)",
+      "wallsSource": "Wikidata (CC0): Freising Fortifications (Q15848800, built 1000)",
       "resources": [
         {
           "id": "grain",
@@ -53,7 +53,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -67,7 +67,7 @@
       "pop": 25900,
       "slots": 3,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Vorderes Schwabinger Tor (Q2533736, built 1200) (+2 nearby); Buringh 1500: Muenchen 13k (CC0)",
+      "wallsSource": "Wikidata (CC0): Isartor (Q260660, built 1337)",
       "resources": [
         {
           "id": "salt",
@@ -90,7 +90,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -126,8 +126,8 @@
       ],
       "pop": 74700,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -154,7 +154,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
+      "wallsSource": "none found yet",
       "resources": []
     }
   ]

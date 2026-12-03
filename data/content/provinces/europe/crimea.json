@@ -16,7 +16,7 @@
       "pop": 2400,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (nomad/steppe): pastoral nomadic or steppe lands without walled towns",
+      "wallsSource": "none found yet",
       "port": [
         34.81,
         46.17
@@ -43,7 +43,7 @@
       "pop": 7300,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (nomad/steppe): pastoral nomadic or steppe lands without walled towns",
+      "wallsSource": "none found yet",
       "port": [
         32.91,
         46.12
@@ -78,7 +78,7 @@
       "pop": 9100,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (nomad/steppe): pastoral nomadic or steppe lands without walled towns",
+      "wallsSource": "none found yet",
       "port": [
         36.79,
         46.75
@@ -113,7 +113,7 @@
       "pop": 30500,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (nomad/steppe): pastoral nomadic or steppe lands without walled towns",
+      "wallsSource": "none found yet",
       "port": [
         32.7,
         45.5
@@ -148,7 +148,7 @@
       "pop": 14600,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (nomad/steppe): pastoral nomadic or steppe lands without walled towns",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -171,7 +171,7 @@
       "pop": 9100,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (nomad/steppe): pastoral nomadic or steppe lands without walled towns",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",

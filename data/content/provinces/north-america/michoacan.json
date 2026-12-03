@@ -16,7 +16,7 @@
       "pop": 27600,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (Americas): unwalled Mesoamerican, Andean or indigenous settlement in 1490 (Hassig; D'Altroy)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "maize",
@@ -43,7 +43,7 @@
       "pop": 82600,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Americas): unwalled Mesoamerican, Andean or indigenous settlement in 1490 (Hassig; D'Altroy)",
+      "wallsSource": "none found yet",
       "port": [
         -102.2,
         17.96
@@ -86,7 +86,7 @@
       "pop": 355700,
       "slots": 10,
       "walls": 0,
-      "wallsSource": "rule (Americas): unwalled Mesoamerican, Andean or indigenous settlement in 1490 (Hassig; D'Altroy)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "maize",
@@ -145,7 +145,7 @@
       "pop": 103300,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (Americas): unwalled Mesoamerican, Andean or indigenous settlement in 1490 (Hassig; D'Altroy)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "salt",
@@ -176,7 +176,7 @@
       "pop": 126200,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (Americas): unwalled Mesoamerican, Andean or indigenous settlement in 1490 (Hassig; D'Altroy)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "cotton",

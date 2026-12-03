@@ -15,8 +15,8 @@
       ],
       "pop": 125900,
       "slots": 7,
-      "walls": 2,
-      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Albi 8k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "dyes",
@@ -42,8 +42,8 @@
       ],
       "pop": 49300,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Castres 5k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wool",
@@ -69,8 +69,8 @@
       ],
       "pop": 34000,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -93,7 +93,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (France/Iberia): rural or mountain district without a walled seat",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -106,8 +106,8 @@
       ],
       "pop": 267200,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Toulouse 30k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "dyes",

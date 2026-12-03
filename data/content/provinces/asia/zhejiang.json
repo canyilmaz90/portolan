@@ -15,8 +15,8 @@
       ],
       "pop": 2002000,
       "slots": 10,
-      "walls": 2,
-      "wallsSource": "rule (Ming China): Ming brick-walled prefectural or provincial seat (Sen-dou Chang; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -142,8 +142,8 @@
       ],
       "pop": 457000,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (Ming China): Ming walled county seat / xiancheng (Sen-dou Chang; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -177,8 +177,8 @@
       ],
       "pop": 1240400,
       "slots": 10,
-      "walls": 2,
-      "wallsSource": "rule (Ming China): Ming brick-walled prefectural or provincial seat (Sen-dou Chang; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         121.35,
         30.28
@@ -238,8 +238,8 @@
       ],
       "pop": 1088100,
       "slots": 9,
-      "walls": 2,
-      "wallsSource": "rule (Ming China): Ming brick-walled prefectural or provincial seat (Sen-dou Chang; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -281,8 +281,8 @@
       ],
       "pop": 826800,
       "slots": 8,
-      "walls": 2,
-      "wallsSource": "rule (Ming China): Ming brick-walled prefectural or provincial seat (Sen-dou Chang; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         121.26,
         28.65
@@ -336,8 +336,8 @@
       ],
       "pop": 805100,
       "slots": 8,
-      "walls": 2,
-      "wallsSource": "rule (Ming China): Ming brick-walled prefectural or provincial seat (Sen-dou Chang; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         120.7,
         28

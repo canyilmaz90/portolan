@@ -15,8 +15,8 @@
       ],
       "pop": 34600,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts; Buringh 1500: Craiova 1k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -43,7 +43,7 @@
       "pop": 17600,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -69,7 +69,7 @@
       ],
       "pop": 31600,
       "slots": 5,
-      "walls": 1,
+      "walls": 2,
       "wallsSource": "Wikidata (CC0): Severin Medieval Fortress (Q18547580, built 1230)",
       "resources": [
         {
@@ -113,7 +113,7 @@
       "pop": 11500,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -136,7 +136,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
+      "wallsSource": "none found yet",
       "resources": []
     }
   ]

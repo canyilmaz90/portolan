@@ -15,8 +15,8 @@
       ],
       "pop": 77700,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Cahors 4k (CC0)",
+      "walls": 2,
+      "wallsSource": "Wikipedia (CC BY-SA 4.0): Cahors (\"Roman walls\")",
       "resources": [
         {
           "id": "wine",
@@ -38,8 +38,8 @@
       ],
       "pop": 43800,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Figeac 1k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -65,8 +65,8 @@
       ],
       "pop": 53700,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Millau 1k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wool",
@@ -88,8 +88,8 @@
       ],
       "pop": 53700,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Montauban 8k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -119,8 +119,8 @@
       ],
       "pop": 87600,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Rodez 4k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -146,8 +146,8 @@
       ],
       "pop": 24100,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Villefranche de Rouergue 3k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

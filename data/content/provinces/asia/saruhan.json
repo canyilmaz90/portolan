@@ -55,7 +55,7 @@
       "pop": 34700,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "olive-oil",
@@ -129,7 +129,7 @@
       "pop": 7000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wool",

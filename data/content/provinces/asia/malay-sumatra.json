@@ -16,7 +16,7 @@
       "pop": 32300,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (Maritime Southeast Asia): open coastal or island settlement (Reid)",
+      "wallsSource": "none found yet",
       "port": [
         103.4,
         -0.3
@@ -47,7 +47,7 @@
       "pop": 18700,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (Maritime Southeast Asia): open coastal or island settlement (Reid)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "petroleum",
@@ -86,7 +86,7 @@
       "pop": 27200,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (Maritime Southeast Asia): open coastal or island settlement (Reid)",
+      "wallsSource": "none found yet",
       "port": [
         101.45,
         1.67

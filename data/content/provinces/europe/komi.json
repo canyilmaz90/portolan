@@ -16,7 +16,7 @@
       "pop": 24400,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Rus'): unwalled northern forest or frontier settlement",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "coal",
@@ -63,7 +63,7 @@
       "pop": 24800,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (Rus'): unwalled northern forest or frontier settlement",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -90,7 +90,7 @@
       "pop": 12700,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (Rus'): unwalled northern forest or frontier settlement",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "petroleum",
@@ -117,7 +117,7 @@
       "pop": 14100,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (Rus'): unwalled northern forest or frontier settlement",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -144,7 +144,7 @@
       "pop": 14100,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (Rus'): unwalled northern forest or frontier settlement",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -167,7 +167,7 @@
       "pop": 2900,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Rus'): unwalled northern forest or frontier settlement",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "coal",

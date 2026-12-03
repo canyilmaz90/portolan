@@ -15,8 +15,8 @@
       ],
       "pop": 53200,
       "slots": 8,
-      "walls": 1,
-      "wallsSource": "rule (Arabia): walled Yemeni highland, Hejazi or coastal trade town",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fruit",
@@ -73,7 +73,7 @@
       "pop": 25200,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (Arabia): open desert or pastoral tribal district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fruit",
@@ -116,7 +116,7 @@
       "pop": 23800,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (Arabia): open desert or pastoral tribal district",
+      "wallsSource": "none found yet",
       "port": [
         59.37,
         22.71

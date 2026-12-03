@@ -77,7 +77,7 @@
       "pop": 59500,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

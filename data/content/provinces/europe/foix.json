@@ -16,7 +16,7 @@
       "pop": 14200,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (France/Iberia): rural or mountain district without a walled seat",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -38,8 +38,8 @@
       ],
       "pop": 43800,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Pamiers 3k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "iron",

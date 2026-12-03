@@ -15,8 +15,8 @@
       ],
       "pop": 30700,
       "slots": 8,
-      "walls": 1,
-      "wallsSource": "rule (Britain): chartered royal borough with town walls (Creighton & Higham)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         -5.6,
         55.42
@@ -69,7 +69,7 @@
       "pop": 13500,
       "slots": 8,
       "walls": 0,
-      "wallsSource": "rule (Britain): unwalled market town under royal peace (Creighton & Higham)",
+      "wallsSource": "none found yet",
       "port": [
         -6.39,
         58.21

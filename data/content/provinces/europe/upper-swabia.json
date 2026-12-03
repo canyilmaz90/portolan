@@ -15,8 +15,8 @@
       ],
       "pop": 75100,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Biberach 3k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "flax",
@@ -42,8 +42,8 @@
       ],
       "pop": 199100,
       "slots": 7,
-      "walls": 2,
-      "wallsSource": "rule (HRE/Central Europe): major chartered or imperial city with stone walls (Isenmann); Buringh 1500: Konstanz 1k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",
@@ -82,7 +82,7 @@
       "pop": 48800,
       "slots": 3,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Free imperial city of Ravensburg (Q115576895, built 1276); Buringh 1500: Ravensburg 5k (CC0)",
+      "wallsSource": "Wikidata (CC0): city walls of Ravensburg (Q34341050)",
       "resources": [
         {
           "id": "grain",
@@ -104,8 +104,8 @@
       ],
       "pop": 28200,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Schaffhausen 4k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -127,8 +127,8 @@
       ],
       "pop": 82600,
       "slots": 4,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Free Imperial City of Ulm (Q5499881, built 1181) (+1 nearby); Buringh 1500: Ulm 16k (CC0)",
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Gänsturm (Q19962465, built 1360)",
       "resources": [
         {
           "id": "grain",

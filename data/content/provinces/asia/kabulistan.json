@@ -16,7 +16,7 @@
       "pop": 39900,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -131,8 +131,8 @@
       ],
       "pop": 52500,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (Persia/Central Asia): walled mudbrick or stone town (Tracy; McChesney)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fruit",
@@ -183,7 +183,7 @@
       "pop": 70000,
       "slots": 8,
       "walls": 0,
-      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "silver",
@@ -233,8 +233,8 @@
       ],
       "pop": 40600,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (Persia/Central Asia): walled mudbrick or stone town (Tracy; McChesney)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

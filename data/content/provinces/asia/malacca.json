@@ -15,8 +15,8 @@
       ],
       "pop": 47600,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (Maritime Southeast Asia): palisaded or brick-walled royal kraton port (Reid)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         101.805,
         2.52
@@ -51,7 +51,7 @@
       "pop": 64600,
       "slots": 8,
       "walls": 0,
-      "wallsSource": "rule (Maritime Southeast Asia): open coastal or island settlement (Reid)",
+      "wallsSource": "none found yet",
       "port": [
         101.25,
         3.34

@@ -16,7 +16,7 @@
       "pop": 132000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (India): unwalled rural district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -38,8 +38,8 @@
       ],
       "pop": 554400,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "rule (India): fortified sultanate or kingdom capital (Nossov)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "marble",
@@ -78,7 +78,7 @@
       "pop": 105600,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (India): unwalled rural district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",

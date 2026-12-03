@@ -15,8 +15,8 @@
       ],
       "pop": 118300,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Blois 4k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",
@@ -62,8 +62,8 @@
       ],
       "pop": 130300,
       "slots": 7,
-      "walls": 2,
-      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Chartres 8k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -85,8 +85,8 @@
       ],
       "pop": 31800,
       "slots": 3,
-      "walls": 2,
-      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Dreux 8k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -108,8 +108,8 @@
       ],
       "pop": 62400,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Montargis 3k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -140,7 +140,7 @@
       "pop": 115000,
       "slots": 7,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): city walls (Q141969583, built 350); Buringh 1500: Orleans 20k (CC0)",
+      "wallsSource": "Wikidata (CC0): city walls (Q141969583, built 350)",
       "resources": [
         {
           "id": "grain",
@@ -170,8 +170,8 @@
       ],
       "pop": 39400,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Vendome 3k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

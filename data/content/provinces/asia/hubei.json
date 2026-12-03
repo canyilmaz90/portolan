@@ -15,8 +15,8 @@
       ],
       "pop": 242100,
       "slots": 8,
-      "walls": 1,
-      "wallsSource": "rule (Ming China): Ming walled county seat / xiancheng (Sen-dou Chang; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -58,8 +58,8 @@
       ],
       "pop": 484100,
       "slots": 8,
-      "walls": 1,
-      "wallsSource": "rule (Ming China): Ming walled county seat / xiancheng (Sen-dou Chang; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -97,8 +97,8 @@
       ],
       "pop": 938000,
       "slots": 11,
-      "walls": 2,
-      "wallsSource": "rule (Ming China): Ming brick-walled prefectural or provincial seat (Sen-dou Chang; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -154,8 +154,8 @@
       ],
       "pop": 254100,
       "slots": 9,
-      "walls": 2,
-      "wallsSource": "rule (Ming China): Ming brick-walled prefectural or provincial seat (Sen-dou Chang; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -209,8 +209,8 @@
       ],
       "pop": 141200,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "rule (Ming China): Ming walled county seat / xiancheng (Sen-dou Chang; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -232,8 +232,8 @@
       ],
       "pop": 544600,
       "slots": 8,
-      "walls": 1,
-      "wallsSource": "rule (Ming China): Ming walled county seat / xiancheng (Sen-dou Chang; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -338,8 +338,8 @@
       ],
       "pop": 318700,
       "slots": 9,
-      "walls": 2,
-      "wallsSource": "rule (Ming China): Ming brick-walled prefectural or provincial seat (Sen-dou Chang; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fruit",

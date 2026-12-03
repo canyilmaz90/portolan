@@ -16,7 +16,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Gaelic Ireland): unwalled Gaelic lordship (tower houses rather than town walls)",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -30,7 +30,7 @@
       "pop": 28800,
       "slots": 8,
       "walls": 0,
-      "wallsSource": "rule (Gaelic Ireland): unwalled Gaelic lordship (tower houses rather than town walls)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "horses",

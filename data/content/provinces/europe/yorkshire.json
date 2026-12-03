@@ -15,8 +15,8 @@
       ],
       "pop": 52600,
       "slots": 9,
-      "walls": 0,
-      "wallsSource": "rule (Britain): unwalled market town under royal peace (Creighton & Higham)",
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Beverley town walls (Q4899449)",
       "port": [
         -0.19,
         54.08
@@ -46,8 +46,8 @@
       ],
       "pop": 60400,
       "slots": 10,
-      "walls": 1,
-      "wallsSource": "rule (Britain): chartered royal borough with town walls (Creighton & Higham)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         -0.61,
         54.49
@@ -90,7 +90,7 @@
       "pop": 42500,
       "slots": 8,
       "walls": 0,
-      "wallsSource": "rule (Britain): unwalled market town under royal peace (Creighton & Higham)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "iron",
@@ -121,7 +121,7 @@
       "pop": 53800,
       "slots": 9,
       "walls": 0,
-      "wallsSource": "rule (Britain): unwalled market town under royal peace (Creighton & Higham)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wool",
@@ -156,7 +156,7 @@
       "pop": 22200,
       "slots": 6,
       "walls": 2,
-      "wallsSource": "en.wikipedia (CC BY-SA 4.0), York city walls: 3.4 km 13th-14th c. magnesian limestone circuit, bars and Clifford's Tower; Buringh 1500: York 8k (CC0)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), York city walls: 3.4 km 13th-14th c. magnesian limestone circuit, bars and Clifford's Tower",
       "resources": [
         {
           "id": "grain",

@@ -15,8 +15,8 @@
       ],
       "pop": 63500,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Auch 3k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -43,7 +43,7 @@
       "pop": 21900,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (France/Iberia): rural or mountain district without a walled seat",
+      "wallsSource": "none found yet",
       "port": [
         -1.28,
         44.21
@@ -69,8 +69,8 @@
       ],
       "pop": 110700,
       "slots": 7,
-      "walls": 2,
-      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Condom 2k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -96,8 +96,8 @@
       ],
       "pop": 42700,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Dax 3k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "salt",
@@ -119,8 +119,8 @@
       ],
       "pop": 61300,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Bayonne 7k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         -1.47,
         43.49
@@ -146,8 +146,8 @@
       ],
       "pop": 64700,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Ramparts of Mont-de-Marsan (Q3424621, built 1200); Buringh 1500: Mont de Marsan 1k (CC0)",
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Ramparts of Mont-de-Marsan (Q3424621, built 1200)",
       "resources": [
         {
           "id": "timber",

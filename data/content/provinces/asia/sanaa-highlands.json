@@ -16,7 +16,7 @@
       "pop": 16600,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (Arabia): open desert or pastoral tribal district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -39,7 +39,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Arabia): open desert or pastoral tribal district",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -53,7 +53,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Arabia): open desert or pastoral tribal district",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {

@@ -38,7 +38,7 @@
       ],
       "pop": 38900,
       "slots": 7,
-      "walls": 1,
+      "walls": 2,
       "wallsSource": "Wikidata (CC0): Šabac Fortress (Q5359549, built 1471)",
       "resources": [
         {
@@ -73,8 +73,8 @@
       ],
       "pop": 87500,
       "slots": 7,
-      "walls": 2,
-      "wallsSource": "rule (Eastern Europe): major royal or regional walled city",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

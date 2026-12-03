@@ -15,8 +15,8 @@
       ],
       "pop": 554400,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (India): walled regional centre or fort town (Nossov)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         87.02,
         21.45
@@ -66,8 +66,8 @@
       ],
       "pop": 536800,
       "slots": 7,
-      "walls": 2,
-      "wallsSource": "rule (India): fortified sultanate or kingdom capital (Nossov)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -97,8 +97,8 @@
       ],
       "pop": 158400,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (India): walled regional centre or fort town (Nossov)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "coal",
@@ -124,8 +124,8 @@
       ],
       "pop": 862400,
       "slots": 8,
-      "walls": 1,
-      "wallsSource": "rule (India): walled regional centre or fort town (Nossov)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         85.83,
         19.81

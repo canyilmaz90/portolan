@@ -15,8 +15,8 @@
       ],
       "pop": 155700,
       "slots": 7,
-      "walls": 2,
-      "wallsSource": "rule (Persia/Central Asia): major walled oasis or plateau city (Tracy; McChesney)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         54.07,
         36.9

@@ -15,8 +15,8 @@
       ],
       "pop": 519200,
       "slots": 7,
-      "walls": 2,
-      "wallsSource": "rule (India): fortified sultanate or kingdom capital (Nossov)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         84.9,
         19.26
@@ -59,7 +59,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (India): unwalled rural district",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -72,8 +72,8 @@
       ],
       "pop": 272800,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (India): walled regional centre or fort town (Nossov)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "bauxite",
@@ -99,8 +99,8 @@
       ],
       "pop": 484000,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (India): walled regional centre or fort town (Nossov)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         84.12,
         18.33
@@ -142,8 +142,8 @@
       ],
       "pop": 264000,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (India): walled regional centre or fort town (Nossov)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         83.22,
         17.69

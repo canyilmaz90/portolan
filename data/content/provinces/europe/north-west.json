@@ -15,8 +15,8 @@
       ],
       "pop": 51800,
       "slots": 9,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): West City Walls and Tile Tower adjoining at south-west (Q99478159, built 1200); Buringh 1500: Carlisle 1k (CC0)",
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): West City Walls and Tile Tower adjoining at south-west (Q99478159, built 1200)",
       "port": [
         -3.59,
         54.55
@@ -83,7 +83,7 @@
       "pop": 40800,
       "slots": 8,
       "walls": 0,
-      "wallsSource": "rule (Britain): unwalled market town under royal peace (Creighton & Higham)",
+      "wallsSource": "none found yet",
       "port": [
         -2.8,
         54.05
@@ -130,7 +130,7 @@
       "pop": 5800,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Britain): unwalled market town under royal peace (Creighton & Higham)",
+      "wallsSource": "none found yet",
       "port": [
         -2.99,
         53.41
@@ -156,8 +156,8 @@
       ],
       "pop": 37900,
       "slots": 8,
-      "walls": 1,
-      "wallsSource": "rule (Britain): chartered royal borough with town walls (Creighton & Higham); Buringh 1500: Manchester 3k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "coal",

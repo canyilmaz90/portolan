@@ -47,7 +47,7 @@
       "pop": 20100,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Maghreb): open Saharan, steppe, mountain or rural tribal district without a walled medina",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

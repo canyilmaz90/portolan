@@ -43,7 +43,7 @@
       "pop": 77900,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Maghreb): open Saharan, steppe, mountain or rural tribal district without a walled medina",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",

@@ -15,8 +15,8 @@
       ],
       "pop": 92600,
       "slots": 8,
-      "walls": 1,
-      "wallsSource": "rule (Egypt/Levant): walled Mamluk town or port",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",
@@ -117,8 +117,8 @@
       ],
       "pop": 73400,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (Egypt/Levant): walled Mamluk town or port",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",
@@ -145,7 +145,7 @@
       "pop": 58000,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (Egypt/Levant): open rural Nile or desert district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fruit",

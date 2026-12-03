@@ -16,7 +16,7 @@
       "pop": 7000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
+      "wallsSource": "none found yet",
       "port": [
         54.88,
         26.56
@@ -42,8 +42,8 @@
       ],
       "pop": 12600,
       "slots": 5,
-      "walls": 2,
-      "wallsSource": "rule (Persia/Central Asia): major walled oasis or plateau city (Tracy; McChesney)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         55.885,
         26.91
@@ -86,7 +86,7 @@
       "pop": 5600,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
+      "wallsSource": "none found yet",
       "port": [
         57.775,
         25.64
@@ -113,7 +113,7 @@
       "pop": 21700,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
+      "wallsSource": "none found yet",
       "port": [
         57.1,
         26.52

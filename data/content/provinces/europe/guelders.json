@@ -16,7 +16,7 @@
       "pop": 61900,
       "slots": 7,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): city gate (Q2534676, built 1400); Buringh 1500: Arnhem 6k (CC0)",
+      "wallsSource": "Wikidata (CC0): city gate (Q2534676, built 1400)",
       "resources": [
         {
           "id": "timber",
@@ -50,8 +50,8 @@
       ],
       "pop": 75800,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Kronenburgertoren (Q2413638, built 1425); Buringh 1500: Nijmegen 12k (CC0)",
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Kronenburgertoren (Q2413638, built 1425)",
       "resources": [
         {
           "id": "grain",
@@ -77,8 +77,8 @@
       ],
       "pop": 33800,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): remnants of the medieval city wall at Rattentoren (Q17604761); Buringh 1500: Roermond 7k (CC0)",
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): remnants of the medieval city wall at Rattentoren (Q17604761)",
       "resources": [
         {
           "id": "grain",
@@ -100,8 +100,8 @@
       ],
       "pop": 25200,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Zutphen 3k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

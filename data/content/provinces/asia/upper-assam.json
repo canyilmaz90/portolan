@@ -16,7 +16,7 @@
       "pop": 88000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (India): unwalled rural district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -38,8 +38,8 @@
       ],
       "pop": 176000,
       "slots": 5,
-      "walls": 2,
-      "wallsSource": "rule (India): fortified sultanate or kingdom capital (Nossov)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "tea",

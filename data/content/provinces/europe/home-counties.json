@@ -16,7 +16,7 @@
       "pop": 51900,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Britain): unwalled market town under royal peace (Creighton & Higham)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -51,7 +51,7 @@
       "pop": 62700,
       "slots": 8,
       "walls": 0,
-      "wallsSource": "rule (Britain): unwalled market town under royal peace (Creighton & Higham)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -85,8 +85,8 @@
       ],
       "pop": 82900,
       "slots": 8,
-      "walls": 1,
-      "wallsSource": "rule (Britain): chartered royal borough with town walls (Creighton & Higham); Buringh 1500: St Albans 5k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -163,8 +163,8 @@
       ],
       "pop": 40200,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (Britain): chartered royal borough with town walls (Creighton & Higham); Buringh 1500: Oxford 5k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wool",
@@ -191,7 +191,7 @@
       "pop": 52000,
       "slots": 9,
       "walls": 0,
-      "wallsSource": "rule (Britain): unwalled market town under royal peace (Creighton & Higham)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wool",

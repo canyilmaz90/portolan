@@ -16,7 +16,7 @@
       "pop": 127200,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Maritime Southeast Asia): open coastal or island settlement (Reid)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -55,7 +55,7 @@
       "pop": 101800,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Maritime Southeast Asia): open coastal or island settlement (Reid)",
+      "wallsSource": "none found yet",
       "port": [
         108.65,
         -7.69

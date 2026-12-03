@@ -16,7 +16,7 @@
       "pop": 9600,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
+      "wallsSource": "none found yet",
       "port": [
         22.75,
         58.99
@@ -42,8 +42,8 @@
       ],
       "pop": 14400,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         23.54,
         58.94
@@ -69,8 +69,8 @@
       ],
       "pop": 36000,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         22.48,
         58.25

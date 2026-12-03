@@ -16,7 +16,7 @@
       "pop": 30100,
       "slots": 3,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): citadel (Q112088134, built 1300) (+2 nearby)",
+      "wallsSource": "Wikidata (CC0): citadel (Q112088134, built 1300)",
       "resources": [
         {
           "id": "grain",
@@ -39,7 +39,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -53,7 +53,7 @@
       "pop": 24400,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -76,7 +76,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
+      "wallsSource": "none found yet",
       "resources": []
     }
   ]

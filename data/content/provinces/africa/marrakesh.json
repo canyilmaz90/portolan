@@ -15,8 +15,8 @@
       ],
       "pop": 132000,
       "slots": 8,
-      "walls": 2,
-      "wallsSource": "rule (Maghreb): major walled medina and kasbah (Bennison; Raymond)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         -9.24,
         32.3
@@ -114,7 +114,7 @@
       "pop": 120600,
       "slots": 8,
       "walls": 0,
-      "wallsSource": "rule (Maghreb): open Saharan, steppe, mountain or rural tribal district without a walled medina",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

@@ -16,7 +16,7 @@
       "pop": 100,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",
@@ -35,7 +35,7 @@
       "pop": 100,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "port": [
         170.5,
         -45.87
@@ -58,7 +58,7 @@
       "pop": 100,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",
@@ -76,8 +76,8 @@
       ],
       "pop": 100,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (Oceania): Māori pā earthwork and palisade villages (Anderson et al., Tangata Whenua)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         173.28,
         -41.27
@@ -100,7 +100,7 @@
       "pop": 100,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",

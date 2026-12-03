@@ -16,7 +16,7 @@
       "pop": 49600,
       "slots": 4,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Sterntor (Q1237691, built 1244); Buringh 1500: Bonn 3k (CC0)",
+      "wallsSource": "Wikidata (CC0): Sterntor (Q1237691, built 1244)",
       "resources": [
         {
           "id": "wine",
@@ -61,8 +61,8 @@
       ],
       "pop": 49600,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Neuss 2k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -85,7 +85,7 @@
       "pop": 15800,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "coal",

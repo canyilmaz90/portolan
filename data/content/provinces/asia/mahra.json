@@ -15,8 +15,8 @@
       ],
       "pop": 6600,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (Arabia): walled Yemeni highland, Hejazi or coastal trade town",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         52.17,
         16.21
@@ -47,7 +47,7 @@
       "pop": 12300,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Arabia): open desert or pastoral tribal district",
+      "wallsSource": "none found yet",
       "port": [
         54.02,
         12.65

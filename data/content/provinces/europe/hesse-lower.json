@@ -15,8 +15,8 @@
       ],
       "pop": 142300,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -42,8 +42,8 @@
       ],
       "pop": 142400,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Fulda city fortification (Q75099205, built 1200); Buringh 1500: Fulda 4k (CC0)",
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Fulda city fortification (Q75099205, built 1200)",
       "resources": [
         {
           "id": "timber",
@@ -65,8 +65,8 @@
       ],
       "pop": 81900,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Kassel 4k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -89,7 +89,7 @@
       "pop": 17700,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "iron",
@@ -112,7 +112,7 @@
       "pop": 107100,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

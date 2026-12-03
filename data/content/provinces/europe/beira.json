@@ -15,8 +15,8 @@
       ],
       "pop": 34300,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Aveiro 4k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         -8.65,
         40.64
@@ -50,8 +50,8 @@
       ],
       "pop": 51300,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Castelo Branco 4k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wool",
@@ -89,8 +89,8 @@
       ],
       "pop": 68000,
       "slots": 7,
-      "walls": 2,
-      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Coimbra 6k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         -8.86,
         40.155
@@ -152,8 +152,8 @@
       ],
       "pop": 49600,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -195,8 +195,8 @@
       ],
       "pop": 57200,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",

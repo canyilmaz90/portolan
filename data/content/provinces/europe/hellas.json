@@ -16,7 +16,7 @@
       "pop": 76600,
       "slots": 9,
       "walls": 2,
-      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Acropolis of Athens: fortified hilltop Ottoman garrison citadel and medieval Rizokastro walls; Buringh 1500: Athens 10k (CC0)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Acropolis of Athens: fortified hilltop Ottoman garrison citadel and medieval Rizokastro walls",
       "port": [
         23.65,
         37.94
@@ -116,7 +116,7 @@
       "pop": 30500,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "port": [
         22.405,
         38.43

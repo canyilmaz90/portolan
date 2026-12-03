@@ -15,8 +15,8 @@
       ],
       "pop": 23600,
       "slots": 9,
-      "walls": 1,
-      "wallsSource": "rule (Scandinavia): fortified coastal borough; Buringh 1500: Bergen 7k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         6.65,
         60.32
@@ -67,7 +67,7 @@
       "pop": 22200,
       "slots": 9,
       "walls": 0,
-      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
+      "wallsSource": "none found yet",
       "port": [
         5.255,
         59.345
@@ -118,7 +118,7 @@
       "pop": 11000,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
+      "wallsSource": "none found yet",
       "port": [
         7.16,
         62.74
@@ -149,7 +149,7 @@
       "pop": 23100,
       "slots": 9,
       "walls": 0,
-      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
+      "wallsSource": "none found yet",
       "port": [
         7.24,
         61.18
@@ -218,7 +218,7 @@
       "pop": 11100,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
+      "wallsSource": "none found yet",
       "port": [
         6.085,
         62.44

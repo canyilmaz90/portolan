@@ -16,7 +16,7 @@
       "pop": 24000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -39,7 +39,7 @@
       "pop": 59900,
       "slots": 5,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): defensive wall pre1490 (Q13031508, built 1101) (+1 nearby); Buringh 1500: Grodno 2k (CC0)",
+      "wallsSource": "Wikidata (CC0): defensive wall pre1490 (Q13031508, built 1101)",
       "resources": [
         {
           "id": "grain",
@@ -66,7 +66,7 @@
       "pop": 19200,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -88,8 +88,8 @@
       ],
       "pop": 71900,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -112,7 +112,7 @@
       "pop": 35900,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -135,7 +135,7 @@
       "pop": 24000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -158,7 +158,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
+      "wallsSource": "none found yet",
       "resources": []
     }
   ]

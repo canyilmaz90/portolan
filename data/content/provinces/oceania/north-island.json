@@ -15,8 +15,8 @@
       ],
       "pop": 100,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (Oceania): Māori pā earthwork and palisade villages (Anderson et al., Tangata Whenua)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",
@@ -34,8 +34,8 @@
       ],
       "pop": 100,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (Oceania): Māori pā earthwork and palisade villages (Anderson et al., Tangata Whenua)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",
@@ -53,8 +53,8 @@
       ],
       "pop": 100,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (Oceania): Māori pā earthwork and palisade villages (Anderson et al., Tangata Whenua)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",
@@ -72,8 +72,8 @@
       ],
       "pop": 100,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (Oceania): Māori pā earthwork and palisade villages (Anderson et al., Tangata Whenua)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -91,8 +91,8 @@
       ],
       "pop": 100,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (Oceania): Māori pā earthwork and palisade villages (Anderson et al., Tangata Whenua)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -110,8 +110,8 @@
       ],
       "pop": 100,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (Oceania): Māori pā earthwork and palisade villages (Anderson et al., Tangata Whenua)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",
@@ -129,8 +129,8 @@
       ],
       "pop": 100,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (Oceania): Māori pā earthwork and palisade villages (Anderson et al., Tangata Whenua)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -148,8 +148,8 @@
       ],
       "pop": 100,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (Oceania): Māori pā earthwork and palisade villages (Anderson et al., Tangata Whenua)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         174.78,
         -41.29

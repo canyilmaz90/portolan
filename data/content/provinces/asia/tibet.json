@@ -16,7 +16,7 @@
       "pop": 108900,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Tibet): unwalled highland valley or pastoral district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -72,8 +72,8 @@
       ],
       "pop": 191600,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (Tibet): fortified dzong administrative seat",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -112,7 +112,7 @@
       "pop": 70600,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Tibet): unwalled highland valley or pastoral district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",

@@ -15,8 +15,8 @@
       ],
       "pop": 42500,
       "slots": 9,
-      "walls": 1,
-      "wallsSource": "rule (Britain): chartered royal borough with town walls (Creighton & Higham); Buringh 1500: Dundee 4k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         -2.97,
         56.46
@@ -62,8 +62,8 @@
       ],
       "pop": 48100,
       "slots": 9,
-      "walls": 1,
-      "wallsSource": "rule (Britain): chartered royal borough with town walls (Creighton & Higham)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         -3.46,
         56.07
@@ -101,8 +101,8 @@
       ],
       "pop": 41600,
       "slots": 9,
-      "walls": 1,
-      "wallsSource": "rule (Britain): chartered royal borough with town walls (Creighton & Higham); Buringh 1500: Perth 9k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         -3.31,
         56.33
@@ -149,7 +149,7 @@
       "pop": 30600,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Britain): unwalled market town under royal peace (Creighton & Higham)",
+      "wallsSource": "none found yet",
       "port": [
         -3.78,
         56

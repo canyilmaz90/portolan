@@ -16,7 +16,7 @@
       "pop": 134000,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Southeast Asia): unwalled rural or highland district (Reid)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -42,8 +42,8 @@
       ],
       "pop": 147900,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (Southeast Asia): earthen-rampart and moated regional muang (Reid)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         94.77,
         16.15

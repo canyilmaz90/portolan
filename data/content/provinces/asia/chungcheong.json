@@ -16,7 +16,7 @@
       "pop": 261100,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (Joseon Korea): unwalled interior county",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -39,7 +39,7 @@
       "pop": 174100,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Joseon Korea): unwalled interior county",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "iron",
@@ -61,8 +61,8 @@
       ],
       "pop": 435100,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (Joseon Korea): walled provincial or coastal eupseong county fortress",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -92,8 +92,8 @@
       ],
       "pop": 152300,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (Joseon Korea): walled provincial or coastal eupseong county fortress",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         126.45,
         36.78

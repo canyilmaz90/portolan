@@ -82,7 +82,7 @@
       "pop": 22500,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "port": [
         21.15,
         37.93
@@ -230,7 +230,7 @@
       "pop": 25500,
       "slots": 4,
       "walls": 2,
-      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Patras Castle: Byzantine-Frankish-Ottoman hilltop stone fortress and lower walls; Buringh 1500: Patrai 4k (CC0)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Patras Castle: Byzantine-Frankish-Ottoman hilltop stone fortress and lower walls",
       "port": [
         21.73,
         38.25

@@ -15,8 +15,8 @@
       ],
       "pop": 43800,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "iron",
@@ -42,8 +42,8 @@
       ],
       "pop": 88700,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Epinal 2k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -73,8 +73,8 @@
       ],
       "pop": 163200,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Republic of Metz (Q3456472, built 1234) (+1 nearby); Buringh 1500: Metz 15k (CC0)",
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Germans' Gate (Q753011, built 1230)",
       "resources": [
         {
           "id": "grain",
@@ -100,8 +100,8 @@
       ],
       "pop": 126000,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Nancy 3k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -127,8 +127,8 @@
       ],
       "pop": 21900,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: St Die 2k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -150,8 +150,8 @@
       ],
       "pop": 87600,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "salt",
@@ -185,8 +185,8 @@
       ],
       "pop": 81000,
       "slots": 5,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Verdun (Q54810223, built 1374); Buringh 1500: Verdun 3k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

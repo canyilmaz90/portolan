@@ -16,7 +16,7 @@
       "pop": 88000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (India): unwalled rural district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -38,8 +38,8 @@
       ],
       "pop": 264000,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (India): walled regional centre or fort town (Nossov)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -66,7 +66,7 @@
       "pop": 132000,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (India): unwalled rural district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -89,7 +89,7 @@
       "pop": 52800,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (India): unwalled rural district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "iron",

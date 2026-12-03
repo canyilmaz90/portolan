@@ -16,7 +16,7 @@
       "pop": 3500,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
+      "wallsSource": "none found yet",
       "port": [
         55.39,
         25.35
@@ -55,7 +55,7 @@
       "pop": 2700,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (Persia/Central Asia): sparse desert, steppe or high mountain district without town walls",
+      "wallsSource": "none found yet",
       "port": [
         56.33,
         25.12

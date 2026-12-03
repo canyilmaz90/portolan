@@ -16,7 +16,7 @@
       "pop": 21600,
       "slots": 9,
       "walls": 0,
-      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
+      "wallsSource": "none found yet",
       "port": [
         17.14,
         60.67
@@ -71,7 +71,7 @@
       "pop": 2700,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -98,7 +98,7 @@
       "pop": 8000,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -145,7 +145,7 @@
       "pop": 8400,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
+      "wallsSource": "none found yet",
       "port": [
         22.135,
         65.575
@@ -176,7 +176,7 @@
       "pop": 5400,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
+      "wallsSource": "none found yet",
       "port": [
         20.95,
         64.75
@@ -211,7 +211,7 @@
       "pop": 12400,
       "slots": 8,
       "walls": 0,
-      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
+      "wallsSource": "none found yet",
       "port": [
         17.31,
         62.39

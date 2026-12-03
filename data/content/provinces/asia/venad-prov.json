@@ -15,8 +15,8 @@
       ],
       "pop": 660000,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "rule (India): fortified sultanate or kingdom capital (Nossov)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         76.6,
         8.89
@@ -58,8 +58,8 @@
       ],
       "pop": 246400,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "rule (India): walled regional centre or fort town (Nossov)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "spices",
@@ -81,8 +81,8 @@
       ],
       "pop": 572000,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (India): walled regional centre or fort town (Nossov)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         76.95,
         8.52
