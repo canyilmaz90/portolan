@@ -1,22 +1,25 @@
 // The places file Godot and the bridge read, godot/data/map/places.bin (zstd: places.bin.zst), written by
 // scripts/places/build.ts. Little-endian throughout, every record aligned to four bytes:
 //
-//   header   "PLC1" (4 bytes), version u32 (1), county count u32, place count u32, names' byte length u32
+//   header   "PLC1" (4 bytes), version u32 (2), county count u32, place count u32, names' byte length u32
 //   counties per county, by county number: number u16 (as the county image and counties.json number it), 0 u16,
 //            the seat's people in 1490 u32, its first place's index u32, its place count u32       (16 bytes each)
 //   places   per place, a county's together, its towns first by rank, then its villages:
 //            x f32, y f32 (map pixels, Miller, as the county image), people in 1490 u32, county u16, kind u8
 //            (1 town, 2 village), evidence u8 (EVIDENCE bits), its name's offset u32 and length u16 in the names
-//            (UTF-8; a village's is empty), 0 u16                                                     (24 bytes each)
+//            (UTF-8; a village's is empty), walls u8 (0 open, 1 simple circuit, 2 towers & gates, 3 rocca/citadel,
+//            255 none found yet / not surveyed), 0 u8                                                 (24 bytes each)
 //   names    the towns' names in their form of 1490, UTF-8, one after another
 //
 // The seats themselves are not places here: each stands where content has it (the county's seat), with the people
 // this file gives it.
 
 export const MAGIC = "PLC1";
-export const VERSION = 1;
+export const VERSION = 2;
 export const TOWN = 1;
 export const VILLAGE = 2;
+/** Sentinel for `FilePlace.walls` when no 1490 fortification evidence has been found (or not surveyed, e.g. villages). */
+export const WALLS_UNKNOWN = 255;
 
 /** What a place's rank rests on, as bits. */
 export const EVIDENCE = {
@@ -41,6 +44,8 @@ export interface FilePlace {
   county: number;
   kind: typeof TOWN | typeof VILLAGE;
   evidence: number;
+  /** Fortifications standing in 1490: 0 open, 1 simple circuit, 2 towers & gates, 3 rocca/citadel, 255 none found yet. */
+  walls: number;
   name: string;
 }
 
@@ -80,7 +85,8 @@ export function encode(counties: FileCounty[]): Buffer {
     buf.writeUInt8(p.evidence, at + 15);
     buf.writeUInt32LE(namesLength, at + 16);
     buf.writeUInt16LE(name.length, at + 20);
-    buf.writeUInt16LE(0, at + 22);
+    buf.writeUInt8(p.walls, at + 22);
+    buf.writeUInt8(0, at + 23);
     names.push(name);
     namesLength += name.length;
     at += 24;
@@ -107,6 +113,7 @@ export function decode(buf: Buffer): FileCounty[] {
       county: buf.readUInt16LE(at + 12),
       kind: buf.readUInt8(at + 14) as typeof TOWN | typeof VILLAGE,
       evidence: buf.readUInt8(at + 15),
+      walls: buf.readUInt8(at + 22),
       name: buf.toString("utf8", namesAt + offset, namesAt + offset + length),
     });
   }
