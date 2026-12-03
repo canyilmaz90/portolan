@@ -15,6 +15,8 @@
       ],
       "pop": 152300,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "rule (Joseon Korea): walled provincial or coastal eupseong county fortress",
       "port": [
         127.45,
         39.15
@@ -40,6 +42,8 @@
       ],
       "pop": 130600,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Joseon Korea): unwalled interior county",
       "resources": [
         {
           "id": "timber",
@@ -61,6 +65,8 @@
       ],
       "pop": 391700,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (Joseon Korea): walled provincial or coastal eupseong county fortress",
       "port": [
         128.9,
         37.75
@@ -106,6 +112,8 @@
       ],
       "pop": 174100,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Joseon Korea): unwalled interior county",
       "resources": [
         {
           "id": "grain",

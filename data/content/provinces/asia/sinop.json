@@ -15,6 +15,8 @@
       ],
       "pop": 30600,
       "slots": 6,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Sinop Fortress: Byzantine-Seljuk peninsula stone walls and inner citadel (rebuilt 1215 under Kaykaus I), Ottoman Black Sea naval base",
       "port": [
         35.15,
         42.03
@@ -66,6 +68,8 @@
       ],
       "pop": 16800,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "resources": [
         {
           "id": "grain",

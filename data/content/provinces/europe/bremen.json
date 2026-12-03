@@ -15,6 +15,8 @@
       ],
       "pop": 135200,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "rule (HRE/Central Europe): major chartered or imperial city with stone walls (Isenmann); Buringh 1500: Bremen 18k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -44,6 +46,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": []
     },
     {
@@ -56,6 +60,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": []
     },
     {
@@ -68,6 +74,8 @@
       ],
       "pop": 75200,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Stade 2k (CC0)",
       "port": [
         9.525,
         53.61

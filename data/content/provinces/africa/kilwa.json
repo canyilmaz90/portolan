@@ -15,6 +15,8 @@
       ],
       "pop": 148900,
       "slots": 9,
+      "walls": 1,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Kilwa Kisiwani: Swahili coral-rag stone town with Gereza sea wall",
       "port": [
         39.49,
         -8.955
@@ -68,6 +70,8 @@
       ],
       "pop": 136100,
       "slots": 9,
+      "walls": 0,
+      "wallsSource": "rule (Sub-Saharan Africa): unwalled towns, pastoral lands or mobile royal camps in 1490 (Connah)",
       "port": [
         38.9,
         -6.44

@@ -15,6 +15,8 @@
       ],
       "pop": 17500,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "rule (nomad/steppe): pastoral nomadic or steppe lands without walled towns",
       "resources": [
         {
           "id": "livestock",
@@ -40,6 +42,8 @@
       ],
       "pop": 7700,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (nomad/steppe): pastoral nomadic or steppe lands without walled towns",
       "resources": [
         {
           "id": "iron",
@@ -61,6 +65,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (nomad/steppe): pastoral nomadic or steppe lands without walled towns",
       "resources": []
     },
     {
@@ -73,6 +79,8 @@
       ],
       "pop": 9800,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (nomad/steppe): pastoral nomadic or steppe lands without walled towns",
       "resources": [
         {
           "id": "livestock",
@@ -94,6 +102,8 @@
       ],
       "pop": 7700,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (nomad/steppe): pastoral nomadic or steppe lands without walled towns",
       "resources": [
         {
           "id": "petroleum",

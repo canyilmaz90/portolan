@@ -15,6 +15,8 @@
       ],
       "pop": 14400,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
       "port": [
         138.15,
         56.45
@@ -44,6 +46,8 @@
       ],
       "pop": 43600,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
       "resources": [
         {
           "id": "grain",
@@ -73,6 +77,8 @@
       ],
       "pop": 78400,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
       "resources": [
         {
           "id": "grain",
@@ -110,6 +116,8 @@
       ],
       "pop": 58800,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
       "port": [
         140.27,
         49
@@ -143,6 +151,8 @@
       ],
       "pop": 32800,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
       "port": [
         140.7,
         53.14
@@ -176,6 +186,8 @@
       ],
       "pop": 34700,
       "slots": 8,
+      "walls": 0,
+      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
       "port": [
         142.77,
         46.63
@@ -209,6 +221,8 @@
       ],
       "pop": 34800,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
       "resources": [
         {
           "id": "furs",

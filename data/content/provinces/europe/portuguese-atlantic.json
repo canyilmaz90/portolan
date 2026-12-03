@@ -15,6 +15,8 @@
       ],
       "pop": 300,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "rule (France/Iberia): rural or mountain district without a walled seat",
       "port": [
         -28.635,
         38.525
@@ -36,6 +38,8 @@
       ],
       "pop": 100,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Funchal: Portuguese Atlantic settlement without town walls in 1490 (walls built only after the 1566 corsair raid)",
       "port": [
         -16.91,
         32.65

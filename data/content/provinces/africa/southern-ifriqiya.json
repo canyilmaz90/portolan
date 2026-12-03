@@ -15,6 +15,8 @@
       ],
       "pop": 139800,
       "slots": 7,
+      "walls": 1,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Gabès: Hafsid fortified coastal oasis port",
       "port": [
         10.1,
         33.88
@@ -56,6 +58,8 @@
       ],
       "pop": 102500,
       "slots": 7,
+      "walls": 1,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Gafsa: medieval Hafsid walled oasis town and Byzantine-rebuilt Kasbah",
       "resources": [
         {
           "id": "fruit",
@@ -97,6 +101,8 @@
       ],
       "pop": 89200,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "rule (Maghreb): open Saharan, steppe, mountain or rural tribal district without a walled medina",
       "resources": [
         {
           "id": "grain",
@@ -118,6 +124,8 @@
       ],
       "pop": 94400,
       "slots": 7,
+      "walls": 1,
+      "wallsSource": "rule (Maghreb): walled medina or coastal port (Bennison; Raymond)",
       "port": [
         10.86,
         33.88
@@ -147,6 +155,8 @@
       ],
       "pop": 16000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Maghreb): open Saharan, steppe, mountain or rural tribal district without a walled medina",
       "resources": [
         {
           "id": "livestock",

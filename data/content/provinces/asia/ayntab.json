@@ -15,6 +15,8 @@
       ],
       "pop": 20500,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "rule (Egypt/Levant): walled Mamluk town or port",
       "resources": [
         {
           "id": "fruit",
@@ -36,6 +38,8 @@
       ],
       "pop": 52400,
       "slots": 7,
+      "walls": 1,
+      "wallsSource": "rule (Egypt/Levant): walled Mamluk town or port",
       "resources": [
         {
           "id": "grain",
@@ -77,6 +81,8 @@
       ],
       "pop": 65800,
       "slots": 7,
+      "walls": 1,
+      "wallsSource": "rule (Egypt/Levant): walled Mamluk town or port",
       "resources": [
         {
           "id": "olive-oil",
@@ -102,6 +108,8 @@
       ],
       "pop": 3000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Egypt/Levant): open rural Nile or desert district",
       "resources": [
         {
           "id": "fruit",

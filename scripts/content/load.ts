@@ -16,6 +16,8 @@ export interface County {
   seat: [number, number];
   port?: [number, number];
   pop: number;
+  walls: number;
+  wallsSource: string;
   resources?: { id: string }[];
   landmarks?: Place[];
 }

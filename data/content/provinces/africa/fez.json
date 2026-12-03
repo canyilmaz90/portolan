@@ -15,6 +15,8 @@
       ],
       "pop": 200000,
       "slots": 8,
+      "walls": 3,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Fortifications of Fez: Marinid royal citadel of Fez el-Jdid (1276) and walled Fez el-Bali",
       "resources": [
         {
           "id": "grain",
@@ -64,6 +66,8 @@
       ],
       "pop": 30400,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "rule (Maghreb): open Saharan, steppe, mountain or rural tribal district without a walled medina",
       "resources": [
         {
           "id": "timber",
@@ -89,6 +93,8 @@
       ],
       "pop": 107800,
       "slots": 8,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Meknes: Almoravid-Almohad-Marinid rammed-earth city walls and kasbah (prior to Ismaili walls)",
       "resources": [
         {
           "id": "grain",
@@ -134,6 +140,8 @@
       ],
       "pop": 144300,
       "slots": 8,
+      "walls": 0,
+      "wallsSource": "rule (Maghreb): open Saharan, steppe, mountain or rural tribal district without a walled medina",
       "resources": [
         {
           "id": "fruit",
@@ -183,6 +191,8 @@
       ],
       "pop": 82400,
       "slots": 8,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Taza: Almohad-Marinid strategic corridor fortress city with rammed-earth walls and bastion towers",
       "port": [
         -3.93,
         35.25

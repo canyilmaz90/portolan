@@ -15,6 +15,8 @@
       ],
       "pop": 103100,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "rule (HRE/Central Europe): major chartered or imperial city with stone walls (Isenmann); Buringh 1500: Wolin 1k (CC0)",
       "port": [
         14.62,
         53.85
@@ -56,6 +58,8 @@
       ],
       "pop": 52800,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Koszalin 3k (CC0)",
       "port": [
         16.37,
         54.43
@@ -89,6 +93,8 @@
       ],
       "pop": 36000,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Mill Gate in Słupsk (Q4801401, built 1329) (+2 nearby); Buringh 1500: Slupsk 4k (CC0)",
       "port": [
         16.86,
         54.58
@@ -118,6 +124,8 @@
       ],
       "pop": 24000,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Stargard Szczecinski 4k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -139,6 +147,8 @@
       ],
       "pop": 28700,
       "slots": 4,
+      "walls": 2,
+      "wallsSource": "rule (HRE/Central Europe): major chartered or imperial city with stone walls (Isenmann); Buringh 1500: Szczecin 9k (CC0)",
       "resources": [
         {
           "id": "fish",

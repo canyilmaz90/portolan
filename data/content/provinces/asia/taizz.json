@@ -15,6 +15,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Arabia): open desert or pastoral tribal district",
       "resources": []
     },
     {
@@ -27,6 +29,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Arabia): open desert or pastoral tribal district",
       "resources": []
     },
     {
@@ -39,6 +43,8 @@
       ],
       "pop": 32000,
       "slots": 7,
+      "walls": 1,
+      "wallsSource": "rule (Arabia): walled Yemeni highland, Hejazi or coastal trade town",
       "resources": [
         {
           "id": "grain",
@@ -80,6 +86,8 @@
       ],
       "pop": 22100,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Taiz and Cairo Castle (Taiz): Rasulid-Tahirid walled highland city beneath Al-Qahira fortress",
       "port": [
         43.25,
         13.32

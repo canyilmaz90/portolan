@@ -15,6 +15,8 @@
       ],
       "pop": 24100,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
       "resources": [
         {
           "id": "copper",
@@ -52,6 +54,8 @@
       ],
       "pop": 21900,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
       "resources": [
         {
           "id": "livestock",
@@ -85,6 +89,8 @@
       ],
       "pop": 46500,
       "slots": 9,
+      "walls": 0,
+      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
       "resources": [
         {
           "id": "iron",

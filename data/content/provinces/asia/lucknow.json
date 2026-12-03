@@ -15,6 +15,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (India): unwalled rural district",
       "resources": []
     },
     {
@@ -27,6 +29,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (India): unwalled rural district",
       "resources": []
     },
     {
@@ -39,6 +43,8 @@
       ],
       "pop": 220000,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "rule (India): walled regional centre or fort town (Nossov)",
       "resources": [
         {
           "id": "grain",
@@ -60,6 +66,8 @@
       ],
       "pop": 193600,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "rule (India): walled regional centre or fort town (Nossov)",
       "resources": [
         {
           "id": "grain",
@@ -93,6 +101,8 @@
       ],
       "pop": 220000,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "rule (India): walled regional centre or fort town (Nossov)",
       "resources": [
         {
           "id": "grain",

@@ -15,6 +15,8 @@
       ],
       "pop": 56700,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Salzwedel 5k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -40,6 +42,8 @@
       ],
       "pop": 69900,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Stendal 6k (CC0)",
       "resources": [
         {
           "id": "grain",

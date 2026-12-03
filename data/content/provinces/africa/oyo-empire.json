@@ -15,6 +15,8 @@
       ],
       "pop": 102100,
       "slots": 8,
+      "walls": 0,
+      "wallsSource": "rule (Sub-Saharan Africa): unwalled towns, pastoral lands or mobile royal camps in 1490 (Connah)",
       "resources": [
         {
           "id": "grain",
@@ -48,6 +50,8 @@
       ],
       "pop": 127700,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "rule (Sub-Saharan Africa): unwalled towns, pastoral lands or mobile royal camps in 1490 (Connah)",
       "resources": [
         {
           "id": "grain",
@@ -89,6 +93,8 @@
       ],
       "pop": 168000,
       "slots": 9,
+      "walls": 1,
+      "wallsSource": "Graham Connah, African Civilizations: Old Oyo (Oyo-Ile) earthen ramparts",
       "resources": [
         {
           "id": "grain",

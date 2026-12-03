@@ -15,6 +15,8 @@
       ],
       "pop": 107100,
       "slots": 4,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Frankfurt City Fortifications: Free Imperial City with 14th-century stone walls, watchtowers and Eschenheimer Turm (1428); Buringh 1500: Frankfurt am Main 12k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -36,6 +38,8 @@
       ],
       "pop": 28600,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": [
         {
           "id": "grain",
@@ -57,6 +61,8 @@
       ],
       "pop": 136400,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann)",
       "resources": [
         {
           "id": "grain",
@@ -78,6 +84,8 @@
       ],
       "pop": 42800,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Mainz 6k (CC0)",
       "resources": [
         {
           "id": "wine",
@@ -99,6 +107,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": []
     },
     {
@@ -111,6 +121,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": []
     }
   ]

@@ -15,6 +15,8 @@
       ],
       "pop": 82900,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "rule (Sub-Saharan Africa): unwalled towns, pastoral lands or mobile royal camps in 1490 (Connah)",
       "resources": [
         {
           "id": "coal",
@@ -64,6 +66,8 @@
       ],
       "pop": 97800,
       "slots": 8,
+      "walls": 1,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Khami: Torwa capital dry-stone terraced enclosures (flourishing c. 1450-1650)",
       "resources": [
         {
           "id": "livestock",

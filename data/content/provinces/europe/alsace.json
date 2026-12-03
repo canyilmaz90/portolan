@@ -15,6 +15,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": []
     },
     {
@@ -27,6 +29,8 @@
       ],
       "pop": 55900,
       "slots": 6,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Free City of Colmar (Q97924757, built 1279) (+1 nearby); Buringh 1500: Colmar 8k (CC0)",
       "resources": [
         {
           "id": "wine",
@@ -56,6 +60,8 @@
       ],
       "pop": 127000,
       "slots": 8,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Porte des Bouchers (Q108773993, built 1280) (+1 nearby); Buringh 1500: Strasbourg 20k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -93,6 +99,8 @@
       ],
       "pop": 45900,
       "slots": 6,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Republic of Mulhouse (Q3456410, built 1308); Buringh 1500: Mulhouse 8k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -122,6 +130,8 @@
       ],
       "pop": 43800,
       "slots": 5,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Porte des Chevaliers (Q1411045, built 1230) (+1 nearby); Buringh 1500: Wissembourg 5k (CC0)",
       "resources": [
         {
           "id": "grain",

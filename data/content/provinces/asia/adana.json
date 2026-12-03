@@ -15,6 +15,8 @@
       ],
       "pop": 57400,
       "slots": 7,
+      "walls": 1,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Adana: Abbasid-Ramazanid riverfront fortress on the Seyhan",
       "port": [
         35.38,
         36.57
@@ -56,6 +58,8 @@
       ],
       "pop": 8200,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Yumurtalık (Ayas/Lajazzo): medieval Cilician Armenian coastal land and sea castles",
       "port": [
         35.775,
         36.77
@@ -81,6 +85,8 @@
       ],
       "pop": 17300,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "resources": [
         {
           "id": "timber",

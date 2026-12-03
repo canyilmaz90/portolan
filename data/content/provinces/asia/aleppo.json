@@ -15,6 +15,8 @@
       ],
       "pop": 176600,
       "slots": 6,
+      "walls": 3,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Citadel of Aleppo: massive Ayyubid-Mamluk hilltop citadel and walled old city",
       "resources": [
         {
           "id": "salt",
@@ -70,6 +72,8 @@
       ],
       "pop": 132500,
       "slots": 7,
+      "walls": 1,
+      "wallsSource": "rule (Egypt/Levant): walled Mamluk town or port",
       "resources": [
         {
           "id": "olive-oil",
@@ -111,6 +115,8 @@
       ],
       "pop": 66200,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "rule (Egypt/Levant): walled Mamluk town or port",
       "resources": [
         {
           "id": "grain",
@@ -132,6 +138,8 @@
       ],
       "pop": 69500,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (Egypt/Levant): walled Mamluk town or port",
       "resources": [
         {
           "id": "grain",
@@ -177,6 +185,8 @@
       ],
       "pop": 26100,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "rule (Egypt/Levant): walled Mamluk town or port",
       "resources": [
         {
           "id": "grain",

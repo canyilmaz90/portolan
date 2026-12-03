@@ -15,6 +15,8 @@
       ],
       "pop": 39000,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Novi Pazar: open Ottoman caravan town founded 1461 by Isa-Beg Ishaković (fortress built only in the 17th c.)",
       "resources": [
         {
           "id": "livestock",
@@ -56,6 +58,8 @@
       ],
       "pop": 39000,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "resources": [
         {
           "id": "timber",

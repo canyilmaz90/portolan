@@ -15,6 +15,8 @@
       ],
       "pop": 26800,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "rule (Sub-Saharan Africa): unwalled towns, pastoral lands or mobile royal camps in 1490 (Connah)",
       "resources": [
         {
           "id": "livestock",
@@ -36,6 +38,8 @@
       ],
       "pop": 66000,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "rule (Sub-Saharan Africa): unwalled towns, pastoral lands or mobile royal camps in 1490 (Connah)",
       "port": [
         39.45,
         15.61
@@ -69,6 +73,8 @@
       ],
       "pop": 127400,
       "slots": 8,
+      "walls": 0,
+      "wallsSource": "rule (Sub-Saharan Africa): unwalled towns, pastoral lands or mobile royal camps in 1490 (Connah)",
       "resources": [
         {
           "id": "grain",

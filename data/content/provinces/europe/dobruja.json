@@ -15,6 +15,8 @@
       ],
       "pop": 82100,
       "slots": 9,
+      "walls": 0,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Constanța (Köstence): small open Black Sea port in 1490 after ancient Tomis's walls fell into ruin",
       "port": [
         28.65,
         44.18
@@ -56,6 +58,8 @@
       ],
       "pop": 51700,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "port": [
         28.16,
         43.41
@@ -89,6 +93,8 @@
       ],
       "pop": 30400,
       "slots": 4,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Silistra: Byzantine-Bulgarian Drastar Danubian stone fortress and Ottoman sanjak capital",
       "resources": [
         {
           "id": "grain",
@@ -110,6 +116,8 @@
       ],
       "pop": 44400,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "port": [
         29.65,
         45.16

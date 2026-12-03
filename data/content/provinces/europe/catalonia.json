@@ -15,6 +15,8 @@
       ],
       "pop": 66800,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Roman walls of Barcelona (Q6928354, built 300); Buringh 1500: Barcelona 20k (CC0)",
       "port": [
         2.17,
         41.39
@@ -44,6 +46,8 @@
       ],
       "pop": 132900,
       "slots": 8,
+      "walls": 2,
+      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Gerona 6k (CC0)",
       "port": [
         3.07,
         42.26
@@ -97,6 +101,8 @@
       ],
       "pop": 82000,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Lerida 4k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -118,6 +124,8 @@
       ],
       "pop": 75000,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Vich 4k (CC0)",
       "resources": [
         {
           "id": "salt",
@@ -159,6 +167,8 @@
       ],
       "pop": 12700,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Recinte fortificat de Salàs de Pallars (Q43125582, built 1300)",
       "resources": [
         {
           "id": "grain",
@@ -192,6 +202,8 @@
       ],
       "pop": 50700,
       "slots": 7,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Tarragona 4k (CC0)",
       "port": [
         1.25,
         41.12
@@ -225,6 +237,8 @@
       ],
       "pop": 50200,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Edifici Portal dels Romeus (Q42907519, built 1300) (+1 nearby); Buringh 1500: Tortosa 5k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -246,6 +260,8 @@
       ],
       "pop": 41300,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy)",
       "resources": [
         {
           "id": "livestock",

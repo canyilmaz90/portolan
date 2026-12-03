@@ -15,6 +15,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Arabia): open desert or pastoral tribal district",
       "resources": []
     },
     {
@@ -27,6 +29,8 @@
       ],
       "pop": 3300,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Arabia): open desert or pastoral tribal district",
       "port": [
         42.7,
         15.7
@@ -52,6 +56,8 @@
       ],
       "pop": 44100,
       "slots": 7,
+      "walls": 1,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Zabid: Rasulid-Tahirid brick-walled Tihama capital with four gates",
       "port": [
         42.95,
         14.8

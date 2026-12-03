@@ -15,6 +15,8 @@
       ],
       "pop": 14600,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Poreč: Venetian walled peninsula town (Pentagonal Tower 1447, Round Tower 1474)",
       "port": [
         13.6,
         45.23
@@ -40,6 +42,8 @@
       ],
       "pop": 16400,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Pula: Venetian walled harbour town on Roman foundations",
       "port": [
         13.85,
         44.87

@@ -15,6 +15,8 @@
       ],
       "pop": 18600,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Mura di Gubbio: Montefeltro-era medieval stone hill walls (late 13th c.)",
       "resources": [
         {
           "id": "livestock",
@@ -36,6 +38,8 @@
       ],
       "pop": 59500,
       "slots": 6,
+      "walls": 2,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Urbino and Pesaro (seat): Montefeltro and Sforza brick walls and Rocca Costanza (1474-83)",
       "port": [
         12.91,
         43.91

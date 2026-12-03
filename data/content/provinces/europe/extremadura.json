@@ -15,6 +15,8 @@
       ],
       "pop": 8900,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (France/Iberia): rural or mountain district without a walled seat",
       "resources": [
         {
           "id": "livestock",
@@ -36,6 +38,8 @@
       ],
       "pop": 31200,
       "slots": 5,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Alcazaba of Badajoz (Q527301); Buringh 1500: Badajoz 9k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -61,6 +65,8 @@
       ],
       "pop": 24200,
       "slots": 4,
+      "walls": 2,
+      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Cacares 8k (CC0)",
       "resources": [
         {
           "id": "livestock",
@@ -86,6 +92,8 @@
       ],
       "pop": 33100,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Villanueva de la Serena 2k (CC0)",
       "resources": [
         {
           "id": "livestock",
@@ -115,6 +123,8 @@
       ],
       "pop": 43900,
       "slots": 5,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Alcazaba of Mérida (Q2832102, built 835); Buringh 1500: Merida 10k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -152,6 +162,8 @@
       ],
       "pop": 14000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (France/Iberia): rural or mountain district without a walled seat",
       "resources": [
         {
           "id": "grain",
@@ -185,6 +197,8 @@
       ],
       "pop": 17200,
       "slots": 4,
+      "walls": 2,
+      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Trujillo 8k (CC0)",
       "resources": [
         {
           "id": "livestock",
@@ -206,6 +220,8 @@
       ],
       "pop": 19100,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "rule (France/Iberia): rural or mountain district without a walled seat",
       "resources": [
         {
           "id": "livestock",

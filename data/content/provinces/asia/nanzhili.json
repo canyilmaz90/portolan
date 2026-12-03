@@ -15,6 +15,8 @@
       ],
       "pop": 870400,
       "slots": 8,
+      "walls": 2,
+      "wallsSource": "rule (Ming China): Ming brick-walled prefectural or provincial seat (Sen-dou Chang; Tracy)",
       "resources": [
         {
           "id": "rice",
@@ -44,6 +46,8 @@
       ],
       "pop": 1240400,
       "slots": 9,
+      "walls": 3,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), City Wall of Nanjing: Hongwu Emperor's 35 km brick walls (1366-86) and Ming Palace citadel",
       "resources": [
         {
           "id": "grain",
@@ -89,6 +93,8 @@
       ],
       "pop": 826900,
       "slots": 8,
+      "walls": 2,
+      "wallsSource": "rule (Ming China): Ming brick-walled prefectural or provincial seat (Sen-dou Chang; Tracy)",
       "port": [
         121.18,
         31.9
@@ -126,6 +132,8 @@
       ],
       "pop": 718000,
       "slots": 8,
+      "walls": 0,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Old City of Shanghai: unwalled county market town in 1490 (first city wall built only in 1553 against wokou raids)",
       "port": [
         121.34,
         30.74
@@ -159,6 +167,8 @@
       ],
       "pop": 2132500,
       "slots": 11,
+      "walls": 2,
+      "wallsSource": "rule (Ming China): Ming brick-walled prefectural or provincial seat (Sen-dou Chang; Tracy)",
       "port": [
         120.28,
         31.91
@@ -208,6 +218,8 @@
       ],
       "pop": 1240300,
       "slots": 9,
+      "walls": 2,
+      "wallsSource": "rule (Ming China): Ming brick-walled prefectural or provincial seat (Sen-dou Chang; Tracy)",
       "port": [
         119.36,
         34.75
@@ -253,6 +265,8 @@
       ],
       "pop": 522100,
       "slots": 7,
+      "walls": 1,
+      "wallsSource": "rule (Ming China): Ming walled county seat / xiancheng (Sen-dou Chang; Tracy)",
       "port": [
         120.785,
         33.165
@@ -282,6 +296,8 @@
       ],
       "pop": 2067200,
       "slots": 11,
+      "walls": 2,
+      "wallsSource": "rule (Ming China): Ming brick-walled prefectural or provincial seat (Sen-dou Chang; Tracy)",
       "resources": [
         {
           "id": "rice",

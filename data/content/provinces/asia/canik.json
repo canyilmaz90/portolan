@@ -15,6 +15,8 @@
       ],
       "pop": 23000,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Samsun: Seljuk-Ottoman coastal stone castle built after 1192 on the Black Sea shore",
       "port": [
         36.33,
         41.29
@@ -40,6 +42,8 @@
       ],
       "pop": 15800,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "resources": [
         {
           "id": "grain",
@@ -73,6 +77,8 @@
       ],
       "pop": 15800,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "port": [
         37.88,
         40.98
@@ -98,6 +104,8 @@
       ],
       "pop": 12600,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "resources": [
         {
           "id": "grain",
@@ -119,6 +127,8 @@
       ],
       "pop": 28400,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "port": [
         37.29,
         41.13

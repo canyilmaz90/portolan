@@ -15,6 +15,8 @@
       ],
       "pop": 304700,
       "slots": 5,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Fortress Wall of Seoul: Joseon capital stone wall (Hanyangdoseong, built 1396, rebuilt in stone 1422, 18.6 km)",
       "port": [
         126.7,
         37.46
@@ -44,6 +46,8 @@
       ],
       "pop": 195800,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "rule (Joseon Korea): unwalled interior county",
       "resources": [
         {
           "id": "rice",
@@ -65,6 +69,8 @@
       ],
       "pop": 217600,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "rule (Joseon Korea): walled provincial or coastal eupseong county fortress",
       "port": [
         126.48,
         37.75
@@ -90,6 +96,8 @@
       ],
       "pop": 130600,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Joseon Korea): unwalled interior county",
       "resources": [
         {
           "id": "rice",

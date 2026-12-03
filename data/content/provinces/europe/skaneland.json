@@ -15,6 +15,8 @@
       ],
       "pop": 11900,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
       "port": [
         15.28,
         56.21
@@ -44,6 +46,8 @@
       ],
       "pop": 44800,
       "slots": 8,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Halmstad defence walls (Q131736371, built 1300)",
       "port": [
         12.86,
         56.67
@@ -77,6 +81,8 @@
       ],
       "pop": 13400,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
       "resources": [
         {
           "id": "grain",
@@ -98,6 +104,8 @@
       ],
       "pop": 50900,
       "slots": 9,
+      "walls": 0,
+      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
       "port": [
         13.82,
         55.43

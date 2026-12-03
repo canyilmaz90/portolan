@@ -15,6 +15,8 @@
       ],
       "pop": 37900,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Deventer 7k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -36,6 +38,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": []
     },
     {
@@ -48,6 +52,8 @@
       ],
       "pop": 20200,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann)",
       "resources": [
         {
           "id": "flax",
@@ -69,6 +75,8 @@
       ],
       "pop": 50300,
       "slots": 4,
+      "walls": 2,
+      "wallsSource": "rule (HRE/Central Europe): major chartered or imperial city with stone walls (Isenmann); Buringh 1500: Utrecht 25k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -90,6 +98,8 @@
       ],
       "pop": 55200,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Sassenpoort (Q2221010, built 1406); Buringh 1500: Zwolle 7k (CC0)",
       "resources": [
         {
           "id": "grain",

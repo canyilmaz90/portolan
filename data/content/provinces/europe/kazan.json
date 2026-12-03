@@ -15,6 +15,8 @@
       ],
       "pop": 28700,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (nomad/steppe): pastoral nomadic or steppe lands without walled towns",
       "resources": [
         {
           "id": "grain",
@@ -36,6 +38,8 @@
       ],
       "pop": 167600,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "rule (nomad/steppe): pastoral nomadic or steppe lands without walled towns",
       "resources": [
         {
           "id": "livestock",
@@ -73,6 +77,8 @@
       ],
       "pop": 184400,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "rule (nomad/steppe): pastoral nomadic or steppe lands without walled towns",
       "resources": [
         {
           "id": "grain",
@@ -114,6 +120,8 @@
       ],
       "pop": 35900,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (nomad/steppe): pastoral nomadic or steppe lands without walled towns",
       "resources": [
         {
           "id": "timber",
@@ -135,6 +143,8 @@
       ],
       "pop": 35900,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (nomad/steppe): pastoral nomadic or steppe lands without walled towns",
       "resources": [
         {
           "id": "grain",
@@ -156,6 +166,8 @@
       ],
       "pop": 93300,
       "slots": 6,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Kazan Kremlin: fortified Khanate of Kazan capital citadel on the Kazanka river",
       "resources": [
         {
           "id": "grain",
@@ -185,6 +197,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (nomad/steppe): pastoral nomadic or steppe lands without walled towns",
       "resources": []
     },
     {
@@ -197,6 +211,8 @@
       ],
       "pop": 14400,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (nomad/steppe): pastoral nomadic or steppe lands without walled towns",
       "resources": [
         {
           "id": "grain",
@@ -218,6 +234,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (nomad/steppe): pastoral nomadic or steppe lands without walled towns",
       "resources": []
     },
     {
@@ -230,6 +248,8 @@
       ],
       "pop": 93300,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "rule (nomad/steppe): pastoral nomadic or steppe lands without walled towns",
       "resources": [
         {
           "id": "grain",
@@ -259,6 +279,8 @@
       ],
       "pop": 36700,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "rule (nomad/steppe): pastoral nomadic or steppe lands without walled towns",
       "resources": [
         {
           "id": "grain",
@@ -284,6 +306,8 @@
       ],
       "pop": 45300,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "rule (nomad/steppe): pastoral nomadic or steppe lands without walled towns",
       "resources": [
         {
           "id": "grain",

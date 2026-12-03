@@ -15,6 +15,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (France/Iberia): rural or mountain district without a walled seat",
       "resources": []
     },
     {
@@ -27,6 +29,8 @@
       ],
       "pop": 39400,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Loja 4k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -48,6 +52,8 @@
       ],
       "pop": 98500,
       "slots": 7,
+      "walls": 3,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Alcazaba of Málaga and Gibralfaro: double Nasrid-Castilian stone citadel and city walls",
       "port": [
         -4.42,
         36.72
@@ -81,6 +87,8 @@
       ],
       "pop": 108700,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Ronda 7k (CC0)",
       "port": [
         -4.89,
         36.51
@@ -114,6 +122,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Olvera 2k (CC0)",
       "resources": []
     }
   ]

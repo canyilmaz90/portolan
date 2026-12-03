@@ -15,6 +15,8 @@
       ],
       "pop": 67300,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Roter Turm (Q1421149, built 1150); Buringh 1500: Chemnitz 3k (CC0)",
       "resources": [
         {
           "id": "coal",
@@ -48,6 +50,8 @@
       ],
       "pop": 103700,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Dresden 5k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -73,6 +77,8 @@
       ],
       "pop": 7900,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": [
         {
           "id": "timber",
@@ -94,6 +100,8 @@
       ],
       "pop": 12800,
       "slots": 3,
+      "walls": 2,
+      "wallsSource": "rule (HRE/Central Europe): major chartered or imperial city with stone walls (Isenmann); Buringh 1500: Freiberg 8k (CC0)",
       "resources": [
         {
           "id": "silver",
@@ -115,6 +123,8 @@
       ],
       "pop": 25900,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": [
         {
           "id": "stone",
@@ -136,6 +146,8 @@
       ],
       "pop": 25900,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": [
         {
           "id": "timber",

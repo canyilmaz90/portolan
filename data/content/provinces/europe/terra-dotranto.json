@@ -15,6 +15,8 @@
       ],
       "pop": 77400,
       "slots": 5,
+      "walls": 2,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Brindisi: medieval and Aragonese harbour walls, Castello Svevo and Forte a Mare (1481)",
       "port": [
         17.94,
         40.64
@@ -48,6 +50,8 @@
       ],
       "pop": 162600,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Lecce: medieval walls and Aragonese royal castle (prior to Charles V's 1539 bastions)",
       "port": [
         18.49,
         40.15
@@ -77,6 +81,8 @@
       ],
       "pop": 144000,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Taranto: fortified island city and Castello Aragonese (rebuilt 1486-92)",
       "port": [
         17.24,
         40.47

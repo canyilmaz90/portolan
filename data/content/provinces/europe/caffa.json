@@ -15,6 +15,8 @@
       ],
       "pop": 43800,
       "slots": 9,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "port": [
         37.32,
         44.89
@@ -56,6 +58,8 @@
       ],
       "pop": 49800,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Genoese fortress (Feodosia): Genoese double stone walls and citadel taken by the Ottomans in 1475",
       "port": [
         34.97,
         44.85
@@ -93,6 +97,8 @@
       ],
       "pop": 18200,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Kerch (Vospro): Genoese-Ottoman fortified strait port (prior to 18th-c. Yenikale)",
       "port": [
         36.48,
         45.36
@@ -118,6 +124,8 @@
       ],
       "pop": 99700,
       "slots": 10,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Mangup and Kalamita Fortress: Crimean Principality of Theodoro stone cliff citadel and port fortress (taken 1475)",
       "port": [
         33.52,
         44.6

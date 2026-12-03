@@ -15,6 +15,8 @@
       ],
       "pop": 49000,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy)",
       "resources": [
         {
           "id": "grain",
@@ -40,6 +42,8 @@
       ],
       "pop": 57900,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Astorga 7k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -85,6 +89,8 @@
       ],
       "pop": 18400,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Ciudad Rodrigo 5k (CC0)",
       "resources": [
         {
           "id": "livestock",
@@ -106,6 +112,8 @@
       ],
       "pop": 42600,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Leon 5k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -127,6 +135,8 @@
       ],
       "pop": 30500,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (France/Iberia): rural or mountain district without a walled seat",
       "resources": [
         {
           "id": "grain",
@@ -148,6 +158,8 @@
       ],
       "pop": 104100,
       "slots": 6,
+      "walls": 2,
+      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Salamanca 12k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -177,6 +189,8 @@
       ],
       "pop": 76400,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Zamora 5k (CC0)",
       "resources": [
         {
           "id": "wine",

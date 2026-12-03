@@ -15,6 +15,8 @@
       ],
       "pop": 24800,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): City wall (Q124537450, built 1275); Buringh 1500: Kilkenny 3k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -56,6 +58,8 @@
       ],
       "pop": 49500,
       "slots": 9,
+      "walls": 0,
+      "wallsSource": "rule (Gaelic Ireland): unwalled Gaelic lordship (tower houses rather than town walls)",
       "resources": [
         {
           "id": "grain",

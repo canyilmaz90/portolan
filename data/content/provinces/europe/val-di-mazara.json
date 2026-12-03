@@ -15,6 +15,8 @@
       ],
       "pop": 267000,
       "slots": 8,
+      "walls": 2,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Agrigento: medieval walled hill city and Norman-Aragonese fortifications",
       "port": [
         13.08,
         37.51
@@ -64,6 +66,8 @@
       ],
       "pop": 97500,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Caltanissetta: Moncada medieval walled town and Castello di Pietrarossa",
       "port": [
         14.25,
         37.07
@@ -93,6 +97,8 @@
       ],
       "pop": 87500,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Cefalù and Polizzi Generosa: Norman-medieval walled towns of the Madonie",
       "port": [
         14.02,
         38.04
@@ -122,6 +128,8 @@
       ],
       "pop": 318800,
       "slots": 8,
+      "walls": 2,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Mura di Palermo: Punic-Arab-Norman stone circuit, Castello a Mare and Palazzo dei Normanni",
       "port": [
         13.36,
         38.12
@@ -159,6 +167,8 @@
       ],
       "pop": 226800,
       "slots": 9,
+      "walls": 2,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Trapani: Aragonese walled peninsula port and Castello di Terra",
       "port": [
         12.51,
         38.02

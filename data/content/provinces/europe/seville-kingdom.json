@@ -15,6 +15,8 @@
       ],
       "pop": 49600,
       "slots": 3,
+      "walls": 2,
+      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Antequera 10k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -48,6 +50,8 @@
       ],
       "pop": 59800,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Aracena 7k (CC0)",
       "resources": [
         {
           "id": "copper",
@@ -77,6 +81,8 @@
       ],
       "pop": 222500,
       "slots": 8,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Cerca medieval (Q43160197) (+1 nearby); Buringh 1500: Cadiz 2k (CC0)",
       "port": [
         -6.29,
         36.53
@@ -118,6 +124,8 @@
       ],
       "pop": 78800,
       "slots": 4,
+      "walls": 2,
+      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Ecija 17k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -139,6 +147,8 @@
       ],
       "pop": 207900,
       "slots": 7,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Huelva 3k (CC0)",
       "port": [
         -6.95,
         37.26
@@ -176,6 +186,8 @@
       ],
       "pop": 143600,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Algeciras 2k (CC0)",
       "port": [
         -5.45,
         36.13
@@ -209,6 +221,8 @@
       ],
       "pop": 29900,
       "slots": 3,
+      "walls": 2,
+      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Osuna 9k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -230,6 +244,8 @@
       ],
       "pop": 180500,
       "slots": 8,
+      "walls": 3,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Walls of Seville and Alcázar of Seville: Almohad stone-and-rammed-earth city walls, Torre del Oro and royal Reales Alcázares citadel; Buringh 1500: Sevilla 45k (CC0)",
       "resources": [
         {
           "id": "olive-oil",

@@ -15,6 +15,8 @@
       ],
       "pop": 102100,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Draa River: desert oasis valley of scattered rural mudbrick village ksour without a walled city in 1490",
       "resources": [
         {
           "id": "fruit",
@@ -40,6 +42,8 @@
       ],
       "pop": 77900,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "rule (Maghreb): open Saharan, steppe, mountain or rural tribal district without a walled medina",
       "resources": [
         {
           "id": "livestock",
@@ -73,6 +77,8 @@
       ],
       "pop": 136100,
       "slots": 8,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Taroudant: walled regional capital of the Souss valley (medieval walls prior to 1528 Saadian rebuilding)",
       "port": [
         -9.67,
         30.07

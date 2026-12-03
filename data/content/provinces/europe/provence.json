@@ -15,6 +15,8 @@
       ],
       "pop": 84300,
       "slots": 5,
+      "walls": 2,
+      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Aix 13k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -36,6 +38,8 @@
       ],
       "pop": 21900,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Apt 3k (CC0)",
       "resources": [
         {
           "id": "fruit",
@@ -57,6 +61,8 @@
       ],
       "pop": 89800,
       "slots": 4,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Tower of Roland (Q128377942, built 500); Buringh 1500: Arles 10k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -94,6 +100,8 @@
       ],
       "pop": 26300,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Digne-les-Bains 1k (CC0)",
       "resources": [
         {
           "id": "livestock",
@@ -119,6 +127,8 @@
       ],
       "pop": 70100,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Draguignan 2k (CC0)",
       "port": [
         6.74,
         43.43
@@ -152,6 +162,8 @@
       ],
       "pop": 83200,
       "slots": 7,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Manosque 2k (CC0)",
       "resources": [
         {
           "id": "olive-oil",
@@ -193,6 +205,8 @@
       ],
       "pop": 52600,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Grasse 3k (CC0)",
       "port": [
         7.12,
         43.58
@@ -226,6 +240,8 @@
       ],
       "pop": 113900,
       "slots": 6,
+      "walls": 2,
+      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Marseille 21k (CC0)",
       "port": [
         5.37,
         43.3
@@ -259,6 +275,8 @@
       ],
       "pop": 84300,
       "slots": 7,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Toulon 3k (CC0)",
       "port": [
         5.935,
         43.115

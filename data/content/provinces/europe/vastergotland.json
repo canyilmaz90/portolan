@@ -15,6 +15,8 @@
       ],
       "pop": 22900,
       "slots": 7,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Älvsborg Fortress (Q372141, built 1360); Buringh 1500: Goeteborg 1k (CC0)",
       "port": [
         11.97,
         57.71
@@ -52,6 +54,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
       "resources": []
     },
     {
@@ -64,6 +68,8 @@
       ],
       "pop": 46300,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
       "resources": [
         {
           "id": "grain",

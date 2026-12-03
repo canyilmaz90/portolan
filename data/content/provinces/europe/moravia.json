@@ -15,6 +15,8 @@
       ],
       "pop": 112700,
       "slots": 4,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Špilberk Castle (Q118256, built 1300); Buringh 1500: Brno 9k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -36,6 +38,8 @@
       ],
       "pop": 247900,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann)",
       "resources": [
         {
           "id": "grain",
@@ -73,6 +77,8 @@
       ],
       "pop": 187900,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann)",
       "resources": [
         {
           "id": "grain",
@@ -114,6 +120,8 @@
       ],
       "pop": 112700,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann)",
       "resources": [
         {
           "id": "grain",
@@ -139,6 +147,8 @@
       ],
       "pop": 225400,
       "slots": 5,
+      "walls": 2,
+      "wallsSource": "rule (HRE/Central Europe): major chartered or imperial city with stone walls (Isenmann); Buringh 1500: Olomouc 12k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -164,6 +174,8 @@
       ],
       "pop": 60100,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": [
         {
           "id": "timber",
@@ -185,6 +197,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): City walls of Svitavy (Q136331063, built 1400)",
       "resources": []
     },
     {
@@ -197,6 +211,8 @@
       ],
       "pop": 60100,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): City walls of Třebíč (Q38191468, built 1335)",
       "resources": [
         {
           "id": "grain",
@@ -218,6 +234,8 @@
       ],
       "pop": 75100,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Prostejov 2k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -235,6 +253,8 @@
       ],
       "pop": 37600,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": [
         {
           "id": "timber",
@@ -256,6 +276,8 @@
       ],
       "pop": 90200,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": [
         {
           "id": "grain",

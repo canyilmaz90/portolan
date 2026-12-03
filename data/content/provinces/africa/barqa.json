@@ -15,6 +15,8 @@
       ],
       "pop": 23700,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Qasr, Ajdabiya (Q104812800, built 972)",
       "port": [
         19.585,
         30.41
@@ -48,6 +50,8 @@
       ],
       "pop": 56200,
       "slots": 7,
+      "walls": 1,
+      "wallsSource": "rule (Egypt/Levant): walled Mamluk town or port",
       "port": [
         20.07,
         32.12
@@ -85,6 +89,8 @@
       ],
       "pop": 75200,
       "slots": 8,
+      "walls": 2,
+      "wallsSource": "rule (Egypt/Levant): major Mamluk walled provincial city (Raymond)",
       "port": [
         22.635,
         32.77
@@ -148,6 +154,8 @@
       ],
       "pop": 20200,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "rule (Egypt/Levant): open rural Nile or desert district",
       "port": [
         23.97,
         32.08

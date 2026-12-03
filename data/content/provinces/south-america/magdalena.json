@@ -15,6 +15,8 @@
       ],
       "pop": 146900,
       "slots": 10,
+      "walls": 0,
+      "wallsSource": "rule (Americas): unwalled Mesoamerican, Andean or indigenous settlement in 1490 (Hassig; D'Altroy)",
       "port": [
         -74.25,
         11.01

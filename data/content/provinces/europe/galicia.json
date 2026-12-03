@@ -15,6 +15,8 @@
       ],
       "pop": 64800,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: La Coruna 3k (CC0)",
       "port": [
         -8.41,
         43.37
@@ -56,6 +58,8 @@
       ],
       "pop": 83200,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Lugo 3k (CC0)",
       "resources": [
         {
           "id": "livestock",
@@ -85,6 +89,8 @@
       ],
       "pop": 50200,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Mondonedo 2k (CC0)",
       "port": [
         -7.6,
         43.66
@@ -114,6 +120,8 @@
       ],
       "pop": 124500,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Orense 5k (CC0)",
       "resources": [
         {
           "id": "wine",
@@ -147,6 +155,8 @@
       ],
       "pop": 106100,
       "slots": 8,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Fortress and Archbishop's Towers (Pontevedra) (Q137572980, built 1180); Buringh 1500: Pontevedra 4k (CC0)",
       "port": [
         -8.64,
         42.43
@@ -180,6 +190,8 @@
       ],
       "pop": 76300,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Muralla de Santiago de Compostela (Q2513091, built 1100); Buringh 1500: Santiago 5k (CC0)",
       "port": [
         -9.06,
         42.78

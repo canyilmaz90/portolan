@@ -15,6 +15,8 @@
       ],
       "pop": 54300,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "rule (Maritime Southeast Asia): open coastal or island settlement (Reid)",
       "resources": [
         {
           "id": "rice",
@@ -36,6 +38,8 @@
       ],
       "pop": 42500,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "rule (Maritime Southeast Asia): open coastal or island settlement (Reid)",
       "port": [
         100.35,
         -0.95
@@ -69,6 +73,8 @@
       ],
       "pop": 5100,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Maritime Southeast Asia): open coastal or island settlement (Reid)",
       "port": [
         100.81,
         2.15
@@ -94,6 +100,8 @@
       ],
       "pop": 62800,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (Maritime Southeast Asia): palisaded or brick-walled royal kraton port (Reid)",
       "resources": [
         {
           "id": "rice",

@@ -15,6 +15,8 @@
       ],
       "pop": 132600,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Citadel of Qaitbay: Mamluk coastal stone walls and Qaitbay fortress (completed 1479)",
       "port": [
         29.92,
         31.2
@@ -70,6 +72,8 @@
       ],
       "pop": 112500,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (Egypt/Levant): walled Mamluk town or port",
       "port": [
         30.42,
         31.4
@@ -111,6 +115,8 @@
       ],
       "pop": 100100,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (Egypt/Levant): walled Mamluk town or port",
       "port": [
         31.81,
         31.42
@@ -144,6 +150,8 @@
       ],
       "pop": 281600,
       "slots": 8,
+      "walls": 2,
+      "wallsSource": "rule (Egypt/Levant): major Mamluk walled provincial city (Raymond)",
       "resources": [
         {
           "id": "grain",

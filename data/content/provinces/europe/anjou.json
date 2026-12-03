@@ -15,6 +15,8 @@
       ],
       "pop": 113900,
       "slots": 6,
+      "walls": 2,
+      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Angers 13k (CC0)",
       "resources": [
         {
           "id": "wine",
@@ -44,6 +46,8 @@
       ],
       "pop": 24100,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (France/Iberia): rural or mountain district without a walled seat",
       "resources": [
         {
           "id": "grain",
@@ -65,6 +69,8 @@
       ],
       "pop": 95300,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Saumur 5k (CC0)",
       "resources": [
         {
           "id": "wine",

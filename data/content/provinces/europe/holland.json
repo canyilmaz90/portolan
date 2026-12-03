@@ -15,6 +15,8 @@
       ],
       "pop": 15000,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Alkmaar 5k (CC0)",
       "port": [
         4.63,
         52.62
@@ -40,6 +42,8 @@
       ],
       "pop": 6400,
       "slots": 3,
+      "walls": 2,
+      "wallsSource": "rule (HRE/Central Europe): major chartered or imperial city with stone walls (Isenmann); Buringh 1500: Amsterdam 12k (CC0)",
       "resources": [
         {
           "id": "fish",
@@ -61,6 +65,8 @@
       ],
       "pop": 18800,
       "slots": 3,
+      "walls": 2,
+      "wallsSource": "rule (HRE/Central Europe): major chartered or imperial city with stone walls (Isenmann); Buringh 1500: Dordrecht 10k (CC0)",
       "resources": [
         {
           "id": "fish",
@@ -82,6 +88,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 2,
+      "wallsSource": "rule (HRE/Central Europe): major chartered or imperial city with stone walls (Isenmann); Buringh 1500: Gouda 11k (CC0)",
       "resources": []
     },
     {
@@ -94,6 +102,8 @@
       ],
       "pop": 18800,
       "slots": 3,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Amsterdamse Poort (Q2689330, built 1355) (+4 nearby); Buringh 1500: Haarlem 12k (CC0)",
       "resources": [
         {
           "id": "livestock",
@@ -115,6 +125,8 @@
       ],
       "pop": 33000,
       "slots": 5,
+      "walls": 2,
+      "wallsSource": "rule (HRE/Central Europe): major chartered or imperial city with stone walls (Isenmann); Buringh 1500: Leiden 14k (CC0)",
       "port": [
         4.4,
         52.2
@@ -144,6 +156,8 @@
       ],
       "pop": 69400,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "rule (HRE/Central Europe): major chartered or imperial city with stone walls (Isenmann); Buringh 1500: Middelburg 7k (CC0)",
       "port": [
         3.61,
         51.5

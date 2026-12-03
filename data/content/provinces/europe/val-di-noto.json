@@ -15,6 +15,8 @@
       ],
       "pop": 77500,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Ragusa (Sicily): medieval walled hill town (Ibla)",
       "port": [
         14.85,
         36.73
@@ -48,6 +50,8 @@
       ],
       "pop": 103700,
       "slots": 6,
+      "walls": 2,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Siracusa: fortified island of Ortigia with Castello Maniace (1239)",
       "port": [
         15.29,
         37.07

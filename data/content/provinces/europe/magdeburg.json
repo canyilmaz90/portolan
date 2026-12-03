@@ -15,6 +15,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Burg 2k (CC0)",
       "resources": []
     },
     {
@@ -27,6 +29,8 @@
       ],
       "pop": 20700,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Dessau 2k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -48,6 +52,8 @@
       ],
       "pop": 168300,
       "slots": 6,
+      "walls": 2,
+      "wallsSource": "rule (HRE/Central Europe): major chartered or imperial city with stone walls (Isenmann); Buringh 1500: Halberstadt 10k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -69,6 +75,8 @@
       ],
       "pop": 168300,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Halle 7k (CC0)",
       "resources": [
         {
           "id": "salt",
@@ -90,6 +98,8 @@
       ],
       "pop": 29300,
       "slots": 4,
+      "walls": 2,
+      "wallsSource": "rule (HRE/Central Europe): major chartered or imperial city with stone walls (Isenmann); Buringh 1500: Magdeburg 18k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -111,6 +121,8 @@
       ],
       "pop": 25900,
       "slots": 3,
+      "walls": 2,
+      "wallsSource": "rule (HRE/Central Europe): major chartered or imperial city with stone walls (Isenmann); Buringh 1500: Eisleben 9k (CC0)",
       "resources": [
         {
           "id": "copper",
@@ -132,6 +144,8 @@
       ],
       "pop": 25900,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Bernburg 3k (CC0)",
       "resources": [
         {
           "id": "grain",

@@ -15,6 +15,8 @@
       ],
       "pop": 10800,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Maghreb): open Saharan, steppe, mountain or rural tribal district without a walled medina",
       "resources": [
         {
           "id": "fruit",
@@ -36,6 +38,8 @@
       ],
       "pop": 26800,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "rule (Maghreb): walled medina or coastal port (Bennison; Raymond)",
       "port": [
         -2.93,
         35.17

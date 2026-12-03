@@ -15,6 +15,8 @@
       ],
       "pop": 18300,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Castle of Arta: Byzantine-Despotate stone fortress garrisoned by the Ottomans from 1449",
       "port": [
         20.745,
         38.96
@@ -60,6 +62,8 @@
       ],
       "pop": 31800,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Ioannina Castle: Byzantine-Despotate peninsula stone walls and citadels (1378); Buringh 1500: Ioannina 5k (CC0)",
       "port": [
         20.265,
         39.5

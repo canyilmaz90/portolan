@@ -15,6 +15,8 @@
       ],
       "pop": 45600,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
       "resources": [
         {
           "id": "grain",
@@ -36,6 +38,8 @@
       ],
       "pop": 24000,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
       "resources": [
         {
           "id": "timber",
@@ -61,6 +65,8 @@
       ],
       "pop": 95900,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Chernihiv Val (Q4513535); Buringh 1500: Cernigov 1k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -86,6 +92,8 @@
       ],
       "pop": 24000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
       "resources": [
         {
           "id": "timber",
@@ -107,6 +115,8 @@
       ],
       "pop": 35900,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Kursk Kremlin (Q104758836, built 1095); Buringh 1500: Kursk 6k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -128,6 +138,8 @@
       ],
       "pop": 26400,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
       "resources": [
         {
           "id": "grain",
@@ -153,6 +165,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
       "resources": []
     },
     {
@@ -165,6 +179,8 @@
       ],
       "pop": 14400,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
       "resources": [
         {
           "id": "grain",
@@ -186,6 +202,8 @@
       ],
       "pop": 43200,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
       "resources": [
         {
           "id": "grain",
@@ -211,6 +229,8 @@
       ],
       "pop": 19200,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
       "resources": [
         {
           "id": "timber",
@@ -232,6 +252,8 @@
       ],
       "pop": 19200,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
       "resources": [
         {
           "id": "timber",

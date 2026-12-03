@@ -15,6 +15,8 @@
       ],
       "pop": 40300,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "rule (Egypt/Levant): open rural Nile or desert district",
       "port": [
         33.8,
         31.13
@@ -48,6 +50,8 @@
       ],
       "pop": 169200,
       "slots": 8,
+      "walls": 2,
+      "wallsSource": "rule (Egypt/Levant): major Mamluk walled provincial city (Raymond)",
       "port": [
         32.215,
         31.28
@@ -101,6 +105,8 @@
       ],
       "pop": 17600,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "rule (Egypt/Levant): walled Mamluk town or port",
       "port": [
         33.62,
         28.24
@@ -160,6 +166,8 @@
       ],
       "pop": 14400,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "rule (Egypt/Levant): walled Mamluk town or port",
       "port": [
         32.55,
         29.97

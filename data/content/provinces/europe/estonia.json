@@ -15,6 +15,8 @@
       ],
       "pop": 60000,
       "slots": 8,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Nun's Gate (Q16412417, built 1400); Buringh 1500: Tallinn 5k (CC0)",
       "port": [
         24.75,
         59.44
@@ -52,6 +54,8 @@
       ],
       "pop": 17700,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann)",
       "resources": [
         {
           "id": "fish",
@@ -77,6 +81,8 @@
       ],
       "pop": 33600,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann)",
       "resources": [
         {
           "id": "grain",
@@ -102,6 +108,8 @@
       ],
       "pop": 9600,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": [
         {
           "id": "grain",
@@ -123,6 +131,8 @@
       ],
       "pop": 14400,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": [
         {
           "id": "grain",
@@ -144,6 +154,8 @@
       ],
       "pop": 24000,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann)",
       "port": [
         26.53,
         59.5

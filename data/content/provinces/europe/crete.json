@@ -15,6 +15,8 @@
       ],
       "pop": 21300,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Fortifications of Chania (Q20948944, built 1336)",
       "port": [
         24.02,
         35.51
@@ -40,6 +42,8 @@
       ],
       "pop": 76000,
       "slots": 6,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Fortifications of Heraklion: Venetian Candia medieval stone circuit (bastions expanded from 1462)",
       "port": [
         25.14,
         35.34
@@ -77,6 +81,8 @@
       ],
       "pop": 17100,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "rule (Venetian/Latin East): fortified Mediterranean maritime stronghold",
       "port": [
         25.72,
         35.19
@@ -106,6 +112,8 @@
       ],
       "pop": 10900,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "rule (Venetian/Latin East): fortified Mediterranean maritime stronghold",
       "port": [
         24.485,
         35.37
