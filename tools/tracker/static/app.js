@@ -26,6 +26,72 @@ function h(tag, props, ...kids) {
   return el;
 }
 const $ = (s) => document.querySelector(s);
+// ---------- image viewer ----------
+// A click on any thumbnail opens every image of the task in a viewer over the page, in the order the
+// task shows them: arrows, the keys or a swipe move between them; Esc, the cross or the backdrop close it.
+// A ctrl-, shift- or middle-click still opens the image in a new tab.
+let viewer = null;
+function openViewer(ev) {
+  if (ev.button !== 0 || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+  ev.preventDefault();
+  const scope = ev.currentTarget.closest("#sheet") || document.body;
+  const links = [...scope.querySelectorAll(".thumbs a")];
+  const items = links.map((a) => ({ url: a.getAttribute("href"), name: a.title || "" }));
+  let i = Math.max(0, links.indexOf(ev.currentTarget));
+  closeViewer();
+  const img = h("img", { class: "lb-img", alt: "" });
+  const cap = h("div", { class: "lb-cap" });
+  const orig = h("a", { class: "lb-orig", target: "_blank", rel: "noopener", text: "Original ↗" });
+  const prev = h("button", { class: "lb-nav lb-prev", type: "button", "aria-label": "Previous image", text: "‹", onclick: (e) => { e.stopPropagation(); go(-1); } });
+  const next = h("button", { class: "lb-nav lb-next", type: "button", "aria-label": "Next image", text: "›", onclick: (e) => { e.stopPropagation(); go(1); } });
+  const close = h("button", { class: "lb-close", type: "button", "aria-label": "Close", text: "×", onclick: closeViewer });
+  const root = h("div", { class: "lightbox", role: "dialog", "aria-modal": "true", tabindex: "-1",
+    onclick: (e) => { if (e.target === root || e.target === stage) closeViewer(); } });
+  const stage = h("div", { class: "lb-stage" }, img);
+  root.append(stage, prev, next, close, h("div", { class: "lb-bar" }, cap, orig));
+  function show() {
+    const it = items[i];
+    img.src = it.url; img.alt = it.name;
+    cap.textContent = `${i + 1} / ${items.length}  ·  ${it.name}`;
+    orig.href = it.url;
+    prev.hidden = next.hidden = items.length < 2;
+    // Load the neighbours ahead, so moving through a long set does not wait on each image.
+    for (const d of [1, -1]) { const n = items[(i + d + items.length) % items.length]; if (n) new Image().src = n.url; }
+  }
+  function go(d) { if (items.length > 1) { i = (i + d + items.length) % items.length; show(); } }
+  function key(e) {
+    if (e.key === "Escape") closeViewer();
+    else if (e.key === "ArrowLeft") go(-1);
+    else if (e.key === "ArrowRight") go(1);
+    else return;
+    e.preventDefault();
+    e.stopPropagation(); // the page's own Esc would close the task under the viewer too
+  }
+  let tx = null, ty = null;
+  stage.addEventListener("touchstart", (e) => { if (e.touches.length === 1) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; } else tx = null; }, { passive: true });
+  stage.addEventListener("touchend", (e) => {
+    if (tx === null || (window.visualViewport && window.visualViewport.scale > 1.01)) return;
+    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    tx = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) go(dx < 0 ? 1 : -1);
+  }, { passive: true });
+  document.addEventListener("keydown", key, true);
+  document.body.classList.add("lb-open");
+  document.body.append(root);
+  viewer = { root, key, back: ev.currentTarget };
+  show();
+  root.focus();
+}
+function closeViewer() {
+  if (!viewer) return;
+  document.removeEventListener("keydown", viewer.key, true);
+  viewer.root.remove();
+  document.body.classList.remove("lb-open");
+  const back = viewer.back;
+  viewer = null;
+  if (back && back.isConnected) back.focus();
+}
+
 function ls(k, def) { try { const v = localStorage.getItem(k); return v === null ? def : JSON.parse(v); } catch (e) { return def; } }
 function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } }
 
@@ -516,7 +582,7 @@ function buildSheet(key, sheet) {
       h("details", { class: "hist" }, h("summary", { text: "History" }), histBox)));
 
   function thumbs(list) {
-    return h("div", { class: "thumbs" }, list.map((a) => h("a", { href: a.url, target: "_blank", rel: "noopener", title: a.filename }, h("img", { src: a.url, alt: a.filename, loading: "lazy" }))));
+    return h("div", { class: "thumbs" }, list.map((a) => h("a", { href: a.url, target: "_blank", rel: "noopener", title: a.filename, onclick: openViewer }, h("img", { src: a.url, alt: a.filename, loading: "lazy" }))));
   }
 
   function paint(force) {

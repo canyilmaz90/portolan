@@ -158,3 +158,18 @@ details.hist summary { min-height: 44px; display: flex; align-items: center; cur
 .dlg .btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
 @media (min-width: 760px) { #modal { align-items: center; } .dlg { border-radius: 16px; } }
 #toast { width: max-content; position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 50; background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 10px; max-width: 90vw; }
+/* Image viewer: every image of a task over the page, moved through with arrows, keys or a swipe. */
+body.lb-open { overflow: hidden; }
+.lightbox { position: fixed; inset: 0; z-index: 1000; background: rgba(12,10,7,.95); display: flex; flex-direction: column; outline: none; }
+.lb-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 12px 64px; }
+.lb-img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 4px; box-shadow: 0 8px 32px rgba(0,0,0,.6); }
+.lb-bar { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); color: #eadfc6; font-size: .9rem; }
+.lb-cap { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.lb-orig { color: #d3ae52; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; }
+.lb-nav, .lb-close { position: absolute; border: 0; background: rgba(255,255,255,.08); color: #eadfc6; border-radius: 50%; width: 48px; height: 48px; font-size: 2rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.lb-nav:hover, .lb-close:hover { background: rgba(255,255,255,.18); }
+.lb-nav[hidden] { display: none; }
+.lb-prev { left: 8px; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 8px; top: 50%; transform: translateY(-50%); }
+.lb-close { top: calc(8px + env(safe-area-inset-top)); right: 8px; font-size: 1.8rem; }
+@media (max-width: 640px) { .lb-stage { padding: 56px 0 4px; } .lb-nav { top: auto; bottom: 56px; transform: none; } }
