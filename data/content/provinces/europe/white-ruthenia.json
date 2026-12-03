@@ -15,6 +15,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
       "resources": []
     },
     {
@@ -27,6 +29,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
       "resources": []
     },
     {
@@ -39,6 +43,8 @@
       ],
       "pop": 67100,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts; Buringh 1500: Mogilev 1k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -64,6 +70,8 @@
       ],
       "pop": 19200,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
       "resources": [
         {
           "id": "grain",
@@ -85,6 +93,8 @@
       ],
       "pop": 47900,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
       "resources": [
         {
           "id": "timber",
@@ -110,6 +120,8 @@
       ],
       "pop": 83800,
       "slots": 5,
+      "walls": 2,
+      "wallsSource": "rule (Eastern Europe): major royal or regional walled city; Buringh 1500: Polock 10k (CC0)",
       "resources": [
         {
           "id": "furs",
@@ -135,6 +147,8 @@
       ],
       "pop": 43100,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
       "resources": [
         {
           "id": "timber",

@@ -15,6 +15,8 @@
       ],
       "pop": 42500,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts; Buringh 1500: Miskolc 3k (CC0)",
       "resources": [
         {
           "id": "wine",
@@ -40,6 +42,8 @@
       ],
       "pop": 59500,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts; Buringh 1500: Eger 1k (CC0)",
       "resources": [
         {
           "id": "wine",
@@ -61,6 +65,8 @@
       ],
       "pop": 12800,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
       "resources": [
         {
           "id": "coal",

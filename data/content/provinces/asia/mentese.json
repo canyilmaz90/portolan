@@ -15,6 +15,8 @@
       ],
       "pop": 15800,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "resources": [
         {
           "id": "timber",
@@ -36,6 +38,8 @@
       ],
       "pop": 31500,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "port": [
         27.27,
         37.38
@@ -80,6 +84,8 @@
       ],
       "pop": 12600,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "port": [
         27.43,
         37.04
@@ -117,6 +123,8 @@
       ],
       "pop": 19000,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "port": [
         28.265,
         36.855
@@ -146,6 +154,8 @@
       ],
       "pop": 12600,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "port": [
         29.12,
         36.62
@@ -171,6 +181,8 @@
       ],
       "pop": 15800,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): city gate (Q139435638)",
       "resources": [
         {
           "id": "marble",

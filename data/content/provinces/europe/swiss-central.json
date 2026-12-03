@@ -15,6 +15,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": []
     },
     {
@@ -27,6 +29,8 @@
       ],
       "pop": 13100,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": [
         {
           "id": "stone",
@@ -48,6 +52,8 @@
       ],
       "pop": 28200,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Luzern 3k (CC0)",
       "resources": [
         {
           "id": "fish",
@@ -69,6 +75,8 @@
       ],
       "pop": 33800,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): City fortifications (city wall, Cheibenturm tower, Zytturm tower, Knopfliturm tower, Huwilerturm tower, Pulverturm tower, Kapuzinerturm tower, Schatzturm tower, Liebfrauen chapel) (Q136296130)",
       "resources": [
         {
           "id": "fish",
@@ -98,6 +106,8 @@
       ],
       "pop": 20700,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Luzern 3k (CC0)",
       "resources": [
         {
           "id": "livestock",
@@ -123,6 +133,8 @@
       ],
       "pop": 13100,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": [
         {
           "id": "livestock",

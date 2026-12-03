@@ -110,6 +110,16 @@
         },
         "terrain": {
           "$ref": "#/$defs/Terrain"
+        },
+        "walls": {
+          "description": "Historical fortifications of its seat in 1490: 0 none, 1 town walls (earthen, palisade or simple masonry),\n2 stone walls (full masonry circuit with towers), 3 a citadel.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "wallsSource": {
+          "description": "Evidence or regional rule attesting `walls` in 1490.",
+          "type": "string"
         }
       },
       "additionalProperties": false,
@@ -119,7 +129,9 @@
         "terrain",
         "seat",
         "pop",
-        "slots"
+        "slots",
+        "walls",
+        "wallsSource"
       ]
     },
     "Landmark": {

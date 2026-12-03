@@ -15,6 +15,8 @@
       ],
       "pop": 221000,
       "slots": 5,
+      "walls": 3,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Walls of Constantinople and Yedikule Fortress: Theodosian triple walls, Yedikule citadel (1458) and Topkapı walls",
       "port": [
         28.98,
         41.01
@@ -58,6 +60,8 @@
       ],
       "pop": 34700,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "port": [
         28.255,
         41.08
@@ -87,6 +91,8 @@
       ],
       "pop": 34800,
       "slots": 4,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): city gate (Q135429330) (+35 nearby); Buringh 1500: Istanbul 200k (CC0)",
       "port": [
         29.04,
         41

@@ -15,6 +15,8 @@
       ],
       "pop": 133600,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Bourges 32k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -44,6 +46,8 @@
       ],
       "pop": 80000,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Porte de l'Horloge (Q22940967); Buringh 1500: Issoudun 4k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -69,6 +73,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Le Blanc 2k (CC0)",
       "resources": []
     },
     {
@@ -81,6 +87,8 @@
       ],
       "pop": 37200,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Cosne 3k (CC0)",
       "resources": [
         {
           "id": "wine",

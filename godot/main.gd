@@ -1066,6 +1066,12 @@ func _bench(dir: String, views_only: bool) -> void:
 		["japan", map.project(138.3, 35.9), 4.0, 0.0, 45.0],
 		["taiga-mid", map.project(46.0, 61.5), 20.0, 0.0, 50.0],
 		["ceylon-mid", map.project(80.75, 7.3), 20.0, 0.0, 50.0],
+		# Historical starting walls outside Italy (P-61): HRE, France, Ming China, Ottomans, Maghreb.
+		["lubeck", map.project(10.69, 53.87), 16.0],
+		["la-rochelle", map.project(-1.15, 46.16), 16.0],
+		["shangluo", map.project(109.94, 33.87), 16.0],
+		["trabzon", map.project(39.72, 40.92), 20.0],
+		["rabat", map.project(-6.8, 34.05), 16.0],
 	]
 	var bursa := 0
 	for c in map.counties.size():

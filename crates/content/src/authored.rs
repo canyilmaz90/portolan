@@ -199,7 +199,7 @@ pub struct Building {
     /// Which counties have it when the game starts: those of `pop` people or more that lead their nation or province
     /// (if `capital` says), and, for a producer, whose resource is at least `richness`. A county takes such buildings
     /// by `rank`, lowest first and one per rank, until half its slots are built (rounded up, always leaving one free).
-    /// Walls go by `pop` or `capital`, either, and a county takes the strongest that fits.
+    /// Walls do not use `start`: each county states its own 1490 `walls` level.
     pub start: Option<Start>,
 }
 
@@ -371,6 +371,12 @@ pub struct County {
     pub pop: u32,
     /// Building capacity, 1 to 12.
     pub slots: u32,
+    /// Historical fortifications of its seat in 1490: 0 none, 1 town walls (earthen, palisade or simple masonry),
+    /// 2 stone walls (full masonry circuit with towers), 3 a citadel.
+    pub walls: u32,
+    /// Evidence or regional rule attesting `walls` in 1490.
+    #[serde(rename = "wallsSource")]
+    pub walls_source: String,
     /// Its harbor, [lon, lat], if it has one on the sea.
     pub port: Option<[f64; 2]>,
     #[serde(default)]

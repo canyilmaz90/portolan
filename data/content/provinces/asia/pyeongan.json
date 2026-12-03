@@ -15,6 +15,8 @@
       ],
       "pop": 326400,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (Joseon Korea): walled provincial or coastal eupseong county fortress",
       "port": [
         125.4,
         38.74
@@ -56,6 +58,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Joseon Korea): unwalled interior county",
       "resources": []
     },
     {
@@ -68,6 +72,8 @@
       ],
       "pop": 348200,
       "slots": 5,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Potongmun (Q717009, built 600) (+6 nearby)",
       "resources": [
         {
           "id": "grain",
@@ -89,6 +95,8 @@
       ],
       "pop": 587500,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Uiju Castle (Q61092051)",
       "port": [
         124.4,
         40.1
@@ -150,6 +158,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Joseon Korea): unwalled interior county",
       "resources": []
     }
   ]

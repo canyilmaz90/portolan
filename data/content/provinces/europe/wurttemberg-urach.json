@@ -15,6 +15,8 @@
       ],
       "pop": 48800,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann)",
       "resources": [
         {
           "id": "grain",
@@ -40,6 +42,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": []
     },
     {
@@ -52,6 +56,8 @@
       ],
       "pop": 48800,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): city walls p131 (Q124305107); Buringh 1500: Tuebingen 4k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -73,6 +79,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): city walls (Q84053577) (+1 nearby)",
       "resources": []
     }
   ]

@@ -15,6 +15,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Gaelic Ireland): unwalled Gaelic lordship (tower houses rather than town walls)",
       "resources": []
     },
     {
@@ -27,6 +29,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Gaelic Ireland): unwalled Gaelic lordship (tower houses rather than town walls)",
       "resources": []
     },
     {
@@ -39,6 +43,8 @@
       ],
       "pop": 27900,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "rule (Gaelic Ireland): unwalled Gaelic lordship (tower houses rather than town walls)",
       "resources": [
         {
           "id": "livestock",
@@ -84,6 +90,8 @@
       ],
       "pop": 24400,
       "slots": 8,
+      "walls": 0,
+      "wallsSource": "rule (Gaelic Ireland): unwalled Gaelic lordship (tower houses rather than town walls)",
       "resources": [
         {
           "id": "livestock",

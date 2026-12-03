@@ -65,6 +65,35 @@ fn what_each_nation_knew_of_the_world_in_1490() {
 }
 
 #[test]
+fn seats_start_with_their_historical_walls_of_1490() {
+    let world = world();
+    let content = &world.content;
+    let state = State::start(content, 1483);
+    let walls = |id: &str| portolan_sim::counties::walls(content, &state, content.county(id).unwrap());
+
+    // P-58's ten Italian citadels (data/map/towns-1490.json) start with level 3 walls.
+    for id in ["milan", "pavia", "verona", "turin", "pisa", "ferrara", "mantua", "padua", "genoa", "naples"] {
+        assert_eq!(walls(id), 3, "{id} should have a citadel (walls=3) in agreement with towns-1490.json");
+    }
+    // Florence had stone walls but no citadel in 1490; Venice was defended by its lagoon, not walls.
+    assert_eq!(walls("florence"), 2);
+    assert_eq!(walls("venice"), 0);
+    // Small Italian walled towns previously unwalled under the pop>=75k rule now start walled.
+    for id in ["asti", "lodi", "fermo", "ancona"] {
+        assert!(walls(id) >= 1, "{id} should start walled in 1490");
+    }
+    // Worldwide historical examples: imperial/fortress seats walled, unwalled capitals open.
+    assert_eq!(walls("beijing"), 3);
+    assert_eq!(walls("istanbul"), 3);
+    assert_eq!(walls("lubeck"), 2);
+    assert_eq!(walls("la-rochelle"), 2);
+    assert_eq!(walls("rabat"), 2);
+    assert_eq!(walls("cusco"), 2);
+    assert_eq!(walls("tenochtitlan"), 0);
+    assert_eq!(walls("yamashiro"), 0);
+}
+
+#[test]
 fn the_map_numbers_counties_and_holders_as_the_sim_does() {
     let world = world();
     let content = &world.content;

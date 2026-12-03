@@ -15,6 +15,8 @@
       ],
       "pop": 26300,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Bourg en Bresse 5k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -36,6 +38,8 @@
       ],
       "pop": 37300,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Vieille Porte (Q67674283)",
       "resources": [
         {
           "id": "livestock",

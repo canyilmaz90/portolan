@@ -15,6 +15,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Val di Fiemme and Primiero: Alpine valleys with unwalled villages in 1490",
       "resources": []
     },
     {
@@ -27,6 +29,8 @@
       ],
       "pop": 40200,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Mura di Trento: Prince-Bishopric stone walls (13th c.) and Castello del Buonconsiglio",
       "resources": [
         {
           "id": "wine",

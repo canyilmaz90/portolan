@@ -15,6 +15,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
       "resources": []
     },
     {
@@ -27,6 +29,8 @@
       ],
       "pop": 142400,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
       "resources": [
         {
           "id": "grain",
@@ -56,6 +60,8 @@
       ],
       "pop": 89300,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
       "resources": [
         {
           "id": "grain",

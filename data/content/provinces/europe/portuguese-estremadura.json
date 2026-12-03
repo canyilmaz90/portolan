@@ -15,6 +15,8 @@
       ],
       "pop": 43700,
       "slots": 7,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Leiria 3k (CC0)",
       "port": [
         -9.38,
         39.36
@@ -48,6 +50,8 @@
       ],
       "pop": 53300,
       "slots": 6,
+      "walls": 3,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), São Jorge Castle and Cerca Fernandina: royal hilltop citadel and 1373-75 stone city walls",
       "port": [
         -9.14,
         38.72
@@ -93,6 +97,8 @@
       ],
       "pop": 68500,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Santarem 10k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -126,6 +132,8 @@
       ],
       "pop": 49600,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy)",
       "port": [
         -8.89,
         38.52

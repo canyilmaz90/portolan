@@ -15,6 +15,8 @@
       ],
       "pop": 244600,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Walls of Benin: massive earthen ramparts and moats (Iya) around Benin City, completed under Oba Ewuare (c. 1440-73)",
       "resources": [
         {
           "id": "grain",
@@ -56,6 +58,8 @@
       ],
       "pop": 138200,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "rule (Sub-Saharan Africa): unwalled towns or mobile royal camps in 1490 (Connah)",
       "resources": [
         {
           "id": "grain",

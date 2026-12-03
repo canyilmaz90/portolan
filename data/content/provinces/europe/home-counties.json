@@ -15,6 +15,8 @@
       ],
       "pop": 51900,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "rule (Britain): unwalled market town under royal peace (Creighton & Higham)",
       "resources": [
         {
           "id": "grain",
@@ -48,6 +50,8 @@
       ],
       "pop": 62700,
       "slots": 8,
+      "walls": 0,
+      "wallsSource": "rule (Britain): unwalled market town under royal peace (Creighton & Higham)",
       "resources": [
         {
           "id": "grain",
@@ -81,6 +85,8 @@
       ],
       "pop": 82900,
       "slots": 8,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Kingsbury Castle (Q24661504); Buringh 1500: St Albans 5k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -114,6 +120,8 @@
       ],
       "pop": 73600,
       "slots": 9,
+      "walls": 3,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), London Wall and Tower of London: Roman-medieval stone circuit and royal fortress citadel",
       "resources": [
         {
           "id": "fish",
@@ -155,6 +163,8 @@
       ],
       "pop": 40200,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Oxford city walls (Q17646112); Buringh 1500: Oxford 5k (CC0)",
       "resources": [
         {
           "id": "wool",
@@ -180,6 +190,8 @@
       ],
       "pop": 52000,
       "slots": 9,
+      "walls": 0,
+      "wallsSource": "rule (Britain): unwalled market town under royal peace (Creighton & Higham)",
       "resources": [
         {
           "id": "wool",

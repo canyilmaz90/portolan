@@ -15,6 +15,8 @@
       ],
       "pop": 125300,
       "slots": 12,
+      "walls": 0,
+      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
       "port": [
         -119.7,
         34.42
@@ -66,6 +68,8 @@
       ],
       "pop": 129800,
       "slots": 12,
+      "walls": 0,
+      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
       "resources": [
         {
           "id": "fish",
@@ -145,6 +149,8 @@
       ],
       "pop": 81500,
       "slots": 11,
+      "walls": 0,
+      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
       "port": [
         -124.16,
         40.8
@@ -204,6 +210,8 @@
       ],
       "pop": 9200,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
       "resources": [
         {
           "id": "fruit",
@@ -233,6 +241,8 @@
       ],
       "pop": 119400,
       "slots": 12,
+      "walls": 0,
+      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
       "port": [
         -119.31,
         34.285

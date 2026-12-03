@@ -15,6 +15,8 @@
       ],
       "pop": 36300,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
       "port": [
         -40.305,
         -20.325
@@ -48,6 +50,8 @@
       ],
       "pop": 68000,
       "slots": 9,
+      "walls": 0,
+      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
       "port": [
         -43.17,
         -22.91
@@ -101,6 +105,8 @@
       ],
       "pop": 107200,
       "slots": 11,
+      "walls": 0,
+      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
       "port": [
         -46.33,
         -23.96

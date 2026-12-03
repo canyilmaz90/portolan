@@ -15,6 +15,8 @@
       ],
       "pop": 148500,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Medina of Tozeur (Q86505302)",
       "resources": [
         {
           "id": "fruit",

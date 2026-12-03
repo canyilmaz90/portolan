@@ -15,6 +15,8 @@
       ],
       "pop": 35300,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "resources": [
         {
           "id": "grain",
@@ -48,6 +50,8 @@
       ],
       "pop": 39000,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "resources": [
         {
           "id": "fish",
@@ -73,6 +77,8 @@
       ],
       "pop": 114400,
       "slots": 8,
+      "walls": 1,
+      "wallsSource": "rule (Ottoman lands): major provincial administrative seat with retained medieval walls (Faroqhi)",
       "resources": [
         {
           "id": "grain",
@@ -124,6 +130,8 @@
       ],
       "pop": 43800,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "port": [
         27.92,
         43.21
@@ -161,6 +169,8 @@
       ],
       "pop": 37800,
       "slots": 8,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "resources": [
         {
           "id": "grain",
@@ -198,6 +208,8 @@
       ],
       "pop": 46200,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "resources": [
         {
           "id": "fish",
@@ -247,6 +259,8 @@
       ],
       "pop": 7300,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "resources": [
         {
           "id": "timber",

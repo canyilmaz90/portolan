@@ -15,6 +15,8 @@
       ],
       "pop": 107100,
       "slots": 4,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Fahrtor (Q1392709) (+3 nearby); Buringh 1500: Frankenthal 12k (CC0)",
       "resources": [
         {
           "id": "grain",
@@ -36,6 +38,8 @@
       ],
       "pop": 28600,
       "slots": 3,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): city walls (Q116513951) (+2 nearby)",
       "resources": [
         {
           "id": "grain",
@@ -57,6 +61,8 @@
       ],
       "pop": 136400,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): city walls (Q116508905)",
       "resources": [
         {
           "id": "grain",
@@ -78,6 +84,8 @@
       ],
       "pop": 42800,
       "slots": 3,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Ohrenbrücker Tor (Q2016730) (+2 nearby); Buringh 1500: Bingen 1k (CC0)",
       "resources": [
         {
           "id": "wine",
@@ -99,6 +107,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
       "resources": []
     },
     {
@@ -111,6 +121,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Stadtbefestigung Butzbach (Q111028773)",
       "resources": []
     }
   ]

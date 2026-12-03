@@ -15,6 +15,8 @@
       ],
       "pop": 76600,
       "slots": 9,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Aiolou street excavations (Q38279581) (+13 nearby); Buringh 1500: Athens 10k (CC0)",
       "port": [
         23.65,
         37.94
@@ -82,6 +84,8 @@
       ],
       "pop": 33400,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "port": [
         23.6,
         38.46
@@ -111,6 +115,8 @@
       ],
       "pop": 30500,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
       "port": [
         22.405,
         38.43
@@ -170,6 +176,8 @@
       ],
       "pop": 88700,
       "slots": 6,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Agora in the Cadmeia of Thebes (Q133969619) (+1 nearby)",
       "resources": [
         {
           "id": "silk",

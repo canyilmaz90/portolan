@@ -15,6 +15,8 @@
       ],
       "pop": 130900,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Mura di Ravenna: Venetian brick circuit and Rocca Brancaleone (1457)",
       "port": [
         12.35,
         44.26

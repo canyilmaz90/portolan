@@ -15,6 +15,8 @@
       ],
       "pop": 17000,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
       "resources": [
         {
           "id": "salt",
@@ -40,6 +42,8 @@
       ],
       "pop": 29200,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts",
       "resources": [
         {
           "id": "wine",
@@ -61,6 +65,8 @@
       ],
       "pop": 19400,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
       "resources": [
         {
           "id": "grain",

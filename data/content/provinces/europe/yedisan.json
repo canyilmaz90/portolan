@@ -15,6 +15,8 @@
       ],
       "pop": 4900,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
       "resources": [
         {
           "id": "grain",
@@ -36,6 +38,8 @@
       ],
       "pop": 4900,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
       "resources": [
         {
           "id": "fish",
@@ -57,6 +61,8 @@
       ],
       "pop": 7300,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
       "port": [
         30.73,
         46.48
@@ -82,6 +88,8 @@
       ],
       "pop": 7200,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
       "resources": [
         {
           "id": "iron",
@@ -111,6 +119,8 @@
       ],
       "pop": 9800,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts",
       "port": [
         31.55,
         46.62
@@ -152,6 +162,8 @@
       ],
       "pop": 7300,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
       "resources": [
         {
           "id": "grain",
