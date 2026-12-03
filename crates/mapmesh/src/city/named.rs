@@ -53,6 +53,23 @@ pub(super) struct Building {
     /// Where it is enlarged about with its neighbours (the Baptistery and the bell tower with the Duomo's front, the
     /// Loggia with the Palazzo Vecchio's), so that the group keeps its spacing as it grows (`Laid::grand`).
     pub anchor: Option<[f32; 2]>,
+    /// A dome under lead, not tile (Pisa's).
+    #[serde(default)]
+    pub lead: bool,
+    /// How far a tower leans (degrees), the way its front looks (Pisa's tower, Bologna's Garisenda).
+    #[serde(default)]
+    pub lean: f32,
+    /// A castle that stands astride the town's walls (Milan's Castello di Porta Giovia, Verona's Castelvecchio):
+    /// drawn where the walls run the way it lies from the town's heart.
+    #[serde(default)]
+    pub on_walls: bool,
+    /// A building on its town's river (Verona's Castelvecchio by the Ponte Scaligero): placed along the river and
+    /// across it where it stood, as the town's bridges are.
+    #[serde(default)]
+    pub by_river: bool,
+    /// A church still building in 1490, its far end closed by a plain wall (Bologna's San Petronio).
+    #[serde(default)]
+    pub unfinished: bool,
 }
 
 /// Where a named building stands as drawn, and how big its metres are.
@@ -126,7 +143,9 @@ pub(super) struct Stuffs {
 pub(super) fn extent(b: &Building) -> [f32; 4] {
     let church = matches!(b.form.as_str(), "church" | "duomo");
     let mut e = match b.form.as_str() {
-        "campanile" | "baptistery" | "tower" => [-0.5 * b.long, 0.5 * b.long, -0.5 * b.wide, 0.5 * b.wide],
+        "campanile" | "baptistery" | "tower" | "round" | "leaning" | "arena" | "castle" => {
+            [-0.5 * b.long, 0.5 * b.long, -0.5 * b.wide, 0.5 * b.wide]
+        }
         _ => [if church { -6.0 } else { 0.0 }, b.long, -0.5 * b.wide, 0.5 * b.wide],
     };
     if let Some([x0, x1]) = b.transept.map(|[deep, wide]| [b.long - deep, wide]) {
@@ -157,6 +176,12 @@ pub(super) fn build(out: &mut Geometry, soil: &mut Geometry, m: &Mason, b: &Buil
         "palazzo" => palazzo(out, m, b, s),
         "innocenti" => innocenti(out, soil, m, b, s, rng),
         "milan" => milan(out, soil, m, b, s),
+        "round" => round(out, soil, m, b, s),
+        "leaning" => leaning(out, m, b, s),
+        "tower" => plain_tower(out, m, b),
+        "camposanto" => camposanto(out, soil, m, b, s, rng),
+        "arena" => arena(out, soil, m, b),
+        "castle" => castle(out, soil, m, b, s),
         _ => church(out, soil, m, b, s, rng),
     }
     for c in &b.cloisters {
@@ -264,9 +289,9 @@ fn duomo(out: &mut Geometry, soil: &mut Geometry, m: &Mason, b: &Building, s: &S
     let white = rgb(0.9, 0.88, 0.83);
     let top = m.y(drum) + m.y(rise) * 0.93;
     let lantern = ngon(crossing, m.r(5.0), 8, angle);
-    out.walls(foot, &lantern, top, top + m.y(13.0), white, STONE, grand, 1.0);
-    out.spire(foot, &ngon(crossing, m.r(4.0), 8, angle), top + m.y(13.0), m.y(6.0), white, STONE);
-    out.dome(foot, crossing, m.r(1.4), 6, 0.0, top + m.y(19.0), m.y(2.6), rgb(0.85, 0.68, 0.3), PLAIN);
+    out.walls(foot, &lantern, top, top + m.y(15.0), white, STONE, grand, 1.0);
+    out.spire(foot, &ngon(crossing, m.r(4.0), 8, angle), top + m.y(15.0), m.y(7.0), white, STONE);
+    out.dome(foot, crossing, m.r(1.4), 6, 0.0, top + m.y(22.0), m.y(2.6), rgb(0.85, 0.68, 0.3), PLAIN);
     // Its front, left rough above the marble Arnolfo began: a screen a little higher and wider than the nave.
     let (rough, rough_stuff) = front_stuff(&b.face, s);
     let screen = m.back(-1.6, 0.0, -21.5, 21.5);
@@ -351,16 +376,42 @@ fn signoria(out: &mut Geometry, m: &Mason, b: &Building, s: &Stuffs) {
     tower(out, m, b, stone);
 }
 
-/// A great house's tower on `b.tower`: its shaft, its battlemented gallery out over it, its belfry and roof.
+/// A great house's tower on `b.tower` (the Torre di Arnolfo, 94 metres): its plain shaft, the gallery of
+/// machicolations standing out round it near the top, battlemented; over it the belfry open on its four piers, its own
+/// little crown and the cap.
 fn tower(out: &mut Geometry, m: &Mason, b: &Building, stone: Rgb) {
     let Some([x, y, side, high]) = b.tower else { return };
     let at = m.at(x, y);
-    let gallery = high * 0.75;
+    let gallery = high * 0.72;
     let radius = m.r(0.5 * side * std::f32::consts::SQRT_2);
-    out.great_tower(at, radius, 4, m.square(), m.y(gallery), stone, None);
-    let belfry = ngon(at, 0.62 * radius, 4, m.square());
-    out.walls(at, &belfry, m.y(gallery), m.y(0.9 * high), stone, ARCADE, (BAY, m.y(0.15 * high), 0.0), 0.9);
-    out.spire(at, &ngon(at, 0.7 * radius, 4, m.square()), m.y(0.9 * high), m.y(0.1 * high), shade(stone, 0.85), STONE);
+    out.walls(at, &ngon(at, radius, 4, m.square()), 0.0, m.y(gallery - 6.0), stone, STONE, (BAY, STOREY, 0.0), 0.62);
+    // The machicolated gallery, out on its corbels.
+    let corbels = ngon(at, 1.12 * radius, 4, m.square());
+    out.walls(
+        at,
+        &corbels,
+        m.y(gallery - 6.0),
+        m.y(gallery - 3.0),
+        shade(stone, 0.85),
+        ARCADE,
+        (m.r(2.0), m.y(3.0), 0.0),
+        0.8,
+    );
+    let crown = ngon(at, 1.25 * radius, 4, m.square());
+    out.walls(at, &crown, m.y(gallery - 3.0), m.y(gallery + 3.0), stone, BATTLEMENT, (MERLON, m.y(6.0), 0.0), 0.8);
+    out.top(at, &crown, m.y(gallery), shade(stone, 0.78), STONE);
+    let belfry = ngon(at, 0.72 * radius, 4, m.square());
+    out.walls(at, &belfry, m.y(gallery), m.y(0.88 * high), stone, ARCADE, (BAY, m.y(0.16 * high), 0.0), 0.9);
+    let cap = ngon(at, 0.86 * radius, 4, m.square());
+    out.walls(at, &cap, m.y(0.88 * high), m.y(0.92 * high), stone, BATTLEMENT, (MERLON, m.y(0.04 * high), 0.0), 0.9);
+    out.spire(
+        at,
+        &ngon(at, 0.6 * radius, 4, m.square()),
+        m.y(0.92 * high),
+        m.y(0.08 * high),
+        shade(stone, 0.85),
+        STONE,
+    );
 }
 
 /// The Loggia dei Lanzi (1376-82): three great round arches on the square, flat-roofed behind its parapet.
@@ -497,6 +548,10 @@ fn church(out: &mut Geometry, soil: &mut Geometry, m: &Mason, b: &Building, s: &
         // The chapels in a row along its far wall (Santa Croce's, the Bardi's and the Peruzzi's among them).
         let row = m.across(b.long - 0.35 * deep, b.long, -0.4 * across, 0.4 * across);
         out.hall(&row, m.y(0.55 * high), wall, stuff, STOREY, shade(s.tiles, 0.95), false);
+    } else if b.unfinished {
+        // Its far end closed by a plain wall until it is built on.
+        let end = m.back(b.long - 1.0, b.long, -half, half);
+        out.prism(foot, &end, 0.0, m.y(high), shade(wall, 0.92), stuff);
     } else {
         let apse = ngon(m.at(b.long, 0.0), m.r(0.3 * b.wide), 8, m.octagon());
         out.walls(foot, &apse, 0.0, m.y(0.75 * high), wall, stuff, (BAY, STOREY, 0.0), 0.65);
@@ -514,7 +569,8 @@ fn church(out: &mut Geometry, soil: &mut Geometry, m: &Mason, b: &Building, s: &
             (BAY, STOREY, 0.0),
             0.8,
         );
-        out.dome(foot, c, m.r(r * 1.03), 8, m.octagon(), m.y(drum), m.y(rise), s.tiles, ROOF);
+        let (covering, stuff_of) = if b.lead { (LEAD_GREY, LEAD) } else { (s.tiles, ROOF) };
+        out.dome(foot, c, m.r(r * 1.03), 8, m.octagon(), m.y(drum), m.y(rise), covering, stuff_of);
         let lantern = ngon(c, m.r(0.18 * r), 8, m.octagon());
         out.walls(
             foot,
@@ -638,10 +694,10 @@ fn milan(out: &mut Geometry, soil: &mut Geometry, m: &Mason, b: &Building, s: &S
     let shadowed = rgb(0.8, 0.74, 0.7);
     let lead = rgb(0.5, 0.52, 0.54);
     let foot = m.at(0.5 * b.long, 0.0);
-    let (nave_w, inner, outer) = (9.0f32, 18.5f32, 28.5f32);
-    let (nave_h, inner_h, outer_h) = (45.0f32, 36.0f32, 25.0f32);
-    let (roofed, cross0, cross1, choir_end) = (70.0f32, 92.0f32, 122.0f32, 132.0f32);
-    soil.lay(&m.back(-14.0, b.long + 3.0, -outer - 3.0, outer + 3.0), &[[1.0, 0.0]], rgb(0.78, 0.71, 0.58), PAVED);
+    let (nave_w, inner, outer) = (9.0f32, 21.0f32, 34.0f32);
+    let (nave_h, inner_h, outer_h) = (45.0f32, 37.0f32, 25.0f32);
+    let (roofed, cross0, cross1, choir_end) = (64.0f32, 86.0f32, 114.0f32, 124.0f32);
+    soil.lay(&m.back(-14.0, 0.0, -outer - 3.0, outer + 3.0), &[[1.0, 0.0]], rgb(0.78, 0.71, 0.58), PAVED);
     let windows = |high: f32| (m.r(8.0), m.y(0.8 * high), 0.0);
     // A stretch of the body from `x0` to `x1`, `done` (roofed) or rising: the nave and its stepped aisles.
     let body = |out: &mut Geometry, x0: f32, x1: f32, done: bool| {
@@ -673,7 +729,8 @@ fn milan(out: &mut Geometry, soil: &mut Geometry, m: &Mason, b: &Building, s: &S
         .collect();
     let apse: Vec<P2> = std::iter::once(m.at(choir_end, -outer)).chain(apse).chain([m.at(choir_end, outer)]).collect();
     out.walls(foot, &apse, 0.0, m.y(nave_h), marble, ARCADE, (m.r(9.0), m.y(0.85 * nave_h), 0.0), 0.75);
-    out.spire(foot, &apse, m.y(nave_h), m.y(3.0), shade(lead, 0.85), LEAD);
+    // Its roof a low terrace of marble slabs, as Milan's roofs are walked on (no sharp facets).
+    out.top(foot, &apse, m.y(nave_h), shade(marble, 0.88), STONE);
     // Its buttresses, a row each side and round the apse, each crowned with a pinnacle.
     let mut feet: Vec<(P2, P2)> = Vec::new();
     for side in [-1.0f32, 1.0] {
@@ -761,4 +818,180 @@ fn milan(out: &mut Geometry, soil: &mut Geometry, m: &Mason, b: &Building, s: &S
         out.hall(&q, m.y(20.0), plaster, PLASTER, m.y(6.5), s.tiles, false);
     }
     soil.lay(&m.back(42.0, 98.0, y0 + 12.0, y1 - 12.0), &[[1.0, 0.0]], rgb(0.74, 0.66, 0.52), PAVED);
+}
+
+/// A round baptistery (Pisa's, 1152-1363): its drum of striped marble with its arcades, a second, narrower ring, and
+/// its dome over them (half lead, half tile in life; drawn in lead).
+fn round(out: &mut Geometry, soil: &mut Geometry, m: &Mason, b: &Building, s: &Stuffs) {
+    let (marble, banded) = s.marble;
+    let at = m.at(0.0, 0.0);
+    let r = 0.5 * b.wide;
+    soil.lay(&m.back(-r - 4.0, r + 4.0, -r - 4.0, r + 4.0), &[[1.0, 0.0]], rgb(0.84, 0.8, 0.7), PAVED);
+    out.walls(
+        at,
+        &ngon(at, m.r(r), 20, 0.0),
+        0.0,
+        m.y(0.55 * b.high),
+        marble,
+        ARCADE,
+        (BAY, m.y(0.18 * b.high), 0.0),
+        0.75,
+    );
+    out.walls(
+        at,
+        &ngon(at, m.r(0.86 * r), 20, 0.0),
+        m.y(0.55 * b.high),
+        m.y(0.75 * b.high),
+        marble,
+        banded,
+        (BAY, STOREY, 0.0),
+        0.8,
+    );
+    let covering = if b.lead { LEAD_GREY } else { s.tiles };
+    let from = out.positions.len();
+    out.dome(
+        at,
+        at,
+        m.r(0.88 * r),
+        20,
+        0.0,
+        m.y(0.75 * b.high),
+        m.y(0.22 * b.high),
+        covering,
+        if b.lead { LEAD } else { ROOF },
+    );
+    // Pisa's: lead on its west half toward the sea, red tile on its east.
+    if b.lead {
+        let tiles = s.tiles;
+        for k in from..out.positions.len() {
+            if out.positions[k][0] > at[0] {
+                out.colors[k] = [tiles[0], tiles[1], tiles[2], ROOF];
+            }
+        }
+    }
+    out.walls(
+        at,
+        &ngon(at, m.r(0.12 * r), 8, 0.0),
+        m.y(0.95 * b.high),
+        m.y(b.high),
+        marble,
+        STONE,
+        (BAY, STOREY, 0.0),
+        1.0,
+    );
+}
+
+/// A round tower leaning (Pisa's, 1173-1372: some 56 metres, its six arcaded galleries and its belfry; in 1490 it
+/// leaned some two degrees, toward the south).
+fn leaning(out: &mut Geometry, m: &Mason, b: &Building, s: &Stuffs) {
+    let at = m.at(0.0, 0.0);
+    let lean = mul(mul(m.inward, -1.0), b.lean.to_radians().tan() * m.r(1.0) / m.y(1.0));
+    leaning_tower(out, at, m.r(0.5 * b.wide), m.y(b.high), lean, s.marble.0);
+}
+
+/// A tall square tower of a great house (Bologna's Asinelli, 97 metres, and the Garisenda, cut down to some 48 and
+/// leaning): brick, battlemented, in pieces that lean with it.
+fn plain_tower(out: &mut Geometry, m: &Mason, b: &Building) {
+    let brick = rgb(0.68, 0.46, 0.34);
+    let at = m.at(0.0, 0.0);
+    let half = 0.5 * b.wide * std::f32::consts::SQRT_2;
+    let lean = mul(mul(m.inward, -1.0), b.lean.to_radians().tan() * m.r(1.0) / m.y(1.0));
+    let pieces = 6;
+    for k in 0..pieces {
+        let (y0, y1) = (b.high * k as f32 / pieces as f32, b.high * (k + 1) as f32 / pieces as f32);
+        let c = add(at, mul(lean, m.y(0.5 * (y0 + y1))));
+        out.walls(c, &ngon(c, m.r(half), 4, m.square()), m.y(y0), m.y(y1), brick, BRICK, (BAY, STOREY, 0.0), 0.7);
+    }
+    let c = add(at, mul(lean, m.y(b.high)));
+    let crown = ngon(c, m.r(half * 1.12), 4, m.square());
+    out.walls(c, &crown, m.y(b.high), m.y(b.high + 3.0), brick, BATTLEMENT, (MERLON, m.y(3.0), 0.0), 0.8);
+    out.top(c, &crown, m.y(b.high), shade(brick, 0.8), STONE);
+}
+
+/// Pisa's Camposanto (1278-1464): a long cloister closed by blind marble walls, its arcades round a grassed garth.
+fn camposanto(out: &mut Geometry, soil: &mut Geometry, m: &Mason, b: &Building, s: &Stuffs, rng: &mut Rng) {
+    let (marble, _) = s.marble;
+    let half = 0.5 * b.wide;
+    cloister(out, soil, m, [0.0, b.long, -half, half], s, rng);
+    for q in [
+        m.back(0.0, b.long, -half - 2.0, -half),
+        m.back(0.0, b.long, half, half + 2.0),
+        m.across(-2.0, 0.0, -half, half),
+        m.across(b.long, b.long + 2.0, -half, half),
+    ] {
+        out.prism(middle(&q), &q, 0.0, m.y(b.high), marble, STONE);
+    }
+}
+
+/// A Roman amphitheatre as it stood in 1490 (Verona's Arena: its outer ring fallen in the earthquake of 1117 but for
+/// the 'ala', its inner ring of two arcaded storeys whole, the cavea within, the arena's floor of sand).
+fn arena(out: &mut Geometry, soil: &mut Geometry, m: &Mason, b: &Building) {
+    let stone = rgb(0.8, 0.66, 0.55);
+    let at = m.at(0.0, 0.0);
+    let (a, c) = (0.5 * b.long, 0.5 * b.wide);
+    let oval = |k: f32, n: usize| -> Vec<P2> {
+        (0..n)
+            .map(|i| {
+                let t = TAU * i as f32 / n as f32;
+                m.at(k * a * t.cos(), k * c * t.sin())
+            })
+            .collect()
+    };
+    let n = 32;
+    let (outer, inner, floor) = (oval(0.9, n), oval(0.55, n), oval(0.5, n));
+    out.walls(at, &outer, 0.0, m.y(0.7 * b.high), stone, ARCADE, (m.r(5.0), m.y(0.35 * b.high), 0.0), 0.75);
+    // The 'ala': four arches of the fallen outer ring, standing.
+    let ala = oval(1.0, n);
+    for k in 6..9 {
+        let (p, q) = (ala[k], ala[k + 1]);
+        let side = mul(unit(turn(sub(q, p))), m.r(1.5));
+        let slab = [sub(p, side), sub(q, side), add(q, side), add(p, side)];
+        out.walls(middle(&slab), &slab, 0.0, m.y(b.high), stone, ARCADE, (m.r(5.0), m.y(0.25 * b.high), 0.0), 0.75);
+    }
+    // The cavea: tiers rising from the arena's wall to the ring.
+    for k in 0..n {
+        let next = (k + 1) % n;
+        out.face(
+            &[
+                up(inner[k], m.y(4.0)),
+                up(inner[next], m.y(4.0)),
+                up(outer[next], m.y(0.68 * b.high)),
+                up(outer[k], m.y(0.68 * b.high)),
+            ],
+            &[[0.0, 0.0], [1.0, 0.0], [1.0, 6.0], [0.0, 6.0]],
+            at,
+            [0.0, 1.0, 0.0],
+            &[shade(stone, 0.9)],
+            STONE,
+        );
+    }
+    out.walls(at, &inner, 0.0, m.y(4.0), stone, STONE, (BAY, STOREY, 0.0), 0.7);
+    let fan: Vec<P2> = std::iter::once(at).chain(floor.iter().copied()).chain(floor.first().copied()).collect();
+    for k in 1..fan.len() - 1 {
+        soil.lay(&[fan[0], fan[k], fan[k + 1]], &[[1.0, 0.0]], rgb(0.82, 0.72, 0.55), EARTH);
+    }
+}
+
+/// A lord's castle (Milan's Castello di Porta Giovia, Verona's Castelvecchio): its curtain of brick from square tower
+/// to square tower round its court, battlemented, and its great tower over the gate (`tower`).
+fn castle(out: &mut Geometry, soil: &mut Geometry, m: &Mason, b: &Building, s: &Stuffs) {
+    let brick = rgb(0.66, 0.42, 0.32);
+    let (a, c) = (0.5 * b.long, 0.5 * b.wide);
+    soil.lay(&m.back(-a, a, -c, c), &[[1.0, 0.1]], rgb(0.62, 0.53, 0.4), EARTH);
+    let corners = [m.at(-a, -c), m.at(a, -c), m.at(a, c), m.at(-a, c)];
+    let high = b.high.max(14.0);
+    for k in 0..4 {
+        let (p, q) = (corners[k], corners[(k + 1) % 4]);
+        out.curtain(p, q, m.y(high), m.r(4.0), brick);
+    }
+    for p in corners {
+        out.great_tower(p, m.r(9.0), 4, m.square(), m.y(high * 1.5), brick, None);
+    }
+    if let Some([x, y, side, tall]) = b.tower {
+        let at = m.at(x - a, y);
+        out.great_tower(at, m.r(0.5 * side * std::f32::consts::SQRT_2), 4, m.square(), m.y(0.8 * tall), brick, None);
+        let top = ngon(at, m.r(0.35 * side), 4, m.square());
+        out.walls(at, &top, m.y(0.8 * tall), m.y(tall), brick, ARCADE, (BAY, m.y(0.1 * tall), 0.0), 0.9);
+        out.spire(at, &top, m.y(tall), m.y(0.08 * tall), s.tiles, ROOF);
+    }
 }

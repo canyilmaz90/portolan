@@ -1,5 +1,5 @@
 {
- "note": "Each town's own plan and its bridges in 1490, for the towns the map draws (crates/mapmesh's city/inland.rs reads this file when it is built: `towns` in city.rs). `at` is the seat's lon/lat (a town is matched to the nearest seat within 0.08 degrees). `plan`: `roman` (the default for a town not listed: its Roman grid at its core, streets out to its gates beyond it, few cross-streets but on the lines of the walls it outgrew), or `radial` (Milan alone: a core, streets out to the gates and ring streets between, as Lafreri's plan of 1573 draws it). `castrum`: the Roman walls' length and width in metres, where the town's core is drawn at its own size rather than as much of the walls as its people fill. `oldWalls`: the share of the last walls' radius at which the circuit the town outgrew ran (a ring street on its line, the core's grid carried out to it). `farBank`: how far behind its quarter across the river starts growing (0.8 if not given; more, a smaller quarter). `amphitheatre`: a Roman amphitheatre's oval kept by the houses built into it, outside the core. `open`: how much of the ground toward the last walls was still gardens, orchards and convents' land in 1490 (0 to 1). `bridges.drawn`: how many bridges the town draws within its walls (the roads of its own, and as many more as this, unevenly spaced, square to the river, their streets on into the town on both banks); `bridges.list` the bridges standing in 1490, each with its dates, its place (`at`, lon/lat: drawn where it stands along the river, the town drawn some 1.4 times its size about its seat) and its `kind` (`plain`: stone arches with parapets; `shops`: two rows of shops on it, as the Ponte Vecchio's; `chapels`: small chapels and cells on its piers, as the Rubaconte's; `roofed`: under a roof on arcades, as Pavia's Ponte Coperto; `fortified`: battlemented, with towers, as the Scaligero), and its source. `convents`: the great convents at their places (`at`, placed as the bridges are), each a church, its cloisters and ranges and its walled orto; a town without a list has its friaries by rule toward its walls. `extent`: the walls' true extent in metres (the river's length within them, how far they stood from it on the seat's bank and across it), to place what is listed by where it stood within them. `farShare`: the share of the walled town the quarter across the river holds. A river town not listed draws only the bridges its roads cross on (most small towns one). Towns not drawn yet (outside Italy) are kept for when they are. `citadel`: the castle or citadel the town had in 1490 (its name and source); a town not listed with one gets none (the user, 2 December: \"There is not a citadel in the city\" of Florence, whose Fortezza da Basso is of 1534). `dome`: the town's cathedral had a dome over its crossing in 1490 (Siena's; Florence's and Pisa's are drawn as their own landmarks); no other church is drawn domed.",
+ "note": "Each town's own plan and its bridges in 1490, for the towns the map draws (crates/mapmesh's city/inland.rs reads this file when it is built: `towns` in city.rs). `at` is the seat's lon/lat (a town is matched to the nearest seat within 0.08 degrees). `plan`: `roman` (the default for a town not listed: its Roman grid at its core, streets out to its gates beyond it, few cross-streets but on the lines of the walls it outgrew), or `radial` (Milan alone: a core, streets out to the gates and ring streets between, as Lafreri's plan of 1573 draws it). `castrum`: the Roman walls' length and width in metres, where the town's core is drawn at its own size rather than as much of the walls as its people fill. `oldWalls`: the share of the last walls' radius at which the circuit the town outgrew ran (a ring street on its line, the core's grid carried out to it). `farBank`: how far behind its quarter across the river starts growing (0.8 if not given; more, a smaller quarter). `amphitheatre`: a Roman amphitheatre's oval kept by the houses built into it, outside the core. `open`: how much of the ground toward the last walls was still gardens, orchards and convents' land in 1490 (0 to 1). `bridges.drawn`: how many bridges the town draws within its walls (the roads of its own, and as many more as this, unevenly spaced, square to the river, their streets on into the town on both banks); `bridges.list` the bridges standing in 1490, each with its dates, its place (`at`, lon/lat: drawn where it stands along the river, the town drawn some 1.4 times its size about its seat) and its `kind` (`plain`: stone arches with parapets; `shops`: two rows of shops on it, as the Ponte Vecchio's; `chapels`: small chapels and cells on its piers, as the Rubaconte's; `roofed`: under a roof on arcades, as Pavia's Ponte Coperto; `fortified`: battlemented, with towers, as the Scaligero), and its source. `convents`: the great convents at their places (`at`, placed as the bridges are), each a church, its cloisters and ranges and its walled orto; a town without a list has its friaries by rule toward its walls. `extent`: the walls' true extent in metres (the river's length within them, how far they stood from it on the seat's bank and across it), to place what is listed by where it stood within them. `farShare`: the share of the walled town the quarter across the river holds. A river town not listed draws only the bridges its roads cross on (most small towns one). Towns not drawn yet (outside Italy) are kept for when they are. `citadel`: the castle or citadel the town had in 1490 (its name and source); a town not listed with one gets none (the user, 2 December: \"There is not a citadel in the city\" of Florence, whose Fortezza da Basso is of 1534). `dome`: the town's cathedral had a dome over its crossing in 1490 (Siena's; Florence's and Pisa's are drawn as their own landmarks); no other church is drawn domed. `buildings`, `heartAt`, `placeScale`, `replaces` (a town not laid out from its survey): its great buildings where they stood, each a `laid` building, placed about the town's drawn heart as they lie about `heartAt`, `placeScale` times as far, at Florence's great buildings' measure, each group moved the least it must to stand inside the walls clear of the main streets; `onWalls` a castle astride the walls the way it lay; `replaces` the kinds of great building by rule they stand in for.",
  "towns": [
   {
    "town": "Florence",
@@ -93,7 +93,7 @@
    "extent": [2600, 1900, 1000],
    "extentSource": "The gates of the walls of 1284-1333 as Bonsignori's plan (1584) draws them: on the Arno from Porta San Frediano and the Prato to the Zecca and Porta San Niccolo some 2.6 km; from the Arno north to Porta San Gallo some 1.9 km; south to Porta Romana some 1 km (approximate, read from the modern street plan).",
    "laid": {
-    "note": "Florence laid out as it stood in 1490 (P-58, pass 4; the user, 2 December, with the Pianta della Catena: 'Follow the walls on both sides of Arno ... Put the great buildings first, then fill the others'). Everything at one scale about one centre, the same each way: `centre` (lon, lat; on the Arno at the Ponte Vecchio, the river point nearest the seat's longitude, so that the river runs through the drawn town where it runs on the map and its bridges stand on it) and `scale` (how many times its true size the town is drawn: 2.5, so that the approved house (5 to 8 metres drawn some 25 to 50) fills it at about the density of the real town's lots between its great buildings, each drawn at its own true size times the scale, and the Duomo some ten houses long as in the Catena; crates/mapmesh/src/rivers.rs pins the Arno through the town at the same scale). `walls`: the circuit of 1284-1333 (lon, lat), both banks, the two river crossings included. `gates`: each with `street`, the way in from the Mercato Vecchio out to it. `river`: the Arno's centreline. `nearHeart`, `farHeart`: the Mercato Vecchio and Piazza Santo Spirito. `castrumAt`, `grid`: the castrum's middle and the bearing of its decumanus (Via Strozzi, Via del Corso). `amphitheatre`: lon, lat, the bearing of its long axis and its half axes in metres (Via Torta, Piazza de' Peruzzi). `squares`: piazzas (`market`: the Mercato Vecchio, the old forum). `grand`: how much larger than `scale` the great buildings are drawn, each about its own front or its group's `anchor` (1.6: the Duomo some fifteen houses long, as the Catena and the approved houses have it, its group keeping its spacing). `buildings`: each great building's `front` (its front's middle, lon, lat; a tower's or baptistery's own middle), `facing` (the way its front looks, degrees from north), `long` (back from the front) and `wide` in metres, `high` (its walls' or nave's height), and its parts (crates/mapmesh/src/city/named.rs). `streets`: the other streets within the walls (`main`: wide, houses over porticoes).",
+    "note": "Florence laid out as it stood in 1490 (P-58, pass 4; the user, 2 December, with the Pianta della Catena: 'Follow the walls on both sides of Arno ... Put the great buildings first, then fill the others'). Everything at one scale about one centre, the same each way: `centre` (lon, lat; on the Arno at the Ponte Vecchio, the river point nearest the seat's longitude, so that the river runs through the drawn town where it runs on the map and its bridges stand on it) and `scale` (how many times its true size the town is drawn: 2.5, so that the approved house (5 to 8 metres drawn some 25 to 50) fills it at about the density of the real town's lots between its great buildings, each drawn at its own true size times the scale, and the Duomo some ten houses long as in the Catena; crates/mapmesh/src/rivers.rs pins the Arno through the town at the same scale). `walls`: the circuit of 1284-1333 (lon, lat), both banks, the two river crossings included. `gates`: each with `street`, the way in from the Mercato Vecchio out to it, and `toward`, where its great road led (lon, lat of that town), so the network's road there comes in by it. `river`: the Arno's centreline. `nearHeart`, `farHeart`: the Mercato Vecchio and Piazza Santo Spirito. `castrumAt`, `grid`: the castrum's middle and the bearing of its decumanus (Via Strozzi, Via del Corso). `amphitheatre`: lon, lat, the bearing of its long axis and its half axes in metres (Via Torta, Piazza de' Peruzzi). `squares`: piazzas (`market`: the Mercato Vecchio, the old forum). `grand`: how much larger than `scale` the great buildings are drawn, each about its own front or its group's `anchor` (1.6: the Duomo some fifteen houses long, as the Catena and the approved houses have it, its group keeping its spacing). `buildings`: each great building's `front` (its front's middle, lon, lat; a tower's or baptistery's own middle), `facing` (the way its front looks, degrees from north), `long` (back from the front) and `wide` in metres, `high` (its walls' or nave's height), and its parts (crates/mapmesh/src/city/named.rs). `streets`: the other streets within the walls (`main`: wide, houses over porticoes).",
     "source": "OpenStreetMap contributors (ODbL 1.0, openstreetmap.org/copyright), read 2 December 2026 through the Overpass API: the standing stretches of the walls south of the Arno (barrier=city_wall) and the gates (historic=city_gate: Porta al Prato, Porta a Faenza, Porta San Gallo, Porta alla Croce, the Torre della Zecca, Porta San Niccolo, Porta San Miniato, Porta San Giorgio, Porta Romana, Porta San Frediano, the Torrino di Santa Rosa); north of the Arno, where the walls were pulled down in 1865, the line of the viali that replaced them (Viale Rosselli, Strozzi, Lavagnini, Matteotti, Gramsci, della Giovine Italia), drawn some 20 metres in, and Porta a Pinti at Borgo Pinti's end; the Arno's centreline (waterway=river); the streets of the old town (highway, by name; the streets cut after 1490 left out: Via Nazionale, Via Ricasoli, Via Verdi, the lungarni, Via Roma's widening, the viali); the outlines of the great buildings (Santa Maria del Fiore 156 by 97 m, the Baptistery, Giotto's Campanile, the Palazzo Vecchio, the Loggia dei Lanzi, the Bargello, the Badia, Orsanmichele, Santa Croce, Santa Maria Novella, San Lorenzo, Santissima Annunziata, San Marco, Santo Spirito, the Carmine, Ognissanti, Santa Trinita, San Miniato) and of the squares. Checked against the Pianta della Catena (Francesco Rosselli, c. 1471-82) and Bonsignori's plan (1584) for what stood in 1490: San Lorenzo's bare front faces east-south-east onto its piazza at the end of Borgo San Lorenzo (its apse and the later Medici chapels to the west); Santa Maria Novella's front (Alberti, 1470) faces south-south-east onto its piazza; Santo Spirito's (plastered, bare) south-south-west, its dome of 1479-81 over the crossing, its bell tower not yet built (1503); the Carmine's north onto its piazza; Santa Croce's (bare until 1863) west-north-west; the Annunziata's south-west, the Innocenti's loggia (Brunelleschi, 1419-45) on the square's south-east side; the Palazzo Pitti as Luca Pitti built it from 1458, seven bays (some 63 m) and three storeys, before Ammannati and the wings (it.wikipedia, Palazzo Pitti); the Palazzo Medici on Via Larga (Michelozzo, 1444-60); the Duomo's front left rough above Arnolfo's lower marble until 1887, its lantern finished 1461 and Verrocchio's ball set 1471; no citadel (the Fortezza da Basso is of 1534, the Belvedere of 1590).",
     "centre": [11.2531, 43.768],
     "scale": 2.5,
@@ -103,16 +103,19 @@
      {
       "name": "Porta al Prato",
       "at": [11.2401, 43.7778],
+      "toward": [11.1, 43.88],
       "street": [[11.2539, 43.7716], [11.25352, 43.77151], [11.25143, 43.77152], [11.24818, 43.77097], [11.24758, 43.77119], [11.24697, 43.77149], [11.24596, 43.77218], [11.24286, 43.77453], [11.2434, 43.77507], [11.24268, 43.77547], [11.2423, 43.77519], [11.24079, 43.77697], [11.24017, 43.77759], [11.2404, 43.77741], [11.2401, 43.7778]]
      },
      {
       "name": "Porta a Faenza",
       "at": [11.2492, 43.7808],
+      "toward": [11.88, 44.29],
       "street": [[11.2539, 43.7716], [11.25383, 43.77345], [11.25222, 43.77342], [11.25127, 43.77395], [11.25034, 43.77455], [11.25264, 43.77513], [11.25131, 43.77723], [11.25073, 43.77839], [11.2492, 43.7808]]
      },
      {
       "name": "Porta San Gallo",
       "at": [11.2616, 43.7835],
+      "toward": [11.34, 44.49],
       "street": [[11.2539, 43.7716], [11.25444, 43.77151], [11.25453, 43.77346], [11.25539, 43.77574], [11.25578, 43.77656], [11.25782, 43.77933], [11.26078, 43.78243], [11.2616, 43.78356]]
      },
      {
@@ -123,7 +126,13 @@
      {
       "name": "Porta alla Croce",
       "at": [11.2706, 43.7708],
+      "toward": [11.88, 43.46],
       "street": [[11.2539, 43.7716], [11.25641, 43.77148], [11.2588, 43.77151], [11.2616, 43.77148], [11.26349, 43.7714], [11.26727, 43.7714], [11.26791, 43.77134], [11.2706, 43.7708]]
+     },
+     {
+      "name": "Porta alla Giustizia",
+      "at": [11.2681, 43.7663],
+      "street": [[11.2539, 43.7716], [11.256, 43.7695], [11.25753, 43.76945], [11.25926, 43.7691], [11.26045, 43.76897], [11.2612, 43.769], [11.26546, 43.76782], [11.26849, 43.7668], [11.2681, 43.7663]]
      },
      {
       "name": "Porta San Niccolo",
@@ -143,11 +152,14 @@
      {
       "name": "Porta Romana",
       "at": [11.24182, 43.76082],
+      "toward": [11.33, 43.32],
+      "antiporto": true,
       "street": [[11.2539, 43.7716], [11.2537, 43.7704], [11.2544, 43.76989], [11.25438, 43.76961], [11.25349, 43.76849], [11.25381, 43.76892], [11.2532, 43.7677], [11.25236, 43.7672], [11.25123, 43.76671], [11.24777, 43.76492], [11.24706, 43.76461], [11.24386, 43.7629], [11.24335, 43.76247], [11.24235, 43.76123], [11.24182, 43.76082]]
      },
      {
       "name": "Porta San Frediano",
       "at": [11.24011, 43.77064],
+      "toward": [10.4, 43.72],
       "street": [[11.2539, 43.7716], [11.25352, 43.77151], [11.25143, 43.77152], [11.24818, 43.77097], [11.2472, 43.7706], [11.2471, 43.7697], [11.24655, 43.76907], [11.24322, 43.76988], [11.24045, 43.77047], [11.24011, 43.77064]]
      }
     ],
@@ -213,7 +225,7 @@
       "long": 153,
       "wide": 90,
       "high": 43,
-      "dome": [112, 26, 55, 34],
+      "dome": [112, 26, 55, 36],
       "face": "rough"
      },
      {
@@ -239,12 +251,12 @@
      {
       "name": "Palazzo Vecchio",
       "form": "signoria",
-      "front": [11.255905, 43.76933],
+      "front": [11.255958, 43.769322],
       "facing": 282,
-      "long": 38,
-      "wide": 48,
-      "high": 34,
-      "tower": [3, -6, 9, 94]
+      "long": 40,
+      "wide": 51,
+      "high": 42,
+      "tower": [3.9, 2.3, 9, 94]
      },
      {
       "name": "Loggia dei Lanzi",
@@ -726,7 +738,9 @@
       "main": false,
       "line": [[11.24978, 43.76817], [11.24841, 43.76844], [11.24716, 43.7689], [11.24655, 43.76907]]
      }
-    ]
+    ],
+    "gatesSource": "The gates of 1284-1333 (it.wikipedia, Mura di Firenze; Porte di Firenze): Porta al Prato, Porta a Faenza (in the Fortezza da Basso of 1534), Porta San Gallo, Porta a Pinti, Porta alla Croce, Porta alla Giustizia by the Zecca; across the Arno Porta San Niccolo, Porta San Miniato, Porta San Giorgio, Porta Romana with its antiporto (the walled forecourt outside it), Porta San Frediano. Each was a tall gate tower: Cosimo I had them cut down from 1526 to mount artillery; Porta San Niccolo alone keeps its height (some 45 m). The great roads through them: Romana to Siena and Rome, San Gallo to Bologna, San Frediano to Pisa, alla Croce to Arezzo, al Prato to Prato and Pistoia, a Faenza to Faenza.",
+    "heightsSource": "Heights set against each other (en.wikipedia and it.wikipedia, each building's article): Santa Maria del Fiore some 114.5 m to the top of the lantern's cross (the dome's drum some 55 m up), Giotto's Campanile 84.7 m, the Torre di Arnolfo of the Palazzo Vecchio about 94 m (built c. 1310, its machicolated gallery some two thirds up, the belfry over it), the Bargello's Volognana tower some 57 m, the Badia's hexagonal bell tower some 70 m (approximate: no surveyed figure found). The Palazzo Vecchio's block as Arnolfo built it (1299-1315) and the Duke of Athens enlarged it (1342-43): a trapezoid some 48 m on its front to the Signoria and 56 m deep (it.wikipedia: the front its shortest side; the Salone dei Cinquecento of 1494 and Cosimo I's doubling after 1540 not yet built), its battlemented gallery some 42 m up. The Torre di Arnolfo stands on the palace's front to the Piazza della Signoria, some 4 m back from it and a little south of the front's middle (OpenStreetMap, 'Torre di Arnolfo', height 94 m, its outline within the Palazzo Vecchio's: some 7 by 11 m); the front some 51 m along the square."
    }
   },
   {
@@ -749,7 +763,25 @@
     "long": 158,
     "wide": 93
    },
-   "cathedralSource": "Milan's Duomo in 1490: begun 1386; the apse, choir and transepts standing in Candoglia marble with their tracery; the nave rising from the east; the tiburio over the crossing begun that year by Giovanni Antonio Amadeo and Gian Giacomo Dolcebuono (the Madonnina's spire only 1762-74); the old front of Santa Maria Maggiore still standing where the facade is now (the facade 1805-13). Its nave runs west to east, its front west on the piazza; some 158 m long and 93 m across the transept (en.wikipedia and it.wikipedia, Milan Cathedral; Fabbrica del Duomo)."
+   "cathedralSource": "Milan's Duomo in 1490: begun 1386; the apse, choir and transepts standing in Candoglia marble with their tracery; the nave rising from the east; the tiburio over the crossing begun that year by Giovanni Antonio Amadeo and Gian Giacomo Dolcebuono (the Madonnina's spire only 1762-74); the old front of Santa Maria Maggiore still standing where the facade is now (the facade 1805-13). Its nave runs west to east, its front west on the piazza; some 158 m long and 93 m across the transept (en.wikipedia and it.wikipedia, Milan Cathedral; Fabbrica del Duomo). Drawn at the same measure as Florence's great buildings (2.5 times its size, then 1.6 for its great buildings): its body some 68 m across its five aisles, the nave 45 m high, the inner aisles 37, the outer 25; some half of it standing in 1490 (en.wikipedia, Milan Cathedral: 'by 1402 almost half of the cathedral was complete'; work slowed until the 1480s, the tiburio entrusted to Amadeo and Dolcebuono in 1490).",
+   "heartAt": [9.19, 45.4642],
+   "buildings": [
+    {
+     "name": "Castello di Porta Giovia",
+     "form": "castle",
+     "front": [9.1794, 45.4703],
+     "facing": 135,
+     "long": 200,
+     "wide": 200,
+     "high": 16,
+     "tower": [0, 0, 16, 70],
+     "onWalls": true
+    }
+   ],
+   "replaces": [
+    "citadel"
+   ],
+   "buildingsSource": "Castello di Porta Giovia (Castello Sforzesco): at 45.4703 N, 9.1794 E on the north-west of the walls, astride them; some 200 m a side round its courts, Filarete's gate tower (1452) on its front toward the town, some 70 m (en.wikipedia, Sforza Castle)."
   },
   {
    "town": "Verona",
@@ -792,7 +824,35 @@
    "citadel": {
     "name": "Castelvecchio and Castel San Pietro",
     "source": "Castelvecchio built by Cangrande II della Scala 1354-56 with its fortified bridge; Castel San Pietro on its hill across the Adige, rebuilt by Gian Galeazzo Visconti in the 1390s: en.wikipedia, Castelvecchio (Verona); it.wikipedia, Castel San Pietro (Verona)."
-   }
+   },
+   "heartAt": [11.0, 45.44],
+   "placeScale": 2.5,
+   "buildings": [
+    {
+     "name": "Arena",
+     "form": "arena",
+     "front": [10.9944, 45.43898],
+     "facing": 142,
+     "long": 152,
+     "wide": 123,
+     "high": 30
+    },
+    {
+     "name": "Castelvecchio",
+     "form": "castle",
+     "front": [10.98758, 45.43964],
+     "facing": 72,
+     "long": 190,
+     "wide": 93,
+     "high": 16,
+     "tower": [20, 0, 12, 40],
+     "byRiver": true
+    }
+   ],
+   "replaces": [
+    "citadel"
+   ],
+   "buildingsSource": "OpenStreetMap contributors (ODbL): the Arena (AD c. 30) 152 by 123 m over all (its arena 75 by 44), the outer ring thrown down by the earthquake of 1117 but for the four arches of the 'ala', the inner ring some 30 m high (en.wikipedia, Verona Arena); Castelvecchio (1354-56) some 190 by 93 m on the Adige by its bridge, its mastio (en.wikipedia, Castelvecchio)."
   },
   {
    "town": "Pisa",
@@ -831,7 +891,73 @@
    "citadel": {
     "name": "Cittadella Vecchia",
     "source": "the Florentines' citadel by the Arno at the arsenal (the Torre Guelfa), rebuilt after Florence took Pisa in 1406: it.wikipedia, Cittadella (Pisa)."
-   }
+   },
+   "heartAt": [10.4, 43.72],
+   "placeScale": 7.0,
+   "buildings": [
+    {
+     "name": "Cattedrale di Santa Maria Assunta",
+     "form": "church",
+     "front": [10.395123, 43.723454],
+     "facing": 286,
+     "long": 100,
+     "wide": 34,
+     "high": 33,
+     "aisles": true,
+     "transept": [30, 72],
+     "dome": [64, 9, 40, 10],
+     "lead": true,
+     "face": "marble"
+    },
+    {
+     "name": "Battistero di San Giovanni",
+     "form": "round",
+     "front": [10.3942, 43.72327],
+     "facing": 106,
+     "long": 38,
+     "wide": 36,
+     "high": 55,
+     "lead": true,
+     "anchor": [10.395123, 43.723454]
+    },
+    {
+     "name": "Torre",
+     "form": "leaning",
+     "front": [10.396597, 43.722952],
+     "facing": 180,
+     "long": 16,
+     "wide": 16,
+     "high": 56,
+     "lean": 2,
+     "anchor": [10.395123, 43.723454]
+    },
+    {
+     "name": "Camposanto",
+     "form": "camposanto",
+     "front": [10.393967, 43.724046],
+     "facing": 286,
+     "long": 126,
+     "wide": 52,
+     "high": 12,
+     "anchor": [10.395123, 43.723454]
+    },
+    {
+     "name": "Cittadella Vecchia",
+     "form": "castle",
+     "front": [10.3889, 43.718],
+     "facing": 100,
+     "long": 120,
+     "wide": 90,
+     "high": 14,
+     "tower": [0, 0, 12, 45],
+     "onWalls": true
+    }
+   ],
+   "replaces": [
+    "cathedral",
+    "citadel"
+   ],
+   "buildingsSource": "OpenStreetMap contributors (ODbL), the outlines on the Piazza dei Miracoli in the town's north-west corner: the Duomo (1064-1118, extended in the 1200s) 101 by 69 m across its transept, its front west to the Baptistery, its elliptical dome over the crossing; the Baptistery (1152-1363) some 36 m across and 55 m high; the Tower (1173-1372) some 56 m, leaning to the south (about 2 degrees by 1490: it.wikipedia, Torre di Pisa, on its tilt through the centuries); the Camposanto (1278-1464) some 126 by 52 m. The Cittadella Vecchia at the town's west end on the Arno (it.wikipedia, Cittadella di Pisa)."
   },
   {
    "town": "Rome",
@@ -1065,6 +1191,86 @@
    "plan": "roman",
    "dome": true,
    "domeSource": "Siena Cathedral's hexagonal dome over its crossing, built 1259-64, under lead (the lantern above is Bernini's of 1667, not drawn): en.wikipedia, Siena Cathedral."
+  },
+  {
+   "town": "Bologna",
+   "at": [11.34, 44.49],
+   "plan": "roman",
+   "heartAt": [11.3431, 44.4937],
+   "placeScale": 2.3,
+   "buildings": [
+    {
+     "name": "San Petronio",
+     "form": "church",
+     "front": [11.343207, 44.493294],
+     "facing": 12,
+     "long": 90,
+     "wide": 60,
+     "high": 44,
+     "aisles": true,
+     "face": "rough",
+     "unfinished": true
+    },
+    {
+     "name": "Palazzo Comunale (d'Accursio)",
+     "form": "palazzo",
+     "front": [11.342389, 44.493961],
+     "facing": 100,
+     "long": 37,
+     "wide": 84,
+     "high": 25,
+     "storeys": 3,
+     "tower": [5, -30, 9, 45]
+    },
+    {
+     "name": "Palazzo del Podesta",
+     "form": "palazzo",
+     "front": [11.343356, 44.494423],
+     "facing": 190,
+     "long": 40,
+     "wide": 60,
+     "high": 24,
+     "storeys": 3,
+     "tower": [12, 0, 10, 47]
+    },
+    {
+     "name": "Torre degli Asinelli",
+     "form": "tower",
+     "front": [11.34662, 44.49429],
+     "facing": 0,
+     "long": 11,
+     "wide": 11,
+     "high": 97
+    },
+    {
+     "name": "Torre Garisenda",
+     "form": "tower",
+     "front": [11.3465, 44.49417],
+     "facing": 135,
+     "long": 11,
+     "wide": 11,
+     "high": 48,
+     "lean": 3,
+     "anchor": [11.34662, 44.49429]
+    },
+    {
+     "name": "San Pietro",
+     "form": "church",
+     "front": [11.343759, 44.4965],
+     "facing": 270,
+     "long": 70,
+     "wide": 26,
+     "high": 24,
+     "aisles": true,
+     "tower": [58, 15, 8, 55],
+     "face": "rough"
+    }
+   ],
+   "replaces": [
+    "palace",
+    "cathedral"
+   ],
+   "buildingsSource": "OpenStreetMap contributors (ODbL): San Petronio on the Piazza Maggiore's south side, its front north on the square, 135 m long and 66 m across today; begun 1390, in 1490 its nave of some six bays built (about 90 m), its front bare brick over Jacopo della Quercia's marble portal (1425-38), its far end walled off until the 1600s (en.wikipedia, San Petronio Basilica); the Palazzo Comunale (d'Accursio) on the square's west side with its clock tower, the Palazzo del Podesta on its north side with the Torre dell'Arengo; the Two Towers at the Porta Ravegnana, the Asinelli some 97 m, the Garisenda cut down to some 48 m in the 1350s and leaning (en.wikipedia, Two Towers, Bologna). San Pietro, the cathedral, on the street now Via Indipendenza north of the Piazza Maggiore, hemmed in by houses with no square of its own, its front west on the street (rebuilt from 1575; its Romanesque bell tower of the 1000s still stands): en.wikipedia, Bologna Cathedral. The Two Towers drawn some 11 m square (the Asinelli is about 8 m at its foot), so they read from afar."
   }
  ]
 }

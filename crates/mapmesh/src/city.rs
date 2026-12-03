@@ -103,9 +103,10 @@ const BAND: f32 = 0.03;
 const MERLON: f32 = 0.042;
 
 /// Lead as it covered the domes and spires that had it in 1490 (Venice's San Marco, Padua's Santo, Siena's and
-/// Pisa's cathedrals): a soft grey, never the green of copper (the user, 2 December: "There are blue domed churches
-/// all over the Italy in our game, but it seems not in the Catena").
-const LEAD_GREY: Rgb = [0.27, 0.29, 0.3];
+/// Pisa's cathedrals): a dull, warm mid-grey (a cooler grey read blue under the sky's light), never the green of
+/// copper (the user, 2 December: "There are blue domed churches all over the Italy in our game, but it seems not in
+/// the Catena").
+const LEAD_GREY: Rgb = [0.33, 0.29, 0.24];
 
 /// How much finer than the town's own measure an inland town's houses, lots, lanes and streets are drawn (P-58; the
 /// user, 1 December: "the buildings must be smaller and denser inside the town"): a house's front some 25 to 50
