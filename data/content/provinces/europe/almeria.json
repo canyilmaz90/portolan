@@ -15,6 +15,8 @@
       ],
       "pop": 109300,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Alcazaba de Almería (Q97265929)",
       "port": [
         -2.46,
         36.84
@@ -68,6 +70,8 @@
       ],
       "pop": 54700,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         -3.02,
         36.75
@@ -101,6 +105,8 @@
       ],
       "pop": 49600,
       "slots": 4,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Cerro del Espíritu Santo (Q6169628)",
       "port": [
         -1.87,
         37.25

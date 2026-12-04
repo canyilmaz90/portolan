@@ -15,6 +15,8 @@
       ],
       "pop": 126400,
       "slots": 11,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "salt",
@@ -52,6 +54,8 @@
       ],
       "pop": 143700,
       "slots": 11,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "maize",
@@ -105,6 +109,8 @@
       ],
       "pop": 156300,
       "slots": 12,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "maize",
@@ -150,6 +156,8 @@
       ],
       "pop": 64400,
       "slots": 8,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "maize",
@@ -195,6 +203,8 @@
       ],
       "pop": 103300,
       "slots": 10,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         -89.09,
         30.37

@@ -15,6 +15,8 @@
       ],
       "pop": 10100,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Pitigliano (county seat): Orsini cliff fortifications and walled town",
       "resources": [
         {
           "id": "wine",
@@ -36,6 +38,8 @@
       ],
       "pop": 63500,
       "slots": 8,
+      "walls": 1,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Mura di Grosseto: Sienese medieval walls and Cassero Senese (1345; prior to Medici walls of 1574)",
       "port": [
         11.22,
         42.44

@@ -15,6 +15,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Royal Walls of Ceuta: Marinid-Portuguese stone sea walls and fortified isthmus held by Portugal since 1415",
       "resources": []
     },
     {
@@ -27,6 +29,8 @@
       ],
       "pop": 48900,
       "slots": 6,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Tangier: medieval medina walls and Kasbah held and fortified by Portugal since 1471",
       "port": [
         -5.8,
         35.77

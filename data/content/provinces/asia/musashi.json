@@ -15,6 +15,8 @@
       ],
       "pop": 65300,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -36,6 +38,8 @@
       ],
       "pop": 87000,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Edo Castle: small hilltop fortress of Ota Dokan (1457), surrounding settlement unwalled in 1490",
       "port": [
         139.77,
         35.68
@@ -61,6 +65,8 @@
       ],
       "pop": 52200,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         139.55,
         35.32
@@ -86,6 +92,8 @@
       ],
       "pop": 108800,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -107,6 +115,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -119,6 +129,8 @@
       ],
       "pop": 195800,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",

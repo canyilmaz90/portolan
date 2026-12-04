@@ -15,6 +15,8 @@
       ],
       "pop": 29600,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -48,6 +50,8 @@
       ],
       "pop": 43500,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -69,6 +73,8 @@
       ],
       "pop": 29700,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -102,6 +108,8 @@
       ],
       "pop": 20900,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "copper",

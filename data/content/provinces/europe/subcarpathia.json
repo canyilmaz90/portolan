@@ -15,6 +15,8 @@
       ],
       "pop": 17000,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "salt",
@@ -40,6 +42,8 @@
       ],
       "pop": 29200,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",
@@ -61,6 +65,8 @@
       ],
       "pop": 19400,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

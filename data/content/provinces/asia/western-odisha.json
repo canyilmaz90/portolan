@@ -15,6 +15,8 @@
       ],
       "pop": 88000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -36,6 +38,8 @@
       ],
       "pop": 264000,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -61,6 +65,8 @@
       ],
       "pop": 132000,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -82,6 +88,8 @@
       ],
       "pop": 52800,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "iron",

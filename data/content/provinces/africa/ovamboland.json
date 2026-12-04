@@ -15,6 +15,8 @@
       ],
       "pop": 370200,
       "slots": 10,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

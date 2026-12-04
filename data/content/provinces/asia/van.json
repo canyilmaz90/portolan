@@ -15,6 +15,8 @@
       ],
       "pop": 50200,
       "slots": 6,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Van Fortress: massive Urartian-medieval rock citadel and walled lakeside town",
       "resources": [
         {
           "id": "fish",
@@ -62,6 +64,8 @@
       ],
       "pop": 34400,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",
@@ -113,6 +117,8 @@
       ],
       "pop": 32900,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -138,6 +144,8 @@
       ],
       "pop": 15200,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -159,10 +167,12 @@
       "terrain": "plateau",
       "seat": [
         43.06,
-        38.0
+        38
       ],
       "pop": 3000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",

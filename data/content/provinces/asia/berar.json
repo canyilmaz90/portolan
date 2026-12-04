@@ -15,6 +15,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [],
       "landmarks": [
         {
@@ -39,6 +41,8 @@
       ],
       "pop": 220000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "cotton",
@@ -60,6 +64,8 @@
       ],
       "pop": 132000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "cotton",

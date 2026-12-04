@@ -15,6 +15,8 @@
       ],
       "pop": 352000,
       "slots": 4,
+      "walls": 3,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Bidar Fort: Bahmani capital fortress and walled city rebuilt from 1428",
       "resources": [
         {
           "id": "grain",

@@ -15,6 +15,8 @@
       ],
       "pop": 12000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Ajaccio: old settlement largely abandoned; Genoese fortified town and citadel founded only in 1492",
       "port": [
         8.735,
         41.93
@@ -52,6 +54,8 @@
       ],
       "pop": 43700,
       "slots": 6,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Bastia: Genoese walled citadel-town Terra Nova begun 1380 and fortified 1480-88",
       "port": [
         9.45,
         42.7
@@ -81,6 +85,8 @@
       ],
       "pop": 35000,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Corte, Haute-Corse: fortified rock citadel built 1419 by Vincentello d'Istria",
       "port": [
         8.755,
         42.565
@@ -130,6 +136,8 @@
       ],
       "pop": 40500,
       "slots": 6,
+      "walls": 2,
+      "wallsSource": "data/places/REVIEW.md and en.wikipedia (CC BY-SA 4.0), Bonifacio (county seat): Genoese cliff-top stone citadel town",
       "port": [
         9.16,
         41.39

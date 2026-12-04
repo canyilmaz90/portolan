@@ -15,6 +15,8 @@
       ],
       "pop": 35900,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -36,6 +38,8 @@
       ],
       "pop": 143700,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Kyiv Castle: Lithuanian hilltop fortress on Zamkova Hora (rebuilt after the 1482 Crimean sack)",
       "resources": [
         {
           "id": "grain",
@@ -61,6 +65,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -73,6 +79,8 @@
       ],
       "pop": 57400,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -102,6 +110,8 @@
       ],
       "pop": 47900,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -123,6 +133,8 @@
       ],
       "pop": 36000,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",

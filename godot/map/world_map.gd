@@ -449,6 +449,14 @@ func project(lon: float, lat: float) -> Vector2:
 	return Vector2((lon + 180.0) / 360.0 * width, (_miller(lat_top) - _miller(lat)) * scale)
 
 
+## Map pixels back to (longitude, latitude) in degrees.
+func unproject(at: Vector2) -> Vector2:
+	var scale := width / TAU
+	var y_m := _miller(lat_top) - at.y / scale
+	var lat := rad_to_deg(2.5 * (atan(exp(0.8 * y_m)) - PI / 4.0))
+	return Vector2(at.x / width * 360.0 - 180.0, lat)
+
+
 ## A mesh from MapMeshes.build's part: CUSTOM0 holds a fill's county (one float), or a line's or a band's push and
 ## sides (four).
 func _mesh(part: Dictionary) -> ArrayMesh:

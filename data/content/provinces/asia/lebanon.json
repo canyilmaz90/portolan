@@ -15,6 +15,8 @@
       ],
       "pop": 50800,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         35.5,
         33.89
@@ -44,6 +46,8 @@
       ],
       "pop": 121400,
       "slots": 8,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Sidon Sea Castle (Q2918974, built 1228)",
       "port": [
         35.195,
         33.275

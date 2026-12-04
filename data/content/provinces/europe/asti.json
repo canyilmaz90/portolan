@@ -15,6 +15,8 @@
       ],
       "pop": 61100,
       "slots": 5,
+      "walls": 2,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Mura di Asti: double medieval brick city walls (recinto dei nobili and recinto dei borghi, 13th-14th c.)",
       "resources": [
         {
           "id": "wine",

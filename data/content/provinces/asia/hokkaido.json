@@ -15,6 +15,8 @@
       ],
       "pop": 16500,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         144.27,
         44.02
@@ -80,6 +82,8 @@
       ],
       "pop": 32700,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         141,
         43.19
@@ -125,6 +129,8 @@
       ],
       "pop": 20900,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         141.645,
         43.94
@@ -166,6 +172,8 @@
       ],
       "pop": 10500,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         144.38,
         42.98
@@ -207,6 +215,8 @@
       ],
       "pop": 24000,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         140.73,
         41.77
@@ -244,6 +254,8 @@
       ],
       "pop": 16000,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         142.78,
         42.17

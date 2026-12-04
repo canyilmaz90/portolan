@@ -15,6 +15,8 @@
       ],
       "pop": 49600,
       "slots": 6,
+      "walls": 3,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Diyarbakır Fortress: 5.8 km black basalt walls (82 towers) and İçkale citadel",
       "resources": [
         {
           "id": "grain",
@@ -58,6 +60,8 @@
       ],
       "pop": 20500,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "copper",
@@ -83,6 +87,8 @@
       ],
       "pop": 36300,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -112,6 +118,8 @@
       ],
       "pop": 11400,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -133,6 +141,8 @@
       ],
       "pop": 7600,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

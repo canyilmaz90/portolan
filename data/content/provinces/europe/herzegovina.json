@@ -15,6 +15,8 @@
       ],
       "pop": 35300,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -44,6 +46,8 @@
       ],
       "pop": 31700,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -69,6 +73,8 @@
       ],
       "pop": 14600,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         17.02,
         43.3
@@ -98,6 +104,8 @@
       ],
       "pop": 31600,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         17.61,
         42.92
@@ -135,6 +143,8 @@
       ],
       "pop": 33500,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         18.53,
         42.455
@@ -176,6 +186,8 @@
       ],
       "pop": 19400,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",

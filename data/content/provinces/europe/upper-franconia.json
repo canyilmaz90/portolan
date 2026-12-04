@@ -15,6 +15,8 @@
       ],
       "pop": 34200,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -36,6 +38,8 @@
       ],
       "pop": 48800,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -61,6 +65,8 @@
       ],
       "pop": 32700,
       "slots": 3,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Veste Coburg (Q561923, built 1225)",
       "resources": [
         {
           "id": "timber",
@@ -82,6 +88,8 @@
       ],
       "pop": 22900,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "flax",
@@ -103,6 +111,8 @@
       ],
       "pop": 25900,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "flax",
@@ -124,6 +134,8 @@
       ],
       "pop": 25900,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",

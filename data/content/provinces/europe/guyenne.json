@@ -15,6 +15,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -27,6 +29,8 @@
       ],
       "pop": 37200,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",
@@ -48,6 +52,8 @@
       ],
       "pop": 42700,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",
@@ -69,6 +75,8 @@
       ],
       "pop": 197100,
       "slots": 6,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Bordeaux, Château Trompette and Fort du Hâ: medieval stone city walls and royal fortresses begun by Charles VII after 1453",
       "port": [
         -1.17,
         44.66
@@ -102,6 +110,8 @@
       ],
       "pop": 67900,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",
@@ -127,6 +137,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -139,6 +151,8 @@
       ],
       "pop": 61300,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         -1.12,
         45.5
@@ -168,6 +182,8 @@
       ],
       "pop": 121600,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -201,6 +217,8 @@
       ],
       "pop": 54700,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fruit",

@@ -15,6 +15,8 @@
       ],
       "pop": 123700,
       "slots": 8,
+      "walls": 1,
+      "wallsSource": "Graham Connah, African Civilizations: walled Sao and Kanuri earthen-rampart towns of the Borno plains (Ngala, Dikwa) integrated into Bornu under Mai Ali Gaji",
       "resources": [
         {
           "id": "grain",
@@ -48,6 +50,8 @@
       ],
       "pop": 72200,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -77,6 +81,8 @@
       ],
       "pop": 134000,
       "slots": 8,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Ngazargamu: Birni Ngazargamu, walled capital of the Bornu Empire built by Mai Ali Gaji (c. 1472-84; 6.6 km red-brick and earthen ramparts)",
       "resources": [
         {
           "id": "grain",

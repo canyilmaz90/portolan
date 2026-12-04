@@ -15,6 +15,8 @@
       ],
       "pop": 41200,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "maize",
@@ -44,6 +46,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -56,6 +60,8 @@
       ],
       "pop": 63200,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Sacsayhuamán: Inca cyclopean stone fortress overlooking Cusco (built c. 1440-90; town itself unwalled)",
       "resources": [
         {
           "id": "maize",
@@ -77,6 +83,8 @@
       ],
       "pop": 17300,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fruit",
@@ -102,6 +110,8 @@
       ],
       "pop": 9500,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "maize",
@@ -123,6 +133,8 @@
       ],
       "pop": 15800,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",

@@ -15,6 +15,8 @@
       ],
       "pop": 14300,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -48,6 +50,8 @@
       ],
       "pop": 11600,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         35,
         29.53
@@ -81,6 +85,8 @@
       ],
       "pop": 14300,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -118,6 +124,8 @@
       ],
       "pop": 22000,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -163,6 +171,8 @@
       ],
       "pop": 5500,
       "slots": 4,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Jebal el Habis (Crusader castle) (Q71551736)",
       "resources": [
         {
           "id": "fruit",
