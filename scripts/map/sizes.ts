@@ -6,7 +6,8 @@
 //                    (from towns-1490.json surveys, OSM pre-1490 wall traces, Wikipedia "Mura di ...",
 //                    Atlante storico delle città italiane, monographs).
 //   2. `population`: where no 1490 extent is found, the town's own population c. 1490
-//                    (Ginatempo & Sandri 1990, Beloch, Malanima, Buringh 1500, catasto/fuochi/estimi).
+//                    (Bairoch via Buringh 2021, Russell and the Lexikon des Mittelalters as quoted by Buringh, hearth
+//                    counts quoted by it.wikipedia). Buringh's imputed figures are only estimates.
 //   3. `estimate`:   only after a genuine search found neither, with the method written out explicitly.
 //
 // Hand-audited entries (`hand: true`) in data/map/sizes-1490.json always override automated extraction.
@@ -40,7 +41,7 @@ const SIZES_PATH = join(ROOT, "data/map/sizes-1490.json");
 const CREDITS_PATH = join(ROOT, "data/map/SIZES-CREDITS.md");
 const REVIEW_OUT = join(ROOT, "out/sizes-review.md");
 
-const USER_AGENT = "Portolan/0.1 (https://github.com/portolan; historical 1490 Italian town sizes research)";
+const USER_AGENT = "portolan-research/1.0";
 
 export type SizeBasis = "measured" | "population" | "estimate";
 
@@ -474,9 +475,8 @@ export function matchBuringh(
     const rNames = [c.r.city, ...c.r.synonyms].map((x) => normal(x));
     if (rNames.some((rn) => norms.has(rn))) return c.r;
   }
-  // If very close (<= 3.5 km), accept nearest match only if no obvious name clash with a different large town
-  const closest = candidates[0];
-  if (closest && closest.d <= 3.5) return closest.r;
+  // Only a name match counts: the nearest record without one is often another town (Massa for Carrara,
+  // Iglesias for Oristano, Acquaviva for San Marino).
   return null;
 }
 
@@ -1138,22 +1138,24 @@ export function writeCredits(file: SizesFile): void {
     "| Source | Scope | Licence |",
     "|---|---|---|",
     "| **OpenStreetMap** (`https://www.openstreetmap.org/copyright`) | Pre-1490 `barrier=city_wall`, `historic=citywalls`, and `historic=city_gate` geometries (including hand-surveyed outlines in `data/map/towns-1490.json`) | **ODbL 1.0** |",
-    "| **Wikipedia** (`it.wikipedia.org`, `en.wikipedia.org`, `fr.wikipedia.org`, `hr.wikipedia.org`) | `Mura di ...` articles and town urban histories giving circuit lengths, walled areas, construction/demolition dates, and historical demographic figures | **CC BY-SA 4.0** |",
-    "| **Wikidata** (`https://www.wikidata.org/`) | City wall items (`Q16748868`, `Q57346`), inception (`P571`), demolition (`P576`), length (`P2043`), area (`P2046`) | **CC0 1.0 Universal** |",
+    "| **Wikipedia** (`it.wikipedia.org`, `en.wikipedia.org`) | `Mura di ...` articles and town histories: circuit lengths, walled areas, the dates of the walls, and the few early counts they quote | **CC BY-SA 4.0** |",
+    "| **Wikidata** (`https://www.wikidata.org/`) | City wall items (`Q16748868`, `Q57346`) with length and area, fetched to cross-check; no entry rests on them alone | **CC0 1.0 Universal** |",
     "| **Eltjo Buringh** (2021), *The Population of European Cities from 700 to 2000: Social and Economic History* (DANS Data Station; `data/raw/places/buringh-eup.tab`) | 1500 and 1400 urban population figures (sourced Bairoch / Russell / Lexikon des Mittelalters entries distinguished from imputed estimates) | **CC0 1.0 (DANS)** |",
-    "| **Conrad Eubel**, *Hierarchia catholica medii aevi*, vol. II, 1431–1503 (Münster, 1914) | Episcopal sees standing in 1490 (used only for rank context on `estimate` entries) | **Public Domain** |",
+    "| **Conrad Eubel**, *Hierarchia catholica medii aevi*, vol. II, 1431–1503 (Münster, 1914), through `data/places/places-1490.json` | Sees standing in 1490 (only to size the small towns left as `estimate`) | **Public Domain** |",
     "",
-    "## Historical Demographic & Urban-History Literature (Factual Citations)",
+    "## Literature the entries cite (through the compilations above, or through it.wikipedia)",
     "",
-    "- **Maria Ginatempo & Lucia Sandri**, *L'Italia delle città. Il popolamento urbano tra Medioevo e Rinascimento (secoli XIII–XVI)* (Florence: Le Lettere, 1990) — c. 1490–1500 urban populations and urban hierarchies across all Italian regions.",
-    "- **Karl Julius Beloch**, *Bevölkerungsgeschichte Italiens*, vols. I–III (Berlin: de Gruyter, 1937–1961) — archival hearth censuses (*fuochi*, *riveli*, *estimi*, *catasti*) and town population series.",
-    "- **Paolo Malanima**, *Italian Urban Population 1300–1861* (CNR-ISSM database, 1998/2005) — historical town population series for Italy.",
-    "- **David Herlihy & Christiane Klapisch-Zuber**, *Tuscans and Their Families: A Study of the Florentine Catasto of 1427* (1985) — Florentine *catasto* hearth and soul counts for Tuscan towns.",
-    "- **Paul Bairoch, Jean Batou & Pierre Chèvre**, *La population des villes européennes de 800 à 1850* (Geneva: Droz, 1988) — via Buringh (2021) sourced entries.",
-    "- **Atlante storico delle città italiane** (various editors, Bologna: Grafis / Rome: Bonsignori, 1986–present) — walled area and medieval circuit measurements for surveyed Italian cities.",
-    "- **Cardinal Anglico de Grimoard**, *Descriptio Romandiolae* (1371) — hearth (*focolari*) counts for Romagna towns (cited for historical context).",
-    "- **Kingdom of Naples *numerazioni dei fuochi*** (1443/1447, 1489, 1505, 1532) and **Kingdom of Sicily *riveli*** (1505) — hearth counts converted with cited 4.5–5.0 multipliers (town only).",
-    "- **Period plans & views (Public Domain)**: Francesco Rosselli (*Pianta della Catena*, c. 1471–1482), Stefano Bonsignori (1584), Cristoforo de Grassi (1481), Tavola Strozzi (1472), Jacopo de' Barbari (*Venetie MD*, 1500), Antonio Lafreri (1573).",
+    "- **Paul Bairoch, Jean Batou & Pierre Chèvre**, *La population des villes européennes de 800 à 1850* (Geneva: Droz, 1988): the 1500 figures Buringh marks as sourced (\"Bai\").",
+    "- **J. C. Russell**, *Medieval Regions and their Cities* (Newton Abbot, 1972) and *Late Ancient and Medieval Population* (1958): walled areas in hectares, as quoted in Buringh's source notes (Verona 1471, Orvieto, Pisa, Pistoia, Arezzo, Taranto, Venice).",
+    "- **Lexikon des Mittelalters** (Munich, 1977-99): figures quoted in Buringh's source notes (Verona 1502, Vicenza, Sassari, Rimini, Gaeta, Modena).",
+    "- **David Herlihy**, *Pistoia nel Medioevo e nel Rinascimento* (Florence, 1972), cited by it.wikipedia «Mura di Pistoia»; **Herlihy & Klapisch-Zuber**, *Les Toscans et leurs familles* (1978), for Florence's catasto of 1427 (note only).",
+    "- **Anglico de Grimoard**, *Descriptio provinciae Romandiolae* (1371), as quoted by it.wikipedia for Cesena and Forlì (notes only).",
+    "- **Kingdom of Naples, numerazioni dei fuochi** (1443, 1475, 1499 for Trani) and **Lorenzo Giustiniani**, *Dizionario geografico-ragionato del Regno di Napoli* (1797-1805; 1532 hearths for Lagonegro), as quoted by it.wikipedia; hearths times 4.5.",
+    "- **it.wikipedia and en.wikipedia** town and wall articles, each named in its entry's `source` (CC BY-SA 4.0).",
+    "",
+    "Ginatempo & Sandri (1990), Beloch and Malanima's city tables could not be reached online for this pass; no entry rests on them. Where only Buringh's *imputed* figure exists (his interpolation, not a count), the entry is an `estimate`, never a `population`.",
+    "",
+    "Entries marked `hand: true` were audited town by town (P-62, December 2026): every OSM wall ring was checked against the date of the walls, and rings of walls built after 1490 were rejected (La Spezia, Ferrara's Addizione Erculea, Lucca, Treviso, Bergamo, Padua, Verona, Urbino, Crotone, Grosseto, Pula, Peschiera, Orbetello and others: see each entry's note).",
     "",
     "## Summary Counts",
     "",
@@ -1354,7 +1356,24 @@ function buildAutoEntry(
     };
   }
 
-  // 3. Fallback to Buringh 1500 if present
+  // 3. Fallback to Buringh 1500 if present. An "imputed" figure is Buringh's own interpolation, not an
+  //    observation, so it is only an estimate.
+  if (bRec && bRec.nature1500 === "imputed") {
+    return {
+      ...baseFields,
+      basis: "estimate",
+      ...(target.wallsLevel !== undefined ? { walled1490: target.wallsLevel === null ? null : target.wallsLevel > 0 } : {}),
+      population: bRec.pop1500,
+      popYear: "1500",
+      popSource: "Buringh (2021), imputed",
+      includesContado: false,
+      buringhNature: "imputed",
+      estimateMethod:
+        "Buringh's (2021) imputed figure for 1500: his interpolation from the town's other dates and rank, not a count; no better figure found",
+      source: "Buringh (2021), data/raw/places/buringh-eup.tab (imputed)",
+      licence: "CC0 1.0 (DANS)",
+    };
+  }
   if (bRec) {
     const nat =
       bRec.nature1500 === "imputed" ? "imputed" : bRec.nature1500 === "proxied" ? "proxied" : "sourced";
@@ -1372,15 +1391,21 @@ function buildAutoEntry(
     };
   }
 
-  // 4. Estimate fallback
+  // 4. Estimate fallback: nothing found for the town itself. A rough extent from what places-1490.json
+  //    records of it (a see; walls of 1490), as a typical small Italian centre of that kind.
   const estHa = target.see ? 6 : target.wallsLevel && target.wallsLevel >= 2 ? 4 : 2.5;
+  const kindNote = target.see
+    ? "a bishop's see of 1490 (Eubel), typically some 5-8 ha of town"
+    : target.wallsLevel && target.wallsLevel >= 2
+      ? "walled in 1490 by places-1490.json, typically some 3-5 ha inside its walls"
+      : "an open or lightly walled small centre, typically some 2-3 ha of houses";
   return {
     ...baseFields,
     basis: "estimate",
     ...(target.wallsLevel !== undefined ? { walled1490: target.wallsLevel === null ? null : target.wallsLevel > 0 } : {}),
     areaHa: estHa,
-    estimateMethod: "Unreviewed automated fallback (requires manual audit)",
-    source: "data/places/places-1490.json",
+    estimateMethod: `No extent or population found for the town itself (OSM walls, it.wikipedia, Buringh); sized as ${kindNote}`,
+    source: "data/places/places-1490.json (rank and walls of 1490)",
     licence: "CC BY-SA 4.0",
   };
 }
@@ -1439,19 +1464,17 @@ async function main(): Promise<void> {
 
   const outFile: SizesFile = {
     about:
-      existing?.about ??
       "Sizes of Italy's 181 county seats and 459 small towns as they stood in 1490, strictly from historical evidence (zero game rules or county population figures). Three bases in priority order: `measured` (real 1490 walled area in ha, circuit in m, and outline where available), `population` (the town's own historical population c. 1490 or hearth count), and `estimate` (marked fallback method after genuine search found neither).",
-    sources: existing?.sources ?? {
+    sources: {
       osm: "OpenStreetMap contributors (ODbL 1.0, openstreetmap.org/copyright): barrier=city_wall, historic=citywalls, historic=city_gate",
       "towns-1490": "Hand-surveyed 1490 wall circuits in data/map/towns-1490.json (ODbL 1.0 / period plans)",
       wikipedia: "Italian, English, French, and Croatian Wikipedia (CC BY-SA 4.0): Mura di ... and town histories",
       wikidata: "Wikidata (CC0 1.0): city walls items (P2043 length, P2046 area, P571 inception, P576 demolition)",
       buringh: "Eltjo Buringh (2021), European Urban Population 700–2000 (DANS, CC0 1.0; data/raw/places/buringh-eup.tab)",
-      ginatempo_sandri: "Maria Ginatempo & Lucia Sandri, L'Italia delle città (Florence, 1990)",
-      beloch: "Karl Julius Beloch, Bevölkerungsgeschichte Italiens, vols. I–III (1937–1961)",
-      malanima: "Paolo Malanima, Italian Urban Population 1300–1861 (CNR-ISSM)",
-      atlante: "Atlante storico delle città italiane (Grafis / Bonsignori)",
-      censuses: "Florentine Catasto (1427), Neapolitan fuochi (1443/1447, 1489, 1505), Sicilian riveli (1505), Venetian estimi, Descriptio Romandiolae (1371)",
+      russell: "J. C. Russell, Medieval Regions and their Cities (1972), as quoted in Buringh's source notes",
+      lexikon: "Lexikon des Mittelalters, as quoted in Buringh's source notes",
+      bairoch: "Bairoch, Batou & Chèvre, La population des villes européennes (1988), as compiled by Buringh",
+      censuses: "Neapolitan numerazioni dei fuochi and the Descriptio Romandiolae (1371), as quoted by it.wikipedia",
     },
     seats: outSeats,
     smallTowns: outSmall,
