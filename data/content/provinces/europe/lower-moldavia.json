@@ -15,8 +15,8 @@
       ],
       "pop": 33500,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts; Buringh 1500: Bacau 1k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "salt",
@@ -51,7 +51,7 @@
       "pop": 24300,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",
@@ -82,7 +82,7 @@
       "pop": 30400,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",
@@ -108,8 +108,8 @@
       ],
       "pop": 26200,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",

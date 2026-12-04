@@ -16,7 +16,7 @@
       "pop": 67900,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "port": [
         121.64,
         18.36
@@ -47,7 +47,7 @@
       "pop": 139200,
       "slots": 8,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -94,7 +94,7 @@
       "pop": 147700,
       "slots": 8,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "port": [
         120.39,
         17.57
@@ -133,7 +133,7 @@
       "pop": 86700,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "port": [
         122.43,
         17.05
@@ -168,7 +168,7 @@
       "pop": 84800,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "port": [
         120.34,
         16.04

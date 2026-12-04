@@ -16,7 +16,7 @@
       "pop": 17600,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Arabia): open desert or pastoral tribal district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fruit",
@@ -42,8 +42,8 @@
       ],
       "pop": 30800,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (Arabia): walled Yemeni highland, Hejazi or coastal trade town",
+      "walls": 0,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Asir: highland tribal villages and tower houses without a walled urban centre in 1490",
       "resources": [
         {
           "id": "grain",
@@ -100,7 +100,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Arabia): open desert or pastoral tribal district",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -114,7 +114,7 @@
       "pop": 4400,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Arabia): open desert or pastoral tribal district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "coffee",

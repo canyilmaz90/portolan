@@ -16,7 +16,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -29,8 +29,8 @@
       ],
       "pop": 36000,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "rule (HRE/Central Europe): major chartered or imperial city with stone walls (Isenmann)",
+      "walls": 1,
+      "wallsSource": "Wikipedia (CC BY-SA 4.0): Cēsis (\"fortified settlement\")",
       "resources": [
         {
           "id": "grain",
@@ -68,8 +68,8 @@
       ],
       "pop": 31200,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Tallinn Gate (Q18625980); Buringh 1500: Pjarnu 1k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         24.5,
         58.38
@@ -100,7 +100,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -114,7 +114,7 @@
       "pop": 16800,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -137,7 +137,7 @@
       "pop": 14400,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -159,8 +159,8 @@
       ],
       "pop": 50300,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Walls of Viljandi (Q123965273)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

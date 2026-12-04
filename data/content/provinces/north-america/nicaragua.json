@@ -16,7 +16,7 @@
       "pop": 40200,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "port": [
         -83.38,
         14.04
@@ -63,7 +63,7 @@
       "pop": 29800,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "port": [
         -83.76,
         12.01
@@ -98,7 +98,7 @@
       "pop": 97500,
       "slots": 8,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -129,7 +129,7 @@
       "pop": 119400,
       "slots": 8,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "port": [
         -85.87,
         11.25
@@ -184,7 +184,7 @@
       "pop": 290000,
       "slots": 11,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "coffee",

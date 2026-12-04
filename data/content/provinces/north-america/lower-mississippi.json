@@ -15,8 +15,8 @@
       ],
       "pop": 126400,
       "slots": 11,
-      "walls": 1,
-      "wallsSource": "rule (Eastern Woodlands): palisaded Iroquoian or Mississippian village (Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "salt",
@@ -55,7 +55,7 @@
       "pop": 143700,
       "slots": 11,
       "walls": 0,
-      "wallsSource": "rule (Americas): unwalled Mesoamerican, Andean or indigenous settlement in 1490 (Hassig; D'Altroy)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "maize",
@@ -109,8 +109,8 @@
       ],
       "pop": 156300,
       "slots": 12,
-      "walls": 1,
-      "wallsSource": "rule (Eastern Woodlands): palisaded Iroquoian or Mississippian village (Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "maize",
@@ -157,7 +157,7 @@
       "pop": 64400,
       "slots": 8,
       "walls": 0,
-      "wallsSource": "rule (Americas): unwalled Mesoamerican, Andean or indigenous settlement in 1490 (Hassig; D'Altroy)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "maize",
@@ -204,7 +204,7 @@
       "pop": 103300,
       "slots": 10,
       "walls": 0,
-      "wallsSource": "rule (Americas): unwalled Mesoamerican, Andean or indigenous settlement in 1490 (Hassig; D'Altroy)",
+      "wallsSource": "none found yet",
       "port": [
         -89.09,
         30.37

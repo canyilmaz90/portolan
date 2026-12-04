@@ -16,7 +16,7 @@
       "pop": 148800,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "coffee",
@@ -47,7 +47,7 @@
       "pop": 138300,
       "slots": 8,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",

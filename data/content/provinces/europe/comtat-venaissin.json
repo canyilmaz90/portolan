@@ -42,8 +42,8 @@
       ],
       "pop": 53600,
       "slots": 5,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Orange City Gate in Carpentras (Q16964764) (+4 nearby); Buringh 1500: Carpentras 3k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fruit",

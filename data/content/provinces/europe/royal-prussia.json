@@ -16,7 +16,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -29,8 +29,8 @@
       ],
       "pop": 50300,
       "slots": 5,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Market Gate in Elbląg (Q9178834); Buringh 1500: Elblag 10k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "amber",
@@ -56,8 +56,8 @@
       ],
       "pop": 60000,
       "slots": 7,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): City walls of Main Town of Gdańsk (Q30585452) (+13 nearby); Buringh 1500: Gdansk 30k (CC0)",
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Green Gate (Q1450669, built 1400)",
       "port": [
         18.65,
         54.35
@@ -118,8 +118,8 @@
       ],
       "pop": 12000,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): city walls (Q32028617)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -141,7 +141,7 @@
       ],
       "pop": 2000,
       "slots": 3,
-      "walls": 1,
+      "walls": 2,
       "wallsSource": "Wikidata (CC0): Defensive walls in Starogard Gdański (Q30782515, built 1400)",
       "resources": []
     },
@@ -155,8 +155,8 @@
       ],
       "pop": 40800,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): High Gate in Olsztyn (Q475019) (+1 nearby); Buringh 1500: Olsztyn 1k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",

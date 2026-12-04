@@ -16,7 +16,7 @@
       "pop": 246400,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -39,7 +39,7 @@
       "pop": 272800,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "port": [
         66.59,
         25.43

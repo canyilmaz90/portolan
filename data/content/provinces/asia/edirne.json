@@ -39,7 +39,7 @@
       "pop": 7000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -62,7 +62,7 @@
       "pop": 15800,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -84,8 +84,8 @@
       ],
       "pop": 10900,
       "slots": 3,
-      "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "walls": 1,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Didymoteicho: Byzantine-early Ottoman hilltop double walls and Kale fortress",
       "resources": [
         {
           "id": "grain",

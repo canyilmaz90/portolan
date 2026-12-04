@@ -16,7 +16,7 @@
       "pop": 18700,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (Egypt/Levant): open rural Nile or desert district",
+      "wallsSource": "none found yet",
       "port": [
         34.57,
         31.67
@@ -67,7 +67,7 @@
       "pop": 27600,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (Egypt/Levant): open rural Nile or desert district",
+      "wallsSource": "none found yet",
       "port": [
         34.47,
         31.5
@@ -165,7 +165,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Egypt/Levant): open rural Nile or desert district",
+      "wallsSource": "none found yet",
       "resources": []
     }
   ]

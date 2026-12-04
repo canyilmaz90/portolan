@@ -16,7 +16,7 @@
       "pop": 212700,
       "slots": 10,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",
@@ -67,7 +67,7 @@
       "pop": 142400,
       "slots": 8,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -98,7 +98,7 @@
       "pop": 255200,
       "slots": 9,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",

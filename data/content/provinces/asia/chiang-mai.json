@@ -16,7 +16,7 @@
       "pop": 95700,
       "slots": 7,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Chiang Mai city wall (Q13013059)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Chiang Mai: Lan Na capital enclosed by King Mangrai's square brick walls and moats (built 1296)",
       "resources": [
         {
           "id": "rice",
@@ -51,7 +51,7 @@
       "pop": 43500,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (Southeast Asia): unwalled rural or highland district (Reid)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -74,7 +74,7 @@
       "pop": 60900,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (Southeast Asia): unwalled rural or highland district (Reid)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -109,7 +109,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Southeast Asia): unwalled rural or highland district (Reid)",
+      "wallsSource": "none found yet",
       "resources": []
     }
   ]

@@ -15,8 +15,8 @@
       ],
       "pop": 60900,
       "slots": 5,
-      "walls": 2,
-      "wallsSource": "rule (Southeast Asia): brick-walled and moated royal capital (Reid)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -55,7 +55,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Southeast Asia): unwalled rural or highland district (Reid)",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -69,7 +69,7 @@
       "pop": 17400,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Southeast Asia): unwalled rural or highland district (Reid)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",

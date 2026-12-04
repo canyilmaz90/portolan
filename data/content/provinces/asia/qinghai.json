@@ -16,7 +16,7 @@
       "pop": 40300,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Tibet): unwalled highland valley or pastoral district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -39,7 +39,7 @@
       "pop": 64600,
       "slots": 8,
       "walls": 0,
-      "wallsSource": "rule (Tibet): unwalled highland valley or pastoral district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -70,7 +70,7 @@
       "pop": 34300,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (Tibet): unwalled highland valley or pastoral district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "salt",
@@ -108,8 +108,8 @@
       ],
       "pop": 80600,
       "slots": 8,
-      "walls": 1,
-      "wallsSource": "rule (Tibet): fortified dzong administrative seat",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -160,7 +160,7 @@
       "pop": 48300,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Tibet): unwalled highland valley or pastoral district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "salt",
@@ -191,7 +191,7 @@
       "pop": 62500,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (Tibet): unwalled highland valley or pastoral district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",

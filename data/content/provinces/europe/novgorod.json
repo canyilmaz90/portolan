@@ -15,8 +15,8 @@
       ],
       "pop": 45600,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (Rus'): timber-and-earth ostrog / detinets enclosure (Martin)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "flax",
@@ -46,8 +46,8 @@
       ],
       "pop": 31200,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (Rus'): timber-and-earth ostrog / detinets enclosure (Martin); Buringh 1500: Borovichi 1k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "stone",
@@ -77,8 +77,8 @@
       ],
       "pop": 123200,
       "slots": 8,
-      "walls": 1,
-      "wallsSource": "rule (Rus'): timber-and-earth ostrog / detinets enclosure (Martin); Buringh 1500: Staraja Russa 4k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "salt",
@@ -116,8 +116,8 @@
       ],
       "pop": 43200,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): kremlin (Q108440039); Buringh 1500: Rzhev 2k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -143,8 +143,8 @@
       ],
       "pop": 50400,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (Rus'): timber-and-earth ostrog / detinets enclosure (Martin)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -225,8 +225,8 @@
       ],
       "pop": 61400,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (Rus'): timber-and-earth ostrog / detinets enclosure (Martin); Buringh 1500: Vysnij Volocek 1k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",

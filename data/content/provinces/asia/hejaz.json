@@ -16,7 +16,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Arabia): open desert or pastoral tribal district",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -30,7 +30,7 @@
       "pop": 4400,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (Arabia): open desert or pastoral tribal district",
+      "wallsSource": "none found yet",
       "port": [
         35.7,
         27.35
@@ -57,7 +57,7 @@
       "pop": 18700,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (Arabia): open desert or pastoral tribal district",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Jeddah: open Red Sea pilgrimage port in 1490 (city wall built only in 1511 under Mamluk Sultan Qansuh al-Ghuri against the Portuguese)",
       "port": [
         39.17,
         21.54
@@ -92,7 +92,7 @@
       "pop": 30800,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Arabia): open desert or pastoral tribal district",
+      "wallsSource": "none found yet",
       "port": [
         42.55,
         16.89
@@ -138,8 +138,8 @@
       ],
       "pop": 44200,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (Arabia): walled Yemeni highland, Hejazi or coastal trade town",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -183,8 +183,8 @@
       ],
       "pop": 41900,
       "slots": 8,
-      "walls": 0,
-      "wallsSource": "rule (Arabia): open desert or pastoral tribal district",
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Medina: medieval Ayyubid-Mamluk double stone walls and gates (prior to Suleiman's 1532 rebuild)",
       "resources": [
         {
           "id": "gold",
@@ -231,7 +231,7 @@
       "pop": 4400,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Arabia): open desert or pastoral tribal district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fruit",
@@ -254,7 +254,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Arabia): open desert or pastoral tribal district",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -268,7 +268,7 @@
       "pop": 3300,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Arabia): open desert or pastoral tribal district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fruit",
@@ -303,7 +303,7 @@
       "pop": 18700,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Arabia): open desert or pastoral tribal district",
+      "wallsSource": "none found yet",
       "port": [
         40.27,
         20.15
@@ -346,7 +346,7 @@
       "pop": 11000,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (Arabia): open desert or pastoral tribal district",
+      "wallsSource": "none found yet",
       "port": [
         38.06,
         24.09

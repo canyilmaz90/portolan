@@ -15,8 +15,8 @@
       ],
       "pop": 2000,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Agen 6k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -29,8 +29,8 @@
       ],
       "pop": 37200,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Enceinte de La Réole (Q3053733)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",
@@ -52,8 +52,8 @@
       ],
       "pop": 42700,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Bergerac 2k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",
@@ -76,7 +76,7 @@
       "pop": 197100,
       "slots": 6,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Porte Dijeaux (Q3398911) (+4 nearby); Buringh 1500: Bordeaux 50k (CC0)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Bordeaux, Château Trompette and Fort du Hâ: medieval stone city walls and royal fortresses begun by Charles VII after 1453",
       "port": [
         -1.17,
         44.66
@@ -110,8 +110,8 @@
       ],
       "pop": 67900,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Porte de la Cadène (Q22920323); Buringh 1500: Libourne 2k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",
@@ -137,8 +137,8 @@
       ],
       "pop": 2000,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Marmande 1k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -151,8 +151,8 @@
       ],
       "pop": 61300,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         -1.12,
         45.5
@@ -182,8 +182,8 @@
       ],
       "pop": 121600,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Citadelle gallo-romaine de Vésone (Q18736687) (+1 nearby); Buringh 1500: Perigueux 8k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -217,8 +217,8 @@
       ],
       "pop": 54700,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): city wall of Sarlat (Q21293499) (+1 nearby)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fruit",

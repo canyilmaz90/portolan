@@ -16,7 +16,7 @@
       "pop": 33800,
       "slots": 3,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Old Gate (Q22567, built 1300); Buringh 1500: Speyer 13k (CC0)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Heidelberg and Heidelberg Castle: Electoral Palatinate capital with medieval stone walls and hillside castle",
       "resources": [
         {
           "id": "grain",
@@ -39,7 +39,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -52,8 +52,8 @@
       ],
       "pop": 57100,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",
@@ -75,8 +75,8 @@
       ],
       "pop": 84900,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Old Gate (Q22567, built 1300); Buringh 1500: Speyer 13k (CC0)",
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Old Gate (Q22567, built 1300)",
       "resources": [
         {
           "id": "grain",
@@ -103,7 +103,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
+      "wallsSource": "none found yet",
       "resources": []
     }
   ]

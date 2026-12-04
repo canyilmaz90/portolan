@@ -16,7 +16,7 @@
       "pop": 34300,
       "slots": 8,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "maize",
@@ -69,7 +69,7 @@
       "pop": 73400,
       "slots": 11,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "maize",
@@ -148,7 +148,7 @@
       "pop": 75700,
       "slots": 11,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "maize",
@@ -213,7 +213,7 @@
       "pop": 32600,
       "slots": 9,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "coal",

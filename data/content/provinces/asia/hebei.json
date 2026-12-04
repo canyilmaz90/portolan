@@ -15,8 +15,8 @@
       ],
       "pop": 870500,
       "slots": 8,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Baoding City Walls (Q17017991)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -54,8 +54,8 @@
       ],
       "pop": 674600,
       "slots": 7,
-      "walls": 2,
-      "wallsSource": "rule (Ming China): Ming brick-walled prefectural or provincial seat (Sen-dou Chang; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         117.72,
         38.28
@@ -93,8 +93,8 @@
       ],
       "pop": 348100,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (Ming China): Ming walled county seat / xiancheng (Sen-dou Chang; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -128,8 +128,8 @@
       ],
       "pop": 892300,
       "slots": 8,
-      "walls": 2,
-      "wallsSource": "rule (Ming China): Ming brick-walled prefectural or provincial seat (Sen-dou Chang; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -163,8 +163,8 @@
       ],
       "pop": 2000,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (Ming China): Ming walled county seat / xiancheng (Sen-dou Chang; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -177,8 +177,8 @@
       ],
       "pop": 152300,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (Ming China): Ming walled county seat / xiancheng (Sen-dou Chang; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -200,8 +200,8 @@
       ],
       "pop": 217600,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "rule (Ming China): Ming walled county seat / xiancheng (Sen-dou Chang; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -223,8 +223,8 @@
       ],
       "pop": 796400,
       "slots": 8,
-      "walls": 2,
-      "wallsSource": "rule (Ming China): Ming brick-walled prefectural or provincial seat (Sen-dou Chang; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -266,8 +266,8 @@
       ],
       "pop": 369900,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (Ming China): Ming walled county seat / xiancheng (Sen-dou Chang; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         119.05,
         39.225
@@ -309,8 +309,8 @@
       ],
       "pop": 2000,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (Ming China): Ming walled county seat / xiancheng (Sen-dou Chang; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": []
     }
   ]

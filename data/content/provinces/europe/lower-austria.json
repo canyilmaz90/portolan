@@ -16,7 +16,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -30,7 +30,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -43,8 +43,8 @@
       ],
       "pop": 82600,
       "slots": 5,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Steiner Tor (Q2340516) (+9 nearby); Buringh 1500: Krems 2k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",
@@ -82,8 +82,8 @@
       ],
       "pop": 35700,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): city gate (Q37827807) (+1 nearby)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -109,8 +109,8 @@
       ],
       "pop": 2000,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Burgerhoftor (Q37860925) (+1 nearby)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -123,8 +123,8 @@
       ],
       "pop": 2000,
       "slots": 3,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Turm der Stadtbefestigung und Reste der Stadtmauer (Q38103905) (+2 nearby)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -160,8 +160,8 @@
       ],
       "pop": 2000,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Stadtmauer Gmünd (Q38113965)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -174,8 +174,8 @@
       ],
       "pop": 18800,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Stadtmauer (Q37828090); Buringh 1500: Wiener Neustadt 4k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -198,7 +198,7 @@
       "pop": 30100,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",

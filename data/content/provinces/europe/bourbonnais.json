@@ -16,7 +16,7 @@
       "pop": 20800,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (France/Iberia): rural or mountain district without a walled seat",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wool",
@@ -39,7 +39,7 @@
       "pop": 20800,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (France/Iberia): rural or mountain district without a walled seat",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -62,7 +62,7 @@
       "pop": 25200,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (France/Iberia): rural or mountain district without a walled seat",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -84,8 +84,8 @@
       ],
       "pop": 66800,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Moulins 7k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -111,8 +111,8 @@
       ],
       "pop": 37200,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Ancienne porte de ville de Billy (Q3399142)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

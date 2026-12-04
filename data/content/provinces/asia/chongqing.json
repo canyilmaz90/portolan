@@ -15,8 +15,8 @@
       ],
       "pop": 887600,
       "slots": 9,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Chongqing city walls (Q17038861) (+1 nearby)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -70,8 +70,8 @@
       ],
       "pop": 342900,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (Ming China): Ming walled county seat / xiancheng (Sen-dou Chang; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -105,8 +105,8 @@
       ],
       "pop": 121000,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "rule (Ming China): Ming walled county seat / xiancheng (Sen-dou Chang; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -132,8 +132,8 @@
       ],
       "pop": 736400,
       "slots": 10,
-      "walls": 2,
-      "wallsSource": "rule (Ming China): Ming brick-walled prefectural or provincial seat (Sen-dou Chang; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",

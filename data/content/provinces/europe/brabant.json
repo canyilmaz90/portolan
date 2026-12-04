@@ -15,8 +15,8 @@
       ],
       "pop": 47300,
       "slots": 4,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Sint-Janspoort (Q131721247) (+5 nearby); Buringh 1500: Antwerpen 30k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",
@@ -38,8 +38,8 @@
       ],
       "pop": 28900,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Spanjaardsgat (Q3353274); Buringh 1500: Breda 6k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -65,8 +65,8 @@
       ],
       "pop": 107400,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Inner Laeken city gate (Q3398933) (+32 nearby); Buringh 1500: Bruxelles 33k (CC0)",
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Halle Gate (Q109937087, built 1381)",
       "resources": [
         {
           "id": "grain",
@@ -92,8 +92,8 @@
       ],
       "pop": 20200,
       "slots": 4,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Woenselse Poort (Q112061715, built 1400) (+2 nearby); Buringh 1500: Eindhoven 1k (CC0)",
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Woenselse Poort (Q112061715, built 1400)",
       "resources": [
         {
           "id": "flax",
@@ -119,8 +119,8 @@
       ],
       "pop": 86800,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Minnepoort (Q124710035) (+23 nearby); Buringh 1500: Leuven 17k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -146,8 +146,8 @@
       ],
       "pop": 44400,
       "slots": 4,
-      "walls": 2,
-      "wallsSource": "rule (HRE/Central Europe): major chartered or imperial city with stone walls (Isenmann); Buringh 1500: Mechelen 25k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -169,8 +169,8 @@
       ],
       "pop": 41700,
       "slots": 5,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Koepoort (Q2561749) (+16 nearby); Buringh 1500: s Hertogenbosch 16k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -200,8 +200,8 @@
       ],
       "pop": 26700,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Bovenpoort (Q109450788) (+1 nearby)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",

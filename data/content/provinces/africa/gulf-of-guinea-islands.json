@@ -15,8 +15,8 @@
       ],
       "pop": 10700,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         8.78,
         3.75
@@ -55,7 +55,7 @@
       "pop": 200,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (France/Iberia): rural or mountain district without a walled seat",
+      "wallsSource": "none found yet",
       "port": [
         6.73,
         0.34

@@ -16,7 +16,7 @@
       "pop": 5100,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (Rus'): unwalled northern forest or frontier settlement",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "furs",

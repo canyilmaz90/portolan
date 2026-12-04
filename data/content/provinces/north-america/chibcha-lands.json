@@ -16,7 +16,7 @@
       "pop": 338500,
       "slots": 12,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "port": [
         -84.825,
         9.98
@@ -107,7 +107,7 @@
       "pop": 244300,
       "slots": 10,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "port": [
         -80.43,
         7.96
@@ -176,7 +176,7 @@
       "pop": 57400,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "port": [
         -78.14,
         8.4
@@ -227,7 +227,7 @@
       "pop": 179000,
       "slots": 10,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "port": [
         -79.52,
         8.98
@@ -278,7 +278,7 @@
       "pop": 302800,
       "slots": 11,
       "walls": 0,
-      "wallsSource": "rule (stateless/unowned): no urban wall circuits in 1490",
+      "wallsSource": "none found yet",
       "port": [
         -83.03,
         9.99

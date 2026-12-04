@@ -15,8 +15,8 @@
       ],
       "pop": 15000,
       "slots": 3,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Stadtmauer Lienz (Q42295001) (+3 nearby)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",

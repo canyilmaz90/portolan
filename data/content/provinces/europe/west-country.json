@@ -15,8 +15,8 @@
       ],
       "pop": 51300,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Bristol Town Walls (Q126916978)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         -2.49,
         51.66
@@ -51,7 +51,7 @@
       "pop": 61500,
       "slots": 11,
       "walls": 0,
-      "wallsSource": "rule (Britain): unwalled market town under royal peace (Creighton & Higham)",
+      "wallsSource": "none found yet",
       "port": [
         -4.94,
         50.54
@@ -101,8 +101,8 @@
       ],
       "pop": 71900,
       "slots": 11,
-      "walls": 1,
-      "wallsSource": "rule (Britain): chartered royal borough with town walls (Creighton & Higham); Buringh 1500: Exeter 7k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         -3.53,
         50.72
@@ -160,8 +160,8 @@
       ],
       "pop": 68600,
       "slots": 8,
-      "walls": 1,
-      "wallsSource": "rule (Britain): chartered royal borough with town walls (Creighton & Higham); Buringh 1500: Gloucester 4k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wool",
@@ -207,8 +207,8 @@
       ],
       "pop": 101100,
       "slots": 10,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): City Walls (Remains Of) (Q26675031) (+3 nearby); Buringh 1500: Bristol 10k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         -3,
         51.13

@@ -15,8 +15,8 @@
       ],
       "pop": 805100,
       "slots": 8,
-      "walls": 1,
-      "wallsSource": "rule (Joseon Korea): walled provincial or coastal eupseong county fortress",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         126.77,
         34.64
@@ -70,8 +70,8 @@
       ],
       "pop": 230700,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (Joseon Korea): walled provincial or coastal eupseong county fortress",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         126.53,
         33.51
@@ -117,8 +117,8 @@
       ],
       "pop": 696300,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): city gate (Q126366588)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         126.71,
         35.97
@@ -168,8 +168,8 @@
       ],
       "pop": 152300,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Namwon-eupseong Fortress (Q12589976)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -191,8 +191,8 @@
       ],
       "pop": 152300,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (Joseon Korea): walled provincial or coastal eupseong county fortress",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         127.49,
         34.95

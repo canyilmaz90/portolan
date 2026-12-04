@@ -15,8 +15,8 @@
       ],
       "pop": 71900,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Burtseva gora (Q124432542)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -47,7 +47,7 @@
       "pop": 103100,
       "slots": 7,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Smolensk Kremlin (Q1565762); Buringh 1500: Smolensk 50k (CC0)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Smolensk: Lithuanian eastern frontier fortress city with timber-and-earth ramparts and citadel (prior to 1595 brick wall)",
       "resources": [
         {
           "id": "furs",
@@ -82,7 +82,7 @@
       "pop": 31200,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "furs",
@@ -113,7 +113,7 @@
       "pop": 31600,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -140,7 +140,7 @@
       "pop": 59900,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",

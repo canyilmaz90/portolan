@@ -15,8 +15,8 @@
       ],
       "pop": 66900,
       "slots": 7,
-      "walls": 2,
-      "wallsSource": "rule (Eastern Europe): major royal or regional walled city; Buringh 1500: Alba-Iulia 1k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "gold",
@@ -54,8 +54,8 @@
       ],
       "pop": 12200,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts; Buringh 1500: Bistrita 3k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -77,8 +77,8 @@
       ],
       "pop": 60700,
       "slots": 7,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Citadel of Cluj-Napoca (Q998942); Buringh 1500: Cluj 6k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "salt",
@@ -109,7 +109,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -122,8 +122,8 @@
       ],
       "pop": 36500,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Citadel of Târgu Mureș (Q12723882)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -158,7 +158,7 @@
       "pop": 12200,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

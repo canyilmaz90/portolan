@@ -15,8 +15,8 @@
       ],
       "pop": 13200,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "rule (Persia/Central Asia): walled mudbrick or stone town (Tracy; McChesney)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -38,8 +38,8 @@
       ],
       "pop": 11000,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "rule (Persia/Central Asia): walled mudbrick or stone town (Tracy; McChesney)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",

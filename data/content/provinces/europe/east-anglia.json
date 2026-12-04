@@ -15,8 +15,8 @@
       ],
       "pop": 118400,
       "slots": 9,
-      "walls": 1,
-      "wallsSource": "rule (Britain): chartered royal borough with town walls (Creighton & Higham); Buringh 1500: Cambridge 4k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",
@@ -58,8 +58,8 @@
       ],
       "pop": 99100,
       "slots": 10,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Town Wall (Q17646983) (+2 nearby); Buringh 1500: Colchester 5k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         0.9,
         51.89
@@ -114,7 +114,7 @@
       "pop": 133100,
       "slots": 11,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Norfolk city walls and towers (Q17648811); Buringh 1500: Norwich 10k (CC0)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Norwich city walls: 4 km flint-and-stone circuit (1297-1343) and Norwich Castle",
       "port": [
         1.73,
         52.61
@@ -164,8 +164,8 @@
       ],
       "pop": 118600,
       "slots": 10,
-      "walls": 1,
-      "wallsSource": "rule (Britain): chartered royal borough with town walls (Creighton & Higham); Buringh 1500: Ipswich 3k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         1.16,
         52.06

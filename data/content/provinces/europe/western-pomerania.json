@@ -15,8 +15,8 @@
       ],
       "pop": 112200,
       "slots": 7,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Anklam Gate of Usedom City (Q557351)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         14.045,
         53.95
@@ -46,8 +46,8 @@
       ],
       "pop": 62700,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Kütertor (Q1797411) (+2 nearby); Buringh 1500: Stralsund 11k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         13.43,
         54.68

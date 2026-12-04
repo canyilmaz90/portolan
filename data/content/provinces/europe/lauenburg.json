@@ -15,8 +15,8 @@
       ],
       "pop": 65800,
       "slots": 8,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): city gate (Q126710159) (+5 nearby); Buringh 1500: Hamburg 30k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         9.81,
         53.56
@@ -51,7 +51,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {

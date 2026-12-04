@@ -15,8 +15,8 @@
       ],
       "pop": 48800,
       "slots": 3,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): city gate (Q126894656, built 1260) (+2 nearby)",
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): city gate (Q126894656, built 1260)",
       "resources": [
         {
           "id": "timber",
@@ -38,8 +38,8 @@
       ],
       "pop": 97600,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Martinstor (Q328965) (+1 nearby); Buringh 1500: Freiburg 6k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -69,8 +69,8 @@
       ],
       "pop": 22500,
       "slots": 3,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): city gate (Q126909979) (+2 nearby)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -93,7 +93,7 @@
       "pop": 24400,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",

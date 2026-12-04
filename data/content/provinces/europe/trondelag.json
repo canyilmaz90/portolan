@@ -16,7 +16,7 @@
       "pop": 27300,
       "slots": 8,
       "walls": 0,
-      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
+      "wallsSource": "none found yet",
       "port": [
         11.3,
         63.75
@@ -51,7 +51,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -65,7 +65,7 @@
       "pop": 13300,
       "slots": 7,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Sverresborg (Q18342461, built 1182); Buringh 1500: Trondheim 1k (CC0)",
+      "wallsSource": "Wikidata (CC0): Sverresborg (Q18342461, built 1182)",
       "port": [
         10.39,
         63.43

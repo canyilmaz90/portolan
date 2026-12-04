@@ -15,8 +15,8 @@
       ],
       "pop": 9600,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Jasna Góra Monastery (Q573920, built 1382); Buringh 1500: Czestochowa 2k (CC0)",
+      "walls": 0,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Jasna Góra Monastery: unfortified medieval Pauline monastery in 1490 (bastion walls built only in 1620-44); town unwalled",
       "resources": [
         {
           "id": "iron",
@@ -39,7 +39,7 @@
       "pop": 19200,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "stone",
@@ -92,8 +92,8 @@
       ],
       "pop": 12000,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts; Buringh 1500: Nowy Sacz 2k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -116,7 +116,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -129,8 +129,8 @@
       ],
       "pop": 50400,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): City walls of Radom (Q28675629); Buringh 1500: Radom 1k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -164,8 +164,8 @@
       ],
       "pop": 91000,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Opatowska Gate in Sandomierz (Q9178799); Buringh 1500: Sandomierz 3k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -196,7 +196,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Kraków Gate in Tarnów (Q113250171) (+4 nearby); Buringh 1500: Tarnow 1k (CC0)",
+      "wallsSource": "Wikidata (CC0): Medieval fortifications along with the fortifications of the Bernardine monastery in Tarnów (Q127684847)",
       "resources": []
     }
   ]

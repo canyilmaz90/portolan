@@ -16,7 +16,7 @@
       "pop": 8900,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (France/Iberia): rural or mountain district without a walled seat",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -39,7 +39,7 @@
       "pop": 31200,
       "slots": 5,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Alcazaba of Badajoz (Q527301) (+1 nearby); Buringh 1500: Badajoz 9k (CC0)",
+      "wallsSource": "Wikidata (CC0): Alcazaba of Badajoz (Q527301)",
       "resources": [
         {
           "id": "grain",
@@ -65,8 +65,8 @@
       ],
       "pop": 24200,
       "slots": 4,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Arco del Cristo (Q5703183) (+2 nearby); Buringh 1500: Cacares 8k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -92,8 +92,8 @@
       ],
       "pop": 33100,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Villanueva de la Serena 2k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -124,7 +124,7 @@
       "pop": 43900,
       "slots": 5,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Alcazaba of Mérida (Q2832102, built 835); Buringh 1500: Merida 10k (CC0)",
+      "wallsSource": "Wikidata (CC0): Alcazaba of Mérida (Q2832102, built 835)",
       "resources": [
         {
           "id": "grain",
@@ -163,7 +163,7 @@
       "pop": 14000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (France/Iberia): rural or mountain district without a walled seat",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -197,8 +197,8 @@
       ],
       "pop": 17200,
       "slots": 4,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Alcázar de los Bejarano (Q99295390); Buringh 1500: Trujillo 8k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -220,8 +220,8 @@
       ],
       "pop": 19100,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Arco de Jerez (Q5703138) (+1 nearby); Buringh 1500: Fuente del Maestre 4k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",

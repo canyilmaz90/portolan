@@ -16,7 +16,7 @@
       "pop": 3300,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -43,7 +43,7 @@
       "pop": 6600,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",
@@ -74,7 +74,7 @@
       "pop": 9000,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

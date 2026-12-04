@@ -15,8 +15,8 @@
       ],
       "pop": 422400,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (India): walled regional centre or fort town (Nossov)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -38,8 +38,8 @@
       ],
       "pop": 220000,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "rule (India): walled regional centre or fort town (Nossov)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -62,7 +62,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (India): unwalled rural district",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -75,8 +75,8 @@
       ],
       "pop": 184800,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (India): walled regional centre or fort town (Nossov)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -102,8 +102,8 @@
       ],
       "pop": 440000,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "rule (India): fortified sultanate or kingdom capital (Nossov)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -130,7 +130,7 @@
       "pop": 132000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (India): unwalled rural district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -152,8 +152,8 @@
       ],
       "pop": 264000,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Sirhindi Gate (Q67615384)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -175,8 +175,8 @@
       ],
       "pop": 343200,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (India): walled regional centre or fort town (Nossov)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",

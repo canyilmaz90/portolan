@@ -15,8 +15,8 @@
       ],
       "pop": 67300,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Roter Turm (Q1421149, built 1150); Buringh 1500: Chemnitz 3k (CC0)",
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Roter Turm (Q1421149, built 1150)",
       "resources": [
         {
           "id": "coal",
@@ -50,8 +50,8 @@
       ],
       "pop": 103700,
       "slots": 5,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Frauentor (Q110726237) (+9 nearby); Buringh 1500: Dresden 5k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -78,7 +78,7 @@
       "pop": 7900,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -100,8 +100,8 @@
       ],
       "pop": 12800,
       "slots": 3,
-      "walls": 2,
-      "wallsSource": "rule (HRE/Central Europe): major chartered or imperial city with stone walls (Isenmann); Buringh 1500: Freiberg 8k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "silver",
@@ -123,8 +123,8 @@
       ],
       "pop": 25900,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Pirna 1k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "stone",
@@ -146,8 +146,8 @@
       ],
       "pop": 25900,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Plauen 1k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",

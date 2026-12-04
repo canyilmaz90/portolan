@@ -16,7 +16,7 @@
       "pop": 17700,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -47,7 +47,7 @@
       "pop": 9100,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -74,7 +74,7 @@
       "pop": 24400,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "port": [
         19.595,
         41.815
@@ -112,8 +112,8 @@
       ],
       "pop": 41400,
       "slots": 6,
-      "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Rozafa Castle (Shkodër): massive stone hill fortress besieged by Mehmed II in 1474 and 1478-79, Ottoman garrison seat",
       "resources": [
         {
           "id": "fish",

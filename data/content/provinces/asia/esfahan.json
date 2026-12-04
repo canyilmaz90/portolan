@@ -15,8 +15,8 @@
       ],
       "pop": 35000,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): City walls of Chaleshtar (Q5922975)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -63,7 +63,7 @@
       "pop": 14000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Persia/Central Asia): sparse desert or high mountain district without town walls",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -125,7 +125,7 @@
       "pop": 56000,
       "slots": 6,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): City walls of Kashan (Q5899034)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Kashan: Seljuk-Timurid mudbrick city walls (Jalali Castle)",
       "resources": [
         {
           "id": "silk",
@@ -159,8 +159,8 @@
       ],
       "pop": 35000,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (Persia/Central Asia): walled mudbrick or stone town (Tracy; McChesney)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wool",
@@ -202,8 +202,8 @@
       ],
       "pop": 25900,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "rule (Persia/Central Asia): walled mudbrick or stone town (Tracy; McChesney)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

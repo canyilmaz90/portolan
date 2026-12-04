@@ -15,8 +15,8 @@
       ],
       "pop": 32400,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Aranda de Duero 2k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",
@@ -86,7 +86,7 @@
       "pop": 35600,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (France/Iberia): rural or mountain district without a walled seat",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -112,8 +112,8 @@
       ],
       "pop": 64800,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Arco de Santa María (Q8203738) (+8 nearby); Buringh 1500: Burgos 8k (CC0)",
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Medieval Area Door, Burgos (Q43090294)",
       "resources": [
         {
           "id": "wool",
@@ -155,8 +155,8 @@
       ],
       "pop": 126400,
       "slots": 8,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): city walls (Q56190363) (+1 nearby); Buringh 1500: Logrono 3k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",
@@ -198,7 +198,7 @@
       ],
       "pop": 14600,
       "slots": 3,
-      "walls": 1,
+      "walls": 2,
       "wallsSource": "Wikidata (CC0): Museo Histórico de las Merindades (Q5664262, built 1380)",
       "resources": [
         {
@@ -221,8 +221,8 @@
       ],
       "pop": 118900,
       "slots": 7,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): city walls (Q141527469) (+1 nearby); Buringh 1500: Palencia 14k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -253,7 +253,7 @@
       "pop": 82600,
       "slots": 7,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Puerta de San Cebrián, Segovia (Q87254204) (+5 nearby); Buringh 1500: Segovia 14k (CC0)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Walls of Segovia and Alcázar of Segovia: intact 3 km medieval stone city walls and royal Alcázar fortress",
       "resources": [
         {
           "id": "wool",
@@ -295,8 +295,8 @@
       ],
       "pop": 47000,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Soria 5k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -334,8 +334,8 @@
       ],
       "pop": 116200,
       "slots": 7,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Puerta del Campo (Q28134149) (+2 nearby); Buringh 1500: Valladolid 30k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

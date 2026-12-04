@@ -15,8 +15,8 @@
       ],
       "pop": 28400,
       "slots": 4,
-      "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Karaman Castle: Seljuk-Karamanid triple stone fortress and former beylik capital walls",
       "resources": [
         {
           "id": "grain",
@@ -51,7 +51,7 @@
       "pop": 3000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -74,7 +74,7 @@
       "pop": 8200,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",

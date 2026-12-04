@@ -15,8 +15,8 @@
       ],
       "pop": 22700,
       "slots": 5,
-      "walls": 2,
-      "wallsSource": "rule (Southeast Asia): brick-walled and moated royal capital (Reid)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "silver",

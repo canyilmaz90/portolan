@@ -15,7 +15,7 @@
       ],
       "pop": 14600,
       "slots": 4,
-      "walls": 1,
+      "walls": 2,
       "wallsSource": "Wikidata (CC0): Yam Fortress (Q73549950, built 1384)",
       "port": [
         28.3,
@@ -90,7 +90,7 @@
       "pop": 19900,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (Rus'): unwalled northern forest or frontier settlement",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -117,7 +117,7 @@
       "pop": 9100,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Rus'): unwalled northern forest or frontier settlement",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -139,8 +139,8 @@
       ],
       "pop": 56900,
       "slots": 9,
-      "walls": 1,
-      "wallsSource": "rule (Rus'): timber-and-earth ostrog / detinets enclosure (Martin)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         30.32,
         59.94
@@ -178,8 +178,8 @@
       ],
       "pop": 50300,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (Rus'): timber-and-earth ostrog / detinets enclosure (Martin)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "bauxite",

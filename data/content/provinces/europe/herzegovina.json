@@ -16,7 +16,7 @@
       "pop": 35300,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -47,7 +47,7 @@
       "pop": 31700,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -74,7 +74,7 @@
       "pop": 14600,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "port": [
         17.02,
         43.3
@@ -105,7 +105,7 @@
       "pop": 31600,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "port": [
         17.61,
         42.92
@@ -143,8 +143,8 @@
       ],
       "pop": 33500,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Walled town of Trebinje (Q139715556)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         18.53,
         42.455
@@ -186,8 +186,8 @@
       ],
       "pop": 19400,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Topana (Q97231295, built 1000)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",

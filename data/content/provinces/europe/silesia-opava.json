@@ -15,8 +15,8 @@
       ],
       "pop": 135300,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): city gate (Q13593638) (+1 nearby); Buringh 1500: Opava 2k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -42,8 +42,8 @@
       ],
       "pop": 97700,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): City walls of Ostrava (Q21490603, built 1400); Buringh 1500: Ostrava 1k (CC0)",
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): City walls of Ostrava (Q21490603, built 1400)",
       "resources": [
         {
           "id": "coal",

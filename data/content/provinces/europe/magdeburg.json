@@ -15,8 +15,8 @@
       ],
       "pop": 2000,
       "slots": 3,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): City walls of Burg (bei Magdeburg) (Q52887706) (+2 nearby)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -29,8 +29,8 @@
       ],
       "pop": 20700,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Dessau 2k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -52,8 +52,8 @@
       ],
       "pop": 168300,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): city walls (Q15848801); Buringh 1500: Quedlinburg 5k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -75,8 +75,8 @@
       ],
       "pop": 168300,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): city gate (Q126910087); Buringh 1500: Halle 7k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "salt",
@@ -98,8 +98,8 @@
       ],
       "pop": 29300,
       "slots": 4,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): city gate (Q999400) (+10 nearby); Buringh 1500: Magdeburg 18k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -121,8 +121,8 @@
       ],
       "pop": 25900,
       "slots": 3,
-      "walls": 2,
-      "wallsSource": "rule (HRE/Central Europe): major chartered or imperial city with stone walls (Isenmann); Buringh 1500: Eisleben 9k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "copper",
@@ -144,8 +144,8 @@
       ],
       "pop": 25900,
       "slots": 3,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Saaltor (Q35747839) (+2 nearby); Buringh 1500: Bernburg 3k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

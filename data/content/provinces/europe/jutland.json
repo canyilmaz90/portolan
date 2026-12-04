@@ -16,7 +16,7 @@
       "pop": 51600,
       "slots": 7,
       "walls": 1,
-      "wallsSource": "rule (Scandinavia): fortified coastal borough; Buringh 1500: Aarhus 3k (CC0)",
+      "wallsSource": "Wikipedia (CC BY-SA 4.0): Aarhus (\"ramparts\")",
       "port": [
         10.2,
         56.15
@@ -43,7 +43,7 @@
       "pop": 102900,
       "slots": 10,
       "walls": 0,
-      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
+      "wallsSource": "none found yet",
       "port": [
         9.92,
         57.05
@@ -86,7 +86,7 @@
       "pop": 14000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -109,7 +109,7 @@
       "pop": 60800,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

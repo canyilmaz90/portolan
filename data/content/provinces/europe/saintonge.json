@@ -15,8 +15,8 @@
       ],
       "pop": 86500,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): City walls of Angoulême (Q15953218); Buringh 1500: Angouleme 4k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -38,8 +38,8 @@
       ],
       "pop": 37200,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Porte Saint-Jacques (Q3399197)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",
@@ -88,8 +88,8 @@
       ],
       "pop": 121600,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Saintes 3k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         -1.03,
         45.625

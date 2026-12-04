@@ -16,7 +16,7 @@
       "pop": 21200,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (Egypt/Levant): open rural Nile or desert district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -38,8 +38,8 @@
       ],
       "pop": 34400,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (Egypt/Levant): walled Mamluk town or port",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

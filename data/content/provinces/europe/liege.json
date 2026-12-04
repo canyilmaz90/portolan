@@ -15,8 +15,8 @@
       ],
       "pop": 69500,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Citadel of Dinant (Q2974385) (+1 nearby); Buringh 1500: Dinant 5k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "copper",
@@ -50,8 +50,8 @@
       ],
       "pop": 56800,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Hasselt 2k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -85,8 +85,8 @@
       ],
       "pop": 15800,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: St-Truiden 4k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -104,8 +104,8 @@
       ],
       "pop": 40200,
       "slots": 5,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): city gates of Liège (Q2402213) (+3 nearby); Buringh 1500: Liege 20k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "coal",
@@ -136,7 +136,7 @@
       "pop": 63500,
       "slots": 6,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): city wall Preekherengang (Q17418935) (+55 nearby); Buringh 1500: Maastricht 10k (CC0)",
+      "wallsSource": "Wikidata (CC0): city wall Preekherengang (Q17418935)",
       "resources": [
         {
           "id": "coal",
@@ -178,8 +178,8 @@
       ],
       "pop": 78800,
       "slots": 5,
-      "walls": 2,
-      "wallsSource": "rule (HRE/Central Europe): major chartered or imperial city with stone walls (Isenmann); Buringh 1500: Tongeren 8k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -205,8 +205,8 @@
       ],
       "pop": 12800,
       "slots": 3,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Stevensweert (Q1880603) (+5 nearby)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",

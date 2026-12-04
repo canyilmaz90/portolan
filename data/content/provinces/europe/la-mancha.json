@@ -15,8 +15,8 @@
       ],
       "pop": 22800,
       "slots": 4,
-      "walls": 2,
-      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Alcazar de San Juan 20k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -39,7 +39,7 @@
       "pop": 7000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (France/Iberia): rural or mountain district without a walled seat",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -61,8 +61,8 @@
       ],
       "pop": 32400,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Puerta de Toledo (Q42904680); Buringh 1500: Ciudad Real 6k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -88,8 +88,8 @@
       ],
       "pop": 11400,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Valdepenas 4k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",

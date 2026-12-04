@@ -16,7 +16,7 @@
       "pop": 18800,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",
@@ -38,8 +38,8 @@
       ],
       "pop": 32200,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -70,7 +70,7 @@
       "pop": 5500,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -93,7 +93,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -107,7 +107,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -121,7 +121,7 @@
       "pop": 10900,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
+      "wallsSource": "none found yet",
       "port": [
         14.88,
         45.04
@@ -147,8 +147,8 @@
       ],
       "pop": 18900,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -191,7 +191,7 @@
       "pop": 7900,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
+      "wallsSource": "none found yet",
       "port": [
         14.905,
         45
@@ -217,8 +217,8 @@
       ],
       "pop": 54600,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -252,8 +252,8 @@
       ],
       "pop": 43700,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts; Buringh 1500: Varasd 2k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -275,8 +275,8 @@
       ],
       "pop": 58300,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Stone Gate (Q603560); Buringh 1500: Zagreb 2k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

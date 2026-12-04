@@ -16,7 +16,7 @@
       "pop": 20200,
       "slots": 4,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Alanya Citadel (Q137774566)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Alanya Castle: 6.5 km Seljuk peninsula stone walls, Kızıl Kule and Ehmedek citadel built under Kayqubad I (1220s)",
       "port": [
         32,
         36.55
@@ -47,7 +47,7 @@
       "pop": 10100,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "port": [
         31.39,
         36.77

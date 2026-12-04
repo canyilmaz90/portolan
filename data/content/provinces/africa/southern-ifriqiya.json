@@ -15,8 +15,8 @@
       ],
       "pop": 139800,
       "slots": 7,
-      "walls": 2,
-      "wallsSource": "rule (Maghreb): major walled medina and kasbah (Bennison; Raymond)",
+      "walls": 1,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Gabès: Hafsid fortified coastal oasis port",
       "port": [
         10.1,
         33.88
@@ -59,7 +59,7 @@
       "pop": 102500,
       "slots": 7,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): City walls of Gafsa (Q42764216)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Gafsa: medieval Hafsid walled oasis town and Byzantine-rebuilt Kasbah",
       "resources": [
         {
           "id": "fruit",
@@ -101,8 +101,8 @@
       ],
       "pop": 89200,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (Maghreb): walled medina or coastal port (Bennison; Raymond)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -124,8 +124,8 @@
       ],
       "pop": 94400,
       "slots": 7,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Ksar Ouled Brahim (Q73800530) (+8 nearby)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         10.86,
         33.88
@@ -155,8 +155,8 @@
       ],
       "pop": 16000,
       "slots": 3,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Ksar Dghaghra (Ouled Abdallah) (Q73805417) (+13 nearby)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",

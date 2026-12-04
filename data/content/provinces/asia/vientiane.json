@@ -16,7 +16,7 @@
       "pop": 26100,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Southeast Asia): unwalled rural or highland district (Reid)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -39,7 +39,7 @@
       "pop": 26100,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Southeast Asia): unwalled rural or highland district (Reid)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",
@@ -62,7 +62,7 @@
       "pop": 60900,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (Southeast Asia): unwalled rural or highland district (Reid)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -97,7 +97,7 @@
       "pop": 78300,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (Southeast Asia): unwalled rural or highland district (Reid)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",

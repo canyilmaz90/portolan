@@ -15,8 +15,8 @@
       ],
       "pop": 34600,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): city walls of Binche (Q2845957); Buringh 1500: Binche 1k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "coal",
@@ -43,7 +43,7 @@
       "pop": 142000,
       "slots": 7,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): City walls of Mons (Q91121723, built 900); Buringh 1500: Mons 15k (CC0)",
+      "wallsSource": "Wikidata (CC0): City walls of Mons (Q91121723, built 900)",
       "resources": [
         {
           "id": "stone",
@@ -69,8 +69,8 @@
       ],
       "pop": 149900,
       "slots": 7,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Citadel of Namur (Q2600730); Buringh 1500: Namur 8k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

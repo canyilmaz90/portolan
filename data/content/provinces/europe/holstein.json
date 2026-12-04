@@ -16,7 +16,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -29,8 +29,8 @@
       ],
       "pop": 45100,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (Scandinavia): fortified coastal borough; Buringh 1500: Kiel 3k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         10.14,
         54.32
@@ -61,7 +61,7 @@
       "pop": 57400,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
+      "wallsSource": "none found yet",
       "port": [
         10.88,
         54.29
@@ -88,7 +88,7 @@
       "pop": 20700,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
+      "wallsSource": "none found yet",
       "port": [
         9.84,
         54.47
@@ -115,7 +115,7 @@
       "pop": 24400,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -142,7 +142,7 @@
       "pop": 24400,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -165,7 +165,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
+      "wallsSource": "none found yet",
       "resources": []
     }
   ]

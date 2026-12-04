@@ -16,7 +16,7 @@
       "pop": 30100,
       "slots": 3,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Fischertor (Q37955587) (+5 nearby)",
+      "wallsSource": "Wikidata (CC0): citadel (Q112088134, built 1300)",
       "resources": [
         {
           "id": "grain",
@@ -39,7 +39,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -52,8 +52,8 @@
       ],
       "pop": 24400,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): City gate Riegersburg (Q38095438)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -75,8 +75,8 @@
       ],
       "pop": 2000,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): city walls (Q38099734)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": []
     }
   ]

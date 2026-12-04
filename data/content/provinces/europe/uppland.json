@@ -16,7 +16,7 @@
       "pop": 20200,
       "slots": 7,
       "walls": 2,
-      "wallsSource": "rule (Scandinavia): fortified royal capital or Hanseatic port",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), City walls of Stockholm and Tre Kronor: medieval Stadsholmen stone walls and royal island fortress",
       "port": [
         18.7,
         59.76
@@ -67,7 +67,7 @@
       "pop": 26300,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
+      "wallsSource": "none found yet",
       "port": [
         18.365,
         60.26

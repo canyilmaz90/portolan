@@ -15,8 +15,8 @@
       ],
       "pop": 32700,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Stadtmauer Johann-Brunner-Straße 5 in Cham (Oberpfalz) (Q98677406) (+1 nearby)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -39,7 +39,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -52,8 +52,8 @@
       ],
       "pop": 2000,
       "slots": 3,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Cultural heritage D-2-7137-0249 in Abensberg (Q98332258) (+5 nearby)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -66,8 +66,8 @@
       ],
       "pop": 16200,
       "slots": 3,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Cultural heritage D-2-7438-0416 in Landshut (Q98364594) (+7 nearby); Buringh 1500: Landshut 8k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -89,8 +89,8 @@
       ],
       "pop": 139700,
       "slots": 5,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Cultural heritage D-2-7446-0157 in Passau (Q98369074) (+6 nearby); Buringh 1500: Passau 4k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",
@@ -116,8 +116,8 @@
       ],
       "pop": 71700,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Ostentor in Regensburg (Q2034990) (+9 nearby); Buringh 1500: Regensburg 22k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -143,8 +143,8 @@
       ],
       "pop": 179200,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Cultural heritage D-2-7141-0366 in Straubing (Q98372223) (+6 nearby); Buringh 1500: Straubing 1k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

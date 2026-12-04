@@ -15,8 +15,8 @@
       ],
       "pop": 31200,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Afyonkarahisar Castle (Q1014726, built 1350)",
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Afyonkarahisar Castle: Byzantine-Seljuk volcanic-crag citadel and town fortifications",
       "resources": [
         {
           "id": "livestock",
@@ -59,7 +59,7 @@
       "pop": 23000,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -82,7 +82,7 @@
       "pop": 15800,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -105,7 +105,7 @@
       "pop": 10400,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

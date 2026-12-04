@@ -15,8 +15,8 @@
       ],
       "pop": 89300,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts; Buringh 1500: Kecskemet 3k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -42,8 +42,8 @@
       ],
       "pop": 46800,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts; Buringh 1500: Gyula 1k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -65,8 +65,8 @@
       ],
       "pop": 42500,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Porta Heroum (Q1057994); Buringh 1500: Szeged 7k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "salt",
@@ -88,8 +88,8 @@
       ],
       "pop": 34000,
       "slots": 3,
-      "walls": 2,
-      "wallsSource": "rule (Eastern Europe): major royal or regional walled city; Buringh 1500: Debrecen 9k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -127,8 +127,8 @@
       ],
       "pop": 46800,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts; Buringh 1500: Nyiregyhaza 3k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -150,8 +150,8 @@
       ],
       "pop": 55300,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts; Buringh 1500: Szolnok 1k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

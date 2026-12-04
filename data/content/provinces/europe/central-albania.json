@@ -15,8 +15,8 @@
       ],
       "pop": 29900,
       "slots": 6,
-      "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Elbasan Castle: rectangular stone-walled garrison city built by Mehmed II in 1466",
       "resources": [
         {
           "id": "grain",
@@ -46,8 +46,8 @@
       ],
       "pop": 46200,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (Ottoman lands): major provincial administrative seat with retained medieval walls (Faroqhi)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -106,7 +106,7 @@
       "pop": 29200,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

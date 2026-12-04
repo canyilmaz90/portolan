@@ -15,8 +15,8 @@
       ],
       "pop": 97800,
       "slots": 8,
-      "walls": 1,
-      "wallsSource": "rule (Sub-Saharan Africa): walled birni/iya earthwork, Swahili stone town or Shona enclosure (Connah)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "gold",
@@ -47,7 +47,7 @@
       "pop": 95700,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Sub-Saharan Africa): unwalled towns or mobile royal camps in 1490 (Connah)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -82,7 +82,7 @@
       "pop": 85100,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Sub-Saharan Africa): unwalled towns or mobile royal camps in 1490 (Connah)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

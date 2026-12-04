@@ -15,8 +15,8 @@
       ],
       "pop": 43500,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Stralau Gate (Q1428878)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",
@@ -38,8 +38,8 @@
       ],
       "pop": 102900,
       "slots": 7,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): City walls of Brandenburg an der Havel (Q897904); Buringh 1500: Brandenburg 5k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",
@@ -69,8 +69,8 @@
       ],
       "pop": 20200,
       "slots": 4,
-      "walls": 2,
-      "wallsSource": "rule (HRE/Central Europe): major chartered or imperial city with stone walls (Isenmann); Buringh 1500: Frankfurt am Oder 11k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",
@@ -96,8 +96,8 @@
       ],
       "pop": 17300,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Kellertor (Q30092892) (+1 nearby); Buringh 1500: Potsdam 1k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",

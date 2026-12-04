@@ -15,8 +15,8 @@
       ],
       "pop": 53300,
       "slots": 6,
-      "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "walls": 1,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Aksaray: Seljuk walled town rebuilt by Kilij Arslan II",
       "resources": [
         {
           "id": "livestock",
@@ -59,7 +59,7 @@
       "pop": 11200,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "salt",

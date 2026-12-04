@@ -16,7 +16,7 @@
       "pop": 21300,
       "slots": 4,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Gate of the Sand (Q12884056) (+1 nearby)",
+      "wallsSource": "Wikidata (CC0): Fortifications of Chania (Q20948944, built 1336)",
       "port": [
         24.02,
         35.51
@@ -81,8 +81,8 @@
       ],
       "pop": 17100,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (Venetian/Latin East): fortified Mediterranean maritime stronghold",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         25.72,
         35.19
@@ -112,8 +112,8 @@
       ],
       "pop": 10900,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Megali Porta and to par' aftin tzami (Q38381368)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         24.485,
         35.37

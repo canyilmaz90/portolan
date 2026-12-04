@@ -15,8 +15,8 @@
       ],
       "pop": 27800,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Iserlohn 2k (CC0)",
+      "walls": 0,
+      "wallsSource": "de.wikipedia (CC BY-SA 4.0), Hagen: unwalled rural settlement in the County of Mark; received town rights (Stadtrecht) only in 1746",
       "resources": [
         {
           "id": "iron",
@@ -42,8 +42,8 @@
       ],
       "pop": 98900,
       "slots": 7,
-      "walls": 2,
-      "wallsSource": "rule (HRE/Central Europe): major chartered or imperial city with stone walls (Isenmann)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -69,8 +69,8 @@
       ],
       "pop": 95100,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): City walls in Soest (Q123517340) (+1 nearby); Buringh 1500: Soest 10k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "salt",
@@ -100,8 +100,8 @@
       ],
       "pop": 75200,
       "slots": 5,
-      "walls": 2,
-      "wallsSource": "rule (HRE/Central Europe): major chartered or imperial city with stone walls (Isenmann); Buringh 1500: Dortmund 8k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "coal",

@@ -16,7 +16,7 @@
       "pop": 35900,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -39,7 +39,7 @@
       "pop": 143700,
       "slots": 7,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Golden Gate (Q1427503, built 1018) (+3 nearby); Buringh 1500: Kiev 6k (CC0)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Kyiv Castle: Lithuanian hilltop fortress on Zamkova Hora (rebuilt after the 1482 Crimean sack)",
       "resources": [
         {
           "id": "grain",
@@ -66,7 +66,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -79,8 +79,8 @@
       ],
       "pop": 57400,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (Eastern Europe): chartered town or earthen-and-timber frontier ramparts",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -111,7 +111,7 @@
       "pop": 47900,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -134,7 +134,7 @@
       "pop": 36000,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",

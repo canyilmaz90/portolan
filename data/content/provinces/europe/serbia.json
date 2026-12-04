@@ -16,7 +16,7 @@
       "pop": 18300,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",
@@ -51,7 +51,7 @@
       "pop": 74800,
       "slots": 8,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -90,7 +90,7 @@
       "pop": 11600,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -121,7 +121,7 @@
       "pop": 23700,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -156,7 +156,7 @@
       "pop": 20600,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -183,7 +183,7 @@
       "pop": 79600,
       "slots": 8,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Stambol Gate in Niš Fortress (Q61134326)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Niš Fortress: medieval stone ramparts on the Nišava (prior to the 1719-23 Ottoman star fortress)",
       "resources": [
         {
           "id": "grain",
@@ -221,8 +221,8 @@
       ],
       "pop": 51000,
       "slots": 8,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Stalać Fortress (Q3402859, built 1350)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -260,8 +260,8 @@
       ],
       "pop": 8500,
       "slots": 3,
-      "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "walls": 3,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Smederevo Fortress: massive 25-tower lowland stone citadel on the Danube (1427-30), Ottoman sanjak capital facing Hungary",
       "resources": [
         {
           "id": "wine",
@@ -284,7 +284,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -298,7 +298,7 @@
       "pop": 6700,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "coal",
@@ -321,7 +321,7 @@
       "pop": 21900,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -348,7 +348,7 @@
       "pop": 15200,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",

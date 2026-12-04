@@ -15,8 +15,8 @@
       ],
       "pop": 50800,
       "slots": 7,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Arbel Fortress and Caves (Q6596405)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         35.07,
         32.93
@@ -62,8 +62,8 @@
       ],
       "pop": 61700,
       "slots": 8,
-      "walls": 2,
-      "wallsSource": "rule (Egypt/Levant): major Mamluk walled provincial city (Raymond)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         34.75,
         32.05

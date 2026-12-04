@@ -16,7 +16,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (France/Iberia): rural or mountain district without a walled seat",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -30,7 +30,7 @@
       "pop": 2500,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (France/Iberia): rural or mountain district without a walled seat",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -52,8 +52,8 @@
       ],
       "pop": 24200,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         -15.415,
         28.12
@@ -83,8 +83,8 @@
       ],
       "pop": 3800,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Torre del Conde (Q9089023, built 1447)",
+      "walls": 0,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Torre del Conde: single seigneurial watchtower (1447) on La Gomera; settlement itself unwalled in 1490",
       "port": [
         -17.11,
         28.09
@@ -111,7 +111,7 @@
       "pop": 3800,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (France/Iberia): rural or mountain district without a walled seat",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",

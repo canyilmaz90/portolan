@@ -15,8 +15,8 @@
       ],
       "pop": 528000,
       "slots": 7,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): City wall of Jaipur (Q5124044) (+1 nearby)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "salt",
@@ -54,8 +54,8 @@
       ],
       "pop": 158400,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "rule (India): walled regional centre or fort town (Nossov)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -78,7 +78,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (India): unwalled rural district",
+      "wallsSource": "none found yet",
       "resources": []
     }
   ]

@@ -16,7 +16,7 @@
       "pop": 70200,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Sub-Saharan Africa): unwalled towns or mobile royal camps in 1490 (Connah)",
+      "wallsSource": "none found yet",
       "port": [
         11.88,
         -4.65
@@ -51,7 +51,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Sub-Saharan Africa): unwalled towns or mobile royal camps in 1490 (Connah)",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -65,7 +65,7 @@
       "pop": 21300,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Sub-Saharan Africa): unwalled towns or mobile royal camps in 1490 (Connah)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -88,7 +88,7 @@
       "pop": 21400,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (Sub-Saharan Africa): unwalled towns or mobile royal camps in 1490 (Connah)",
+      "wallsSource": "none found yet",
       "port": [
         9.26,
         -1.57

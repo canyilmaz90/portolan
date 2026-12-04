@@ -16,7 +16,7 @@
       "pop": 35700,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Maritime Southeast Asia): open coastal or island settlement (Reid)",
+      "wallsSource": "none found yet",
       "port": [
         106.12,
         -2.13
@@ -55,7 +55,7 @@
       "pop": 44200,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Maritime Southeast Asia): open coastal or island settlement (Reid)",
+      "wallsSource": "none found yet",
       "port": [
         102.265,
         -3.795
@@ -94,7 +94,7 @@
       "pop": 86700,
       "slots": 9,
       "walls": 0,
-      "wallsSource": "rule (Maritime Southeast Asia): open coastal or island settlement (Reid)",
+      "wallsSource": "none found yet",
       "port": [
         103.47,
         -0.82
@@ -141,7 +141,7 @@
       "pop": 73100,
       "slots": 8,
       "walls": 0,
-      "wallsSource": "rule (Maritime Southeast Asia): open coastal or island settlement (Reid)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "coal",
@@ -192,7 +192,7 @@
       "pop": 69700,
       "slots": 9,
       "walls": 0,
-      "wallsSource": "rule (Maritime Southeast Asia): open coastal or island settlement (Reid)",
+      "wallsSource": "none found yet",
       "port": [
         105.26,
         -5.43
@@ -231,7 +231,7 @@
       "pop": 115500,
       "slots": 9,
       "walls": 0,
-      "wallsSource": "rule (Maritime Southeast Asia): open coastal or island settlement (Reid)",
+      "wallsSource": "none found yet",
       "port": [
         104.85,
         -2.35

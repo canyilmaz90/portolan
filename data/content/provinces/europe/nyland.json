@@ -16,7 +16,7 @@
       "pop": 2500,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
+      "wallsSource": "none found yet",
       "port": [
         26.95,
         60.47
@@ -43,7 +43,7 @@
       "pop": 4900,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",
@@ -70,7 +70,7 @@
       "pop": 6600,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
+      "wallsSource": "none found yet",
       "port": [
         25.66,
         60.39

@@ -66,8 +66,8 @@
       ],
       "pop": 217600,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (Ming China): Ming walled county seat / xiancheng (Sen-dou Chang; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -102,7 +102,7 @@
       "pop": 587500,
       "slots": 8,
       "walls": 1,
-      "wallsSource": "rule (Ming China): Ming walled county seat / xiancheng (Sen-dou Chang; Tracy)",
+      "wallsSource": "Wikipedia (CC BY-SA 4.0): Tianjin (\"walled city\")",
       "port": [
         117.68,
         38.99

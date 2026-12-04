@@ -15,8 +15,8 @@
       ],
       "pop": 70000,
       "slots": 9,
-      "walls": 2,
-      "wallsSource": "rule (Persia/Central Asia): major walled oasis or plateau city (Tracy; McChesney)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         56.71,
         24.35
@@ -50,8 +50,8 @@
       ],
       "pop": 28700,
       "slots": 9,
-      "walls": 1,
-      "wallsSource": "rule (Persia/Central Asia): walled mudbrick or stone town (Tracy; McChesney)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         57.89,
         23.68

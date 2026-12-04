@@ -16,7 +16,7 @@
       "pop": 17000,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fruit",
@@ -59,7 +59,7 @@
       "pop": 65700,
       "slots": 7,
       "walls": 1,
-      "wallsSource": "rule (Ottoman lands): major provincial administrative seat with retained medieval walls (Faroqhi)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Sofia: Ottoman Rumelian beylerbeylik capital retaining medieval Serdica wall circuits",
       "resources": [
         {
           "id": "iron",

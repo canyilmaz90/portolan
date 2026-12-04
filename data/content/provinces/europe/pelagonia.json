@@ -15,8 +15,8 @@
       ],
       "pop": 94100,
       "slots": 8,
-      "walls": 1,
-      "wallsSource": "rule (Ottoman lands): major provincial administrative seat with retained medieval walls (Faroqhi)",
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Samuel's Fortress, Ohrid: medieval stone citadel and city walls overlooking Lake Ohrid",
       "resources": [
         {
           "id": "fish",
@@ -73,7 +73,7 @@
       "pop": 51100,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -112,7 +112,7 @@
       "pop": 37700,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

@@ -50,8 +50,8 @@
       ],
       "pop": 163000,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (Egypt/Levant): walled Mamluk town or port",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -81,8 +81,8 @@
       ],
       "pop": 77900,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Ayyubid wall of Cairo (Q125662751) (+7 nearby)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

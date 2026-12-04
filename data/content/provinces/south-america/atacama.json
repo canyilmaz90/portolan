@@ -16,7 +16,7 @@
       "pop": 5600,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (Americas): unwalled Mesoamerican, Andean or indigenous settlement in 1490 (Hassig; D'Altroy)",
+      "wallsSource": "none found yet",
       "port": [
         -70.4,
         -23.65
@@ -47,7 +47,7 @@
       "pop": 11900,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (Americas): unwalled Mesoamerican, Andean or indigenous settlement in 1490 (Hassig; D'Altroy)",
+      "wallsSource": "none found yet",
       "port": [
         -70.83,
         -27.07
@@ -77,7 +77,7 @@
       ],
       "pop": 16600,
       "slots": 6,
-      "walls": 1,
+      "walls": 2,
       "wallsSource": "Wikidata (CC0): Pukará de Quitor (Q2988995, built 1300)",
       "port": [
         -70.2,
@@ -139,7 +139,7 @@
       "pop": 6400,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (Americas): unwalled Mesoamerican, Andean or indigenous settlement in 1490 (Hassig; D'Altroy)",
+      "wallsSource": "none found yet",
       "port": [
         -71.22,
         -28.46
@@ -174,7 +174,7 @@
       "pop": 16700,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Americas): unwalled Mesoamerican, Andean or indigenous settlement in 1490 (Hassig; D'Altroy)",
+      "wallsSource": "none found yet",
       "port": [
         -70.14,
         -20.21

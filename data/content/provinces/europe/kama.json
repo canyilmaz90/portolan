@@ -15,8 +15,8 @@
       ],
       "pop": 29300,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (Rus'): timber-and-earth ostrog / detinets enclosure (Martin)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "coal",
@@ -46,8 +46,8 @@
       ],
       "pop": 68700,
       "slots": 8,
-      "walls": 1,
-      "wallsSource": "rule (Rus'): timber-and-earth ostrog / detinets enclosure (Martin)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -97,8 +97,8 @@
       ],
       "pop": 48300,
       "slots": 8,
-      "walls": 1,
-      "wallsSource": "rule (Rus'): timber-and-earth ostrog / detinets enclosure (Martin); Buringh 1500: Solikamsk 1k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "salt",

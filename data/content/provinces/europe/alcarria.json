@@ -15,8 +15,8 @@
       ],
       "pop": 25400,
       "slots": 4,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Historic Walled Town of Cuenca (Q15965460); Buringh 1500: Cuenca 13k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -38,8 +38,8 @@
       ],
       "pop": 52100,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Puerta de Bejanque (Q55346230) (+1 nearby); Buringh 1500: Guadalajara 4k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -65,8 +65,8 @@
       ],
       "pop": 25400,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Huete 5k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -89,7 +89,7 @@
       "pop": 11400,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (France/Iberia): rural or mountain district without a walled seat",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -111,8 +111,8 @@
       ],
       "pop": 13300,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Requena 4k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",
@@ -135,7 +135,7 @@
       "pop": 17800,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (France/Iberia): rural or mountain district without a walled seat",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -158,7 +158,7 @@
       "pop": 20300,
       "slots": 4,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Walls of Palazuelos (Q55727557)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Sigüenza: medieval walled episcopal town (Puerta del Sol, Puerta del Hierro) beneath the Bishop-Lords' hilltop castle (12th-15th c.)",
       "resources": [
         {
           "id": "livestock",

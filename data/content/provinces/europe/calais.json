@@ -15,8 +15,8 @@
       ],
       "pop": 12300,
       "slots": 3,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Citadelle de Calais (Q2974382); Buringh 1500: Calais 3k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         1.86,
         50.95

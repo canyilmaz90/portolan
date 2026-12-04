@@ -15,8 +15,8 @@
       ],
       "pop": 19300,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Akershus Fortress (Q644464, built 1290); Buringh 1500: Oslo 3k (CC0)",
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Akershus Fortress (Q644464, built 1290)",
       "port": [
         10.75,
         59.91
@@ -50,8 +50,8 @@
       ],
       "pop": 18000,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Bohus Fortress (Q1408860, built 1308) (+1 nearby)",
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Bohus Fortress (Q1408860, built 1308)",
       "port": [
         11.94,
         58.35
@@ -78,7 +78,7 @@
       "pop": 23600,
       "slots": 8,
       "walls": 0,
-      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
+      "wallsSource": "none found yet",
       "port": [
         10.2,
         59.74
@@ -133,7 +133,7 @@
       "pop": 17900,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
+      "wallsSource": "none found yet",
       "port": [
         10.95,
         59.21
@@ -176,7 +176,7 @@
       "pop": 26200,
       "slots": 8,
       "walls": 0,
-      "wallsSource": "rule (Scandinavia): unwalled northern town or rural district",
+      "wallsSource": "none found yet",
       "port": [
         10.41,
         59.27

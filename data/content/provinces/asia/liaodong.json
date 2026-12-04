@@ -15,8 +15,8 @@
       ],
       "pop": 1109800,
       "slots": 11,
-      "walls": 2,
-      "wallsSource": "rule (Ming China): Ming brick-walled prefectural or provincial seat (Sen-dou Chang; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         122.23,
         40.67
@@ -58,8 +58,8 @@
       ],
       "pop": 548300,
       "slots": 10,
-      "walls": 2,
-      "wallsSource": "rule (Ming China): Ming brick-walled prefectural or provincial seat (Sen-dou Chang; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "coal",
@@ -105,8 +105,8 @@
       ],
       "pop": 248000,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (Ming China): Ming walled county seat / xiancheng (Sen-dou Chang; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         121.25,
         38.8
@@ -140,8 +140,8 @@
       ],
       "pop": 335000,
       "slots": 9,
-      "walls": 2,
-      "wallsSource": "rule (Ming China): Ming brick-walled prefectural or provincial seat (Sen-dou Chang; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         124.38,
         40.12
@@ -203,8 +203,8 @@
       ],
       "pop": 378600,
       "slots": 8,
-      "walls": 1,
-      "wallsSource": "rule (Ming China): Ming walled county seat / xiancheng (Sen-dou Chang; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         120.84,
         40.71
@@ -254,8 +254,8 @@
       ],
       "pop": 522300,
       "slots": 9,
-      "walls": 2,
-      "wallsSource": "rule (Ming China): Ming brick-walled prefectural or provincial seat (Sen-dou Chang; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -285,8 +285,8 @@
       ],
       "pop": 291500,
       "slots": 9,
-      "walls": 2,
-      "wallsSource": "rule (Ming China): Ming brick-walled prefectural or provincial seat (Sen-dou Chang; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -316,8 +316,8 @@
       ],
       "pop": 235000,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (Ming China): Ming walled county seat / xiancheng (Sen-dou Chang; Tracy)",
+      "walls": 0,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Tonghua: Jurchen mountain frontier beyond the Ming Liaodong wall line (county established only in 1877)",
       "resources": [
         {
           "id": "timber",
@@ -359,8 +359,8 @@
       ],
       "pop": 221900,
       "slots": 8,
-      "walls": 1,
-      "wallsSource": "rule (Ming China): Ming walled county seat / xiancheng (Sen-dou Chang; Tracy)",
+      "walls": 0,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Yanbian: Jurchen/Changbai mountain frontier beyond the Ming Liaodong wall line",
       "resources": [
         {
           "id": "timber",

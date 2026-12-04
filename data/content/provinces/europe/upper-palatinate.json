@@ -15,8 +15,8 @@
       ],
       "pop": 48800,
       "slots": 3,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Cultural heritage D-3-6537-0126 in Amberg (Q98271560) (+8 nearby); Buringh 1500: Amberg 4k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "iron",
@@ -38,8 +38,8 @@
       ],
       "pop": 25900,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Cultural heritage D-3-6734-0054 in Neumarkt in der Oberpfalz (Q98275692)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -61,8 +61,8 @@
       ],
       "pop": 25900,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Stadtbefestigung Bahnhofstraße 15 in Schwandorf (Q98683194) (+1 nearby)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "iron",
@@ -84,8 +84,8 @@
       ],
       "pop": 25900,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): City walls of Cheb (Q37028780)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -107,8 +107,8 @@
       ],
       "pop": 25900,
       "slots": 3,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Cultural heritage D-3-6338-0049 in Weiden in der Oberpfalz (Q98279437) (+5 nearby)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",

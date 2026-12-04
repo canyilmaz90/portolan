@@ -54,8 +54,8 @@
       ],
       "pop": 119100,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "rule (Maghreb): major walled medina and kasbah (Bennison; Raymond)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

@@ -16,7 +16,7 @@
       "pop": 67100,
       "slots": 6,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): city gate (Q121885908) (+2 nearby); Buringh 1500: Przemysl 2k (CC0)",
+      "wallsSource": "Wikidata (CC0): fortress pre1490 (Q65132354, built 1000)",
       "resources": [
         {
           "id": "grain",
@@ -43,7 +43,7 @@
       "pop": 14400,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -66,7 +66,7 @@
       "pop": 14400,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Eastern Europe): unwalled rural, forest or steppe district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",

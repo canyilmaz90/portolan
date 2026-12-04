@@ -16,7 +16,7 @@
       "pop": 12000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Rus'): unwalled northern forest or frontier settlement",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -38,8 +38,8 @@
       ],
       "pop": 28700,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): kremlin (Q84149782); Buringh 1500: Kaluga 2k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -62,7 +62,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Rus'): unwalled northern forest or frontier settlement",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -75,8 +75,8 @@
       ],
       "pop": 66300,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (Rus'): timber-and-earth ostrog / detinets enclosure (Martin); Buringh 1500: Kolomna 1k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -157,8 +157,8 @@
       ],
       "pop": 27100,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (Rus'): timber-and-earth ostrog / detinets enclosure (Martin); Buringh 1500: Sergiev Posad 2k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -184,8 +184,8 @@
       ],
       "pop": 27100,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Serpukhov Kremlin (Q4417806); Buringh 1500: Serpuhov 2k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -211,8 +211,8 @@
       ],
       "pop": 92600,
       "slots": 8,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Volokolamsk Kremlin (Q4123862)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",

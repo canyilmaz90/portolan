@@ -15,8 +15,8 @@
       ],
       "pop": 24400,
       "slots": 4,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Breites Tor (Q137644838); Buringh 1500: Goslar 12k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "silver",
@@ -38,8 +38,8 @@
       ],
       "pop": 109000,
       "slots": 7,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Petritor (Q127417650) (+1 nearby); Buringh 1500: Braunschweig 18k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

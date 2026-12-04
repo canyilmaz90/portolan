@@ -15,8 +15,8 @@
       ],
       "pop": 2000,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): City walls of Havlíčkův Brod (Q37272315)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -29,8 +29,8 @@
       ],
       "pop": 30100,
       "slots": 4,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): city walls p131 (Q124721128) (+2 nearby)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -52,8 +52,8 @@
       ],
       "pop": 60100,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): City walls of Jihlava (Q30115589); Buringh 1500: Jihlava 5k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -76,7 +76,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -89,8 +89,8 @@
       ],
       "pop": 22500,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Pardubice city fortifications with the Green Gate (Q30106437) (+1 nearby)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -112,8 +112,8 @@
       ],
       "pop": 11300,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): City walls of Trutnov (Q38149617)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",

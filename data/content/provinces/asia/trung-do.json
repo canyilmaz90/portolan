@@ -16,7 +16,7 @@
       "pop": 304200,
       "slots": 7,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Imperial Citadel of Thang Long (Q206219) (+1 nearby)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Imperial Citadel of Thăng Long: Lê Dynasty capital brick citadel and outer Đại La earthen ramparts",
       "resources": [
         {
           "id": "rice",
@@ -59,7 +59,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Southeast Asia): unwalled rural or highland district (Reid)",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -73,7 +73,7 @@
       "pop": 52200,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Southeast Asia): unwalled rural or highland district (Reid)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "iron",

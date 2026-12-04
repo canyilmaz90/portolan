@@ -15,8 +15,8 @@
       ],
       "pop": 65700,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",
@@ -46,8 +46,8 @@
       ],
       "pop": 115000,
       "slots": 7,
-      "walls": 2,
-      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Chalon-sur-Saone 8k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -77,8 +77,8 @@
       ],
       "pop": 58000,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Porte du Theux (Q100391457) (+1 nearby); Buringh 1500: Charleville 2k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -104,8 +104,8 @@
       ],
       "pop": 84400,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Chaumont 2k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "iron",
@@ -131,8 +131,8 @@
       ],
       "pop": 184000,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Paris Gate, Reims (Q20240637) (+1 nearby); Buringh 1500: Reims 12k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",
@@ -154,8 +154,8 @@
       ],
       "pop": 53700,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Rethel 2k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -177,8 +177,8 @@
       ],
       "pop": 69000,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: St Dizier 1k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "iron",
@@ -209,7 +209,7 @@
       "pop": 23000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (France/Iberia): rural or mountain district without a walled seat",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -231,8 +231,8 @@
       ],
       "pop": 115000,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Troyes 11k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

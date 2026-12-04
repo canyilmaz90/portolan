@@ -16,7 +16,7 @@
       "pop": 5900,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Gaelic Ireland): unwalled Gaelic lordship (tower houses rather than town walls)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",
@@ -39,7 +39,7 @@
       "pop": 35500,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Gaelic Ireland): unwalled Gaelic lordship (tower houses rather than town walls)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -61,8 +61,8 @@
       ],
       "pop": 14800,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (Ireland): Anglo-Norman walled port or borough; Buringh 1500: Sligo 3k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         -8.47,
         54.27

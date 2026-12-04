@@ -16,7 +16,7 @@
       "pop": 8700,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Southeast Asia): unwalled rural or highland district (Reid)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -38,8 +38,8 @@
       ],
       "pop": 40000,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Citadel of Bien Hoa (Q31992793)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         107.08,
         10.35
@@ -73,8 +73,8 @@
       ],
       "pop": 27800,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Thành Bát Quái (Q10825533) (+1 nearby)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -101,7 +101,7 @@
       "pop": 34800,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Southeast Asia): unwalled rural or highland district (Reid)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -124,7 +124,7 @@
       "pop": 17400,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Southeast Asia): unwalled rural or highland district (Reid)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",

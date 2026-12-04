@@ -15,8 +15,8 @@
       ],
       "pop": 91900,
       "slots": 10,
-      "walls": 2,
-      "wallsSource": "rule (Persia/Central Asia): major walled oasis or plateau city (Tracy; McChesney)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -81,7 +81,7 @@
       "pop": 4400,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Persia/Central Asia): sparse desert or high mountain district without town walls",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -103,8 +103,8 @@
       ],
       "pop": 74600,
       "slots": 10,
-      "walls": 1,
-      "wallsSource": "rule (Persia/Central Asia): walled mudbrick or stone town (Tracy; McChesney)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         41.47,
         42.71
@@ -143,7 +143,7 @@
       "pop": 6900,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Persia/Central Asia): sparse desert or high mountain district without town walls",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",

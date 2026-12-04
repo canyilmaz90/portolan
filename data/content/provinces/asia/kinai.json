@@ -16,7 +16,7 @@
       "pop": 65300,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Sengoku Japan): unwalled town in 1490 (mountain yamajiro castles rather than city walls; Turnbull)",
+      "wallsSource": "none found yet",
       "port": [
         135.38,
         35.47
@@ -92,7 +92,7 @@
       "pop": 326400,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (Sengoku Japan): unwalled town in 1490 (mountain yamajiro castles rather than city walls; Turnbull)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",

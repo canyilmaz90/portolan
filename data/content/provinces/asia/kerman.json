@@ -15,8 +15,8 @@
       ],
       "pop": 28000,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Bam Citadel (Q43277, built -500)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fruit",
@@ -50,8 +50,8 @@
       ],
       "pop": 51800,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (Persia/Central Asia): walled mudbrick or stone town (Tracy; McChesney)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fruit",
@@ -94,7 +94,7 @@
       "pop": 68600,
       "slots": 8,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): City walls of Kerman (Q5901255)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Kerman: medieval mudbrick walls and hilltop Qaleh Ardashir / Qaleh Dokhtar fortresses",
       "resources": [
         {
           "id": "wool",
@@ -149,7 +149,7 @@
       "pop": 35000,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (Persia/Central Asia): sparse desert or high mountain district without town walls",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fruit",
@@ -184,7 +184,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Persia/Central Asia): sparse desert or high mountain district without town walls",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -197,8 +197,8 @@
       ],
       "pop": 31500,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (Persia/Central Asia): walled mudbrick or stone town (Tracy; McChesney)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",

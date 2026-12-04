@@ -15,8 +15,8 @@
       ],
       "pop": 113900,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Angers City Walls (Q13516823); Buringh 1500: Angers 13k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",
@@ -46,8 +46,8 @@
       ],
       "pop": 24100,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Cholet 1k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -69,8 +69,8 @@
       ],
       "pop": 95300,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Saumur 5k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",

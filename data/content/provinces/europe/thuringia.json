@@ -16,7 +16,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -29,8 +29,8 @@
       ],
       "pop": 31200,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Stadtbefestigung (Q21037037); Buringh 1500: Eisenach 4k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -53,7 +53,7 @@
       "pop": 24400,
       "slots": 4,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): City walls of Erfurt (Q993639) (+2 nearby); Buringh 1500: Erfurt 19k (CC0)",
+      "wallsSource": "Wikidata (CC0): Citadel Cyriaksburg (Q206172, built 1480)",
       "resources": [
         {
           "id": "grain",
@@ -75,8 +75,8 @@
       ],
       "pop": 31200,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Gotha 3k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -99,7 +99,7 @@
       "pop": 2000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -112,8 +112,8 @@
       ],
       "pop": 20700,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): City walls of Jena (Q84611397) (+1 nearby); Buringh 1500: Iena 1k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -135,8 +135,8 @@
       ],
       "pop": 33500,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Meiningen 2k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -162,8 +162,8 @@
       ],
       "pop": 51800,
       "slots": 3,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): city gate (Q126722768) (+4 nearby)",
+      "walls": 1,
+      "wallsSource": "Wikipedia (CC BY-SA 4.0): Mühlhausen (\"city wall\")",
       "resources": [
         {
           "id": "grain",
@@ -185,8 +185,8 @@
       ],
       "pop": 64600,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): city gate (Q140051038); Buringh 1500: Nordhausen 6k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -208,8 +208,8 @@
       ],
       "pop": 2000,
       "slots": 3,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Blankenburger Tor (Q27994670) (+3 nearby)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -222,8 +222,8 @@
       ],
       "pop": 38700,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Weimar 2k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

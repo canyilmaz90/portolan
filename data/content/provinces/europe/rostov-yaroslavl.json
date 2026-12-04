@@ -15,8 +15,8 @@
       ],
       "pop": 66100,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (Rus'): timber-and-earth ostrog / detinets enclosure (Martin); Buringh 1500: Galich 1k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "salt",
@@ -46,8 +46,8 @@
       ],
       "pop": 45000,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Kostroma Kremlin (Q4235581); Buringh 1500: Kostroma 2k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "flax",
@@ -73,8 +73,8 @@
       ],
       "pop": 167700,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Rostov kremlin (Q4398506); Buringh 1500: Rostov 4k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",
@@ -112,8 +112,8 @@
       ],
       "pop": 63300,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (Rus'): timber-and-earth ostrog / detinets enclosure (Martin)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -136,7 +136,7 @@
       "pop": 27100,
       "slots": 4,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Kremlin of Uglich (Q4468944, built 1480); Buringh 1500: Uglich 1k (CC0)",
+      "wallsSource": "Wikidata (CC0): Kremlin of Uglich (Q4468944, built 1480)",
       "resources": [
         {
           "id": "fish",
@@ -159,7 +159,7 @@
       "pop": 35900,
       "slots": 4,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Yaroslavl Kremlin (Q4399140, built 1010); Buringh 1500: Jaroslavl 2k (CC0)",
+      "wallsSource": "Wikidata (CC0): Yaroslavl Kremlin (Q4399140, built 1010)",
       "resources": [
         {
           "id": "grain",

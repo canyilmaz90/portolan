@@ -15,8 +15,8 @@
       ],
       "pop": 308000,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (Southeast Asia): earthen-rampart and moated regional muang (Reid)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         91.83,
         22.34

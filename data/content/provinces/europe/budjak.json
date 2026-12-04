@@ -38,8 +38,8 @@
       ],
       "pop": 4900,
       "slots": 3,
-      "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Kilia: Moldavian-Ottoman Danube-delta stone fortress taken by Bayezid II in 1484",
       "resources": [
         {
           "id": "fish",

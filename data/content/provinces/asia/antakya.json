@@ -15,8 +15,8 @@
       ],
       "pop": 110000,
       "slots": 8,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Antioch City Walls (Q126736850)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         35.97,
         36.08
@@ -77,7 +77,7 @@
       "pop": 12300,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Egypt/Levant): open rural Nile or desert district",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -99,8 +99,8 @@
       ],
       "pop": 22100,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (Egypt/Levant): walled Mamluk town or port",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         36.17,
         36.59

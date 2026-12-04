@@ -16,7 +16,7 @@
       "pop": 17300,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (Rus'): unwalled northern forest or frontier settlement",
+      "wallsSource": "none found yet",
       "port": [
         34.8,
         64.95
@@ -47,7 +47,7 @@
       "pop": 34500,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Rus'): unwalled northern forest or frontier settlement",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -86,7 +86,7 @@
       "pop": 38900,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (Rus'): unwalled northern forest or frontier settlement",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -121,7 +121,7 @@
       "pop": 38800,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Rus'): unwalled northern forest or frontier settlement",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",

@@ -16,7 +16,7 @@
       "pop": 49000,
       "slots": 6,
       "walls": 1,
-      "wallsSource": "Wikidata (CC0): Bab Sidi Abd El Wahab (Q63901488) (+1 nearby)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Oujda: Marinid-Zayyanid frontier walled town (rebuilt 1296-1335)",
       "resources": [
         {
           "id": "grain",
@@ -46,8 +46,8 @@
       ],
       "pop": 20100,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "rule (Maghreb): walled medina or coastal port (Bennison; Raymond)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

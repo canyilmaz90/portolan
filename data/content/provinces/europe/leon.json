@@ -15,8 +15,8 @@
       ],
       "pop": 49000,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -42,8 +42,8 @@
       ],
       "pop": 57900,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Wall of Astorga (Q6032832) (+1 nearby); Buringh 1500: Astorga 7k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -89,8 +89,8 @@
       ],
       "pop": 18400,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Walls of Ciudad Rodrigo (Q126910177); Buringh 1500: Ciudad Rodrigo 5k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -112,8 +112,8 @@
       ],
       "pop": 42600,
       "slots": 5,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Walls of León (Q6032913) (+1 nearby); Buringh 1500: Leon 5k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -135,8 +135,8 @@
       ],
       "pop": 30500,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): city walls (Q124282463)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -158,8 +158,8 @@
       ],
       "pop": 104100,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Salamanca 12k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -189,8 +189,8 @@
       ],
       "pop": 76400,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Puerta de Olivares (Q6091816) (+2 nearby); Buringh 1500: Zamora 5k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",

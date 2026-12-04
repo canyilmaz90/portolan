@@ -15,8 +15,8 @@
       ],
       "pop": 31900,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Walkenbrückentor (Q2542378); Buringh 1500: Coesfeld 1k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -42,8 +42,8 @@
       ],
       "pop": 30000,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -69,8 +69,8 @@
       ],
       "pop": 91300,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): City wall in Münster (Q96205618); Buringh 1500: Muenster 10k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "horses",
@@ -96,8 +96,8 @@
       ],
       "pop": 99400,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (HRE/Central Europe): town with town rights / Stadtrecht walls (Isenmann); Buringh 1500: Osnabrueck 6k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -132,7 +132,7 @@
       "pop": 15800,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -155,7 +155,7 @@
       "pop": 13100,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (HRE/Central Europe): rural or Alpine district without a walled county seat",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",

@@ -15,8 +15,8 @@
       ],
       "pop": 30600,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Citadel of Saint-Jean-Pied-de-Port (Q16518346) (+1 nearby)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -42,8 +42,8 @@
       ],
       "pop": 17800,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): city gate (Q126910671) (+1 nearby)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",
@@ -65,8 +65,8 @@
       ],
       "pop": 59800,
       "slots": 7,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Portal de San Nicolás (Q19694104) (+2 nearby); Buringh 1500: Pamplona 7k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -108,8 +108,8 @@
       ],
       "pop": 31800,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Walls of Tudela (Q6032925); Buringh 1500: Tudela 7k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

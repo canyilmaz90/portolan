@@ -15,8 +15,8 @@
       ],
       "pop": 49600,
       "slots": 3,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Puerta de Estepa (Q6091778) (+3 nearby); Buringh 1500: Antequera 10k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -50,8 +50,8 @@
       ],
       "pop": 59800,
       "slots": 4,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "copper",
@@ -81,8 +81,8 @@
       ],
       "pop": 222500,
       "slots": 8,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): city gate (Q138951066) (+3 nearby); Buringh 1500: Cadiz 2k (CC0)",
+      "walls": 3,
+      "wallsSource": "Wikidata (CC0): Alcazaba (Q97620874)",
       "port": [
         -6.29,
         36.53
@@ -124,8 +124,8 @@
       ],
       "pop": 78800,
       "slots": 4,
-      "walls": 2,
-      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Ecija 17k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -147,8 +147,8 @@
       ],
       "pop": 207900,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Huelva 3k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         -6.95,
         37.26
@@ -186,8 +186,8 @@
       ],
       "pop": 143600,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Algeciras Gate (Q15179201) (+5 nearby); Buringh 1500: Algeciras 2k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         -5.45,
         36.13
@@ -221,8 +221,8 @@
       ],
       "pop": 29900,
       "slots": 3,
-      "walls": 2,
-      "wallsSource": "rule (France/Iberia): major chartered city with stone walls (Nicholas; Tracy); Buringh 1500: Osuna 9k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -245,7 +245,7 @@
       "pop": 180500,
       "slots": 8,
       "walls": 3,
-      "wallsSource": "Wikidata (CC0): Reales Alcázares (Q498261, built 1364) (+5 nearby); Buringh 1500: Sevilla 45k (CC0)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Walls of Seville and Alcázar of Seville: Almohad stone-and-rammed-earth city walls, Torre del Oro and royal Reales Alcázares citadel",
       "resources": [
         {
           "id": "olive-oil",

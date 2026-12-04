@@ -16,7 +16,7 @@
       "pop": 49400,
       "slots": 10,
       "walls": 1,
-      "wallsSource": "rule (Ireland): Anglo-Norman walled port or borough; Buringh 1500: Galway 4k (CC0)",
+      "wallsSource": "Wikipedia (CC BY-SA 4.0): Galway (\"walled city\")",
       "port": [
         -9.055,
         53.27
@@ -59,7 +59,7 @@
       "pop": 42800,
       "slots": 9,
       "walls": 0,
-      "wallsSource": "rule (Gaelic Ireland): unwalled Gaelic lordship (tower houses rather than town walls)",
+      "wallsSource": "none found yet",
       "port": [
         -9.16,
         54.12

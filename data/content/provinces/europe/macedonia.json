@@ -16,7 +16,7 @@
       "pop": 40200,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",
@@ -66,8 +66,8 @@
       ],
       "pop": 48100,
       "slots": 7,
-      "walls": 1,
-      "wallsSource": "rule (Ottoman lands): major provincial administrative seat with retained medieval walls (Faroqhi)",
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Skopje Fortress: Byzantine-Serbian-Ottoman Kale stone citadel overlooking the Vardar",
       "resources": [
         {
           "id": "grain",
@@ -98,7 +98,7 @@
       "pop": 42000,
       "slots": 8,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -137,7 +137,7 @@
       "pop": 33500,
       "slots": 7,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",
@@ -172,7 +172,7 @@
       "pop": 31600,
       "slots": 6,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wine",

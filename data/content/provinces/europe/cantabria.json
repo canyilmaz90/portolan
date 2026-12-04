@@ -16,7 +16,7 @@
       "pop": 24200,
       "slots": 4,
       "walls": 0,
-      "wallsSource": "rule (France/Iberia): rural or mountain district without a walled seat",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -38,8 +38,8 @@
       ],
       "pop": 73700,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "rule (France/Iberia): chartered town with town walls (Nicholas; Tracy); Buringh 1500: Santander 1k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         -3.815,
         43.465

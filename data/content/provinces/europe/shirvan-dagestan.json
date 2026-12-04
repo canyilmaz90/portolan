@@ -16,7 +16,7 @@
       "pop": 10900,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Persia/Central Asia): sparse desert or high mountain district without town walls",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -39,7 +39,7 @@
       "pop": 80200,
       "slots": 6,
       "walls": 2,
-      "wallsSource": "Wikidata (CC0): Naryn Castle (Q2263092, built 501); Buringh 1500: Derbent 2k (CC0)",
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Naryn-Kala and Derbent: Sasanian-Shirvanshah double stone mountain-to-sea walls and citadel",
       "port": [
         48.29,
         42.06

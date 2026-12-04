@@ -15,8 +15,8 @@
       ],
       "pop": 36600,
       "slots": 6,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Sagalassos Tiberian Gate (Q134728638)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fruit",
@@ -43,7 +43,7 @@
       "pop": 33500,
       "slots": 5,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "salt",
@@ -86,7 +86,7 @@
       "pop": 12000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",
@@ -121,7 +121,7 @@
       "pop": 6000,
       "slots": 3,
       "walls": 0,
-      "wallsSource": "rule (Ottoman lands): open Anatolian or Balkan town under Ottoman peace (Faroqhi; İnalcık)",
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -155,8 +155,8 @@
       ],
       "pop": 12000,
       "slots": 3,
-      "walls": 1,
-      "wallsSource": "Wikidata (CC0): Antioch in Pisidia Western Gate (Q137767083)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

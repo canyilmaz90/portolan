@@ -15,8 +15,8 @@
       ],
       "pop": 67700,
       "slots": 6,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Walls of Basel (Q391993) (+2 nearby); Buringh 1500: Basel 10k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -42,8 +42,8 @@
       ],
       "pop": 2000,
       "slots": 3,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): Porte de Porrentruy (Q14529412) (+5 nearby)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -56,8 +56,8 @@
       ],
       "pop": 2000,
       "slots": 3,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): city gate (Q126911853) (+3 nearby); Buringh 1500: le Locle 1k (CC0)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -70,8 +70,8 @@
       ],
       "pop": 2000,
       "slots": 3,
-      "walls": 2,
-      "wallsSource": "Wikidata (CC0): catholic rectory and city wall (Q29785475) (+4 nearby)",
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": []
     }
   ]
