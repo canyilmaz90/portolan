@@ -570,6 +570,80 @@ pub(super) fn by_rule(
 mod tests {
     use super::*;
 
+    /// Builds every small town the evidence gives a cathedral (a see of 1490) from the map's own data and counts those
+    /// whose cathedral found no room (`cargo test --release -p portolan-mapmesh small_cathedrals_audit -- --ignored
+    /// --nocapture`).
+    #[test]
+    #[ignore]
+    fn small_cathedrals_audit() {
+        use std::io::Read;
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let zst = |rel: &str| {
+            let mut out = Vec::new();
+            ruzstd::decoding::StreamingDecoder::new(std::fs::File::open(root.join(rel)).unwrap())
+                .unwrap()
+                .read_to_end(&mut out)
+                .unwrap();
+            out
+        };
+        let ids = zst("godot/data/map/county_ids.rg8.zst");
+        let coast = zst("godot/data/map/coast.r8.zst");
+        let heights =
+            HeightField::from_row_deltas(&zst("godot/data/terrain/height.i16.zst"), 16384, 8192, 0.5).unwrap();
+        let relief = HeightField::from_row_deltas(&zst("godot/data/terrain/relief.i16.zst"), 8192, 4096, 1.0).unwrap();
+        let places = crate::parse_places(&zst("godot/data/map/places.bin.zst")).unwrap();
+        let (mut stood, mut dropped, mut unmatched) = (0, Vec::new(), 0);
+        for (k, p) in places.places.iter().filter(|p| p.kind == crate::places::PLACE_TOWN).enumerate() {
+            let at = [p.x, p.y];
+            let ground = Ground {
+                width: 8192,
+                height: 4096,
+                ids: &ids,
+                coast: &coast,
+                zero: 128.0,
+                steps: 12.0,
+                heights: &heights,
+                relief: &relief,
+                anchor: at,
+                scale: 0.37,
+                wet: None,
+            };
+            let Some(marks) = super::super::evidence::small(ground.lat_lon(at)) else { continue };
+            if marks.cathedral.is_none() {
+                continue;
+            }
+            let site = Site {
+                at,
+                county: p.county,
+                pop: p.pop,
+                seed: k as u32,
+                walls: if p.walls == crate::places::WALLS_UNKNOWN { 0 } else { p.walls },
+                links: vec![],
+                roads: vec![],
+                near: vec![],
+                style: TUSCAN,
+                special: 0,
+                is_town: true,
+                circle: 0.0,
+                evidence: p.evidence,
+            };
+            if city(&ground, &site).is_none() {
+                unmatched += 1;
+                continue;
+            }
+            if super::super::inland::NAMED_BUILT.with(|b| b.borrow().iter().any(|f| f == "church")) {
+                stood += 1;
+            } else {
+                dropped.push(p.name.clone());
+            }
+        }
+        println!(
+            "small cathedrals: {stood} stood, {} dropped {:?}, {unmatched} towns not built",
+            dropped.len(),
+            dropped
+        );
+    }
+
     /// Builds the great ports from the map's own data and prints what each holds (`cargo test --release -p
     /// portolan-mapmesh ports_audit -- --ignored --nocapture`; PORTS=genoa,naples to pick some).
     #[test]

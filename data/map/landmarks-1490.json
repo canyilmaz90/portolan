@@ -2028,10 +2028,11 @@
             44.4922
           ],
           "date": "8th-12th c.",
-          "source": "Wikidata (Q810107); Wikipedia (it:Bologna)",
+          "source": "Wikidata (Q810107); Wikipedia (it:Bologna); it.wikipedia (its campanile, standing in 1490)",
           "licence": "CC0 1.0 / CC BY-SA 4.0",
           "note": "Romanesque complex of interlocking churches and octagonal San Sepolcro.",
-          "hand": true
+          "hand": true,
+          "campanile": 0
         },
         {
           "name": "Basilica di San Domenico",
@@ -2042,10 +2043,11 @@
             44.4895
           ],
           "date": "1228-1240",
-          "source": "Wikidata (Q862602); Wikipedia (it:Bologna)",
+          "source": "Wikidata (Q862602); Wikipedia (it:Bologna); it.wikipedia (its campanile, standing in 1490)",
           "licence": "CC0 1.0 / CC BY-SA 4.0",
           "note": "Mother church of the Dominican order housing the Arca di San Domenico.",
-          "hand": true
+          "hand": true,
+          "campanile": 0
         },
         {
           "name": "Basilica di San Francesco",
@@ -2059,7 +2061,8 @@
           "source": "Wikidata (Q672894); Wikipedia (it:Bologna)",
           "licence": "CC0 1.0 / CC BY-SA 4.0",
           "note": "Early French-Gothic brick Franciscan basilica with ambulatory and twin bell towers.",
-          "hand": true
+          "hand": true,
+          "campanile": 0
         },
         {
           "name": "Basilica di Santa Maria dei Servi",
@@ -2070,10 +2073,11 @@
             44.49165
           ],
           "date": "1346-1437",
-          "source": "Wikidata (Q1021897); Wikipedia (it:Bologna)",
+          "source": "Wikidata (Q1021897); Wikipedia (it:Bologna); it.wikipedia (its campanile, standing in 1490)",
           "licence": "CC0 1.0 / CC BY-SA 4.0",
           "note": "Gothic Servite basilica with brick quadriportico begun 1392.",
-          "hand": true
+          "hand": true,
+          "campanile": 0
         },
         {
           "name": "Basilica di San Giacomo Maggiore",
@@ -2084,10 +2088,11 @@
             44.49545
           ],
           "date": "1267-1315",
-          "source": "Wikidata (Q2446870); Wikipedia (it:Bologna)",
+          "source": "Wikidata (Q2446870); Wikipedia (it:Bologna); it.wikipedia (its campanile, standing in 1490)",
           "licence": "CC0 1.0 / CC BY-SA 4.0",
           "note": "Augustinian basilica with Cappella Bentivoglio (1445-1486) and Renaissance portico (1477-1481).",
-          "hand": true
+          "hand": true,
+          "campanile": 0
         },
         {
           "name": "Palazzo Bentivoglio (Domus Magna)",
@@ -2209,7 +2214,8 @@
         "count": 25,
         "note": "Alongside Asinelli and Garisenda (in towns-1490.json), over twenty brick noble towers still rose above Bologna's roofs in 1490, including Torre Prendiparte, Torre Azzoguidi, Torre dei Galluzzi (Q3995368), and Torre degli Oseletti.",
         "source": "Wikidata (Q3995368); Wikipedia (it:Torri di Bologna)",
-        "licence": "CC0 1.0 / CC BY-SA 4.0"
+        "licence": "CC0 1.0 / CC BY-SA 4.0",
+        "count1490": 25
       },
       "status": "attested",
       "note": "Six buildings already in towns-1490.json are preserved without duplication; added 13 major 1490 landmarks including the great Palazzo Bentivoglio (1460-1507).",
@@ -7629,10 +7635,20 @@
             43.84066
           ],
           "date": "1060-1441",
-          "source": "Wikidata (Q1282278); Wikipedia (it:Lucca); Eubel (1490 see)",
+          "source": "Wikidata (Q1282278); Wikipedia (it:Lucca); Eubel (1490 see); it.wikipedia (Duomo di Lucca: 84.3 m long, aisles 27.3 m wide, transept 43.6 m, campanile 58 m)",
           "licence": "CC0 1.0 / CC BY-SA 4.0 / Public Domain",
           "note": "Pisan-Lucchese arcaded marble facade (1204), Gothic interior (1372-1441), crenellated campanile, and Civitali's Tempietto del Volto Santo (1484).",
-          "hand": true
+          "hand": true,
+          "footprint": [
+            84.3,
+            27.3
+          ],
+          "campanile": 58,
+          "face": "white",
+          "piazza": [
+            40,
+            50
+          ]
         },
         {
           "name": "Chiesa di San Michele in Foro",
@@ -7642,10 +7658,15 @@
             43.84309
           ],
           "date": "1070-14th c.",
-          "source": "Wikidata (Q1809639); Wikipedia (it:Lucca)",
+          "source": "Wikidata (Q1809639); Wikipedia (it:Lucca); it.wikipedia (Chiesa di San Michele in Foro: on the old Roman forum, on its stone rise bounded by columns and chains; campanile on the right transept, cut down 1364-1368)",
           "licence": "CC0 1.0 / CC BY-SA 4.0",
           "note": "Towering four-tier marble loggia facade crowned by the Archangel Michael on the old Roman forum.",
-          "hand": true
+          "hand": true,
+          "piazza": [
+            30,
+            60
+          ],
+          "campanile": 0
         },
         {
           "name": "Basilica di San Frediano",
@@ -7655,10 +7676,11 @@
             43.84611
           ],
           "date": "1112-1147",
-          "source": "Wikidata (Q762111); Wikipedia (it:Lucca)",
+          "source": "Wikidata (Q762111); Wikipedia (it:Lucca); it.wikipedia (Basilica di San Frediano: front of smoothed stone, campanile of dark and light stone)",
           "licence": "CC0 1.0 / CC BY-SA 4.0",
           "note": "Romanesque basilica with 13th-century golden mosaic facade and crenellated campanile.",
-          "hand": true
+          "hand": true,
+          "face": "white"
         },
         {
           "name": "Chiesa di San Francesco",
@@ -7695,10 +7717,11 @@
             43.84371
           ],
           "date": "1384-1390",
-          "source": "Wikidata (Q2265902; Q65037622); Wikipedia (it:Lucca)",
+          "source": "Wikidata (Q2265902; Q65037622); Wikipedia (it:Lucca); it.wikipedia (Torre Guinigi: 44.25 m, of stone and brick)",
           "licence": "CC0 1.0 / CC BY-SA 4.0",
           "note": "45 m brick tower-palace of the Guinigi family with its rooftop holm oaks and adjacent Loggia Guinigi.",
-          "hand": true
+          "hand": true,
+          "high": 44.25
         },
         {
           "name": "Torre delle Ore",
@@ -7711,7 +7734,8 @@
           "source": "Wikidata (Q3995476); Wikipedia (it:Torre delle Ore)",
           "licence": "CC0 1.0 / CC BY-SA 4.0",
           "note": "Tallest tower in Lucca (50 m) on Via Fillungo, equipped with a public civic clock (dial added c. 1490).",
-          "hand": true
+          "hand": true,
+          "high": 50
         },
         {
           "name": "Palazzo Pretorio (tribunal)",
@@ -7753,8 +7777,8 @@
       ],
       "nobleTowers": {
         "count": 130,
-        "note": "Historically famed as the 'Citta dalle Cento Torri' (over 130 medieval towers attested; dozens still stood in 1490 alongside Torre Guinigi and Torre delle Ore).",
-        "source": "Wikipedia (it:Lucca)",
+        "note": "Historically famed as the 'Citta dalle Cento Torri' (over 130 medieval towers attested; dozens still stood in 1490 alongside Torre Guinigi and Torre delle Ore). Of the towers: over 250 in the early 14th century (one source), 130 counted as having stood from the Middle Ages to now (turismo.lucca.it, Torre delle Ore); most were cut down or pulled down in the 16th century (Torre Guinigi the only one not cut), so many still stood in 1490; no count for 1490 is known, and the 130 is drawn as far as the old town has room.",
+        "source": "Wikipedia (it:Lucca); turismo.lucca.it (Torre delle Ore); italia.it (Torre Guinigi)",
         "licence": "CC BY-SA 4.0"
       },
       "status": "attested",
@@ -8703,7 +8727,9 @@
           "source": "Wikidata (Q1071570); Wikipedia (Basilica di Sant'Ambrogio)",
           "licence": "CC BY-SA 4.0 / CC0 1.0",
           "note": "Iconic Lombard Romanesque brick basilica with quadriportico and twin campanili (dei Monaci and dei Canonici).",
-          "hand": true
+          "hand": true,
+          "campanile": 0,
+          "face": "brick"
         },
         {
           "name": "Basilica di San Lorenzo Maggiore",
@@ -8730,7 +8756,8 @@
           "source": "Wikidata (Q672082); Wikipedia (Basilica di Sant'Eustorgio)",
           "licence": "CC BY-SA 4.0 / CC0 1.0",
           "note": "Major Dominican friary and shrine of the Magi with 73 m campanile (1297–1309) and Michelozzo's Renaissance Portinari Chapel.",
-          "hand": true
+          "hand": true,
+          "campanile": 73
         },
         {
           "name": "Chiesa e Convento di Santa Maria delle Grazie",
@@ -10207,11 +10234,13 @@
             45.18458
           ],
           "date": "begun 1488 (replacing 11th–12th c. twin cathedrals)",
-          "source": "Wikidata (Q602102); Wikipedia (Duomo di Pavia); Eubel (1490 see)",
+          "source": "Wikidata (Q602102); Wikipedia (Duomo di Pavia); Eubel (1490 see); it.wikipedia (Duomo di Pavia: first stone laid 1488; in 1490 its east end only begun)",
           "licence": "CC BY-SA 4.0 / CC0 1.0 / Public Domain",
           "unfinished": true,
           "note": "New octagonal-domed Renaissance cathedral (Amadeo, Cristoforo Rocchi, Bramante's advice) begun in 1488 alongside the standing medieval twin cathedrals and 11th-c. Torre Civica (collapsed 1989).",
-          "hand": true
+          "hand": true,
+          "site": true,
+          "crane": true
         },
         {
           "name": "Castello Visconteo di Pavia",
@@ -10237,7 +10266,9 @@
           "source": "Wikipedia (Basilica di San Michele Maggiore); OSM",
           "licence": "CC BY-SA 4.0",
           "note": "Sandstone Romanesque royal coronation basilica of the Kings of Italy.",
-          "hand": true
+          "hand": true,
+          "campanile": 0,
+          "face": "sandstone"
         },
         {
           "name": "Basilica di San Pietro in Ciel d'Oro",
@@ -10364,9 +10395,10 @@
       ],
       "nobleTowers": {
         "count": 100,
-        "note": "Celebrated in the 1490s as 'la città delle cento torri' (depicted bristling with brick towers in the 1522 San Teodoro fresco): Torre del Maino, Torre di San Dalmazio, Torre Fraccaro, and scores of noble brick towers.",
-        "source": "Wikipedia (Torri di Pavia)",
-        "licence": "CC BY-SA 4.0"
+        "note": "Celebrated in the 1490s as 'la città delle cento torri' (depicted bristling with brick towers in the 1522 San Teodoro fresco): Torre del Maino, Torre di San Dalmazio, Torre Fraccaro, and scores of noble brick towers. The 'hundred towers' is a byname: it.wikipedia (Torri di Pavia) reckons from the documents and the views (the c. 1522 view in San Teodoro still shows many standing) that they were about 65; some twenty survive.",
+        "source": "Wikipedia (Torri di Pavia); it.wikipedia (Torri di Pavia)",
+        "licence": "CC BY-SA 4.0",
+        "count1490": 65
       },
       "status": "attested",
       "hand": true
@@ -11019,10 +11051,11 @@
             43.71292
           ],
           "date": "11th-13th c.",
-          "source": "Wikidata (Q1423910); Wikipedia (it:Chiesa di San Paolo a Ripa d'Arno)",
+          "source": "Wikidata (Q1423910); Wikipedia (it:Chiesa di San Paolo a Ripa d'Arno); it.wikipedia (Chiesa di San Paolo a Ripa d'Arno: Pisan-Romanesque marble front)",
           "licence": "CC0 1.0 / CC BY-SA 4.0",
           "note": "Monumental Pisan-Romanesque basilica ('Duomo Vecchio') with adjacent 12th-c. Cappella di Sant'Agata.",
-          "hand": true
+          "hand": true,
+          "face": "white"
         },
         {
           "name": "Palazzo degli Anziani (predecessor of Palazzo della Carovana)",
@@ -11061,7 +11094,8 @@
           "source": "Wikidata (Q3995191); Wikipedia (it:Torre Guelfa)",
           "licence": "CC0 1.0 / CC BY-SA 4.0",
           "note": "Florentine riverside fortress tower built 1407 beside the Cittadella Vecchia.",
-          "hand": true
+          "hand": true,
+          "high": 40
         },
         {
           "name": "Arsenali Repubblicani",
@@ -11088,7 +11122,8 @@
           "source": "Wikidata (Q3671449); Wikipedia (it:Pisa)",
           "licence": "CC0 1.0 / CC BY-SA 4.0",
           "note": "Augustinian church famed for its leaning octagonal brick bell tower (13th c.).",
-          "hand": true
+          "hand": true,
+          "campanile": 0
         },
         {
           "name": "Chiesa del Santo Sepolcro",
@@ -13470,10 +13505,16 @@
             43.31758
           ],
           "date": "1196-1382",
-          "source": "Wikidata (Q282554); Wikipedia (it:Siena); Eubel (1490 see)",
+          "source": "Wikidata (Q282554); Wikipedia (it:Siena); Eubel (1490 see); en.wikipedia (Siena Cathedral: 89.4 m long; white and greenish-black marble in alternating stripes)",
           "licence": "CC0 1.0 / CC BY-SA 4.0 / Public Domain",
           "note": "Polychrome Gothic domed cathedral with striped campanile; flanked on the south by the unfinished shell and giant Facciatone of the Duomo Nuovo enlargement (begun 1339, abandoned 1357).",
-          "hand": true
+          "hand": true,
+          "footprint": [
+            89.4,
+            30
+          ],
+          "face": "striped",
+          "campanile": 77
         },
         {
           "name": "Battistero di San Giovanni",
@@ -13497,10 +13538,16 @@
             43.31801
           ],
           "date": "1297-1310",
-          "source": "Wikidata (Q1190961; Q377517); Wikipedia (it:Siena)",
+          "source": "Wikidata (Q1190961; Q377517); Wikipedia (it:Siena); en.wikipedia (Piazza del Campo: a scallop shell, 425 by 650 feet, its red brick in nine herringbone wedges)",
           "licence": "CC0 1.0 / CC BY-SA 4.0",
           "note": "Brick-and-travertine civic palace on Piazza del Campo with Cappella di Piazza (1352-1468).",
-          "hand": true
+          "hand": true,
+          "piazza": [
+            130,
+            198
+          ],
+          "shell": true,
+          "face": "brick"
         },
         {
           "name": "Torre del Mangia",
@@ -13510,10 +13557,12 @@
             43.31822
           ],
           "date": "1338-1348",
-          "source": "Wikidata (Q2472396); Wikipedia (it:Siena)",
+          "source": "Wikidata (Q2472396); Wikipedia (it:Siena); en.wikipedia (Torre del Mangia: built 1338-1348, a red brick shaft under a stone section and loggia of pale stone)",
           "licence": "CC0 1.0 / CC BY-SA 4.0",
           "note": "88 m slender brick civic tower crowned in white travertine.",
-          "hand": true
+          "hand": true,
+          "high": 88,
+          "face": "brick"
         },
         {
           "name": "Ospedale di Santa Maria della Scala",
@@ -16479,10 +16528,12 @@
             45.4425
           ],
           "date": "1120-1138 (rebuilt to 1398)",
-          "source": "Wikidata (Q1763642); Wikipedia (Basilica di San Zeno)",
+          "source": "Wikidata (Q1763642); Wikipedia (Basilica di San Zeno); it.wikipedia (Basilica di San Zeno: free-standing campanile of 72 m, bands of tufa and brick)",
           "licence": "CC BY-SA 4.0 / CC0 1.0",
           "note": "Great Romanesque abbey basilica with free-standing campanile and abbey tower",
-          "hand": true
+          "hand": true,
+          "campanile": 72,
+          "face": "tuff"
         },
         {
           "name": "Chiesa di Sant'Anastasia",
@@ -16493,10 +16544,12 @@
             45.44528
           ],
           "date": "1290-1481",
-          "source": "Wikidata (Q1056442); Wikipedia (Chiesa di Sant'Anastasia, Verona)",
+          "source": "Wikidata (Q1056442); Wikipedia (Chiesa di Sant'Anastasia, Verona); it.wikipedia (Basilica di Santa Anastasia: brick, campanile of 72 m)",
           "licence": "CC BY-SA 4.0 / CC0 1.0",
           "note": "Monumental Gothic Dominican basilica, Verona's largest church",
-          "hand": true
+          "hand": true,
+          "campanile": 72,
+          "face": "brick"
         },
         {
           "name": "Chiesa di San Fermo Maggiore",
@@ -16534,7 +16587,8 @@
           "source": "Wikidata (Q1819804); Wikipedia (Torre dei Lamberti)",
           "licence": "CC BY-SA 4.0 / CC0 1.0",
           "note": "84 m brick and tufa civic tower rising from Palazzo della Ragione",
-          "hand": true
+          "hand": true,
+          "high": 84
         },
         {
           "name": "Palazzo del Capitanio (Palazzo di Cansignorio)",

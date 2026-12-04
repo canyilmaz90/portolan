@@ -984,6 +984,9 @@ func _bench(dir: String, views_only: bool) -> void:
 		["lucca", map.project(10.505, 43.843), 4.0],
 		["lucca-close", map.project(10.505, 43.843), 2.2, 0.0, 45.0],
 		["siena", map.project(11.331, 43.318), 4.0],
+		# Up close and low, as Florence's are seen: Lucca's heart from the south, Siena's Campo and Duomo.
+		["lucca-low", map.project(10.505, 43.842), 1.3, 160.0, 40.0],
+		["siena-low", map.project(11.331, 43.318), 1.3, 200.0, 40.0],
 		["siena-close", map.project(11.331, 43.318), 2.2, 0.0, 45.0],
 		["perugia", map.project(12.389, 43.111), 4.0],
 		["ferrara", map.project(11.62, 44.836), 4.0],

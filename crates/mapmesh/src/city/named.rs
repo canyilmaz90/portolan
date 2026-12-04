@@ -84,6 +84,18 @@ pub(super) struct Building {
     /// A castle on its hill (Sant'Elmo's, the Castelletto): it stands on the highest ground about its place.
     #[serde(default)]
     pub hill: bool,
+    /// The piazza or sagrato before its front, paved and clear of houses: how deep and how wide, metres; a `shell`
+    /// as Siena's Campo, fanning out from its front.
+    pub piazza: Option<[f32; 2]>,
+    #[serde(default)]
+    pub shell: bool,
+    /// Only its building site in 1490: its first walls a few metres high on its ground (Pavia's new Duomo, begun
+    /// 1488).
+    #[serde(default)]
+    pub site: bool,
+    /// A crane standing on it in 1490.
+    #[serde(default)]
+    pub crane: bool,
 }
 
 /// Where a named building stands as drawn, and how big its metres are.
@@ -155,6 +167,15 @@ pub(super) struct Stuffs {
 /// The extent of a named building's ground (metres, as `Mason::ground` takes them): its own and its cloisters' and
 /// garden's, and the little paved square before a church's front.
 pub(super) fn extent(b: &Building) -> [f32; 4] {
+    let mut e = body(b);
+    if let Some([deep, wide]) = b.piazza {
+        e = [e[0] - deep, e[1], e[2].min(-0.5 * wide), e[3].max(0.5 * wide)];
+    }
+    e
+}
+
+/// The extent of the building itself, without its piazza.
+pub(super) fn body(b: &Building) -> [f32; 4] {
     let church = matches!(b.form.as_str(), "church" | "duomo");
     let mut e = match b.form.as_str() {
         "campanile" | "baptistery" | "tower" | "round" | "leaning" | "arena" | "castle" => {
@@ -179,6 +200,15 @@ pub(super) fn extent(b: &Building) -> [f32; 4] {
 /// Draws `b` (`standing` what stands, `soil` its ground), built at its own measure and drawn at the town's.
 pub(super) fn build(out: &mut Geometry, soil: &mut Geometry, m: &Mason, b: &Building, s: &Stuffs, rng: &mut Rng) {
     let (from_out, from_soil) = (out.mark(), soil.mark());
+    if b.piazza.is_some() {
+        piazza(soil, m, b, s);
+    }
+    if b.site {
+        site(out, soil, m, b);
+        out.shrink_by(from_out, m.origin, SHRINK, true);
+        soil.shrink_by(from_soil, m.origin, SHRINK, false);
+        return;
+    }
     match b.form.as_str() {
         "duomo" => duomo(out, soil, m, b, s),
         "campanile" => campanile(out, m, b, s),
@@ -208,6 +238,52 @@ pub(super) fn build(out: &mut Geometry, soil: &mut Geometry, m: &Mason, b: &Buil
     soil.shrink_by(from_soil, m.origin, SHRINK, false);
 }
 
+/// The piazza or sagrato before a great building's front, paved (in brick in the Po plain and in a shell as Siena's
+/// Campo, its brick laid in herringbone; elsewhere in stone), as Florence's squares are.
+fn piazza(soil: &mut Geometry, m: &Mason, b: &Building, s: &Stuffs) {
+    let Some([deep, wide]) = b.piazza else { return };
+    let x0 = body(b)[0];
+    let brick = b.shell || s.marble.1 == BRICK;
+    let color = if brick { rgb(0.6, 0.47, 0.39) } else { rgb(0.76, 0.69, 0.57) };
+    if b.shell {
+        // A fan out from its front: a half oval `deep` out and `wide` across.
+        let n = 24;
+        let rim: Vec<P2> = (0..=n)
+            .map(|k| {
+                let a = PI * k as f32 / n as f32;
+                // (Its rim as the houses round it left it, never drawn with compasses.)
+                let r = 1.0 + 0.035 * (3.0 * a + 0.7).sin() + 0.02 * (7.0 * a).sin();
+                m.at(x0 - r * deep * a.sin(), -0.5 * r * wide * a.cos())
+            })
+            .collect();
+        let middle = m.at(x0, 0.0);
+        for k in 0..n {
+            soil.lay(&[middle, rim[k], rim[k + 1]], &[[1.0, 0.0]], color, PAVED);
+        }
+    } else {
+        soil.lay(&m.back(x0 - deep, x0, -0.5 * wide, 0.5 * wide), &[[1.0, 0.0]], color, PAVED);
+    }
+}
+
+/// A great church only begun: its ground of trodden earth and stone heaps, its first walls a few metres up round its
+/// east end and the stubs of its piers.
+fn site(out: &mut Geometry, soil: &mut Geometry, m: &Mason, b: &Building) {
+    let stone = rgb(0.74, 0.66, 0.55);
+    let half = 0.5 * b.wide;
+    soil.lay(&m.back(-4.0, b.long + 4.0, -half - 4.0, half + 4.0), &[[1.0, 0.1]], rgb(0.6, 0.52, 0.4), EARTH);
+    let from = 0.45 * b.long;
+    for (x0, x1, y0, y1, high) in [
+        (from, b.long, -half, -half + 2.0, 7.0),
+        (from, b.long, half - 2.0, half, 5.0),
+        (b.long - 2.0, b.long, -half, half, 9.0),
+        (from + 0.3 * (b.long - from), from + 0.3 * (b.long - from) + 3.0, -0.3 * half, -0.3 * half + 3.0, 4.0),
+        (from + 0.3 * (b.long - from), from + 0.3 * (b.long - from) + 3.0, 0.3 * half - 3.0, 0.3 * half, 3.0),
+    ] {
+        let wall = m.back(x0, x1, y0, y1);
+        out.prism(middle(&wall), &wall, 0.0, m.y(high), stone, STONE);
+    }
+}
+
 /// Pietraforte, the golden-brown sandstone of Florence's palaces (the Palazzo Vecchio, the Bargello, the Pitti).
 fn pietraforte(s: &Stuffs) -> Rgb {
     mix_rgb(s.stone, rgb(0.7, 0.58, 0.42), 0.6)
@@ -220,6 +296,11 @@ fn front_stuff(face: &str, s: &Stuffs) -> (Rgb, f32) {
         "marble" => s.marble,
         "brick" => (rgb(0.7, 0.49, 0.37), BRICK),
         "plaster" => (rgb(0.86, 0.8, 0.68), PLASTER),
+        "white" => (rgb(0.9, 0.88, 0.82), STONE),
+        "striped" => (rgb(0.9, 0.88, 0.82), STRIPED),
+        "tuff" => (rgb(0.8, 0.7, 0.52), STONE),
+        "travertine" => (rgb(0.86, 0.83, 0.74), STONE),
+        "sandstone" => (rgb(0.8, 0.72, 0.58), STONE),
         _ => (rgb(0.6, 0.53, 0.43), STONE),
     }
 }
@@ -317,7 +398,45 @@ fn duomo(out: &mut Geometry, soil: &mut Geometry, m: &Mason, b: &Building, s: &S
 
 /// Giotto's bell tower (1334-59): a square shaft of striped marble, 85 metres, flat-topped under its cornice.
 fn campanile(out: &mut Geometry, m: &Mason, b: &Building, s: &Stuffs) {
-    let (marble, banded) = s.marble;
+    // (A brick shaft under its stone crown where it was so built: Siena's Torre del Mangia, crowned in travertine.)
+    let (marble, banded) = match b.face.as_str() {
+        "brick" => (rgb(0.7, 0.47, 0.36), BRICK),
+        "" => s.marble,
+        face => front_stuff(face, s),
+    };
+    if b.face == "brick" {
+        let at = m.at(0.0, 0.0);
+        let half = 0.5 * b.wide;
+        let crown = 0.14 * b.high;
+        let shaft = ngon(at, m.r(half * std::f32::consts::SQRT_2), 4, m.square());
+        out.walls(at, &shaft, 0.0, m.y(b.high - crown), marble, banded, (BAY, STOREY, 0.0), 0.7);
+        let travertine = rgb(0.88, 0.85, 0.77);
+        let flare = ngon(at, m.r((half + 1.5) * std::f32::consts::SQRT_2), 4, m.square());
+        out.walls(
+            at,
+            &flare,
+            m.y(b.high - crown),
+            m.y(b.high - 0.4 * crown),
+            travertine,
+            BATTLEMENT,
+            (MERLON, m.y(3.0), 0.0),
+            0.8,
+        );
+        out.top(at, &flare, m.y(b.high - 0.4 * crown), shade(travertine, 0.85), STONE);
+        let bell = ngon(at, m.r((half - 1.0) * std::f32::consts::SQRT_2), 4, m.square());
+        out.walls(
+            at,
+            &bell,
+            m.y(b.high - 0.4 * crown),
+            m.y(b.high),
+            travertine,
+            ARCADE,
+            (BAY, m.y(0.3 * crown), 0.0),
+            0.9,
+        );
+        out.spire(at, &bell, m.y(b.high), m.y(3.0), shade(travertine, 0.9), STONE);
+        return;
+    }
     let at = m.at(0.0, 0.0);
     let half = 0.5 * b.wide;
     let shaft = ngon(at, m.r(half * std::f32::consts::SQRT_2), 4, m.square());
@@ -532,7 +651,14 @@ fn innocenti(out: &mut Geometry, soil: &mut Geometry, m: &Mason, b: &Building, s
 /// where it had one in 1490 (Santo Spirito's of 1479-81), in red tile.
 fn church(out: &mut Geometry, soil: &mut Geometry, m: &Mason, b: &Building, s: &Stuffs, rng: &mut Rng) {
     let lombard = s.marble.1 == BRICK;
-    let (wall, stuff) = if lombard { (rgb(0.74, 0.52, 0.4), BRICK) } else { (rgb(0.84, 0.77, 0.63), STONE) };
+    // (Its walls of its town's stuff; of the stuff of its front where that was banded marble (Siena's Duomo) or
+    // brick.)
+    let (wall, stuff) = match b.face.as_str() {
+        "striped" => (rgb(0.88, 0.86, 0.8), STRIPED),
+        "brick" => (rgb(0.74, 0.52, 0.4), BRICK),
+        _ if lombard => (rgb(0.74, 0.52, 0.4), BRICK),
+        _ => (rgb(0.84, 0.77, 0.63), STONE),
+    };
     let wall = shade(wall, rng.range(0.95, 1.04));
     let foot = m.at(0.5 * b.long, 0.0);
     let half = 0.5 * b.wide;

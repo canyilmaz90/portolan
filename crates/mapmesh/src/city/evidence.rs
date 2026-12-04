@@ -5,12 +5,17 @@
 //! and each port's harbour as it was built (`data/map/harbours-1490.json`), each with its sources. A town the files
 //! do not list, or list as "none found yet", has none of them drawn.
 
-/// A great building of a seat: what it was, where it stood (lon, lat), its footprint in metres where known (along
-/// its axis, then across), and whether it was still building in 1490 (and a crane stood on it).
 use super::named::Building;
 use super::{LOMBARD, VENETIAN};
 
-#[derive(serde::Deserialize)]
+/// A great building of a seat: what it was, where it stood (lon, lat), its footprint in metres where known (along
+/// its axis, then across), and whether it was still building in 1490 (and a crane stood on it); what its sources say
+/// of it (`name`, `note`), read for what it was built of and whether it had its bell tower; and what a hand added
+/// from its sources: its front's facing (`face`: `white` marble, `striped` marble, `brick`, `tuff`, `travertine`,
+/// `sandstone`), its campanile's height (0 where it had one of unknown height), its walls' height, the piazza or
+/// sagrato before it (deep and wide, metres; a `shell` as Siena's Campo), and whether in 1490 it was only a building
+/// site (`site`: Pavia's new Duomo, begun 1488).
+#[derive(serde::Deserialize, Clone, Default)]
 #[serde(rename_all = "camelCase")]
 pub(super) struct Mark {
     pub kind: String,
@@ -20,74 +25,255 @@ pub(super) struct Mark {
     pub unfinished: bool,
     #[serde(default)]
     pub crane: bool,
+    #[serde(default)]
+    pub name: String,
+    #[serde(default)]
+    pub note: Option<String>,
+    pub face: Option<String>,
+    pub campanile: Option<f32>,
+    pub high: Option<f32>,
+    pub piazza: Option<[f32; 2]>,
+    #[serde(default)]
+    pub shell: bool,
+    #[serde(default)]
+    pub site: bool,
+}
+
+/// The first height in metres the text gives (`88 m`, `73 m campanile`), if any.
+fn metres_in(text: &str) -> Option<f32> {
+    let words: Vec<&str> = text.split(|c: char| c.is_whitespace() || c == '(' || c == ')' || c == ',').collect();
+    words.windows(2).find_map(|w| {
+        let n: f32 = w[0].trim_end_matches('m').parse().ok()?;
+        (w[0].ends_with('m') || w[1] == "m" || w[1].starts_with("m ") || w[1] == "metres")
+            .then_some(n)
+            .filter(|n| (8.0..=120.0).contains(n))
+    })
 }
 
 impl Mark {
-    /// The building as it is drawn (`named`), in metres: its footprint where the evidence gives it, else as its kind
-    /// was built (a friary's church some 70 metres by 25 with its cloister beside it, a parish church 35 by 15, a
-    /// communal palace 40 across its front and 25 deep, a tower 8 square), of the stuff of its town (`style`: the Po
-    /// plain's brick, elsewhere stone). Its cloister on the hand `right` says. None for a kind it does not know.
-    pub fn building(&self, style: u8, right: bool) -> Option<Building> {
+    /// What its sources say of it, in lower case.
+    fn told(&self) -> String {
+        format!("{} {}", self.name, self.note.as_deref().unwrap_or("")).to_lowercase()
+    }
+
+    /// What its front was faced with: as a hand gives it, else as its sources say (striped marble, a marble front,
+    /// brick, tuff, travertine, sandstone), else its town's stuff (the Po plain's and Venice's brick, elsewhere stone).
+    fn front(&self, style: u8) -> String {
+        if let Some(f) = &self.face {
+            return f.clone();
+        }
+        let t = self.told();
+        let has = |w: &[&str]| w.iter().any(|w| t.contains(w));
+        if has(&["striped", "stripes", "bichrom", "banded", "black-and-white", "black and white", "polychrome"]) {
+            "striped"
+        } else if has(&["marble facade", "marble façade", "marble loggia", "marble front", "marble jewel"]) {
+            "white"
+        } else if has(&["brick", "terracotta", "mattoni", "cotto"]) {
+            "brick"
+        } else if has(&["marble"]) {
+            "white"
+        } else if has(&["tuff", "tufa", "tufo"]) {
+            "tuff"
+        } else if has(&["travertin"]) {
+            "travertine"
+        } else if has(&["sandstone", "arenaria"]) {
+            "sandstone"
+        } else if matches!(style, LOMBARD | VENETIAN) {
+            "brick"
+        } else {
+            ""
+        }
+        .to_string()
+    }
+
+    /// Its campanile's height, where it had one: as a hand gives it, else where its sources name one (its height if
+    /// they give it).
+    fn bell_tower(&self, default: f32) -> Option<f32> {
+        let t = self.told();
+        let named = ["campanile", "campanili", "bell tower", "bell-tower", "belfry", "torre campanaria"]
+            .iter()
+            .find_map(|w| t.find(w).map(|at| (at, *w)));
+        let given = self.campanile.or(named.map(|(at, _)| {
+            // (A height told just before it: "73 m campanile".)
+            metres_in(&t[at.saturating_sub(10)..(at + 12).min(t.len())]).unwrap_or(0.0)
+        }))?;
+        Some(if given > 0.0 { given } else { default })
+    }
+
+    /// The building as it is drawn (`named`), in metres, as Florence's surveyed great buildings are drawn
+    /// (`towns-1490.json`'s `laid`): its footprint where the evidence gives it, else as its kind was built by the
+    /// measure of Florence's own (a cathedral some 85 metres by 30 with its aisles and transept, a friary's church 75
+    /// by 24 with its transept, its cloister beside it and its orto behind, a parish church 45 by 18, a communal
+    /// palace 45 across its front and 35 deep, battlemented, a tower 8 square); a small town's cathedral 50 by 20
+    /// (`small`). Its front of what it was faced with; its campanile where it had one; its piazza or sagrato before
+    /// it (a cathedral's and a communal palace's some 30 metres deep, a church's 14). Its cloister on the hand
+    /// `right` says, its bell tower on the other. None for a kind it does not know.
+    pub fn building(&self, style: u8, right: bool, small: bool) -> Option<Building> {
         let brick = matches!(style, LOMBARD | VENETIAN);
-        let face = if brick { "brick" } else { "" }.to_string();
-        let stuff = if brick { "" } else { "stone" }.to_string();
+        let face = self.front(style);
+        let stuff = if face == "brick" || (face.is_empty() && brick) { "" } else { "stone" }.to_string();
         let hand = if right { 1.0 } else { -1.0 };
         let cloister = |x0: f32, x1: f32, y0: f32, y1: f32| {
             let (a, b) = (hand * y0, hand * y1);
             [x0, x1, a.min(b), a.max(b)]
         };
         let sized = |long: f32, wide: f32| self.footprint.unwrap_or([long, wide]);
+        let piazza = |deep: f32, wide: f32| Some(self.piazza.unwrap_or([deep, wide]));
+        // Its bell tower beside it, on the hand away from its cloister: `at` metres back from its front.
+        let tower = |at: f32, wide: f32, default: f32| {
+            self.bell_tower(default).map(|high| {
+                let side = (high / 9.0).clamp(5.0, 10.0);
+                [at, -hand * (0.5 * wide + 0.5 * side + 1.0), side, high]
+            })
+        };
+        let high = |h: f32| self.high.unwrap_or(h);
         let b = match self.kind.as_str() {
+            "cathedral" if small => {
+                let [long, wide] = sized(50.0, 20.0);
+                Building {
+                    form: "church".into(),
+                    long,
+                    wide,
+                    high: high(18.0),
+                    aisles: true,
+                    tower: tower(0.15 * long, wide, 40.0),
+                    face,
+                    piazza: piazza(14.0, wide + 8.0),
+                    ..Default::default()
+                }
+            }
             "cathedral" => {
-                let [long, wide] = sized(80.0, 30.0);
-                Building { form: "church".into(), long, wide, aisles: true, face, ..Default::default() }
+                let [long, wide] = sized(85.0, 30.0);
+                Building {
+                    form: "church".into(),
+                    long,
+                    wide,
+                    high: high(26.0),
+                    aisles: true,
+                    transept: (!self.site).then_some([0.22 * long, 1.8 * wide]),
+                    tower: tower(0.15 * long, wide, 60.0),
+                    face,
+                    piazza: piazza(30.0, wide + 24.0),
+                    ..Default::default()
+                }
             }
             "church" => {
-                let [long, wide] = sized(35.0, 15.0);
-                Building { form: "church".into(), long, wide, face, ..Default::default() }
+                let [long, wide] = sized(45.0, 18.0);
+                Building {
+                    form: "church".into(),
+                    long,
+                    wide,
+                    high: high(18.0),
+                    tower: tower(0.8 * long, wide, 40.0),
+                    spire: true,
+                    face,
+                    piazza: piazza(14.0, wide + 6.0),
+                    ..Default::default()
+                }
             }
             "friary" => {
-                let [long, wide] = sized(70.0, 25.0);
-                let cloisters = vec![cloister(15.0, 50.0, 0.5 * wide, 0.5 * wide + 35.0)];
-                Building { form: "church".into(), long, wide, face, cloisters, ..Default::default() }
+                let [long, wide] = sized(75.0, 24.0);
+                Building {
+                    form: "church".into(),
+                    long,
+                    wide,
+                    high: high(24.0),
+                    transept: Some([16.0, 2.0 * wide]),
+                    tower: tower(0.8 * long, 2.0 * wide, 42.0),
+                    spire: true,
+                    face,
+                    cloisters: vec![cloister(14.0, 54.0, wide, wide + 40.0)],
+                    orto: Some(cloister(54.0, 92.0, wide, wide + 46.0)),
+                    piazza: piazza(18.0, wide + 10.0),
+                    ..Default::default()
+                }
             }
             "monastery" => {
-                let [long, wide] = sized(50.0, 20.0);
-                let cloisters = vec![cloister(10.0, 42.0, 0.5 * wide, 0.5 * wide + 32.0)];
-                Building { form: "church".into(), long, wide, face, cloisters, ..Default::default() }
+                let [long, wide] = sized(55.0, 22.0);
+                Building {
+                    form: "church".into(),
+                    long,
+                    wide,
+                    high: high(20.0),
+                    aisles: true,
+                    tower: tower(0.8 * long, wide, 40.0),
+                    face,
+                    cloisters: vec![cloister(8.0, 48.0, 0.5 * wide, 0.5 * wide + 40.0)],
+                    piazza: piazza(14.0, wide + 6.0),
+                    ..Default::default()
+                }
             }
-            // (Battlemented, as the communes' palaces were: the Bargello's form without its tower.)
+            // (Battlemented, as the communes' palaces were: the Bargello's form; its tower where its sources name
+            // one.)
             "palazzo-comunale" => {
-                let [wide, long] = sized(40.0, 25.0);
-                Building { form: "bargello".into(), long, wide, high: 20.0, ..Default::default() }
+                let [wide, long] = sized(45.0, 35.0);
+                let t = self.told();
+                let tall = ["tower", "torre"].iter().any(|w| t.contains(w));
+                Building {
+                    form: "bargello".into(),
+                    long,
+                    wide,
+                    high: high(24.0),
+                    tower: tall.then_some([4.0, 0.25 * wide, 8.0, metres_in(&t).unwrap_or(48.0)]),
+                    piazza: piazza(30.0, wide + 20.0),
+                    ..Default::default()
+                }
             }
             "signorial-palace" => {
-                let [wide, long] = sized(40.0, 30.0);
-                Building { form: "palazzo".into(), long, wide, high: 20.0, storeys: 3.0, ..Default::default() }
+                let [wide, long] = sized(48.0, 40.0);
+                Building {
+                    form: "palazzo".into(),
+                    long,
+                    wide,
+                    high: high(24.0),
+                    storeys: 3.0,
+                    piazza: piazza(8.0, wide),
+                    ..Default::default()
+                }
             }
             "loggia" => {
-                let [wide, long] = sized(20.0, 10.0);
-                Building { form: "loggia".into(), long, wide, high: 12.0, ..Default::default() }
+                let [wide, long] = sized(30.0, 14.0);
+                Building { form: "loggia".into(), long, wide, high: high(18.0), ..Default::default() }
             }
             "hospital" => {
-                let [wide, long] = sized(50.0, 45.0);
-                Building { form: "innocenti".into(), long, wide, ..Default::default() }
+                let [wide, long] = sized(66.0, 60.0);
+                Building { form: "innocenti".into(), long, wide, piazza: piazza(14.0, wide), ..Default::default() }
             }
             "baptistery" => {
-                let [long, wide] = sized(20.0, 20.0);
-                Building { form: "baptistery".into(), long, wide, high: 16.0, ..Default::default() }
+                let [long, wide] = sized(28.0, 28.0);
+                Building { form: "baptistery".into(), long, wide, high: high(24.0), ..Default::default() }
             }
-            "bell-tower" => {
-                Building { form: "campanile".into(), long: 9.0, wide: 9.0, high: 50.0, ..Default::default() }
-            }
-            "tower" => Building { form: "tower".into(), long: 8.0, wide: 8.0, high: 40.0, stuff, ..Default::default() },
+            "bell-tower" => Building {
+                form: "campanile".into(),
+                long: 11.0,
+                wide: 11.0,
+                high: self.high.or_else(|| metres_in(&self.told())).unwrap_or(70.0),
+                face,
+                ..Default::default()
+            },
+            "tower" => Building {
+                form: "tower".into(),
+                long: 8.0,
+                wide: 8.0,
+                high: self.high.or_else(|| metres_in(&self.told())).unwrap_or(45.0),
+                stuff,
+                ..Default::default()
+            },
             "castle" => {
-                let [long, wide] = sized(60.0, 50.0);
-                Building { form: "castle".into(), long, wide, high: 14.0, stuff, ..Default::default() }
+                let [long, wide] = sized(70.0, 60.0);
+                Building { form: "castle".into(), long, wide, high: high(16.0), stuff, ..Default::default() }
             }
             _ => return None,
         };
-        Some(Building { unfinished: self.unfinished, ..b })
+        let piazza = b.piazza.map(|p| if self.shell { p } else { [p[0], p[1].max(b.wide)] });
+        Some(Building {
+            unfinished: self.unfinished,
+            site: self.site,
+            crane: self.crane,
+            shell: self.shell,
+            piazza,
+            ..b
+        })
     }
 }
 
@@ -106,6 +292,8 @@ pub(super) struct Seat {
     pub buildings: Vec<Mark>,
     #[serde(default)]
     waterworks: Option<Vec<Water>>,
+    #[serde(default)]
+    pub noble_towers: Option<Towers>,
 }
 
 impl Seat {
@@ -124,6 +312,15 @@ pub(super) struct Placed {
 #[derive(serde::Deserialize)]
 pub(super) struct Towers {
     pub count: Option<usize>,
+    /// How many stood in 1490, where the sources tell it apart from the medieval peak (`count`).
+    pub count1490: Option<usize>,
+}
+
+impl Towers {
+    /// How many to draw: those of 1490 where known, else the count the evidence gives.
+    pub fn standing(&self) -> Option<usize> {
+        self.count1490.or(self.count)
+    }
 }
 
 #[derive(serde::Deserialize)]
@@ -237,15 +434,10 @@ pub(super) fn test_seat(at: [f32; 2], buildings: &[(&str, f32, f32)]) -> &'stati
         at,
         buildings: buildings
             .iter()
-            .map(|(kind, lon, lat)| Mark {
-                kind: (*kind).to_string(),
-                at: [*lon, *lat],
-                footprint: None,
-                unfinished: false,
-                crane: false,
-            })
+            .map(|(kind, lon, lat)| Mark { kind: (*kind).to_string(), at: [*lon, *lat], ..Default::default() })
             .collect(),
         waterworks: None,
+        noble_towers: None,
     }))
 }
 

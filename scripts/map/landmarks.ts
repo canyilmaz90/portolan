@@ -54,6 +54,17 @@ export interface LandmarkBuilding {
   footprint?: [number, number];
   unfinished?: boolean;
   crane?: boolean;
+  /** What its front was faced with, from its sources (read by crates/mapmesh's `evidence`). */
+  face?: "white" | "striped" | "brick" | "tuff" | "travertine" | "sandstone" | "plaster";
+  /** Its campanile's height in metres (0: it had one, of unknown height). */
+  campanile?: number;
+  /** Its walls' (or a tower's) height in metres. */
+  high?: number;
+  /** The piazza or sagrato before it, deep and wide in metres; `shell` as Siena's Campo. */
+  piazza?: [number, number];
+  shell?: boolean;
+  /** Only its building site in 1490 (Pavia's new Duomo, begun 1488). */
+  site?: boolean;
   source: string;
   licence: string;
   note?: string;
@@ -83,6 +94,8 @@ export interface SeatEntry {
   waterworks?: WaterworkEntry[];
   nobleTowers?: {
     count?: number;
+    /** How many stood in 1490, where the sources tell it apart from the medieval peak (`count`). */
+    count1490?: number;
     note: string;
     source: string;
     licence: string;
