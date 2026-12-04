@@ -15,6 +15,8 @@
       ],
       "pop": 43700,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         -9.38,
         39.36
@@ -48,6 +50,8 @@
       ],
       "pop": 53300,
       "slots": 6,
+      "walls": 3,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), São Jorge Castle and Cerca Fernandina: royal hilltop citadel and 1373-75 stone city walls",
       "port": [
         -9.14,
         38.72
@@ -93,6 +97,8 @@
       ],
       "pop": 68500,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -126,6 +132,8 @@
       ],
       "pop": 49600,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         -8.89,
         38.52

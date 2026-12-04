@@ -15,6 +15,8 @@
       ],
       "pop": 67900,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -44,6 +46,8 @@
       ],
       "pop": 71200,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -69,6 +73,8 @@
       ],
       "pop": 133600,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -102,6 +108,8 @@
       ],
       "pop": 71200,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",

@@ -15,6 +15,8 @@
       ],
       "pop": 170300,
       "slots": 7,
+      "walls": 1,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Chieti: medieval walled hilltop city with gates",
       "port": [
         14.71,
         42.11
@@ -52,6 +54,8 @@
       ],
       "pop": 40200,
       "slots": 4,
+      "walls": 2,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Mura dell'Aquila: monumental 13th-14th c. stone circuit (5.5 km, 86 towers; prior to Forte Spagnolo 1534)",
       "resources": [
         {
           "id": "livestock",
@@ -89,6 +93,8 @@
       ],
       "pop": 102900,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Sulmona (at county seat): medieval stone circuit and Porta Napoli (1359)",
       "resources": [
         {
           "id": "grain",
@@ -126,6 +132,8 @@
       ],
       "pop": 27100,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Pescara: Aragonese river-mouth fortified town (prior to 1550s bastion fortress)",
       "port": [
         14.21,
         42.46
@@ -147,6 +155,8 @@
       ],
       "pop": 156300,
       "slots": 7,
+      "walls": 1,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Teramo: medieval walled episcopal town",
       "port": [
         13.96,
         42.75

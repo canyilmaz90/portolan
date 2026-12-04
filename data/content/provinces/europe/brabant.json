@@ -15,6 +15,8 @@
       ],
       "pop": 47300,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",
@@ -36,6 +38,8 @@
       ],
       "pop": 28900,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -61,6 +65,8 @@
       ],
       "pop": 107400,
       "slots": 6,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Halle Gate (Q109937087, built 1381)",
       "resources": [
         {
           "id": "grain",
@@ -86,6 +92,8 @@
       ],
       "pop": 20200,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Woenselse Poort (Q112061715, built 1400)",
       "resources": [
         {
           "id": "flax",
@@ -111,6 +119,8 @@
       ],
       "pop": 86800,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -136,6 +146,8 @@
       ],
       "pop": 44400,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -157,6 +169,8 @@
       ],
       "pop": 41700,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -186,6 +200,8 @@
       ],
       "pop": 26700,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",

@@ -15,6 +15,8 @@
       ],
       "pop": 29900,
       "slots": 6,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Elbasan Castle: rectangular stone-walled garrison city built by Mehmed II in 1466",
       "resources": [
         {
           "id": "grain",
@@ -44,6 +46,8 @@
       ],
       "pop": 46200,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -101,6 +105,8 @@
       ],
       "pop": 29200,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

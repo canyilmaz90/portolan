@@ -186,7 +186,7 @@ pub struct Boost {
 
 /// Counties of `pop` people or more that lead their nation or province (if `capital` says), and, for a producer,
 /// whose resource is at least `richness`, take such buildings by `rank`, lowest first and one per rank, until half
-/// their slots are built. Walls go by `pop` or `capital`, either, and take the strongest that fits.
+/// their slots are built. Walls come from each county's `walls` level instead.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct StartRule {
     pub rank: u32,
@@ -325,6 +325,8 @@ pub struct County {
     pub pop: u32,
     /// Building capacity in 1490.
     pub slots: u32,
+    /// Historical walls of its seat in 1490, 0 to 3.
+    pub walls: u32,
     /// Each resource with its richness, 1 to 5, the richest first.
     pub resources: Vec<(ResourceId, u32)>,
     pub landmarks: Vec<LandmarkId>,

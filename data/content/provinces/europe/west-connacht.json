@@ -15,6 +15,8 @@
       ],
       "pop": 49400,
       "slots": 10,
+      "walls": 1,
+      "wallsSource": "Wikipedia (CC BY-SA 4.0): Galway (\"walled city\")",
       "port": [
         -9.055,
         53.27
@@ -56,6 +58,8 @@
       ],
       "pop": 42800,
       "slots": 9,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         -9.16,
         54.12

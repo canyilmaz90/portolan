@@ -15,6 +15,8 @@
       ],
       "pop": 93600,
       "slots": 4,
+      "walls": 2,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Mura di Bologna: third brick circuit (Circla, 1327-90, 7.6 km, 12 gates); Rocca di Galliera razed in 1443",
       "resources": [
         {
           "id": "grain",
@@ -36,6 +38,8 @@
       ],
       "pop": 24800,
       "slots": 3,
+      "walls": 2,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Imola: Riario-Sforza brick walls and Rocca Sforzesca (rebuilt 1472-80)",
       "resources": [
         {
           "id": "grain",

@@ -15,6 +15,8 @@
       ],
       "pop": 53400,
       "slots": 5,
+      "walls": 2,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Mura di Como: Barbarossa-era stone walls (1192) with Porta Torre and towers",
       "resources": [
         {
           "id": "fish",
@@ -44,6 +46,8 @@
       ],
       "pop": 18600,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Lecco: Azzone Visconti's fortified bridgehead and walled borgo (1336-38)",
       "resources": [
         {
           "id": "iron",
@@ -65,6 +69,8 @@
       ],
       "pop": 31000,
       "slots": 4,
+      "walls": 2,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Mura di Lodi: Barbarossa's new city (1158) with brick walls and Visconti castle (1370)",
       "resources": [
         {
           "id": "grain",
@@ -86,6 +92,8 @@
       ],
       "pop": 315800,
       "slots": 8,
+      "walls": 3,
+      "wallsSource": "towns-1490.json (P-58): medieval city walls and Castello di Porta Giovia (Visconti 1360, rebuilt by Francesco Sforza from 1450)",
       "resources": [
         {
           "id": "grain",
@@ -119,6 +127,8 @@
       ],
       "pop": 24800,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Sondrio: town walls demolished by Milan in 1335; unwalled Alpine valley town in 1490",
       "resources": [
         {
           "id": "wine",
@@ -144,6 +154,8 @@
       ],
       "pop": 18600,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Varese: medieval walled borgo with fortified gates",
       "resources": [
         {
           "id": "timber",

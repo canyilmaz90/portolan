@@ -15,6 +15,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -27,6 +29,8 @@
       ],
       "pop": 221200,
       "slots": 10,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "maize",
@@ -72,6 +76,8 @@
       ],
       "pop": 23700,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "gems",
@@ -89,6 +95,8 @@
       ],
       "pop": 134300,
       "slots": 8,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "petroleum",
@@ -130,6 +138,8 @@
       ],
       "pop": 205500,
       "slots": 9,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "petroleum",

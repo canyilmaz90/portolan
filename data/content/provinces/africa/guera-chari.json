@@ -15,6 +15,8 @@
       ],
       "pop": 92800,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -40,6 +42,8 @@
       ],
       "pop": 134000,
       "slots": 8,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",

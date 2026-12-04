@@ -332,9 +332,10 @@ void fragment() {
 			color = dress_land(map_xz, color, sun_at, footprint);
 		}
 	}
-	// On the land only; but Venice's islands stand in its lagoon.
+	// On the land only; but Venice's islands stand in its lagoon, and a port's ground where its own coast of 1490 made
+	// land of the map's water (crates/mapmesh's Coast: CUSTOM0.x 3, Genoa's Molo and Carignano).
 	float shore = coast_dist(map_xz, map_size, footprint);
-	if (style != 6) {
+	if (style != 6 && mark.x < 2.5) {
 		alpha *= smoothstep(-0.5, 0.5, shore / max(fwidth(shore), 1e-4));
 	}
 	ALBEDO = flat_map ? color : land_haze(color, VERTEX, CAMERA_POSITION_WORLD.y);

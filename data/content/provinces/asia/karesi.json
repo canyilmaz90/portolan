@@ -15,6 +15,8 @@
       ],
       "pop": 37900,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -40,6 +42,8 @@
       ],
       "pop": 22100,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Pergamon (Bergama): Byzantine-Karasid-Ottoman hilltop fortification walls",
       "resources": [
         {
           "id": "grain",
@@ -73,6 +77,8 @@
       ],
       "pop": 6000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -94,6 +100,8 @@
       ],
       "pop": 18900,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         27.02,
         39.6
@@ -119,6 +127,8 @@
       ],
       "pop": 31500,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         27.97,
         40.35

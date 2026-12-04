@@ -15,6 +15,8 @@
       ],
       "pop": 322700,
       "slots": 9,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -68,6 +70,8 @@
       ],
       "pop": 110900,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -89,6 +93,8 @@
       ],
       "pop": 443700,
       "slots": 9,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -148,6 +154,8 @@
       ],
       "pop": 373200,
       "slots": 9,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "tin",
@@ -197,6 +205,8 @@
       ],
       "pop": 363100,
       "slots": 8,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -252,6 +262,8 @@
       ],
       "pop": 237900,
       "slots": 9,
+      "walls": 0,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Old Town of Lijiang: Naxi Mu tusi capital, famously unwalled throughout the Ming dynasty",
       "resources": [
         {
           "id": "horses",
@@ -307,6 +319,8 @@
       ],
       "pop": 80700,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "tea",
@@ -328,6 +342,8 @@
       ],
       "pop": 94800,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Pu'er: highland Yunnan tusi district without a Ming walled county seat in 1490",
       "resources": [
         {
           "id": "tea",
@@ -353,6 +369,8 @@
       ],
       "pop": 191600,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "copper",
@@ -382,6 +400,8 @@
       ],
       "pop": 70600,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -403,6 +423,8 @@
       ],
       "pop": 80800,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Xishuangbanna (Cheli): Tai Lü tusi kingdom in tropical southern Yunnan without a Ming brick city wall",
       "resources": [
         {
           "id": "tea",
@@ -432,6 +454,8 @@
       ],
       "pop": 292300,
       "slots": 8,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "copper",

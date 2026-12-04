@@ -288,6 +288,9 @@ fn check(c: &Parsed, problems: &mut Vec<String>) {
         if b.fort > 3 || (b.fort > 0 && (b.scope != Scope::County || b.produces.is_some() || b.boosts.is_some())) {
             problems.push(format!("building \"{id}\": walls are 1 to 3 levels, a county's, and do nothing else"));
         }
+        if b.fort > 0 && b.start.is_some() {
+            problems.push(format!("building \"{id}\": walls come from each county's walls field, not a start rule"));
+        }
         if let Some(needs) = &b.needs
             && (needs == id || !c.buildings.iter().any(|x| &x.id == needs))
         {
@@ -334,6 +337,12 @@ fn check(c: &Parsed, problems: &mut Vec<String>) {
             }
             if county.pop == 0 {
                 problems.push(format!("county \"{id}\" has no people"));
+            }
+            if county.walls > 3 {
+                problems.push(format!("county \"{id}\" has walls {}; walls are 0 to 3", county.walls));
+            }
+            if county.walls_source.trim().is_empty() {
+                problems.push(format!("county \"{id}\" has no wallsSource"));
             }
             let mut seen = BTreeSet::new();
             for r in &county.resources {
@@ -899,6 +908,7 @@ fn build(c: &Parsed) -> sim::Content {
                     port: x.port.map(at),
                     pop: x.pop,
                     slots: x.slots,
+                    walls: x.walls,
                     resources: x.resources.iter().map(|r| (resource(&r.id), r.richness)).collect(),
                     landmarks: x.landmarks.iter().map(|l| LandmarkId::new(landmark_ix[&l.id])).collect(),
                     people: x.people.clone(),
@@ -1034,15 +1044,17 @@ mod tests {
                 file(
                     r#"{"id": "brem", "name": "Brem", "holder": "brem", "capital": "brem-b", "counties": [
                         {"id": "brem-b", "name": "B", "terrain": "hills", "seat": [1.5, 2.25], "pop": 20, "slots": 2,
-                            "port": [1, 2], "resources": [{"id": "grain", "richness": 3}]},
-                        {"id": "brem-a", "name": "A", "terrain": "plains", "seat": [1, 2], "pop": 10, "slots": 2}]}"#,
+                            "walls": 2, "wallsSource": "test", "port": [1, 2], "resources": [{"id": "grain", "richness": 3}]},
+                        {"id": "brem-a", "name": "A", "terrain": "plains", "seat": [1, 2], "pop": 10, "slots": 2,
+                            "walls": 0, "wallsSource": "test"}]}"#,
                 ),
             ),
             (
                 "provinces/x/alba.json".into(),
                 file(
                     r#"{"id": "alba", "name": "Alba", "holder": "alba", "capital": "alba-a", "counties": [
-                        {"id": "alba-a", "name": "A", "terrain": "plains", "seat": [-1, -2], "pop": 10, "slots": 2}]}"#,
+                        {"id": "alba-a", "name": "A", "terrain": "plains", "seat": [-1, -2], "pop": 10, "slots": 2,
+                            "walls": 1, "wallsSource": "test"}]}"#,
                 ),
             ),
         ])
@@ -1111,6 +1123,17 @@ mod tests {
                 "links.json: [brem-a, alba-a] is out of order or repeated",
                 "links.json: unknown county \"zz\"; run npm run map:export",
             ]
+        );
+
+        let mut files = tiny();
+        let alba = String::from_utf8(files["provinces/x/alba.json"].clone()).unwrap();
+        files.insert(
+            "provinces/x/alba.json".into(),
+            alba.replace(r#""walls": 1, "wallsSource": "test""#, r#""walls": 4, "wallsSource": "   ""#).into_bytes(),
+        );
+        assert_eq!(
+            problems(&files),
+            ["county \"alba-a\" has walls 4; walls are 0 to 3", "county \"alba-a\" has no wallsSource",]
         );
     }
 

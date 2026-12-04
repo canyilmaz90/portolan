@@ -15,6 +15,8 @@
       ],
       "pop": 176000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Pudukkottai: rural dryland Tamil district in 1490 (planned town founded only in the 17th-18th centuries)",
       "resources": [
         {
           "id": "grain",
@@ -36,6 +38,8 @@
       ],
       "pop": 1760000,
       "slots": 10,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         79.84,
         10.77
@@ -85,6 +89,8 @@
       ],
       "pop": 352000,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",

@@ -15,6 +15,8 @@
       ],
       "pop": 195000,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "amber",
@@ -40,6 +42,8 @@
       ],
       "pop": 234000,
       "slots": 8,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "maize",
@@ -85,6 +89,8 @@
       ],
       "pop": 45900,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "cocoa",
@@ -106,6 +112,8 @@
       ],
       "pop": 80300,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -143,6 +151,8 @@
       ],
       "pop": 222600,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "cocoa",

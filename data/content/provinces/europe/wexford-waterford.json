@@ -15,6 +15,8 @@
       ],
       "pop": 53000,
       "slots": 9,
+      "walls": 2,
+      "wallsSource": "Wikipedia (CC BY-SA 4.0): Waterford (\"defensive walls\")",
       "port": [
         -7.625,
         52.09
@@ -64,6 +66,8 @@
       ],
       "pop": 24300,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         -6.46,
         52.33

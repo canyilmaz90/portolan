@@ -15,6 +15,8 @@
       ],
       "pop": 15000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         4.63,
         52.62
@@ -40,6 +42,8 @@
       ],
       "pop": 6400,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Waag, Amsterdam (Q2466999)",
       "resources": [
         {
           "id": "fish",
@@ -61,6 +65,8 @@
       ],
       "pop": 18800,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",
@@ -82,6 +88,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -94,6 +102,8 @@
       ],
       "pop": 18800,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Amsterdamse Poort (Q2689330, built 1355)",
       "resources": [
         {
           "id": "livestock",
@@ -115,6 +125,8 @@
       ],
       "pop": 33000,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         4.4,
         52.2
@@ -144,6 +156,8 @@
       ],
       "pop": 69400,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         3.61,
         51.5

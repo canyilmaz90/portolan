@@ -15,6 +15,8 @@
       ],
       "pop": 30300,
       "slots": 4,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Antalya: Roman-Byzantine-Seljuk double stone city walls and harbour fortifications maintained under Ottoman rule",
       "port": [
         30.7,
         36.89
@@ -62,6 +64,8 @@
       ],
       "pop": 12000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fruit",
@@ -83,6 +87,8 @@
       ],
       "pop": 14200,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         30.15,
         36.3
@@ -124,6 +130,8 @@
       ],
       "pop": 8200,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",

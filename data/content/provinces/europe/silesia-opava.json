@@ -15,6 +15,8 @@
       ],
       "pop": 135300,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -40,6 +42,8 @@
       ],
       "pop": 97700,
       "slots": 4,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): City walls of Ostrava (Q21490603, built 1400)",
       "resources": [
         {
           "id": "coal",

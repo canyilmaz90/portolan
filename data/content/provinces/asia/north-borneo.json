@@ -15,6 +15,8 @@
       ],
       "pop": 17800,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         117.58,
         3.31
@@ -48,6 +50,8 @@
       ],
       "pop": 32300,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         116.09,
         5.965
@@ -89,6 +93,8 @@
       ],
       "pop": 17800,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         118.11,
         5.845
@@ -126,6 +132,8 @@
       ],
       "pop": 20400,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         117.9,
         4.255

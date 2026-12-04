@@ -15,6 +15,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -27,6 +29,8 @@
       ],
       "pop": 218200,
       "slots": 10,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",
@@ -72,6 +76,8 @@
       ],
       "pop": 14200,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "maize",
@@ -113,6 +119,8 @@
       ],
       "pop": 25200,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",
@@ -138,6 +146,8 @@
       ],
       "pop": 94900,
       "slots": 9,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "tin",
@@ -175,6 +185,8 @@
       ],
       "pop": 213400,
       "slots": 12,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "petroleum",
