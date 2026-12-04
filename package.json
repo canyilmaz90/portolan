@@ -16,6 +16,7 @@
     "map:build": "node scripts/map/build.ts",
     "map:check": "node scripts/map/check.ts",
     "map:export": "node --max-old-space-size=8192 scripts/map/export.ts",
+    "map:landmarks": "node scripts/map/landmarks.ts",
     "terrain:download": "node scripts/map/download.ts scripts/terrain/sources.json data/raw/terrain",
     "models:download": "node scripts/map/download.ts scripts/models/sources.json data/raw/models",
     "models:build": "godot --headless --path godot --script tools/build_houses.gd",
