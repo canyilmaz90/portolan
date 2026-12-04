@@ -1665,7 +1665,8 @@ impl TownWork {
             links.retain(|l| {
                 l.other.as_ref().is_none_or(|n| n.is_seat) || {
                     let own = inside(l);
-                    !to_seat.iter().any(|line| line.len() > 1 && own.iter().all(|p| off_line(*p, line) < 0.12))
+                    own.is_empty()
+                        || !to_seat.iter().any(|line| line.len() > 1 && own.iter().all(|p| off_line(*p, line) < 0.12))
                 }
             });
         }

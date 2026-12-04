@@ -138,7 +138,7 @@ pub struct Site {
     /// (golden stone, striped marble), `ROMAN` (brick and tufa), `SOUTHERN` (pale tuff and limestone).
     pub style: u8,
     /// Landmarks of its own: `FLORENCE`'s dome, `PISA`'s leaning tower, `ROME`'s ancient walls about its fields and
-    /// ruins, `NAPLES`' castle on its harbor; `VENICE` is a city on its lagoon (`venice`); 0 for none.
+    /// ruins; `VENICE` is a city on its lagoon (`venice`); 0 for none.
     pub special: u8,
     /// A port's haven as history knew it (`HAVENS`: 1 an inlet closed by its chain, 2 a bay behind one mole, 3 two
     /// moles round a basin, 4 a river's mouth between piers, 5 an open beach); 0 to read it from its coast.
@@ -159,9 +159,7 @@ pub const SOUTHERN: u8 = 5;
 pub const FLORENCE: u8 = 1;
 pub const PISA: u8 = 2;
 pub const ROME: u8 = 3;
-// (Sent by settlements.gd; Naples is laid from its survey, P-60.)
-#[allow(dead_code)]
-pub const NAPLES: u8 = 4;
+// (4 was Naples' castle on its harbour: Naples is laid from its survey, P-60.)
 pub const VENICE: u8 = 5;
 /// Venice's own style: its plaster over brick, Istrian stone, brick campanili; its ground laid on the water.
 pub const VENETIAN: u8 = 6;
@@ -3347,8 +3345,6 @@ struct Block {
     t1: f32,
 }
 
-impl Block {}
-
 const PLASTERS: [(f32, f32, f32); 9] = [
     (0.87, 0.81, 0.67),
     (0.83, 0.68, 0.42),
@@ -5114,16 +5110,6 @@ fn farmstead(
         let size = trees.range(0.7, 0.95) * if s < 1.0 { TREE_FINE } else { 1.0 };
         out.tree(tree_at, size, trees.pick(&[TREE_WALNUT, TREE_OAK, TREE_CYPRESS]), trees.unit());
     }
-}
-
-/// Whether a town of `pop` at `at` (map pixels), in `county`, stands by the water with room enough along its own
-/// shore, so that `city` builds it.
-pub fn by_water(ground: &Ground, at: [f32; 2], pop: f32, county: u16) -> bool {
-    let half = town_half(pop);
-    Frame::new(ground, at, 2.0 * half + 2.6).is_some_and(|frame| {
-        let (west, east) = frame.room(ground, county, half);
-        (east - west - 1.0) / 2.0 >= 0.9
-    })
 }
 
 /// Whether the water off `p` is the open sea (it lies far from any shore within some way), not a lake.

@@ -22,7 +22,7 @@ if [ -n "${VERBOSE:-}" ]; then
 fi
 if grep -E "SCRIPT ERROR|^ERROR" <<<"$log"; then exit 1; fi
 if [ -n "${MEASURE:-}" ]; then
-  grep -E "^(MEASURE|BENCH|TOWN)" <<<"$log" || true
+  grep -E "^(MEASURE|BENCH|TOWN|MEMORY|STANDING)" <<<"$log" || true
 else
   ls "$dir"
 fi

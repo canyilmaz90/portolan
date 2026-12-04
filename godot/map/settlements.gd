@@ -52,7 +52,7 @@ const SOUTHERN := 5
 const VENETIAN := 6
 ## Towns with landmarks of their own (crates/mapmesh's city): Florence's dome, Pisa's leaning tower, Rome's ancient
 ## walls about its fields and ruins, Naples' castle on its harbor.
-const SPECIAL := {"Florence": 1, "Pisa": 2, "Rome": 3, "Naples": 4, "Venice": 5}
+const SPECIAL := {"Florence": 1, "Pisa": 2, "Rome": 3, "Venice": 5}
 ## The great ports' havens as they were in 1490 (crates/mapmesh's `Haven`; the user, 20 November: "you build all the
 ## breakwaters same. In real world they differ based on the coast they are built near"); the rest are read from
 ## their coasts. 1: a deep inlet closed by its chain (Palermo's Cala, Messina's sickle of San Raineri, the natural

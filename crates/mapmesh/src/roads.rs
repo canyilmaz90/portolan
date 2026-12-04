@@ -1566,17 +1566,23 @@ fn drawn_net(net: &Net, built: &[bool], circles: Vec<f32>) -> Network {
             (node, next.iter().filter(own).copied().collect::<Vec<Node>>())
         })
         .collect();
-    for (&node, next) in seat_next.iter().chain(small_next.iter()) {
+    let way = |node: Node, x: Node| unit(sub(net.place(x), net.place(node)));
+    for (small, (&node, next)) in seat_next.iter().map(|x| (false, x)).chain(small_next.iter().map(|x| (true, x))) {
         if matches!(node, Node::Seat(_)) || next.len() < 2 {
             continue;
         }
-        if next.len() == 2 {
+        // (Two of the small towns' ways that leave a junction the same way are no road going on through it: strung
+        // together they would turn back on themselves, a hairpin in the fields.)
+        if next.len() == 2 && !(small && -dot(way(node, next[0]), way(node, next[1])) < -0.3) {
             through.insert((node, next[0]), next[1]);
             through.insert((node, next[1]), next[0]);
             continue;
         }
+        if next.len() == 2 {
+            continue;
+        }
         let rank = |x: Node| net.links[&link(node, x)];
-        let way = |x: Node| unit(sub(net.place(x), net.place(node)));
+        let way = |x: Node| way(node, x);
         let mut pairs: Vec<(u8, f32, usize, usize)> = Vec::new();
         for i in 0..next.len() {
             for j in i + 1..next.len() {
@@ -1789,9 +1795,56 @@ fn drawn_net(net: &Net, built: &[bool], circles: Vec<f32>) -> Network {
     for (curve, &rank) in curves.iter().zip(&ranks) {
         let mut piece: Vec<P2> = Vec::new();
         let mut within: Option<(usize, Vec<P2>)> = None;
-        for p in curve {
-            let host =
-                net.around(*p, widest).into_iter().find(|&k| built[k] && length(sub(*p, net.at[k])) < net.circle[k]);
+        // Where the curve is within a town's circle; a run of it that only grazes the circle's rim (its course eased
+        // a little over it, the town not one of its ends) stays the net's to draw, or the road would stop short on
+        // both sides of the rim, its ends in the fields.
+        let inside: Vec<Option<usize>> = curve
+            .iter()
+            .map(|p| {
+                net.around(*p, widest).into_iter().find(|&k| built[k] && length(sub(*p, net.at[k])) < net.circle[k])
+            })
+            .collect();
+        let mut hosts: Vec<Option<usize>> = inside.clone();
+        let mut i = 0;
+        while i < curve.len() {
+            let Some(k) = inside[i] else {
+                i += 1;
+                continue;
+            };
+            let mut j = i;
+            while j + 1 < curve.len() && inside[j + 1] == Some(k) {
+                j += 1;
+            }
+            let ends_here = i == 0 || j == curve.len() - 1;
+            let deepest = (i..=j).map(|x| length(sub(curve[x], net.at[k]))).fold(f32::MAX, f32::min);
+            if !ends_here && deepest > 0.8 * net.circle[k] {
+                hosts[i..=j].iter_mut().for_each(|h| *h = None);
+            }
+            i = j + 1;
+        }
+        // (And one that steps out over the rim and back into the same town is the town's all along: left to the net,
+        // that bit would lie alone in the fields once the town is built.)
+        let mut i = 0;
+        while i < curve.len() {
+            if hosts[i].is_some() {
+                i += 1;
+                continue;
+            }
+            let mut j = i;
+            while j + 1 < curve.len() && hosts[j + 1].is_none() {
+                j += 1;
+            }
+            if i > 0
+                && j + 1 < curve.len()
+                && let (Some(a), Some(b)) = (hosts[i - 1], hosts[j + 1])
+                && a == b
+                && (i..=j).all(|x| length(sub(curve[x], net.at[a])) < 1.6 * net.circle[a])
+            {
+                hosts[i..=j].iter_mut().for_each(|h| *h = Some(a));
+            }
+            i = j + 1;
+        }
+        for (p, &host) in curve.iter().zip(&hosts) {
             match host {
                 Some(k) => {
                     if within.as_ref().is_some_and(|(at, _)| *at != k)
@@ -2449,10 +2502,11 @@ mod tests {
                 }
             }
         }
-        // Drawn outside the towns' circles only.
+        // Drawn outside the towns' circles only (but where a road passing by grazes a circle's rim: it stays drawn,
+        // or it would stop short on both sides of the rim).
         for stretch in &net.drawn {
             for p in &stretch.points {
-                assert!(seats.iter().zip(&circle).all(|(s, c)| length(sub(*p, s.at)) >= *c - 1e-3));
+                assert!(seats.iter().zip(&circle).all(|(s, c)| length(sub(*p, s.at)) >= 0.8 * *c - 1e-3));
             }
         }
         let again = network(&ground, &seats, &[true; 4], &[true; 4], 0.37);

@@ -775,6 +775,35 @@ fn plan<'p, 'a>(c: &'p Country<'a>, ways: &[Way]) -> Plan<'p, 'a> {
             };
         }
     }
+    // Only the land the town stands on is its to farm: what lies across the sea or a lagoon from it (a sand spit
+    // across from Torcello) is not, however near.
+    {
+        let mut reached = vec![false; land.data.len()];
+        let mut open_list: Vec<usize> = (0..land.data.len()).filter(|k| built[*k]).collect();
+        open_list.extend(land.index(c.heart));
+        for &k in &open_list {
+            reached[k] = true;
+        }
+        while let Some(k) = open_list.pop() {
+            let (i, j) = (k % n, k / n);
+            for (di, dj) in [(-1i32, 0i32), (1, 0), (0, -1), (0, 1)] {
+                let (x, y) = (i as i32 + di, j as i32 + dj);
+                if x < 0 || y < 0 || x as usize >= n || y as usize >= m {
+                    continue;
+                }
+                let q = y as usize * n + x as usize;
+                if !reached[q] && land.data[q] != WATER {
+                    reached[q] = true;
+                    open_list.push(q);
+                }
+            }
+        }
+        for (cell, r) in land.data.iter_mut().zip(&reached) {
+            if !r && *cell == OPEN {
+                *cell = CLOSED;
+            }
+        }
+    }
     // The rivers' water and banks, from their courses as drawn (finer than `Wet`'s grid), plus local streams.
     let courses = courses(ground, low, high);
     // Where a river or stream runs near (its water meadows), on the coarse grid.

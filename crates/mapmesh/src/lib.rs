@@ -24,7 +24,7 @@ mod water;
 pub use build::{Mesh, Shore, Tile, borders, build, shores, smooth_borders};
 pub use city::{
     City, Geometry as CityGeometry, Ground as CityGround, LOMBARD, Link as CityLink, Neighbor as CityNeighbor,
-    Site as CitySite, Stretch as RoadStretch, Tree as CityTree, VENETIAN, VENICE, Wet, by_water, city, houses_built,
+    Site as CitySite, Stretch as RoadStretch, Tree as CityTree, VENETIAN, VENICE, Wet, city, houses_built,
     small_walled, venice_mainland,
 };
 pub use coast::coast_detail;

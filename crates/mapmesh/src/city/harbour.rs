@@ -72,6 +72,9 @@ struct Light {
 #[serde(rename_all = "camelCase")]
 struct Islet {
     outline: Vec<[f32; 2]>,
+    /// Where the castle it bears stands (its front), about which both are drawn at the great buildings' measure.
+    #[serde(default)]
+    anchor: Option<[f32; 2]>,
     /// Its rock's height over the water, metres.
     high: f32,
     /// The causeway to it, from the shore.
@@ -186,22 +189,29 @@ fn quay(out: &mut Geometry, ground: &Ground, line: &[P2], wide: f32, high: f32, 
     }
 }
 
+/// The point on the water's edge as drawn nearest `p`.
+fn on_shore(ground: &Ground, p: P2) -> P2 {
+    let mut q = p;
+    for _ in 0..30 {
+        let d = ground.shore(q);
+        if d.abs() < 0.004 {
+            break;
+        }
+        let g = ground.inland(q);
+        q = sub(q, mul(g, (d / dot(g, g).max(0.05)).clamp(-0.1, 0.1)));
+    }
+    q
+}
+
+/// The way out to sea from the water's edge at `p`, as the drawn shore turns there.
+fn seaward(ground: &Ground, p: P2) -> P2 {
+    unit(mul(ground.inland(p), -1.0))
+}
+
 /// The drawn shore from `a` to `b` (the points on the water's edge nearest them, and between them along it).
 fn along_shore(ground: &Ground, a: P2, b: P2) -> Vec<P2> {
-    let edge = |p: P2| {
-        let mut q = p;
-        for _ in 0..30 {
-            let d = ground.shore(q);
-            if d.abs() < 0.004 {
-                break;
-            }
-            let g = ground.inland(q);
-            q = sub(q, mul(g, (d / dot(g, g).max(0.05)).clamp(-0.1, 0.1)));
-        }
-        q
-    };
     let n = (length(sub(b, a)) / 0.05).ceil().max(1.0) as usize;
-    (0..=n).map(|k| edge(lerp(a, b, k as f32 / n as f32))).collect()
+    (0..=n).map(|k| on_shore(ground, lerp(a, b, k as f32 / n as f32))).collect()
 }
 
 /// A surveyed harbour (`Works`), laid as its town is (`survey`); `grand` the town's great buildings' measure (a
@@ -213,7 +223,7 @@ pub(super) fn laid(out: &mut Geometry, ground: &Ground, survey: &Survey, works: 
     let harbour_middle = {
         let all: Vec<P2> = works.anchorage.iter().map(|p| survey.place(*p)).collect();
         if all.is_empty() {
-            works.moles.first().map_or([0.0, 0.0], |m| survey.place(m.line[m.line.len() - 1]))
+            works.moles.iter().find_map(|m| m.line.last()).map_or([0.0, 0.0], |p| survey.place(*p))
         } else {
             middle(&all)
         }
@@ -244,11 +254,26 @@ pub(super) fn laid(out: &mut Geometry, ground: &Ground, survey: &Survey, works: 
         if outline.len() < 3 {
             continue;
         }
+        // The rock at the measure of the castle it bears (its great buildings' `grand`, 1.6, about the castle's own
+        // place), so the castle stands on it as it did, not over the sea.
+        let about = islet.anchor.map_or_else(|| middle(&outline), |a| survey.place(a));
+        let outline: Vec<P2> = outline.iter().map(|p| add(about, mul(sub(*p, about), 1.6))).collect();
         let c = middle(&outline);
         out.prism(c, &outline, -0.02, islet.high * up, rgb(0.37, 0.34, 0.29), STONE);
-        let causeway: Vec<P2> = islet.causeway.iter().map(|p| survey.place(*p)).collect();
-        if causeway.len() >= 2 {
-            mole(out, &causeway, 9.0 * per_m, 2.5 * up, c, s.pale);
+        // Its causeway from the rock to the shore it leads to (Santa Lucia, under Pizzofalcone), however far the
+        // shore is drawn.
+        if let Some(land) = islet.causeway.first().map(|p| survey.place(*p)) {
+            let way = unit(sub(land, c));
+            let mut from = c;
+            while within(&outline, from) && length(sub(from, c)) < 2.0 {
+                from = add(from, mul(way, 0.01));
+            }
+            let mut to = from;
+            while ground.shore(to) < 0.03 && length(sub(to, from)) < 1.5 {
+                to = add(to, mul(way, 0.01));
+            }
+            let to = add(to, mul(way, 0.02));
+            mole(out, &[sub(from, mul(way, 0.03)), lerp(from, to, 0.5), to], 9.0 * per_m, 2.5 * up, c, s.pale);
         }
     }
     if works.quay.len() >= 2 {
@@ -269,8 +294,10 @@ pub(super) fn laid(out: &mut Geometry, ground: &Ground, survey: &Survey, works: 
         let way = unit(sub(end, root));
         crane_at(out, add(lerp(root, end, 0.15), mul(turn(way), 0.03)), way);
         goods(out, lerp(root, end, 0.6), 2.0 * up, rng);
+        // (Alongside, clear of the pier: its half width, a galley's half beam and a little water between.)
+        let off = 6.0 * per_m + 0.045;
         for hand in [-1.0, 1.0] {
-            let at = add(lerp(root, end, 0.6), mul(turn(way), hand * 0.05));
+            let at = add(lerp(root, end, 0.6), mul(turn(way), hand * off));
             if rng.chance(0.75) && in_water(ground, at) {
                 ship(out, at, mul(way, rng.pick(&[-1.0, 1.0])), 1, false, rng);
             }
@@ -280,15 +307,34 @@ pub(super) fn laid(out: &mut Geometry, ground: &Ground, survey: &Survey, works: 
         let line: Vec<P2> = works.arsenal.iter().map(|p| survey.place(*p)).collect();
         arsenal(out, ground, &line, (per_m, up), s, rng);
     }
+    // The ships ride at anchor clear of the moles and piers (a great ship some 0.16 long at the ships' measure: its
+    // half length and a little water from the stone), moved off one that its anchorage lies on.
+    let works_lines: Vec<(Vec<P2>, f32)> = works
+        .moles
+        .iter()
+        .map(|m| (m.line.iter().map(|p| survey.place(*p)).collect::<Vec<P2>>(), 0.5 * m.wide * per_m))
+        .chain(works.piers.iter().map(|l| (l.iter().map(|p| survey.place(*p)).collect::<Vec<P2>>(), 6.0 * per_m)))
+        .filter(|(l, _)| l.len() >= 2)
+        .collect();
+    let gap = |p: P2| works_lines.iter().map(|(l, half)| away(l, p) - half).fold(f32::MAX, f32::min);
     let wind = rng.range(0.0, TAU);
     for p in &works.anchorage {
-        let at = survey.place(*p);
-        if in_water(ground, at) {
+        let mut at = survey.place(*p);
+        for _ in 0..40 {
+            if gap(at) >= 0.11 {
+                break;
+            }
+            let e = 0.01;
+            let push =
+                [gap(add(at, [e, 0.0])) - gap(sub(at, [e, 0.0])), gap(add(at, [0.0, e])) - gap(sub(at, [0.0, e]))];
+            at = add(at, mul(unit(add(push, [1e-6, 0.0])), 0.015));
+        }
+        if in_water(ground, at) && gap(at) >= 0.11 {
             let lying = wind + rng.range(-0.2, 0.2);
             ship(out, at, [lying.cos(), lying.sin()], 0, false, rng);
         }
     }
-    boats(out, ground, harbour_middle, 1.2, rng);
+    boats(out, ground, harbour_middle, 1.8, &gap, rng);
 }
 
 /// The arsenal: its long sheds side by side behind their own slipways, open to the water, along `line`.
@@ -306,21 +352,21 @@ fn arsenal(out: &mut Geometry, ground: &Ground, line: &[P2], (per_m, up): (f32, 
         let half = mul(u, 0.45 * bay);
         let shed = [sub(front, half), add(front, half), add(back, half), sub(back, half)];
         if shed.iter().all(|q| ground.shore(*q) > -0.01) {
-            out.hall(&shed, 9.0 * up, brick, BRICK, STOREY * 0.5, shade(s.tiles, rng.range(0.92, 1.05)), false);
+            out.hall(&shed, 9.0 * up, brick, BRICK, 4.5 * up, shade(s.tiles, rng.range(0.92, 1.05)), false);
         }
         a += bay;
     }
 }
 
 /// Fishing boats and lighters off the shore about `at`, within `reach`.
-fn boats(out: &mut Geometry, ground: &Ground, at: P2, reach: f32, rng: &mut Rng) {
+fn boats(out: &mut Geometry, ground: &Ground, at: P2, reach: f32, clear: &dyn Fn(P2) -> f32, rng: &mut Rng) {
     let mut drawn: Vec<P2> = Vec::new();
     for _ in 0..60 {
         if drawn.len() >= 10 {
             break;
         }
         let p = add(at, [rng.range(-reach, reach), rng.range(-reach, reach)]);
-        if ground.shore(p) < -0.06 && drawn.iter().all(|d| length(sub(*d, p)) > 0.12) {
+        if ground.shore(p) < -0.06 && clear(p) > 0.06 && drawn.iter().all(|d| length(sub(*d, p)) > 0.12) {
             let heading = rng.range(0.0, TAU);
             ship(out, p, [heading.cos(), heading.sin()], 2, rng.chance(0.4), rng);
             drawn.push(p);
@@ -357,16 +403,19 @@ pub(super) fn by_rule(
     ring: &[P2],
     walled: f32,
     size: f32,
+    lee: Option<(P2, Option<P2>)>,
     s: &Stones,
     rng: &mut Rng,
 ) {
     // The waterfront: the stretch of the shore along the town (within some way of its walls: a town whose walls stand
-    // back from the water has its harbour before them).
+    // back from the water has its harbour before them); where its harbour of 1490 is known to have lain in the lee of
+    // its headland (Ancona's, west of the Monte Guasco behind Trajan's mole), only the shore there.
+    let near_lee = |p: P2| lee.is_none_or(|(at, _)| length(sub(p, at)) < (0.55 * walled).clamp(0.6, 1.4));
     let mut front: Vec<f32> = Vec::new();
     let mut k = -6.0;
     while k <= 6.0 {
         let p = add(frame.shore(k), mul(frame.inland(k), 0.08));
-        if within(ring, p) || away(ring, p) < 0.25 {
+        if (within(ring, p) || away(ring, p) < 0.25) && near_lee(frame.shore(k)) {
             front.push(k);
         }
         k += 0.05;
@@ -379,27 +428,47 @@ pub(super) fn by_rule(
     }
     let (mid, span) = (0.5 * (s0 + s1), 0.5 * (s1 - s0) + 0.05);
     let basin = (0.42 * walled).clamp(0.5, 1.2);
-    let roots = [frame.shore(s0), frame.shore(s1)];
-    let arm = |hand: f32, far: f32, sweep: f32| -> Vec<P2> {
-        let root = if hand < 0.0 { roots[0] } else { roots[1] };
-        let at = |angle: f32| frame.at(mid + hand * span * angle.cos(), -far * angle.sin());
-        let shift = sub(root, at(0.0));
-        let count = (sweep * 14.0) as usize;
+    // (The great mole from the end of the waterfront where it stood, if that is known.)
+    let hand = match lee.and_then(|(_, m)| m) {
+        Some(m) if length(sub(frame.shore(s0), m)) < length(sub(frame.shore(s1), m)) => -1.0,
+        Some(_) => 1.0,
+        None => hand,
+    };
+    // A mole as they were built: a short arm of rubble out from the shore, leaning toward the basin it shelters, then
+    // turned across its mouth; each leg a little crooked where the stone was tipped, never an arc drawn with
+    // compasses. In the frame's own terms (along the shore, out from it), so it follows the coast's bends.
+    let arm = |hand: f32, reach: f32, turned: f32, rng: &mut Rng| -> Vec<P2> {
+        let root = on_shore(ground, frame.shore(if hand < 0.0 { s0 } else { s1 }));
+        let middle = on_shore(ground, frame.shore(mid));
+        let out_to = seaward(ground, root);
+        // (Toward the middle of the waterfront, square to the way out.)
+        let toward = sub(middle, root);
+        let toward = unit(sub(toward, mul(out_to, dot(toward, out_to))));
+        let lean = rng.range(0.12, 0.3);
+        let bend = turned + rng.range(-0.15, 0.15);
+        let legs = [
+            (unit(add(mul(out_to, lean.cos()), mul(toward, lean.sin()))), reach * rng.range(0.45, 0.6)),
+            (unit(add(mul(out_to, bend.cos()), mul(toward, bend.sin()))), reach * rng.range(0.55, 0.75)),
+        ];
         let mut path = vec![root];
-        for k in 1..=count {
-            let f = k as f32 / count as f32;
-            let p = add(at(sweep * f), mul(shift, (1.0 - f).powi(2)));
-            if k > 2 && !in_water(ground, p) {
-                break;
+        let (mut at, mut wobble) = (root, 0.0f32);
+        for (way, long) in legs {
+            let steps = (long / 0.03).ceil().max(2.0) as usize;
+            for _ in 0..steps {
+                wobble = (wobble + rng.range(-0.004, 0.004)).clamp(-0.012, 0.012);
+                at = add(at, add(mul(way, long / steps as f32), mul(turn(way), 0.4 * wobble)));
+                if path.len() > 3 && !in_water(ground, at) {
+                    return path;
+                }
+                path.push(at);
             }
-            path.push(p);
         }
         path
     };
     let (outer, inner) = match haven {
-        Haven::Inlet => (arm(hand, basin * 0.5, 0.95), arm(-hand, basin * 0.5, 0.95)),
-        Haven::Bay => (arm(hand, basin * 1.05, 2.0), vec![]),
-        Haven::Moles => (arm(hand, basin, 1.72), arm(-hand, basin * 0.7, 1.15)),
+        Haven::Inlet => (arm(hand, basin * 0.5, 0.75, rng), arm(-hand, basin * 0.5, 0.75, rng)),
+        Haven::Bay => (arm(hand, basin * 0.95, 1.25, rng), vec![]),
+        Haven::Moles => (arm(hand, basin * 0.95, 1.2, rng), arm(-hand, basin * 0.6, 1.0, rng)),
         Haven::Canal(_) | Haven::Beach => (vec![], vec![]),
     };
     let inside = frame.at(mid, -0.45 * basin);
@@ -441,13 +510,14 @@ pub(super) fn by_rule(
         }
     }
     // The quay along the waterfront, and landing piers out from it.
-    let shore: Vec<P2> = (0..=((s1 - s0) / 0.05) as usize).map(|k| frame.shore(s0 + 0.05 * k as f32)).collect();
+    let shore: Vec<P2> =
+        (0..=((s1 - s0) / 0.05) as usize).map(|k| on_shore(ground, frame.shore(s0 + 0.05 * k as f32))).collect();
     quay(out, ground, &shore, 10.0 * per_m, 2.0 * up, s, rng);
     let count = 2 + (size / 4.0) as usize;
     for k in 0..count {
         let at_s = s0 + (s1 - s0) * (k as f32 + 0.5) / count as f32 + rng.range(-0.04, 0.04);
-        let from = frame.shore(at_s);
-        let way = mul(frame.inland(at_s), -1.0);
+        let from = on_shore(ground, frame.shore(at_s));
+        let way = seaward(ground, from);
         let end = add(from, mul(way, rng.range(0.18, 0.26).min(0.5 * basin)));
         if !in_water(ground, end) || !in_water(ground, lerp(from, end, 0.5)) {
             continue;
@@ -458,7 +528,7 @@ pub(super) fn by_rule(
         }
         goods(out, lerp(from, end, 0.6), 2.0 * up, rng);
         for hand in [-1.0, 1.0] {
-            let at = add(lerp(from, end, 0.62), mul(turn(way), hand * 0.05));
+            let at = add(lerp(from, end, 0.62), mul(turn(way), hand * (6.0 * per_m + 0.045)));
             if rng.chance(0.6) && in_water(ground, at) {
                 ship(out, at, mul(way, rng.pick(&[-1.0, 1.0])), 1, false, rng);
             }
@@ -481,8 +551,8 @@ pub(super) fn by_rule(
         let harboured = sheltered.len() < 3 || within(&sheltered, at);
         if harboured
             && ground.shore(at) < -0.15
-            && away(&outer, at) > 0.1
-            && away(&inner, at) > 0.1
+            && away(&outer, at) > 0.14
+            && away(&inner, at) > 0.14
             && riding.iter().all(|r| length(sub(*r, at)) > 0.2)
         {
             riding.push(at);
@@ -490,7 +560,8 @@ pub(super) fn by_rule(
             ship(out, at, [lying.cos(), lying.sin()], 0, false, rng);
         }
     }
-    boats(out, ground, frame.at(mid, -0.5 * basin), 0.6 * (span + basin), rng);
+    let clear = |p: P2| away(&outer, p).min(away(&inner, p)) - 9.0 * per_m;
+    boats(out, ground, frame.at(mid, -0.5 * basin), 0.6 * (span + basin), &clear, rng);
     let _ = size;
 }
 
@@ -558,11 +629,7 @@ mod tests {
                 roads: vec![],
                 near: vec![],
                 style,
-                special: match name {
-                    "naples" => NAPLES,
-                    "venice" => VENICE,
-                    _ => 0,
-                },
+                special: if name == "venice" { VENICE } else { 0 },
                 haven: 0,
                 is_town: false,
                 circle: 0.0,
