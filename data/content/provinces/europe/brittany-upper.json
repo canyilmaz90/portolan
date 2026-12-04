@@ -15,6 +15,8 @@
       ],
       "pop": 28500,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "Wikipedia (CC BY-SA 4.0): Châteaubriant (\"city walls\")",
       "resources": [
         {
           "id": "iron",
@@ -36,6 +38,8 @@
       ],
       "pop": 74400,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Gate Saint-Léonard (Q115193416, built 1250)",
       "resources": [
         {
           "id": "grain",
@@ -61,6 +65,8 @@
       ],
       "pop": 60200,
       "slots": 5,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Guérande city walls (Q3424617, built 1301)",
       "port": [
         -2.43,
         47.33
@@ -86,6 +92,8 @@
       ],
       "pop": 150100,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Medieval wall of Nantes (Q16632074)",
       "resources": [
         {
           "id": "wine",
@@ -115,6 +123,8 @@
       ],
       "pop": 130300,
       "slots": 6,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): City walls of Rennes (Q3424625, built 300)",
       "resources": [
         {
           "id": "grain",
@@ -144,6 +154,8 @@
       ],
       "pop": 75600,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         -2.02,
         48.65

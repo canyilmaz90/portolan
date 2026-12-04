@@ -130,10 +130,7 @@ func _ready() -> void:
 		push_error(error)
 	map.set_politics(sim.holders(), sim.province_numbers())
 	map.set_overlords(sim.overlords())
-	var towns := PackedVector2Array()
-	for seat in sim.seats().seat:
-		towns.append(map.project(seat.x, seat.y))
-	map.build_rivers(terrain.heights, towns)
+	map.build_rivers(terrain.heights, Settlements.drawn_towns(map, sim.seats().seat))
 	forest.share_rivers(map.river_material())
 	for river in map.river_instances:
 		forest.add_mask(river, Forest.Mask.RIVER)
@@ -174,6 +171,7 @@ func _ready() -> void:
 		county_groups.append(c)
 		counties[c] = map.counties[c - 1].name
 	names.update(Names.Kind.COUNTY, county_groups, counties)
+	names.place_towns(settlements.town_positions, settlements.town_names, settlements.town_sizes)
 	names_ms = Time.get_ticks_msec() - names_start
 	load_ms = Time.get_ticks_msec() - start
 	RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), true)
@@ -948,13 +946,29 @@ func _bench(dir: String, views_only: bool) -> void:
 		["asti", map.project(8.21, 44.90), 4.0],
 		["piacenza", map.project(9.70, 45.05), 4.0],
 		["lodi", map.project(9.50, 45.31), 4.0],
+		["crema", map.project(9.68, 45.36), 3.5],
+		["vigevano", map.project(8.8545, 45.3140), 2.8, 0.0, 48.0],
 		["verona", map.project(11.0, 45.44), 4.0],
 		["florence", map.project(11.255, 43.773), 4.0],
 		["florence-wide", map.project(11.255, 43.773), 9.0],
+		# Small towns of 1490 (P-49): wide Tuscany (Florence to Siena), Val d'Elsa (Colle, Poggibonsi, San Gimignano),
+		# Marche (Ancona, Fermo, Macerata), and hill towns up close (Montepulciano, Cortona).
+		["tuscany", map.project(11.25, 43.54), 24.0],
+		["val-d-elsa", map.project(11.1006, 43.4561), 6.5],
+		["marche", map.project(13.50, 43.39), 24.0],
+		["montepulciano", map.project(11.7870, 43.0998), 2.8, 20.0, 45.0],
+		["cortona", map.project(11.9852, 43.2747), 2.8, 20.0, 45.0],
+		# Up close: San Gimignano along its ridge, Montepulciano along its Corso; Vimercate, an open market town of the Po
+		# plain (Vicus Mercati).
+		["san-gimignano", map.project(11.0432, 43.4677), 2.2, 0.0, 45.0],
+		["montepulciano-close", map.project(11.7870, 43.0998), 1.6, 20.0, 45.0],
+		["vimercate", map.project(9.368, 45.6155), 2.2, 0.0, 48.0],
 		["pisa", map.project(10.40, 43.72), 4.0],
 		["bologna", map.project(11.343, 44.494), 4.0],
 		["rome", map.project(12.48, 41.90), 6.0],
 		["naples", map.project(14.25, 40.84), 5.0],
+		["naples-close", map.project(14.255, 40.845), 2.2, 0.0, 45.0],
+		["genoa-close", map.project(8.93, 44.41), 2.2, 0.0, 45.0],
 		["palermo", map.project(13.36, 38.12), 5.0],
 		["bari", map.project(16.87, 41.12), 4.0],
 		["ancona", map.project(13.51, 43.62), 4.0],
@@ -964,6 +978,38 @@ func _bench(dir: String, views_only: bool) -> void:
 		# Small towns, laid along their streets: Gubbio on its hillside, Varese.
 		["gubbio", map.project(12.58, 43.35), 3.5, 0.0, 50.0],
 		["varese", map.project(8.82, 45.82), 3.5, 0.0, 50.0],
+		# The seats whose great buildings, harbours and banks come from landmarks-1490.json and harbours-1490.json (P-62):
+		# inland seats, river towns, Adriatic and island ports; and two small towns, one under its rocca (Soncino), one
+		# of noble towers (Sansepolcro).
+		["lucca", map.project(10.505, 43.843), 4.0],
+		["lucca-close", map.project(10.505, 43.843), 2.2, 0.0, 45.0],
+		["siena", map.project(11.331, 43.318), 4.0],
+		# Up close and low, as Florence's are seen: Lucca's heart from the south, Siena's Campo and Duomo.
+		["lucca-low", map.project(10.505, 43.842), 1.3, 160.0, 40.0],
+		["siena-low", map.project(11.331, 43.318), 1.3, 200.0, 40.0],
+		["siena-close", map.project(11.331, 43.318), 2.2, 0.0, 45.0],
+		# The towns at their sizes of 1490 (P-62 step 4, data/map/sizes-1490.json).
+		["pisa-close", map.project(10.400, 43.718), 2.2, 0.0, 45.0],
+		["verona-close", map.project(10.995, 45.441), 2.2, 0.0, 45.0],
+		["pistoia", map.project(10.917, 43.933), 4.0],
+		["volterra", map.project(10.861, 43.402), 4.0],
+		["volterra-close", map.project(10.861, 43.402), 2.2, 0.0, 45.0],
+		["figline", map.project(11.472, 43.620), 2.2, 0.0, 45.0],
+		["legnano", map.project(8.915, 45.598), 2.2, 0.0, 45.0],
+		["perugia", map.project(12.389, 43.111), 4.0],
+		["ferrara", map.project(11.62, 44.836), 4.0],
+		["ferrara-close", map.project(11.62, 44.836), 2.2, 0.0, 45.0],
+		["mantua", map.project(10.794, 45.158), 4.0],
+		["bergamo", map.project(9.67, 45.70), 4.0],
+		["ravenna", map.project(12.199, 44.418), 4.0],
+		["trani", map.project(16.418, 41.277), 4.0],
+		["lecce", map.project(18.172, 40.352), 4.0],
+		["messina", map.project(15.555, 38.19), 4.0],
+		["cagliari", map.project(9.113, 39.217), 4.0],
+		["trieste", map.project(13.77, 45.648), 4.0],
+		["capodistria", map.project(13.73, 45.548), 4.0],
+		["soncino", map.project(9.8705, 45.399), 2.2, 0.0, 45.0],
+		["sansepolcro", map.project(12.141, 43.572), 2.2, 0.0, 45.0],
 		["venice", map.project(12.32, 45.47), 6.0],
 		["venice-low", map.project(12.345, 45.462), 4.0, 200.0, MapCamera.MIN_PITCH],
 		["venice-close", map.project(12.352, 45.452), MapCamera.MIN_HEIGHT, 200.0, MapCamera.MIN_PITCH],
@@ -1066,6 +1112,12 @@ func _bench(dir: String, views_only: bool) -> void:
 		["japan", map.project(138.3, 35.9), 4.0, 0.0, 45.0],
 		["taiga-mid", map.project(46.0, 61.5), 20.0, 0.0, 50.0],
 		["ceylon-mid", map.project(80.75, 7.3), 20.0, 0.0, 50.0],
+		# Historical starting walls outside Italy (P-61): HRE, France, Ming China, Ottomans, Maghreb.
+		["lubeck", map.project(10.69, 53.87), 16.0],
+		["la-rochelle", map.project(-1.15, 46.16), 16.0],
+		["shangluo", map.project(109.94, 33.87), 16.0],
+		["trabzon", map.project(39.72, 40.92), 20.0],
+		["rabat", map.project(-6.8, 34.05), 16.0],
 	]
 	var bursa := 0
 	for c in map.counties.size():
@@ -1319,6 +1371,14 @@ func _measure(views: Array) -> void:
 		samples.sort()
 		print("MEASURE %s · map loaded in %d ms · towns built in %d ms · GPU median %.2f ms, p25 %.2f, p90 %.2f" % [
 			view[0], load_ms, built, samples[samples.size() / 2], samples[samples.size() / 4], samples[samples.size() * 9 / 10]])
+		# Video memory as Godot counts it: all of it, its textures' and its buffers' (meshes), in MiB.
+		print("MEMORY %s · video %.0f MiB · textures %.0f · buffers %.0f · objects drawn %d · primitives %d" % [view[0],
+			RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED) / 1048576.0,
+			RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TEXTURE_MEM_USED) / 1048576.0,
+			RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_BUFFER_MEM_USED) / 1048576.0,
+			RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_OBJECTS_IN_FRAME),
+			RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)])
+		print("STANDING %s · seats %d · small towns %d" % [view[0], settlements.standing_counts()[0], settlements.standing_counts()[1]])
 
 
 func _shoot(dir: String, name: String) -> void:

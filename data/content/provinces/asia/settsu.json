@@ -15,6 +15,8 @@
       ],
       "pop": 87000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         134.865,
         34.5
@@ -40,6 +42,8 @@
       ],
       "pop": 139200,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         135.19,
         34.69
@@ -73,6 +77,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": []
     }
   ]

@@ -15,6 +15,8 @@
       ],
       "pop": 66000,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",
@@ -44,6 +46,8 @@
       ],
       "pop": 85100,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",
@@ -69,6 +73,8 @@
       ],
       "pop": 46800,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",
@@ -94,6 +100,8 @@
       ],
       "pop": 72300,
       "slots": 8,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",
@@ -135,6 +143,8 @@
       ],
       "pop": 72400,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

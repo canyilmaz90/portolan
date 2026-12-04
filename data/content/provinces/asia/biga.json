@@ -15,6 +15,8 @@
       ],
       "pop": 9500,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -36,6 +38,8 @@
       ],
       "pop": 9500,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -57,6 +61,8 @@
       ],
       "pop": 25300,
       "slots": 4,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Çimenlik Castle and Kilitbahir Castle: Mehmed II's twin 1462-63 stone artillery fortresses guarding the Dardanelles",
       "port": [
         26.41,
         40.15

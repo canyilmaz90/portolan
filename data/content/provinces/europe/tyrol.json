@@ -15,6 +15,8 @@
       ],
       "pop": 20700,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "livestock",
@@ -36,6 +38,8 @@
       ],
       "pop": 33800,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "salt",
@@ -61,6 +65,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -73,6 +79,8 @@
       ],
       "pop": 9400,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "silver",

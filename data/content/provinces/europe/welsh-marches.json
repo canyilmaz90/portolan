@@ -15,6 +15,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Chester city walls: complete Roman-medieval red sandstone city circuit and Chester Castle",
       "resources": []
     },
     {
@@ -27,6 +29,8 @@
       ],
       "pop": 32500,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Cardiff town walls (Q5038498, built 1111)",
       "port": [
         -3.48,
         51.4
@@ -72,6 +76,8 @@
       ],
       "pop": 35600,
       "slots": 8,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         -2.68,
         51.64
@@ -121,6 +127,8 @@
       ],
       "pop": 49400,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -146,6 +154,8 @@
       ],
       "pop": 27700,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -191,6 +201,8 @@
       ],
       "pop": 47200,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "wool",
@@ -236,6 +248,8 @@
       ],
       "pop": 12900,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         -3.94,
         51.62

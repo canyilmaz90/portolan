@@ -15,6 +15,8 @@
       ],
       "pop": 142300,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -40,6 +42,8 @@
       ],
       "pop": 142400,
       "slots": 4,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Fulda city fortification (Q75099205, built 1200)",
       "resources": [
         {
           "id": "timber",
@@ -61,6 +65,8 @@
       ],
       "pop": 81900,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -82,6 +88,8 @@
       ],
       "pop": 17700,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "iron",
@@ -103,6 +111,8 @@
       ],
       "pop": 107100,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",

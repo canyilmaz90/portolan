@@ -15,6 +15,8 @@
       ],
       "pop": 40100,
       "slots": 9,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "maize",
@@ -60,6 +62,8 @@
       ],
       "pop": 92800,
       "slots": 11,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "fish",
@@ -109,6 +113,8 @@
       ],
       "pop": 121400,
       "slots": 12,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "maize",

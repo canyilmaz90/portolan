@@ -15,6 +15,8 @@
       ],
       "pop": 97900,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -44,6 +46,8 @@
       ],
       "pop": 134100,
       "slots": 8,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "iron",
@@ -89,6 +93,8 @@
       ],
       "pop": 97900,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         -12.505,
         7.53

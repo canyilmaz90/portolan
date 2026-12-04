@@ -15,6 +15,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), San Marino: three mountain fortresses (Guaita, Cesta, Montale) and triple walls",
       "resources": []
     }
   ]

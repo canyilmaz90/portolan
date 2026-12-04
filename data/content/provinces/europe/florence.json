@@ -15,6 +15,8 @@
       ],
       "pop": 160200,
       "slots": 6,
+      "walls": 2,
+      "wallsSource": "towns-1490.json (P-58): Arnolfo's stone circuit of 1284-1333 (8.5 km, 63 towers, 12 gates); no citadel in 1490 (Fortezza da Basso 1534)",
       "resources": [
         {
           "id": "wool",
@@ -56,6 +58,8 @@
       ],
       "pop": 13900,
       "slots": 3,
+      "walls": 1,
+      "wallsSource": "data/places/REVIEW.md and it.wikipedia (CC BY-SA 4.0), Borgo San Lorenzo (at county seat): Florentine walled terra murata (walls 1351)",
       "resources": [
         {
           "id": "grain",
@@ -77,6 +81,8 @@
       ],
       "pop": 69700,
       "slots": 5,
+      "walls": 2,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Mura di Pistoia: Florentine-controlled stone walls of 1320s and Fortezza di Santa Barbara (1331)",
       "resources": [
         {
           "id": "iron",
@@ -102,6 +108,8 @@
       ],
       "pop": 31000,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "data/places/REVIEW.md and it.wikipedia (CC BY-SA 4.0), Empoli (county seat): Florentine walled terra murata (walls 1333, rebuilt 1487)",
       "resources": [
         {
           "id": "grain",

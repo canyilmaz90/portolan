@@ -15,6 +15,8 @@
       ],
       "pop": 178500,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Medina of Kairouan: medieval brick city walls rebuilt by the Aghlabids and Hafsids",
       "resources": [
         {
           "id": "grain",
@@ -52,6 +54,8 @@
       ],
       "pop": 131000,
       "slots": 8,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Medina of Sfax: Aghlabid-Hafsid stone ramparts (2.4 km) and Kasbah",
       "port": [
         10.76,
         34.74
@@ -81,6 +85,8 @@
       ],
       "pop": 231600,
       "slots": 9,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Medina of Sousse: Aghlabid stone walls, Ribat and Kasbah",
       "port": [
         10.635,
         35.83

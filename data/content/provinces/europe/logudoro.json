@@ -15,6 +15,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 2,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Mura di Alghero: Doria and Aragonese coastal stone walls and towers (14th-15th c.)",
       "resources": []
     },
     {
@@ -27,6 +29,8 @@
       ],
       "pop": 41100,
       "slots": 7,
+      "walls": 0,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Olbia and Tempio Pausania: medieval Olbia largely abandoned and Tempio unwalled in 1490",
       "port": [
         9.5,
         40.92
@@ -60,6 +64,8 @@
       ],
       "pop": 37200,
       "slots": 6,
+      "walls": 0,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Nuoro: unwalled pastoral town of Barbagia in 1490",
       "port": [
         9.7,
         40.38
@@ -101,6 +107,8 @@
       ],
       "pop": 63500,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Mura di Sassari: Pisan-Aragonese limestone circuit (36 towers) and Castello di Sassari (1330)",
       "port": [
         8.4,
         40.84

@@ -15,6 +15,8 @@
       ],
       "pop": 28800,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -40,6 +42,8 @@
       ],
       "pop": 2000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": []
     },
     {
@@ -52,6 +56,8 @@
       ],
       "pop": 26400,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -77,6 +83,8 @@
       ],
       "pop": 28700,
       "slots": 4,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Tver Kremlin: grand principality timber-and-earth fortress and ramparts at the Volga-Tmaka confluence",
       "resources": [
         {
           "id": "grain",

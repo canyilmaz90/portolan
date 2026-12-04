@@ -15,6 +15,8 @@
       ],
       "pop": 122200,
       "slots": 8,
+      "walls": 0,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Casablanca (Anfa): medieval Anfa destroyed by the Portuguese in 1468 and left in unwalled ruins until 1515",
       "port": [
         -7.62,
         33.59
@@ -52,6 +54,8 @@
       ],
       "pop": 65000,
       "slots": 6,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Walls of Rabat and Kasbah of the Udayas: Almohad stone-and-rammed-earth walls (1190s) and cliff Kasbah",
       "port": [
         -6.8,
         34.05

@@ -15,6 +15,8 @@
       ],
       "pop": 15800,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "timber",
@@ -36,6 +38,8 @@
       ],
       "pop": 31500,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         27.27,
         37.38
@@ -80,6 +84,8 @@
       ],
       "pop": 12600,
       "slots": 3,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Bodrum Castle: Knights Hospitaller stone Castle of St. Peter (begun 1402, thickened for artillery in the late 15th c.)",
       "port": [
         27.43,
         37.04
@@ -117,6 +123,8 @@
       ],
       "pop": 19000,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         28.265,
         36.855
@@ -146,6 +154,8 @@
       ],
       "pop": 12600,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         29.12,
         36.62
@@ -171,6 +181,8 @@
       ],
       "pop": 15800,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "marble",

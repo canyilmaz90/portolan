@@ -21,7 +21,7 @@ import { pathToFileURL } from "node:url";
 import { zstdCompressSync, zstdDecompressSync } from "node:zlib";
 import { loadContent } from "../content/load.ts";
 import { ROOT } from "../map/paths.ts";
-import { EVIDENCE, encode, type FileCounty, TOWN, VILLAGE } from "./format.ts";
+import { EVIDENCE, encode, type FileCounty, TOWN, VILLAGE, WALLS_UNKNOWN } from "./format.ts";
 import { type Ground, kmPerPixel, loadGround, MAP_DIR, project, unproject } from "./ground.ts";
 import { alpine, ITALY, inPolygon, inRegion } from "./region.ts";
 import {
@@ -68,6 +68,8 @@ interface Hand {
   seats: { county: string; pop: number; source: string; note?: string }[];
   /** A county's count of towns where the rule's is wrong for its land (Sardinia's and Corsica's villages). */
   counties: { county: string; towns: number; source: string; note?: string }[];
+  /** Each small town's 1490 fortifications from historical evidence (0..3, or null for "none found yet"). */
+  walls?: { name: string; at?: [number, number]; county?: string; walls: 0 | 1 | 2 | 3 | null; wallsSource: string; note?: string; hand?: boolean }[];
 }
 interface Marsh {
   name: string;
@@ -151,6 +153,8 @@ export interface Source {
   hand?: { rank?: "town" | "village" | "drop"; pop?: number; source: string; note?: string };
   later?: string;
   as?: string;
+  walls?: number;
+  wallsSource?: string;
 }
 
 export interface ChosenPlace {
@@ -160,6 +164,8 @@ export interface ChosenPlace {
   y: number;
   pop: number;
   evidence: number;
+  walls: number;
+  wallsSource?: string;
   why: string;
   geonames: number;
 }
@@ -319,7 +325,11 @@ async function main(): Promise<void> {
   const inCounty = (name: string, county: string): Source | undefined => {
     const n = normal(name);
     const list = sources.get(county) ?? [];
-    return list.find((s) => normal(s.name) === n) ?? list.find((s) => s.other.some((o) => normal(o) === n));
+    return (
+      list.find((s) => normal(s.name) === n) ??
+      list.find((s) => s.as !== undefined && normal(s.as) === n) ??
+      list.find((s) => s.other.some((o) => normal(o) === n))
+    );
   };
   const locate = (e: { name: string; at?: [number, number]; county?: string }): Source | undefined =>
     e.county ? inCounty(e.name, e.county) : e.at ? find(e.name, e.at) : undefined;
@@ -337,6 +347,15 @@ async function main(): Promise<void> {
     if (!s && f.at && f.rank === "town") s = addPlaced(f.name, f.at);
     if (s) s.hand = { ...(f.rank ? { rank: f.rank } : {}), ...(f.pop ? { pop: f.pop } : {}), source: f.source, ...(f.note ? { note: f.note } : {}) };
     else warnings.push(`fix ${f.name}${f.county ? ` in ${f.county}` : ""}: not found`);
+  }
+  for (const w of hand.walls ?? []) {
+    const s = locate(w);
+    if (s) {
+      s.walls = w.walls === null ? WALLS_UNKNOWN : w.walls;
+      s.wallsSource = w.wallsSource;
+    } else {
+      warnings.push(`walls ${w.name}${w.county ? ` in ${w.county}` : ""}: not found`);
+    }
   }
   const seatFix = new Map(hand.seats.map((s) => [s.county, s]));
 
@@ -457,6 +476,8 @@ async function main(): Promise<void> {
       evidence:
         (t.s.buringh ? EVIDENCE.buringh : 0) | (t.s.see ? EVIDENCE.see : 0) | (t.s.hand || t.s.as ? EVIDENCE.hand : 0) |
         (t.s.commune ? EVIDENCE.commune : 0) | (t.s.id < 0 ? EVIDENCE.placed : 0) | (t.moved ? EVIDENCE.moved : 0),
+      walls: t.s.walls ?? WALLS_UNKNOWN,
+      ...(t.s.wallsSource ? { wallsSource: t.s.wallsSource } : {}),
       why: evidenceText(t.s),
       geonames: t.s.id,
     }));
@@ -484,6 +505,7 @@ async function main(): Promise<void> {
       y: v.y,
       pop: pops[i]!,
       evidence: (v.s.commune ? EVIDENCE.commune : 0) | (v.moved ? EVIDENCE.moved : 0) | (v.s.id < 0 ? EVIDENCE.placed : 0),
+      walls: WALLS_UNKNOWN,
       why: evidenceText(v.s),
       geonames: v.s.id,
     }));
@@ -491,8 +513,8 @@ async function main(): Promise<void> {
       number: w.review.number,
       seatPop: w.review.seatPop,
       places: [
-        ...w.review.towns.map((t) => ({ x: t.x, y: t.y, pop: t.pop, county: w.review.number, kind: TOWN as typeof TOWN, evidence: t.evidence, name: t.name })),
-        ...w.review.villages.map((v) => ({ x: v.x, y: v.y, pop: v.pop, county: w.review.number, kind: VILLAGE as typeof VILLAGE, evidence: v.evidence, name: "" })),
+        ...w.review.towns.map((t) => ({ x: t.x, y: t.y, pop: t.pop, county: w.review.number, kind: TOWN as typeof TOWN, evidence: t.evidence, walls: t.walls, name: t.name })),
+        ...w.review.villages.map((v) => ({ x: v.x, y: v.y, pop: v.pop, county: w.review.number, kind: VILLAGE as typeof VILLAGE, evidence: v.evidence, walls: v.walls, name: "" })),
       ],
     });
   }
@@ -522,6 +544,7 @@ async function main(): Promise<void> {
 
 const LICENSES: Record<string, string> = {
   "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
+  "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
   CC0: "https://creativecommons.org/publicdomain/zero/1.0/",
 };
 
@@ -539,7 +562,7 @@ function writeCredits(): void {
     "kilometres off water and slopes, and ranked; the positions and names in `places.bin.zst` are derived from them.",
     "",
     "and from the hand-kept decisions in `data/places/places-1490.json` (Eubel's sees of 1490, later foundations, names",
-    "of 1490, ranks and sizes, each with its source) and `data/places/marshes-1490.json`.",
+    "of 1490, ranks, sizes and per-town fortifications of 1490, each with its source) and `data/places/marshes-1490.json`.",
     "",
   ];
   writeFileSync(join(MAP_DIR, "CREDITS.md"), lines.join("\n"));

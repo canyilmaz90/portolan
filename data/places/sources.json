@@ -75,5 +75,21 @@
   "author": "Eltjo Buringh, DANS",
   "license": "CC0",
   "use": "how many people the larger places had in 1500"
+ },
+ {
+  "name": "wikidata-walls",
+  "title": "Wikidata fortification items (city walls Q16748868, city gates Q82117, fortified towns Q677678, citadels Q88291, fortresses Q57831, defensive walls Q57346, castles Q23413)",
+  "page": "https://www.wikidata.org/",
+  "author": "Wikidata contributors",
+  "license": "CC0",
+  "use": "each Italian small town's fortifications standing in 1490 (fetched by npm run places:walls)"
+ },
+ {
+  "name": "wikipedia-walls",
+  "title": "Italian, French and English Wikipedia town articles (Storia, Architetture militari and Mura di ... sections)",
+  "page": "https://it.wikipedia.org/",
+  "author": "Wikipedia contributors",
+  "license": "CC BY-SA 4.0",
+  "use": "each Italian small town's fortifications standing in 1490, dates of construction and demolition (fetched by npm run places:walls)"
  }
 ]

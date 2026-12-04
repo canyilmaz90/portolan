@@ -15,6 +15,8 @@
       ],
       "pop": 27300,
       "slots": 4,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -44,6 +46,8 @@
       ],
       "pop": 38800,
       "slots": 6,
+      "walls": 2,
+      "wallsSource": "Wikidata (CC0): Walls del Arrabal (Q25112787)",
       "resources": [
         {
           "id": "livestock",
@@ -81,6 +85,8 @@
       ],
       "pop": 14000,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "grain",
@@ -98,6 +104,8 @@
       ],
       "pop": 45800,
       "slots": 5,
+      "walls": 1,
+      "wallsSource": "Wikidata (CC0): Walls of Talavera de la Reina (Q6032878, built 1000)",
       "resources": [
         {
           "id": "grain",
@@ -123,6 +131,8 @@
       ],
       "pop": 82600,
       "slots": 7,
+      "walls": 2,
+      "wallsSource": "en.wikipedia (CC BY-SA 4.0), Walls of Toledo: Tagus gorge stone walls, Puerta de Bisagra and medieval Alcázar",
       "resources": [
         {
           "id": "grain",

@@ -15,6 +15,8 @@
       ],
       "pop": 118800,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "resources": [
         {
           "id": "rice",
@@ -40,6 +42,8 @@
       ],
       "pop": 50900,
       "slots": 3,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         115.095,
         -8.115
@@ -65,6 +69,8 @@
       ],
       "pop": 118800,
       "slots": 5,
+      "walls": 0,
+      "wallsSource": "none found yet",
       "port": [
         115.4,
         -8.53

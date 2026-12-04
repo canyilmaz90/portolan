@@ -6,7 +6,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { loadContent } from "../content/load.ts";
 import { ROOT } from "../map/paths.ts";
 import { HAND, LIMITS, OUT } from "./build.ts";
-import { decode, EVIDENCE, encode, type FileCounty, TOWN, VILLAGE } from "./format.ts";
+import { decode, EVIDENCE, encode, type FileCounty, TOWN, VILLAGE, WALLS_UNKNOWN } from "./format.ts";
 import { type Ground, loadGround, MAP_DIR, project } from "./ground.ts";
 import { ITALY, inRegion } from "./region.ts";
 import {
@@ -97,8 +97,8 @@ describe("the spacing, chosen", () => {
 
   it("writes and reads the file exactly", () => {
     const counties: FileCounty[] = [
-      { number: 7, seatPop: 16000, places: [{ x: 1.5, y: 2.25, pop: 3000, county: 7, kind: TOWN, evidence: 9, name: "Mortara" }] },
-      { number: 9, seatPop: 4000, places: [{ x: 3, y: 4, pop: 300, county: 9, kind: VILLAGE, evidence: 8, name: "" }] },
+      { number: 7, seatPop: 16000, places: [{ x: 1.5, y: 2.25, pop: 3000, county: 7, kind: TOWN, evidence: 9, walls: 2, name: "Mortara" }] },
+      { number: 9, seatPop: 4000, places: [{ x: 3, y: 4, pop: 300, county: 9, kind: VILLAGE, evidence: 8, walls: WALLS_UNKNOWN, name: "" }] },
     ];
     expect(decode(encode(counties))).toEqual(counties);
     expect(encode(counties)).toEqual(encode(decode(encode(counties))));
@@ -128,7 +128,11 @@ describe("the places of 1490 as built", () => {
     expect(places.filter((p) => p.kind === VILLAGE).length).toBeGreaterThan(5000);
     // Every town must rest on historical evidence of 1490 (Buringh, a see, or a hand-attested town), never a bare comune.
     const historical = EVIDENCE.buringh | EVIDENCE.see | EVIDENCE.hand;
-    for (const t of towns) expect(t.evidence & historical, t.name).not.toBe(0);
+    for (const t of towns) {
+      expect(t.evidence & historical, t.name).not.toBe(0);
+      expect(t.walls <= 3 || t.walls === WALLS_UNKNOWN, `${t.name} walls=${t.walls}`).toBe(true);
+    }
+    expect(towns.filter((t) => t.walls <= 3).length).toBeGreaterThan(200);
   });
 
   it("puts every place inside its county and on land", () => {

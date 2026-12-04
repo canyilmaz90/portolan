@@ -15,6 +15,8 @@
       ],
       "pop": 14000,
       "slots": 4,
+      "walls": 1,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Livorno: Florentine walled coastal castello and Mastio di Matilde (prior to Buontalenti 1577)",
       "port": [
         10.31,
         43.55
@@ -44,6 +46,8 @@
       ],
       "pop": 139300,
       "slots": 5,
+      "walls": 3,
+      "wallsSource": "towns-1490.json (P-58): Pisan walls of 1155-61 and Cittadella Vecchia (rebuilt by Florence after 1406)",
       "resources": [
         {
           "id": "grain",
@@ -69,6 +73,8 @@
       ],
       "pop": 41800,
       "slots": 5,
+      "walls": 2,
+      "wallsSource": "it.wikipedia (CC BY-SA 4.0), Volterra: Etruscan-medieval walls and Florentine Fortezza Medicea (Rocca Nuova 1474)",
       "resources": [
         {
           "id": "salt",
