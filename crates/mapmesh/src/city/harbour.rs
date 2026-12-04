@@ -374,35 +374,32 @@ fn boats(out: &mut Geometry, ground: &Ground, at: P2, reach: f32, clear: &dyn Fn
     }
 }
 
-/// Whether the seat at `site` is a great port that had its harbour works (some 36,000 people, on the open sea, its
-/// coast not a low beach), as the old ports were (`haven_of`).
-pub(super) fn great(ground: &Ground, site: &Site) -> Option<(Haven, f32, Frame)> {
-    let size = (site.pop as f32 / 1000.0).sqrt();
-    if size <= 6.0 || site.special == PISA || site.is_town {
-        return None;
-    }
-    let half = town_half(site.pop as f32);
-    // (By the water as the old ports were: with room along the shore in its own county.)
+/// The harbour the seat or the small town at `site` had built by 1490, as its evidence gives it
+/// (`harbours-1490.json`, `haven_of`): none where the file lists none, or no port.
+pub(super) fn of(ground: &Ground, site: &Site) -> Option<(Haven, f32, Frame, &'static super::evidence::Port)> {
+    let port = super::evidence::port(ground.lat_lon(site.at), site.is_town)?;
+    let half = if site.is_town { small_walled(site.pop as f32) + 0.4 } else { town_half(site.pop as f32) };
+    // (By the water: with room along the shore in its own county.)
     let frame = Frame::new(ground, site.at, 2.0 * half + 2.6).filter(|frame| {
         let (west, east) = frame.room(ground, site.county, half);
         (east - west - 1.0) / 2.0 >= 0.9
     })?;
-    let (haven, hand) = haven_of(ground, &frame, site, half);
-    (haven != Haven::Beach).then_some((haven, hand, frame))
+    let (haven, hand) = haven_of(ground, &frame, site, half, port)?;
+    Some((haven, hand, frame, port))
 }
 
-/// A harbour as the coast makes it (`haven_of`), for a great port its survey does not give: the town's waterfront the
-/// stretch of the shore within its walls (`ring`); moles out from its ends (or one across a bay from its open hand,
-/// or two short ones closing an inlet with the chain between them), a quay along it, landing piers with cranes and
-/// galleys, an arsenal in a great one, ships at anchor and boats.
+/// A harbour its survey does not give, built as its evidence says (`haven_of`, the port's `works`) along its coast:
+/// the town's waterfront the stretch of the shore within its walls (`ring`); its mole across a bay from its open
+/// hand, or two short ones closing an inlet with the chain between them; a quay along it where it had quays; landing
+/// piers with cranes and galleys where it had piers; a light on its mole's head where it had a lighthouse, a tower
+/// where a fort guarded it; ships at anchor and boats.
 #[allow(clippy::too_many_arguments)]
 pub(super) fn by_rule(
     out: &mut Geometry,
     ground: &Ground,
-    (haven, hand, frame): (Haven, f32, Frame),
+    (haven, hand, frame, port): (Haven, f32, Frame, &super::evidence::Port),
     ring: &[P2],
     walled: f32,
-    size: f32,
     lee: Option<(P2, Option<P2>)>,
     s: &Stones,
     rng: &mut Rng,
@@ -427,7 +424,8 @@ pub(super) fn by_rule(
         return;
     }
     let (mid, span) = (0.5 * (s0 + s1), 0.5 * (s1 - s0) + 0.05);
-    let basin = (0.42 * walled).clamp(0.5, 1.2);
+    // (Its basin as deep as its waterfront is long.)
+    let basin = (0.5 * (s1 - s0)).clamp(0.5, 1.2);
     // (The great mole from the end of the waterfront where it stood, if that is known.)
     let hand = match lee.and_then(|(_, m)| m) {
         Some(m) if length(sub(frame.shore(s0), m)) < length(sub(frame.shore(s1), m)) => -1.0,
@@ -468,8 +466,7 @@ pub(super) fn by_rule(
     let (outer, inner) = match haven {
         Haven::Inlet => (arm(hand, basin * 0.5, 0.75, rng), arm(-hand, basin * 0.5, 0.75, rng)),
         Haven::Bay => (arm(hand, basin * 0.95, 1.25, rng), vec![]),
-        Haven::Moles => (arm(hand, basin * 0.95, 1.2, rng), arm(-hand, basin * 0.6, 1.0, rng)),
-        Haven::Canal(_) | Haven::Beach => (vec![], vec![]),
+        Haven::Canal(_) | Haven::Quay => (vec![], vec![]),
     };
     let inside = frame.at(mid, -0.45 * basin);
     // A mole some 25 metres across and 3 high, as the town's great buildings are drawn.
@@ -480,11 +477,14 @@ pub(super) fn by_rule(
             mole(out, path, 18.0 * per_m, 3.0 * up, inside, s.pale);
         }
     }
-    if outer.len() > 5 {
+    if outer.len() > 5 && port.has("lighthouse") {
         let head = outer[outer.len() - 1];
         light(out, head, unit(sub(head, outer[outer.len() - 2])), (9.0 * 1.6 * per_m, 30.0 * up, 0.0), true, s);
+    } else if outer.len() > 5 && port.has("sea-fort") {
+        let head = outer[outer.len() - 1];
+        out.tower(&ngon(head, 6.0 * 1.6 * per_m, 8, 0.0), 14.0 * up, s.pale, Some((5.0 * up, s.tiles)));
     }
-    if inner.len() > 4 {
+    if inner.len() > 4 && port.has("sea-fort") {
         let head = inner[inner.len() - 1];
         out.tower(&ngon(head, 6.0 * 1.6 * per_m, 8, 0.0), 14.0 * up, s.pale, Some((5.0 * up, s.tiles)));
     }
@@ -512,8 +512,10 @@ pub(super) fn by_rule(
     // The quay along the waterfront, and landing piers out from it.
     let shore: Vec<P2> =
         (0..=((s1 - s0) / 0.05) as usize).map(|k| on_shore(ground, frame.shore(s0 + 0.05 * k as f32))).collect();
-    quay(out, ground, &shore, 10.0 * per_m, 2.0 * up, s, rng);
-    let count = 2 + (size / 4.0) as usize;
+    if port.has("quays") {
+        quay(out, ground, &shore, 10.0 * per_m, 2.0 * up, s, rng);
+    }
+    let count = if port.has("piers") { 3 } else { 0 };
     for k in 0..count {
         let at_s = s0 + (s1 - s0) * (k as f32 + 0.5) / count as f32 + rng.range(-0.04, 0.04);
         let from = on_shore(ground, frame.shore(at_s));
@@ -542,7 +544,7 @@ pub(super) fn by_rule(
     };
     let wind = rng.range(0.0, TAU);
     let mut riding: Vec<P2> = Vec::new();
-    let anchored = 2 + (size / 5.0) as usize;
+    let anchored = 3;
     for _ in 0..anchored * 14 {
         if riding.len() >= anchored {
             break;
@@ -562,7 +564,6 @@ pub(super) fn by_rule(
     }
     let clear = |p: P2| away(&outer, p).min(away(&inner, p)) - 9.0 * per_m;
     boats(out, ground, frame.at(mid, -0.5 * basin), 0.6 * (span + basin), &clear, rng);
-    let _ = size;
 }
 
 #[cfg(test)]
@@ -599,7 +600,28 @@ mod tests {
             ("chiavari", 9.32, 44.32, 13_900, LIGURIAN),
         ];
         let pick = std::env::var("PORTS").unwrap_or_default();
+        // (SEATS=name:lon:lat:pop:style,... builds those instead, and prints what great buildings each stood.)
+        let seats: Vec<(String, f32, f32, u32, u8)> = std::env::var("SEATS")
+            .unwrap_or_default()
+            .split(',')
+            .filter_map(|s| {
+                let f: Vec<&str> = s.split(':').collect();
+                Some((
+                    f.first()?.to_string(),
+                    f.get(1)?.parse().ok()?,
+                    f.get(2)?.parse().ok()?,
+                    f.get(3)?.parse().ok()?,
+                    f.get(4)?.parse().ok()?,
+                ))
+            })
+            .collect();
+        let ports: Vec<(String, f32, f32, u32, u8)> = if seats.is_empty() {
+            ports.iter().map(|(n, lon, lat, pop, style)| (n.to_string(), *lon, *lat, *pop, *style)).collect()
+        } else {
+            seats
+        };
         for (name, lon, lat, pop, style) in ports {
+            let name = name.as_str();
             if !pick.is_empty() && !pick.split(',').any(|p| p == name) {
                 continue;
             }
@@ -630,7 +652,6 @@ mod tests {
                 near: vec![],
                 style,
                 special: if name == "venice" { VENICE } else { 0 },
-                haven: 0,
                 is_town: false,
                 circle: 0.0,
                 evidence: 0,
@@ -638,6 +659,12 @@ mod tests {
             let t = std::time::Instant::now();
             let built = city(&ground, &site);
             let ms = t.elapsed().as_millis();
+            let marks = super::evidence::seat(ground.lat_lon(site.at)).map_or(0, |m| m.buildings.len());
+            println!(
+                "{name}: {marks} in the evidence; stood {:?} and {:?}",
+                super::inland::NAMED_BUILT.with(|b| b.borrow().clone()),
+                super::inland::BUILT.with(|b| b.borrow().clone())
+            );
             match built {
                 None => println!("{name}: none ({ms} ms)"),
                 Some(c) => {

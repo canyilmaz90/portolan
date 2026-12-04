@@ -3191,7 +3191,6 @@ mod tests {
                 near: vec![],
                 style: LOMBARD,
                 special: 0,
-                haven: 0,
                 is_town: false,
                 circle: 0.0,
                 evidence: 0,

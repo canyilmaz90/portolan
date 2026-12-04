@@ -1355,6 +1355,8 @@ thread_local! {
 thread_local! {
     /// The great buildings the last town built on this thread stood (for the tests).
     pub(super) static BUILT: std::cell::RefCell<Vec<Kind>> = const { std::cell::RefCell::new(Vec::new()) };
+    /// The forms of the named great buildings it stood (for the tests).
+    pub(super) static NAMED_BUILT: std::cell::RefCell<Vec<String>> = const { std::cell::RefCell::new(Vec::new()) };
 }
 
 /// Lines filed by where they run, to tell quickly how far a point is from the nearest of them (up to `CELL`).
@@ -2104,40 +2106,38 @@ fn street_town(
             break;
         }
     }
-    // In a walled small town of central/northern Italy, one to three slender noble towers rise near the piazza and
-    // main street (as San Gimignano's, Colle's, Montepulciano's and Pavia's towns kept in 1490), kept in `standing`
-    // so they read in silhouette from afar.
-    if is_town && is_walled {
-        let want_towers: usize = match fabric.stuff.style {
-            TUSCAN => rng.pick(&[2, 3, 4]),
-            LOMBARD | ROMAN => rng.pick(&[1, 2]),
-            _ => {
-                if rng.chance(0.45) {
-                    1
-                } else {
-                    0
-                }
-            }
-        };
+    // Its noble towers where the evidence counts them (`landmarks-1490.json`: Sansepolcro's twenty, Albenga's ten),
+    // slender among its houses about its piazza and along its main streets, kept in `standing` so they read in
+    // silhouette from afar; none where it counts none. (A terra murata laid along its spine has them there: below.)
+    let along_spine = spine.is_some() && is_town && is_walled;
+    if let Some(want_towers) = towers.filter(|_| !along_spine) {
+        let lines: Vec<Line> = streets.iter().filter(|l| l.len() >= 2).map(|l| Line::new(l.clone())).collect();
         let mut towers_placed = 0;
-        for attempt in 0..24 {
+        for attempt in 0..40 * want_towers {
             if towers_placed >= want_towers {
                 break;
             }
-            let a = edge.length() * ((attempt as f32 * 0.37 + 0.13) % 1.0);
-            let (p, u) = edge.at(a);
-            let n = outward(a);
             let side = rng.range(0.085, 0.115) * FINE;
-            let at = add(p, mul(n, rng.range(0.03, 0.18) * FINE + 0.5 * side));
+            let (at, u, n) = if attempt < 24 || lines.is_empty() {
+                let a = edge.length() * ((attempt as f32 * 0.37 + 0.13) % 1.0);
+                let (p, u) = edge.at(a);
+                let n = outward(a);
+                (add(p, mul(n, rng.range(0.03, 0.18) * FINE + 0.5 * side)), u, n)
+            } else {
+                let line = &lines[((rng.unit() * lines.len() as f32) as usize).min(lines.len() - 1)];
+                let (p, u) = line.at(line.length() * rng.range(0.04, 0.96));
+                let n = mul(turn(u), if rng.chance(0.5) { 1.0 } else { -1.0 });
+                (add(p, mul(n, MAIN + rng.range(0.01, 0.1) * FINE + 0.5 * side)), u, n)
+            };
             let quad = framed(at, u, n, (-0.5 * side, 0.5 * side), (-0.5 * side, 0.5 * side));
-            if quad.iter().all(|c| fits(*c)) && taken.free(&quad) {
+            if quad.iter().all(|c| fits(*c)) && taken.free(&grown(&quad, 0.02 * FINE)) {
                 taken.claim(&quad);
                 let c = middle(&quad);
                 let tall_outline = quad.map(|q| add(c, mul(sub(q, c), 1.0 / FINE)));
                 let from = standing.mark();
                 standing.tower(
                     &tall_outline,
-                    rng.range(0.32, 0.48),
+                    rng.range(0.36, 0.55),
                     shade(fabric.stuff.stone, rng.range(0.86, 1.06)),
                     None,
                 );
@@ -3324,10 +3324,14 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
     let mut rng = Rng(mix(site.seed ^ 0x51ed_270b));
     let pop = site.pop as f32;
     let size = (pop / 1000.0).sqrt();
-    let great = site.pop >= 200_000;
-    // (Its moat and Navigli are Milan's, a great city of the plain: no port had them, Palermo's walls stood on the
-    // Papireto's and Kemonia's banks and the sea: the joint pass.)
-    let moated = great && super::harbour::great(ground, site).is_none();
+    // What the evidence gives it (`evidence`, P-62): a seat's great buildings and waterworks, a small town's castle,
+    // cathedral and noble towers. A town the files do not list has none of them.
+    let marks = if site.is_town { None } else { super::evidence::seat(ground.lat_lon(site.at)) };
+    let small_marks = if site.is_town { super::evidence::small(ground.lat_lon(site.at)) } else { None };
+    // Its moat round its walls where it had one, filled from its canals (Milan's Fossa Interna, fed by the Naviglio
+    // Grande and the Martesana): as many canals out to the country as the evidence names.
+    let moated = marks.is_some_and(|m| m.waterworks().iter().any(|w| w.kind == "moat-canal"));
+    let navigli = marks.filter(|_| moated).map_or(0, |m| m.waterworks().iter().filter(|w| w.kind == "canal").count());
     let rome = site.special == ROME;
     let stuff = Stuff::of(style);
     let tiles = rgb(0.62, 0.36, 0.26);
@@ -4600,6 +4604,89 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
     let mut precincts: Vec<Precinct> = Vec::new();
     // The ground each takes: its precinct, or on the grid the cells it fills.
     let mut yards: Vec<[P2; 4]> = Vec::new();
+    // A town not laid out as it stood: its great buildings as the evidence gives them (`landmarks-1490.json`), each
+    // where it stood as the town is drawn (`true_place`), in the form of its kind (`evidence::Mark::building`); a
+    // small town's cathedral where it was a see. What its own plan already holds (Milan's Duomo, Pisa's, Ancona's;
+    // a castle its plan draws as its citadel) is not drawn twice. Each with where it stood.
+    let own_cathedral_drawn = own.is_some_and(|p| p.cathedral.is_some() || p.replaces.iter().any(|r| r == "cathedral"));
+    let has_citadel = own.is_some_and(|p| p.citadel.is_some());
+    let mut evidenced: Vec<(super::named::Building, P2)> = Vec::new();
+    // Where its heart stood, as its evidence places its communal palace and its cathedral (the seat's point is not
+    // always the old town's heart: Pavia's lies by its castle, at the walls): what stood about it is placed about the
+    // town's heart as drawn.
+    let shift = marks
+        .map(|m| {
+            m.buildings
+                .iter()
+                .filter(|b| b.kind == "palazzo-comunale" || b.kind == "cathedral")
+                .map(|b| b.at)
+                .collect::<Vec<_>>()
+        })
+        .filter(|at| !at.is_empty())
+        .map(|at| {
+            let (lat, lon) = ground.lat_lon(site.at);
+            let n = at.len() as f32;
+            let c = at.iter().fold([0.0, 0.0], |c, p| [c[0] + p[0] / n, c[1] + p[1] / n]);
+            [c[0] - lon, c[1] - lat]
+        })
+        .filter(|d| d[0].hypot(d[1]) < 0.02)
+        .unwrap_or([0.0, 0.0]);
+    let evidence_place = |at: [f32; 2]| true_place([at[0] - shift[0], at[1] - shift[1]]);
+    // The castles that stood on or by its walls: drawn as its citadel is, on its walls the way each lay.
+    let mut wall_castles: Vec<P2> = Vec::new();
+    if laid.is_none() {
+        const ORDER: [&str; 12] = [
+            "castle",
+            "cathedral",
+            "palazzo-comunale",
+            "baptistery",
+            "bell-tower",
+            "signorial-palace",
+            "friary",
+            "monastery",
+            "church",
+            "hospital",
+            "loggia",
+            "tower",
+        ];
+        let mut list: Vec<&super::evidence::Mark> = marks.map(|m| m.buildings.iter().collect()).unwrap_or_default();
+        list.sort_by_key(|m| ORDER.iter().position(|k| *k == m.kind).unwrap_or(ORDER.len()));
+        for m in list {
+            if (m.kind == "cathedral" && own_cathedral_drawn) || (m.kind == "castle" && has_citadel) {
+                continue;
+            }
+            let at = evidence_place(m.at);
+            // A castle on or by the walls stands on them (as the rule's citadel did); one far out in the country
+            // (San Vigilio over Bergamo) is left for the country's own drawing.
+            if m.kind == "castle" && outside(at) > -0.25 {
+                if outside(at) < 0.6 {
+                    wall_castles.push(at);
+                }
+                continue;
+            }
+            let right = hash((m.at[0] * 1e4) as i32, (m.at[1] * 1e4) as i32, 0x0c1a) < 0.5;
+            if let Some(mut b) = m.building(site.style, right) {
+                // (Its dome where it had one in 1490: Siena's, over its crossing.)
+                if m.kind == "cathedral" && own.is_some_and(|p| p.dome) {
+                    let high = 0.32 * b.long;
+                    b.dome = Some([0.72 * b.long, 0.36 * b.wide, high + 8.0, 0.4 * b.wide]);
+                }
+                evidenced.push((b, at));
+            }
+        }
+        if let Some(c) = small_marks.and_then(|s| s.cathedral.as_ref()) {
+            let m = super::evidence::Mark {
+                kind: "cathedral".to_string(),
+                at: c.at,
+                footprint: None,
+                unfinished: false,
+                crane: false,
+            };
+            if let Some(b) = m.building(site.style, false) {
+                evidenced.push((b, true_place(c.at)));
+            }
+        }
+    }
     // Laid out as it stood: its great buildings first, each at its place, its front the way it looked, in its own
     // form (`named`); none sought by rule.
     let mut named: Vec<(super::named::Mason, &super::named::Building)> = Vec::new();
@@ -4749,6 +4836,82 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             }
         }
     }
+    // The evidence's great buildings, each as near where it stood as there is room for it: inside the walls, on land,
+    // clear of the main streets, the squares and what stands already; its front toward the street or the square
+    // nearest it, square to the town's grid where it has one; as near that street as it may come. One with no room
+    // for it near its place is left out.
+    if !evidenced.is_empty() {
+        let h = NAMED_GRAND * 2.5 / ground.metres_a_unit(heart);
+        let near_mains = Near::new(&streets_in);
+        let square_ring: Vec<P2> = square.iter().chain(square.first()).copied().collect();
+        let fronts: Vec<&[P2]> = streets_in.iter().map(|l| l.as_slice()).chain([square_ring.as_slice()]).collect();
+        let nearest_front = |p: P2| -> Option<(P2, f32)> {
+            fronts
+                .iter()
+                .flat_map(|l| l.windows(2))
+                .map(|pair| {
+                    let along = sub(pair[1], pair[0]);
+                    let t = (dot(sub(p, pair[0]), along) / dot(along, along).max(1e-9)).clamp(0.0, 1.0);
+                    let q = add(pair[0], mul(along, t));
+                    (q, length(sub(p, q)))
+                })
+                .min_by(|a, b| a.1.total_cmp(&b.1))
+        };
+        let clear = |q: &[P2; 4], yards: &[[P2; 4]]| {
+            let probes: Vec<P2> = (0..=3)
+                .flat_map(|i| (0..=3).map(move |j| (i as f32 / 3.0, j as f32 / 3.0)))
+                .map(|(a, b)| lerp(lerp(q[0], q[1], a), lerp(q[3], q[2], a), b))
+                .collect();
+            probes.iter().all(|p| {
+                inside_by(*p, 0.06)
+                    && ground.buildable(land, *p, waterfront)
+                    && near_mains.away(*p) > MAIN + 0.01
+                    && !within(&square, *p)
+                    && away(&square_ring, *p) > 0.02
+                    && yards.iter().all(|y| !within(y, *p))
+            }) && yards.iter().all(|y| !overlap(y, q))
+        };
+        for (b, target) in &evidenced {
+            let [x0, x1, y0, y1] = super::named::extent(b);
+            let (mx, my) = (0.5 * (x0 + x1), 0.5 * (y0 + y1));
+            let mut best: Option<(f32, super::named::Mason, [P2; 4])> = None;
+            for ring in 0..=22 {
+                let r = 0.03 * ring as f32;
+                if best.as_ref().is_some_and(|(score, ..)| *score < r) {
+                    break;
+                }
+                let n = if ring == 0 { 1 } else { 8 + 4 * ring };
+                for k in 0..n {
+                    let a = TAU * (k as f32 + 0.5 * (ring % 2) as f32) / n as f32;
+                    let c = add(*target, [r * a.cos(), r * a.sin()]);
+                    let Some((q, d)) = nearest_front(c) else { continue };
+                    let way = if d > 1e-4 { mul(sub(q, c), 1.0 / d) } else { axis };
+                    let way = if small {
+                        way
+                    } else {
+                        arms.iter().copied().max_by(|p, q| dot(*p, way).total_cmp(&dot(*q, way))).unwrap_or(way)
+                    };
+                    let inward = mul(way, -1.0);
+                    let origin = sub(c, mul(add(mul(inward, mx), mul(turn(inward), my)), h));
+                    let mason = super::named::Mason { origin, inward, h, v: 1.25 * h };
+                    let quad = mason.ground(x0, x1, y0, y1);
+                    if !clear(&quad, &yards) {
+                        continue;
+                    }
+                    // (As near its place as it may stand, its front as near its street.)
+                    let gap = nearest_front(origin).map_or(0.0, |(_, d)| (d - MAIN).max(0.0));
+                    let score = r + 0.5 * gap;
+                    if best.as_ref().is_none_or(|(s, ..)| score < *s) {
+                        best = Some((score, mason, quad));
+                    }
+                }
+            }
+            if let Some((_, mason, quad)) = best {
+                yards.push(quad);
+                named.push((mason, b));
+            }
+        }
+    }
     let replaced = |kind: &str| own.is_some_and(|p| p.replaces.iter().any(|r| r == kind));
     // (The great buildings by rule have their yards after those of the named ones.)
     let named_yards = yards.len();
@@ -4778,37 +4941,43 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         #[derive(Clone, Copy, PartialEq)]
         enum Where {
             Square,
-            Ring(f32),
+            /// On its walls' highest ground.
             Walls,
-            /// About a quarter across the river, so far out toward its walls.
-            Across(usize, f32),
+            /// On its walls the way it lay from the heart (where it stood, as the town is drawn).
+            Toward(P2),
             /// As near where it stood as there is room (`towns-1490.json`'s `convents`).
             At(P2),
         }
-        // As the town is great: the lord's castle in a city with stone walls; the commune's palace from 20,000
-        // people, a cathedral from 30,000 (a bishop's city); a market hall, more churches and friaries in a city
-        // (a smaller town holds its market on its square).
+        // Only what stood in 1490, as the evidence gives it: its citadel where its plan has one (`towns-1490.json`:
+        // Milan's Castello di Porta Giovia, Pavia's Castello Visconteo, Verona's Castelvecchio; none in Florence,
+        // whose Fortezza da Basso is of 1534; the user, 2 December: "There is not a citadel in the city if I don't
+        // misread"), on its walls the way it lay; the castles on its walls the evidence lists (`wall_castles`); a
+        // small town's rocca on its walls the way it lay (`landmarks-1490.json`'s `castle`); a cathedral of its own
+        // form on its square (Milan's).
         let mut wants: Vec<(Kind, Where, (f32, f32))> = Vec::new();
-        // (Only where one stood in 1490, as `towns-1490.json` lists them with their sources: Milan's Castello di Porta
-        // Giovia, Pavia's Castello Visconteo, Verona's Castelvecchio; none in Florence, whose Fortezza da Basso is of
-        // 1534. The user, 2 December: "There is not a citadel in the city if I don't misread".)
-        if own.is_some_and(|p| p.citadel.is_some()) && !replaced("citadel") {
-            wants.push((
-                Kind::Citadel,
-                Where::Walls,
-                if great { (GRAND * 1.08, GRAND * 0.76) } else { (GRAND * 0.8, GRAND * 0.56) },
-            ));
-        } else if site.is_town && site.walls > 0 {
-            let is_hill = ground.metres(heart) > 160.0 || ground.grade(heart) > 130.0;
-            if is_hill || site.pop >= 3000 || rng.chance(0.45) {
-                let s = 0.52 * GRAND;
-                wants.push((Kind::Rocca, Where::Walls, (s * 0.62, s * 0.46)));
-            }
+        if let Some(c) = own.and_then(|p| p.citadel.as_ref()).filter(|_| !replaced("citadel")) {
+            // (Its size as the plan gives it, its front and depth in metres; else as the citadels are drawn.)
+            let sizes = match c.get("size").and_then(|v| serde_json::from_value::<[f32; 2]>(v.clone()).ok()) {
+                Some([across, deep]) => {
+                    let h = NAMED_GRAND * 2.5 / ground.metres_a_unit(heart);
+                    (across * h, deep * h)
+                }
+                None => (GRAND * 0.8, GRAND * 0.56),
+            };
+            let toward = marks
+                .and_then(|m| m.buildings.iter().find(|b| b.kind == "castle"))
+                .map(|b| evidence_place(b.at))
+                .filter(|at| length(sub(*at, heart)) > 0.15);
+            wants.push((Kind::Citadel, toward.map_or(Where::Walls, Where::Toward), sizes));
         }
-        if size > 4.5 && !replaced("palace") {
-            wants.push((Kind::Palace, Where::Square, (GRAND * 0.56, GRAND * 0.44)));
+        for at in &wall_castles {
+            wants.push((Kind::Citadel, Where::Toward(*at), (GRAND * 0.8, GRAND * 0.56)));
         }
-        if size > 5.5 && !replaced("cathedral") {
+        if let Some(c) = small_marks.and_then(|s| s.castle.as_ref()) {
+            let s = 0.52 * GRAND;
+            wants.push((Kind::Rocca, Where::Toward(true_place(c.at)), (s * 0.62, s * 0.46)));
+        }
+        if own.is_some_and(|p| p.cathedral.is_some()) && !replaced("cathedral") {
             // (A cathedral of its own form runs back from its front on the square, as Milan's from its piazza.)
             let sizes = if let Some(c) = own.and_then(|p| p.cathedral.as_ref()) {
                 let h = NAMED_GRAND * 2.5 / ground.metres_a_unit(heart);
@@ -4818,49 +4987,14 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             };
             wants.push((Kind::Cathedral, Where::Square, sizes));
         }
-        if size > 10.0 {
-            wants.push((Kind::Market, Where::Ring(0.4), (GRAND * 0.56, GRAND * 0.42)));
-        }
-        // Its convents (each a church, its cloisters and ranges, its walled orto behind): where they stood if the
-        // file lists them (Florence's seven great ones), or else by rule toward the walls, where the orders settled.
+        // Its convents where they stood, as the file lists them (each a church, its cloisters and ranges, its walled
+        // orto behind).
         let listed: Vec<P2> = own
             .filter(|_| !small)
             .map(|p| p.convents.iter().filter_map(|c| c.at.map(true_place)).collect())
             .unwrap_or_default();
         for at in &listed {
             wants.push((Kind::Friary, Where::At(*at), CONVENT));
-        }
-        let by_rule = listed.is_empty();
-        if size > 6.0 && by_rule {
-            wants.push((Kind::Friary, Where::Ring(0.82), CONVENT));
-        }
-        if size > 8.5 {
-            wants.push((Kind::Basilica, Where::Ring(0.55), (GRAND * 0.44, GRAND * 0.4)));
-            if by_rule {
-                wants.push((Kind::Friary, Where::Ring(0.8), CONVENT));
-            }
-        }
-        if size > 11.0 {
-            wants.push((Kind::Basilica, Where::Ring(0.6), (GRAND * 0.44, GRAND * 0.4)));
-            if by_rule {
-                wants.push((Kind::Friary, Where::Ring(0.78), CONVENT));
-            }
-        }
-        // A quarter across the river has its share of them (Florence's Oltrarno its Santo Spirito and its
-        // Carmine): the churches and friaries about the town's heart and about each quarter's in turn, and one more
-        // church in a quarter that would have none.
-        let mut turn_of = 0;
-        for want in &mut wants {
-            if let Where::Ring(f) = want.1 {
-                let i = turn_of % quarters.len();
-                if i > 0 {
-                    want.1 = Where::Across(i, f);
-                }
-                turn_of += 1;
-            }
-        }
-        for i in (1..quarters.len()).filter(|i| !small && size > 6.0 && turn_of <= *i) {
-            wants.push((Kind::Basilica, Where::Across(i, 0.45), (GRAND * 0.44, GRAND * 0.4)));
         }
         let edge = Line::new(square.iter().chain(square.first()).copied().collect());
         let turned = rng.unit();
@@ -4881,7 +5015,9 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                 && squares.iter().all(|q| !overlap(rect, q))
                 && yards.iter().all(|y| !overlap(y, rect))
         };
-        for (kind, at, sizes) in wants.iter().copied().filter(|w| !small && !matches!(w.1, Where::Walls)) {
+        for (kind, at, sizes) in
+            wants.iter().copied().filter(|w| !small && !matches!(w.1, Where::Walls | Where::Toward(_)))
+        {
             let mut best: Option<(f32, [P2; 4], P2, P2)> = None;
             // The palace and the cathedral on the heart's square, in the Roman core about it, or where the core has
             // no room for them (by a river), on the grid on the heart's own bank.
@@ -4924,19 +5060,6 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                         }
                     }
                 }
-                if let Where::Ring(f) = at {
-                    for k in 0..72 {
-                        let a = TAU * k as f32 / 72.0;
-                        let d = [a.cos(), a.sin()];
-                        for f in [f - 0.1, f, f + 0.08] {
-                            let front = add(heart, mul(d, f * radius_at(&walls_ring, a)));
-                            let rect = grown(&Precinct::new(kind, front, d, sizes).outline, 0.05 * GRAND);
-                            if rect.iter().all(|p| wheel.on_wheel(*p)) {
-                                candidates.push((bend.quad(&rect), bend.at(front), d));
-                            }
-                        }
-                    }
-                }
                 {
                     for (rect, front, facing) in candidates {
                         let c = middle(&rect);
@@ -4956,15 +5079,8 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                                 }
                                 away(&edge.points, front)
                             }
-                            Where::Ring(f) => {
-                                (length(sub(c, heart)) / radius_at(&walls_ring, angle_of(heart, c)).max(0.2) - f).abs()
-                            }
-                            Where::Across(i, f) => {
-                                let q = &quarters[i];
-                                (length(sub(c, q.heart)) / radius_at(&q.walls, angle_of(q.heart, c)).max(0.2) - f).abs()
-                            }
                             Where::At(p) => 4.0 * length(sub(c, p)),
-                            Where::Walls => continue,
+                            Where::Walls | Where::Toward(_) => continue,
                         } + jitter
                             - 0.1 * apart;
                         if best.as_ref().is_none_or(|b| score < b.0) && span_fits(&rect, &yards) {
@@ -5025,7 +5141,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                 yards.push(rect);
             }
         }
-        for (kind, at, sizes) in wants.into_iter().filter(|w| small || matches!(w.1, Where::Walls)) {
+        for (kind, at, sizes) in wants.into_iter().filter(|w| small || matches!(w.1, Where::Walls | Where::Toward(_))) {
             // Each tries every way round, starting where the last of its kind is not.
             let start = turned + 0.37 * precincts.len() as f32;
             let candidates: Vec<(P2, P2)> = match at {
@@ -5036,32 +5152,26 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                         (add(p, mul(n, MAIN)), n)
                     })
                     .collect(),
-                Where::Ring(f) => (0..36)
-                    .flat_map(|k| {
-                        let a = TAU * (start + k as f32 / 36.0);
-                        let d = [a.cos(), a.sin()];
-                        [f, f - 0.1, f + 0.08].map(|f| (add(heart, mul(d, f * radius_at(&walls_ring, a))), d))
-                    })
-                    .collect(),
-                Where::Across(i, f) => (0..36)
-                    .flat_map(|k| {
-                        let q = &quarters[i];
-                        let a = TAU * (start + k as f32 / 36.0);
-                        let d = [a.cos(), a.sin()];
-                        [f, f - 0.1, f + 0.08].map(|f| (add(q.heart, mul(d, f * radius_at(&q.walls, a))), d))
-                    })
-                    .collect(),
                 Where::At(p) => vec![(p, axis)],
-                Where::Walls => {
+                Where::Walls | Where::Toward(_) => {
                     let mut by_height: Vec<usize> = (0..Rays::COUNT).collect();
-                    by_height.sort_by(|a, b| {
-                        let h =
-                            |k: usize| ground.metres(on_ring(heart, &walls_ring, TAU * k as f32 / Rays::COUNT as f32));
-                        h(*b).total_cmp(&h(*a))
-                    });
+                    if let Where::Toward(p) = at {
+                        // (The rays nearest the way it lay first, then on round.)
+                        let want = angle_of(heart, p);
+                        let off =
+                            |k: usize| ((TAU * k as f32 / Rays::COUNT as f32 - want + PI).rem_euclid(TAU) - PI).abs();
+                        by_height.sort_by(|a, b| off(*a).total_cmp(&off(*b)));
+                    } else {
+                        by_height.sort_by(|a, b| {
+                            let h = |k: usize| {
+                                ground.metres(on_ring(heart, &walls_ring, TAU * k as f32 / Rays::COUNT as f32))
+                            };
+                            h(*b).total_cmp(&h(*a))
+                        });
+                    }
                     by_height
                         .into_iter()
-                        .take(40)
+                        .take(if matches!(at, Where::Toward(_)) { Rays::COUNT } else { 40 })
                         .map(|k| {
                             let d = ray(k);
                             (
@@ -5833,7 +5943,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
     {
         let c = middle(&square);
         well_by(&mut standing, c);
-        let stalls = if precincts.iter().any(|p| p.kind == Kind::Market) { 4 } else { 10 };
+        let stalls = 10;
         for _ in 0..stalls {
             let at = lerp(c, rng.pick(&square), rng.range(0.25, 0.75));
             if streets_in.iter().all(|m| away(m, at) > MAIN + 0.02 * FINE) && length(sub(at, c)) > 0.05 * SQUARE {
@@ -5986,7 +6096,11 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             &precincts,
             if spine.is_some() { &outside_walls } else { &outside },
             (site.is_town, site.walls > 0),
-            (spine.as_ref(), own.and_then(|p| p.towers)),
+            (
+                spine.as_ref(),
+                own.and_then(|p| p.towers)
+                    .or_else(|| small_marks.and_then(|s| s.noble_towers.as_ref()).and_then(|t| t.count)),
+            ),
         );
         lanes_in = laid_out.0;
         // (A small town's houses and gardens kept off by all that is laid after them: the fields come up to them.)
@@ -5999,11 +6113,12 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
     }
     #[cfg(test)]
     BUILT.with(|b| *b.borrow_mut() = precincts.iter().map(|p| p.kind).collect());
+    #[cfg(test)]
+    NAMED_BUILT.with(|b| *b.borrow_mut() = named.iter().map(|(_, b)| b.form.clone()).collect());
     for (kind, precinct) in precincts.iter().map(|p| (p.kind, p)) {
         let town = Town {
             frame: &precinct.frame,
             stone: stuff.stone,
-            marble: stuff.marble,
             tiles,
             church: stuff.church,
             special: site.special,
@@ -6014,25 +6129,19 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             let mason = own_cathedral(precinct, NAMED_GRAND * 2.5 / ground.metres_a_unit(heart));
             let stuffs = super::named::Stuffs { marble: stuff.church, stone: stuff.stone, tiles };
             super::named::build(&mut standing, &mut soil, &mason, c, &stuffs, &mut rng);
-            let at = mason.drawn(0.38 * c.long, 0.22 * c.wide);
-            scaled(&mut standing, &mut soil, at, GRAND, |standing, _| crane(standing, at, mason.inward));
+            // Its crane where the evidence has one standing on it in 1490 (Milan's, at the tiburio begun that year).
+            if marks.is_some_and(|m| m.buildings.iter().any(|b| b.kind == "cathedral" && b.crane)) {
+                let at = mason.drawn(0.38 * c.long, 0.22 * c.wide);
+                scaled(&mut standing, &mut soil, at, GRAND, |standing, _| crane(standing, at, mason.inward));
+            }
             continue;
         }
         // Built at the town's own measure, drawn GRAND (or 0.52 * GRAND for a small town's rocca) about its front.
         let scale = if kind == Kind::Rocca { 0.52 * GRAND } else { GRAND };
         scaled(&mut standing, &mut soil, precinct.at, scale, |standing, soil| match kind {
-            Kind::Citadel => town.citadel(standing, soil, b, great),
+            Kind::Citadel => town.citadel(standing, soil, b),
             Kind::Rocca => town.rocca(standing, soil, b),
-            Kind::Palace => town.palace(standing, soil, b),
-            Kind::Cathedral => {
-                town.cathedral(standing, soil, b, &mut rng);
-                // A great inland city's cathedral still building, its crane at its crossing (Milan's, in 1490).
-                if great {
-                    crane(standing, town.at(b.s1 - 0.05, b.t1 - 0.06), precinct.frame.inland(0.0));
-                }
-            }
-            Kind::Market => town.market(standing, soil, b, &mut rng),
-            Kind::Basilica => town.basilica(standing, soil, b),
+            Kind::Cathedral => town.cathedral(standing, soil, b, &mut rng),
             Kind::Friary => town.convent(standing, soil, b, &mut rng),
         });
     }
@@ -6452,7 +6561,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                 .filter(|(g, _)| *g > 0.55)
                 .collect();
             gaps.sort_by(|a, b| b.0.total_cmp(&a.0));
-            for (_, theta) in gaps.into_iter().take(2) {
+            for (_, theta) in gaps.into_iter().take(navigli) {
                 let k = ((theta.rem_euclid(TAU) / TAU * Rays::COUNT as f32).round() as usize) % Rays::COUNT;
                 let dir = [theta.cos(), theta.sin()];
                 let side = turn(dir);
@@ -6816,7 +6925,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
     }
 
     // Downhill valley brooks outside the walls, suburbs and built yards where no river or Naviglio runs nearby.
-    if !has_windmills(style) && !great && !has_wet_river(ground, heart, walled + 2.0) {
+    if !has_windmills(style) && !moated && !has_wet_river(ground, heart, walled + 2.0) {
         let mut avoid_roads: Vec<Vec<P2>> = mains.iter().map(|m| m.line.points.clone()).collect();
         avoid_roads.extend(ways.list.iter().map(|w| w.line.clone()));
         let at_villages: Vec<P2> = villages.iter().map(|(v, _, _)| *v).collect();
@@ -7090,10 +7199,16 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
     // two out from it, fishing boats off the shore.
     let stones = super::harbour::Stones { pale: stuff.pale_stone, tiles };
     let surveyed = laid.and_then(|l| l.harbour.as_ref()).zip(survey.as_ref());
-    let great = if surveyed.is_none() { super::harbour::great(ground, site) } else { None };
+    let built_haven = if surveyed.is_none() { super::harbour::of(ground, site) } else { None };
+    // (An open town's waterfront is its own edge.)
+    let open_ring: Vec<P2> = (0..48).map(|k| on_ring(heart, &walls_ring, TAU * k as f32 / 48.0)).collect();
+    // Boats drawn up on the beach before it where its port was an open beach (`harbours-1490.json`), or on its lake's
+    // shore; none on a sea shore where it had no port.
+    let beach = super::evidence::port(ground.lat_lon(site.at), site.is_town).is_some_and(|p| p.form == "open-beach");
     if let Some((works, s)) = surveyed {
         super::harbour::laid(&mut standing, ground, s, works, &stones, &mut rng);
-    } else if let (Some(g), Some(ring)) = (great, circuits.first()) {
+    } else if let Some(g) = built_haven {
+        let ring = circuits.first().map_or(open_ring.as_slice(), |c| c.as_slice());
         let lee = own.and_then(|p| {
             let at = p.haven_at?;
             let mpu = ground.metres_a_unit(heart);
@@ -7101,7 +7216,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             let sv = Survey { lon, lat, centre: heart, per_m: p.place_scale.unwrap_or(2.5) / mpu, shore: None };
             Some((sv.place(at), p.mole_from.map(|m| sv.place(m))))
         });
-        super::harbour::by_rule(&mut standing, ground, g, ring, walled, size, lee, &stones, &mut rng);
+        super::harbour::by_rule(&mut standing, ground, g, ring, walled, lee, &stones, &mut rng);
     } else {
         let mut drawn: Vec<P2> = Vec::new();
         let mut jetties: Vec<P2> = Vec::new();
@@ -7114,6 +7229,10 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             else {
                 continue;
             };
+            let lake = !super::open_sea(ground, edge);
+            if !beach && !lake {
+                continue;
+            }
             let up = unit(ground.inland(edge));
             if rng.chance(0.6) && drawn.iter().all(|b| length(sub(*b, edge)) > 0.11) {
                 let at = add(edge, mul(up, rng.range(0.02, 0.06)));
@@ -7122,7 +7241,9 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                 drawn.push(at);
             }
             let end = sub(edge, mul(up, rng.range(0.35, 0.5)));
-            if jetties.len() < 2
+            // (A timber jetty or two on a lake's shore; on the sea none the evidence does not give.)
+            if lake
+                && jetties.len() < 2
                 && rng.chance(0.3)
                 && ground.shore(end) < -0.15
                 && jetties.iter().all(|j| length(sub(*j, edge)) > 0.8)

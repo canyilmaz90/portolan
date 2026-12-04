@@ -130,10 +130,7 @@ func _ready() -> void:
 		push_error(error)
 	map.set_politics(sim.holders(), sim.province_numbers())
 	map.set_overlords(sim.overlords())
-	var towns := PackedVector2Array()
-	for seat in sim.seats().seat:
-		towns.append(map.project(seat.x, seat.y))
-	map.build_rivers(terrain.heights, towns)
+	map.build_rivers(terrain.heights, Settlements.drawn_towns(map, sim.seats().seat))
 	forest.share_rivers(map.river_material())
 	for river in map.river_instances:
 		forest.add_mask(river, Forest.Mask.RIVER)
@@ -981,6 +978,27 @@ func _bench(dir: String, views_only: bool) -> void:
 		# Small towns, laid along their streets: Gubbio on its hillside, Varese.
 		["gubbio", map.project(12.58, 43.35), 3.5, 0.0, 50.0],
 		["varese", map.project(8.82, 45.82), 3.5, 0.0, 50.0],
+		# The seats whose great buildings, harbours and banks come from landmarks-1490.json and harbours-1490.json (P-62):
+		# inland seats, river towns, Adriatic and island ports; and two small towns, one under its rocca (Soncino), one
+		# of noble towers (Sansepolcro).
+		["lucca", map.project(10.505, 43.843), 4.0],
+		["lucca-close", map.project(10.505, 43.843), 2.2, 0.0, 45.0],
+		["siena", map.project(11.331, 43.318), 4.0],
+		["siena-close", map.project(11.331, 43.318), 2.2, 0.0, 45.0],
+		["perugia", map.project(12.389, 43.111), 4.0],
+		["ferrara", map.project(11.62, 44.836), 4.0],
+		["ferrara-close", map.project(11.62, 44.836), 2.2, 0.0, 45.0],
+		["mantua", map.project(10.794, 45.158), 4.0],
+		["bergamo", map.project(9.67, 45.70), 4.0],
+		["ravenna", map.project(12.199, 44.418), 4.0],
+		["trani", map.project(16.418, 41.277), 4.0],
+		["lecce", map.project(18.172, 40.352), 4.0],
+		["messina", map.project(15.555, 38.19), 4.0],
+		["cagliari", map.project(9.113, 39.217), 4.0],
+		["trieste", map.project(13.77, 45.648), 4.0],
+		["capodistria", map.project(13.73, 45.548), 4.0],
+		["soncino", map.project(9.8705, 45.399), 2.2, 0.0, 45.0],
+		["sansepolcro", map.project(12.141, 43.572), 2.2, 0.0, 45.0],
 		["venice", map.project(12.32, 45.47), 6.0],
 		["venice-low", map.project(12.345, 45.462), 4.0, 200.0, MapCamera.MIN_PITCH],
 		["venice-close", map.project(12.352, 45.452), MapCamera.MIN_HEIGHT, 200.0, MapCamera.MIN_PITCH],

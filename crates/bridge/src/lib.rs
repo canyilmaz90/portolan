@@ -575,6 +575,14 @@ impl SimHost {
         }
     }
 
+    /// Each county's walls as they stood in 1490 by the evidence (the content's `walls`, 0 where none is found yet), in
+    /// the content's order: what the map draws, whatever the sim has built since.
+    #[func]
+    fn county_walls(&self) -> PackedInt32Array {
+        let Some(world) = &self.world else { return PackedInt32Array::new() };
+        world.content.counties.iter().map(|c| c.walls as i32).collect()
+    }
+
     /// Every county's chief resource (the richest; 0 for none), and the resources by number: {county ([resource
     /// number]), names, icons, kinds ("need", "coin" or "trade")}.
     #[func]
@@ -1575,7 +1583,14 @@ impl TownWork {
                     &borders,
                     &shores,
                     Some(&self.heights),
-                    &self.seats[..self.seat_count].iter().map(|s| s.at).collect::<Vec<_>>(),
+                    // (Tamed only by the towns drawn: settlements.gd's `drawn_towns`.)
+                    &self
+                        .seats
+                        .iter()
+                        .zip(&self.styles)
+                        .filter(|(_, style)| **style != 0)
+                        .map(|(s, _)| s.at)
+                        .collect::<Vec<_>>(),
                     self.width as f32,
                 );
                 bands.into_iter().filter(near).collect()
@@ -1696,9 +1711,8 @@ impl TownWork {
             roads: passing,
             near,
             style: self.styles[k],
-            // Its landmarks in the low four bits, its haven in the high (settlements.gd's SPECIAL and HAVEN).
+            // Its landmarks (settlements.gd's SPECIAL).
             special: self.specials[k] & 0x0f,
-            haven: self.specials[k] >> 4,
             is_town: !seat.is_seat,
             circle,
             evidence: self.evidence[k],

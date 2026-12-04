@@ -140,9 +140,6 @@ pub struct Site {
     /// Landmarks of its own: `FLORENCE`'s dome, `PISA`'s leaning tower, `ROME`'s ancient walls about its fields and
     /// ruins; `VENICE` is a city on its lagoon (`venice`); 0 for none.
     pub special: u8,
-    /// A port's haven as history knew it (`HAVENS`: 1 an inlet closed by its chain, 2 a bay behind one mole, 3 two
-    /// moles round a basin, 4 a river's mouth between piers, 5 an open beach); 0 to read it from its coast.
-    pub haven: u8,
     /// True for a small town of `places.bin`; false for a county seat.
     pub is_town: bool,
     /// Road handoff circle radius in layout units (`roads::Network::circles`); if `<= 0.0`, defaults to `roads::reach`.
@@ -165,6 +162,7 @@ pub const VENICE: u8 = 5;
 pub const VENETIAN: u8 = 6;
 
 mod country;
+mod evidence;
 mod harbour;
 mod inland;
 mod named;
@@ -3367,15 +3365,14 @@ const TILES: [(f32, f32, f32); 8] = [
     (0.58, 0.41, 0.33),
 ];
 
-/// What a town of a `style` is built of: whether of brick, the stone of its walls and of its bridges, its marble,
-/// its churches' color and stuff.
+/// What a town of a `style` is built of: whether of brick, the stone of its walls and of its bridges, its churches'
+/// color and stuff.
 #[derive(Clone, Copy)]
 struct Stuff {
     style: u8,
     brick: bool,
     stone: Rgb,
     pale_stone: Rgb,
-    marble: Rgb,
     church: (Rgb, f32),
 }
 
@@ -3394,7 +3391,6 @@ impl Stuff {
                 _ => rgb(0.77, 0.67, 0.5),
             },
             pale_stone: rgb(0.84, 0.77, 0.62),
-            marble: rgb(0.91, 0.88, 0.8),
             // Its churches: striped marble in Liguria and Tuscany, brick in the Po plain, travertine and pale stone
             // south.
             church: match style {
@@ -3427,14 +3423,11 @@ impl Stuff {
 /// What a precinct holds.
 #[derive(Clone, Copy, Debug, PartialEq)]
 enum Kind {
-    Citadel,
-    Palace,
-    Cathedral,
-    Market,
-    Basilica,
-    Friary,
-    // Last, so the others keep the numbers their layouts are seeded by.
-    Rocca,
+    // (Numbered as they were, so each keeps the number its layout is seeded by.)
+    Citadel = 0,
+    Cathedral = 2,
+    Friary = 5,
+    Rocca = 6,
 }
 
 /// A turn of the town's wall: a tower stands here, and a gate between it and the next if `gate`.
@@ -3448,7 +3441,6 @@ struct Node {
 struct Town<'a> {
     frame: &'a Frame,
     stone: Rgb,
-    marble: Rgb,
     tiles: Rgb,
     /// What its churches are built of: their color and stuff.
     church: (Rgb, f32),
@@ -3590,47 +3582,15 @@ impl Town<'_> {
         monument(out, self.at(s0 + 0.1, t1 - 0.07), 2);
     }
 
-    /// The palace: four wings around a court, an arcade on its square, and its tall tower with a turret on its
-    /// crown; a column on the square before it.
-    fn palace(&self, out: &mut Geometry, soil: &mut Geometry, b: Block) {
-        let Block { s0, s1, t0, t1 } = b;
-        soil.lay(&self.quad(s0 - 0.04, s1 + 0.04, t0 - 0.1, t1 + 0.04), &[[1.0, 1.0]], rgb(0.74, 0.52, 0.4), PAVED);
-        let plaster = rgb(0.85, 0.71, 0.5);
-        let tiles = shade(self.tiles, 0.95);
-        let (sa, sb, ta, tb) = (s0 + 0.02, s1 - 0.02, t0 + 0.12, t1 - 0.02);
-        let wing = 0.09;
-        let storey = STOREY * 1.35;
-        let tall = storey * 4.0;
-        out.hall(&self.quad(sa, sb, ta, ta + wing), tall, plaster, ARCADE, storey, tiles, true);
-        out.hall(&self.quad(sa, sb, tb - wing, tb), tall, plaster, PLASTER, storey, tiles, true);
-        out.hall(&self.deep(sa, sa + wing, ta + wing, tb - wing), tall * 0.9, plaster, PLASTER, storey, tiles, false);
-        out.hall(&self.deep(sb - wing, sb, ta + wing, tb - wing), tall * 0.9, plaster, PLASTER, storey, tiles, false);
-        // Its tower; the Palazzo Vecchio's in Florence, the tallest in the town.
-        let at = self.at(sa + 0.09, ta + 0.045);
-        let angle = self.square(sa);
-        let tall = if self.special == FLORENCE { 0.8 } else { 0.56 };
-        out.great_tower(at, 0.06, 4, angle, tall, shade(self.stone, 1.04), None);
-        let turret = ngon(at, 0.032, 4, angle);
-        out.walls(at, &turret, tall, tall + 0.11 + 0.028, self.stone, BATTLEMENT, (0.028, 0.11, 0.0), 0.9);
-        out.top(at, &turret, tall + 0.11, shade(self.stone, 0.8), STONE);
-        monument(out, self.at((s0 + s1) / 2.0 + 0.12, t0 + 0.02), 0);
-    }
-
     /// The citadel: its own curtain from round tower to round tower around a ward, a gate toward the town, its
-    /// great keep and its hall; greater, with more towers and a second hall, in a great city.
-    fn citadel(&self, out: &mut Geometry, soil: &mut Geometry, b: Block, great: bool) {
+    /// great keep and its hall.
+    fn citadel(&self, out: &mut Geometry, soil: &mut Geometry, b: Block) {
         let Block { s0, s1, t0, t1 } = b;
         let stone = shade(self.stone, 0.92);
         soil.lay(&self.quad(s0 - 0.06, s1 + 0.06, t0 - 0.06, t1 + 0.08), &[[1.0, 0.1]], rgb(0.62, 0.52, 0.38), EARTH);
         let (sm, tm) = ((s0 + s1) / 2.0, (t0 + t1) / 2.0);
         let mut ring = vec![self.at(s0, t0), self.at(sm - 0.09, t0), self.at(sm + 0.09, t0), self.at(s1, t0)];
-        if great {
-            ring.push(self.at(s1, tm));
-        }
         ring.extend([self.at(s1, t1), self.at(sm, t1 + 0.07), self.at(s0, t1)]);
-        if great {
-            ring.push(self.at(s0, tm));
-        }
         for k in 0..ring.len() {
             let (p, q) = (ring[k], ring[(k + 1) % ring.len()]);
             let at_gate = k == 1 || k == 2;
@@ -3657,17 +3617,6 @@ impl Town<'_> {
         out.top(keep, &turret, 0.7, shade(stone, 0.8), STONE);
         let plain = shade(self.stone, 1.05);
         out.hall(&self.quad(s0 + 0.1, sm - 0.03, t1 - 0.2, t1 - 0.09), 0.11, plain, STONE, STOREY, self.tiles, false);
-        if great {
-            out.hall(
-                &self.deep(s0 + 0.1, s0 + 0.2, t0 + 0.12, tm - 0.02),
-                0.1,
-                plain,
-                STONE,
-                STOREY,
-                self.tiles,
-                false,
-            );
-        }
     }
 
     /// A compact Italian rocca (hilltop or terra murata fortress of 1490, after Montalcino, San Gimignano,
@@ -3699,63 +3648,6 @@ impl Town<'_> {
             self.tiles,
             false,
         );
-    }
-
-    /// The market: a brick-paved square with its loggia, its stalls under their awnings and its fountain.
-    fn market(&self, out: &mut Geometry, soil: &mut Geometry, b: Block, rng: &mut Rng) {
-        let Block { s0, s1, t0, t1 } = b;
-        soil.lay(&self.quad(s0 - 0.04, s1 + 0.04, t0 - 0.04, t1 + 0.04), &[[1.0, 1.0]], rgb(0.72, 0.5, 0.38), PAVED);
-        let storey = STOREY * 1.7;
-        let loggia = self.quad(s0 + 0.05, s0 + 0.34, t1 - 0.17, t1 - 0.04);
-        out.hall(&loggia, storey * 2.0, rgb(0.86, 0.75, 0.56), ARCADE, storey, self.tiles, true);
-        for row in 0..2 {
-            for k in 0..4 {
-                let (s, t) = (s0 + 0.07 + k as f32 * 0.085 + rng.range(-0.01, 0.01), t0 + 0.05 + row as f32 * 0.075);
-                let cloth = rgb_of(rng.pick(&[
-                    (0.72, 0.22, 0.17),
-                    (0.88, 0.82, 0.66),
-                    (0.22, 0.36, 0.55),
-                    (0.8, 0.6, 0.22),
-                    (0.32, 0.46, 0.3),
-                ]));
-                let stall = self.quad(s, s + 0.055, t, t + 0.04);
-                let foot = middle(&stall);
-                let goods = self.quad(s + 0.008, s + 0.047, t + 0.008, t + 0.032);
-                out.prism(foot, &goods, 0.0, 0.014, rgb(0.46, 0.34, 0.22), WOOD);
-                out.face(
-                    &[up(stall[0], 0.03), up(stall[1], 0.03), up(stall[2], 0.047), up(stall[3], 0.047)],
-                    &[[0.0, 0.0]],
-                    foot,
-                    [0.0, 1.0, 0.0],
-                    &[shade(cloth, 0.82), shade(cloth, 0.82), cloth, cloth],
-                    PLAIN,
-                );
-            }
-        }
-        monument(out, self.at(s1 - 0.1, t0 + 0.13), 1);
-    }
-
-    /// A domed church of brick: a cross of four arms around an eight-sided middle under a green dome, and a
-    /// slender bell tower.
-    fn basilica(&self, out: &mut Geometry, soil: &mut Geometry, b: Block) {
-        let Block { s0, s1, t0, t1 } = b;
-        soil.lay(&self.quad(s0 - 0.04, s1 + 0.04, t0 - 0.04, t1 + 0.04), &[[1.0, 0.0]], rgb(0.78, 0.68, 0.52), PAVED);
-        let brick = rgb(0.74, 0.5, 0.38);
-        let (sm, tm) = (s0 + 0.2, (t0 + t1) / 2.0 + 0.02);
-        let at = self.at(sm, tm);
-        out.hall(&self.quad(sm - 0.17, sm + 0.17, tm - 0.05, tm + 0.05), 0.15, brick, BRICK, STOREY, self.tiles, false);
-        out.hall(&self.deep(sm - 0.05, sm + 0.05, tm - 0.17, tm + 0.17), 0.15, brick, BRICK, STOREY, self.tiles, false);
-        // Its crossing under a low tiled roof of four slopes (no dome: the user, 2 December, of the blue domes over
-        // Italy's churches, none of which the Catena shows), a little higher than its arms.
-        let crossing = self.quad(sm - 0.06, sm + 0.06, tm - 0.06, tm + 0.06);
-        out.walls(at, &crossing, 0.0, 0.19, brick, BRICK, (BAY, STOREY, 0.0), 0.7);
-        out.spire(at, &crossing, 0.19, 0.05, self.tiles, ROOF);
-        let bell = self.at(s1 - 0.05, t0 + 0.07);
-        let square = self.square(s1);
-        out.walls(bell, &ngon(bell, 0.042, 4, square), 0.0, 0.48, brick, BRICK, (BAY, STOREY, 0.0), 0.7);
-        out.prism(bell, &ngon(bell, 0.049, 4, square), 0.48, 0.53, self.marble, STONE);
-        out.spire(bell, &ngon(bell, 0.04, 4, square), 0.53, 0.18, self.tiles, ROOF);
-        monument(out, self.at(s1 - 0.08, t1 - 0.08), 2);
     }
 
     /// A convent of the friars as they stood toward a town's walls in 1490 (Santa Maria Novella, Santa Croce, Santo
@@ -5124,47 +5016,39 @@ fn open_sea(ground: &Ground, p: P2) -> bool {
     })
 }
 
-/// A port's haven, as its coast makes it (`city`'s harbor): a deep inlet closed by its chain, a bay sheltered by one
-/// mole from its open hand, an open rocky shore with two moles round a basin, a low shore's river mouth between
-/// two piers (how far along the shore), or an open beach.
+/// A port's haven as it was built in 1490 (`harbours-1490.json`): a natural inlet closed by two short moles and its
+/// chain, a bay sheltered by one mole from its open hand, a natural harbour with its quays and no moles, or a river's
+/// mouth between two piers (how far along the shore).
 #[derive(Clone, Copy, Debug, PartialEq)]
 enum Haven {
     Inlet,
     Bay,
-    Moles,
+    Quay,
     Canal(f32),
-    Beach,
 }
 
-/// The ground's slope behind a port's waterfront (metres a map pixel) from which its shore is rock.
-const ROCKY: f32 = 30.0;
-
-/// A port's haven, and the hand of its shore (along its frame) the open sea comes from. As history knew it where the
-/// seat says (`Site::haven`); else as its coast makes it, looking out from its waterfront over some 5 map pixels of
-/// sea: how much of it land closes in, and from which hand the open sea comes; whether the shore is rock (its slope
-/// behind the waterfront) or a low beach; whether a river comes out by it. On a lake, or for a small port, a beach.
-fn haven_of(ground: &Ground, frame: &Frame, site: &Site, half: f32) -> (Haven, f32) {
-    let size = (site.pop as f32 / 1000.0).sqrt();
+/// A port's haven as its evidence gives it (`evidence::Port`): a mole's port a bay behind its mole; a natural
+/// inlet behind its moles (and its chain, if it had one), or along its quays where it had no moles; a river's mouth
+/// between its piers where it was built as a canal port, or along its quays. None where nothing was built (an open
+/// beach, a river mouth with no works, no port). And the hand of its shore (along its frame) the open sea comes
+/// from, looking out from its waterfront over some 5 map pixels of sea.
+fn haven_of(ground: &Ground, frame: &Frame, site: &Site, half: f32, port: &evidence::Port) -> Option<(Haven, f32)> {
     let span = half + 0.36;
     let from = frame.at(0.0, -0.3);
     let seaward = mul(frame.inland(0.0), -1.0);
     let along = unit(sub(frame.at(1.0, 0.0), frame.at(-1.0, 0.0)));
     let step = 5.0 / ground.scale / 50.0;
-    let (mut closed, mut looked, mut open) = (0usize, 0usize, [0.0f32, 0.0]);
+    let mut open = [0.0f32, 0.0];
     for k in 0..48 {
         let a = TAU * k as f32 / 48.0;
         let d = [a.cos(), a.sin()];
         if dot(d, seaward) < 0.15 {
             continue;
         }
-        looked += 1;
-        if (1..=50).any(|s| ground.shore(add(from, mul(d, step * s as f32))) > 0.0) {
-            closed += 1;
-        } else {
+        if !(1..=50).any(|s| ground.shore(add(from, mul(d, step * s as f32))) > 0.0) {
             open = add(open, d);
         }
     }
-    let shelter = closed as f32 / looked.max(1) as f32;
     let toward = dot(open, along);
     let hand = if toward.abs() > 0.25 * length(open).max(1e-3) {
         toward.signum()
@@ -5173,27 +5057,19 @@ fn haven_of(ground: &Ground, frame: &Frame, site: &Site, half: f32) -> (Haven, f
     } else {
         -1.0
     };
-    let rock = (-4..=4).map(|i| ground.grade(frame.at(i as f32 * 0.2 * half, 0.5))).sum::<f32>() / 9.0;
     let mouth = (0..=40)
         .map(|i| -span - 0.5 + (2.0 * span + 1.0) * i as f32 / 40.0)
         .filter(|s| ground.river(frame.at(*s, 0.2)) || ground.river(frame.at(*s, 0.45)))
         .min_by(|a, b| a.abs().total_cmp(&b.abs()));
-    let haven = if !open_sea(ground, from) || size <= 6.0 {
-        Haven::Beach
-    } else {
-        match site.haven {
-            1 => Haven::Inlet,
-            2 => Haven::Bay,
-            3 => Haven::Moles,
-            4 => Haven::Canal(mouth.unwrap_or(0.0)),
-            5 => Haven::Beach,
-            _ if shelter > 0.5 => Haven::Inlet,
-            _ if shelter > 0.15 => Haven::Bay,
-            _ if rock > ROCKY => Haven::Moles,
-            _ => mouth.map_or(Haven::Beach, Haven::Canal),
-        }
+    let haven = match port.form.as_str() {
+        "mole" => Haven::Bay,
+        "natural-inlet" if port.has("moles") && port.has("chain") => Haven::Inlet,
+        "natural-inlet" if port.has("moles") => Haven::Bay,
+        "natural-inlet" | "river-mouth" if port.has("quays") && !port.has("canal") => Haven::Quay,
+        "river-mouth" if port.has("canal") || port.has("moles") => Haven::Canal(mouth.unwrap_or(0.0)),
+        _ => return None,
     };
-    (haven, hand)
+    Some((haven, hand))
 }
 
 /// How many houses the last inland town built on this thread stood within its walls.
@@ -5920,11 +5796,13 @@ mod tests {
             near: vec![],
             style: LIGURIAN,
             special: 0,
-            haven: 0,
             is_town: false,
             circle: 0.0,
             evidence: 0,
         };
+        // (A port with its mole, its quays and its light, as its evidence would give it.)
+        let port = evidence::test_port("mole", &["moles", "quays", "lighthouse"]);
+        evidence::TEST_PORT.with(|t| t.set(Some(port)));
         let built = city(&ground(&parts), &site).expect("a city by the sea");
         let g = &built.standing;
         assert!(g.indices.len() > 10_000, "{} indices", g.indices.len());
@@ -5944,6 +5822,7 @@ mod tests {
         assert!(!built.ground.indices.is_empty());
         // The same city again.
         let again = city(&ground(&parts), &site).unwrap();
+        evidence::TEST_PORT.with(|t| t.set(None));
         assert_eq!(again.standing.positions, built.standing.positions);
     }
 
@@ -5960,7 +5839,6 @@ mod tests {
             near: vec![],
             style: LIGURIAN,
             special: 0,
-            haven: 0,
             is_town: false,
             circle: 0.0,
             evidence: 0,
@@ -6040,7 +5918,6 @@ mod tests {
             near: vec![],
             style: VENETIAN,
             special: VENICE,
-            haven: 0,
             is_town: false,
             circle: 0.0,
             evidence: 0,
@@ -6058,9 +5935,10 @@ mod tests {
     }
 
     #[test]
-    fn every_town_of_their_rank_has_its_palace_and_its_cathedral() {
-        // A town of 20,000 people has its commune's palace, of 30,000 a cathedral (`inland::town`): always, even
-        // where a river runs close past its heart and hems its old town in (Asti's had none, 29 November).
+    fn every_seat_has_the_palace_and_the_cathedral_its_evidence_gives() {
+        // A seat whose evidence lists its commune's palace and its cathedral by its square has them (`inland::town`):
+        // always, even where a river runs close past its heart and hems its old town in (Asti's had none, 29
+        // November); and none of the rule's, whatever its people (P-62).
         let parts = coast(60.0);
         for (offset, pop, seed) in [
             (None, 32_000, 3),
@@ -6107,15 +5985,24 @@ mod tests {
                 near: vec![],
                 style: LOMBARD,
                 special: 0,
-                haven: 0,
                 is_town: false,
                 circle: 0.0,
                 evidence: 0,
             };
+            let (lat, lon) = ground.lat_lon(site.at);
+            let d = 0.0012;
+            let seat = evidence::test_seat(
+                [lon, lat],
+                &[("cathedral", lon + d, lat + 0.5 * d), ("palazzo-comunale", lon - d, lat - 0.5 * d)],
+            );
+            evidence::TEST_SEAT.with(|t| t.set(Some(seat)));
             city(&ground, &site).expect("a town");
+            evidence::TEST_SEAT.with(|t| t.set(None));
             let built = inland::BUILT.with(|b| b.borrow().clone());
-            assert!(built.contains(&Kind::Palace), "{pop} people (river {offset:?}) and no palace: {built:?}");
-            assert!(built.contains(&Kind::Cathedral), "{pop} people (river {offset:?}) and no cathedral: {built:?}");
+            let named = inland::NAMED_BUILT.with(|b| b.borrow().clone());
+            assert!(built.is_empty(), "{pop} people: buildings of the rule {built:?}");
+            assert!(named.iter().any(|f| f == "bargello"), "{pop} people (river {offset:?}) and no palace: {named:?}");
+            assert!(named.iter().any(|f| f == "church"), "{pop} people (river {offset:?}) and no cathedral: {named:?}");
         }
     }
 
@@ -6147,7 +6034,6 @@ mod tests {
             near: vec![],
             style: LOMBARD,
             special: 0,
-            haven: 0,
             is_town: false,
             circle: 0.0,
             evidence: 0,
@@ -6233,7 +6119,6 @@ mod tests {
                 near: vec![],
                 style: LOMBARD,
                 special: 0,
-                haven: 0,
                 is_town: false,
                 circle: 0.0,
                 evidence: 0,
@@ -6269,7 +6154,6 @@ mod tests {
             near: vec![],
             style: LOMBARD,
             special: 0,
-            haven: 0,
             is_town: false,
             circle: 0.0,
             evidence: 0,
@@ -6304,7 +6188,6 @@ mod tests {
             near: vec![],
             style: LIGURIAN,
             special: 0,
-            haven: 0,
             is_town: false,
             circle: 0.0,
             evidence: 0,
@@ -6364,7 +6247,6 @@ mod tests {
             near: vec![],
             style,
             special: 0,
-            haven: 0,
             is_town: false,
             circle: 0.0,
             evidence: 0,
@@ -6449,7 +6331,6 @@ mod ways_tests {
                 near: vec![],
                 style: LOMBARD,
                 special: 0,
-                haven: 0,
                 is_town: false,
                 circle: 0.0,
                 evidence: 0,

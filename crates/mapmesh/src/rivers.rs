@@ -193,7 +193,7 @@ fn corrected(point: [f32; 2]) -> [f32; 2] {
 /// `custom2`, per vertex: how its width varies along it (about 0.7 to 1.4), how many times wider than its water its
 /// gravel bed is (1 where it runs in one channel), how much it wanders among islands (0 to 1), and how sharply its
 /// course bends (1 / its radius in map pixels, positive toward the first side): what the ground (`heights`, read for
-/// how steeply each river falls: `beds`) makes of it, but within a town (`towns`: the county seats, map pixels) a
+/// how steeply each river falls: `beds`) makes of it, but within a town (`towns`: the towns drawn as towns, map pixels) a
 /// river runs between banks, in one channel. Without heights every river runs in one channel. `custom3`: how
 /// many of its bed's widths along it is (so the bars and threads drawn along it keep their size as it widens), how
 /// braided it would be but for the towns (its water as clear), and two zeros.
@@ -1097,7 +1097,8 @@ struct Beds {
 /// How near a town (map pixels) a river runs in one channel between banks, as the walls and embankments of Florence,
 /// Verona and Turin held their rivers (the Carta della Catena's Arno, and the Adige under Verona's walls), and how far
 /// out its bed is free to braid: clear of the walled town and its watergate bridges, while letting the open valley
-/// outside the walls take its natural gravel bed.
+/// outside the walls take its natural gravel bed. Only by the towns drawn as towns (P-62: a county seat drawn as a
+/// cluster of houses, or not at all, leaves its river as the land makes it).
 const CONFINED: f32 = 1.35;
 const CONFINED_FAR: f32 = 2.6;
 

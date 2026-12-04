@@ -12,7 +12,7 @@ use super::*;
 const SHRINK: (f32, f32) = (0.25, 0.33);
 
 /// What a named building is laid from (`towns-1490.json`'s `laid.buildings`).
-#[derive(serde::Deserialize, Clone)]
+#[derive(serde::Deserialize, Clone, Default)]
 #[serde(rename_all = "camelCase")]
 pub(super) struct Building {
     pub form: String,
@@ -192,7 +192,7 @@ pub(super) fn build(out: &mut Geometry, soil: &mut Geometry, m: &Mason, b: &Buil
         "milan" => milan(out, soil, m, b, s),
         "round" => round(out, soil, m, b, s),
         "leaning" => leaning(out, m, b, s),
-        "tower" => plain_tower(out, m, b),
+        "tower" => plain_tower(out, m, b, s),
         "camposanto" => camposanto(out, soil, m, b, s, rng),
         "arena" => arena(out, soil, m, b),
         "castle" => castle(out, soil, m, b, s),
@@ -904,9 +904,11 @@ fn leaning(out: &mut Geometry, m: &Mason, b: &Building, s: &Stuffs) {
 }
 
 /// A tall square tower of a great house (Bologna's Asinelli, 97 metres, and the Garisenda, cut down to some 48 and
-/// leaning): brick, battlemented, in pieces that lean with it.
-fn plain_tower(out: &mut Geometry, m: &Mason, b: &Building) {
-    let brick = rgb(0.68, 0.46, 0.34);
+/// leaning): brick, battlemented, in pieces that lean with it; of the town's stone where it was built of stone
+/// (`stuff`: Lucca's Torre Guinigi, Perugia's Torre degli Sciri).
+fn plain_tower(out: &mut Geometry, m: &Mason, b: &Building, s: &Stuffs) {
+    let (brick, stuff) =
+        if b.stuff == "stone" { (shade(s.stone, 0.92), STONE) } else { (rgb(0.68, 0.46, 0.34), BRICK) };
     let at = m.at(0.0, 0.0);
     let half = 0.5 * b.wide * std::f32::consts::SQRT_2;
     let lean = mul(mul(m.inward, -1.0), b.lean.to_radians().tan() * m.r(1.0) / m.y(1.0));
@@ -914,7 +916,7 @@ fn plain_tower(out: &mut Geometry, m: &Mason, b: &Building) {
     for k in 0..pieces {
         let (y0, y1) = (b.high * k as f32 / pieces as f32, b.high * (k + 1) as f32 / pieces as f32);
         let c = add(at, mul(lean, m.y(0.5 * (y0 + y1))));
-        out.walls(c, &ngon(c, m.r(half), 4, m.square()), m.y(y0), m.y(y1), brick, BRICK, (BAY, STOREY, 0.0), 0.7);
+        out.walls(c, &ngon(c, m.r(half), 4, m.square()), m.y(y0), m.y(y1), brick, stuff, (BAY, STOREY, 0.0), 0.7);
     }
     let c = add(at, mul(lean, m.y(b.high)));
     let crown = ngon(c, m.r(half * 1.12), 4, m.square());
