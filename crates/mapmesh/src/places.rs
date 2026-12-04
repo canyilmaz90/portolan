@@ -3,11 +3,14 @@
 
 /// Magic header bytes for the places binary format.
 const MAGIC: &[u8; 4] = b"PLC1";
-const VERSION: u32 = 1;
+const VERSION: u32 = 2;
 
 /// Place kinds (`scripts/places/format.ts`).
 pub const PLACE_TOWN: u8 = 1;
 pub const PLACE_VILLAGE: u8 = 2;
+
+/// Sentinel for `Place::walls` when no 1490 wall evidence has been found (or not surveyed, e.g. villages).
+pub const WALLS_UNKNOWN: u8 = 255;
 
 /// Historical evidence bits (`scripts/places/format.ts`).
 pub const EVIDENCE_BURINGH: u8 = 1;
@@ -40,6 +43,8 @@ pub struct Place {
     pub kind: u8,
     /// Bitmask of `EVIDENCE_*`.
     pub evidence: u8,
+    /// Historical walls standing in 1490: 0 open, 1 simple circuit, 2 towers and gates, 3 rocca/citadel, or `WALLS_UNKNOWN` (255).
+    pub walls: u8,
     /// Town name in its form of 1490 (empty for villages).
     pub name: String,
 }
@@ -116,6 +121,7 @@ pub fn parse_places(bytes: &[u8]) -> Result<Places, String> {
             county: u16_le(bytes, at + 12),
             kind: bytes[at + 14],
             evidence: bytes[at + 15],
+            walls: bytes[at + 22],
             name,
         });
     }
@@ -155,7 +161,8 @@ mod tests {
             buf.push(p.evidence);
             buf.extend_from_slice(&off.to_le_bytes());
             buf.extend_from_slice(&(raw.len() as u16).to_le_bytes());
-            buf.extend_from_slice(&0u16.to_le_bytes());
+            buf.push(p.walls);
+            buf.push(0);
         }
         buf[names_len_at..names_len_at + 4].copy_from_slice(&(names.len() as u32).to_le_bytes());
         buf.extend_from_slice(&names);
@@ -173,6 +180,7 @@ mod tests {
                 county: 3707,
                 kind: PLACE_TOWN,
                 evidence: EVIDENCE_HAND | EVIDENCE_COMMUNE,
+                walls: 2,
                 name: "Colle di Val d'Elsa".into(),
             },
             Place {
@@ -182,6 +190,7 @@ mod tests {
                 county: 3707,
                 kind: PLACE_VILLAGE,
                 evidence: 0,
+                walls: WALLS_UNKNOWN,
                 name: String::new(),
             },
         ];
@@ -194,7 +203,7 @@ mod tests {
     #[test]
     fn rejects_bad_magic_and_truncated_input() {
         assert!(parse_places(b"NOPE").is_err());
-        assert!(parse_places(b"PLC1\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00").is_err());
+        assert!(parse_places(b"PLC1\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00").is_err());
     }
 
     #[test]
@@ -209,6 +218,8 @@ mod tests {
         assert_eq!(decoded.counties.len(), 167);
         assert_eq!(towns.len(), 459);
         assert!(towns.iter().all(|t| !t.name.is_empty() && t.pop >= 1000));
+        assert!(towns.iter().all(|t| t.walls <= 3 || t.walls == WALLS_UNKNOWN));
+        assert!(towns.iter().filter(|t| t.walls <= 3).count() > 200);
         assert!(towns.iter().any(|t| t.name == "Montepulciano"));
         assert!(towns.iter().any(|t| t.name == "San Gimignano"));
     }

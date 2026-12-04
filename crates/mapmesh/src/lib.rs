@@ -35,7 +35,7 @@ pub use labels::{Label, LabelMap};
 pub use noise::tiling_noise;
 pub use places::{
     EVIDENCE_BURINGH, EVIDENCE_COMMUNE, EVIDENCE_HAND, EVIDENCE_MOVED, EVIDENCE_PLACED, EVIDENCE_SEE, PLACE_TOWN,
-    PLACE_VILLAGE, Place, PlaceCounty, Places, parse_places,
+    PLACE_VILLAGE, Place, PlaceCounty, Places, WALLS_UNKNOWN, parse_places,
 };
 pub use ports::{CoastField, Port, PortName};
 pub use rivers::{River, RiverBand, build_rivers, parse_rivers, river_bands};
