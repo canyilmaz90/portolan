@@ -100,7 +100,8 @@ var _small_walls := PackedInt32Array()
 ## Small towns of `places.bin`, exposed for close-zoom names (`names.gd`).
 var town_positions := PackedVector2Array()
 var town_names := PackedStringArray()
-var town_pops := PackedInt32Array()
+## Their sizes as they stood in 1490, in hectares (data/map/sizes-1490.json, through the bridge).
+var town_sizes := PackedFloat32Array()
 ## The towns standing: id -> {walls, node} (separated into seats and small towns for independent cache budgets);
 ## and those asked for, nearest first, with their walls.
 var _towns := {}
@@ -134,15 +135,16 @@ func build(map: WorldMap, sim: SimHost, terrain: Terrain) -> void:
 	for model in HOUSES + [WALL, KEEP]:
 		_meshes[model] = load("res://map/models/%s.res" % model)
 	var seats: PackedVector2Array = sim.seats().seat
-	var sizes := sim.county_sizes()
-	var pops: PackedInt32Array = sizes.pop
+	# Each town of Italy is sized by its own evidence of 1490 in the bridge (data/map/sizes-1490.json), never by the
+	# sim's people; they still count the placeholder houses of the seats outside Italy (`_settlement`), which no
+	# evidence sizes yet.
+	var pops: PackedInt32Array = sim.county_sizes().pop
 	# Each seat's walls as they stood in 1490 by the evidence (the content's `walls`, read once: the world of 1490,
 	# not the sim's).
 	var walls: PackedInt32Array = sim.county_walls()
 	_walls = walls
-	_seat_count = pops.size()
+	_seat_count = seats.size()
 	_city_materials(map, terrain)
-	var all_pops := PackedInt32Array()
 	var all_counties := PackedInt32Array()
 	var region := PackedByteArray()
 	var special := PackedByteArray()
@@ -151,7 +153,6 @@ func build(map: WorldMap, sim: SimHost, terrain: Terrain) -> void:
 	var names: PackedStringArray = sim.seats().names
 	for i in _seat_count:
 		_at.append(map.project(seats[i].x, seats[i].y))
-		all_pops.append(pops[i])
 		all_counties.append(i + 1)
 		region.append(VENETIAN if names[i] == "Venice" else (_style(seats[i]) if not names[i] in LEFT_OUT else 0))
 		special.append(SPECIAL.get(names[i], 0))
@@ -165,7 +166,6 @@ func build(map: WorldMap, sim: SimHost, terrain: Terrain) -> void:
 		var parsed := Towns.read_towns(decompressed) if not decompressed.is_empty() else {}
 		if not parsed.is_empty():
 			town_positions = parsed.positions
-			town_pops = parsed.pops
 			town_names = parsed.names
 			var town_counties: PackedInt32Array = parsed.counties
 			var town_evidence: PackedByteArray = parsed.evidence
@@ -174,7 +174,6 @@ func build(map: WorldMap, sim: SimHost, terrain: Terrain) -> void:
 				var p := town_positions[j]
 				var st := _style_of(map.unproject(p))
 				_at.append(p)
-				all_pops.append(town_pops[j])
 				all_counties.append(town_counties[j])
 				region.append(st)
 				special.append(0)
@@ -183,7 +182,6 @@ func build(map: WorldMap, sim: SimHost, terrain: Terrain) -> void:
 	_built = towns.start(map.ids, terrain.coast_bytes, map.width, map.height, terrain.coast_zero, terrain.coast_steps,
 		terrain.heights, terrain.relief, {
 			"seats": _at,
-			"pops": all_pops,
 			"counties": all_counties,
 			"seat_count": _seat_count,
 			"region": region,
@@ -192,6 +190,7 @@ func build(map: WorldMap, sim: SimHost, terrain: Terrain) -> void:
 			"walls": place_walls,
 		}, map.river_bytes, map.finest_bytes)
 	_small_walls = towns.small_walls()
+	town_sizes = towns.town_hectares()
 	_roads_laid = _built.is_empty()
 	# The towns' level ground, which every shader's ground and the camera's read.
 	var cells := towns.flat_size()

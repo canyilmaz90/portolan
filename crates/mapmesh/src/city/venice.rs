@@ -867,7 +867,7 @@ pub(super) fn venice(ground: &Ground, site: &Site) -> City {
         standing.great_tower(end, 0.04, 4, PI / 4.0, 0.22, brick, None);
     }
     standing.shrink_by(walls_from, mestre, (1.0, 0.5), true);
-    let reach = crate::roads::reach(site.pop as f32);
+    let reach = crate::roads::reach(site.size.radius);
     let mut ways = Ways::new();
     for link in &site.links {
         let line: Vec<P2> = link.points.iter().map(|p| ground.local(*p)).collect();

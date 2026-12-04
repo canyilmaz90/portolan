@@ -167,7 +167,8 @@ func place(kind: Kind, group_of: PackedInt32Array, names: Dictionary) -> void:
 
 
 ## Names the small towns of `places.bin` at close zoom only, set straight just below each town's walls.
-func place_towns(positions: PackedVector2Array, town_names: PackedStringArray, pops: PackedInt32Array) -> void:
+## (`sizes`: each town's hectares in 1490, the greater's name kept where two would overlap.)
+func place_towns(positions: PackedVector2Array, town_names: PackedStringArray, sizes: PackedFloat32Array) -> void:
 	_quads[Kind.TOWN].clear()
 	_meta[Kind.TOWN].clear()
 	for i in positions.size():
@@ -184,7 +185,7 @@ func place_towns(positions: PackedVector2Array, town_names: PackedStringArray, p
 			red = 0.0,
 		}
 		var built := _lay_out(Kind.TOWN, text, label)
-		built[1].importance = float(pops[i])
+		built[1].importance = sizes[i] if i < sizes.size() else 0.0
 		_quads[Kind.TOWN][i] = built[0]
 		_meta[Kind.TOWN][i] = built[1]
 	_rebuild(Kind.TOWN)

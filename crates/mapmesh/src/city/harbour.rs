@@ -378,7 +378,7 @@ fn boats(out: &mut Geometry, ground: &Ground, at: P2, reach: f32, clear: &dyn Fn
 /// (`harbours-1490.json`, `haven_of`): none where the file lists none, or no port.
 pub(super) fn of(ground: &Ground, site: &Site) -> Option<(Haven, f32, Frame, &'static super::evidence::Port)> {
     let port = super::evidence::port(ground.lat_lon(site.at), site.is_town)?;
-    let half = if site.is_town { small_walled(site.pop as f32) + 0.4 } else { town_half(site.pop as f32) };
+    let half = if site.is_town { site.size.radius + 0.4 } else { town_half(site.size.radius) };
     // (By the water: with room along the shore in its own county.)
     let frame = Frame::new(ground, site.at, 2.0 * half + 2.6).filter(|frame| {
         let (west, east) = frame.room(ground, site.county, half);
@@ -615,7 +615,7 @@ mod tests {
             let site = Site {
                 at,
                 county: p.county,
-                pop: p.pop,
+                size: crate::town_size(8192, at, false, 0.37),
                 seed: k as u32,
                 walls: if p.walls == crate::places::WALLS_UNKNOWN { 0 } else { p.walls },
                 links: vec![],
@@ -665,17 +665,17 @@ mod tests {
             HeightField::from_row_deltas(&zst("godot/data/terrain/height.i16.zst"), 16384, 8192, 0.5).unwrap();
         let relief = HeightField::from_row_deltas(&zst("godot/data/terrain/relief.i16.zst"), 8192, 4096, 1.0).unwrap();
         let ports = [
-            ("genoa", 8.93, 44.41, 55_700, LIGURIAN),
-            ("naples", 14.25, 40.85, 123_000, SOUTHERN),
-            ("ancona", 13.51, 43.62, 66_600, ROMAN),
-            ("palermo", 13.36, 38.12, 318_800, SOUTHERN),
-            ("savona", 8.475, 44.31, 41_700, LIGURIAN),
-            ("venice", 12.295, 45.48, 230_600, VENETIAN),
-            ("chiavari", 9.32, 44.32, 13_900, LIGURIAN),
+            ("genoa", 8.93, 44.41, LIGURIAN),
+            ("naples", 14.25, 40.85, SOUTHERN),
+            ("ancona", 13.51, 43.62, ROMAN),
+            ("palermo", 13.36, 38.12, SOUTHERN),
+            ("savona", 8.475, 44.31, LIGURIAN),
+            ("venice", 12.295, 45.48, VENETIAN),
+            ("chiavari", 9.32, 44.32, LIGURIAN),
         ];
         let pick = std::env::var("PORTS").unwrap_or_default();
-        // (SEATS=name:lon:lat:pop:style,... builds those instead, and prints what great buildings each stood.)
-        let seats: Vec<(String, f32, f32, u32, u8)> = std::env::var("SEATS")
+        // (SEATS=name:lon:lat:style,... builds those instead, and prints what great buildings each stood.)
+        let seats: Vec<(String, f32, f32, u8)> = std::env::var("SEATS")
             .unwrap_or_default()
             .split(',')
             .filter_map(|s| {
@@ -685,16 +685,15 @@ mod tests {
                     f.get(1)?.parse().ok()?,
                     f.get(2)?.parse().ok()?,
                     f.get(3)?.parse().ok()?,
-                    f.get(4)?.parse().ok()?,
                 ))
             })
             .collect();
-        let ports: Vec<(String, f32, f32, u32, u8)> = if seats.is_empty() {
-            ports.iter().map(|(n, lon, lat, pop, style)| (n.to_string(), *lon, *lat, *pop, *style)).collect()
+        let ports: Vec<(String, f32, f32, u8)> = if seats.is_empty() {
+            ports.iter().map(|(n, lon, lat, style)| (n.to_string(), *lon, *lat, *style)).collect()
         } else {
             seats
         };
-        for (name, lon, lat, pop, style) in ports {
+        for (name, lon, lat, style) in ports {
             let name = name.as_str();
             if !pick.is_empty() && !pick.split(',').any(|p| p == name) {
                 continue;
@@ -718,7 +717,7 @@ mod tests {
             let site = Site {
                 at,
                 county: ground.county(at),
-                pop,
+                size: crate::town_size(8192, at, true, 0.37),
                 seed: 7,
                 walls: 2,
                 links: vec![],

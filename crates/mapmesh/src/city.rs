@@ -48,6 +48,7 @@ use std::collections::{HashMap, HashSet};
 use std::f32::consts::{PI, TAU};
 
 use crate::heights::HeightField;
+pub use crate::sizes::TownSize;
 
 /// What a face is made of, in a vertex's color's alpha (tenths): the shader gives each its surface (a photograph
 /// of plaster, masonry, tiles, planks or brick, tinted by the face's color) and draws windows by bay and storey on
@@ -120,14 +121,14 @@ pub(crate) const WALLED_HIGH: f32 = 0.26;
 /// not drawn as much larger than life as the houses were, but no smaller than the woods' own trees allow.
 const TREE_FINE: f32 = 0.5;
 
-/// A town to build: its seat (map pixels), its county's number, its people, its seed and its walls as the sim has
-/// them (0 none, 1 a town's, 2 and up stone); the network's roads that leave it (`crate::roads`), and the stretches
+/// A town to build: its seat (map pixels), its county's number, its size as it stood in 1490 (`sizes`), its seed and
+/// its walls as the evidence gives them (0 none, 1 a town's, 2 and up stone); the network's roads that leave it (`crate::roads`), and the stretches
 /// of the network drawn near it (beyond the towns' circles: its links' too, as they run on).
 #[derive(Clone, Debug)]
 pub struct Site {
     pub at: [f32; 2],
     pub county: u16,
-    pub pop: u32,
+    pub size: TownSize,
     pub seed: u32,
     pub walls: u8,
     pub links: Vec<Link>,
@@ -178,32 +179,29 @@ pub struct Link {
     pub rank: u8,
 }
 
-/// A town a road leads to: where its seat is (map pixels), its people, its county's number, and whether it is a
-/// county seat (`true`) or a small town of `places.bin` (`false`).
+/// A town a road leads to: where its seat is (map pixels), its size as it stood in 1490, its county's number, and
+/// whether it is a county seat (`true`) or a small town of `places.bin` (`false`).
 #[derive(Clone, Debug)]
 pub struct Neighbor {
     pub at: [f32; 2],
-    pub pop: f32,
+    pub size: TownSize,
     pub county: u16,
     pub is_seat: bool,
 }
 
-/// How far a town of `pop` reaches along its shore each way from its middle (or across, inland), in the layout's
-/// units.
-pub(crate) fn town_half(pop: f32) -> f32 {
-    (0.36 * (pop / 1000.0).sqrt()).clamp(1.3, 3.4)
+/// How far a town whose walls are `walled` across (its radius, in the layout's units) reaches along its shore each
+/// way from its middle (or across, inland): some 1.7 times its walls' radius, its borghi and gardens beyond them.
+pub(crate) fn town_half(walled: f32) -> f32 {
+    (walled * 0.36 / 0.21).clamp(1.3, 3.4)
 }
 
-/// Walled radius of a small town of `places.bin` (layout units): varies smoothly from 0.32 (1,000 people) to 0.92
-/// (16,000 people), meeting the smallest seats seamlessly so town sizes read along a believable spread.
-pub fn small_walled(pop: f32) -> f32 {
-    (0.20 * (pop / 1000.0).sqrt() + 0.12).clamp(0.32, 3.8)
-}
-
-/// Effective walled radius of a seat or small town (layout units), used to partition territory without cutting any
-/// town's walls.
-pub(crate) fn walled_radius(pop: f32, is_seat: bool) -> f32 {
-    if is_seat { (0.21 * (pop / 1000.0).sqrt()).clamp(0.55, 3.8) } else { small_walled(pop) }
+/// Latitude and longitude in degrees at map pixel `r` of a map `width` pixels across (Miller's projection).
+pub(crate) fn miller_lat_lon(width: usize, r: [f32; 2]) -> (f32, f32) {
+    let top = 1.25 * (PI / 4.0 + 0.4 * 84f32.to_radians()).tan().ln();
+    let y = top - r[1] / (width as f32 / TAU);
+    let lat = (2.5 * (0.8 * y).exp().atan() - 0.625 * PI).to_degrees();
+    let lon = r[0] / width as f32 * 360.0 - 180.0;
+    (lat, lon)
 }
 
 /// A way laid on the land: its middle line (layout units), half its width, and its rank.
@@ -487,12 +485,7 @@ impl Ground<'_> {
 
     /// Latitude and longitude in degrees at `p` (Miller's projection).
     pub(crate) fn lat_lon(&self, p: [f32; 2]) -> (f32, f32) {
-        let r = self.real(p);
-        let top = 1.25 * (PI / 4.0 + 0.4 * 84f32.to_radians()).tan().ln();
-        let y = top - r[1] / (self.width as f32 / TAU);
-        let lat = (2.5 * (0.8 * y).exp().atan() - 0.625 * PI).to_degrees();
-        let lon = r[0] / self.width as f32 * 360.0 - 180.0;
-        (lat, lon)
+        miller_lat_lon(self.width, self.real(p))
     }
 
     /// The point of the layout at longitude `lon` and latitude `lat` in degrees (`lat_lon`'s inverse).
@@ -668,21 +661,21 @@ impl Share {
 impl Land<'_> {
     /// Its own county only.
     fn own<'a>(site: &'a Site, ground: &Ground) -> Land<'a> {
-        let walled = walled_radius(site.pop as f32, !site.is_town);
-        let circle = if site.is_town { walled + 0.9 } else { town_half(site.pop as f32) + 1.2 };
+        let walled = site.size.radius;
+        let circle = if site.is_town { walled + 0.9 } else { town_half(walled) + 1.2 };
         Land {
             site,
             home: site.at,
-            pull: pull(site.pop as f32),
+            pull: pull(&site.size),
             walled,
             circle,
             others: site
                 .near
                 .iter()
                 .map(|n| {
-                    let ow = walled_radius(n.pop, n.is_seat);
-                    let oc = if n.is_seat { town_half(n.pop) + 1.2 } else { ow + 0.9 };
-                    (ground.local(n.at), pull(n.pop), oc, ow, !n.is_seat)
+                    let ow = n.size.radius;
+                    let oc = if n.is_seat { town_half(ow) + 1.2 } else { ow + 0.9 };
+                    (ground.local(n.at), pull(&n.size), oc, ow, !n.is_seat)
                 })
                 .collect(),
             shares: Vec::new(),
@@ -743,9 +736,10 @@ impl Land<'_> {
     }
 }
 
-/// How hard a town of `pop` pulls its growth toward it.
-fn pull(pop: f32) -> f32 {
-    pop.max(1000.0).sqrt()
+/// How hard a town pulls its growth toward it: by its own size as it stood (its walls' radius), so that two towns
+/// share the ground between them each by its size.
+fn pull(size: &TownSize) -> f32 {
+    size.radius.max(0.1)
 }
 
 /// Triangles to draw: for each vertex its place (x, its height above the ground its piece stands on, z), its
@@ -5788,7 +5782,7 @@ mod tests {
         let site = Site {
             at: [32.0, 39.6],
             county: 1,
-            pop: 60_000,
+            size: TownSize::like(60_000.0, true),
             seed: 11,
             walls: 2,
             links: vec![],
@@ -5831,7 +5825,7 @@ mod tests {
         let site = |at: [f32; 2], county: u16, pop: u32| Site {
             at,
             county,
-            pop,
+            size: TownSize::like(pop as f32, true),
             seed: 1,
             walls: 2,
             links: vec![],
@@ -5854,11 +5848,11 @@ mod tests {
             Land {
                 site: me,
                 home: me.at,
-                pull: pull(me.pop as f32),
-                walled: walled_radius(me.pop as f32, !me.is_town),
+                pull: pull(&me.size),
+                walled: me.size.radius,
                 circle: 0.0,
                 others: Vec::new(),
-                shares: vec![Share { county: other.county, seat: other.at, pull: pull(other.pop as f32) }],
+                shares: vec![Share { county: other.county, seat: other.at, pull: pull(&other.size) }],
                 near: near.clone(),
             }
         }
@@ -5910,7 +5904,7 @@ mod tests {
         let site = Site {
             at: [32.0, 50.0],
             county: 1,
-            pop: 230_000,
+            size: TownSize::like(230_000.0, true),
             seed: 7,
             walls: 0,
             links: vec![],
@@ -5977,7 +5971,7 @@ mod tests {
             let site = Site {
                 at: [32.0, 30.0],
                 county: 1,
-                pop,
+                size: TownSize::like(pop as f32, true),
                 seed,
                 walls: 2,
                 links: vec![],
@@ -6026,7 +6020,7 @@ mod tests {
         let site = Site {
             at: [32.0, 30.0],
             county: 1,
-            pop: 60_000,
+            size: TownSize::like(60_000.0, true),
             seed: 21,
             walls: 2,
             links: vec![],
@@ -6111,7 +6105,7 @@ mod tests {
             let site = Site {
                 at: [32.0, 30.0],
                 county: 1,
-                pop,
+                size: TownSize::like(pop as f32, true),
                 seed: 5,
                 walls: 2,
                 links: vec![],
@@ -6146,7 +6140,7 @@ mod tests {
         let site = Site {
             at: [32.0, 30.0],
             county: 1,
-            pop: 60_000,
+            size: TownSize::like(60_000.0, true),
             seed: 11,
             walls: 2,
             links: vec![],
@@ -6180,7 +6174,7 @@ mod tests {
         let site = Site {
             at: [32.0, 30.0],
             county: 1,
-            pop: 60_000,
+            size: TownSize::like(60_000.0, true),
             seed: 11,
             walls: 2,
             links: vec![],
@@ -6239,7 +6233,7 @@ mod tests {
         let make_site = |style: u8, pop: u32| Site {
             at: [32.0, 30.0],
             county: 1,
-            pop,
+            size: TownSize::like(pop as f32, true),
             seed: 11,
             walls: 2,
             links: vec![],
@@ -6323,7 +6317,7 @@ mod ways_tests {
             let site = Site {
                 at: [32.0, 30.0],
                 county: 1,
-                pop,
+                size: TownSize::like(pop as f32, true),
                 seed: 7,
                 walls: 2,
                 links: vec![],

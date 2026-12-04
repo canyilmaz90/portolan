@@ -19,13 +19,14 @@ mod ports;
 mod rivers;
 mod roads;
 mod shapes;
+mod sizes;
 mod water;
 
 pub use build::{Mesh, Shore, Tile, borders, build, shores, smooth_borders};
 pub use city::{
     City, Geometry as CityGeometry, Ground as CityGround, LOMBARD, Link as CityLink, Neighbor as CityNeighbor,
     Site as CitySite, Stretch as RoadStretch, Tree as CityTree, VENETIAN, VENICE, Wet, city, houses_built,
-    small_walled, venice_mainland,
+    venice_mainland,
 };
 pub use coast::coast_detail;
 pub use flats::{FLAT_PER_PX, Flat, Flats, flat as town_flat};
@@ -44,3 +45,4 @@ pub use roads::{
     seat_reach,
 };
 pub use shapes::{Shape, Shapes, parse};
+pub use sizes::{DENSITY, TownSize, town_size};

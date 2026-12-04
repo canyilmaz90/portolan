@@ -171,7 +171,7 @@ func _ready() -> void:
 		county_groups.append(c)
 		counties[c] = map.counties[c - 1].name
 	names.update(Names.Kind.COUNTY, county_groups, counties)
-	names.place_towns(settlements.town_positions, settlements.town_names, settlements.town_pops)
+	names.place_towns(settlements.town_positions, settlements.town_names, settlements.town_sizes)
 	names_ms = Time.get_ticks_msec() - names_start
 	load_ms = Time.get_ticks_msec() - start
 	RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), true)
@@ -988,6 +988,14 @@ func _bench(dir: String, views_only: bool) -> void:
 		["lucca-low", map.project(10.505, 43.842), 1.3, 160.0, 40.0],
 		["siena-low", map.project(11.331, 43.318), 1.3, 200.0, 40.0],
 		["siena-close", map.project(11.331, 43.318), 2.2, 0.0, 45.0],
+		# The towns at their sizes of 1490 (P-62 step 4, data/map/sizes-1490.json).
+		["pisa-close", map.project(10.400, 43.718), 2.2, 0.0, 45.0],
+		["verona-close", map.project(10.995, 45.441), 2.2, 0.0, 45.0],
+		["pistoia", map.project(10.917, 43.933), 4.0],
+		["volterra", map.project(10.861, 43.402), 4.0],
+		["volterra-close", map.project(10.861, 43.402), 2.2, 0.0, 45.0],
+		["figline", map.project(11.472, 43.620), 2.2, 0.0, 45.0],
+		["legnano", map.project(8.915, 45.598), 2.2, 0.0, 45.0],
 		["perugia", map.project(12.389, 43.111), 4.0],
 		["ferrara", map.project(11.62, 44.836), 4.0],
 		["ferrara-close", map.project(11.62, 44.836), 2.2, 0.0, 45.0],

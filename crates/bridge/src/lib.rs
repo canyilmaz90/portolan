@@ -1628,9 +1628,9 @@ impl TownWork {
     fn site(&self, k: usize, walls: u8, net: &portolan_mapmesh::RoadNetwork) -> portolan_mapmesh::CitySite {
         let seat = &self.seats[k];
         let circle =
-            net.circles.get(k).copied().unwrap_or_else(|| portolan_mapmesh::seat_reach(seat.pop, seat.is_seat));
+            net.circles.get(k).copied().unwrap_or_else(|| portolan_mapmesh::seat_reach(seat.size.radius, seat.is_seat));
         let around = if seat.is_seat {
-            (portolan_mapmesh::town_reach(seat.pop) + 8.0) * CITY_SCALE
+            (portolan_mapmesh::town_reach(seat.size.radius) + 8.0) * CITY_SCALE
         } else {
             (circle + 6.0) * CITY_SCALE
         };
@@ -1651,7 +1651,7 @@ impl TownWork {
             }
             let other = other.map(|j| portolan_mapmesh::CityNeighbor {
                 at: self.seats[j].at,
-                pop: self.seats[j].pop,
+                size: self.seats[j].size,
                 county: self.seats[j].county,
                 is_seat: self.seats[j].is_seat,
             });
@@ -1696,7 +1696,7 @@ impl TownWork {
             .filter(|(j, other)| *j != k && (other.at[0] - seat.at[0]).hypot(other.at[1] - seat.at[1]) < 2.0 * around)
             .map(|(_, other)| portolan_mapmesh::CityNeighbor {
                 at: other.at,
-                pop: other.pop,
+                size: other.size,
                 county: other.county,
                 is_seat: other.is_seat,
             })
@@ -1704,7 +1704,7 @@ impl TownWork {
         portolan_mapmesh::CitySite {
             at: seat.at,
             county: seat.county,
-            pop: seat.pop as u32,
+            size: seat.size,
             seed: k as u32,
             walls,
             links,
@@ -1748,8 +1748,8 @@ impl TownWork {
                     .as_ref()
                     .map_or((0, 0, 0, 0), |c| (tris(&c.standing), tris(&c.near), tris(&c.far), tris(&c.ground)));
                 println!(
-                    "TOWN {k} pop {} built in {} ms: {} houses in its walls, {standing} triangles standing, {near} near, {far} far, {soil} on the ground, {} trees",
-                    site.pop,
+                    "TOWN {k} of {} ha built in {} ms: {} houses in its walls, {standing} triangles standing, {near} near, {far} far, {soil} on the ground, {} trees",
+                    site.size.hectares,
                     started.elapsed().as_millis(),
                     portolan_mapmesh::houses_built(),
                     city.as_ref().map_or(0, |c| c.trees.len())
@@ -1791,7 +1791,7 @@ fn geometry_dict(g: &portolan_mapmesh::CityGeometry) -> VarDictionary {
 #[godot_api]
 impl Towns {
     /// Parses uncompressed `places.bin` bytes (`godot/data/map/places.bin.zst` after zstd) and returns all small towns
-    /// (`kind == PLACE_TOWN`): `{positions, pops, counties, evidence, walls, names}` (walls: what stood in 1490 by the
+    /// (`kind == PLACE_TOWN`): `{positions, counties, evidence, walls, names}` (walls: what stood in 1490 by the
     /// evidence for that town, 0 to 3, or `WALLS_UNKNOWN` where none is found yet).
     #[func]
     fn read_towns(bytes: PackedByteArray) -> VarDictionary {
@@ -1803,7 +1803,6 @@ impl Towns {
             }
         };
         let mut positions = PackedVector2Array::new();
-        let mut pops = PackedInt32Array::new();
         let mut counties = PackedInt32Array::new();
         let mut evidence = PackedByteArray::new();
         let mut walls = PackedByteArray::new();
@@ -1811,7 +1810,6 @@ impl Towns {
         for p in parsed.places {
             if p.kind == portolan_mapmesh::PLACE_TOWN {
                 positions.push(Vector2::new(p.x, p.y));
-                pops.push(p.pop as i32);
                 counties.push(p.county as i32);
                 evidence.push(p.evidence);
                 walls.push(p.walls);
@@ -1820,7 +1818,6 @@ impl Towns {
         }
         vdict! {
             "positions" => &positions.to_variant(),
-            "pops" => &pops.to_variant(),
             "counties" => &counties.to_variant(),
             "evidence" => &evidence.to_variant(),
             "walls" => &walls.to_variant(),
@@ -1852,7 +1849,6 @@ impl Towns {
         shapes: PackedByteArray,
     ) -> PackedByteArray {
         let seats: PackedVector2Array = places.get("seats").and_then(|v| v.try_to().ok()).unwrap_or_default();
-        let pops: PackedInt32Array = places.get("pops").and_then(|v| v.try_to().ok()).unwrap_or_default();
         let counties: PackedInt32Array = places.get("counties").and_then(|v| v.try_to().ok()).unwrap_or_default();
         let seat_count: i32 = places.get("seat_count").and_then(|v| v.try_to().ok()).unwrap_or(seats.len() as i32);
         let region: PackedByteArray = places.get("region").and_then(|v| v.try_to().ok()).unwrap_or_default();
@@ -1864,22 +1860,22 @@ impl Towns {
         let Some(raised) = relief.bind().field.clone() else { return PackedByteArray::new() };
         if ids.len() != width * height * 2
             || portolan_mapmesh::coast_detail(coast.len(), width, height).is_none()
-            || seats.len() != pops.len()
             || seats.len() != counties.len()
         {
             godot_error!("towns: the county image, the coast field or the seats don't fit");
             return PackedByteArray::new();
         }
         let seat_count = (seat_count.max(0) as usize).min(seats.len());
+        // Each town as great as it stood in 1490, by its own evidence (`data/map/sizes-1490.json`): never by the people
+        // the sim gives its county, nor by places.bin's share of them.
         let seats: Vec<portolan_mapmesh::RoadSeat> = seats
             .as_slice()
             .iter()
-            .zip(pops.as_slice())
             .zip(counties.as_slice())
             .enumerate()
-            .map(|(k, ((at, pop), county))| portolan_mapmesh::RoadSeat {
+            .map(|(k, (at, county))| portolan_mapmesh::RoadSeat {
                 at: [at.x, at.y],
-                pop: *pop as f32,
+                size: portolan_mapmesh::town_size(width, [at.x, at.y], k < seat_count, CITY_SCALE),
                 county: *county as u16,
                 is_seat: k < seat_count,
             })
@@ -1889,11 +1885,14 @@ impl Towns {
         let specials: Vec<u8> = (0..seats.len()).map(|k| special.get(k).unwrap_or(0)).collect();
         let evidence_vec: Vec<u8> = (0..seats.len()).map(|k| evidence.get(k).unwrap_or(0)).collect();
         // Each small town's walls as they stood in 1490, from the evidence for that town (`data/places/places-1490.json`'s
-        // `walls`, through `places.bin`): no rule of size, rank, see or hill decides them. A town with none found yet is
-        // drawn open until it is researched.
+        // `walls`, through `places.bin`, and `data/map/sizes-1490.json`'s `walled1490` where it says): no rule of size,
+        // rank, see or hill decides them. A town with none found yet is drawn open until it is researched.
         let small_walls: Vec<i32> = (seat_count..seats.len())
-            .map(|k| match place_walls.get(k) {
-                Some(w) if w <= 3 => i32::from(w),
+            .map(|k| match (seats[k].size.walls, place_walls.get(k)) {
+                (Some(false), _) => 0,
+                (_, Some(w)) if (1..=3).contains(&w) => i32::from(w),
+                (Some(true), _) => 1,
+                (None, Some(w)) if w <= 3 => i32::from(w),
                 _ => 0,
             })
             .collect();
@@ -2034,6 +2033,16 @@ impl Towns {
     #[func]
     fn small_walls(&self) -> PackedInt32Array {
         self.work.as_ref().map(|w| PackedInt32Array::from(w.small_walls.as_slice())).unwrap_or_default()
+    }
+
+    /// The small towns' sizes as they stood in 1490 (`seat_count..`), in hectares (`data/map/sizes-1490.json`): which
+    /// of their names wins where two would overlap.
+    #[func]
+    fn town_hectares(&self) -> PackedFloat32Array {
+        self.work
+            .as_ref()
+            .map(|w| w.seats[w.seat_count..].iter().map(|s| s.size.hectares).collect())
+            .unwrap_or_default()
     }
 
     /// The size towns are drawn at, as against the map.

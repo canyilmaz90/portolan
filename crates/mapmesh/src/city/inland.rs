@@ -124,9 +124,6 @@ struct Plan {
     spine: Vec<[f32; 2]>,
     /// How many of its noble towers still stood in 1490 (San Gimignano's), along its main street.
     towers: Option<usize>,
-    /// Its walls' true width in metres, where its county's people (the countryside's with the town's) would draw it
-    /// far larger than it stood (Palermo's, Trapani's: P-60); drawn `ENLARGED` as the others' are.
-    walled_across: Option<f32>,
     /// Where a great port's harbour lay in 1490 (lon, lat), where its coast puts it in the lee of a headland the rule
     /// would round (Ancona's, west of the Monte Guasco), and where its great mole left the shore (Trajan's); placed
     /// about the town's heart as its great buildings are.
@@ -1357,6 +1354,8 @@ thread_local! {
     pub(super) static BUILT: std::cell::RefCell<Vec<Kind>> = const { std::cell::RefCell::new(Vec::new()) };
     /// The forms of the named great buildings it stood (for the tests).
     pub(super) static NAMED_BUILT: std::cell::RefCell<Vec<String>> = const { std::cell::RefCell::new(Vec::new()) };
+    /// The circuits of its walls (layout units), for the tests to measure.
+    pub(super) static CIRCUITS: std::cell::RefCell<Vec<Vec<P2>>> = const { std::cell::RefCell::new(Vec::new()) };
 }
 
 /// Lines filed by where they run, to tell quickly how far a point is from the nearest of them (up to `CELL`).
@@ -2071,7 +2070,7 @@ fn street_town(
     mains: &[Main],
     precincts: &[Precinct],
     outside: &dyn Fn(P2) -> f32,
-    (is_town, is_walled): (bool, bool),
+    (is_town, is_walled, built): (bool, bool, f32),
     (spine, towers): (Option<&Line>, Option<usize>),
 ) -> (Vec<Vec<P2>>, Taken) {
     let mut taken = Taken::fine(heart, extent, TAKEN);
@@ -2435,56 +2434,28 @@ fn street_town(
         let mut lines: Vec<Vec<P2>> = vec![spine.points.clone()];
         lines.extend(rows.iter().chain(&steps).map(|l| l.points.clone()));
         lines.extend(mains.iter().map(|m| m.line.points.clone()));
-        let near_lines = Near::new(&lines);
         let reach = walls.iter().copied().fold(0.0, f32::max) + 0.05;
-        let step = 0.02;
-        let seed = rng.0;
-        let mut y = -reach;
-        while y < reach {
-            let mut x = -reach;
-            while x < reach {
-                let jitter = [
-                    hash((x * 997.0) as i32, (y * 991.0) as i32, seed),
-                    hash((y * 983.0) as i32, (x * 977.0) as i32, seed ^ 1),
-                ];
-                let p = add(heart, [x + step * (jitter[0] - 0.5), y + step * (jitter[1] - 0.5)]);
-                x += step;
-                if !fits(p) {
-                    continue;
-                }
-                let way = near_lines.way(p).unwrap_or(spine.at(spine.along(p)).1);
-                let n = turn(way);
-                let back = if near_lines.away(add(p, mul(n, 0.01))) > near_lines.away(add(p, mul(n, -0.01))) {
-                    n
-                } else {
-                    mul(n, -1.0)
-                };
-                for (w, d) in [(0.09, 0.1), (0.07, 0.085), (0.055, 0.07)] {
-                    let (w, d) = (w * FINE * rng.range(0.85, 1.1), d * FINE * rng.range(0.85, 1.1));
-                    let quad = framed(p, way, back, (-0.5 * w, 0.5 * w), (-0.5 * d, 0.5 * d));
-                    if !(quad.iter().all(|c| fits(*c)) && taken.free(&quad)) {
-                        continue;
-                    }
-                    taken.claim(&quad);
-                    if rng.chance(0.88) {
-                        let storeys = rng.pick(&[1.0, 2.0, 2.0, 3.0]);
-                        let (tall, wall, tiles) = cottage_by(houses_out, FINE, &quad, storeys, false, rng);
-                        if let Some(far) = far_opt {
-                            let mut far = far.borrow_mut();
-                            let mark = far.mark();
-                            far.hall_by(FINE, &quad, tall, wall, PLASTER, STOREY, tiles, false);
-                            far.one_by_one(mark.0);
-                        }
-                    } else {
-                        let (kind, crop) = rng.pick(&[(SOWN, (0.31, 0.39, 0.2)), (MEADOW, (0.33, 0.4, 0.25))]);
-                        beds(soil, &quad, way[1].atan2(way[0]), shade(rgb_of(crop), rng.range(0.9, 1.08)), kind, rng);
-                    }
-                    break;
-                }
-            }
-            y += step;
-        }
+        let fallback = |p: P2| spine.at(spine.along(p)).1;
+        fill_within((houses_out, far_opt, soil, &mut taken, rng), (heart, reach), &lines, &fallback, &fits, 0.88);
         lanes.extend(rows.iter().chain(&steps).map(|l| l.points.clone()));
+    }
+    // A small seat within its walls likewise (no bare ground inside them): what its streets leave built over with
+    // houses as full as its walls were in 1490 (`sizes`: Volterra's 115 people a hectare, Gubbio's 69), the rest its
+    // orti and orchards (Gubbio's, Assisi's, Aosta's walls stood round far more than they filled).
+    if !is_town && is_walled {
+        let mut lines: Vec<Vec<P2>> = mains.iter().map(|m| m.line.points.clone()).collect();
+        lines.extend(lanes.iter().cloned());
+        let reach = walls.iter().copied().fold(0.0, f32::max) + 0.05;
+        let axis = mains.first().map_or([1.0, 0.0], |m| m.line.at(0.0).1);
+        let fallback = |_: P2| axis;
+        fill_within(
+            (houses_out, far_opt, soil, &mut taken, rng),
+            (heart, reach),
+            &lines,
+            &fallback,
+            &fits,
+            0.9 * built,
+        );
     }
     // Within a terra murata the gardens were pockets behind the houses, a fruit tree now and then, not an orchard:
     // one garden tree in twelve kept inside the walls; in an open town's gardens one in four.
@@ -2496,6 +2467,80 @@ fn street_town(
         });
     }
     (lanes, taken)
+}
+
+/// Builds over whatever ground is still free within a small town's walls (`fits`, about `heart` out to `reach`):
+/// a house square to the way nearest it (`lines`, else `fallback`) where `share` of them stood, else its kitchen
+/// garden's beds, an orchard's tree now and then (the gardens were pockets: Bonsignori's and the Catena's towns are
+/// roofs to their walls).
+#[allow(clippy::type_complexity)]
+fn fill_within(
+    (houses_out, far_opt, soil, taken, rng): (
+        &mut Geometry,
+        Option<&std::cell::RefCell<Geometry>>,
+        &mut Geometry,
+        &mut Taken,
+        &mut Rng,
+    ),
+    (heart, reach): (P2, f32),
+    lines: &[Vec<P2>],
+    fallback: &dyn Fn(P2) -> P2,
+    fits: &dyn Fn(P2) -> bool,
+    share: f32,
+) {
+    let near_lines = Near::new(lines);
+    let step = 0.02;
+    let seed = rng.0;
+    let mut y = -reach;
+    while y < reach {
+        let mut x = -reach;
+        while x < reach {
+            let jitter = [
+                hash((x * 997.0) as i32, (y * 991.0) as i32, seed),
+                hash((y * 983.0) as i32, (x * 977.0) as i32, seed ^ 1),
+            ];
+            let p = add(heart, [x + step * (jitter[0] - 0.5), y + step * (jitter[1] - 0.5)]);
+            x += step;
+            if !fits(p) {
+                continue;
+            }
+            let way = near_lines.way(p).unwrap_or_else(|| fallback(p));
+            let n = turn(way);
+            let back = if near_lines.away(add(p, mul(n, 0.01))) > near_lines.away(add(p, mul(n, -0.01))) {
+                n
+            } else {
+                mul(n, -1.0)
+            };
+            for (w, d) in [(0.09, 0.1), (0.07, 0.085), (0.055, 0.07)] {
+                let (w, d) = (w * FINE * rng.range(0.85, 1.1), d * FINE * rng.range(0.85, 1.1));
+                let quad = framed(p, way, back, (-0.5 * w, 0.5 * w), (-0.5 * d, 0.5 * d));
+                if !(quad.iter().all(|c| fits(*c)) && taken.free(&quad)) {
+                    continue;
+                }
+                taken.claim(&quad);
+                if rng.chance(share) {
+                    let storeys = rng.pick(&[1.0, 2.0, 2.0, 3.0]);
+                    let (tall, wall, tiles) = cottage_by(houses_out, FINE, &quad, storeys, false, rng);
+                    if let Some(far) = far_opt {
+                        let mut far = far.borrow_mut();
+                        let mark = far.mark();
+                        far.hall_by(FINE, &quad, tall, wall, PLASTER, STOREY, tiles, false);
+                        far.one_by_one(mark.0);
+                    }
+                } else {
+                    let (kind, crop) = rng.pick(&[(SOWN, (0.31, 0.39, 0.2)), (MEADOW, (0.33, 0.4, 0.25))]);
+                    beds(soil, &quad, way[1].atan2(way[0]), shade(rgb_of(crop), rng.range(0.9, 1.08)), kind, rng);
+                    // (An orchard's tree among the beds where the walls held more garden than houses.)
+                    if share < 0.6 && rng.chance(0.25) {
+                        let kind = rng.pick(&[TREE_WALNUT, TREE_OLIVE, TREE_SHRUB]);
+                        houses_out.tree(middle(&quad), rng.range(0.55, 0.8) * TREE_FINE, kind, rng.unit());
+                    }
+                }
+                break;
+            }
+        }
+        y += step;
+    }
 }
 
 /// What the houses of a town are built with and where they stand.
@@ -3324,8 +3369,8 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
     EMBANKED_WATER.with(|cache| cache.borrow_mut().clear());
     BUILDABLE.with(|cache| cache.borrow_mut().clear());
     let mut rng = Rng(mix(site.seed ^ 0x51ed_270b));
-    let pop = site.pop as f32;
-    let size = (pop / 1000.0).sqrt();
+    // Its people of 1490 as the evidence gives them (`sizes`): how many parishes, squares, mills and villas it had.
+    let size = site.size.of_people();
     // What the evidence gives it (`evidence`, P-62): a seat's great buildings and waterworks, a small town's castle,
     // cathedral and noble towers. A town the files do not list has none of them.
     let marks = if site.is_town { None } else { super::evidence::seat(ground.lat_lon(site.at)) };
@@ -3339,22 +3384,17 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
     let tiles = rgb(0.62, 0.36, 0.26);
     // How far it has outgrown its walls.
     let growth = smoothstep(4.0, 9.5, size);
-    // Its old town as big as its people make it (a circle `walled` across each way, in the layout's units: some
-    // 3.8 for Milan, 2.7 for Florence, 1.6 for Asti, 0.32..0.92 for small towns of places.bin); Rome's ancient walls
-    // hold far more than its people fill.
-    let own_across = plan_of(ground.lat_lon(site.at), site.is_town).and_then(|p| p.walled_across);
-    let walled = if site.is_town {
-        small_walled(pop)
-    } else if let Some(m) = own_across {
-        // (As wide as its walls stood, at the measure the drawn towns' walls are: P-60.)
-        (m * ENLARGED / ground.metres_a_unit(site.at)).min((0.21 * size).clamp(0.55, 3.8))
-    } else {
-        (0.21 * size).clamp(0.55, 3.8) * if rome { 1.45 } else { 1.0 }
-    };
+    // Its walls as great as they stood in 1490 (`sizes`: a circle `walled` across each way, in the layout's units, of
+    // the area its circuit enclosed, `sizes::DRAWN` times its true size); Rome's Aurelian walls held far more than its
+    // people filled (the abitato in a corner of them, the rest vineyards and ruins).
+    let walled = site.size.radius * if rome { 1.45 } else { 1.0 };
     // How far its borghi grow out along its roads, in the cost of growing (about three times as far along a road as
     // across the fields).
     let spread = walled * (0.1 + 0.25 * growth) * if rome { 0.4 } else { 1.0 };
-    let extent = if site.is_town { walled * 2.2 + 3.4 } else { walled * 2.2 + 2.6 };
+    // How far about it it lays its ground. A seat's contado was tilled all about it in 1490 whatever the town's own
+    // size (Sereni's Italy of the communes: the plain and the hills farmed from town to town), so its country
+    // reaches some way past its walls however small they were; a small town's as its land lets it (below).
+    let extent = if site.is_town { walled * 2.2 + 3.4 } else { walled * 2.2 + 4.0 };
     // A small town is laid along its streets, not in rings of blocks (the user, 20 November, of small towns as
     // rectangles of blocks round a square: "Ah, you're killing me"): it grew along its roads more than across.
     let small = site.is_town || (!rome && walled < 1.05);
@@ -3429,7 +3469,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
     // Its main roads: from its heart out to where the network's roads leave its circle (each finding its way as a
     // road does beyond the old town, straight on within it, over the river where it must), then on along the
     // network's road. Roads going the same way share it.
-    let circle = if site.circle > 0.0 { site.circle } else { crate::roads::reach(pop) };
+    let circle = if site.circle > 0.0 { site.circle } else { crate::roads::reach(site.size.radius) };
     let tread = |p: P2| ((p[0] / 0.1).round() as i32, (p[1] / 0.1).round() as i32);
     let mut trodden: HashSet<(i32, i32)> = HashSet::new();
     // The ground as the town will lie on it (crates/mapmesh's flats, near enough): its old town level at the mean of
@@ -3643,7 +3683,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         }
         for other in mains.iter().filter_map(|m| m.other.as_ref()) {
             if other.county != site.county && held.shares.iter().all(|s| s.county != other.county) {
-                held.shares.push(Share { county: other.county, seat: ground.local(other.at), pull: pull(other.pop) });
+                held.shares.push(Share { county: other.county, seat: ground.local(other.at), pull: pull(&other.size) });
             }
         }
     }
@@ -3798,7 +3838,10 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
     let mut ridge_axis: Option<P2> = None;
     let mut quarters: Vec<Quarter> = Vec::new();
     for attempt in 0..4 {
-        quarters = vec![Quarter::at_least(&rays, heart, level, 1.0, if site.is_town { 0.22 } else { 0.4 })?];
+        // (Not where the water or the slopes leave it far less than its walls held: a seat as small as its evidence
+        // makes it is built all the same, Empoli's few hectares as Volterra's.)
+        let least = (0.6 * walled).min(if site.is_town { 0.22 } else { 0.4 });
+        quarters = vec![Quarter::at_least(&rays, heart, level, 1.0, least)?];
         for (landing, own_heart) in &landings {
             // (Where history gives the quarter its share, it grows from its bridgehead, along the river and up
             // the slope behind, as Florence's Oltrarno did.)
@@ -4029,6 +4072,8 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         circuits = vec![ring];
     }
     let in_walls = |p: P2| circuits.iter().any(|c| within(c, p));
+    #[cfg(test)]
+    CIRCUITS.with(|c| *c.borrow_mut() = circuits.clone());
     let walls_ring = quarters[0].walls.clone();
 
     // The town laid out in order (the user, 20 November, of towns laid in wedges about their hearts: "there is no
@@ -4045,7 +4090,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         _ => mains
             .iter()
             .max_by(|a, b| {
-                let pop = |m: &Main| m.other.as_ref().map_or(0.0, |o| o.pop);
+                let pop = |m: &Main| m.other.as_ref().map_or(0.0, |o| o.size.people);
                 pop(a).total_cmp(&pop(b))
             })
             .map_or([1.0, 0.0], |m| unit(sub(m.line.at(0.8).0, heart))),
@@ -4875,11 +4920,11 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         // land within its walls and clear of what stands (a street may run into it, as into Florence's).
         let clear = |q: &[P2; 4], yards: &[[P2; 4]]| {
             probes(q).iter().all(|p| {
-                inside_by(*p, 0.06)
+                inside_by(*p, if site.is_town { 0.03 } else { 0.06 })
                     && ground.buildable(land, *p, waterfront)
                     && near_mains.away(*p) > MAIN + 0.01
                     && !within(&square, *p)
-                    && away(&square_ring, *p) > 0.02
+                    && away(&square_ring, *p) > if site.is_town { 0.005 } else { 0.02 }
                     && yards.iter().all(|y| !within(y, *p))
             }) && yards.iter().all(|y| !overlap(y, q))
         };
@@ -4910,23 +4955,30 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                     } else {
                         arms.iter().copied().max_by(|p, q| dot(*p, way).total_cmp(&dot(*q, way))).unwrap_or(way)
                     };
-                    let inward = mul(way, -1.0);
-                    // (Its own middle where it stood, its piazza before it.)
-                    let origin = sub(c, mul(add(mul(inward, mx), mul(turn(inward), my)), h));
-                    let mason = super::named::Mason { origin, inward, h, v: 1.25 * h };
-                    let own_ground = mason.ground(b0, b1, c0, c1);
-                    if !clear(&own_ground, &yards) {
-                        continue;
-                    }
-                    let whole = mason.ground(x0, x1, y0, y1);
-                    if b.piazza.is_some() && !open(&mason.ground(x0, b0, y0, y1), &yards) {
-                        continue;
-                    }
-                    // (As near its place as it may stand, its piazza's edge as near its street.)
-                    let gap = nearest_front(mason.drawn(x0, 0.0)).map_or(0.0, |(_, d)| (d - MAIN).max(0.0));
-                    let score = r + 0.5 * gap;
-                    if best.as_ref().is_none_or(|(s, ..)| score < *s) {
-                        best = Some((score, mason, whole));
+                    // In a small town its front to the street or the square where there is room, else its flank
+                    // along the street, its sagrato on the lane beside (as many a small see's cathedral stood
+                    // in its narrow town: Pienza's, Volterra's).
+                    let turns: &[f32] = if site.is_town { &[0.0, 1.0, -1.0] } else { &[0.0] };
+                    for &t in turns {
+                        let way = if t == 0.0 { way } else { mul(turn(way), t) };
+                        let inward = mul(way, -1.0);
+                        // (Its own middle where it stood, its piazza before it.)
+                        let origin = sub(c, mul(add(mul(inward, mx), mul(turn(inward), my)), h));
+                        let mason = super::named::Mason { origin, inward, h, v: 1.25 * h };
+                        let own_ground = mason.ground(b0, b1, c0, c1);
+                        if !clear(&own_ground, &yards) {
+                            continue;
+                        }
+                        let whole = mason.ground(x0, x1, y0, y1);
+                        if b.piazza.is_some() && !open(&mason.ground(x0, b0, y0, y1), &yards) {
+                            continue;
+                        }
+                        // (As near its place as it may stand, its piazza's edge as near its street.)
+                        let gap = nearest_front(mason.drawn(x0, 0.0)).map_or(0.0, |(_, d)| (d - MAIN).max(0.0));
+                        let score = r + 0.5 * gap + if t == 0.0 { 0.0 } else { 0.03 };
+                        if best.as_ref().is_none_or(|(s, ..)| score < *s) {
+                            best = Some((score, mason, whole));
+                        }
                     }
                 }
             }
@@ -5535,7 +5587,12 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         };
         // How near the heart the gardens begin: Florence's belt of orchards and convents' land within its walls.
         let open = own.and_then(|p| p.open).unwrap_or(0.2);
-        let garden_below = 0.5 * open;
+        // A town whose walls stood round more than it filled in 1490 (`sizes::FULL`: Pistoia's 41 people a hectare,
+        // Pisa's 54, Verona's 88) has its streets built and the ground between them in orti, vineyards and orchards:
+        // the gardens reach further in, and more of the blocks there are gardens, by how much of its walled ground
+        // stood empty of houses. Never bare earth, and never more houses than it had.
+        let empty = (1.0 - site.size.built).clamp(0.0, 0.8);
+        let garden_below = 0.5 * open + 0.9 * empty * (1.0 - 0.5 * open);
         // The core's blocks on its grid (laid out, then bent with its streets).
         // The core's grid runs out to the line of the walls the town outgrew, where it has one (Florence's blocks
         // within the circuit of 1172 carry on the castrum's lines, more or less), and where the core nears the walls.
@@ -5583,7 +5640,6 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                 grid.blocks(&|m: P2| !core_cell(m), &open_at, &mut rest);
             }
         }
-        plots.extend(core.iter().map(|quad| Plot { quad: *quad, heart: heart_of(middle(quad)) }));
         // Which sides of a block face a street out or a lesser street (not a lane behind houses).
         // (2: a street out or a lesser street, its houses wall to wall; 1: a lane; 0: taken in between two gardens.)
         let faces = |quad: &[P2; 4]| -> [u8; 4] {
@@ -5601,7 +5657,17 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         // belt (the user, 2 December, of Florence's: "The green belt is too wide, too uniformed ... If they look subtle
         // indents with trees, etc. it would be better. Saying this for the other cities, too"): a block there is
         // gardens only where a slow noise over the town says so, some third of them; the rest built like any.
-        let pocket = |m: P2| smooth2(2.2 * m[0] + 5.0, 2.2 * m[1] - 3.0, site.seed ^ 0x6a2d) > 0.6;
+        let pocket = |m: P2| smooth2(2.2 * m[0] + 5.0, 2.2 * m[1] - 3.0, site.seed ^ 0x6a2d) > 0.6 - 0.4 * empty;
+        // The core's blocks built, but in a town whose walls held far more than it filled, where its gardens were
+        // even within the old core (Pistoia's and Pisa's orti behind their streets).
+        for quad in core {
+            let h = heart_of(middle(&quad));
+            if empty > 0.2 && h < garden_below && pocket(middle(&quad)) {
+                gardens.push((Plot { quad, heart: h }, faces(&quad)));
+            } else {
+                plots.push(Plot { quad, heart: h });
+            }
+        }
         for (quad, strip) in laid_strips {
             let h = heart_of(middle(&quad));
             if strip > 0 && h < garden_below && pocket(middle(&quad)) {
@@ -6132,7 +6198,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             &mains,
             &precincts,
             if spine.is_some() { &outside_walls } else { &outside },
-            (site.is_town, site.walls > 0),
+            (site.is_town, site.walls > 0, site.size.built),
             (
                 spine.as_ref(),
                 own.and_then(|p| p.towers)
@@ -6849,7 +6915,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
     let mut estates: Vec<(P2, [P2; 4], [P2; 2], f32)> = Vec::new();
     // (How many at most: a small town of 4,000 one, a smaller none; a seat as approved.)
     let max_estates =
-        if site.is_town { usize::from(site.pop >= 4000) } else { (2.0 * growth + size / 3.0) as usize + 1 };
+        if site.is_town { usize::from(site.size.people >= 4000.0) } else { (2.0 * growth + size / 3.0) as usize + 1 };
     for _ in 0..600 {
         if estates.len() >= max_estates || mains.is_empty() {
             break;
@@ -7112,7 +7178,7 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
     // farmsteads; laid when every way is, so that they keep off them all. Their tracks and field paths are laid
     // with the town's own ways.
     {
-        let belt = if site.is_town { 1.85 + 0.3 * walled } else { 2.0 + 0.3 * walled };
+        let belt = if site.is_town { 1.85 + 0.3 * walled } else { 3.5 + 0.3 * walled };
         // A small town's farmland reaches as the land lets it, not in a ring: far down the valley floors and over the
         // gentle slopes, short of the steep ones (where the woods and the pasture are), its edge ragged.
         let reach = |p: P2| -> f32 {
@@ -7348,6 +7414,137 @@ pub(super) fn jetty(out: &mut Geometry, from: P2, to: P2) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The map's own ground about the town at (`lon`, `lat`), as the bridge has towns built (its data read once).
+    fn real_ground<T>(lon: f32, lat: f32, then: impl Fn(&Ground, [f32; 2]) -> T) -> T {
+        use std::io::Read;
+        use std::sync::OnceLock;
+        type Map = (Vec<u8>, Vec<u8>, crate::heights::HeightField, crate::heights::HeightField);
+        static MAP: OnceLock<Map> = OnceLock::new();
+        let (ids, coast, heights, relief) = MAP.get_or_init(|| {
+            let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+            let zst = |rel: &str| {
+                let mut out = Vec::new();
+                ruzstd::decoding::StreamingDecoder::new(std::fs::File::open(root.join(rel)).unwrap())
+                    .unwrap()
+                    .read_to_end(&mut out)
+                    .unwrap();
+                out
+            };
+            (
+                zst("godot/data/map/county_ids.rg8.zst"),
+                zst("godot/data/map/coast.r8.zst"),
+                crate::heights::HeightField::from_row_deltas(
+                    &zst("godot/data/terrain/height.i16.zst"),
+                    16384,
+                    8192,
+                    0.5,
+                )
+                .unwrap(),
+                crate::heights::HeightField::from_row_deltas(
+                    &zst("godot/data/terrain/relief.i16.zst"),
+                    8192,
+                    4096,
+                    1.0,
+                )
+                .unwrap(),
+            )
+        });
+        let w = 8192.0f32;
+        let miller = |d: f32| 1.25 * (PI / 4.0 + 0.4 * d.to_radians()).tan().ln();
+        let at = [(lon + 180.0) / 360.0 * w, (miller(84.0) - miller(lat)) * (w / TAU)];
+        let ground = Ground {
+            width: 8192,
+            height: 4096,
+            ids,
+            coast,
+            zero: 128.0,
+            steps: 12.0,
+            heights,
+            relief,
+            anchor: at,
+            scale: 0.37,
+            wet: None,
+        };
+        then(&ground, at)
+    }
+
+    #[test]
+    fn a_measured_town_is_walled_round_the_ground_its_walls_enclosed() {
+        // (Pisa's walls held 185 hectares in 1490, Siena's 155, Volterra's 26, Ferrara's 183: `sizes-1490.json`.)
+        for (name, lon, lat, hectares) in [
+            ("Pisa", 10.40, 43.72, 185.0),
+            ("Siena", 11.33, 43.32, 155.0),
+            ("Volterra", 10.86, 43.40, 26.0),
+            ("Ferrara", 11.62, 44.84, 183.0),
+        ] {
+            let drawn = real_ground(lon, lat, |ground, at| {
+                let size = crate::sizes::town_size(8192, at, true, 0.37);
+                assert_eq!(size.hectares, hectares, "{name}");
+                let site = Site {
+                    at,
+                    county: ground.county(at),
+                    size,
+                    seed: 3,
+                    walls: 2,
+                    links: vec![],
+                    roads: vec![],
+                    near: vec![],
+                    style: TUSCAN,
+                    special: 0,
+                    is_town: false,
+                    circle: 0.0,
+                    evidence: 0,
+                };
+                town(ground, &site, TUSCAN).expect(name);
+                let per_unit = ground.metres_a_unit(at) / crate::sizes::DRAWN;
+                CIRCUITS.with(|c| c.borrow().iter().map(|ring| area(ring).abs()).sum::<f32>()) * per_unit * per_unit
+                    / 1.0e4
+            });
+            assert!((drawn / hectares - 1.0).abs() < 0.12, "{name}'s walls enclose {drawn:.0} ha, not its {hectares}");
+        }
+    }
+
+    /// Builds every seat and small town of `sizes-1490.json` at its size from the map's own data and names those that
+    /// would not stand (`cargo test --release -p portolan-mapmesh every_town_builds_audit -- --ignored --nocapture`).
+    #[test]
+    #[ignore]
+    fn every_town_builds_audit() {
+        let text = include_str!("../../../../data/map/sizes-1490.json");
+        let v: serde_json::Value = serde_json::from_str(text).unwrap();
+        let mut failed = Vec::new();
+        let mut n = 0;
+        for (key, is_seat) in [("seats", true), ("smallTowns", false)] {
+            for e in v[key].as_array().unwrap() {
+                let (lon, lat) = (e["at"][0].as_f64().unwrap() as f32, e["at"][1].as_f64().unwrap() as f32);
+                let name = e["name"].as_str().unwrap().to_string();
+                let (ok, ha) = real_ground(lon, lat, |ground, at| {
+                    let size = crate::sizes::town_size(8192, at, is_seat, 0.37);
+                    let site = Site {
+                        at,
+                        county: ground.county(at),
+                        size,
+                        seed: 3,
+                        walls: 2,
+                        links: vec![],
+                        roads: vec![],
+                        near: vec![],
+                        style: TUSCAN,
+                        special: 0,
+                        is_town: !is_seat,
+                        circle: 0.0,
+                        evidence: 0,
+                    };
+                    (super::super::city(ground, &site).is_some(), size.hectares)
+                });
+                n += 1;
+                if !ok {
+                    failed.push((name, ha));
+                }
+            }
+        }
+        println!("{n} towns, {} not built: {failed:?}", failed.len());
+    }
 
     #[test]
     fn the_towns_plans_are_read_with_milan_alone_a_wheel() {

@@ -3183,7 +3183,7 @@ mod tests {
             let site = Site {
                 at: ANCHOR,
                 county: 1,
-                pop,
+                size: TownSize::like(pop as f32, true),
                 seed: 3,
                 walls: 2,
                 links: vec![],

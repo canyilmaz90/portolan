@@ -42,11 +42,13 @@ use std::collections::{BTreeMap, BinaryHeap, HashMap, HashSet};
 
 use crate::city::{
     Geometry, Ground, HALF_WIDE, MAESTRA, P2, STRADA, Stretch, VICINALE, away, dot, hash, lay_way, length, lerp,
-    natural, small_walled, smooth2, smoothstep, squared, sub, town_half, unit, walled_radius, wandering,
+    natural, smooth2, smoothstep, squared, sub, town_half, unit, wandering,
 };
 
-/// The people of a great city, which the great roads join.
-pub const GREAT: f32 = 50_000.0;
+/// The people of a great city, which the great roads join: the towns of 20,000 and more in 1490 as
+/// `data/map/sizes-1490.json` gives them (Naples, Venice, Milan, Genoa, Rome, Palermo, Florence, Bologna, Brescia,
+/// Cremona, Verona, Lucca, Padua, Piacenza, Messina, Mantua).
+pub const GREAT: f32 = 20_000.0;
 /// How much longer than straight a great road may go to pass through a town on its way.
 const DETOUR: f32 = 1.12;
 /// A town is joined to a neighbour unless the roads already made join them within this much longer than straight.
@@ -124,12 +126,12 @@ const SETTLE: f32 = 0.35;
 /// How far back from its end a branch bends to meet the road it leaves.
 const MEET: f32 = 0.6;
 
-/// A county's seat or a small town of `places.bin`: where it is (map pixels), its people, its county's number, and
-/// whether it is a county seat (`true`) or a small town (`false`).
+/// A county's seat or a small town of `places.bin`: where it is (map pixels), its size as it stood in 1490
+/// (`crate::sizes`), its county's number, and whether it is a county seat (`true`) or a small town (`false`).
 #[derive(Clone, Debug)]
 pub struct Seat {
     pub at: [f32; 2],
-    pub pop: f32,
+    pub size: crate::TownSize,
     pub county: u16,
     pub is_seat: bool,
 }
@@ -158,17 +160,17 @@ pub struct Network {
     pub circles: Vec<f32>,
 }
 
-/// How far around its seat a county seat of `pop` keeps its own streets, in the layout's units: past its walls and
-/// the road around them (an inland town may lie off its seat, on its river's bank or its own county's land), with
-/// room for its streets to reach the roads.
-pub fn reach(pop: f32) -> f32 {
-    1.5 * town_half(pop) + 0.9
+/// How far around its seat a county seat whose walls are `walled` across (their radius) keeps its own streets, in
+/// the layout's units: past its walls and the road around them (an inland town may lie off its seat, on its river's
+/// bank or its own county's land), with room for its streets to reach the roads.
+pub fn reach(walled: f32) -> f32 {
+    1.5 * town_half(walled) + 0.9
 }
 
-/// How far around a seat (`is_seat = true`) or a small town (`is_seat = false`) it keeps its own streets, in layout
-/// units, before capping against close neighbours.
-pub fn seat_reach(pop: f32, is_seat: bool) -> f32 {
-    if is_seat { reach(pop) } else { 1.5 * small_walled(pop) + 0.55 }
+/// How far around a seat (`is_seat = true`) or a small town (`is_seat = false`) whose walls are `walled` across it
+/// keeps its own streets, in layout units, before capping against close neighbours.
+pub fn seat_reach(walled: f32, is_seat: bool) -> f32 {
+    if is_seat { reach(walled) } else { 1.5 * walled + 0.55 }
 }
 
 /// A place on the net: a town's seat, or a cell of the lattice.
@@ -866,7 +868,8 @@ pub fn network(ground: &Ground, seats: &[Seat], wanted: &[bool], built: &[bool],
 
     // 1. The seats' net, exactly as it was laid before the small towns (their towns are built as approved): over the
     // seats alone, each seat's circle its own reach, with the lanes of the open country.
-    let seat_circle: Vec<f32> = seats[..first].iter().map(|s| reach(s.pop) * town_scale / ground.scale).collect();
+    let seat_circle: Vec<f32> =
+        seats[..first].iter().map(|s| reach(s.size.radius) * town_scale / ground.scale).collect();
     let considered_seats: Vec<bool> =
         (0..first).map(|k| wanted[k] || around_in(&seats_in, at[k], neighbors).iter().any(|&j| wanted[j])).collect();
     let pad_px = LONGEST * ASIDE_ROAD + NEAR * ground.scale + 12.0;
@@ -893,7 +896,7 @@ pub fn network(ground: &Ground, seats: &[Seat], wanted: &[bool], built: &[bool],
         let wanted = &wanted[..first];
         let considered = &considered_seats;
         // The great roads, each leg from town to town along it; a leg two great roads share is made once.
-        let great: Vec<usize> = (0..first).filter(|k| seats[*k].pop >= GREAT).collect();
+        let great: Vec<usize> = (0..first).filter(|k| seats[*k].size.people >= GREAT).collect();
         let mut legs: Vec<(usize, usize)> = Vec::new();
         for (i, &a) in great.iter().enumerate() {
             for &b in &great[i + 1..] {
@@ -995,8 +998,8 @@ pub fn network(ground: &Ground, seats: &[Seat], wanted: &[bool], built: &[bool],
 
     // 2. The small towns join it. Each keeps a circle round its walls, smaller where a neighbour stands close (a seat's
     // circle stays as it was: beside it the small town gives way).
-    let mut circles: Vec<f32> = seats.iter().map(|s| seat_reach(s.pop, s.is_seat)).collect();
-    let least: Vec<f32> = seats.iter().map(|s| walled_radius(s.pop, s.is_seat) + 0.22).collect();
+    let mut circles: Vec<f32> = seats.iter().map(|s| seat_reach(s.size.radius, s.is_seat)).collect();
+    let least: Vec<f32> = seats.iter().map(|s| s.size.radius + 0.22).collect();
     for (k, p) in at.iter().enumerate().skip(first) {
         seats_in.entry(cell_of(*p)).or_default().push(k);
     }
@@ -2437,13 +2440,16 @@ mod tests {
         }
     }
 
+    /// A made-up seat as big as `pop` made one before the evidence sized them, great as such a county was.
     fn seat(at: [f32; 2], pop: f32) -> Seat {
-        Seat { at, pop, county: 1, is_seat: true }
+        let mut size = crate::TownSize::like(pop, true);
+        size.people = pop * GREAT / 50_000.0;
+        Seat { at, size, county: 1, is_seat: true }
     }
 
     /// How far each seat keeps its own streets on the map, as the bridge has towns drawn (0.37 their layout).
     fn circles(seats: &[Seat]) -> Vec<f32> {
-        seats.iter().map(|s| reach(s.pop) * 0.37).collect()
+        seats.iter().map(|s| reach(s.size.radius) * 0.37).collect()
     }
 
     fn joins(net: &Network, a: usize, b: usize) -> Option<u8> {
@@ -2852,19 +2858,15 @@ mod tests {
                 let b2 = after[b1..].find(']').unwrap();
                 let nums: Vec<f32> = after[b1..b1 + b2].split(',').map(|v| v.trim().parse().unwrap()).collect();
                 let pop_pos = after.find("\"pop\"").unwrap();
-                let p_after = &after[pop_pos + 5..];
-                let colon = p_after.find(':').unwrap() + 1;
-                let pop: f32 = p_after[colon..]
-                    .trim_start()
-                    .split(|c: char| !c.is_ascii_digit() && c != '.')
-                    .next()
-                    .unwrap()
-                    .parse()
-                    .unwrap();
                 let at = project(nums[0], nums[1]);
                 let is_it = in_poly([nums[0], nums[1]], &italy_a) || in_poly([nums[0], nums[1]], &italy_b);
                 if (4.0..=21.0).contains(&nums[0]) && (35.0..=49.0).contains(&nums[1]) {
-                    seats.push(Seat { at, pop, county: (seats.len() + 1) as u16, is_seat: true });
+                    seats.push(Seat {
+                        at,
+                        size: crate::town_size(8192, at, true, 0.37),
+                        county: (seats.len() + 1) as u16,
+                        is_seat: true,
+                    });
                     names.push(name);
                     wanted.push(is_it);
                 }
