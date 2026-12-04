@@ -160,6 +160,7 @@ func build(map: WorldMap, sim: SimHost, terrain: Terrain) -> void:
 	var region := PackedByteArray()
 	var special := PackedByteArray()
 	var evidence := PackedByteArray()
+	var place_walls := PackedByteArray()
 	var names: PackedStringArray = sim.seats().names
 	for i in _seat_count:
 		_at.append(map.project(seats[i].x, seats[i].y))
@@ -168,6 +169,7 @@ func build(map: WorldMap, sim: SimHost, terrain: Terrain) -> void:
 		region.append(VENETIAN if names[i] == "Venice" else (_style(seats[i]) if not names[i] in LEFT_OUT else 0))
 		special.append(SPECIAL.get(names[i], 0) | HAVEN.get(names[i], 0) << 4)
 		evidence.append(0)
+		place_walls.append(0)
 	# Small towns of 1490 from `places.bin.zst` (P-49): appended after the county seats.
 	var raw_places := FileAccess.get_file_as_bytes(PLACES_FILE)
 	if not raw_places.is_empty():
@@ -180,6 +182,7 @@ func build(map: WorldMap, sim: SimHost, terrain: Terrain) -> void:
 			town_names = parsed.names
 			var town_counties: PackedInt32Array = parsed.counties
 			var town_evidence: PackedByteArray = parsed.evidence
+			var town_walls: PackedByteArray = parsed.walls
 			for j in town_positions.size():
 				var p := town_positions[j]
 				var st := _style_of(map.unproject(p))
@@ -189,6 +192,7 @@ func build(map: WorldMap, sim: SimHost, terrain: Terrain) -> void:
 				region.append(st)
 				special.append(0)
 				evidence.append(town_evidence[j])
+				place_walls.append(town_walls[j])
 	_built = towns.start(map.ids, terrain.coast_bytes, map.width, map.height, terrain.coast_zero, terrain.coast_steps,
 		terrain.heights, terrain.relief, {
 			"seats": _at,
@@ -198,6 +202,7 @@ func build(map: WorldMap, sim: SimHost, terrain: Terrain) -> void:
 			"region": region,
 			"special": special,
 			"evidence": evidence,
+			"walls": place_walls,
 		}, map.river_bytes, map.finest_bytes)
 	_small_walls = towns.small_walls()
 	_roads_laid = _built.is_empty()

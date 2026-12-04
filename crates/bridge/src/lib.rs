@@ -1777,7 +1777,8 @@ fn geometry_dict(g: &portolan_mapmesh::CityGeometry) -> VarDictionary {
 #[godot_api]
 impl Towns {
     /// Parses uncompressed `places.bin` bytes (`godot/data/map/places.bin.zst` after zstd) and returns all small towns
-    /// (`kind == PLACE_TOWN`): `{positions, pops, counties, evidence, names}`.
+    /// (`kind == PLACE_TOWN`): `{positions, pops, counties, evidence, walls, names}` (walls: what stood in 1490 by the
+    /// evidence for that town, 0 to 3, or `WALLS_UNKNOWN` where none is found yet).
     #[func]
     fn read_towns(bytes: PackedByteArray) -> VarDictionary {
         let parsed = match portolan_mapmesh::parse_places(bytes.as_slice()) {
@@ -1791,6 +1792,7 @@ impl Towns {
         let mut pops = PackedInt32Array::new();
         let mut counties = PackedInt32Array::new();
         let mut evidence = PackedByteArray::new();
+        let mut walls = PackedByteArray::new();
         let mut names = PackedStringArray::new();
         for p in parsed.places {
             if p.kind == portolan_mapmesh::PLACE_TOWN {
@@ -1798,6 +1800,7 @@ impl Towns {
                 pops.push(p.pop as i32);
                 counties.push(p.county as i32);
                 evidence.push(p.evidence);
+                walls.push(p.walls);
                 names.push(&GString::from(&p.name));
             }
         }
@@ -1806,6 +1809,7 @@ impl Towns {
             "pops" => &pops.to_variant(),
             "counties" => &counties.to_variant(),
             "evidence" => &evidence.to_variant(),
+            "walls" => &walls.to_variant(),
             "names" => &names.to_variant(),
         }
     }
@@ -1840,6 +1844,7 @@ impl Towns {
         let region: PackedByteArray = places.get("region").and_then(|v| v.try_to().ok()).unwrap_or_default();
         let special: PackedByteArray = places.get("special").and_then(|v| v.try_to().ok()).unwrap_or_default();
         let evidence: PackedByteArray = places.get("evidence").and_then(|v| v.try_to().ok()).unwrap_or_default();
+        let place_walls: PackedByteArray = places.get("walls").and_then(|v| v.try_to().ok()).unwrap_or_default();
         let (width, height) = (width as usize, height as usize);
         let Some(field) = heights.bind().field.clone() else { return PackedByteArray::new() };
         let Some(raised) = relief.bind().field.clone() else { return PackedByteArray::new() };
@@ -1869,39 +1874,13 @@ impl Towns {
         let styles: Vec<u8> = (0..seats.len()).map(|k| region.get(k).unwrap_or(0)).collect();
         let specials: Vec<u8> = (0..seats.len()).map(|k| special.get(k).unwrap_or(0)).collect();
         let evidence_vec: Vec<u8> = (0..seats.len()).map(|k| evidence.get(k).unwrap_or(0)).collect();
-        // Historical 1490 walls for each small town (`seat_count..`): bishop's sees, hill towns of central/southern
-        // Italy, and larger terre murate (>= 3,000) are walled (1, or 2 for major sees >= 10,000); smaller flat
-        // lowland market towns split between walled terre and open street towns.
+        // Each small town's walls as they stood in 1490, from the evidence for that town (`data/places/places-1490.json`'s
+        // `walls`, through `places.bin`): no rule of size, rank, see or hill decides them. A town with none found yet is
+        // drawn open until it is researched.
         let small_walls: Vec<i32> = (seat_count..seats.len())
-            .map(|k| {
-                let s = &seats[k];
-                let ev = evidence_vec[k];
-                let style = styles[k];
-                let is_see = ev & portolan_mapmesh::EVIDENCE_SEE != 0;
-                let is_buringh = ev & portolan_mapmesh::EVIDENCE_BURINGH != 0;
-                let is_hand = ev & portolan_mapmesh::EVIDENCE_HAND != 0;
-                let h = field.surface_at(s.at[0], s.at[1]);
-                let e = field.cell.max(0.5);
-                let gx = (field.surface_at(s.at[0] + e, s.at[1]) - field.surface_at(s.at[0] - e, s.at[1])) / (2.0 * e);
-                let gy = (field.surface_at(s.at[0], s.at[1] + e) - field.surface_at(s.at[0], s.at[1] - e)) / (2.0 * e);
-                let grade = gx.hypot(gy);
-                // (The high plain of Lombardy lies some 150 to 300 metres up: there a hill is the ground's rise, not
-                // its height; Vimercate, the Vicus Mercati, was an open market town.)
-                let is_hill = grade > 130.0 || (h > 160.0 && style != portolan_mapmesh::LOMBARD);
-                let mix = (k as u32).wrapping_mul(2_654_435_761) >> 24;
-                if is_see && s.pop >= 10_000.0 {
-                    2
-                } else if is_see
-                    || s.pop >= 3500.0
-                    || (is_hill && style != 2)
-                    || (is_hill && s.pop >= 1800.0)
-                    || (s.pop >= 2500.0 && (is_hand || is_buringh))
-                    || mix % 10 < 4
-                {
-                    1
-                } else {
-                    0
-                }
+            .map(|k| match place_walls.get(k) {
+                Some(w) if w <= 3 => i32::from(w),
+                _ => 0,
             })
             .collect();
         let mut work = TownWork {
