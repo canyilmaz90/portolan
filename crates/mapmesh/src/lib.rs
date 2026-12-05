@@ -44,8 +44,9 @@ pub use places::{
 pub use ports::{CoastField, Port, PortName};
 pub use rivers::{River, RiverBand, build_rivers, parse_rivers, river_bands};
 pub use roads::{
-    Network as RoadNetwork, Road, Seat as RoadSeat, lay as lay_roads, network as road_network, reach as town_reach,
-    seat_reach,
+    GreatRoad, Network as RoadNetwork, Road, Seat as RoadSeat, VILLAGE_CUT_OFF, VILLAGE_IN_TOWN, VILLAGE_JOINED,
+    VILLAGE_ON_WATER, VILLAGE_OUTSIDE, lay as lay_roads, network as road_network, parse_great_roads,
+    reach as town_reach, seat_reach,
 };
 pub use shapes::{Shape, Shapes, parse};
 pub use sizes::{DENSITY, TownSize, town_size};

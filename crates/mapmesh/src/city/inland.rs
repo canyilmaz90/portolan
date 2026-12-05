@@ -3570,27 +3570,6 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             leaves: Some(leaves_at),
         });
     }
-    // A town no road of the network reaches still has its roads out, to its fields and villages and on: one on the
-    // far side of the one it has, or two across its land.
-    for _ in 0..6 {
-        if mains.len() >= 2 {
-            break;
-        }
-        let angle = match mains.first() {
-            Some(m) => angle_of(heart, m.line.at(1.0).0) + PI + rng.range(-0.5, 0.5),
-            None => rng.range(0.0, TAU),
-        };
-        let to = add(heart, mul([angle.cos(), angle.sin()], circle));
-        let path = route(heart, to, 0.1, |p, q| cost(p, q, &trodden));
-        if path.len() < 2 || length(sub(path[path.len() - 1], heart)) < 0.7 * circle {
-            continue;
-        }
-        tread_all(&path, &mut trodden);
-        let way = natural(&path, 0.045);
-        let own = Line::new(way.clone()).length();
-        mains.push(Main { line: Line::new(way), own, other: None, rank: VICINALE, leaves: None });
-    }
-
     // A town by a river has its bridge, the road over it straight from its heart square across the stream where the
     // river runs nearest (the user, 20 November: bridges "should meet the closest point across the river, diagonal
     // bridges do not make sense"), on to where its quarter across stands a way off the water, then on its way: the
@@ -3653,14 +3632,6 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             points.extend(rest);
             Some(Line::new(points))
         };
-        if crossing_ones.is_empty()
-            && let Some(line) = over(add(heart, mul(d, circle.max(beyond + 0.5))), Vec::new(), &trodden)
-        {
-            tread_all(&line.points, &mut trodden);
-            let own = line.length();
-            mains.push(Main { line, own, other: None, rank: VICINALE, leaves: None });
-            bridge_main = Some(mains.len() - 1);
-        }
         for (i, a) in crossing_ones {
             let m = &mains[i].line;
             let mut b = a;
@@ -4269,25 +4240,6 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
             let line = Line::new(points);
             m.own = (m.own - (m.line.length() - line.length())).max(0.0);
             m.line = line;
-        }
-        // Every gate had its road out, the network's or a lesser one to the villages and the hills (the user, of
-        // pass 3: only one street went out through the north): on from the gate the way its street came, a while.
-        for g in (0..gates.len()).filter(|g| !used[*g]) {
-            let mut points = s.line(&l.gates[g].street);
-            let n = points.len();
-            if n < 2 {
-                continue;
-            }
-            let way = unit(sub(points[n - 1], points[n.saturating_sub(3)]));
-            let out: Vec<P2> = (1..=30).map(|k| add(gates[g], mul(way, 0.05 * k as f32))).collect();
-            if out.iter().any(|p| ground.river(*p) || ground.shore(*p) < 0.1) {
-                continue;
-            }
-            let wandering_out = wandering(&natural(&out, 0.045), (1.2, 0.3), site.seed ^ g as u32, |_| 0.03);
-            points.extend(wandering_out);
-            let line = Line::new(points);
-            let own = line.length();
-            mains.push(Main { line, own, other: None, rank: VICINALE, leaves: None });
         }
     } else if let Some(spine) = spine.as_ref() {
         // Each road comes in by its gate and on along the main street: by its end where its gate is there, else by a
@@ -6658,7 +6610,15 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         (0..lie.kind.len()).filter(|k| lie.kind[*k] == LAND && outside(lie.point(*k)) < 0.0).collect();
     let grown_field = lie.spread(&inside_cells.iter().map(|&k| (k, 0.0)).collect::<Vec<_>>(), 0.33);
     let suburb = |p: P2| 1.0 - smoothstep(0.0, spread.max(0.05), lie.at(&grown_field, p));
-    let mut taken = Taken::fine(heart, extent, TAKEN);
+    // (As far as its villages, whose fields lie round them, but no more than three times its own reach: what it
+    // builds and its country are laid on one grid.)
+    let country_reach = site
+        .villages
+        .iter()
+        .map(|p| length(sub(ground.local(*p), heart)) + 1.7)
+        .fold(extent, f32::max)
+        .min(3.0 * extent);
+    let mut taken = Taken::fine(heart, country_reach, TAKEN);
     if let Some(street) = &street_taken {
         taken.absorb(street);
     }
@@ -6879,48 +6839,50 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
         }
     }
 
-    // The villages, out on the main roads where the borghi have thinned, each a little off its road on a lane of its
-    // own, among its fields. Small towns of `places.bin` leave villages to P-50.
+    // The villages of 1490 about it (`Site::villages`: places.bin's, P-48), each at its own place, its street along the
+    // lane the network brings to it (`roads::lanes`); no village is made up. Each stands where the land lets a village
+    // stand, a little aside if its point falls on a road or a slope.
     let mut villages: Vec<(P2, P2, P2)> = Vec::new();
-    {
-        let wanted = if site.is_town { 0 } else { 2 + (size / 5.0) as usize };
-        for _ in 0..240 {
-            if villages.len() >= wanted || mains.is_empty() {
-                break;
-            }
-            let m = &mains[((rng.unit() * mains.len() as f32) as usize).min(mains.len() - 1)];
-            let gate = gate_of(m);
-            // Close by, just past where the borghi thin out (the user, 20 November: "the villages are too far from
-            // the city, make them closer").
-            let a = rng.range(gate + 0.5 + 1.4 * spread, gate + 1.5 + 1.8 * spread);
-            if a > m.line.length() - 0.2 {
-                continue;
-            }
-            let (q, u) = m.line.at(a);
-            let n = mul(turn(u), rng.pick(&[-1.0, 1.0]));
-            let v = add(q, mul(n, rng.range(0.5, 0.7)));
-            let level = [[0.0, 0.0], [0.4, 0.0], [-0.4, 0.0], [0.0, 0.4], [0.0, -0.4]]
+    for at in &site.villages {
+        let p = ground.local(*at);
+        let level = |v: P2| {
+            [[0.0, 0.0], [0.4, 0.0], [-0.4, 0.0], [0.0, 0.4], [0.0, -0.4]]
                 .iter()
-                .all(|o| ground.buildable(land, add(v, *o), 0.25) && ground.grade(add(v, *o)) < 700.0);
-            let apart = villages.iter().all(|(w, _, _)| length(sub(*w, v)) > 1.3)
-                && mains.iter().all(|o| away(&o.line.points, v) > 0.45)
-                && outside(v) > 0.75;
-            if level && apart && taken.free(&ngon(v, 0.45, 10, 0.0)) {
-                villages.push((v, n, q));
+                .all(|o| ground.buildable(land, add(v, *o), 0.25) && ground.grade(add(v, *o)) < 700.0)
+        };
+        // (The lanes the network brings to it run into its middle: what it must keep clear of is what the town built.)
+        let clear = |v: P2| {
+            mains.iter().all(|o| away(&o.line.points, v) > 0.3)
+                && outside(v) > 0.75
+                && villages.iter().all(|(w, _, _)| length(sub(*w, v)) > 0.9)
+        };
+        let Some(v) = (0..13)
+            .map(|k| {
+                if k == 0 {
+                    return p;
+                }
+                let a = TAU * (k - 1) as f32 / 6.0;
+                add(p, mul([a.cos(), a.sin()], if k <= 6 { 0.3 } else { 0.6 }))
+            })
+            .find(|v| level(*v) && clear(*v))
+        else {
+            continue;
+        };
+        // Its street runs the way its lane comes to it: from the nearest way about it.
+        let way = match ways.nearest(v, 1.5, |_, _| true) {
+            Some((q, _, gap)) if gap > 0.05 => unit(sub(v, q)),
+            _ => {
+                let a = rng.range(0.0, TAU);
+                [a.cos(), a.sin()]
             }
-        }
+        };
+        villages.push((v, way, v));
     }
-    // Each village on its street, its lane found over the land to its road; then lanes between the villages and to
-    // the roads about them.
-    for (v, way, q) in &villages {
+    for (v, way, _) in &villages {
         for poly in village(&mut standing, &mut soil, &mut ways, ground, land, *v, *way, (style, FINE), &mut rng) {
             taken.claim(&poly);
         }
-        let from = sub(*v, mul(*way, 0.42));
-        let line = lane(from, *q).unwrap_or_else(|| vec![from, *q]);
-        ways.lay(ground, &line, VICINALE);
     }
-    cross_lanes(&mut ways, ground, &villages, &mut lane);
     // A castle on its hill above the town (Sant'Elmo over Naples) has its road up from the nearest way below.
     for &castle in &hill_castles {
         let from = add(castle, mul(unit(sub(heart, castle)), 0.12));
@@ -7228,20 +7190,24 @@ pub(super) fn town(ground: &Ground, site: &Site, style: u8) -> Option<City> {
                 let ragged = 0.9 * (smooth2(p[0] * 0.7 + 4.0, p[1] * 0.7, site.seed ^ 0x3c) - 0.5);
                 most = most.min((0.9 * extent - length(sub(p, heart))) / 0.7 + ragged);
             }
-            for (v, _, _) in &villages {
-                most = most.max(0.78 - length(sub(p, *v)) / 1.1);
+            for (v, _, _) in villages.iter().filter(|(v, _, _)| length(sub(*v, heart)) + 1.7 <= country_reach) {
+                // (A village's own fields about it, as far as its people walked to them: a kilometre and more.)
+                // (Short of the steep slopes about it, where its woods and pasture are, as a small town's.)
+                let steep = smoothstep(220.0, 560.0, ground.grade(p));
+                most = most.max((0.9 - length(sub(p, *v)) / 1.8) * (1.0 - steep) - steep);
             }
             most + 0.5 * (smooth2(p[0] * 0.9, p[1] * 0.9, site.seed ^ 0x3a) - 0.5)
         };
         let open_town = site.is_town && site.walls == 0;
         let open = |p: P2| land.holds(ground.county(p), p) && (open_town || (outside(p) > 0.15 && !in_walls(p)));
-        let at_villages: Vec<P2> = villages.iter().map(|(v, _, _)| *v).collect();
+        let at_villages: Vec<P2> =
+            villages.iter().map(|(v, _, _)| *v).filter(|v| length(sub(*v, heart)) + 1.7 <= country_reach).collect();
         let country = country::Country {
             ground,
             seed: site.seed,
             style,
             heart,
-            reach: extent,
+            reach: country_reach,
             axis: unit(axis),
             farmed: &farmed,
             open: &open,
@@ -7520,6 +7486,7 @@ mod tests {
                     is_town: false,
                     circle: 0.0,
                     evidence: 0,
+                    villages: Vec::new(),
                 };
                 town(ground, &site, TUSCAN).expect(name);
                 let per_unit = ground.metres_a_unit(at) / crate::sizes::DRAWN;
@@ -7559,6 +7526,7 @@ mod tests {
                         is_town: !is_seat,
                         circle: 0.0,
                         evidence: 0,
+                        villages: Vec::new(),
                     };
                     (super::super::city(ground, &site).is_some(), size.hectares)
                 });
@@ -7630,6 +7598,7 @@ mod tests {
                     is_town: !seat,
                     circle: 0.0,
                     evidence,
+                    villages: Vec::new(),
                 };
                 let t = std::time::Instant::now();
                 let built = super::super::city(ground, &site).is_some();

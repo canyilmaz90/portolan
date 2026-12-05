@@ -75,6 +75,8 @@ const SMALL_GROUND_SEEN_TO := 40.0
 const SHADOWS_SEEN_TO := 8.0
 const SMALL_SHADOWS_SEEN_TO := 5.5
 const PLACES_FILE := "res://data/map/places.bin.zst"
+## The great roads of 1490 (scripts/roads, after data/map/roads-1490.json): the road net's great roads follow them.
+const ROADS_FILE := "res://data/map/roads.bin.zst"
 ## The surfaces a city is drawn with, as the shaders count them.
 const SURFACES := [
 	"plaster", "stone", "tiles", "wood", "brick", "cobble", "earth", "grass", "paving",
@@ -153,6 +155,8 @@ func build(map: WorldMap, sim: SimHost, terrain: Terrain) -> void:
 	var evidence := PackedByteArray()
 	var place_walls := PackedByteArray()
 	var names: PackedStringArray = sim.seats().names
+	var villages := PackedVector2Array()
+	var village_counties := PackedInt32Array()
 	for i in _seat_count:
 		_at.append(map.project(seats[i].x, seats[i].y))
 		all_counties.append(i + 1)
@@ -172,6 +176,8 @@ func build(map: WorldMap, sim: SimHost, terrain: Terrain) -> void:
 			var town_counties: PackedInt32Array = parsed.counties
 			var town_evidence: PackedByteArray = parsed.evidence
 			var town_walls: PackedByteArray = parsed.walls
+			villages = parsed.get("villages", PackedVector2Array())
+			village_counties = parsed.get("village_counties", PackedInt32Array())
 			for j in town_positions.size():
 				var p := town_positions[j]
 				var st := _style_of(map.unproject(p))
@@ -181,6 +187,9 @@ func build(map: WorldMap, sim: SimHost, terrain: Terrain) -> void:
 				special.append(0)
 				evidence.append(town_evidence[j])
 				place_walls.append(town_walls[j])
+	var raw_roads := FileAccess.get_file_as_bytes(ROADS_FILE)
+	var roads_size := _zstd_content_size(raw_roads)
+	var great_roads := raw_roads.decompress(roads_size, FileAccess.COMPRESSION_ZSTD) if roads_size > 0 else PackedByteArray()
 	_built = towns.start(map.ids, terrain.coast_bytes, map.width, map.height, terrain.coast_zero, terrain.coast_steps,
 		terrain.heights, terrain.relief, {
 			"seats": _at,
@@ -190,6 +199,9 @@ func build(map: WorldMap, sim: SimHost, terrain: Terrain) -> void:
 			"special": special,
 			"evidence": evidence,
 			"walls": place_walls,
+			"villages": villages,
+			"village_counties": village_counties,
+			"roads": great_roads,
 		}, map.river_bytes, map.finest_bytes)
 	_small_walls = towns.small_walls()
 	town_sizes = towns.town_hectares()

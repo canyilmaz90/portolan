@@ -1019,6 +1019,17 @@ func _bench(dir: String, views_only: bool) -> void:
 		["k5-siena-lowest", map.project(11.331, 43.318), MapCamera.MIN_HEIGHT, 200.0, 40.0],
 		["k5-florence-lowest", map.project(11.256, 43.771), MapCamera.MIN_HEIGHT, 160.0, 42.0],
 		["k5-village-lowest", map.project(11.0392, 43.5477), MapCamera.MIN_HEIGHT, 20.0, 42.0],
+		# P-62's road net rebuilt on the places of P-48 (5 December): the Arno from Florence to Pisa, the Via Aemilia
+		# between Bologna and Modena, the Futa, the Chianti's villages close, the Po plain, Apulia, and Savoy beyond the
+		# built region.
+		["rd-arno", map.project(10.88, 43.70), 14.0, 0.0, 50.0],
+		["rd-aemilia", map.project(11.13, 44.57), 8.0, 0.0, 50.0],
+		["rd-futa", map.project(11.29, 44.09), 5.0, 0.0, 45.0],
+		["rd-chianti", map.project(11.36, 43.50), 2.0, 30.0, 45.0],
+		["rd-po", map.project(9.85, 45.10), 8.0, 0.0, 50.0],
+		["rd-apulia", map.project(16.70, 41.08), 8.0, 0.0, 50.0],
+		["rd-savoy", map.project(6.20, 45.60), 10.0, 0.0, 50.0],
+		["rd-valais", map.project(7.25, 46.0), 12.0, 0.0, 50.0],
 		["perugia", map.project(12.389, 43.111), 4.0],
 		["ferrara", map.project(11.62, 44.836), 4.0],
 		["ferrara-close", map.project(11.62, 44.836), 2.2, 0.0, 45.0],

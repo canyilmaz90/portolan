@@ -1556,6 +1556,10 @@ struct TownWork {
     evidence: Vec<u8>,
     /// Historical 1490 wall levels for small towns (`seat_count..`).
     small_walls: Vec<i32>,
+    /// The villages of 1490 (`places.bin`'s, map pixels) and the great roads of 1490 (`roads.bin`'s).
+    villages: Vec<[f32; 2]>,
+    village_counties: Vec<u16>,
+    great: Vec<portolan_mapmesh::GreatRoad>,
     state: Mutex<TownState>,
     wake: Condvar,
     /// The level ground of the towns built so far (crates/mapmesh's flats), over the region; and whether it changed
@@ -1564,10 +1568,14 @@ struct TownWork {
     flats_changed: AtomicBool,
 }
 
+/// The road net, the rivers about the region, and each village's town (`TownState::roads`).
+type Roads = (Arc<portolan_mapmesh::RoadNetwork>, Arc<portolan_mapmesh::Wet>, Arc<Vec<usize>>);
+
 #[derive(Default)]
 struct TownState {
-    /// The roads between the region's seats, and where the rivers run about it.
-    roads: Option<(Arc<portolan_mapmesh::RoadNetwork>, Arc<portolan_mapmesh::Wet>)>,
+    /// The roads between the region's seats, where the rivers run about it, and which town builds each village (the
+    /// one it stands nearest; `usize::MAX` for none).
+    roads: Option<Roads>,
     /// The towns wanted, nearest first: each seat and its walls.
     wanted: Vec<(usize, u8)>,
     done: Vec<TownBuilt>,
@@ -1645,15 +1653,26 @@ impl TownWork {
 
     /// What seat `k` is built from: the roads that leave it, each from its middle outward and the town at its far end,
     /// the net's stretches drawn near it, and the seats about it.
-    fn site(&self, k: usize, walls: u8, net: &portolan_mapmesh::RoadNetwork) -> portolan_mapmesh::CitySite {
+    fn site(
+        &self,
+        k: usize,
+        walls: u8,
+        net: &portolan_mapmesh::RoadNetwork,
+        owners: &[usize],
+    ) -> portolan_mapmesh::CitySite {
         let seat = &self.seats[k];
         let circle =
             net.circles.get(k).copied().unwrap_or_else(|| portolan_mapmesh::seat_reach(seat.size.radius, seat.is_seat));
+        // Its villages, and the network's ways about them as about the town.
+        let villages: Vec<[f32; 2]> =
+            owners.iter().zip(&self.villages).filter(|(o, _)| **o == k).map(|(_, p)| *p).collect();
+        let far = villages.iter().map(|p| (p[0] - seat.at[0]).hypot(p[1] - seat.at[1])).fold(0.0, f32::max);
         let around = if seat.is_seat {
             (portolan_mapmesh::town_reach(seat.size.radius) + 8.0) * CITY_SCALE
         } else {
             (circle + 6.0) * CITY_SCALE
-        };
+        }
+        .max(far + 1.5 * CITY_SCALE);
         let mut links = Vec::new();
         for road in &net.roads {
             let (other, leads) = match road.ends {
@@ -1736,6 +1755,7 @@ impl TownWork {
             is_town: !seat.is_seat,
             circle,
             evidence: self.evidence[k],
+            villages,
         }
     }
 
@@ -1757,8 +1777,8 @@ impl TownWork {
                     state = self.wake.wait(state).unwrap_or_else(|e| e.into_inner());
                 }
             };
-            let (roads, wet) = roads;
-            let site = self.site(k, walls, &roads);
+            let (roads, wet, owners) = roads;
+            let site = self.site(k, walls, &roads, &owners);
             let ground = self.ground(site.at, Some(&wet), CITY_SCALE);
             let started = std::time::Instant::now();
             let city = portolan_mapmesh::city(&ground, &site);
@@ -1827,7 +1847,13 @@ impl Towns {
         let mut evidence = PackedByteArray::new();
         let mut walls = PackedByteArray::new();
         let mut names = PackedStringArray::new();
+        let mut villages = PackedVector2Array::new();
+        let mut village_counties = PackedInt32Array::new();
         for p in parsed.places {
+            if p.kind == portolan_mapmesh::PLACE_VILLAGE {
+                villages.push(Vector2::new(p.x, p.y));
+                village_counties.push(p.county as i32);
+            }
             if p.kind == portolan_mapmesh::PLACE_TOWN {
                 positions.push(Vector2::new(p.x, p.y));
                 counties.push(p.county as i32);
@@ -1842,6 +1868,8 @@ impl Towns {
             "evidence" => &evidence.to_variant(),
             "walls" => &walls.to_variant(),
             "names" => &names.to_variant(),
+            "villages" => &villages.to_variant(),
+            "village_counties" => &village_counties.to_variant(),
         }
     }
 
@@ -1875,6 +1903,19 @@ impl Towns {
         let special: PackedByteArray = places.get("special").and_then(|v| v.try_to().ok()).unwrap_or_default();
         let evidence: PackedByteArray = places.get("evidence").and_then(|v| v.try_to().ok()).unwrap_or_default();
         let place_walls: PackedByteArray = places.get("walls").and_then(|v| v.try_to().ok()).unwrap_or_default();
+        let villages: PackedVector2Array = places.get("villages").and_then(|v| v.try_to().ok()).unwrap_or_default();
+        let village_counties: PackedInt32Array =
+            places.get("village_counties").and_then(|v| v.try_to().ok()).unwrap_or_default();
+        let great_bytes: PackedByteArray = places.get("roads").and_then(|v| v.try_to().ok()).unwrap_or_default();
+        // The great roads of 1490 (roads.bin, after zstd): none if the file can't be read.
+        let great = if great_bytes.is_empty() {
+            Vec::new()
+        } else {
+            portolan_mapmesh::parse_great_roads(great_bytes.as_slice()).unwrap_or_else(|e| {
+                godot_error!("roads: {e}");
+                Vec::new()
+            })
+        };
         let (width, height) = (width as usize, height as usize);
         let Some(field) = heights.bind().field.clone() else { return PackedByteArray::new() };
         let Some(raised) = relief.bind().field.clone() else { return PackedByteArray::new() };
@@ -1931,6 +1972,9 @@ impl Towns {
             specials,
             evidence: evidence_vec,
             small_walls,
+            villages: villages.as_slice().iter().map(|v| [v.x, v.y]).collect(),
+            village_counties: (0..villages.len()).map(|k| village_counties.get(k).unwrap_or(0) as u16).collect(),
+            great,
             state: Mutex::new(TownState::default()),
             wake: Condvar::new(),
             flats: Arc::new(RwLock::new(portolan_mapmesh::Flats::default())),
@@ -1964,7 +2008,35 @@ impl Towns {
             std::thread::spawn(move || {
                 let wet = Arc::new(work.wet(&rivers, &shapes, &wanted));
                 let ground = work.ground([0.0, 0.0], Some(&wet), NETWORK_SCALE);
-                let net = portolan_mapmesh::road_network(&ground, &work.seats, &wanted, &built, CITY_SCALE);
+                let net = portolan_mapmesh::road_network(
+                    &ground,
+                    &work.seats,
+                    &wanted,
+                    &built,
+                    CITY_SCALE,
+                    &work.villages,
+                    &work.great,
+                );
+                // Each village standing on the land is built by the town of its county it stands nearest (the county
+                // seat's or a small town's: what each town builds is its own county's), or the nearest of the region.
+                let owners: Vec<usize> = work
+                    .villages
+                    .iter()
+                    .zip(&net.villages)
+                    .zip(&work.village_counties)
+                    .map(|((p, status), county)| {
+                        if *status != portolan_mapmesh::VILLAGE_JOINED && *status != portolan_mapmesh::VILLAGE_CUT_OFF {
+                            return usize::MAX;
+                        }
+                        let d = |j: usize| (work.seats[j].at[0] - p[0]).hypot(work.seats[j].at[1] - p[1]);
+                        let nearest = |own: bool| {
+                            (0..work.seats.len())
+                                .filter(|j| wanted[*j] && (!own || work.seats[*j].county == *county))
+                                .min_by(|a, b| d(*a).total_cmp(&d(*b)).then(a.cmp(b)))
+                        };
+                        nearest(true).or_else(|| nearest(false)).unwrap_or(usize::MAX)
+                    })
+                    .collect();
                 let laid = portolan_mapmesh::lay_roads(&ground, &net.drawn, CITY_SCALE);
                 let mut within: std::collections::BTreeMap<usize, Vec<portolan_mapmesh::RoadStretch>> =
                     std::collections::BTreeMap::new();
@@ -1976,7 +2048,7 @@ impl Towns {
                     .map(|(k, stretches)| (k, portolan_mapmesh::lay_roads(&ground, &stretches, CITY_SCALE)))
                     .collect();
                 let mut state = work.state.lock().unwrap_or_else(|e| e.into_inner());
-                state.roads = Some((Arc::new(net), wet));
+                state.roads = Some((Arc::new(net), wet, Arc::new(owners)));
                 state.done.push(TownBuilt::Roads(laid, inner));
                 work.wake.notify_all();
             });

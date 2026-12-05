@@ -621,6 +621,7 @@ mod tests {
                 is_town: true,
                 circle: 0.0,
                 evidence: p.evidence,
+                villages: Vec::new(),
             };
             if city(&ground, &site).is_none() {
                 unmatched += 1;
@@ -723,6 +724,7 @@ mod tests {
                 is_town: false,
                 circle: 0.0,
                 evidence: 0,
+                villages: Vec::new(),
             };
             let t = std::time::Instant::now();
             let built = city(&ground, &site);

@@ -91,6 +91,9 @@ const STOREY: f32 = 0.036;
 const ALONG: f32 = 2.2;
 /// Metres per map pixel of slope nothing is built on.
 const GRADE_MOST: f32 = 1500.0;
+/// How far about each of its villages a town holds the ground (layout units): the village, its gardens and its
+/// nearest fields.
+const VILLAGE_HOLDS: f32 = 1.6;
 /// Map pixels a furrow of a field, and a merlon of a great wall (as high as it is wide, with as wide a gap).
 const FURROW: f32 = 0.028;
 /// How far in from a field's edge the distance to it is known exactly (`Geometry::plot`).
@@ -189,6 +192,8 @@ pub struct Site {
     pub circle: f32,
     /// Historical evidence bits from `places.bin` (`EVIDENCE_*`), 0 for seats.
     pub evidence: u8,
+    /// The villages of 1490 it builds (map pixels): `places.bin`'s that stand nearer it than any other town.
+    pub villages: Vec<[f32; 2]>,
 }
 
 pub const LIGURIAN: u8 = 1;
@@ -691,6 +696,8 @@ struct Land<'a> {
     shares: Vec<Share>,
     /// The cells (of `Share::CELL`) near the town's main roads.
     near: HashSet<(i32, i32)>,
+    /// Its villages (`Site::villages`): the ground about each is its, whatever town stands nearer.
+    villages: Vec<P2>,
 }
 
 /// A neighbor's county a town may grow into, along its main roads.
@@ -730,6 +737,7 @@ impl Land<'_> {
                 .collect(),
             shares: Vec::new(),
             near: HashSet::new(),
+            villages: site.villages.iter().map(|p| ground.local(*p)).collect(),
         }
     }
 
@@ -739,6 +747,9 @@ impl Land<'_> {
     /// territory splits by distance outside each town's walled radius (`dist - walled`) so two towns never overlap
     /// and a large seat never cuts into a nearby small town's walls.
     fn holds(&self, county: u16, p: P2) -> bool {
+        if county != 0 && self.villages.iter().any(|v| length(sub(p, *v)) < VILLAGE_HOLDS) {
+            return true;
+        }
         let mine = length(sub(p, self.home));
         // Any small town (or same-county town) partitions space with every nearby town by clearance from its walls,
         // so towns in the same county never overlap fields, suburbs, or walls.
@@ -2018,6 +2029,22 @@ impl Taken {
         if other.size == self.size && other.low == self.low {
             for (a, b) in self.cells.iter_mut().zip(&other.cells) {
                 *a |= *b;
+            }
+        } else if other.cell == self.cell {
+            // (A grid the same but smaller, about the same middle: cell by cell where it falls on this one.)
+            let (di, dj) = (
+                ((other.low[0] - self.low[0]) / self.cell).round() as i64,
+                ((other.low[1] - self.low[1]) / self.cell).round() as i64,
+            );
+            for j in 0..other.size {
+                for i in 0..other.size {
+                    if other.cells[j * other.size + i] {
+                        let (x, y) = (i as i64 + di, j as i64 + dj);
+                        if x >= 0 && y >= 0 && (x as usize) < self.size && (y as usize) < self.size {
+                            self.cells[y as usize * self.size + x as usize] = true;
+                        }
+                    }
+                }
             }
         }
     }
@@ -4625,8 +4652,15 @@ fn village(
     claims.push(common);
     // Its street, bending a little through it; each yard's track onto it.
     let bow = rng.range(-0.04, 0.04);
+    // (The lanes that come to it from elsewhere run on through it: nothing is built on them.)
+    let lanes_in: Vec<(Vec<P2>, f32)> =
+        ways.list.iter().filter(|w| away(&w.line, at) < 0.8).map(|w| (w.line.clone(), w.half)).collect();
     ways.lay(ground, &natural(&[place(-0.42, 0.0), place(-0.03, bow), place(0.36, 0.0)], 0.0), VICINALE);
-    let fits = |outline: &[P2]| outline.iter().all(|q| ground.buildable(land, *q, 0.12));
+    let fits = |outline: &[P2]| {
+        outline
+            .iter()
+            .all(|q| ground.buildable(land, *q, 0.12) && lanes_in.iter().all(|(l, half)| away(l, *q) > half + 0.015))
+    };
     // A building `long` by `across` (half sizes) around `c`, its long side the way `lie` points.
     let rect = |c: P2, lie: P2, long: f32, across: f32| -> [P2; 4] {
         let (u, v) = (mul(lie, long), mul(turn(lie), across));
@@ -4939,58 +4973,6 @@ fn outskirts(
                 taken.claim_line(&spur, HALF_WIDE[SENTIERO as usize] + 0.004);
                 ways.lay(ground, &spur, SENTIERO);
             }
-        }
-    }
-}
-
-/// Lanes between a town's villages and to the roads about them, where the ways already there go round (the user, 21
-/// November: "We should have as much as possible alternatives for roads, but not directly city to city, roads also
-/// can be forked"): from each village (its middle and the way its street runs, and where its own lane meets its
-/// road) to the nearest other village within 3.2 unless their lanes and the road between join them within half
-/// again as far; or else to the nearest road or lane it is not on, within 2.2. Each found over the land by `lane`
-/// and laid as a via vicinale.
-fn cross_lanes(
-    ways: &mut Ways,
-    ground: &Ground,
-    villages: &[(P2, P2, P2)],
-    lane: &mut dyn FnMut(P2, P2) -> Option<Vec<P2>>,
-) {
-    let ends = |k: usize| {
-        let (v, w, _) = villages[k];
-        [sub(v, mul(w, 0.42)), add(v, mul(w, 0.36))]
-    };
-    let nearest_end = |k: usize, to: P2| {
-        let [a, b] = ends(k);
-        if length(sub(a, to)) <= length(sub(b, to)) { a } else { b }
-    };
-    let mut joined: Vec<(usize, usize)> = Vec::new();
-    for i in 0..villages.len() {
-        let (v, _, meets) = villages[i];
-        let other = (0..villages.len())
-            .filter(|j| *j != i)
-            .min_by(|a, b| length(sub(villages[*a].0, v)).total_cmp(&length(sub(villages[*b].0, v))).then(a.cmp(b)));
-        if let Some(j) = other {
-            let (w, _, meets_j) = villages[j];
-            let direct = length(sub(w, v));
-            let round = length(sub(meets, v)) + length(sub(meets_j, meets)) + length(sub(w, meets_j));
-            if joined.contains(&(i.min(j), i.max(j))) {
-                continue;
-            }
-            if direct < 3.2 && round > 1.5 * direct {
-                let from = nearest_end(i, w);
-                if let Some(line) = lane(from, nearest_end(j, from)) {
-                    ways.lay(ground, &line, VICINALE);
-                    joined.push((i.min(j), i.max(j)));
-                    continue;
-                }
-            }
-        }
-        // Or a lane to the nearest road or lane it is not on.
-        let other_way = ways.nearest(v, 2.2, |_, w| w.rank <= VICINALE && away(&w.line, meets) > 1.0);
-        if let Some((to, _, _)) = other_way.filter(|(_, _, gap)| *gap > 0.8)
-            && let Some(line) = lane(nearest_end(i, to), to)
-        {
-            ways.lay(ground, &line, VICINALE);
         }
     }
 }
@@ -5820,6 +5802,19 @@ fn boat(out: &mut Geometry, at: P2, way: P2, long: f32, sail: Option<bool>, rng:
 mod tests {
     use super::*;
 
+    /// A town's roads out to the country, as the network brings them (crates/mapmesh's roads): east and west a way
+    /// off, to the towns beyond.
+    pub(super) fn roads_out(at: [f32; 2]) -> Vec<Link> {
+        [-1.0f32, 1.0]
+            .iter()
+            .map(|side| Link {
+                points: (0..=24).map(|k| [at[0] + side * 0.5 * k as f32, at[1] + 0.3 * k as f32 * side]).collect(),
+                other: None,
+                rank: STRADA,
+            })
+            .collect()
+    }
+
     const W: usize = 64;
     const H: usize = 64;
 
@@ -5871,6 +5866,7 @@ mod tests {
             is_town: false,
             circle: 0.0,
             evidence: 0,
+            villages: Vec::new(),
         };
         // (A port with its mole, its quays and its light, as its evidence would give it.)
         let port = evidence::test_port("mole", &["moles", "quays", "lighthouse"]);
@@ -5914,6 +5910,7 @@ mod tests {
             is_town: false,
             circle: 0.0,
             evidence: 0,
+            villages: Vec::new(),
         };
         let (a, b) = (site([10.0, 10.0], 1, 60_000), site([30.0, 10.0], 2, 15_000));
         let mut near = HashSet::new();
@@ -5932,6 +5929,7 @@ mod tests {
                 others: Vec::new(),
                 shares: vec![Share { county: other.county, seat: other.at, pull: pull(&other.size) }],
                 near: near.clone(),
+                villages: Vec::new(),
             }
         }
         let (of_a, of_b) = (land(&a, &b, &near), land(&b, &a, &near));
@@ -5993,6 +5991,7 @@ mod tests {
             is_town: false,
             circle: 0.0,
             evidence: 0,
+            villages: Vec::new(),
         };
         let built = city(&ground(&parts), &site).expect("Venice");
         // (Its houses are drawn each up close: `near`, P-60.)
@@ -6060,6 +6059,7 @@ mod tests {
                 is_town: false,
                 circle: 0.0,
                 evidence: 0,
+                villages: Vec::new(),
             };
             let (lat, lon) = ground.lat_lon(site.at);
             let d = 0.0012;
@@ -6101,7 +6101,7 @@ mod tests {
             size: TownSize::like(60_000.0, true),
             seed: 21,
             walls: 2,
-            links: vec![],
+            links: roads_out([32.0, 30.0]),
             roads: vec![],
             near: vec![],
             style: LOMBARD,
@@ -6109,6 +6109,7 @@ mod tests {
             is_town: false,
             circle: 0.0,
             evidence: 0,
+            villages: Vec::new(),
         };
         let built = city(&ground, &site).expect("a town on its river");
         let g = &built.standing;
@@ -6186,7 +6187,7 @@ mod tests {
                 size: TownSize::like(pop as f32, true),
                 seed: 5,
                 walls: 2,
-                links: vec![],
+                links: roads_out([32.0, 30.0]),
                 roads: vec![],
                 near: vec![],
                 style: LOMBARD,
@@ -6194,6 +6195,7 @@ mod tests {
                 is_town: false,
                 circle: 0.0,
                 evidence: 0,
+                villages: Vec::new(),
             };
             let built = city(&ground(&parts), &site).expect("a town");
             let g = &built.standing;
@@ -6229,6 +6231,7 @@ mod tests {
             is_town: false,
             circle: 0.0,
             evidence: 0,
+            villages: Vec::new(),
         };
         let ground = ground(&parts);
         let built = city(&ground, &site).expect("a town");
@@ -6255,7 +6258,7 @@ mod tests {
             size: TownSize::like(60_000.0, true),
             seed: 11,
             walls: 2,
-            links: vec![],
+            links: roads_out([32.0, 30.0]),
             roads: vec![],
             near: vec![],
             style: LIGURIAN,
@@ -6263,6 +6266,7 @@ mod tests {
             is_town: false,
             circle: 0.0,
             evidence: 0,
+            villages: Vec::new(),
         };
         let built = city(&ground(&parts), &site).expect("a town inland");
         let g = &built.standing;
@@ -6322,6 +6326,7 @@ mod tests {
             is_town: false,
             circle: 0.0,
             evidence: 0,
+            villages: Vec::new(),
         };
         // LOMBARD (lat ~ 52 on this test grid -> Po/Adige/plain rule): floating mills have WOOD wheels/hulls in the river.
         let lombard = city(&g, &make_site(LOMBARD, 80_000)).expect("Lombard town");
@@ -6398,7 +6403,7 @@ mod ways_tests {
                 size: TownSize::like(pop as f32, true),
                 seed: 7,
                 walls: 2,
-                links: vec![],
+                links: super::tests::roads_out([32.0, 30.0]),
                 roads: vec![],
                 near: vec![],
                 style: LOMBARD,
@@ -6406,6 +6411,7 @@ mod ways_tests {
                 is_town: false,
                 circle: 0.0,
                 evidence: 0,
+                villages: vec![[36.0, 33.5], [27.0, 26.5]],
             };
             let built = city(&ground, &site).expect("a town");
             let mut by_rank = [0usize; 5];

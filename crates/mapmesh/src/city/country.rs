@@ -1127,8 +1127,10 @@ impl Plan<'_, '_> {
             for f in &self.farms {
                 v = v.max(0.95 * (1.0 - length(sub(p, f.yard)) / reach));
             }
+            // (A village's fields keep off the steep slopes about it, where its woods and pasture are.)
+            let gentle = 1.0 - smoothstep(220.0, 560.0, self.c.ground.grade(p));
             for at in self.c.villages {
-                v = v.max(0.9 * (1.0 - length(sub(p, *at)) / 1.2));
+                v = v.max(0.9 * (1.0 - length(sub(p, *at)) / 1.2) * gentle);
             }
             let rough = 0.32 * (smooth2(p[0] * 1.1, p[1] * 1.1, seed ^ 0x3b) - 0.5)
                 + 0.16 * (smooth2(p[0] * 3.3, p[1] * 3.3, seed ^ 0x3c) - 0.5);
@@ -3229,6 +3231,7 @@ mod tests {
                 is_town: false,
                 circle: 0.0,
                 evidence: 0,
+                villages: Vec::new(),
             };
             let started = std::time::Instant::now();
             let built = city(&g, &site);
