@@ -165,6 +165,10 @@ body.lb-open { overflow: hidden; }
 .lb-stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; touch-action: pinch-zoom; }
 .lb-img { max-width: 100%; max-height: 100%; object-fit: contain; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: transform .2s ease; }
 .lb-img.lb-drag { transition: none; }
+.lb-img { cursor: zoom-in; }
+.lightbox.lb-zoomed .lb-img { cursor: grab; max-width: 100%; max-height: 100%; }
+.lightbox.lb-zoomed .lb-img.lb-drag { cursor: grabbing; }
+.lightbox.lb-zoomed .lb-stage { touch-action: none; }
 .lb-bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 24px 16px calc(8px + env(safe-area-inset-bottom)); color: #eadfc6; font-size: .9rem; background: linear-gradient(transparent, rgba(12,10,7,.75)); }
 .lb-cap { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; text-shadow: 0 1px 3px #000; }
 .lb-orig { color: #d3ae52; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; }

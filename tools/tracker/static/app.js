@@ -31,6 +31,8 @@ const $ = (s) => document.querySelector(s);
 // - Moving: the arrows, the keys or a sideways swipe.
 // - Closing: a swipe down, Esc, the cross or a tap beside the image. A tap on the image hides or shows
 //   the controls.
+// - Zoom: a double tap (or double click) on the image zooms in on that spot, and another zooms back out.
+//   While zoomed in, a drag pans the image instead of moving to the next one or closing.
 // - Browsers that can't put a page element full screen (Safari on the iPhone) get the viewer over the
 //   whole window instead.
 // A ctrl-, shift- or middle-click still opens the image in a new tab.
@@ -43,8 +45,17 @@ function openViewer(ev) {
   const items = links.map((a) => ({ url: a.getAttribute("href"), name: a.title || "" }));
   let i = Math.max(0, links.indexOf(ev.currentTarget));
   closeViewer();
+  // A single tap waits a moment to be sure it is not the first of a double tap.
+  let lastTap = 0, tapTimer = null, dragged = false;
   const img = h("img", { class: "lb-img", alt: "", draggable: "false",
-    onclick: (e) => { e.stopPropagation(); root.classList.toggle("lb-bare"); } });
+    onclick: (e) => {
+      e.stopPropagation();
+      if (dragged) { dragged = false; return; }
+      const now = Date.now();
+      if (now - lastTap < 300) { clearTimeout(tapTimer); lastTap = 0; toggleZoom(e.clientX, e.clientY); return; }
+      lastTap = now;
+      tapTimer = setTimeout(() => root.classList.toggle("lb-bare"), 300);
+    } });
   const cap = h("div", { class: "lb-cap" });
   const orig = h("a", { class: "lb-orig", target: "_blank", rel: "noopener", text: "Original ↗" });
   const prev = h("button", { class: "lb-nav lb-prev", type: "button", "aria-label": "Previous image", text: "‹", onclick: (e) => { e.stopPropagation(); go(-1); } });
@@ -52,7 +63,7 @@ function openViewer(ev) {
   const close = h("button", { class: "lb-close", type: "button", "aria-label": "Close", text: "×", onclick: closeViewer });
   const stage = h("div", { class: "lb-stage" }, img);
   const root = h("div", { class: "lightbox", role: "dialog", "aria-modal": "true", tabindex: "-1",
-    onclick: (e) => { if (e.target === root || e.target === stage) closeViewer(); } });
+    onclick: (e) => { if (z === 1 && (e.target === root || e.target === stage)) closeViewer(); } });
   root.append(stage, prev, next, close, h("div", { class: "lb-bar" }, cap, orig));
   function show() {
     const it = items[i];
@@ -63,7 +74,44 @@ function openViewer(ev) {
     // Load the neighbours ahead, so moving through a long set does not wait on each image.
     for (const d of [1, -1]) { const n = items[(i + d + items.length) % items.length]; if (n) new Image().src = n.url; }
   }
-  function go(d) { if (items.length > 1) { i = (i + d + items.length) % items.length; show(); } }
+  function go(d) { if (items.length > 1) { i = (i + d + items.length) % items.length; unzoom(); show(); } }
+  // Zoom: the image scaled ZOOM times about its middle and moved by (px, py), kept so that it always
+  // covers the screen where it is larger than the screen.
+  const ZOOM = 2.5;
+  let z = 1, px = 0, py = 0;
+  function clampPan() {
+    const mx = Math.max(0, (img.offsetWidth * z - stage.clientWidth) / 2);
+    const my = Math.max(0, (img.offsetHeight * z - stage.clientHeight) / 2);
+    px = Math.min(mx, Math.max(-mx, px)); py = Math.min(my, Math.max(-my, py));
+  }
+  function applyZoom() {
+    clampPan();
+    img.style.transform = z > 1 ? `translate(${px}px, ${py}px) scale(${z})` : "";
+    root.classList.toggle("lb-zoomed", z > 1);
+  }
+  function unzoom() { z = 1; px = py = 0; applyZoom(); }
+  function toggleZoom(x, y) {
+    if (z > 1) return unzoom();
+    // The spot tapped stays under the finger: it moves by (1 - z) times its distance from the middle.
+    const r = stage.getBoundingClientRect();
+    z = ZOOM;
+    px = (1 - z) * (x - (r.left + r.width / 2));
+    py = (1 - z) * (y - (r.top + r.height / 2));
+    applyZoom();
+  }
+  // Panning while zoomed in, with a finger or the mouse.
+  let pan = null;
+  function panStart(x, y) { pan = { x, y, px, py }; dragged = false; img.classList.add("lb-drag"); }
+  function panMove(x, y) {
+    if (!pan) return;
+    if (Math.hypot(x - pan.x, y - pan.y) > 6) dragged = true;
+    px = pan.px + x - pan.x; py = pan.py + y - pan.y; applyZoom();
+  }
+  function panEnd() { if (pan) { pan = null; img.classList.remove("lb-drag"); } }
+  stage.addEventListener("mousedown", (e) => { if (z > 1 && e.button === 0) { e.preventDefault(); panStart(e.clientX, e.clientY); } });
+  const mouseMove = (e) => panMove(e.clientX, e.clientY);
+  window.addEventListener("mousemove", mouseMove);
+  window.addEventListener("mouseup", panEnd);
   function key(e) {
     if (e.key === "Escape") closeViewer();
     else if (e.key === "ArrowLeft") go(-1);
@@ -81,11 +129,13 @@ function openViewer(ev) {
     root.style.backgroundColor = dy > 0 ? `rgba(12,10,7,${Math.max(0.3, 0.97 - dy / 500)})` : "";
   }
   stage.addEventListener("touchstart", (e) => {
+    if (z > 1) { t0 = null; if (e.touches.length === 1) panStart(e.touches[0].clientX, e.touches[0].clientY); else panEnd(); return; }
     if (e.touches.length !== 1 || zoomed()) { t0 = null; place(0, 0); return; }
     t0 = { x: e.touches[0].clientX, y: e.touches[0].clientY }; axis = null;
     img.classList.add("lb-drag");
   }, { passive: true });
   stage.addEventListener("touchmove", (e) => {
+    if (pan) { if (e.touches.length === 1) { e.preventDefault(); panMove(e.touches[0].clientX, e.touches[0].clientY); } return; }
     if (!t0) return;
     if (e.touches.length !== 1) { t0 = null; img.classList.remove("lb-drag"); place(0, 0); return; }
     const dx = e.touches[0].clientX - t0.x, dy = e.touches[0].clientY - t0.y;
@@ -95,6 +145,7 @@ function openViewer(ev) {
     place(axis === "x" ? dx : 0, axis === "y" ? Math.max(0, dy) : 0);
   }, { passive: false });
   stage.addEventListener("touchend", (e) => {
+    if (pan) { if (e.touches.length === 0) panEnd(); return; }
     if (!t0) return;
     const dx = e.changedTouches[0].clientX - t0.x, dy = e.changedTouches[0].clientY - t0.y;
     t0 = null;
@@ -107,7 +158,7 @@ function openViewer(ev) {
   document.addEventListener("keydown", key, true);
   document.body.classList.add("lb-open");
   document.body.append(root);
-  viewer = { root, key, back: ev.currentTarget, leftFullscreen };
+  viewer = { root, key, back: ev.currentTarget, leftFullscreen, mouseMove, panEnd };
   show();
   root.focus();
   // Full screen where the browser allows it. Leaving full screen (Esc, the system's own back gesture)
@@ -116,8 +167,10 @@ function openViewer(ev) {
 }
 function closeViewer() {
   if (!viewer) return;
-  const { root, key, back, leftFullscreen } = viewer;
+  const { root, key, back, leftFullscreen, mouseMove, panEnd } = viewer;
   viewer = null;
+  window.removeEventListener("mousemove", mouseMove);
+  window.removeEventListener("mouseup", panEnd);
   document.removeEventListener("keydown", key, true);
   document.removeEventListener("fullscreenchange", leftFullscreen);
   if (document.fullscreenElement === root) document.exitFullscreen().catch(() => {});
