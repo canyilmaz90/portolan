@@ -20,17 +20,12 @@ pub const DENSITY: f32 = 200.0;
 /// Below this many people a hectare a measured town's walls stood round more than it filled (Pistoia's 41, Pisa's 54,
 /// Verona's 88): its streets are built and the ground between them is orti, vineyards and orchards.
 pub const FULL: f32 = 150.0;
-/// How many times its true size a town's walls are drawn: as the towns laid from their surveys are
-/// (`towns-1490.json`'s `laid.scale`: Florence, Genoa, Naples, Palermo), so that every town stands at its true size
-/// against them and against each other.
-pub const DRAWN: f32 = 2.5;
-/// The least a town's walls are drawn across (their radius, in the towns' layout's units) before they are drawn a
-/// little larger than their measure: its houses are drawn some five times their true size and its great buildings
-/// four (`city::FINE`, `inland::NAMED_GRAND`), so a town of two or three hectares drawn at `DRAWN` would hold no more
-/// than its rocca and a few houses. Below it a town is drawn as great as the mean of the two (its true radius times
-/// this, square-rooted): Legnano's 2.5 hectares as some 4, Certaldo's 2.6 as some 4.5, every town still smaller than
-/// the next greater; from some 8 hectares up every town at its true measure.
-const LEAST: f32 = 0.3;
+/// How many times its true size a town's walls are drawn: the one scale of everything a town holds (`city::K`, P-62's
+/// trial), as the towns laid from their surveys are (`towns-1490.json`'s `laid.scale`: Florence, Genoa, Naples,
+/// Palermo), so that every town stands at its true size against them and against each other, and its houses, streets
+/// and great buildings at their true size within its walls. (The floor that drew a town under some 8 hectares larger
+/// than its measure, while its houses were drawn twice as large as its walls, is gone with that mismatch.)
+pub const DRAWN: f32 = crate::city::K;
 /// What a town the file does not list is taken to hold (hectares): a seat as the file's smallest estimated sees, a
 /// small town as the file's own estimate for a walled small town with nothing found (some 3 to 5 hectares).
 const UNLISTED_SEAT: f32 = 20.0;
@@ -65,13 +60,7 @@ impl TownSize {
         let hectares = hectares.max(0.5);
         let built = people.map_or(1.0, |p| (p / hectares / FULL).clamp(0.2, 1.0));
         let radius = (hectares * 1.0e4 / PI).sqrt() * DRAWN / metres_a_unit.max(1.0);
-        Self {
-            hectares,
-            people: people.unwrap_or(hectares * DENSITY),
-            built,
-            walls,
-            radius: if radius < LEAST { (radius * LEAST).sqrt() } else { radius },
-        }
+        Self { hectares, people: people.unwrap_or(hectares * DENSITY), built, walls, radius }
     }
 
     /// A made-up town for the tests' made-up ground: as big as `people` made a town before the evidence sized them

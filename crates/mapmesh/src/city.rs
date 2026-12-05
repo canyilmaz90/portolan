@@ -103,23 +103,40 @@ const MERLON: f32 = 0.042;
 /// the Catena").
 const LEAD_GREY: Rgb = [0.33, 0.29, 0.24];
 
-/// How much finer than the town's own measure an inland town's houses, lots, lanes and streets are drawn (P-58; the
-/// user, 1 December: "the buildings must be smaller and denser inside the town"): a house's front some 25 to 50
-/// metres as drawn (5 to 8 in life), its lanes some 25 metres across (3 to 6), so that the town within its walls,
-/// drawn about one and a half times its true size, holds ten times the houses it did, wall to wall, as Braun and
-/// Hogenberg and the Catena view of Florence show them.
-pub(crate) const FINE: f32 = 0.3;
-/// The same for its great buildings and their squares, which shrink less, so that the cathedral, the palace and the
-/// friaries rise over a sea of small roofs as in the period views (the Duomo some 1.5 times its 153 metres).
-pub(crate) const GRAND: f32 = 0.55;
-/// The same for its walls, towers and gates, across and up: still the strong line round the town they were, their
-/// curtain some 40 metres thick and 60 high as drawn (6 and 12 in life), as high as the houses inside, their towers
-/// above them twice that.
-pub(crate) const WALLED: f32 = 0.45;
-pub(crate) const WALLED_HIGH: f32 = 0.26;
-/// How big a tree stands by the finer houses (in a court, a garden, a churchyard), as its common size: a tree is
-/// not drawn as much larger than life as the houses were, but no smaller than the woods' own trees allow.
-const TREE_FINE: f32 = 0.5;
+/// One scale for everything a town holds (P-62's trial; the user, 5 December: "Everything must be scaled to a
+/// coefficient by its real size ... Make the scaling by length only, then calculate the others by that"): its walls'
+/// circuit, its streets and lanes, its houses and lots, its squares, its great buildings, its walls, towers, gates
+/// and bridges, and all their heights, each drawn `K` times as long as it stood. Areas follow as K squared and
+/// volumes as K cubed; nothing has a factor of its own. At 2.5 every town keeps the size its walls had
+/// (`sizes::DRAWN`, as the towns laid from their surveys are) and only what is inside them changes.
+pub const K: f32 = 2.5;
+/// True metres a unit of the towns' layout spans where the builders' numbers were set: Tuscany (43.5 degrees north),
+/// on the 8,192-pixel map at the bridge's CITY_SCALE of 0.37 (40,075 km / 8,192 x cos 43.5 x 0.37). Across Italy (37
+/// to 46.5 north) a unit spans 1,250 to 1,445 metres, so what is built at the town's own measure stands within some
+/// 5 per cent of K times its size; what is sized in metres (the evidence's great buildings, the walls' circuit) is
+/// exact.
+pub(crate) const UNIT_METRES: f32 = 1313.0;
+/// The metres of the town a unit of its own measure stands for: the measure its builders' numbers were written in (a
+/// house 0.07 to 0.14 wide on its street and 0.13 to 0.16 deep, some 6 to 11 metres by 10 to 13; a lane 0.064 across,
+/// 5 metres, a main street 0.092, 7; a storey 0.036, 3 metres; a parish church 0.34 by 0.15, 27 metres by 12; a
+/// noble's tower 0.11 square, 9 metres; Florence's walls 0.17 high and 0.03 thick, 14 metres and 2.4).
+pub(crate) const MEASURE: f32 = 80.0;
+/// What is built at the town's own measure is drawn this many times its size: `MEASURE` metres drawn K times over,
+/// as a share of a unit. Houses, lots, lanes and streets (FINE), great buildings and squares (GRAND), walls, towers
+/// and gates across and up (WALLED, WALLED_HIGH) are all drawn at it: one scale.
+pub(crate) const FINE: f32 = MEASURE * K / UNIT_METRES;
+pub(crate) const GRAND: f32 = FINE;
+pub(crate) const WALLED: f32 = FINE;
+pub(crate) const WALLED_HIGH: f32 = FINE;
+/// `metres` of the real town (in life), in its own measure.
+pub(crate) const fn life(metres: f32) -> f32 {
+    metres / MEASURE
+}
+/// How big a tree stands by the finer houses (in a court, a garden, a churchyard, a villa's grounds), as its common
+/// size: at the one scale as the houses (`K`), a common tree's crown some 12 metres across in life (a tree's picture
+/// is `TREE_SIZE` across at size 1, and a town's trees are drawn at some 0.55 to 0.85 of that before this). It was
+/// 0.5, a crown of some 30 to 40 metres in life, while the houses were drawn twice as large as the walls.
+const TREE_FINE: f32 = 12.0 * K / UNIT_METRES / TREE_SIZE / 0.7;
 
 /// A town to build: its seat (map pixels), its county's number, its size as it stood in 1490 (`sizes`), its seed and
 /// its walls as the evidence gives them (0 none, 1 a town's, 2 and up stone); the network's roads that leave it (`crate::roads`), and the stretches
@@ -810,6 +827,12 @@ pub struct City {
     pub terraced: bool,
 }
 
+#[cfg(test)]
+thread_local! {
+    /// How many houses the last town built on this thread drew, within its walls and along its streets (the tests').
+    pub(crate) static TOWN_HOUSES: std::cell::Cell<u32> = const { std::cell::Cell::new(0) };
+}
+
 pub(crate) type P2 = [f32; 2];
 type P3 = [f32; 3];
 type Rgb = [f32; 3];
@@ -1471,6 +1494,22 @@ pub(crate) fn scaled<R>(
     let r = build(out, soil);
     out.shrink(from_out, at, k, true);
     soil.shrink(from_soil, at, k, false);
+    r
+}
+
+/// The same, `k` times as wide and `ky` times as high: for a builder whose plan and heights were written at different
+/// measures, so both are drawn at the one scale (`K`).
+pub(crate) fn scaled_by<R>(
+    out: &mut Geometry,
+    soil: &mut Geometry,
+    at: P2,
+    (k, ky): (f32, f32),
+    build: impl FnOnce(&mut Geometry, &mut Geometry) -> R,
+) -> R {
+    let (from_out, from_soil) = (out.mark(), soil.mark());
+    let r = build(out, soil);
+    out.shrink_by(from_out, at, (k, ky), true);
+    soil.shrink_by(from_soil, at, (k, ky), false);
     r
 }
 
@@ -2497,6 +2536,8 @@ fn frontage_lod(
         taken.claim(&outline);
         let storeys = (0.8 + 2.4 * d * rng.range(0.45, 1.0)).round().max(1.0);
         let (tall, wall, tiles) = cottage_by(out, fine, &outline, storeys, d > 0.88 && rng.chance(0.45), rng);
+        #[cfg(test)]
+        TOWN_HOUSES.with(|h| h.set(h.get() + 1));
         if far.is_some() {
             let break_run = far_run
                 .as_ref()

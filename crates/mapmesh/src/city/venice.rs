@@ -40,6 +40,9 @@ const QUARTER_DEEP: f32 = 1.15;
 const QUAYSIDE: f32 = 0.35;
 /// How large its ships and boats are drawn beside its finer houses (P-60), against the old measure.
 const SHIPS: f32 = 0.42;
+/// How fine its houses are drawn against its own measure: Venice keeps the measure it was approved at (P-60) and
+/// stays out of the inland towns' one scale (`city::K`, P-62's trial), its islands and canals traced at their own.
+const FINE: f32 = 0.3;
 /// The Grand Canal's width, the rii's, the Canal Salso's.
 const GRAND: f32 = 0.11;
 const RIO: f32 = 0.024;

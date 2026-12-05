@@ -996,6 +996,19 @@ func _bench(dir: String, views_only: bool) -> void:
 		["volterra-close", map.project(10.861, 43.402), 2.2, 0.0, 45.0],
 		["figline", map.project(11.472, 43.620), 2.2, 0.0, 45.0],
 		["legnano", map.project(8.915, 45.598), 2.2, 0.0, 45.0],
+		# P-62's one-scale trial (5 December): Certaldo, Narni (a small see whose cathedral found no room), mid zooms.
+		["certaldo", map.project(11.0392, 43.5477), 2.2, 0.0, 45.0],
+		["certaldo-mid", map.project(11.0392, 43.5477), 4.0],
+		["narni", map.project(12.5276, 42.5196), 2.2, 0.0, 45.0],
+		["narni-mid", map.project(12.5276, 42.5196), 4.0],
+		["legnano-mid", map.project(8.915, 45.598), 4.0],
+		["figline-mid", map.project(11.472, 43.620), 4.0],
+		["volterra-low", map.project(10.861, 43.402), 1.3, 160.0, 40.0],
+		["certaldo-low", map.project(11.0392, 43.5477), 1.0, 160.0, 40.0],
+		["narni-low", map.project(12.5276, 42.5196), 1.0, 160.0, 40.0],
+		["legnano-low", map.project(8.915, 45.598), 1.0, 160.0, 40.0],
+		["figline-low", map.project(11.472, 43.620), 1.3, 160.0, 40.0],
+		["pisa-low", map.project(10.400, 43.718), 1.3, 160.0, 40.0],
 		["perugia", map.project(12.389, 43.111), 4.0],
 		["ferrara", map.project(11.62, 44.836), 4.0],
 		["ferrara-close", map.project(11.62, 44.836), 2.2, 0.0, 45.0],
@@ -1332,7 +1345,11 @@ func _gpu_by_mode() -> void:
 	for view in [["forest-mid", map.project(11.30, 43.82), 10.5, 0.0, 46.0], ["forest-close", map.project(11.345, 43.840), 2.6, 25.0, 42.0],
 			["forest-tilt", map.project(11.345, 43.835), 1.5, -55.0, MapCamera.MIN_PITCH], ["forest-turned", map.project(11.40, 43.95), 4.0, 150.0, MapCamera.MIN_PITCH],
 			["alps-low", map.project(11.12, 46.1), 3.0, 60.0, MapCamera.MIN_PITCH], ["black-forest", map.project(8.2, 48.0), 4.0, 0.0, 45.0],
-			["taiga", map.project(46.0, 61.5), 4.0, 0.0, 45.0], ["ceylon", map.project(80.75, 7.25), 4.0, 0.0, 45.0]]:
+			["taiga", map.project(46.0, 61.5), 4.0, 0.0, 45.0], ["ceylon", map.project(80.75, 7.25), 4.0, 0.0, 45.0],
+			# P-62's one-scale trial: the towns up close and mid, and Tuscany wide.
+			["town-florence-close", map.project(11.256, 43.771), MapCamera.MIN_HEIGHT, 160.0, 45.0],
+			["town-florence", map.project(11.255, 43.773), 4.0, 0.0, 45.0], ["town-siena-close", map.project(11.331, 43.318), 2.2, 0.0, 45.0],
+			["town-lucca-low", map.project(10.505, 43.842), 1.3, 160.0, 40.0], ["town-tuscany", map.project(11.25, 43.54), 24.0, 0.0, 45.0]]:
 		cam.yaw = deg_to_rad(view[3])
 		cam.near_pitch = view[4]
 		cam.look_at_map(view[1], view[2])
